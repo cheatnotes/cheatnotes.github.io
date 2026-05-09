@@ -1,0 +1,3358 @@
+<!DOCTYPE html>
+<html lang="en" data-color-mode="auto" data-light-theme="light" data-dark-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GitHub Markdown Renderer</title>
+
+<!-- Marked.js for Markdown parsing -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/9.1.6/marked.min.js"></script>
+<!-- highlight.js for syntax highlighting -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" id="hljs-light">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" id="hljs-dark" disabled>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<!-- Mermaid.js for diagrams -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.6.1/mermaid.min.js"></script>
+<!-- MathJax for math equations -->
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+    svg: { fontCache: 'global' },
+    startup: { typeset: false }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+
+<style>
+/* ─── GitHub Design Tokens ─────────────────────────────────────────────────── */
+:root {
+  --color-canvas-default: #ffffff;
+  --color-canvas-subtle: #f6f8fa;
+  --color-border-default: #d0d7de;
+  --color-border-muted: #d8dee4;
+  --color-neutral-muted: rgba(175,184,193,0.2);
+  --color-accent-fg: #0969da;
+  --color-accent-emphasis: #0969da;
+  --color-accent-subtle: #ddf4ff;
+  --color-fg-default: #1f2328;
+  --color-fg-muted: #656d76;
+  --color-fg-subtle: #6e7781;
+  --color-fg-on-emphasis: #ffffff;
+  --color-danger-fg: #d1242f;
+  --color-danger-subtle: #fff0ee;
+  --color-success-fg: #1a7f37;
+  --color-success-subtle: #dafbe1;
+  --color-attention-fg: #9a6700;
+  --color-attention-subtle: #fff8c5;
+  --color-done-fg: #8250df;
+  --color-done-subtle: #fbefff;
+  --color-sponsors-fg: #bf3989;
+  --color-header-bg: #24292f;
+  --color-btn-bg: #f6f8fa;
+  --color-btn-border: rgba(31,35,40,0.15);
+  --color-btn-hover-bg: #f3f4f6;
+  --color-btn-active-bg: #ebecf0;
+  --color-shadow-small: 0 1px 0 rgba(31,35,40,0.04);
+  --color-shadow-medium: 0 3px 6px rgba(140,149,159,0.15);
+  --color-primer-fg-disabled: #8c959f;
+  --color-scale-gray-1: #f6f8fa;
+  --color-scale-gray-2: #eaeef2;
+
+  --base-size-4: 4px;
+  --base-size-8: 8px;
+  --base-size-16: 16px;
+  --base-size-24: 24px;
+  --base-size-32: 32px;
+  --base-size-40: 40px;
+  --base-size-48: 48px;
+
+  --fontStack-monospace: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --fontStack-sansSerif: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  --base-text-weight-normal: 400;
+  --base-text-weight-medium: 500;
+  --base-text-weight-semibold: 600;
+  --base-text-weight-bold: 700;
+}
+
+[data-color-mode="dark"], .dark-theme {
+  --color-canvas-default: #0d1117;
+  --color-canvas-subtle: #161b22;
+  --color-border-default: #30363d;
+  --color-border-muted: #21262d;
+  --color-neutral-muted: rgba(110,118,129,0.4);
+  --color-accent-fg: #58a6ff;
+  --color-accent-emphasis: #1f6feb;
+  --color-accent-subtle: rgba(56,139,253,0.1);
+  --color-fg-default: #e6edf3;
+  --color-fg-muted: #8d96a0;
+  --color-fg-subtle: #6e7681;
+  --color-fg-on-emphasis: #ffffff;
+  --color-danger-fg: #f85149;
+  --color-danger-subtle: rgba(248,81,73,0.1);
+  --color-success-fg: #3fb950;
+  --color-success-subtle: rgba(63,185,80,0.1);
+  --color-attention-fg: #d29922;
+  --color-attention-subtle: rgba(187,128,9,0.1);
+  --color-done-fg: #a371f7;
+  --color-done-subtle: rgba(163,113,247,0.1);
+  --color-sponsors-fg: #db61a2;
+  --color-header-bg: #161b22;
+  --color-btn-bg: #21262d;
+  --color-btn-border: rgba(240,246,252,0.1);
+  --color-btn-hover-bg: #30363d;
+  --color-btn-active-bg: #282e33;
+  --color-shadow-small: 0 0 transparent;
+  --color-shadow-medium: 0 3px 6px #010409;
+  --color-scale-gray-1: #161b22;
+  --color-scale-gray-2: #21262d;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-canvas-default: #0d1117;
+    --color-canvas-subtle: #161b22;
+    --color-border-default: #30363d;
+    --color-border-muted: #21262d;
+    --color-neutral-muted: rgba(110,118,129,0.4);
+    --color-accent-fg: #58a6ff;
+    --color-accent-emphasis: #1f6feb;
+    --color-accent-subtle: rgba(56,139,253,0.1);
+    --color-fg-default: #e6edf3;
+    --color-fg-muted: #8d96a0;
+    --color-fg-subtle: #6e7681;
+    --color-fg-on-emphasis: #ffffff;
+    --color-danger-fg: #f85149;
+    --color-danger-subtle: rgba(248,81,73,0.1);
+    --color-success-fg: #3fb950;
+    --color-success-subtle: rgba(63,185,80,0.1);
+    --color-attention-fg: #d29922;
+    --color-attention-subtle: rgba(187,128,9,0.1);
+    --color-done-fg: #a371f7;
+    --color-done-subtle: rgba(163,113,247,0.1);
+    --color-sponsors-fg: #db61a2;
+    --color-header-bg: #161b22;
+    --color-btn-bg: #21262d;
+    --color-btn-border: rgba(240,246,252,0.1);
+    --color-btn-hover-bg: #30363d;
+    --color-btn-active-bg: #282e33;
+    --color-shadow-small: 0 0 transparent;
+    --color-shadow-medium: 0 3px 6px #010409;
+    --color-scale-gray-1: #161b22;
+    --color-scale-gray-2: #21262d;
+  }
+  #hljs-light { display: none !important; }
+  #hljs-dark { display: block !important; }
+}
+
+/* ─── Page Layout ─────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  font-family: var(--fontStack-sansSerif);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-fg-default);
+  background-color: var(--color-canvas-default);
+  margin: 0;
+  padding: 0;
+}
+
+/* ─── GitHub Topbar ───────────────────────────────────────────────────────── */
+.gh-topbar {
+  background: var(--color-header-bg);
+  padding: 16px 32px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.gh-topbar svg { fill: white; flex-shrink: 0; }
+.gh-topbar-title {
+  color: #e6edf3;
+  font-size: 14px;
+  font-weight: var(--base-text-weight-semibold);
+  white-space: nowrap;
+}
+.gh-topbar-sep { color: rgba(255,255,255,0.4); }
+.gh-topbar-right { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+
+/* Theme toggle button */
+.theme-toggle {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 6px;
+  color: #e6edf3;
+  cursor: pointer;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-family: var(--fontStack-sansSerif);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.15s;
+}
+.theme-toggle:hover { background: rgba(255,255,255,0.2); }
+
+/* ─── Repository Header Bar ───────────────────────────────────────────────── */
+.gh-repo-bar {
+  background: var(--color-canvas-default);
+  border-bottom: 1px solid var(--color-border-default);
+  padding: 8px 32px;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  overflow-x: auto;
+}
+.gh-tab {
+  padding: 8px 16px;
+  font-size: 14px;
+  color: var(--color-fg-default);
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  text-decoration: none;
+  font-weight: var(--base-text-weight-normal);
+  transition: color 0.15s;
+}
+.gh-tab:hover { color: var(--color-fg-default); border-bottom-color: var(--color-border-default); }
+.gh-tab.active { color: var(--color-fg-default); border-bottom-color: #fd8166; font-weight: var(--base-text-weight-semibold); }
+.gh-tab svg { fill: var(--color-fg-muted); }
+.gh-tab-count {
+  background: var(--color-neutral-muted);
+  border-radius: 20px;
+  padding: 0 6px;
+  font-size: 12px;
+  font-weight: var(--base-text-weight-semibold);
+  color: var(--color-fg-default);
+}
+
+/* ─── Main Content Area ───────────────────────────────────────────────────── */
+.gh-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 32px 32px 64px;
+  display: flex;
+  gap: 24px;
+}
+.gh-main { flex: 1; min-width: 0; }
+.gh-sidebar {
+  width: 296px;
+  flex-shrink: 0;
+}
+@media (max-width: 768px) {
+  .gh-sidebar { display: none; }
+  .gh-container { padding: 12px; flex-direction: column; }
+  .gh-topbar { padding: 10px 14px; gap: 8px; }
+  .gh-repo-bar { padding: 0 12px; }
+  .gh-file-header { flex-wrap: wrap; gap: 6px; padding: 8px 12px; }
+  .gh-file-header-meta { flex-wrap: wrap; gap: 6px; margin-left: 0; width: 100%; }
+  .gh-file-body { padding: 20px 14px; }
+  .topbar-org { display: none; }
+  .gh-topbar-sep { display: none; }
+  .toggle-label { display: none; }
+  .theme-toggle { padding: 5px 8px; }
+}
+
+@media (max-width: 480px) {
+  .gh-container { padding: 8px; }
+  .gh-topbar { padding: 8px 10px; gap: 6px; }
+  .gh-file-body { padding: 14px 10px; }
+  .gh-file-header { padding: 6px 10px; }
+  .gh-file-header-action { padding: 3px 8px; font-size: 11px; }
+  .gh-file-header-action.pdf-btn span { display: none; }
+  .markdown-body { font-size: 14px; }
+  .markdown-body h1 { font-size: 1.6em; }
+  .markdown-body h2 { font-size: 1.3em; }
+  .markdown-body pre { font-size: 12px; padding: 12px 10px; }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .gh-sidebar { width: 220px; }
+  .gh-container { padding: 20px; gap: 16px; }
+  .gh-topbar { padding: 12px 20px; }
+}
+
+/* ─── File Header Box ─────────────────────────────────────────────────────── */
+.gh-file-header {
+  background: var(--color-canvas-subtle);
+  border: 1px solid var(--color-border-default);
+  border-radius: 6px 6px 0 0;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+.gh-file-header-name {
+  font-weight: var(--base-text-weight-semibold);
+  color: var(--color-fg-default);
+}
+.gh-file-header-meta {
+  color: var(--color-fg-muted);
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 12px;
+}
+.gh-file-header-action {
+  background: var(--color-btn-bg);
+  border: 1px solid var(--color-btn-border);
+  border-radius: 6px;
+  color: var(--color-fg-default);
+  cursor: pointer;
+  font-size: 12px;
+  padding: 3px 12px;
+  font-family: var(--fontStack-sansSerif);
+  font-weight: var(--base-text-weight-medium);
+  box-shadow: var(--color-shadow-small);
+  transition: background 0.15s;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.gh-file-header-action:hover { background: var(--color-btn-hover-bg); }
+
+/* ─── PDF Button ──────────────────────────────────────────────────────────── */
+.gh-file-header-action.pdf-btn {
+  background: #1a7f37;
+  color: #fff !important;
+  border-color: rgba(27,31,36,0.2);
+  font-weight: var(--base-text-weight-semibold);
+}
+.gh-file-header-action.pdf-btn svg { fill: #fff; }
+.gh-file-header-action.pdf-btn:hover { background: #116329; }
+
+/* ─── Markdown Body Container ─────────────────────────────────────────────── */
+.gh-file-body {
+  border: 1px solid var(--color-border-default);
+  border-top: none;
+  border-radius: 0 0 6px 6px;
+  padding: 40px;
+}
+@media (max-width: 768px) {
+  .gh-file-body { padding: 20px 16px; }
+}
+
+/* ─── Markdown Content Styles (matching GitHub's markdown-body) ───────────── */
+.markdown-body {
+  font-family: var(--fontStack-sansSerif);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-fg-default);
+  word-wrap: break-word;
+}
+
+.markdown-body > *:first-child { margin-top: 0 !important; }
+.markdown-body > *:last-child { margin-bottom: 0 !important; }
+
+/* Headings */
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body h3,
+.markdown-body h4,
+.markdown-body h5,
+.markdown-body h6 {
+  margin-top: 24px;
+  margin-bottom: 16px;
+  font-weight: var(--base-text-weight-semibold);
+  line-height: 1.25;
+  color: var(--color-fg-default);
+}
+.markdown-body h1 { font-size: 2em; padding-bottom: .3em; border-bottom: 1px solid var(--color-border-muted); }
+.markdown-body h2 { font-size: 1.5em; padding-bottom: .3em; border-bottom: 1px solid var(--color-border-muted); }
+.markdown-body h3 { font-size: 1.25em; }
+.markdown-body h4 { font-size: 1em; }
+.markdown-body h5 { font-size: .875em; }
+.markdown-body h6 { font-size: .85em; color: var(--color-fg-muted); }
+
+/* Heading anchor links */
+.markdown-body h1 .anchor, .markdown-body h2 .anchor,
+.markdown-body h3 .anchor, .markdown-body h4 .anchor,
+.markdown-body h5 .anchor, .markdown-body h6 .anchor {
+  float: left; padding-right: 4px; margin-left: -20px;
+  line-height: 1; visibility: hidden; text-decoration: none;
+}
+.markdown-body h1:hover .anchor, .markdown-body h2:hover .anchor,
+.markdown-body h3:hover .anchor, .markdown-body h4:hover .anchor,
+.markdown-body h5:hover .anchor, .markdown-body h6:hover .anchor { visibility: visible; }
+.markdown-body h1 .anchor svg, .markdown-body h2 .anchor svg,
+.markdown-body h3 .anchor svg, .markdown-body h4 .anchor svg,
+.markdown-body h5 .anchor svg, .markdown-body h6 .anchor svg {
+  fill: var(--color-accent-fg); vertical-align: middle;
+}
+
+/* Paragraphs */
+.markdown-body p { margin-top: 0; margin-bottom: 16px; }
+
+/* Links */
+.markdown-body a { color: var(--color-accent-fg); text-decoration: none; }
+.markdown-body a:hover { text-decoration: underline; }
+
+/* Strong / Em */
+.markdown-body strong { font-weight: var(--base-text-weight-semibold); }
+.markdown-body em { font-style: italic; }
+.markdown-body del { text-decoration: line-through; color: var(--color-fg-muted); }
+
+/* Horizontal Rule */
+.markdown-body hr {
+  height: .25em; padding: 0; margin: 24px 0;
+  background-color: var(--color-border-default);
+  border: 0;
+}
+
+/* Blockquotes */
+.markdown-body blockquote {
+  margin: 0 0 16px;
+  padding: 0 1em;
+  color: var(--color-fg-muted);
+  border-left: .25em solid var(--color-border-default);
+}
+.markdown-body blockquote > :first-child { margin-top: 0; }
+.markdown-body blockquote > :last-child { margin-bottom: 0; }
+
+/* Inline Code */
+.markdown-body code {
+  font-family: var(--fontStack-monospace);
+  font-size: 85%;
+  padding: .2em .4em;
+  margin: 0;
+  background-color: var(--color-neutral-muted);
+  border-radius: 6px;
+}
+.markdown-body pre code { font-size: 100%; background: transparent; padding: 0; border-radius: 0; }
+
+/* Code Blocks */
+.markdown-body pre {
+  position: relative;
+  margin-bottom: 16px;
+  padding: 16px;
+  overflow: auto;
+  font-size: 85%;
+  line-height: 1.45;
+  background-color: var(--color-canvas-subtle);
+  border-radius: 6px;
+  border: 1px solid var(--color-border-default);
+}
+.markdown-body pre .copy-btn {
+  position: absolute;
+  top: 8px; right: 8px;
+  background: var(--color-btn-bg);
+  border: 1px solid var(--color-btn-border);
+  border-radius: 6px;
+  cursor: pointer;
+  padding: 4px 8px;
+  font-size: 11px;
+  font-family: var(--fontStack-sansSerif);
+  color: var(--color-fg-muted);
+  display: flex; align-items: center; gap: 4px;
+  opacity: 0;
+  transition: opacity 0.15s, background 0.15s;
+  z-index: 10;
+}
+.markdown-body pre:hover .copy-btn { opacity: 1; }
+.markdown-body pre .copy-btn:hover { background: var(--color-btn-hover-bg); color: var(--color-fg-default); }
+.markdown-body pre .copy-btn.copied { color: var(--color-success-fg); border-color: var(--color-success-fg); }
+
+/* Language badge */
+.markdown-body pre .lang-badge {
+  position: absolute;
+  top: 8px; left: 16px;
+  font-size: 11px;
+  color: var(--color-fg-subtle);
+  font-family: var(--fontStack-monospace);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.markdown-body pre:hover .lang-badge { opacity: 1; }
+
+/* Lists */
+.markdown-body ul, .markdown-body ol {
+  margin-top: 0; margin-bottom: 16px;
+  padding-left: 2em;
+}
+.markdown-body ul ul, .markdown-body ul ol,
+.markdown-body ol ol, .markdown-body ol ul { margin-top: 0; margin-bottom: 0; }
+.markdown-body li { word-wrap: break-word; }
+.markdown-body li + li { margin-top: .25em; }
+.markdown-body li > p { margin-top: 16px; }
+
+/* Task Lists */
+.markdown-body .task-list-item { list-style-type: none; }
+.markdown-body .task-list-item + .task-list-item { margin-top: 4px; }
+.markdown-body .task-list-item label { font-weight: var(--base-text-weight-normal); }
+.markdown-body ul.contains-task-list { padding-left: 1.5em; }
+.markdown-body .task-list-item input {
+  margin: 0 .2em .25em -1.6em;
+  vertical-align: middle;
+  accent-color: var(--color-accent-emphasis);
+}
+
+/* Tables */
+.markdown-body table {
+  border-spacing: 0;
+  border-collapse: collapse;
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  overflow: auto;
+  margin-bottom: 16px;
+}
+.markdown-body table th {
+  font-weight: var(--base-text-weight-semibold);
+  background-color: var(--color-canvas-subtle);
+}
+.markdown-body table th,
+.markdown-body table td {
+  padding: 6px 13px;
+  border: 1px solid var(--color-border-default);
+}
+.markdown-body table tr { background-color: var(--color-canvas-default); border-top: 1px solid var(--color-border-muted); }
+.markdown-body table tr:nth-child(2n) { background-color: var(--color-canvas-subtle); }
+.markdown-body table img { background-color: transparent; }
+
+/* Images */
+.markdown-body img {
+  max-width: 100%;
+  box-sizing: border-box;
+  border-radius: 6px;
+  border: 1px solid var(--color-border-default);
+}
+
+/* Video embeds */
+.markdown-body video {
+  max-width: 100%;
+  border-radius: 6px;
+}
+.markdown-body .video-container {
+  position: relative;
+  padding-bottom: 56.25%;
+  height: 0;
+  overflow: hidden;
+  border-radius: 6px;
+  margin-bottom: 16px;
+  border: 1px solid var(--color-border-default);
+}
+.markdown-body .video-container iframe {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  border: none; border-radius: 6px;
+}
+
+/* Details / Summary */
+.markdown-body details {
+  margin-bottom: 16px;
+  border: 1px solid var(--color-border-default);
+  border-radius: 6px;
+  padding: 8px 16px;
+}
+.markdown-body summary {
+  cursor: pointer;
+  font-weight: var(--base-text-weight-semibold);
+  color: var(--color-accent-fg);
+}
+.markdown-body details[open] > summary { margin-bottom: 8px; }
+
+/* ─── GitHub Alerts (Note / Warning / Important / Tip / Caution) ─────────── */
+.markdown-body .gh-alert {
+  padding: 16px;
+  border-radius: 6px;
+  margin-bottom: 16px;
+  border-left: 4px solid;
+}
+.markdown-body .gh-alert-title {
+  font-weight: var(--base-text-weight-semibold);
+  font-size: 14px;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.markdown-body .gh-alert > *:last-child { margin-bottom: 0; }
+
+.markdown-body .gh-alert.note {
+  background: var(--color-accent-subtle);
+  border-color: var(--color-accent-emphasis);
+  color: var(--color-fg-default);
+}
+.markdown-body .gh-alert.note .gh-alert-title { color: var(--color-accent-fg); }
+
+.markdown-body .gh-alert.tip {
+  background: var(--color-success-subtle);
+  border-color: var(--color-success-fg);
+}
+.markdown-body .gh-alert.tip .gh-alert-title { color: var(--color-success-fg); }
+
+.markdown-body .gh-alert.important {
+  background: var(--color-done-subtle);
+  border-color: var(--color-done-fg);
+}
+.markdown-body .gh-alert.important .gh-alert-title { color: var(--color-done-fg); }
+
+.markdown-body .gh-alert.warning {
+  background: var(--color-attention-subtle);
+  border-color: var(--color-attention-fg);
+}
+.markdown-body .gh-alert.warning .gh-alert-title { color: var(--color-attention-fg); }
+
+.markdown-body .gh-alert.caution {
+  background: var(--color-danger-subtle);
+  border-color: var(--color-danger-fg);
+}
+.markdown-body .gh-alert.caution .gh-alert-title { color: var(--color-danger-fg); }
+
+/* ─── Mermaid Diagrams ───────────────────────────────────────────────────── */
+.markdown-body .mermaid-wrapper {
+  background: var(--color-canvas-subtle);
+  border: 1px solid var(--color-border-default);
+  border-radius: 6px;
+  padding: 16px;
+  margin-bottom: 16px;
+  text-align: center;
+  overflow-x: auto;
+}
+.markdown-body .mermaid-wrapper svg { max-width: 100%; }
+
+/* ─── Math Equations ─────────────────────────────────────────────────────── */
+.markdown-body .math-block {
+  overflow-x: auto;
+  padding: 16px;
+  background: var(--color-canvas-subtle);
+  border: 1px solid var(--color-border-default);
+  border-radius: 6px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+/* ─── Kbd ─────────────────────────────────────────────────────────────────── */
+.markdown-body kbd {
+  display: inline-block;
+  padding: 3px 5px;
+  font: 11px var(--fontStack-monospace);
+  line-height: 10px;
+  color: var(--color-fg-default);
+  vertical-align: middle;
+  background-color: var(--color-canvas-subtle);
+  border: 1px solid var(--color-border-default);
+  border-bottom-color: var(--color-border-default);
+  border-radius: 6px;
+  box-shadow: inset 0 -1px 0 var(--color-border-default);
+}
+
+/* ─── Footnotes ───────────────────────────────────────────────────────────── */
+.markdown-body .footnotes {
+  font-size: 12px;
+  color: var(--color-fg-muted);
+  border-top: 1px solid var(--color-border-default);
+  padding-top: 16px;
+  margin-top: 32px;
+}
+
+/* ─── Sidebar ─────────────────────────────────────────────────────────────── */
+.gh-sidebar-box {
+  border: 1px solid var(--color-border-default);
+  border-radius: 6px;
+  padding: 16px;
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+.gh-sidebar-box h3 {
+  font-size: 12px;
+  font-weight: var(--base-text-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  color: var(--color-fg-muted);
+  margin: 0 0 12px;
+  border-bottom: 1px solid var(--color-border-muted);
+  padding-bottom: 8px;
+}
+.gh-toc { list-style: none; padding: 0; margin: 0; }
+.gh-toc li { padding: 2px 0; }
+.gh-toc a {
+  color: var(--color-accent-fg);
+  text-decoration: none;
+  font-size: 13px;
+  display: block;
+  padding: 2px 4px;
+  border-radius: 4px;
+}
+.gh-toc a:hover { background: var(--color-canvas-subtle); }
+.gh-toc li.depth-2 a { padding-left: 12px; font-size: 12px; }
+.gh-toc li.depth-3 a { padding-left: 24px; font-size: 11px; color: var(--color-fg-muted); }
+
+/* ─── hljs overrides for dark theme ─────────────────────────────────────── */
+@media (prefers-color-scheme: dark) {
+  .hljs { background: transparent !important; }
+}
+.dark-theme #hljs-light { display: none !important; }
+.dark-theme #hljs-dark { display: block !important; }
+.dark-theme .hljs { background: transparent !important; }
+</style>
+</head>
+<body>
+
+<!-- ─── GitHub Topbar ─────────────────────────────────────────────────────── -->
+<header class="gh-topbar">
+  <!-- CheatNotes Logo -->
+  <svg height="28" viewBox="0 0 32 32" width="28" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0">
+    <rect width="32" height="32" rx="7" fill="#58a6ff"/>
+    <path d="M7 9h18M7 14h12M7 19h15M7 24h9" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="24" cy="22" r="4.5" fill="#0d1117"/>
+    <path d="M22.3 22l1.1 1.1 2.3-2.3" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <span class="gh-topbar-title topbar-org">cheatnotes</span>
+  <span class="gh-topbar-sep">/</span>
+  <span class="gh-topbar-title" id="topbar-doc-title">markdown-cheatsheet</span>
+  <div class="gh-topbar-right">
+    <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Toggle Theme">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M8 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm0 1a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707z"/></svg>
+      <span class="toggle-label">Toggle Theme</span>
+    </button>
+  </div>
+</header>
+
+
+
+<!-- ─── Main Layout ────────────────────────────────────────────────────────── -->
+<div class="gh-container">
+  <main class="gh-main">
+
+    <!-- File Header -->
+    <div class="gh-file-header">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="var(--color-fg-muted)"><path d="M3.75 1.5a.25.25 0 0 0-.25.25v11.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25V6H9.75A1.75 1.75 0 0 1 8 4.25V1.5Zm5.75.56v2.19c0 .138.112.25.25.25h2.19Zm-6-2.06A1.75 1.75 0 0 0 2 1.75v11.5c0 .966.784 1.75 1.75 1.75h8.5A1.75 1.75 0 0 0 14 13.25V5.372a1.75 1.75 0 0 0-.513-1.237L10.13 1.013A1.75 1.75 0 0 0 8.887.5Z"/></svg>
+      <span class="gh-file-header-name">README.md</span>
+      <div class="gh-file-header-meta">
+        <span>rendered</span>
+        <button class="gh-file-header-action" onclick="openRawEditor()">
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M11.013 1.427a1.75 1.75 0 0 1 2.474 0l1.086 1.086a1.75 1.75 0 0 1 0 2.474l-8.61 8.61c-.21.21-.47.364-.756.445l-3.251.93a.75.75 0 0 1-.927-.928l.929-3.25c.081-.286.235-.547.445-.758l8.61-8.61Zm1.414 1.06a.25.25 0 0 0-.354 0L10.811 3.75l1.439 1.44 1.263-1.263a.25.25 0 0 0 0-.354l-1.086-1.086ZM11.189 6.25 9.75 4.81l-6.286 6.287a.25.25 0 0 0-.064.108l-.558 1.953 1.953-.558a.25.25 0 0 0 .108-.064L11.19 6.25Z"/></svg>
+          Edit raw
+        </button>
+        <button class="gh-file-header-action" onclick="copyMarkdown()">
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z"/><path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"/></svg>
+          Copy raw
+        </button>
+        <button class="gh-file-header-action pdf-btn" id="pdfDownloadBtn" onclick="openPrintPreview()">
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M2.5 8a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1z"/><path d="M5 1a2 2 0 0 0-2 2v2H2a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1v1a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1h1a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-1V3a2 2 0 0 0-2-2H5zM4 3a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2H4V3zm1 5a2 2 0 0 0-2 2v1H2a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v-1a2 2 0 0 0-2-2H5zm7 2v3a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1z"/></svg>
+          Download PDF
+        </button>
+      </div>
+    </div>
+
+    <!-- Rendered Markdown -->
+    <article class="gh-file-body">
+      <div class="markdown-body" id="markdown-body"></div>
+    </article>
+
+  </main>
+
+  <!-- Sidebar -->
+  <aside class="gh-sidebar">
+    <div class="gh-sidebar-box">
+      <h3>Table of Contents</h3>
+      <ul class="gh-toc" id="toc"></ul>
+    </div>
+    <div class="gh-sidebar-box">
+      <h3>About</h3>
+      <p style="font-size:13px;color:var(--color-fg-muted);margin:0">A complete GitHub-flavored Markdown cheatsheet rendered with full GFM support including Mermaid diagrams and MathJax equations.</p>
+    </div>
+  </aside>
+</div>
+
+<!-- ─── PDF Print Preview Modal ────────────────────────────────────────────── -->
+<div id="pdfPreviewModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:2000;align-items:flex-start;justify-content:center;overflow-y:auto;padding:20px;">
+  <div style="background:var(--color-canvas-default);border:1px solid var(--color-border-default);border-radius:10px;width:100%;max-width:860px;margin:0 auto;display:flex;flex-direction:column;box-shadow:0 8px 32px rgba(0,0,0,0.4);">
+    <!-- Modal header -->
+    <div style="padding:14px 20px;border-bottom:1px solid var(--color-border-default);display:flex;align-items:center;gap:10px;flex-shrink:0;flex-wrap:wrap;gap:8px;">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="var(--color-fg-muted)"><path d="M2.5 8a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1z"/><path d="M5 1a2 2 0 0 0-2 2v2H2a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1v1a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1h1a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-1V3a2 2 0 0 0-2-2H5zM4 3a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2H4V3zm1 5a2 2 0 0 0-2 2v1H2a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v-1a2 2 0 0 0-2-2H5zm7 2v3a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1z"/></svg>
+      <strong style="font-size:14px;color:var(--color-fg-default);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" id="pdf-modal-title">PDF Preview</strong>
+      <div style="display:flex;gap:6px;flex-shrink:0;flex-wrap:wrap;">
+        <button onclick="triggerPrint()" style="background:var(--color-accent-emphasis);color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:13px;padding:6px 14px;font-family:var(--fontStack-sansSerif);font-weight:600;display:flex;align-items:center;gap:6px;">
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z"/><path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708l3 3z"/></svg>
+          Print / Save PDF
+        </button>
+        <button onclick="closePrintPreview()" style="background:var(--color-btn-bg);color:var(--color-fg-default);border:1px solid var(--color-btn-border);border-radius:6px;cursor:pointer;font-size:13px;padding:6px 14px;font-family:var(--fontStack-sansSerif);">Close</button>
+      </div>
+    </div>
+    <!-- PDF settings bar -->
+    <div id="pdf-settings-bar" style="padding:10px 20px;border-bottom:1px solid var(--color-border-default);display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;font-size:12px;background:var(--color-canvas-subtle);">
+      <span style="color:var(--color-fg-muted);font-weight:700;text-transform:uppercase;letter-spacing:.5px;font-size:10px;padding-top:5px;flex-basis:100%;">⚙ PDF Settings</span>
+
+      <!-- Page size -->
+      <label style="display:flex;flex-direction:column;gap:3px;color:var(--color-fg-default);">
+        <span style="color:var(--color-fg-muted);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.3px;">Page Size</span>
+        <select id="pdf-page-size" onchange="rebuildPreview()" style="background:var(--color-btn-bg);border:1px solid var(--color-btn-border);border-radius:4px;color:var(--color-fg-default);font-size:12px;padding:4px 8px;min-width:90px;">
+          <option value="A4" selected>A4</option>
+          <option value="letter">US Letter</option>
+          <option value="legal">US Legal</option>
+          <option value="A3">A3</option>
+          <option value="A5">A5</option>
+          <option value="B5">B5</option>
+        </select>
+      </label>
+
+      <!-- Orientation -->
+      <label style="display:flex;flex-direction:column;gap:3px;color:var(--color-fg-default);">
+        <span style="color:var(--color-fg-muted);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.3px;">Orientation</span>
+        <select id="pdf-orientation" onchange="rebuildPreview()" style="background:var(--color-btn-bg);border:1px solid var(--color-btn-border);border-radius:4px;color:var(--color-fg-default);font-size:12px;padding:4px 8px;min-width:100px;">
+          <option value="portrait" selected>Portrait</option>
+          <option value="landscape">Landscape</option>
+        </select>
+      </label>
+
+      <!-- Font family -->
+      <label style="display:flex;flex-direction:column;gap:3px;color:var(--color-fg-default);">
+        <span style="color:var(--color-fg-muted);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.3px;">Body Font</span>
+        <select id="pdf-font-family" onchange="rebuildPreview()" style="background:var(--color-btn-bg);border:1px solid var(--color-btn-border);border-radius:4px;color:var(--color-fg-default);font-size:12px;padding:4px 8px;min-width:150px;">
+          <option value="georgia">Georgia (serif)</option>
+          <option value="palatino">Palatino (serif)</option>
+          <option value="times">Times New Roman</option>
+          <option value="crimson">Crimson Pro (Google)</option>
+          <option value="source-serif">Source Serif 4 (Google)</option>
+          <option value="lora" selected>Lora (Google)</option>
+          <option value="merriweather">Merriweather (Google)</option>
+          <option value="eb-garamond">EB Garamond (Google)</option>
+          <option value="playfair">Playfair Display (Google)</option>
+          <option value="nunito">Nunito Sans (Google)</option>
+          <option value="inter">Inter (Google)</option>
+          <option value="roboto">Roboto (Google)</option>
+          <option value="open-sans">Open Sans (Google)</option>
+          <option value="system">System UI (sans)</option>
+        </select>
+      </label>
+
+      <!-- Font size -->
+      <label style="display:flex;flex-direction:column;gap:3px;color:var(--color-fg-default);">
+        <span style="color:var(--color-fg-muted);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.3px;">Font Size</span>
+        <select id="pdf-font-size" onchange="rebuildPreview()" style="background:var(--color-btn-bg);border:1px solid var(--color-btn-border);border-radius:4px;color:var(--color-fg-default);font-size:12px;padding:4px 8px;min-width:80px;">
+          <option value="10">10pt</option>
+          <option value="11" selected>11pt</option>
+          <option value="12">12pt</option>
+          <option value="13">13pt</option>
+          <option value="14">14pt</option>
+          <option value="16">16pt</option>
+        </select>
+      </label>
+
+      <!-- Line height -->
+      <label style="display:flex;flex-direction:column;gap:3px;color:var(--color-fg-default);">
+        <span style="color:var(--color-fg-muted);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.3px;">Line Height</span>
+        <select id="pdf-line-height" onchange="rebuildPreview()" style="background:var(--color-btn-bg);border:1px solid var(--color-btn-border);border-radius:4px;color:var(--color-fg-default);font-size:12px;padding:4px 8px;min-width:80px;">
+          <option value="1.4">Tight 1.4</option>
+          <option value="1.6" selected>Normal 1.6</option>
+          <option value="1.8">Relaxed 1.8</option>
+          <option value="2.0">Double 2.0</option>
+        </select>
+      </label>
+
+      <!-- Margins -->
+      <label style="display:flex;flex-direction:column;gap:3px;color:var(--color-fg-default);">
+        <span style="color:var(--color-fg-muted);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.3px;">Margins</span>
+        <select id="pdf-margins" onchange="rebuildPreview()" style="background:var(--color-btn-bg);border:1px solid var(--color-btn-border);border-radius:4px;color:var(--color-fg-default);font-size:12px;padding:4px 8px;min-width:150px;">
+          <option value="xs">Minimal — 10mm all sides</option>
+          <option value="small">Compact — 14mm all sides</option>
+          <option value="narrow">Narrow — 12mm</option>
+          <option value="normal" selected>Normal — 22mm</option>
+          <option value="wide">Wide — 28mm</option>
+          <option value="book">Book — 25mm / 30mm</option>
+          <option value="oreilly">O'Reilly — 22mm / 28mm</option>
+        </select>
+      </label>
+
+      <!-- Theme/style -->
+      <label style="display:flex;flex-direction:column;gap:3px;color:var(--color-fg-default);">
+        <span style="color:var(--color-fg-muted);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.3px;">Book Style</span>
+        <select id="pdf-style" onchange="rebuildPreview()" style="background:var(--color-btn-bg);border:1px solid var(--color-btn-border);border-radius:4px;color:var(--color-fg-default);font-size:12px;padding:4px 8px;min-width:150px;">
+          <option value="oreilly" selected>O'Reilly</option>
+          <option value="nostarch">No Starch Press</option>
+          <option value="packt">Packt Pub</option>
+          <option value="mcgraw">McGraw-Hill</option>
+          <option value="springer">Springer</option>
+          <option value="minimal">Minimal Clean</option>
+        </select>
+      </label>
+
+      <!-- Paragraph spacing -->
+      <label style="display:flex;flex-direction:column;gap:3px;color:var(--color-fg-default);">
+        <span style="color:var(--color-fg-muted);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.3px;">Para Spacing</span>
+        <select id="pdf-para-spacing" onchange="rebuildPreview()" style="background:var(--color-btn-bg);border:1px solid var(--color-btn-border);border-radius:4px;color:var(--color-fg-default);font-size:12px;padding:4px 8px;min-width:130px;">
+          <option value="tight">Tight (0.5em)</option>
+          <option value="normal" selected>Normal (0.85em)</option>
+          <option value="relaxed">Relaxed (1.2em)</option>
+          <option value="double">Double (1.8em)</option>
+        </select>
+      </label>
+
+      <!-- Code font size -->
+      <label style="display:flex;flex-direction:column;gap:3px;color:var(--color-fg-default);">
+        <span style="color:var(--color-fg-muted);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.3px;">Code Size</span>
+        <select id="pdf-code-size" onchange="rebuildPreview()" style="background:var(--color-btn-bg);border:1px solid var(--color-btn-border);border-radius:4px;color:var(--color-fg-default);font-size:12px;padding:4px 8px;min-width:110px;">
+          <option value="75">Small (75%)</option>
+          <option value="82" selected>Normal (82%)</option>
+          <option value="90">Large (90%)</option>
+          <option value="100">Full (100%)</option>
+        </select>
+      </label>
+
+      <!-- Cover style -->
+      <label style="display:flex;flex-direction:column;gap:3px;color:var(--color-fg-default);">
+        <span style="color:var(--color-fg-muted);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.3px;">Cover Style</span>
+        <select id="pdf-cover-style" onchange="rebuildPreview()" style="background:var(--color-btn-bg);border:1px solid var(--color-btn-border);border-radius:4px;color:var(--color-fg-default);font-size:12px;padding:4px 8px;min-width:130px;">
+          <option value="classic" selected>Classic (left)</option>
+          <option value="centered">Centered</option>
+          <option value="bold">Bold block</option>
+          <option value="minimal">Minimal</option>
+        </select>
+      </label>
+
+      <!-- Text align -->
+      <label style="display:flex;flex-direction:column;gap:3px;color:var(--color-fg-default);">
+        <span style="color:var(--color-fg-muted);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.3px;">Text Align</span>
+        <select id="pdf-text-align" onchange="rebuildPreview()" style="background:var(--color-btn-bg);border:1px solid var(--color-btn-border);border-radius:4px;color:var(--color-fg-default);font-size:12px;padding:4px 8px;min-width:110px;">
+          <option value="justify" selected>Justified</option>
+          <option value="left">Left</option>
+        </select>
+      </label>
+
+      <!-- Toggles row -->
+      <div style="display:flex;gap:12px;flex-wrap:wrap;flex-basis:100%;padding-top:4px;border-top:1px solid var(--color-border-default);margin-top:4px;">
+        <label style="display:flex;align-items:center;gap:5px;color:var(--color-fg-default);cursor:pointer;font-size:11px;">
+          <input type="checkbox" id="pdf-cover" checked onchange="rebuildPreview()" style="accent-color:var(--color-accent-emphasis);">
+          Cover page
+        </label>
+        <label style="display:flex;align-items:center;gap:5px;color:var(--color-fg-default);cursor:pointer;font-size:11px;">
+          <input type="checkbox" id="pdf-toc" checked onchange="rebuildPreview()" style="accent-color:var(--color-accent-emphasis);">
+          Table of Contents
+        </label>
+        <label style="display:flex;align-items:center;gap:5px;color:var(--color-fg-default);cursor:pointer;font-size:11px;">
+          <input type="checkbox" id="pdf-colors" checked onchange="rebuildPreview()" style="accent-color:var(--color-accent-emphasis);">
+          Syntax colors
+        </label>
+        <label style="display:flex;align-items:center;gap:5px;color:var(--color-fg-default);cursor:pointer;font-size:11px;">
+          <input type="checkbox" id="pdf-dropcap" onchange="rebuildPreview()" style="accent-color:var(--color-accent-emphasis);">
+          Drop caps
+        </label>
+        <label style="display:flex;align-items:center;gap:5px;color:var(--color-fg-default);cursor:pointer;font-size:11px;">
+          <input type="checkbox" id="pdf-chapternum" checked onchange="rebuildPreview()" style="accent-color:var(--color-accent-emphasis);">
+          Chapter numbers
+        </label>
+        <label style="display:flex;align-items:center;gap:5px;color:var(--color-fg-default);cursor:pointer;font-size:11px;">
+          <input type="checkbox" id="pdf-sidebar-notes" onchange="rebuildPreview()" style="accent-color:var(--color-accent-emphasis);">
+          Wide margins (notes)
+        </label>
+      </div>
+    </div>
+    <!-- Preview iframe -->
+    <div style="padding:16px;background:#e8eaed;min-height:600px;overflow:auto;">
+      <iframe id="pdfPreviewFrame"
+        style="width:100%;min-height:560px;border:none;border-radius:4px;box-shadow:0 2px 12px rgba(0,0,0,0.25);background:#fff;display:block;"
+        title="PDF Preview">
+      </iframe>
+    </div>
+    <div style="padding:10px 20px;border-top:1px solid var(--color-border-default);font-size:11px;color:var(--color-fg-muted);">
+      💡 In the print dialog: set <strong>Destination → Save as PDF</strong>, <strong>Paper size</strong> to match your selection above, <strong>Margins → None</strong> (already set in CSS), enable <strong>Background graphics</strong> for syntax colors.
+    </div>
+  </div>
+</div>
+
+<!-- ─── Raw Editor Modal ───────────────────────────────────────────────────── -->
+<div id="rawEditorModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:1000;display:none;align-items:center;justify-content:center;">
+  <div style="background:var(--color-canvas-default);border:1px solid var(--color-border-default);border-radius:8px;width:90%;max-width:800px;max-height:85vh;display:flex;flex-direction:column;box-shadow:var(--color-shadow-medium);">
+    <div style="padding:16px 20px;border-bottom:1px solid var(--color-border-default);display:flex;align-items:center;gap:8px;">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="var(--color-fg-muted)"><path d="M3.75 1.5a.25.25 0 0 0-.25.25v11.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25V6H9.75A1.75 1.75 0 0 1 8 4.25V1.5Zm5.75.56v2.19c0 .138.112.25.25.25h2.19Zm-6-2.06A1.75 1.75 0 0 0 2 1.75v11.5c0 .966.784 1.75 1.75 1.75h8.5A1.75 1.75 0 0 0 14 13.25V5.372a1.75 1.75 0 0 0-.513-1.237L10.13 1.013A1.75 1.75 0 0 0 8.887.5Z"/></svg>
+      <strong style="font-size:14px;color:var(--color-fg-default)">Edit Markdown</strong>
+      <button onclick="closeRawEditor()" style="margin-left:auto;background:none;border:none;cursor:pointer;color:var(--color-fg-muted);font-size:18px;padding:0;line-height:1;">×</button>
+    </div>
+    <textarea id="rawEditor" style="flex:1;min-height:400px;padding:16px;font-family:var(--fontStack-monospace);font-size:13px;background:var(--color-canvas-subtle);color:var(--color-fg-default);border:none;outline:none;resize:vertical;line-height:1.6;"></textarea>
+    <div style="padding:12px 20px;border-top:1px solid var(--color-border-default);display:flex;gap:8px;justify-content:flex-end;">
+      <button onclick="closeRawEditor()" class="gh-file-header-action" style="font-size:14px;padding:6px 16px;">Cancel</button>
+      <button onclick="applyRawEditor()" style="background:var(--color-accent-emphasis);color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:14px;padding:6px 16px;font-family:var(--fontStack-sansSerif);font-weight:var(--base-text-weight-medium);">Update Preview</button>
+    </div>
+  </div>
+</div>
+
+<!-- ─── Raw Markdown Content ──────────────────────────────────────────────── -->
+<script id="markdown-source" type="text/markdown">
+# SQL Cheat Sheet
+
+This comprehensive cheat sheet documents commonly used SQL elements, from basic syntax to advanced concepts. Whether you're a beginner learning SQL or an experienced developer needing a quick reference, this guide has you covered.
+
+---
+
+## Table of Contents
+
+1. [What is SQL?](#what-is-sql)
+2. [SQL vs MySQL](#sql-vs-mysql)
+3. [Installing MySQL](#installing-mysql)
+4. [Using MySQL](#using-mysql)
+5. [SQL Keywords Reference](#sql-keywords)
+6. [Comments](#comments)
+7. [MySQL Data Types](#mysql-data-types)
+8. [Operators](#operators)
+9. [Functions](#functions)
+10. [Wildcard Characters](#wildcard-characters)
+11. [Keys](#keys)
+12. [Indexes](#indexes)
+13. [Joins](#joins)
+14. [Views](#views)
+
+---
+
+## What is SQL?
+
+**SQL (Structured Query Language)** is the standard language for storing, manipulating, and retrieving data in relational databases. It powers the data behind most websites and applications you use daily.
+
+### How a Relational Database Works
+
+A relational database organizes data into tables that can be linked through relationships. Here's a visual representation of how tables interact:
+
+```mermaid
+erDiagram
+    USERS ||--o{ ORDERS : places
+    PRODUCTS ||--o{ ORDERS : contains
+    
+    USERS {
+        int id PK
+        string first_name
+        string last_name
+        string email
+        string address
+    }
+    
+    PRODUCTS {
+        int id PK
+        string name
+        float price
+        int stock_count
+    }
+    
+    ORDERS {
+        int id PK
+        int user_id FK
+        int product_id FK
+        int quantity
+        date order_date
+    }
+```
+
+### Basic SQL Operations Flow
+
+```mermaid
+flowchart LR
+    A[Database] --> B[Table]
+    B --> C{SQL Query}
+    C -->|SELECT| D[Retrieve Data]
+    C -->|INSERT| E[Add Data]
+    C -->|UPDATE| F[Modify Data]
+    C -->|DELETE| G[Remove Data]
+    D --> H[Results Set]
+```
+
+### Example Queries
+
+**Selecting all data from a table:**
+```sql
+SELECT * FROM users;
+```
+This query retrieves every column and row from the `users` table, returning a results set like this:
+
+| id | first_name | last_name | email | address |
+|----|------------|-----------|-------|---------|
+| 1 | John | Doe | john@email.com | 123 Main St |
+| 2 | Jane | Smith | jane@email.com | 456 Oak Ave |
+
+**Selecting specific columns:**
+```sql
+SELECT first_name, last_name FROM users;
+```
+
+**Filtering with conditions:**
+```sql
+SELECT * FROM products 
+WHERE stock_count <= 10 
+ORDER BY stock_count ASC;
+```
+This returns all products with low stock (10 or fewer), sorted from lowest to highest.
+
+**Inserting new data:**
+```sql
+INSERT INTO users (first_name, last_name, address, email)
+VALUES ('Tester', 'Jester', '123 Fake Street, Sheffield, United Kingdom', 'test@example.com');
+```
+
+---
+
+## SQL vs MySQL
+
+Understanding the distinction between SQL and MySQL is crucial:
+
+| SQL | MySQL |
+|-----|-------|
+| **Language** - defines the syntax for querying databases | **Database System** - software that implements SQL |
+| A standard used across database systems | One of many database management systems |
+| Cannot be "installed" - it's a language specification | Can be installed on servers and local machines |
+
+### Popular SQL Database Systems
+
+```mermaid
+mindmap
+  root((SQL Databases))
+    Relational
+      MySQL
+      PostgreSQL
+      Oracle Database
+      Microsoft SQL Server
+    Embedded
+      SQLite
+    Cloud-Based
+      Amazon RDS
+      Google Cloud SQL
+      Azure SQL Database
+```
+
+---
+
+## Installing MySQL
+
+### Windows Installation
+
+The recommended method is using the official MySQL installer from the MySQL website. This provides a guided setup wizard that handles all configurations.
+
+### macOS Installation
+
+**Using Native Packages:**
+Download the official MySQL installer for macOS from the MySQL website.
+
+**Using Homebrew (Recommended for developers):**
+
+For the latest version:
+```bash
+brew install mysql
+```
+
+For MySQL 5.7 (still widely used in production):
+```bash
+brew install mysql@5.7
+```
+
+---
+
+## Using MySQL
+
+Once MySQL is installed, use a database management application to interact with your databases efficiently.
+
+### Recommended Management Tools
+
+| Tool | Platform | Best For |
+|------|----------|----------|
+| **MySQL Workbench** | Windows/Mac/Linux | Official Oracle tool, comprehensive features |
+| **HeidiSQL** | Windows | Lightweight, free, open-source |
+| **Sequel Pro** | macOS | Clean interface, macOS native |
+| **phpMyAdmin** | Web-based | Server management via browser |
+| **DBeaver** | Cross-platform | Multi-database support |
+
+### Practice with Sample Databases
+
+MySQL provides free sample databases for learning:
+
+**Example Query - Countries with Queen Elizabeth II as Head of State:**
+```sql
+SELECT name, continent, population 
+FROM country 
+WHERE head_of_state = 'Elisabeth II';
+```
+
+**Example Query - Large European Countries:**
+```sql
+SELECT country.name, city.name AS capital, city.population 
+FROM country 
+JOIN city ON country.capital = city.id 
+WHERE country.continent = 'Europe' 
+AND country.population > 50000000;
+```
+
+---
+
+## SQL Keywords Reference
+
+A comprehensive collection of SQL keywords with descriptions and practical examples.
+
+### Data Definition Language (DDL)
+
+| Keyword | Description | Example |
+|---------|-------------|---------|
+| **CREATE TABLE** | Creates a new table in the database | `CREATE TABLE users (id int, name varchar(255));` |
+| **ALTER TABLE** | Modifies an existing table structure | `ALTER TABLE users ADD email varchar(255);` |
+| **DROP TABLE** | Removes a table completely | `DROP TABLE users;` |
+| **TRUNCATE TABLE** | Removes all data but keeps table structure | `TRUNCATE TABLE sessions;` |
+| **CREATE DATABASE** | Creates a new database | `CREATE DATABASE websitesetup;` |
+| **DROP DATABASE** | Removes a database entirely | `DROP DATABASE websitesetup;` |
+
+#### Examples:
+
+**Adding a column:**
+```sql
+ALTER TABLE users ADD email_address varchar(255);
+```
+
+**Adding a constraint:**
+```sql
+ALTER TABLE users ADD CONSTRAINT user PRIMARY KEY (id, surname);
+```
+
+**Adding and removing columns:**
+```sql
+-- Add a column
+ALTER TABLE deals ADD approved boolean;
+
+-- Remove a column
+ALTER TABLE deals DROP COLUMN approved;
+```
+
+**Changing column data type:**
+```sql
+ALTER TABLE users ALTER COLUMN incept_date datetime;
+```
+
+### Data Manipulation Language (DML)
+
+| Keyword | Description | Example |
+|---------|-------------|---------|
+| **SELECT** | Retrieves data from tables | `SELECT * FROM users;` |
+| **INSERT INTO** | Adds new records | `INSERT INTO users VALUES (...);` |
+| **UPDATE** | Modifies existing records | `UPDATE users SET name = 'John' WHERE id = 1;` |
+| **DELETE** | Removes records | `DELETE FROM users WHERE id = 1;` |
+
+#### Examples:
+
+**Select with column filtering:**
+```sql
+SELECT first_name, surname FROM users;
+```
+
+**Insert with specific columns:**
+```sql
+INSERT INTO cars (make, model, mileage, year)
+VALUES ('Audi', 'A3', 30000, 2016);
+```
+
+**Update specific records:**
+```sql
+UPDATE orders 
+SET value = 19.49, quantity = 2 
+WHERE id = 642;
+```
+
+**Update multiple columns:**
+```sql
+UPDATE cars 
+SET mileage = 23500, serviceDue = 0 
+WHERE id = 45;
+```
+
+**Delete specific records:**
+```sql
+DELETE FROM users WHERE user_id = 674;
+```
+
+### Query Clauses and Conditions
+
+| Keyword | Description | Example |
+|---------|-------------|---------|
+| **WHERE** | Filters records based on conditions | `WHERE quantity > 1` |
+| **ORDER BY** | Sorts results (ASC/DESC) | `ORDER BY name DESC` |
+| **GROUP BY** | Groups rows for aggregation | `GROUP BY department` |
+| **HAVING** | Filters grouped results | `HAVING COUNT(*) > 5` |
+| **LIMIT/TOP** | Restricts number of results | `LIMIT 10` or `TOP 10` |
+
+#### Examples:
+
+**WHERE clause:**
+```sql
+SELECT * FROM orders WHERE quantity > 1;
+```
+
+**Multiple conditions with AND:**
+```sql
+SELECT * FROM events 
+WHERE host_country = 'United Kingdom' 
+AND host_city = 'London';
+```
+
+**OR condition:**
+```sql
+SELECT * FROM users 
+WHERE city = 'Sheffield' OR city = 'Manchester';
+```
+
+**IN shorthand (replaces multiple OR):**
+```sql
+-- Instead of: WHERE country = 'USA' OR country = 'UK' OR country = 'Australia'
+SELECT * FROM users 
+WHERE country IN ('USA', 'United Kingdom', 'Australia');
+```
+
+**Sorting results:**
+```sql
+-- Ascending (A-Z, 1-10)
+SELECT * FROM countries ORDER BY name ASC;
+
+-- Descending (Z-A, 10-1)
+SELECT * FROM products ORDER BY price DESC;
+```
+
+**Limiting results:**
+```sql
+-- Top N records
+SELECT TOP 5 * FROM users;
+
+-- With row number
+SELECT * FROM countries WHERE ROWNUM <= 10;
+```
+
+### Advanced Query Keywords
+
+| Keyword | Description | Example |
+|---------|-------------|---------|
+| **BETWEEN** | Selects values in a range | `WHERE price BETWEEN 10 AND 20` |
+| **LIKE** | Pattern matching | `WHERE name LIKE 'J%'` |
+| **IN** | Matches any value in a list | `WHERE country IN ('UK', 'US')` |
+| **EXISTS** | Tests for record existence | `WHERE EXISTS (subquery)` |
+| **ANY/ALL** | Compares with subquery values | `WHERE value > ANY (subquery)` |
+| **CASE** | Conditional logic in queries | `CASE WHEN ... THEN ... END` |
+| **DISTINCT** | Removes duplicate values | `SELECT DISTINCT country FROM users` |
+| **UNION** | Combines result sets | `SELECT ... UNION SELECT ...` |
+
+#### Examples:
+
+**BETWEEN:**
+```sql
+-- Within range
+SELECT * FROM stock WHERE quantity BETWEEN 100 AND 150;
+
+-- Outside range
+SELECT * FROM stock WHERE quantity NOT BETWEEN 100 AND 150;
+```
+
+**LIKE pattern matching:**
+```sql
+-- Ends with 'son'
+SELECT * FROM users WHERE first_name LIKE '%son';
+
+-- Contains 'son'
+SELECT * FROM users WHERE first_name LIKE '%son%';
+```
+
+**ANY - compares against subquery:**
+```sql
+SELECT name FROM products 
+WHERE productId = ANY (
+  SELECT productId FROM orders WHERE quantity > 5
+);
+```
+
+**ALL - must satisfy all subquery values:**
+```sql
+SELECT first_name, surname, tasks_no 
+FROM users 
+WHERE tasks_no > ALL (
+  SELECT tasks FROM user WHERE department_id = 2
+);
+```
+
+**CASE for conditional output:**
+```sql
+SELECT first_name, surname, subscriptions,
+  CASE 
+    WHEN subscriptions > 10 THEN 'Very active'
+    WHEN subscriptions BETWEEN 3 AND 10 THEN 'Active'
+    ELSE 'Inactive'
+  END AS activity_levels
+FROM users;
+```
+
+**UNION - combining results without duplicates:**
+```sql
+SELECT city FROM events
+UNION
+SELECT city FROM subscribers;
+```
+
+**UNION ALL - combining results with duplicates:**
+```sql
+SELECT city FROM events
+UNION ALL
+SELECT city FROM subscribers;
+```
+
+### Constraint Keywords
+
+| Keyword | Description | Example |
+|---------|-------------|---------|
+| **PRIMARY KEY** | Unique identifier for records | `PRIMARY KEY (id)` |
+| **FOREIGN KEY** | Links tables together | `FOREIGN KEY (user_id) REFERENCES users(id)` |
+| **UNIQUE** | Ensures unique values | `UNIQUE (email)` |
+| **CHECK** | Validates data conditions | `CHECK (age >= 18)` |
+| **DEFAULT** | Sets default column value | `DEFAULT 'Unknown'` |
+| **NOT NULL** | Prevents empty values | `name varchar(255) NOT NULL` |
+
+#### Examples:
+
+**CHECK constraint during table creation:**
+```sql
+CREATE TABLE users (
+  first_name varchar(255),
+  age int,
+  CHECK (age >= 18)
+);
+```
+
+**Adding CHECK to existing table:**
+```sql
+ALTER TABLE users ADD CHECK (age >= 18);
+```
+
+**UNIQUE constraint:**
+```sql
+-- During creation
+CREATE TABLE users (
+  id int NOT NULL,
+  name varchar(255) NOT NULL,
+  UNIQUE (id)
+);
+
+-- Adding later
+ALTER TABLE users ADD UNIQUE (id);
+```
+
+**DEFAULT values:**
+```sql
+-- During creation
+CREATE TABLE products (
+  id int,
+  name varchar(255) DEFAULT 'Placeholder Name',
+  available_from date DEFAULT GETDATE()
+);
+
+-- Modifying existing table
+ALTER TABLE products 
+ALTER name SET DEFAULT 'Placeholder Name';
+```
+
+**Removing defaults:**
+```sql
+ALTER TABLE products ALTER COLUMN name DROP DEFAULT;
+```
+
+### NULL Handling
+
+| Keyword | Description | Example |
+|---------|-------------|---------|
+| **IS NULL** | Tests for NULL values | `WHERE phone IS NULL` |
+| **IS NOT NULL** | Tests for non-NULL values | `WHERE phone IS NOT NULL` |
+
+```sql
+-- Find users without contact numbers
+SELECT * FROM users WHERE contact_number IS NULL;
+
+-- Find users with contact numbers
+SELECT * FROM users WHERE contact_number IS NOT NULL;
+```
+
+---
+
+## Comments
+
+Comments explain SQL code or temporarily prevent execution. SQL supports two comment styles.
+
+### Comment Types Overview
+
+```mermaid
+graph LR
+    A[SQL Comments] --> B[Single Line]
+    A --> C[Multi Line]
+    B --> D["-- Comment text"]
+    C --> E["/* Comment text */"]
+```
+
+### Single-Line Comments
+
+Start with `--`. Everything after these characters on the same line is ignored.
+
+```sql
+-- Retrieve all user records
+SELECT * FROM users;
+
+SELECT first_name, last_name FROM users; -- Only get names
+```
+
+### Multi-Line Comments
+
+Start with `/*` and end with `*/`. Can span multiple lines.
+
+```sql
+/*
+  This query retrieves all users
+  who have placed orders in the
+  last 30 days
+*/
+SELECT * FROM users 
+WHERE last_order_date > '2024-01-01';
+
+/*
+  Temporarily disabled query
+  SELECT * FROM tasks;
+*/
+```
+
+---
+
+## MySQL Data Types
+
+When creating tables, each column requires a data type specification. This determines what kind of data can be stored and how it's handled.
+
+### Data Type Categories
+
+```mermaid
+graph TB
+    A[MySQL Data Types] --> B[String Types]
+    A --> C[Numeric Types]
+    A --> D[Date/Time Types]
+    B --> B1[CHAR/VARCHAR]
+    B --> B2[TEXT variants]
+    B --> B3[BLOB variants]
+    B --> B4[ENUM/SET]
+    C --> C1[Integer Types]
+    C --> C2[Decimal Types]
+    C --> C3[Bit Type]
+    D --> D1[DATE/TIME]
+    D --> D2[DATETIME]
+    D --> D3[TIMESTAMP]
+```
+
+### String Data Types
+
+| Data Type | Description | Max Size | Example |
+|-----------|-------------|----------|---------|
+| **CHAR(size)** | Fixed-length string | 255 chars | `CHAR(10)` - always 10 chars |
+| **VARCHAR(size)** | Variable-length string | 65,535 chars | `VARCHAR(255)` - up to 255 chars |
+| **TEXT(size)** | Long text strings | 65,535 bytes | `TEXT` - articles, descriptions |
+| **TINYTEXT** | Very small text | 255 chars | Short notes |
+| **MEDIUMTEXT** | Medium text | 16,777,215 chars | Books, large documents |
+| **LONGTEXT** | Very large text | 4,294,967,295 chars | Full books, logs |
+| **BLOB(size)** | Binary large objects | 65,535 bytes | Images, files (small) |
+| **MEDIUMBLOB** | Medium binary | 16,777,215 bytes | Larger files |
+| **LONGBLOB** | Very large binary | 4,294,967,295 bytes | Very large files |
+| **ENUM(a,b,c...)** | Single value from list | 65,535 values | `ENUM('small','medium','large')` |
+| **SET(a,b,c...)** | Multiple values from list | 64 values | `SET('red','green','blue')` |
+| **BINARY(size)** | Fixed binary string | 255 bytes | Binary data |
+| **VARBINARY(size)** | Variable binary | 65,535 bytes | Variable binary data |
+
+#### String Type Examples:
+
+```sql
+-- CHAR vs VARCHAR
+CREATE TABLE users (
+  country_code CHAR(2),      -- Always 2 characters (US, UK, IN)
+  full_name VARCHAR(100)      -- Variable length, up to 100
+);
+
+-- ENUM example (like radio buttons - single choice)
+CREATE TABLE tshirts (
+  color ENUM('red', 'green', 'blue', 'yellow', 'purple')
+);
+
+-- SET example (like checkboxes - multiple choices)
+CREATE TABLE user_permissions (
+  permissions SET('read', 'write', 'delete', 'admin')
+);
+```
+
+### Numeric Data Types
+
+| Data Type | Range (Signed) | Range (Unsigned) | Example |
+|-----------|---------------|------------------|---------|
+| **TINYINT** | -128 to 127 | 0 to 255 | Age (0-255) |
+| **SMALLINT** | -32,768 to 32,767 | 0 to 65,535 | Year, count |
+| **MEDIUMINT** | -8,388,608 to 8,388,607 | 0 to 16,777,215 | Medium counts |
+| **INT/INTEGER** | -2.14B to 2.14B | 0 to 4.29B | IDs, quantities |
+| **BIGINT** | -9.22 quintillion to 9.22 quintillion | 0 to 18.44 quintillion | Very large numbers |
+| **FLOAT(p)** | Variable precision | Variable precision | Scientific data |
+| **DOUBLE** | Higher precision | Higher precision | Financial calculations |
+| **DECIMAL(size,d)** | Exact fixed point | Exact fixed point | Money (DECIMAL(10,2)) |
+| **BIT(size)** | Bit value (1-64 bits) | N/A | Boolean, flags |
+| **BOOL/BOOLEAN** | 0 (false) or 1 (true) | N/A | Yes/No flags |
+
+#### Numeric Type Examples:
+
+```sql
+-- Integer types
+CREATE TABLE products (
+  id INT AUTO_INCREMENT,
+  quantity SMALLINT,
+  views BIGINT
+);
+
+-- Decimal for precise calculations
+CREATE TABLE orders (
+  id INT,
+  amount DECIMAL(10,2),    -- 10 digits total, 2 after decimal
+  tax_rate DECIMAL(4,2)     -- 4 digits total, 2 after decimal (99.99%)
+);
+
+-- Boolean
+CREATE TABLE users (
+  is_active BOOLEAN,        -- Stored as TINYINT(1)
+  is_verified BOOL          -- Same as BOOLEAN
+);
+```
+
+### Date and Time Data Types
+
+| Data Type | Format | Range | Example |
+|-----------|--------|-------|---------|
+| **DATE** | YYYY-MM-DD | 1000-01-01 to 9999-12-31 | `'2024-03-15'` |
+| **DATETIME** | YYYY-MM-DD HH:MM:SS | 1000-01-01 to 9999-12-31 | `'2024-03-15 14:30:00'` |
+| **TIMESTAMP** | Unix timestamp | 1970-01-01 to 2038-01-19 | Auto-updated |
+| **TIME** | HH:MM:SS | -838:59:59 to 838:59:59 | `'14:30:00'` |
+| **YEAR** | YYYY | 1901 to 2155 | `2024` |
+
+#### Date/Time Type Examples:
+
+```sql
+-- Creating tables with date types
+CREATE TABLE events (
+  event_date DATE,
+  event_datetime DATETIME,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  event_time TIME,
+  event_year YEAR
+);
+
+-- Auto-updating timestamp
+CREATE TABLE logs (
+  id INT,
+  message TEXT,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+```
+
+---
+
+## Operators
+
+SQL operators perform operations on data values.
+
+### Operator Categories
+
+```mermaid
+graph TB
+    A[SQL Operators] --> B[Arithmetic]
+    A --> C[Comparison]
+    A --> D[Logical]
+    A --> E[Bitwise]
+    A --> F[Compound]
+    
+    B --> B1["+ - * / %"]
+    C --> C1["= > < >= <= <>"]
+    D --> D1["AND OR NOT BETWEEN IN LIKE"]
+    E --> E1["& | ^"]
+    F --> F1["+= -= *= /="]
+```
+
+### Arithmetic Operators
+
+Perform mathematical calculations.
+
+```sql
+-- Basic arithmetic
+SELECT price + tax AS total_price FROM products;
+SELECT salary - deductions AS net_pay FROM employees;
+SELECT quantity * price AS line_total FROM orders;
+SELECT total_amount / quantity AS unit_price FROM orders;
+SELECT number % 2 AS is_even FROM numbers;  -- 0 = even, 1 = odd
+```
+
+| Operator | Description | Example |
+|----------|-------------|---------|
+| **+** | Addition | `SELECT 10 + 5;` → 15 |
+| **-** | Subtraction | `SELECT 10 - 5;` → 5 |
+| ***** | Multiplication | `SELECT 10 * 5;` → 50 |
+| **/** | Division | `SELECT 10 / 5;` → 2 |
+| **%** | Modulo (remainder) | `SELECT 10 % 3;` → 1 |
+
+### Comparison Operators
+
+Compare values and return TRUE, FALSE, or NULL.
+
+```sql
+-- Comparison examples
+SELECT * FROM products WHERE price = 100;
+SELECT * FROM products WHERE price > 50;
+SELECT * FROM products WHERE quantity < 10;
+SELECT * FROM users WHERE age >= 18;
+SELECT * FROM orders WHERE amount <= 1000;
+SELECT * FROM users WHERE email <> 'spam@example.com';
+```
+
+| Operator | Description | Example |
+|----------|-------------|---------|
+| **=** | Equal to | `WHERE id = 5` |
+| **>** | Greater than | `WHERE age > 21` |
+| **<** | Less than | `WHERE price < 100` |
+| **>=** | Greater or equal | `WHERE quantity >= 10` |
+| **<=** | Less or equal | `WHERE rating <= 5` |
+| **<>** | Not equal to | `WHERE status <> 'cancelled'` |
+
+### Bitwise Operators
+
+Perform operations on bit patterns.
+
+```sql
+-- Bitwise operations
+SELECT 5 & 3;   -- 1 (0101 & 0011 = 0001)
+SELECT 5 | 3;   -- 7 (0101 | 0011 = 0111)
+SELECT 5 ^ 3;   -- 6 (0101 ^ 0011 = 0110)
+```
+
+| Operator | Description | Example |
+|----------|-------------|---------|
+| **&** | Bitwise AND | `SELECT 5 & 3;` → 1 |
+| **\|** | Bitwise OR | `SELECT 5 \| 3;` → 7 |
+| **^** | Bitwise XOR | `SELECT 5 ^ 3;` → 6 |
+
+### Compound Operators
+
+Shorthand for performing an operation and assignment.
+
+```sql
+-- Compound operations (used in UPDATE)
+UPDATE orders SET quantity += 1 WHERE id = 100;    -- Increment
+UPDATE products SET price -= 5 WHERE category = 'sale';
+UPDATE line_items SET total *= 1.1;                -- Add 10%
+UPDATE totals SET average /= 2;
+```
+
+| Operator | Description |
+|----------|-------------|
+| **+=** | Add and assign |
+| **-=** | Subtract and assign |
+| ***=** | Multiply and assign |
+| **/=** | Divide and assign |
+| **%=** | Modulo and assign |
+
+---
+
+## Functions
+
+SQL functions perform operations on data and return results.
+
+### Function Categories
+
+```mermaid
+graph TB
+    A[SQL Functions] --> B[String Functions]
+    A --> C[Numeric Functions]
+    A --> D[Date Functions]
+    A --> E[Aggregate Functions]
+    A --> F[Misc Functions]
+    
+    B --> B1["CONCAT, SUBSTRING, LENGTH..."]
+    C --> C1["ABS, ROUND, CEIL, FLOOR..."]
+    D --> D1["NOW, DATEDIFF, DATE_FORMAT..."]
+    E --> E1["COUNT, SUM, AVG, MAX, MIN..."]
+    F --> F1["IF, COALESCE, CAST..."]
+```
+
+### String Functions
+
+Manipulate and analyze text data.
+
+| Function | Description | Example |
+|----------|-------------|---------|
+| **CONCAT(s1,s2,...)** | Joins strings together | `CONCAT('Hello',' World')` → 'Hello World' |
+| **UPPER(s)** | Converts to uppercase | `UPPER('hello')` → 'HELLO' |
+| **LOWER(s)** | Converts to lowercase | `LOWER('HELLO')` → 'hello' |
+| **LENGTH(s)** | Returns string length in bytes | `LENGTH('hello')` → 5 |
+| **SUBSTRING(s,start,len)** | Extracts part of string | `SUBSTRING('hello',1,2)` → 'he' |
+| **TRIM(s)** | Removes leading/trailing spaces | `TRIM(' hello ')` → 'hello' |
+| **REPLACE(s,old,new)** | Replaces substring | `REPLACE('hello','l','L')` → 'heLLo' |
+| **LEFT(s,n)** | Returns n chars from left | `LEFT('hello',2)` → 'he' |
+| **RIGHT(s,n)** | Returns n chars from right | `RIGHT('hello',2)` → 'lo' |
+| **REVERSE(s)** | Reverses string | `REVERSE('hello')` → 'olleh' |
+
+#### String Function Examples:
+
+```sql
+-- Concatenation
+SELECT CONCAT(first_name, ' ', last_name) AS full_name FROM users;
+
+-- Pattern search position
+SELECT INSTR('hello world', 'world');  -- Returns 7
+
+-- Case conversion
+SELECT UPPER(first_name), LOWER(last_name) FROM users;
+
+-- Padding
+SELECT LPAD('123', 5, '0');   -- '00123'
+SELECT RPAD('123', 5, '0');   -- '12300'
+
+-- Space removal
+SELECT LTRIM('   hello');     -- 'hello' (left spaces removed)
+SELECT RTRIM('hello   ');     -- 'hello' (right spaces removed)
+SELECT TRIM('  hello  ');     -- 'hello' (both sides)
+
+-- Substring extraction
+SELECT SUBSTRING('Hello World', 7, 5);  -- 'World'
+```
+
+### Numeric Functions
+
+Perform mathematical operations.
+
+| Function | Description | Example |
+|----------|-------------|---------|
+| **ABS(n)** | Absolute value | `ABS(-5)` → 5 |
+| **ROUND(n,d)** | Round to d decimals | `ROUND(3.14159,2)` → 3.14 |
+| **CEIL(n)** | Round up to integer | `CEIL(3.1)` → 4 |
+| **FLOOR(n)** | Round down to integer | `FLOOR(3.9)` → 3 |
+| **MOD(n,m)** | Remainder of n/m | `MOD(10,3)` → 1 |
+| **POWER(n,m)** | n raised to power m | `POWER(2,3)` → 8 |
+| **SQRT(n)** | Square root | `SQRT(16)` → 4 |
+| **RAND()** | Random number 0-1 | `RAND()` → 0.1234... |
+| **PI()** | Returns π | `PI()` → 3.141592... |
+
+#### Numeric Function Examples:
+
+```sql
+-- Rounding
+SELECT ROUND(price, 2) FROM products;
+SELECT CEIL(4.2);        -- 5
+SELECT FLOOR(4.8);       -- 4
+
+-- Power and root
+SELECT POWER(2, 10);     -- 1024
+SELECT SQRT(144);        -- 12
+
+-- Random
+SELECT RAND();           -- Random between 0 and 1
+SELECT FLOOR(RAND() * 100);  -- Random integer 0-99
+
+-- Math constants
+SELECT PI();             -- 3.14159265358979
+```
+
+### Aggregate Functions
+
+Perform calculations on sets of rows.
+
+| Function | Description | Example |
+|----------|-------------|---------|
+| **COUNT(*)** | Counts rows | `COUNT(*)` → total records |
+| **SUM(col)** | Sums values | `SUM(amount)` → total |
+| **AVG(col)** | Averages values | `AVG(price)` → average |
+| **MAX(col)** | Highest value | `MAX(salary)` → highest |
+| **MIN(col)** | Lowest value | `MIN(price)` → lowest |
+
+#### Aggregate Function Examples:
+
+```sql
+-- Count records
+SELECT COUNT(*) AS total_users FROM users;
+SELECT COUNT(DISTINCT country) FROM users;
+
+-- Sum and average
+SELECT SUM(amount) AS total_revenue FROM orders;
+SELECT AVG(rating) AS avg_rating FROM reviews;
+
+-- Min and max
+SELECT MIN(price) AS cheapest, MAX(price) AS most_expensive 
+FROM products;
+
+-- Grouping aggregates
+SELECT category, COUNT(*) AS count, AVG(price) AS avg_price
+FROM products
+GROUP BY category;
+```
+
+### Date and Time Functions
+
+| Function | Description | Example |
+|----------|-------------|---------|
+| **NOW()** | Current date and time | `NOW()` → '2024-03-15 14:30:00' |
+| **CURDATE()** | Current date | `CURDATE()` → '2024-03-15' |
+| **CURTIME()** | Current time | `CURTIME()` → '14:30:00' |
+| **DATE(datetime)** | Extracts date part | `DATE('2024-03-15 14:30:00')` → '2024-03-15' |
+| **YEAR(date)** | Extracts year | `YEAR('2024-03-15')` → 2024 |
+| **MONTH(date)** | Extracts month | `MONTH('2024-03-15')` → 3 |
+| **DAY(date)** | Extracts day | `DAY('2024-03-15')` → 15 |
+| **DATEDIFF(d1,d2)** | Days between dates | `DATEDIFF('2024-03-15','2024-03-01')` → 14 |
+| **DATE_ADD(d, INTERVAL)** | Add to date | `DATE_ADD('2024-03-15', INTERVAL 7 DAY)` |
+
+#### Date Function Examples:
+
+```sql
+-- Current date/time
+SELECT NOW();              -- 2024-03-15 14:30:00
+SELECT CURDATE();          -- 2024-03-15
+SELECT CURTIME();          -- 14:30:00
+
+-- Extract parts
+SELECT YEAR(order_date) FROM orders;
+SELECT MONTHNAME(order_date) FROM orders;  -- 'March'
+
+-- Date arithmetic
+SELECT DATEDIFF('2024-12-31', '2024-01-01');  -- 365
+
+-- Add/subtract intervals
+SELECT DATE_ADD('2024-03-15', INTERVAL 30 DAY);
+SELECT DATE_SUB('2024-03-15', INTERVAL 1 MONTH);
+
+-- Format dates
+SELECT DATE_FORMAT('2024-03-15', '%M %d, %Y');  -- 'March 15, 2024'
+```
+
+### Miscellaneous Functions
+
+| Function | Description | Example |
+|----------|-------------|---------|
+| **IF(cond,val1,val2)** | Conditional value | `IF(age>=18,'Adult','Minor')` |
+| **COALESCE(val1,val2,...)** | First non-null value | `COALESCE(phone,'N/A')` |
+| **CAST(val AS type)** | Convert data type | `CAST('123' AS UNSIGNED)` |
+| **DATABASE()** | Current database name | `DATABASE()` → 'mydb' |
+| **VERSION()** | MySQL version | `VERSION()` → '8.0.36' |
+
+#### Miscellaneous Function Examples:
+
+```sql
+-- IF function
+SELECT IF(price > 100, 'Expensive', 'Affordable') FROM products;
+
+-- Handle NULL values
+SELECT COALESCE(phone, email, 'No contact') FROM users;
+
+-- Type conversion
+SELECT CAST('2024-03-15' AS DATE);
+SELECT CONVERT('123', SIGNED INTEGER);
+
+-- System information
+SELECT DATABASE();
+SELECT VERSION();
+SELECT CURRENT_USER();
+```
+
+---
+
+## Wildcard Characters
+
+Wildcards enable powerful pattern matching with the LIKE operator.
+
+### Wildcard Pattern Matching Flow
+
+```mermaid
+flowchart LR
+    A[Search String] --> B{Wildcard Pattern}
+    B -->|%| C[Matches any sequence<br/>of characters]
+    B -->|_| D[Matches exactly<br/>one character]
+    B -->|Charlist| E[Matches any character<br/>in the brackets]
+    B -->|Not Charlist| F[Matches any character<br/>NOT in brackets]
+```
+
+### Wildcard Characters
+
+| Wildcard | Description | Example Pattern | Matches |
+|----------|-------------|-----------------|---------|
+| **%** | Zero or more characters | `'a%'` | Starts with 'a' |
+| **_ (underscore)** | Exactly one character | `'_at'` | 'cat', 'hat', 'bat' |
+| **[chars]** | Any single char in list | `'[abc]%'` | Starts with a, b, or c |
+| **[!chars]** | Any single char NOT in list | `'[!abc]%'` | Doesn't start with a, b, or c |
+| **[a-z]** | Any char in range | `'[a-z]%'` | Starts with lowercase letter |
+
+#### Wildcard Examples:
+
+**Using % (percent):**
+```sql
+-- Names ending with 'son'
+SELECT * FROM users WHERE surname LIKE '%son';
+-- Matches: Johnson, Richardson, Wilson
+
+-- Names containing 'che'
+SELECT * FROM users WHERE city LIKE '%che%';
+-- Matches: Manchester, Rochester, Chelmsford
+```
+
+**Using _ (underscore):**
+```sql
+-- Cities with exactly 3 chars followed by 'chester'
+SELECT * FROM users WHERE city LIKE '___chester';
+-- Matches: Manchester, Winchester
+-- Doesn't match: Rochester (only 2 chars before 'chester')
+```
+
+**Using [charlist]:**
+```sql
+-- Names starting with J, H, or M
+SELECT * FROM users WHERE first_name LIKE '[jhm]%';
+-- Matches: John, Henry, Mary
+
+-- Names starting with A through L
+SELECT * FROM users WHERE first_name LIKE '[a-l]%';
+-- Matches: Alice, Bob, Carol
+-- Doesn't match: Mary, Nancy, Zara
+
+-- Names NOT ending with n through s
+SELECT * FROM users WHERE first_name LIKE '%[!n-s]';
+-- Matches: Robert, Alice
+-- Doesn't match: John, Carlos, James
+```
+
+---
+
+## Keys
+
+Keys establish relationships between tables and ensure data integrity.
+
+### Key Relationships
+
+```mermaid
+erDiagram
+    CUSTOMERS ||--o{ ORDERS : "has many"
+    ORDERS ||--|{ ORDER_ITEMS : contains
+    PRODUCTS ||--o{ ORDER_ITEMS : "ordered as"
+    
+    CUSTOMERS {
+        int customer_id PK "Primary Key"
+        string name
+        string email
+    }
+    
+    ORDERS {
+        int order_id PK "Primary Key"
+        int customer_id FK "Foreign Key"
+        date order_date
+    }
+    
+    ORDER_ITEMS {
+        int item_id PK "Primary Key"
+        int order_id FK "Foreign Key"
+        int product_id FK "Foreign Key"
+    }
+    
+    PRODUCTS {
+        int product_id PK "Primary Key"
+        string name
+        float price
+    }
+```
+
+### Primary Key
+
+A primary key uniquely identifies each record in a table. Each table can have only ONE primary key.
+
+**Creating a primary key during table creation:**
+```sql
+CREATE TABLE users (
+  id INT NOT NULL AUTO_INCREMENT,
+  first_name VARCHAR(255),
+  last_name VARCHAR(255) NOT NULL,
+  address VARCHAR(255),
+  email VARCHAR(255),
+  PRIMARY KEY (id)
+);
+```
+
+**Adding primary key to existing table:**
+```sql
+ALTER TABLE users ADD PRIMARY KEY (first_name);
+```
+
+**Composite primary key (multiple columns):**
+```sql
+ALTER TABLE users ADD CONSTRAINT user PRIMARY KEY (id, surname);
+```
+
+### Foreign Key
+
+A foreign key links two tables together, creating a parent-child relationship.
+
+**Creating foreign keys during table creation:**
+```sql
+CREATE TABLE orders (
+  id INT NOT NULL,
+  user_id INT,
+  product_id INT,
+  PRIMARY KEY (id),
+  FOREIGN KEY (user_id) REFERENCES users(id),
+  FOREIGN KEY (product_id) REFERENCES products(id)
+);
+```
+
+**Adding foreign key to existing table:**
+```sql
+ALTER TABLE orders ADD FOREIGN KEY (user_id) REFERENCES users(id);
+```
+
+---
+
+## Indexes
+
+Indexes speed up data retrieval for frequently searched columns. However, they slow down data insertion and updates because the index must be updated too.
+
+### Index Types
+
+| Index Type | Description | When to Use |
+|------------|-------------|-------------|
+| **Regular Index** | Speeds up searches, allows duplicates | Frequently searched columns |
+| **Unique Index** | Speeds up searches, prevents duplicates | Email, username columns |
+| **Composite Index** | Index on multiple columns | Columns often queried together |
+| **Primary Key Index** | Automatically created for primary keys | Always exists on PK column |
+
+### Creating Indexes
+
+**Standard Index (allows duplicates):**
+```sql
+CREATE INDEX idx_lastname ON users (last_name);
+
+-- Composite index
+CREATE INDEX idx_name ON users (first_name, surname);
+```
+
+**Unique Index (prevents duplicates):**
+```sql
+CREATE UNIQUE INDEX idx_email ON users (email);
+```
+
+### Dropping Indexes
+
+```sql
+ALTER TABLE users DROP INDEX idx_lastname;
+```
+
+---
+
+## Joins
+
+JOIN clauses combine data from multiple tables based on related columns.
+
+### Join Types Visualization
+
+```mermaid
+graph TB
+    subgraph "INNER JOIN"
+        A1[Table A] --- C1[Matched Records] --- B1[Table B]
+    end
+    
+    subgraph "LEFT JOIN"
+        A2[All of Table A] --- C2[Matched from B<br/>+ NULL for unmatched]
+    end
+    
+    subgraph "RIGHT JOIN"
+        B3[All of Table B] --- C3[Matched from A<br/>+ NULL for unmatched]
+    end
+    
+    subgraph "FULL OUTER JOIN"
+        A4[All of Table A] --- C4[All Records<br/>NULL where no match]
+        B4[All of Table B] --- C4
+    end
+```
+
+### Join Types
+
+| Join Type | Returns | Visual |
+|-----------|---------|--------|
+| **INNER JOIN** | Only matching records from both tables | Intersection of two sets |
+| **LEFT JOIN** | All records from left table + matching from right | Complete left circle |
+| **RIGHT JOIN** | All records from right table + matching from left | Complete right circle |
+| **FULL OUTER JOIN** | All records from both tables | Both complete circles |
+| **CROSS JOIN** | Every combination of rows | Cartesian product |
+
+### Practical Join Example
+
+Consider three tables: `orders`, `users`, and `products`.
+
+**Query joining three tables:**
+```sql
+SELECT 
+  orders.id,
+  users.first_name, 
+  users.surname, 
+  products.name AS 'product name'
+FROM orders
+INNER JOIN users ON orders.user_id = users.id
+INNER JOIN products ON orders.product_id = products.id;
+```
+
+**Result set:**
+| id | first_name | surname | product name |
+|----|------------|---------|--------------|
+| 1 | John | Doe | Laptop |
+| 2 | Jane | Smith | Mouse |
+| 3 | Bob | Wilson | Keyboard |
+
+### Additional Join Examples
+
+**LEFT JOIN - All users with their orders (if any):**
+```sql
+SELECT users.name, orders.id AS order_id
+FROM users
+LEFT JOIN orders ON users.id = orders.user_id;
+```
+Returns all users, showing NULL for order_id if they haven't ordered.
+
+**Self Join - Employees and their managers:**
+```sql
+SELECT 
+  e.name AS employee,
+  m.name AS manager
+FROM employees e
+LEFT JOIN employees m ON e.manager_id = m.id;
+```
+
+---
+
+## Views
+
+A view is a saved SQL query stored under a label in the database. It acts as a virtual table that you can query later without re-running the original query.
+
+### How Views Work
+
+```mermaid
+flowchart LR
+    A[Complex SQL Query] -->|CREATE VIEW| B[Stored View]
+    B -->|SELECT FROM| C[Results Set]
+    D[Underlying Tables] -.->|Data Source| B
+    E[Users/Apps] -->|Query| B
+```
+
+### Creating Views
+
+```sql
+CREATE VIEW priority_users AS
+SELECT * FROM users
+WHERE country = 'United Kingdom';
+```
+
+**Using the view:**
+```sql
+SELECT * FROM [priority_users];
+```
+
+### Modifying Views
+
+**Update an existing view:**
+```sql
+CREATE OR REPLACE VIEW [priority_users] AS
+SELECT * FROM users
+WHERE country = 'United Kingdom' 
+   OR country = 'USA';
+```
+
+### Deleting Views
+
+```sql
+DROP VIEW priority_users;
+```
+
+### View Benefits
+
+| Benefit | Description |
+|---------|-------------|
+| **Performance** | Store expensive queries once, reuse results |
+| **Security** | Expose only specific columns to users |
+| **Simplicity** | Simplify complex queries for end users |
+| **Consistency** | Ensure consistent query logic across applications |
+
+---
+
+## Quick Reference Cards
+
+### Essential SELECT Query Structure
+
+```sql
+SELECT [DISTINCT] column1, column2, ...
+FROM table_name
+[JOIN other_table ON condition]
+[WHERE condition]
+[GROUP BY column]
+[HAVING group_condition]
+[ORDER BY column [ASC|DESC]]
+[LIMIT count];
+```
+
+### CRUD Operations Summary
+
+| Operation | Command | Example |
+|-----------|---------|---------|
+| **Create** | INSERT INTO | `INSERT INTO users VALUES (...);` |
+| **Read** | SELECT | `SELECT * FROM users;` |
+| **Update** | UPDATE | `UPDATE users SET name='X' WHERE id=1;` |
+| **Delete** | DELETE | `DELETE FROM users WHERE id=1;` |
+
+---
+
+*This cheat sheet serves as a comprehensive reference for SQL development. Bookmark it for quick access during your database work.*
+
+</script>
+
+<script>
+// ─── Theme Toggle ────────────────────────────────────────────────────────────
+function toggleTheme() {
+  const html = document.documentElement;
+  const isDark = html.classList.toggle('dark-theme');
+  const lightSheet = document.getElementById('hljs-light');
+  const darkSheet = document.getElementById('hljs-dark');
+  if (isDark) {
+    html.setAttribute('data-color-mode', 'dark');
+    lightSheet.disabled = true;
+    darkSheet.disabled = false;
+  } else {
+    html.setAttribute('data-color-mode', 'light');
+    lightSheet.disabled = false;
+    darkSheet.disabled = true;
+  }
+  setTimeout(() => renderMermaid(), 100);
+}
+
+// ─── Modal ───────────────────────────────────────────────────────────────────
+function openRawEditor() {
+  const modal = document.getElementById('rawEditorModal');
+  document.getElementById('rawEditor').value = currentMarkdown;
+  modal.style.display = 'flex';
+}
+function closeRawEditor() {
+  document.getElementById('rawEditorModal').style.display = 'none';
+}
+function applyRawEditor() {
+  currentMarkdown = document.getElementById('rawEditor').value;
+  renderMarkdown(currentMarkdown);
+  closeRawEditor();
+}
+function copyMarkdown() {
+  navigator.clipboard.writeText(currentMarkdown).then(() => {
+    const btn = event.currentTarget;
+    const orig = btn.innerHTML;
+    btn.innerHTML = '✓ Copied!';
+    setTimeout(() => btn.innerHTML = orig, 2000);
+  });
+}
+
+document.getElementById('rawEditorModal').addEventListener('click', function(e) {
+  if (e.target === this) closeRawEditor();
+});
+
+// ─── Mermaid ─────────────────────────────────────────────────────────────────
+mermaid.initialize({
+  startOnLoad: false,
+  theme: 'default',
+  securityLevel: 'loose',
+  fontFamily: 'var(--fontStack-sansSerif)',
+});
+
+async function renderMermaid() {
+  const elements = document.querySelectorAll('.mermaid-wrapper[data-diagram]');
+  for (let i = 0; i < elements.length; i++) {
+    const el = elements[i];
+    const code = el.getAttribute('data-diagram');
+    const id = 'mermaid-' + i + '-' + Date.now();
+    try {
+      const { svg } = await mermaid.render(id, code);
+      el.innerHTML = svg;
+    } catch (err) {
+      el.innerHTML = `<pre style="color:var(--color-danger-fg);font-size:12px;text-align:left">${err.message}</pre>`;
+    }
+  }
+}
+
+// ─── Copy Button for Code Blocks ─────────────────────────────────────────────
+function addCopyButtons() {
+  document.querySelectorAll('.markdown-body pre').forEach(pre => {
+    if (pre.querySelector('.copy-btn')) return;
+    const btn = document.createElement('button');
+    btn.className = 'copy-btn';
+    btn.innerHTML = `<svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z"/><path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"/></svg> Copy`;
+    btn.onclick = () => {
+      const code = pre.querySelector('code')?.innerText || '';
+      navigator.clipboard.writeText(code).then(() => {
+        btn.innerHTML = '✓ Copied!';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.innerHTML = `<svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z"/><path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"/></svg> Copy`;
+          btn.classList.remove('copied');
+        }, 2000);
+      });
+    };
+    pre.appendChild(btn);
+  });
+}
+
+// ─── GitHub Alerts parser ────────────────────────────────────────────────────
+function processAlerts(html) {
+  const alertTypes = {
+    NOTE:      { icon: '<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"/></svg>', label: 'Note' },
+    TIP:       { icon: '<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1.5c-2.363 0-4 1.69-4 3.75 0 .984.424 1.625.984 2.304l.214.253c.223.264.47.556.673.848.284.411.537.896.621 1.49a.75.75 0 0 1-1.484.211c-.04-.282-.163-.547-.37-.847a8.456 8.456 0 0 0-.542-.68c-.084-.1-.173-.205-.268-.32C3.201 7.75 2.5 6.766 2.5 5.25 2.5 2.31 4.863 0 8 0s5.5 2.31 5.5 5.25c0 1.516-.701 2.5-1.328 3.259-.095.115-.184.22-.268.319-.207.245-.383.453-.541.681-.208.3-.33.565-.37.847a.751.751 0 0 1-1.485-.212c.084-.593.337-1.078.621-1.489.203-.292.45-.584.673-.848.075-.088.147-.173.213-.253.561-.679.985-1.32.985-2.304 0-2.06-1.637-3.75-4-3.75ZM5.75 12h4.5a.75.75 0 0 1 0 1.5h-4.5a.75.75 0 0 1 0-1.5ZM6 15.25a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 0 1.5h-2.5a.75.75 0 0 1-.75-.75Z"/></svg>', label: 'Tip' },
+    IMPORTANT: { icon: '<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"/></svg>', label: 'Important' },
+    WARNING:   { icon: '<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368Zm.53 3.996v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"/></svg>', label: 'Warning' },
+    CAUTION:   { icon: '<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M4.47.22A.749.749 0 0 1 5 0h6c.199 0 .389.079.53.22l4.25 4.25c.141.14.22.331.22.53v6a.749.749 0 0 1-.22.53l-4.25 4.25A.749.749 0 0 1 11 16H5a.749.749 0 0 1-.53-.22L.22 11.53A.749.749 0 0 1 0 11V5c0-.199.079-.389.22-.53Zm.84 1.28L1.5 5.31v5.38l3.81 3.81h5.38l3.81-3.81V5.31L10.69 1.5ZM8 4a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0v-3.5A.75.75 0 0 1 8 4Zm0 8a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"/></svg>', label: 'Caution' },
+  };
+  return html.replace(
+    /<blockquote>\s*<p>\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]([\s\S]*?)<\/blockquote>/gi,
+    (match, type, content) => {
+      const t = type.toUpperCase();
+      const def = alertTypes[t] || alertTypes.NOTE;
+      const cleanContent = content.replace(/^[\s\n]*/, '').replace(/\s*$/, '');
+      return `<div class="gh-alert ${t.toLowerCase()}">
+        <div class="gh-alert-title">${def.icon} ${def.label}</div>
+        ${cleanContent}
+      </div>`;
+    }
+  );
+}
+
+// ─── Dynamic topbar title ─────────────────────────────────────────────────────
+function updateTopbarTitle(md) {
+  const match = md.match(/^#\s+(.+)$/m);
+  if (match) {
+    const title = match[1].replace(/[*_`~[\]]/g, '').trim();
+    document.getElementById('topbar-doc-title').textContent =
+      title.toLowerCase().replace(/\s+/g, '-');
+    document.title = title + ' · Cheat Notes';
+  }
+}
+
+// ─── Markdown Renderer ───────────────────────────────────────────────────────
+let currentMarkdown = '';
+
+function renderMarkdown(md) {
+  currentMarkdown = md;
+  updateTopbarTitle(md);
+
+  const mermaidBlocks = [];
+  const processedMd = md.replace(/```mermaid\n([\s\S]*?)```/g, (_, diagram) => {
+    const idx = mermaidBlocks.length;
+    mermaidBlocks.push(diagram.trim());
+    return `MERMAID_PLACEHOLDER_${idx}`;
+  });
+
+  marked.setOptions({ breaks: true, gfm: true, pedantic: false, smartypants: false });
+
+  let html = marked.parse(processedMd);
+
+  html = html.replace(/MERMAID_PLACEHOLDER_(\d+)/g, (_, idx) => {
+    const diagram = mermaidBlocks[parseInt(idx)];
+    return `<div class="mermaid-wrapper" data-diagram="${escapeAttr(diagram)}">
+      <div style="color:var(--color-fg-muted);font-size:12px">Rendering diagram…</div>
+    </div>`;
+  });
+
+  html = processAlerts(html);
+
+  html = html.replace(/<(h[1-6]) id="([^"]+)">/gi, (match, tag, id) => {
+    return `<${tag} id="${id}"><a class="anchor" href="#${id}" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"/></svg></a>`;
+  });
+
+  html = html.replace(/<pre><code class="language-(\w+)">/g, (match, lang) => {
+    return `<pre><span class="lang-badge">${lang}</span><code class="language-${lang}">`;
+  });
+
+  const body = document.getElementById('markdown-body');
+  body.innerHTML = html;
+
+  body.querySelectorAll('pre code').forEach(el => { hljs.highlightElement(el); });
+  addCopyButtons();
+  renderMermaid();
+
+  if (window.MathJax && window.MathJax.typesetPromise) {
+    MathJax.typesetPromise([body]).catch(console.error);
+  } else {
+    const waitForMJ = setInterval(() => {
+      if (window.MathJax && window.MathJax.typesetPromise) {
+        clearInterval(waitForMJ);
+        MathJax.typesetPromise([body]).catch(console.error);
+      }
+    }, 200);
+  }
+
+  buildTOC();
+}
+
+function escapeAttr(str) {
+  return str.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function buildTOC() {
+  const headings = document.querySelectorAll('.markdown-body h1, .markdown-body h2, .markdown-body h3');
+  const toc = document.getElementById('toc');
+  toc.innerHTML = '';
+  headings.forEach(h => {
+    const depth = parseInt(h.tagName[1]);
+    const li = document.createElement('li');
+    li.className = `depth-${depth}`;
+    const a = document.createElement('a');
+    a.href = `#${h.id}`;
+    a.textContent = h.textContent.replace(/^#/, '').trim();
+    a.onclick = e => { e.preventDefault(); h.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+    li.appendChild(a);
+    toc.appendChild(li);
+  });
+}
+
+// ─── PDF Print Preview ────────────────────────────────────────────────────────
+/*
+ * ╔═══════════════════════════════════════════════════════════════════════════╗
+ * ║                    PDF SETTINGS — QUICK REFERENCE                        ║
+ * ╠═══════════════════════════════════════════════════════════════════════════╣
+ * ║  UI Controls (in modal settings bar):                                    ║
+ * ║   #pdf-page-size    → A4 / US Letter / US Legal / A3 / A5 / B5          ║
+ * ║   #pdf-orientation  → portrait / landscape                               ║
+ * ║   #pdf-font-family  → 14 options incl. 10 Google Fonts                  ║
+ * ║   #pdf-font-size    → 10 / 11 / 12 / 13 / 14 / 16 pt                   ║
+ * ║   #pdf-line-height  → 1.4 / 1.6 / 1.8 / 2.0                            ║
+ * ║   #pdf-margins      → narrow / normal / wide / book / oreilly           ║
+ * ║   #pdf-style        → oreilly / nostarch / packt / mcgraw / minimal      ║
+ * ║   #pdf-cover        → checkbox — include cover page                      ║
+ * ║   #pdf-toc          → checkbox — include table of contents               ║
+ * ║   #pdf-colors       → checkbox — syntax highlight colours                ║
+ * ║   #pdf-dropcap      → checkbox — drop cap on first paragraph             ║
+ * ║   #pdf-chapternum   → checkbox — auto chapter numbers on H2              ║
+ * ║   #pdf-sidebar-notes→ checkbox — extra wide left margin for notes        ║
+ * ║                                                                           ║
+ * ║  Static defaults (edit PDF_SETTINGS object below):                       ║
+ * ║   coverDescChars    → max chars taken from markdown for cover subtitle    ║
+ * ║   footerLeft        → left footer text (e.g. site/author)                ║
+ * ║   tocTitle          → heading text printed above TOC                     ║
+ * ║   coverAccentColor  → RGB colour of the accent line on cover             ║
+ * ╚═══════════════════════════════════════════════════════════════════════════╝
+ */
+
+const PDF_SETTINGS = {
+  /* ─ Cover ─────────────────────────── */
+  coverDescChars:   580,
+  coverAccentColor: '#c0392b',       // change for a different accent
+
+  /* ─ Footer ────────────────────────── */
+  footerLeft: 'awjunaid.com',
+  tocTitle:   'Table of Contents',
+
+  /* ─ Page geometry lookup tables ─────────────────────────────────────────── */
+  pageSizes: {
+    A4:     { w: '210mm',  h: '297mm' },
+    letter: { w: '8.5in',  h: '11in'  },
+    legal:  { w: '8.5in',  h: '14in'  },
+    A3:     { w: '297mm',  h: '420mm' },
+    A5:     { w: '148mm',  h: '210mm' },
+    B5:     { w: '176mm',  h: '250mm' },
+  },
+
+  /* ─ Margin presets (top/bottom  inner/outer  — mirrored for book) ──────── */
+  margins: {
+    xs:      { top: '10mm', bottom: '10mm', inner: '10mm', outer: '10mm' },
+    small:   { top: '14mm', bottom: '14mm', inner: '16mm', outer: '14mm' },
+    narrow:  { top: '12mm', bottom: '12mm', inner: '14mm', outer: '12mm' },
+    normal:  { top: '22mm', bottom: '22mm', inner: '25mm', outer: '20mm' },
+    wide:    { top: '28mm', bottom: '28mm', inner: '32mm', outer: '26mm' },
+    book:    { top: '25mm', bottom: '28mm', inner: '30mm', outer: '20mm' },
+    oreilly: { top: '22mm', bottom: '24mm', inner: '28mm', outer: '22mm' },
+  },
+
+  /* ─ Google Font definitions ─────────────────────────────────────────────── */
+  googleFonts: {
+    'crimson':      { import: 'Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600',     css: '"Crimson Pro", Georgia, serif' },
+    'source-serif': { import: 'Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400',        css: '"Source Serif 4", Georgia, serif' },
+    'lora':         { import: 'Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500',      css: '"Lora", Georgia, serif' },
+    'merriweather': { import: 'Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400',    css: '"Merriweather", Georgia, serif' },
+    'eb-garamond':  { import: 'EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400',    css: '"EB Garamond", Georgia, serif' },
+    'playfair':     { import: 'Playfair+Display:ital,wght@0,400;0,600;0,700;1,400',      css: '"Playfair Display", Georgia, serif' },
+    'nunito':       { import: 'Nunito+Sans:ital,wght@0,400;0,600;0,700;1,400',           css: '"Nunito Sans", Helvetica, sans-serif' },
+    'inter':        { import: 'Inter:wght@400;500;600;700',                               css: '"Inter", Helvetica, sans-serif' },
+    'roboto':       { import: 'Roboto:ital,wght@0,400;0,500;0,700;1,400',                css: '"Roboto", Helvetica, sans-serif' },
+    'open-sans':    { import: 'Open+Sans:ital,wght@0,400;0,600;0,700;1,400',             css: '"Open Sans", Helvetica, sans-serif' },
+  },
+
+  /* ─ System font stacks ──────────────────────────────────────────────────── */
+  systemFonts: {
+    georgia:   '"Georgia", "Times New Roman", Times, serif',
+    palatino:  '"Palatino Linotype", "Book Antiqua", Palatino, serif',
+    times:     '"Times New Roman", Times, serif',
+    system:    '-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif',
+  },
+
+  /* ─ Monospace stack ─────────────────────────────────────────────────────── */
+  monoFamily: '"JetBrains Mono", "Fira Code", "Fira Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace',
+
+  /* ─ Book style themes ───────────────────────────────────────────────────── */
+  styles: {
+    oreilly: {
+      accentColor:   '#c0392b',
+      headingColor:  '#1a1a2e',
+      ruleColor:     '#c0392b',
+      codeBackground:'#fafafa',
+      codeBorder:    '#e0e0e0',
+      tableHeader:   '#2c3e50',
+      chapterPrefix: 'Chapter',
+      noteStyle:     'bordered',
+    },
+    nostarch: {
+      accentColor:   '#2980b9',
+      headingColor:  '#1a1a2e',
+      ruleColor:     '#2980b9',
+      codeBackground:'#f8f8f2',
+      codeBorder:    '#d0d0d0',
+      tableHeader:   '#34495e',
+      chapterPrefix: 'CHAPTER',
+      noteStyle:     'shaded',
+    },
+    packt: {
+      accentColor:   '#e67e22',
+      headingColor:  '#2c3e50',
+      ruleColor:     '#e67e22',
+      codeBackground:'#f5f5f5',
+      codeBorder:    '#ddd',
+      tableHeader:   '#2c3e50',
+      chapterPrefix: 'Chapter',
+      noteStyle:     'icon',
+    },
+    mcgraw: {
+      accentColor:   '#1a5276',
+      headingColor:  '#1a5276',
+      ruleColor:     '#1a5276',
+      codeBackground:'#f0f4f8',
+      codeBorder:    '#c8d6e0',
+      tableHeader:   '#1a5276',
+      chapterPrefix: 'Chapter',
+      noteStyle:     'bordered',
+    },
+    springer: {
+      accentColor:   '#006747',
+      headingColor:  '#003d29',
+      ruleColor:     '#006747',
+      codeBackground:'#f4f8f5',
+      codeBorder:    '#c8ddd0',
+      tableHeader:   '#006747',
+      chapterPrefix: 'Chapter',
+      noteStyle:     'bordered',
+    },
+    minimal: {
+      accentColor:   '#333333',
+      headingColor:  '#111111',
+      ruleColor:     '#cccccc',
+      codeBackground:'#f5f5f5',
+      codeBorder:    '#e0e0e0',
+      tableHeader:   '#333333',
+      chapterPrefix: '',
+      noteStyle:     'simple',
+    },
+  },
+};
+
+function getFontCSS(fontKey) {
+  if (PDF_SETTINGS.googleFonts[fontKey]) return PDF_SETTINGS.googleFonts[fontKey].css;
+  if (PDF_SETTINGS.systemFonts[fontKey]) return PDF_SETTINGS.systemFonts[fontKey];
+  return PDF_SETTINGS.systemFonts.system;
+}
+
+function getGoogleFontLink(fontKey) {
+  if (!PDF_SETTINGS.googleFonts[fontKey]) return '';
+  const imp = PDF_SETTINGS.googleFonts[fontKey].import;
+  return `<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=${imp}&display=swap" rel="stylesheet">`;
+}
+
+function openPrintPreview() {
+  const modal = document.getElementById('pdfPreviewModal');
+  modal.style.display = 'flex';
+  const titleMatch = currentMarkdown.match(/^#\s+(.+)$/m);
+  const docTitle = titleMatch ? titleMatch[1].replace(/[*_`~[\]]/g, '').trim() : 'Document';
+  document.getElementById('pdf-modal-title').textContent = 'Preview: ' + docTitle;
+  rebuildPreview();
+}
+
+function closePrintPreview() {
+  document.getElementById('pdfPreviewModal').style.display = 'none';
+}
+
+document.getElementById('pdfPreviewModal').addEventListener('click', function(e) {
+  if (e.target === this) closePrintPreview();
+});
+
+function getSettings() {
+  const marginKey = document.getElementById('pdf-margins').value;
+  const styleKey  = document.getElementById('pdf-style').value;
+  const paraSpMap = { tight: '0.5em', normal: '0.85em', relaxed: '1.2em', double: '1.8em' };
+  const paraSpKey = document.getElementById('pdf-para-spacing').value;
+  return {
+    size:         document.getElementById('pdf-page-size').value,
+    orientation:  document.getElementById('pdf-orientation').value,
+    fontFamily:   document.getElementById('pdf-font-family').value,
+    fontSize:     parseInt(document.getElementById('pdf-font-size').value),
+    lineHeight:   document.getElementById('pdf-line-height').value,
+    marginKey,
+    margins:      PDF_SETTINGS.margins[marginKey] || PDF_SETTINGS.margins.normal,
+    styleKey,
+    style:        PDF_SETTINGS.styles[styleKey] || PDF_SETTINGS.styles.oreilly,
+    cover:        document.getElementById('pdf-cover').checked,
+    toc:          document.getElementById('pdf-toc').checked,
+    colors:       document.getElementById('pdf-colors').checked,
+    dropcap:      document.getElementById('pdf-dropcap').checked,
+    chapternum:   document.getElementById('pdf-chapternum').checked,
+    sidenotes:    document.getElementById('pdf-sidebar-notes').checked,
+    paraSpacing:  paraSpMap[paraSpKey] || '0.85em',
+    codeSize:     document.getElementById('pdf-code-size').value + '%',
+    coverStyle:   document.getElementById('pdf-cover-style').value,
+    textAlign:    document.getElementById('pdf-text-align').value,
+  };
+}
+
+function buildPrintHTML(settings) {
+  const md   = currentMarkdown;
+  const st   = settings.style;
+  const mg   = settings.margins;
+  const fs   = settings.fontSize;
+  const lh   = settings.lineHeight;
+  const font = getFontCSS(settings.fontFamily);
+  const mono = PDF_SETTINGS.monoFamily;
+
+  // ── Geometry ──────────────────────────────────────────────────────────────
+  const ps  = PDF_SETTINGS.pageSizes[settings.size] || PDF_SETTINGS.pageSizes.A4;
+  const pgW = settings.orientation === 'landscape' ? ps.h : ps.w;
+  const pgH = settings.orientation === 'landscape' ? ps.w : ps.h;
+
+  // Side-notes mode adds extra inner margin
+  const innerMg = settings.sidenotes
+    ? `calc(${mg.inner} + 40mm)` : mg.inner;
+
+  // ── Extract content ────────────────────────────────────────────────────────
+  const titleMatch = md.match(/^#\s+(.+)$/m);
+  const docTitle   = titleMatch ? titleMatch[1].replace(/[*_`~[\]]/g, '').trim() : 'Document';
+
+  let docDesc = '';
+  const afterTitle = md.replace(/^#\s+.+\n?/, '').trimStart().replace(/^---+\n?/, '');
+  const descMatch  = afterTitle.match(/^([^\n#>].+?)(?:\n\n|\n#{1,6}\s)/s);
+  if (descMatch) {
+    docDesc = descMatch[1].replace(/[*_`~>#\[\]]/g,'').replace(/\s+/g,' ').trim()
+              .slice(0, PDF_SETTINGS.coverDescChars);
+  }
+
+  // ── TOC from headings ──────────────────────────────────────────────────────
+  const headingRe = /^(#{1,6})\s+(.+)$/gm;
+  const tocItems  = [];
+  let hm; let h2count = 0;
+  while ((hm = headingRe.exec(md)) !== null) {
+    if (hm[1].length === 2) h2count++;
+    tocItems.push({ level: hm[1].length, text: hm[2].replace(/[*_`~[\]]/g,'').trim(), num: h2count });
+  }
+
+  // ── Clone rendered HTML, strip UI chrome ──────────────────────────────────
+  const clone = document.getElementById('markdown-body').cloneNode(true);
+  clone.querySelectorAll('.copy-btn, .lang-badge, .anchor').forEach(el => el.remove());
+
+  // Inject chapter numbers into h2 if requested
+  if (settings.chapternum && st.chapterPrefix) {
+    let n = 0;
+    clone.querySelectorAll('h2').forEach(h => {
+      n++;
+      h.insertAdjacentHTML('beforebegin',
+        `<div class="chapter-label">${st.chapterPrefix} ${n}</div>`);
+    });
+  }
+
+  // Drop cap on very first paragraph
+  if (settings.dropcap) {
+    const firstP = clone.querySelector('p');
+    if (firstP) firstP.classList.add('dropcap');
+  }
+
+  const renderedHTML = clone.innerHTML;
+
+  // ── Syntax highlight sheet ────────────────────────────────────────────────
+  const hljsHref   = document.getElementById('hljs-light').href;
+  const hljsBlock  = settings.colors
+    ? `<link rel="stylesheet" href="${hljsHref}">`
+    : `<style>pre code,pre code span{color:#1f2328!important;background:transparent!important}.hljs{background:transparent!important}</style>`;
+
+  // ── Google font link ───────────────────────────────────────────────────────
+  const gFontLink  = getGoogleFontLink(settings.fontFamily);
+
+  // ── Mono font (always load JetBrains Mono) ───────────────────────────────
+  const monoLink = `<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">`;
+
+  // ── Cover page ─────────────────────────────────────────────────────────────
+  const coverHTML = settings.cover ? `
+<div class="pdf-cover">
+  <div class="cover-pretitle">Cheat Notes · awjunaid.com</div>
+  <div class="cover-title">${escapeHTML(docTitle)}</div>
+  <div class="cover-rule"></div>
+  ${docDesc ? `<div class="cover-desc">${escapeHTML(docDesc)}</div>` : ''}
+  <div  </div>
+</div>
+<div class="pdf-page-break"></div>` : '';
+
+  // ── TOC HTML ───────────────────────────────────────────────────────────────
+  let tocHTML = '';
+  if (settings.toc && tocItems.length > 0) {
+    let chapN = 0;
+    const rows = tocItems.map(item => {
+      if (item.level === 2) chapN++;
+      const indent = Math.max(0, (item.level - 1)) * 14;
+      const cls = `toc-h${Math.min(item.level, 4)}`;
+      const prefix = (item.level === 2 && settings.chapternum && st.chapterPrefix)
+        ? `<span class="toc-chapnum">${chapN}.</span> ` : '';
+      return `<div class="toc-row ${cls}" style="padding-left:${indent}px">
+        ${prefix}${escapeHTML(item.text)}
+        <span class="toc-dots"></span>
+      </div>`;
+    }).join('');
+    tocHTML = `
+<div class="pdf-toc">
+  <h1 class="toc-heading">${escapeHTML(PDF_SETTINGS.tocTitle)}</h1>
+  <div class="toc-list">${rows}</div>
+</div>
+<div class="pdf-page-break"></div>`;
+  }
+
+  // ── Assemble full document ─────────────────────────────────────────────────
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>${escapeHTML(docTitle)}</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+${gFontLink}
+${monoLink}
+${hljsBlock}
+<style>
+/* ═══════════════════════════════════════════════════════════════════════════
+   CHEAT NOTES — PUBLISHER-QUALITY PDF STYLESHEET
+   ─────────────────────────────────────────────
+   All settings controlled via the PDF Settings panel.
+   To hardcode defaults, edit PDF_SETTINGS in the parent page's <script>.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── @page rule — paper size, margins, running content ── */
+@page {
+  size: ${pgW} ${pgH};
+  margin-top:    ${mg.top};
+  margin-bottom: ${mg.bottom};
+  margin-left:   ${mg.outer};
+  margin-right:  ${mg.inner};
+
+  /* Running header — printed in the margin above the content */
+  @top-left   { content: "${escapeHTML(docTitle)}"; font-size: 8pt; color: #888; font-family: ${font}; }
+  @top-right  { content: counter(page); font-size: 8pt; color: #888; font-family: ${font}; }
+  @bottom-left  { content: "${escapeHTML(PDF_SETTINGS.footerLeft)}"; font-size: 8pt; color: #999; font-family: ${font}; }
+  @bottom-right { content: "Page " counter(page) " of " counter(pages); font-size: 8pt; color: #999; font-family: ${font}; }
+}
+
+/* First page has no running header/footer */
+@page :first {
+  @top-left   { content: ""; }
+  @top-right  { content: ""; }
+  @bottom-left  { content: ""; }
+  @bottom-right { content: ""; }
+}
+
+/* ── Base typography ── */
+html {
+  font-size: ${fs}pt;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+body {
+  font-family: ${font};
+  font-size: 1rem;
+  line-height: ${lh};
+  color: #1a1a1a;
+  background: #fff;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Page break utilities ── */
+.pdf-page-break { page-break-after: always; break-after: page; height: 0; }
+
+/* ══════════════════════════════════════════════════════
+   FIXED HEADER & FOOTER (for browsers that don't support
+   @page margin boxes — Chrome, Edge, etc.)
+   These render in every page margin via position:fixed.
+   ══════════════════════════════════════════════════════ */
+.pdf-running-header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: ${mg.top};
+  display: flex;
+  align-items: flex-end;
+  padding: 0 ${mg.inner} 4pt ${mg.outer};
+  border-bottom: 0.5pt solid ${st.ruleColor};
+}
+.pdf-running-header-left {
+  font-size: 7.5pt;
+  color: ${st.accentColor};
+  font-family: ${font};
+  font-style: italic;
+  letter-spacing: 0.02em;
+}
+.pdf-running-header-right {
+  margin-left: auto;
+  font-size: 7.5pt;
+  color: #888;
+  font-family: ${font};
+}
+
+.pdf-running-footer {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  height: ${mg.bottom};
+  display: flex;
+  align-items: flex-start;
+  padding: 4pt ${mg.inner} 0 ${mg.outer};
+  border-top: 0.5pt solid #d0d0d0;
+}
+.pdf-running-footer-left {
+  font-size: 7.5pt;
+  color: #888;
+  font-family: ${font};
+}
+.pdf-running-footer-right {
+  margin-left: auto;
+  font-size: 7.5pt;
+  color: #888;
+  font-family: ${font};
+}
+/* Use CSS counter for page numbers — updates automatically per page */
+.pdf-page-counter { counter-reset: page 1; }
+.pdf-running-footer-right::before {
+  content: "Page " counter(page);
+  counter-increment: page;
+}
+
+/* ── Content wrapper — pushed inside header/footer margins ── */
+.pdf-content-wrap {
+  margin-top:    calc(${mg.top} + 2pt);
+  margin-bottom: calc(${mg.bottom} + 2pt);
+  margin-left:   ${innerMg};
+  margin-right:  ${mg.outer};
+}
+
+/* ══════════════════════════════════════════════════════
+   COVER PAGE
+   ══════════════════════════════════════════════════════ */
+.pdf-cover {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 60pt 0 40pt;
+  page-break-after: always;
+  break-after: page;
+}
+.cover-pretitle {
+  font-size: 9pt;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: ${st.accentColor};
+  font-weight: 600;
+  margin-bottom: 20pt;
+}
+.cover-title {
+  font-size: 32pt;
+  font-weight: 700;
+  line-height: 1.1;
+  color: ${st.headingColor};
+  margin-bottom: 12pt;
+  letter-spacing: -0.02em;
+}
+.cover-rule {
+  width: 48pt;
+  height: 3pt;
+  background: ${st.accentColor};
+  border-radius: 2pt;
+  margin-bottom: 20pt;
+}
+.cover-desc {
+  font-size: 11.5pt;
+  color: #444;
+  line-height: 1.7;
+  max-width: 420pt;
+  margin-bottom: auto;
+}
+
+
+/* ══════════════════════════════════════════════════════
+   TABLE OF CONTENTS
+   ══════════════════════════════════════════════════════ */
+.pdf-toc { padding-bottom: 24pt; }
+.toc-heading {
+  font-size: 18pt;
+  font-weight: 700;
+  color: ${st.headingColor};
+  margin-bottom: 12pt;
+  padding-bottom: 6pt;
+  border-bottom: 2pt solid ${st.ruleColor};
+  letter-spacing: -0.01em;
+}
+.toc-list { display: table; width: 100%; border-collapse: collapse; }
+.toc-row {
+  display: table-row;
+  font-size: ${fs * 0.9}pt;
+  line-height: 2;
+}
+.toc-h1 { font-weight: 700; font-size: ${fs}pt; color: ${st.headingColor}; }
+.toc-h2 { font-weight: 600; color: #222; }
+.toc-h3 { font-weight: 400; color: #555; font-size: ${fs * 0.85}pt; }
+.toc-h4 { font-weight: 400; color: #777; font-size: ${fs * 0.82}pt; }
+.toc-chapnum { color: ${st.accentColor}; margin-right: 4pt; font-weight: 700; }
+.toc-dots {
+  display: inline-block;
+  border-bottom: 1pt dotted #ccc;
+  width: 100%;
+  margin: 0 4pt;
+  vertical-align: middle;
+}
+
+/* ══════════════════════════════════════════════════════
+   CHAPTER LABEL (above H2)
+   ══════════════════════════════════════════════════════ */
+.chapter-label {
+  font-size: 8.5pt;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: ${st.accentColor};
+  font-weight: 700;
+  margin-top: 28pt;
+  margin-bottom: 4pt;
+}
+
+/* ══════════════════════════════════════════════════════
+   MARKDOWN BODY
+   ══════════════════════════════════════════════════════ */
+.markdown-content {
+  font-family: ${font};
+  font-size: 1rem;
+  line-height: ${lh};
+  color: #1a1a1a;
+  word-wrap: break-word;
+  orphans: 3;
+  widows: 3;
+}
+.markdown-content > *:first-child { margin-top: 0 !important; }
+
+/* ── Headings ── */
+.markdown-content h1 {
+  font-size: 2em;
+  font-weight: 700;
+  color: ${st.headingColor};
+  line-height: 1.2;
+  margin: 2em 0 0.6em;
+  padding-bottom: 0.25em;
+  border-bottom: 1.5pt solid ${st.ruleColor};
+  letter-spacing: -0.02em;
+  page-break-after: avoid;
+  break-after: avoid;
+}
+.markdown-content h2 {
+  font-size: 1.5em;
+  font-weight: 700;
+  color: ${st.headingColor};
+  margin: 1.8em 0 0.5em;
+  padding-bottom: 0.2em;
+  border-bottom: 0.5pt solid #d0d0d0;
+  letter-spacing: -0.01em;
+  page-break-after: avoid; break-after: avoid;
+}
+.markdown-content h3 {
+  font-size: 1.18em;
+  font-weight: 600;
+  color: ${st.headingColor};
+  margin: 1.5em 0 0.45em;
+  page-break-after: avoid; break-after: avoid;
+}
+.markdown-content h4 {
+  font-size: 1.05em;
+  font-weight: 600;
+  color: #2c2c2c;
+  margin: 1.2em 0 0.4em;
+  page-break-after: avoid; break-after: avoid;
+}
+.markdown-content h5, .markdown-content h6 {
+  font-size: 1em;
+  font-weight: 600;
+  color: #555;
+  margin: 1em 0 0.3em;
+  page-break-after: avoid; break-after: avoid;
+}
+
+/* ── Paragraphs ── */
+.markdown-content p {
+  margin: 0 0 0.85em;
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+/* ── Drop cap ── */
+.markdown-content p.dropcap::first-letter {
+  float: left;
+  font-size: 3.8em;
+  line-height: 0.8;
+  padding-right: 6pt;
+  padding-top: 4pt;
+  font-weight: 700;
+  color: ${st.accentColor};
+  font-family: ${font};
+}
+
+/* ── Links ── */
+.markdown-content a { color: ${st.accentColor}; text-decoration: none; }
+
+/* ── Inline emphasis ── */
+.markdown-content strong { font-weight: 700; }
+.markdown-content em     { font-style: italic; }
+.markdown-content del    { text-decoration: line-through; color: #888; }
+
+/* ── Horizontal rule ── */
+.markdown-content hr {
+  border: none;
+  border-top: 0.5pt solid ${st.ruleColor};
+  margin: 1.8em 0;
+}
+
+/* ── Blockquotes ── */
+.markdown-content blockquote {
+  margin: 1em 0 1em 0;
+  padding: 0.6em 1em 0.6em 1.2em;
+  border-left: 3pt solid ${st.accentColor};
+  background: #fafafa;
+  color: #444;
+  font-style: italic;
+  border-radius: 0 4pt 4pt 0;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+/* ── Inline code ── */
+.markdown-content code {
+  font-family: ${mono};
+  font-size: 80%;
+  padding: 0.15em 0.4em;
+  background: ${st.codeBackground};
+  border: 0.5pt solid ${st.codeBorder};
+  border-radius: 3pt;
+  color: #c0392b;
+}
+.markdown-content pre code {
+  font-size: 100%;
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: inherit;
+}
+
+/* ── Code blocks ── */
+.markdown-content pre {
+  position: relative;
+  margin: 0.8em 0 1.2em;
+  padding: 14pt 16pt;
+  font-family: ${mono};
+  font-size: 80%;
+  line-height: 1.5;
+  background: ${st.codeBackground};
+  border: 0.5pt solid ${st.codeBorder};
+  border-left: 3pt solid ${st.accentColor};
+  border-radius: 4pt;
+  overflow: visible;
+  white-space: pre-wrap;
+  word-break: break-word;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+/* ── Tables ── */
+.markdown-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.8em 0 1.4em;
+  font-size: 0.88em;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+.markdown-content table thead th {
+  background: ${st.tableHeader};
+  color: #fff;
+  font-weight: 600;
+  padding: 7pt 10pt;
+  border: 0.5pt solid ${st.tableHeader};
+  text-align: left;
+}
+.markdown-content table tbody td {
+  padding: 6pt 10pt;
+  border: 0.5pt solid #d0d0d0;
+  vertical-align: top;
+}
+.markdown-content table tbody tr:nth-child(even) td { background: #f8f8f8; }
+.markdown-content table tbody tr:hover td { background: #f0f4f8; }
+
+/* ── Images ── */
+.markdown-content img {
+  max-width: 100%;
+  border-radius: 4pt;
+  display: block;
+  margin: 0.6em auto;
+}
+
+/* ── Lists ── */
+.markdown-content ul, .markdown-content ol {
+  margin: 0 0 0.85em 0;
+  padding-left: 1.8em;
+}
+.markdown-content li {
+  margin-bottom: 0.25em;
+  line-height: ${lh};
+}
+.markdown-content ul ul, .markdown-content ol ol,
+.markdown-content ul ol, .markdown-content ol ul {
+  margin: 0.2em 0;
+}
+.markdown-content .task-list-item { list-style-type: none; }
+.markdown-content ul.contains-task-list { padding-left: 1.4em; }
+
+/* ── Alerts / callouts ── */
+.markdown-content .gh-alert {
+  margin: 1em 0 1.2em;
+  padding: 10pt 14pt 10pt 16pt;
+  border-left: 4pt solid;
+  border-radius: 0 4pt 4pt 0;
+  page-break-inside: avoid; break-inside: avoid;
+}
+.markdown-content .gh-alert-title {
+  font-weight: 700;
+  font-size: 0.88em;
+  margin-bottom: 5pt;
+  display: flex;
+  align-items: center;
+  gap: 5pt;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.markdown-content .gh-alert.note      { background:#ddf4ff; border-color:#0969da; }
+.markdown-content .gh-alert.note .gh-alert-title { color:#0969da; }
+.markdown-content .gh-alert.tip       { background:#dafbe1; border-color:#1a7f37; }
+.markdown-content .gh-alert.tip .gh-alert-title  { color:#1a7f37; }
+.markdown-content .gh-alert.important { background:#fbefff; border-color:#8250df; }
+.markdown-content .gh-alert.important .gh-alert-title { color:#8250df; }
+.markdown-content .gh-alert.warning   { background:#fff8c5; border-color:#9a6700; }
+.markdown-content .gh-alert.warning .gh-alert-title { color:#9a6700; }
+.markdown-content .gh-alert.caution   { background:#fff0ee; border-color:#d1242f; }
+.markdown-content .gh-alert.caution .gh-alert-title { color:#d1242f; }
+
+/* ── Mermaid diagrams ── */
+.markdown-content .mermaid-wrapper {
+  background: #fafafa;
+  border: 0.5pt solid #d0d0d0;
+  border-radius: 4pt;
+  padding: 16pt;
+  margin: 0.8em 0 1.2em;
+  text-align: center;
+  page-break-inside: avoid; break-inside: avoid;
+}
+.markdown-content .mermaid-wrapper svg { max-width: 100%; }
+
+/* ── Details / summary ── */
+.markdown-content details {
+  margin: 0.6em 0 1em;
+  border: 0.5pt solid #d0d0d0;
+  border-radius: 4pt;
+  padding: 6pt 14pt;
+}
+
+/* ── Kbd ── */
+.markdown-content kbd {
+  display: inline-block;
+  padding: 2pt 5pt;
+  font-size: 0.82em;
+  font-family: ${mono};
+  background: #f6f8fa;
+  border: 0.5pt solid #c0c0c0;
+  border-bottom-width: 2pt;
+  border-radius: 3pt;
+  color: #1a1a1a;
+}
+
+/* ── MathJax ── */
+mjx-container               { display: inline !important; }
+mjx-container[display="true"]{ display: block !important; text-align:center; margin:12pt 0; }
+
+/* ── Hidden UI elements ── */
+.anchor, .copy-btn, .lang-badge { display: none !important; }
+
+/* ══════════════════════════════════════════════════════
+   PRINT OVERRIDES (@media print)
+   Ensures colour fidelity when the browser prints.
+   ══════════════════════════════════════════════════════ */
+@media print {
+  html, body { background: #fff !important; }
+  .pdf-running-header,
+  .pdf-running-footer { position: fixed; }
+  /* Ensure backgrounds (code blocks, tables) print */
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+}
+</style>
+</head>
+<body class="pdf-page-counter">
+
+
+
+<!-- ── All content lives inside this wrapper which respects header/footer margins ── -->
+<div class="pdf-content-wrap">
+
+${coverHTML}
+${tocHTML}
+
+<div class="markdown-content">
+${renderedHTML}
+</div>
+
+</div><!-- /pdf-content-wrap -->
+
+</body>
+</html>`;
+}
+
+function escapeHTML(str) {
+  return String(str)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function rebuildPreview() {
+  const settings = getSettings();
+  const html     = buildPrintHTML(settings);
+  const frame    = document.getElementById('pdfPreviewFrame');
+  frame.srcdoc   = html;
+}
+
+function triggerPrint() {
+  const frame = document.getElementById('pdfPreviewFrame');
+  frame.contentWindow.focus();
+  // Wait for Google Fonts + MathJax to fully load before opening print dialog
+  setTimeout(() => frame.contentWindow.print(), 900);
+}
+
+// ─── Init ────────────────────────────────────────────────────────────────────
+const sourceEl = document.getElementById('markdown-source');
+const rawMd = sourceEl.textContent.trim();
+renderMarkdown(rawMd);
+</script>
+</body>
+</html>
