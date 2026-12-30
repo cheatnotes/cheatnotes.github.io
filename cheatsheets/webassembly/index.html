@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="tR05lOekMlvyW2aQhkb6RSHb5uMJy-KS9ENMnnBA7nk" />
+<meta name="msvalidate.01" content="C478675322B3A175B29EBD6032D910E5" />
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TB678975"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WebAssembly Cheat Sheet | CheatNotes</title>
+<meta name="description" content="WebAssembly cheat sheet. Read Wasm modules, work with linear memory and call WebAssembly from JavaScript. Browse the guide or download the PDF.">
+<link rel="canonical" href="https://cheatnotes.github.io/cheatsheets/webassembly/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="theme-color" content="#f2fcf6">
+<meta name="application-name" content="CheatNotes">
+<meta name="author" content="CheatNotes">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="CheatNotes">
+<meta property="og:url" content="https://cheatnotes.github.io/cheatsheets/webassembly/">
+<meta property="og:title" content="WebAssembly Cheat Sheet | CheatNotes">
+<meta property="og:description" content="WebAssembly cheat sheet. Read Wasm modules, work with linear memory and call WebAssembly from JavaScript. Browse the guide or download the PDF.">
+<meta property="og:image" content="https://cheatnotes.github.io/social-images/webassembly.png">
+<meta property="og:image:secure_url" content="https://cheatnotes.github.io/social-images/webassembly.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="WebAssembly Cheat Sheet by CheatNotes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="WebAssembly Cheat Sheet | CheatNotes">
+<meta name="twitter:description" content="WebAssembly cheat sheet. Read Wasm modules, work with linear memory and call WebAssembly from JavaScript. Browse the guide or download the PDF.">
+<meta name="twitter:image" content="https://cheatnotes.github.io/social-images/webassembly-twitter.png">
+<meta name="twitter:image:alt" content="WebAssembly Cheat Sheet by CheatNotes">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "WebAssembly Cheat Sheet", "description": "WebAssembly cheat sheet. Read Wasm modules, work with linear memory and call WebAssembly from JavaScript. Browse the guide or download the PDF.", "url": "https://cheatnotes.github.io/cheatsheets/webassembly/", "mainEntityOfPage": "https://cheatnotes.github.io/cheatsheets/webassembly/", "author": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/"}, "image": "https://cheatnotes.github.io/social-images/webassembly.png", "inLanguage": "en", "keywords": ["WebAssembly Cheat Sheet", "Programming", "WebAssembly examples", "WebAssembly reference"], "articleSection": "Programming", "publisher": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/", "logo": "https://cheatnotes.github.io/assets/apple-touch-icon.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CheatNotes", "item": "https://cheatnotes.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Programming", "item": "https://cheatnotes.github.io/#cat-1"}, {"@type": "ListItem", "position": 3, "name": "WebAssembly Cheat Sheet", "item": "https://cheatnotes.github.io/cheatsheets/webassembly/"}]}]}</script>
+<link rel="stylesheet" href="../../assets/site.css"><meta name="keywords" content="WebAssembly Cheat Sheet, Programming, WebAssembly examples, WebAssembly reference"><link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/markdown.css">
+<link rel="stylesheet" href="../../assets/header.css">
+<link rel="stylesheet" href="../../assets/commands.css"></head>
+<body id="top">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TB678975" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<header class="mast"><div class="wrap">
+<a class="brand" href="../../" aria-label="CheatNotes home"><img src="../../assets/mark.svg" width="36" height="36" alt=""><span>Cheat<b>Notes</b></span></a>
+<nav aria-label="Main" id="main-nav"><a id="browse" aria-current="true" href="../../#library"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m16 6 4 14" />
+  <path d="M12 6v14" />
+  <path d="M8 8v12" />
+  <path d="M4 4v16" />
+</svg>Cheat sheets</a><a id="saved" href="../../#bookmarks"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+</svg>Bookmarks<span id="count"></span></a><a  href="../../contribution/">Contribute</a><a id="about" href="../../about/">About</a><a class="reach" href="../../contact/">Contact</a></nav>
+<div class="head-tools"><a class="head-find" aria-label="Search cheat sheets" title="Search cheat sheets" href="../../#find-"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" />
+</svg></a>
+<a class="github" href="https://github.com/cheatnotes/cheatnotes.github.io" target="_blank" rel="noopener" aria-label="GitHub repository"><img src="../../assets/github.svg" width="19" height="19" alt=""><span>GitHub</span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg></a>
+<button class="menu-btn" aria-controls="main-nav" aria-expanded="false" aria-label="Open navigation"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <line x1="4" x2="20" y1="12" y2="12" />
+  <line x1="4" x2="20" y1="6" y2="6" />
+  <line x1="4" x2="20" y1="18" y2="18" />
+</svg></button></div>
+</div></header>
+<main id="reader" data-slug="webassembly">
+<div id="progressline"></div>
+<div class="strip"><div class="crumbs"><a href="../../">Home</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><a href="../../#cat-1">Programming</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><strong>WebAssembly</strong></div>
+<div class="controls"><button id="sides" data-i="docsBtn">Docs</button><button id="tocToggle" data-i="onThisPage">On this page</button><button id="theme">Light</button><button class="settings" data-i="settings">Settings</button></div></div>
+<div class="columns3">
+<aside id="libraryside" aria-label="Cheat sheet navigation"><div class="libhead"><div class="tabbar"><button id="libtab" aria-pressed="true">Library · 182</button><button id="topictab" aria-pressed="false">Topics</button></div><label class="libsearch"><i class="glyph search-icon"></i><input type="search" id="filtertopic" autocomplete="off" aria-label="Search cheat sheets" placeholder="Search sheets…"></label></div><div id="directory"><details data-category="Programming" open><summary>Programming<span>27</span></summary><a href="../assembly-language/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../c/"><img src="../../assets/c.svg" width="17" height="17" alt="">C</a><a href="../csharp/"><img src="../../assets/csharp.svg" width="17" height="17" alt="">C#</a><a href="../cpp/"><img src="../../assets/cplusplus.svg" width="17" height="17" alt="">C++</a><a href="../dart/"><img src="../../assets/dart.svg" width="17" height="17" alt="">Dart</a><a href="../erlang/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Erlang</a><a href="../fortran/"><img src="../../assets/icons/sigma.svg" width="17" height="17" alt="">Fortran</a><a href="../go/"><img src="../../assets/go.svg" width="17" height="17" alt="">Go</a><a href="../java/"><img src="../../assets/java.svg" width="17" height="17" alt="">Java</a><a href="../javascript/"><img src="../../assets/javascript.svg" width="17" height="17" alt="">JavaScript</a><a href="../json/"><img src="../../assets/icons/braces.svg" width="17" height="17" alt="">JSON</a><a href="../julia/"><img src="../../assets/icons/orbit.svg" width="17" height="17" alt="">Julia</a><a href="../kotlin/"><img src="../../assets/kotlin.svg" width="17" height="17" alt="">Kotlin</a><a href="../mastering-python/"><img src="../../assets/icons/book-marked.svg" width="17" height="17" alt="">Mastering Python</a><a href="../matlab/"><img src="../../assets/icons/chart-spline.svg" width="17" height="17" alt="">MATLAB</a><a href="../perl/"><img src="../../assets/perl.svg" width="17" height="17" alt="">Perl</a><a href="../php/"><img src="../../assets/php.svg" width="17" height="17" alt="">PHP</a><a href="../powershell-reference/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">PowerShell Essentials</a><a href="../python/"><img src="../../assets/python.svg" width="17" height="17" alt="">Python</a><a href="../r/"><img src="../../assets/icons/chart-scatter.svg" width="17" height="17" alt="">R</a><a href="../ruby/"><img src="../../assets/ruby.svg" width="17" height="17" alt="">Ruby</a><a href="../rust/"><img src="../../assets/rust.svg" width="17" height="17" alt="">Rust</a><a href="../secure-scripting/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">Secure Scripting</a><a href="../swift/"><img src="../../assets/swift.svg" width="17" height="17" alt="">Swift</a><a href="../typescript/"><img src="../../assets/typescript.svg" width="17" height="17" alt="">TypeScript</a><a href="../webassembly/" aria-current="page" class="current"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">WebAssembly</a><a href="../windows-batch/"><img src="../../assets/icons/file-code.svg" width="17" height="17" alt="">Windows Batch</a></details><details data-category="Databases"><summary>Databases<span>13</span></summary><a href="../database-controls/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Hardening</a><a href="../elasticsearch/"><img src="../../assets/elasticsearch.svg" width="17" height="17" alt="">Elasticsearch</a><a href="../mariadb/"><img src="../../assets/mariadb.svg" width="17" height="17" alt="">MariaDB</a><a href="../mongodb/"><img src="../../assets/mongodb.svg" width="17" height="17" alt="">MongoDB</a><a href="../mysql/"><img src="../../assets/mysql.svg" width="17" height="17" alt="">MySQL</a><a href="../nosql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">NoSQL</a><a href="../oracledb/"><img src="../../assets/oracle.svg" width="17" height="17" alt="">Oracle Database</a><a href="../postgresql/"><img src="../../assets/postgresql.svg" width="17" height="17" alt="">PostgreSQL</a><a href="../redis/"><img src="../../assets/redis.svg" width="17" height="17" alt="">Redis</a><a href="../query-design/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">Secure Query Design</a><a href="../sql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">SQL</a><a href="../mssql/"><img src="../../assets/microsoftsqlserver.svg" width="17" height="17" alt="">SQL Server</a><a href="../sqlite/"><img src="../../assets/sqlite.svg" width="17" height="17" alt="">SQLite</a></details><details data-category="Security"><summary>Security<span>25</span></summary><a href="../access-models/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Access Control Models</a><a href="../cryptography/"><img src="../../assets/icons/lock-keyhole.svg" width="17" height="17" alt="">Applied Cryptography</a><a href="../assessment-scope/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Assessment Scope</a><a href="../defensive-tools/"><img src="../../assets/icons/shield-plus.svg" width="17" height="17" alt="">Defensive Security Tools</a><a href="../dependency-audits/"><img src="../../assets/icons/package-check.svg" width="17" height="17" alt="">Dependency Audits</a><a href="../forensic-response/"><img src="../../assets/icons/fingerprint.svg" width="17" height="17" alt="">Forensic Response</a><a href="../framework-controls/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">Framework Security</a><a href="../hardware-controls/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Hardware Protection</a><a href="../js-sql-injection/"><img src="../../assets/icons/file-lock-2.svg" width="17" height="17" alt="">JavaScript SQL Safety</a><a href="../layer-2-security/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Layer 2 Security</a><a href="../layered-controls/"><img src="../../assets/icons/shield.svg" width="17" height="17" alt="">Layered Defenses</a><a href="../osint-ethics/"><img src="../../assets/icons/scale.svg" width="17" height="17" alt="">OSINT Ethics</a><a href="../owasp-checklist/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">OWASP Review Checklist</a><a href="../owasp-concepts/"><img src="../../assets/icons/book-open.svg" width="17" height="17" alt="">OWASP Risk Concepts</a><a href="../owasp-top-10/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">OWASP Top 10</a><a href="../privilege-review/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Privilege Review</a><a href="../responsible-reporting/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Responsible Disclosure</a><a href="../tool-governance/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Security Tool Controls</a><a href="../session-security/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Session Security</a><a href="../startup-audit/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">Startup Auditing</a><a href="../stored-sqli/"><img src="../../assets/icons/database-backup.svg" width="17" height="17" alt="">Stored SQL Injection Prevention</a><a href="../union-sql-injection-attack/"><img src="../../assets/icons/combine.svg" width="17" height="17" alt="">UNION SQL Injection Prevention</a><a href="../web-ctf/"><img src="../../assets/icons/flag.svg" width="17" height="17" alt="">Web CTF Defense</a><a href="../web-assessment/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Web Security Reviews</a><a href="../browser-security/"><img src="../../assets/icons/panels-top-left.svg" width="17" height="17" alt="">XSS Prevention</a></details><details data-category="Computer Science"><summary>Computer Science<span>11</span></summary><a href="../algorithms/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Algorithms &amp; Data Structures</a><a href="../assembly/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../binary-foundations/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Binary Foundations</a><a href="../computer-circuits/"><img src="../../assets/icons/circuit-board.svg" width="17" height="17" alt="">Computer Circuits</a><a href="../hardware/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Hardware</a><a href="../computer-organization/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Organization</a><a href="../computer-vision/"><img src="../../assets/icons/scan-eye.svg" width="17" height="17" alt="">Computer Vision</a><a href="../deep-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Deep Learning</a><a href="../large-language-models/"><img src="../../assets/icons/messages-square.svg" width="17" height="17" alt="">Large Language Models</a><a href="../local-mac/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Local MAC Addresses</a><a href="../machine-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Machine Learning</a></details><details data-category="Infrastructure"><summary>Infrastructure<span>13</span></summary><a href="../cisco-ios/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">Cisco IOS</a><a href="../cloud-systems/"><img src="../../assets/icons/cloud.svg" width="17" height="17" alt="">Cloud Systems</a><a href="../networking/"><img src="../../assets/icons/globe.svg" width="17" height="17" alt="">Computer Networking</a><a href="../container-controls/"><img src="../../assets/icons/container.svg" width="17" height="17" alt="">Container Security</a><a href="../devops/"><img src="../../assets/icons/infinity.svg" width="17" height="17" alt="">DevOps Engineering</a><a href="../industrial-security/"><img src="../../assets/icons/factory.svg" width="17" height="17" alt="">Industrial Security</a><a href="../ip-headers/"><img src="../../assets/icons/layers.svg" width="17" height="17" alt="">IP Packet Headers</a><a href="../network-boundaries/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Network Boundaries</a><a href="../service-ports/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Network Service Ports</a><a href="../tcp-ip/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">TCP/IP</a><a href="../tcpdump/"><img src="../../assets/icons/cable.svg" width="17" height="17" alt="">tcpdump</a><a href="../windows-cmd/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Windows CMD</a><a href="../wireshark/"><img src="../../assets/icons/activity.svg" width="17" height="17" alt="">Wireshark Filters</a></details><details data-category="Further Reading"><summary>Further Reading<span>8</span></summary><a href="../arp-defense/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">ARP Defense</a><a href="../database-systems/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Systems</a><a href="../kali-administration/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Kali Linux Administration</a><a href="../quantum-foundations/"><img src="../../assets/icons/atom.svg" width="17" height="17" alt="">Quantum Mechanics</a><a href="../search-operators/"><img src="../../assets/icons/search.svg" width="17" height="17" alt="">Search Operators</a><a href="../security-reporting/"><img src="../../assets/icons/file-check-2.svg" width="17" height="17" alt="">Security Assessment Reporting</a><a href="../social-engineering-defense/"><img src="../../assets/icons/users-round.svg" width="17" height="17" alt="">Social Engineering Defense</a><a href="../human-brain/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">The Human Brain</a></details><details data-category="Frameworks"><summary>Frameworks<span>20</span></summary><a href="../angular/"><img src="../../assets/icons/fw-angular.svg" width="17" height="17" alt="">Angular</a><a href="../aspnet-core/"><img src="../../assets/icons/fw-aspnet-core.svg" width="17" height="17" alt="">ASP.NET Core</a><a href="../astro/"><img src="../../assets/icons/fw-astro.svg" width="17" height="17" alt="">Astro</a><a href="../django/"><img src="../../assets/icons/fw-django.svg" width="17" height="17" alt="">Django</a><a href="../express/"><img src="../../assets/icons/fw-express.svg" width="17" height="17" alt="">Express.js</a><a href="../fastapi/"><img src="../../assets/icons/fw-fastapi.svg" width="17" height="17" alt="">FastAPI</a><a href="../fastify/"><img src="../../assets/icons/fw-fastify.svg" width="17" height="17" alt="">Fastify</a><a href="../flask/"><img src="../../assets/icons/fw-flask.svg" width="17" height="17" alt="">Flask</a><a href="../flutter/"><img src="../../assets/icons/fw-flutter.svg" width="17" height="17" alt="">Flutter</a><a href="../laravel/"><img src="../../assets/icons/fw-laravel.svg" width="17" height="17" alt="">Laravel</a><a href="../nestjs/"><img src="../../assets/icons/fw-nestjs.svg" width="17" height="17" alt="">NestJS</a><a href="../nextjs/"><img src="../../assets/icons/fw-nextjs.svg" width="17" height="17" alt="">Next.js</a><a href="../nuxt/"><img src="../../assets/icons/fw-nuxt.svg" width="17" height="17" alt="">Nuxt</a><a href="../react/"><img src="../../assets/icons/fw-react.svg" width="17" height="17" alt="">React</a><a href="../rails/"><img src="../../assets/icons/fw-rails.svg" width="17" height="17" alt="">Ruby on Rails</a><a href="../solidjs/"><img src="../../assets/icons/fw-solidjs.svg" width="17" height="17" alt="">SolidJS</a><a href="../spring-boot/"><img src="../../assets/icons/fw-spring-boot.svg" width="17" height="17" alt="">Spring Boot</a><a href="../svelte/"><img src="../../assets/icons/fw-svelte.svg" width="17" height="17" alt="">Svelte</a><a href="../sveltekit/"><img src="../../assets/icons/fw-sveltekit.svg" width="17" height="17" alt="">SvelteKit</a><a href="../vue/"><img src="../../assets/icons/fw-vue.svg" width="17" height="17" alt="">Vue.js</a></details><details data-category="DevOps Tools"><summary>DevOps Tools<span>20</span></summary><a href="../ansible/"><img src="../../assets/icons/ops-ansible.svg" width="17" height="17" alt="">Ansible</a><a href="../argo-cd/"><img src="../../assets/icons/ops-argo-cd.svg" width="17" height="17" alt="">Argo CD</a><a href="../caddy/"><img src="../../assets/icons/ops-caddy.svg" width="17" height="17" alt="">Caddy</a><a href="../circleci/"><img src="../../assets/icons/ops-circleci.svg" width="17" height="17" alt="">CircleCI</a><a href="../docker/"><img src="../../assets/icons/ops-docker.svg" width="17" height="17" alt="">Docker</a><a href="../git/"><img src="../../assets/icons/ops-git.svg" width="17" height="17" alt="">Git</a><a href="../github-actions/"><img src="../../assets/icons/ops-github-actions.svg" width="17" height="17" alt="">GitHub Actions</a><a href="../gitlab-ci/"><img src="../../assets/icons/ops-gitlab-ci.svg" width="17" height="17" alt="">GitLab CI/CD</a><a href="../grafana/"><img src="../../assets/icons/ops-grafana.svg" width="17" height="17" alt="">Grafana</a><a href="../helm/"><img src="../../assets/icons/ops-helm.svg" width="17" height="17" alt="">Helm</a><a href="../jenkins/"><img src="../../assets/icons/ops-jenkins.svg" width="17" height="17" alt="">Jenkins</a><a href="../kubernetes/"><img src="../../assets/icons/ops-kubernetes.svg" width="17" height="17" alt="">Kubernetes</a><a href="../nginx/"><img src="../../assets/icons/ops-nginx.svg" width="17" height="17" alt="">NGINX</a><a href="../opentelemetry/"><img src="../../assets/icons/ops-opentelemetry.svg" width="17" height="17" alt="">OpenTelemetry</a><a href="../opentofu/"><img src="../../assets/icons/ops-opentofu.svg" width="17" height="17" alt="">OpenTofu</a><a href="../podman/"><img src="../../assets/icons/ops-podman.svg" width="17" height="17" alt="">Podman</a><a href="../prometheus/"><img src="../../assets/icons/ops-prometheus.svg" width="17" height="17" alt="">Prometheus</a><a href="../pulumi/"><img src="../../assets/icons/ops-pulumi.svg" width="17" height="17" alt="">Pulumi</a><a href="../terraform/"><img src="../../assets/icons/ops-terraform.svg" width="17" height="17" alt="">Terraform</a><a href="../traefik/"><img src="../../assets/icons/ops-traefik.svg" width="17" height="17" alt="">Traefik</a></details><details data-category="Cloud"><summary>Cloud<span>20</span></summary><a href="../linode/"><img src="../../assets/icons/cl-linode.svg" width="17" height="17" alt="">Akamai Linode</a><a href="../alibaba-cloud/"><img src="../../assets/icons/cl-alibaba-cloud.svg" width="17" height="17" alt="">Alibaba Cloud</a><a href="../aws/"><img src="../../assets/icons/cl-aws.svg" width="17" height="17" alt="">AWS</a><a href="../backblaze/"><img src="../../assets/icons/cl-backblaze.svg" width="17" height="17" alt="">Backblaze B2</a><a href="../cloudflare/"><img src="../../assets/icons/cl-cloudflare.svg" width="17" height="17" alt="">Cloudflare Workers</a><a href="../digitalocean/"><img src="../../assets/icons/cl-digitalocean.svg" width="17" height="17" alt="">DigitalOcean</a><a href="../firebase/"><img src="../../assets/icons/cl-firebase.svg" width="17" height="17" alt="">Firebase Hosting</a><a href="../google-cloud/"><img src="../../assets/icons/cl-google-cloud.svg" width="17" height="17" alt="">Google Cloud</a><a href="../hetzner/"><img src="../../assets/icons/cl-hetzner.svg" width="17" height="17" alt="">Hetzner Cloud</a><a href="../ibm-cloud/"><img src="../../assets/icons/cl-ibm-cloud.svg" width="17" height="17" alt="">IBM Cloud</a><a href="../azure/"><img src="../../assets/icons/cl-azure.svg" width="17" height="17" alt="">Microsoft Azure</a><a href="../netlify/"><img src="../../assets/icons/cl-netlify.svg" width="17" height="17" alt="">Netlify</a><a href="../openstack/"><img src="../../assets/icons/cl-openstack.svg" width="17" height="17" alt="">OpenStack</a><a href="../oracle-cloud/"><img src="../../assets/icons/cl-oracle-cloud.svg" width="17" height="17" alt="">Oracle Cloud Infrastructure</a><a href="../railway/"><img src="../../assets/icons/cl-railway.svg" width="17" height="17" alt="">Railway</a><a href="../render/"><img src="../../assets/icons/cl-render.svg" width="17" height="17" alt="">Render</a><a href="../snowflake/"><img src="../../assets/icons/cl-snowflake.svg" width="17" height="17" alt="">Snowflake</a><a href="../supabase/"><img src="../../assets/icons/cl-supabase.svg" width="17" height="17" alt="">Supabase</a><a href="../vercel/"><img src="../../assets/icons/cl-vercel.svg" width="17" height="17" alt="">Vercel</a><a href="../vultr/"><img src="../../assets/icons/cl-vultr.svg" width="17" height="17" alt="">Vultr</a></details><details data-category="AI Development"><summary>AI Development<span>25</span></summary><a href="../ai-agents/"><img src="../../assets/icons/cl-ai-agents.svg" width="17" height="17" alt="">AI Agents</a><a href="../ai-coding/"><img src="../../assets/icons/cl-ai-coding.svg" width="17" height="17" alt="">AI-Assisted Coding</a><a href="../claude/"><img src="../../assets/icons/ai-claude.svg" width="17" height="17" alt="">Claude API</a><a href="../claude-code/"><img src="../../assets/icons/ai-claude-code.svg" width="17" height="17" alt="">Claude Code</a><a href="../cursor/"><img src="../../assets/icons/ai-cursor.svg" width="17" height="17" alt="">Cursor</a><a href="../gemini/"><img src="../../assets/icons/ai-gemini.svg" width="17" height="17" alt="">Google Gemini API</a><a href="../gradio/"><img src="../../assets/icons/ai-gradio.svg" width="17" height="17" alt="">Gradio</a><a href="../hugging-face/"><img src="../../assets/icons/ai-hugging-face.svg" width="17" height="17" alt="">Hugging Face Transformers</a><a href="../keras/"><img src="../../assets/icons/ai-keras.svg" width="17" height="17" alt="">Keras</a><a href="../langchain/"><img src="../../assets/icons/ai-langchain.svg" width="17" height="17" alt="">LangChain</a><a href="../langgraph/"><img src="../../assets/icons/ai-langgraph.svg" width="17" height="17" alt="">LangGraph</a><a href="../mlflow/"><img src="../../assets/icons/ai-mlflow.svg" width="17" height="17" alt="">MLflow</a><a href="../mcp/"><img src="../../assets/icons/cl-mcp.svg" width="17" height="17" alt="">Model Context Protocol</a><a href="../n8n/"><img src="../../assets/icons/ai-n8n.svg" width="17" height="17" alt="">n8n</a><a href="../ollama/"><img src="../../assets/icons/ai-ollama.svg" width="17" height="17" alt="">Ollama</a><a href="../onnx/"><img src="../../assets/icons/ai-onnx.svg" width="17" height="17" alt="">ONNX Runtime</a><a href="../openai/"><img src="../../assets/icons/ai-openai.svg" width="17" height="17" alt="">OpenAI Responses API</a><a href="../opencv/"><img src="../../assets/icons/ai-opencv.svg" width="17" height="17" alt="">OpenCV</a><a href="../pytorch/"><img src="../../assets/icons/ai-pytorch.svg" width="17" height="17" alt="">PyTorch</a><a href="../qdrant/"><img src="../../assets/icons/ai-qdrant.svg" width="17" height="17" alt="">Qdrant</a><a href="../rag/"><img src="../../assets/icons/cl-rag.svg" width="17" height="17" alt="">Retrieval-Augmented Generation</a><a href="../scikit-learn/"><img src="../../assets/icons/ai-scikit-learn.svg" width="17" height="17" alt="">scikit-learn</a><a href="../streamlit/"><img src="../../assets/icons/ai-streamlit.svg" width="17" height="17" alt="">Streamlit</a><a href="../tensorflow/"><img src="../../assets/icons/ai-tensorflow.svg" width="17" height="17" alt="">TensorFlow</a><a href="../token-efficiency/"><img src="../../assets/icons/cl-token-efficiency.svg" width="17" height="17" alt="">Token Efficiency</a></details></div><div id="topiclinks" hidden><a href="#command-guide">WebAssembly commands</a><a href="#working-examples">Working examples</a><a href="#contents">Contents</a><a href="#1-modules-and-execution-model">1. Modules and execution model</a><a href="#2-binary-tooling-and-inspection">2. Binary tooling and inspection</a><a href="#3-numeric-types-and-constants">3. Numeric types and constants</a><a href="#4-operand-stack-and-local-variables">4. Operand stack and local variables</a><a href="#5-arithmetic-and-bit-operations">5. Arithmetic and bit operations</a><a href="#6-comparisons-and-selecting-values">6. Comparisons and selecting values</a><a href="#7-structured-control-flow">7. Structured control flow</a><a href="#8-loop-example">8. Loop example</a><a href="#9-functions-and-signatures">9. Functions and signatures</a><a href="#10-linear-memory">10. Linear memory</a><a href="#11-load-and-store-instructions">11. Load and store instructions</a><a href="#12-data-segments-and-utf-8-strings">12. Data segments and UTF-8 strings</a><a href="#13-globals-and-state">13. Globals and state</a><a href="#14-imports-and-host-capabilities">14. Imports and host capabilities</a><a href="#15-javascript-instantiation">15. JavaScript instantiation</a><a href="#16-typed-arrays-and-memory-views">16. Typed arrays and memory views</a><a href="#17-tables-and-indirect-calls">17. Tables and indirect calls</a><a href="#18-conversions-and-floating-point-behavior">18. Conversions and floating-point behavior</a><a href="#19-compiling-high-level-languages">19. Compiling high-level languages</a><a href="#20-wasi-and-standalone-runtimes">20. WASI and standalone runtimes</a><a href="#21-traps-and-debugging">21. Traps and debugging</a><a href="#22-performance-and-portability">22. Performance and portability</a><a href="#23-security-and-interface-design">23. Security and interface design</a><a href="#further-reading">Further reading</a></div><small role="status" id="none" hidden data-i="noMatches">No matches.</small></aside>
+<div id="paper"><div class="banner">
+<a class="eyebrow" href="../../#cat-1"><img src="../../assets/icons/blocks.svg" alt="">Programming</a><h1>WebAssembly Cheat Sheet<span>.</span></h1>
+<p>Read Wasm modules, work with linear memory and call WebAssembly from JavaScript.</p>
+<div class="controls"><span class="filetag">HTML</span><a href="README.md"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M10 12.5 8 15l2 2.5" />
+  <path d="m14 12.5 2 2.5-2 2.5" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z" />
+</svg><span data-i="viewSource">View source</span></a><a href="webassembly-cheat-sheet.pdf" download><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <polyline points="7 10 12 15 17 10" />
+  <line x1="12" x2="12" y1="15" y2="3" />
+</svg>PDF</a><a href="starter.zip" download>Starter ZIP</a><button id="share" data-i="copyLink">Copy link</button><button id="mark">Bookmark</button></div></div>
+
+<div id="docbody" class="markdown-body">
+<!-- POST BODY START -->
+<section id="cli-reference"><h2 id="command-guide">WebAssembly commands</h2><p>Open the examples folder from Starter ZIP in Bash. WABT with wat2wasm and wasm-interp on PATH. These modules expose parameterless functions so the interpreter can invoke them directly. Run each example independently. Return to this directory after trying project commands. Use a scratch copy because build steps can replace output files.</p><p>Check covers inspection and local calculations. Change includes builds, installs and script runs. Use trusted source files only.</p><p><a href="https://github.com/WebAssembly/wabt">Official reference</a> · 30 commands</p><div class="cli-jump"><a href="#working-examples">3 code examples ↓</a><a href="#cli-group-0">Run the examples</a><a href="#cli-group-1">Tools and runtime</a><a href="#cli-group-2">Round trips</a><a href="#cli-group-3">Check individual files</a><a href="#cli-group-4">Review files in Bash</a></div><div class="cli-group"><h3 id="cli-group-0">Run the examples</h3><div class="cli-item" data-effect="Change"><p><strong>Change</strong> Evaluate a stack expression. sum returns i32:42.</p><pre><code class="language-bash">wat2wasm add.wat -o add.wasm &amp;&amp; wasm-interp add.wasm --run-all-exports</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Select a result with a condition. positive returns i32:1.</p><pre><code class="language-bash">wat2wasm branch.wat -o branch.wasm &amp;&amp; wasm-interp branch.wasm --run-all-exports</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Read a byte from linear memory. second returns i32:66.</p><pre><code class="language-bash">wat2wasm memory.wat -o memory.wasm &amp;&amp; wasm-interp memory.wasm --run-all-exports</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-1">Tools and runtime</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check the WABT release before using experimental syntax.</p><pre><code class="language-bash">wat2wasm --version</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Compile the text module to a WebAssembly binary.</p><pre><code class="language-bash">wat2wasm add.wat -o add.wasm</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Validate the compiled module independently of an application host.</p><pre><code class="language-bash">wasm-validate add.wasm</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Read section headers to identify code and export sections.</p><pre><code class="language-bash">wasm-objdump -h add.wasm</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect type information and exported function signatures.</p><pre><code class="language-bash">wasm-objdump -x add.wasm</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> View decoded instructions and byte offsets.</p><pre><code class="language-bash">wasm-objdump -d add.wasm</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Review raw section bytes for a small known module.</p><pre><code class="language-bash">wasm-objdump -s add.wasm</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Decode the module into readable text on standard output.</p><pre><code class="language-bash">wasm2wat add.wasm</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Write a nested expression representation into a separate file.</p><pre><code class="language-bash">wasm2wat --fold-exprs add.wasm -o folded.wat</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-2">Round trips</h3><div class="cli-item" data-effect="Change"><p><strong>Change</strong> Reassemble the folded form before comparing behavior.</p><pre><code class="language-bash">wat2wasm folded.wat -o roundtrip.wasm</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check that the exported sum still returns 42 after conversion.</p><pre><code class="language-bash">wasm-interp roundtrip.wasm --run-all-exports</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Follow stack operations while interpreting the trusted fixture.</p><pre><code class="language-bash">wasm-interp add.wasm --run-all-exports --trace</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Keep available symbolic names for inspection.</p><pre><code class="language-bash">wat2wasm --debug-names branch.wat -o named.wasm</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect the custom name section alongside the exports.</p><pre><code class="language-bash">wasm-objdump -x named.wasm</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Prepare the memory example as a standalone binary.</p><pre><code class="language-bash">wat2wasm memory.wat -o bytes.wasm</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Limit the raw display to the initial data segment.</p><pre><code class="language-bash">wasm-objdump -j Data -s bytes.wasm</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check compatibility with the installed Node engine.</p><pre><code class="language-bash">node -e &#x27;console.log(WebAssembly.validate(require(&quot;fs&quot;).readFileSync(&quot;add.wasm&quot;)))&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Instantiate the local module and call its exported function from JavaScript.</p><pre><code class="language-bash">node -e &#x27;WebAssembly.instantiate(require(&quot;fs&quot;).readFileSync(&quot;add.wasm&quot;)).then(r=&gt;console.log(r.instance.exports.sum()))&#x27;</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-3">Check individual files</h3><div class="cli-item" data-effect="Change"><p><strong>Change</strong> Evaluate a stack expression. Build a distinct binary and check its types and stack discipline.</p><pre><code class="language-bash">wat2wasm add.wat -o add-checked.wasm &amp;&amp; wasm-validate add-checked.wasm</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Select a result with a condition. Build a distinct binary and check its types and stack discipline.</p><pre><code class="language-bash">wat2wasm branch.wat -o branch-checked.wasm &amp;&amp; wasm-validate branch-checked.wasm</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Read a byte from linear memory. Build a distinct binary and check its types and stack discipline.</p><pre><code class="language-bash">wat2wasm memory.wat -o memory-checked.wasm &amp;&amp; wasm-validate memory-checked.wasm</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-4">Review files in Bash</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check that all three downloads are present and nonempty before troubleshooting a missing entry point.</p><pre><code class="language-bash">ls -lh add.wat branch.wat memory.wat</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Number blank lines as well as source lines to match the locations in diagnostics for the first example.</p><pre><code class="language-bash">nl -ba add.wat | head -n 24</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect the file type and line endings when the second example behaves differently after transfer.</p><pre><code class="language-bash">file branch.wat</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Read the opening declarations of the third example without executing it.</p><pre><code class="language-bash">sed -n &#x27;1,12p&#x27; memory.wat</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Compare source line counts after copying snippets. A missing final newline can affect the totals.</p><pre><code class="language-bash">wc -l add.wat branch.wat memory.wat</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> After saving an untouched copy in a sibling original folder, compare it with your edits. A status of one means the files differ.</p><pre><code class="language-bash">diff -u ../original/add.wat add.wat</code></pre></div>
+</div></section><section class="workshop"><h2 id="working-examples">Working examples</h2><p>Open the examples folder from Starter ZIP in Bash. WABT with wat2wasm and wasm-interp on PATH. These modules expose parameterless functions so the interpreter can invoke them directly. Run each example independently. Return to this directory after trying project commands. Use a scratch copy because build steps can replace output files.</p><h3 id="recipe-1">1. Evaluate a stack expression</h3><p>Push two i32 operands before addition. The operator removes both operands and leaves exactly one value on the stack, satisfying the function return type.</p><p>Save as <code>add.wat</code></p><pre><code class="language-wasm">(module
+  (func (export &quot;sum&quot;) (result i32)
+    i32.const 17
+    i32.const 25
+    i32.add))</code></pre><p><strong>Run</strong></p><pre><code class="language-bash">wat2wasm add.wat -o add.wasm &amp;&amp; wasm-interp add.wasm --run-all-exports</code></pre><blockquote><p><strong>Expected result</strong> · sum returns i32:42</p></blockquote><h3 id="recipe-2">2. Select a result with a condition</h3><p>Compare two signed integers and feed the boolean result into an if expression. Both branches must leave one i32. Reverse the comparison to exercise the zero case.</p><p>Save as <code>branch.wat</code></p><pre><code class="language-wasm">(module
+  (func (export &quot;positive&quot;) (result i32)
+    i32.const 7
+    i32.const 0
+    i32.gt_s
+    if (result i32)
+      i32.const 1
+    else
+      i32.const 0
+    end))</code></pre><p><strong>Run</strong></p><pre><code class="language-bash">wat2wasm branch.wat -o branch.wasm &amp;&amp; wasm-interp branch.wasm --run-all-exports</code></pre><blockquote><p><strong>Expected result</strong> · positive returns i32:1</p></blockquote><h3 id="recipe-3">3. Read a byte from linear memory</h3><p>Initialize memory with two ASCII bytes at offset zero. Loading offset one reads the second byte. The unsigned load extends that byte to i32 without changing its sign.</p><p>Save as <code>memory.wat</code></p><pre><code class="language-wasm">(module
+  (memory 1)
+  (data (i32.const 0) &quot;AB&quot;)
+  (func (export &quot;second&quot;) (result i32)
+    i32.const 1
+    i32.load8_u))</code></pre><p><strong>Run</strong></p><pre><code class="language-bash">wat2wasm memory.wat -o memory.wasm &amp;&amp; wasm-interp memory.wasm --run-all-exports</code></pre><blockquote><p><strong>Expected result</strong> · second returns i32:66</p></blockquote></section>
+
+<blockquote>
+<p>A practical reference to the WebAssembly core virtual machine, WebAssembly Text (WAT), JavaScript embedding, compilation, memory, WASI, and safe deployment. The examples emphasize portable core instructions and explicitly distinguish host APIs from the instruction set.</p>
+</blockquote>
+<p>A practical reference organized from fundamental concepts to production considerations. Examples are independent unless explicitly stated otherwise. Check the target environment and version before applying them in a production system.</p>
+<h2 id="contents">Contents</h2>
+<ol>
+<li><p><a href="#1-modules-and-execution-model">Modules and execution model</a></p>
+</li>
+<li><p><a href="#2-binary-tooling-and-inspection">Binary tooling and inspection</a></p>
+</li>
+<li><p><a href="#3-numeric-types-and-constants">Numeric types and constants</a></p>
+</li>
+<li><p><a href="#4-operand-stack-and-local-variables">Operand stack and local variables</a></p>
+</li>
+<li><p><a href="#5-arithmetic-and-bit-operations">Arithmetic and bit operations</a></p>
+</li>
+<li><p><a href="#6-comparisons-and-selecting-values">Comparisons and selecting values</a></p>
+</li>
+<li><p><a href="#7-structured-control-flow">Structured control flow</a></p>
+</li>
+<li><p><a href="#8-loop-example">Loop example</a></p>
+</li>
+<li><p><a href="#9-functions-and-signatures">Functions and signatures</a></p>
+</li>
+<li><p><a href="#10-linear-memory">Linear memory</a></p>
+</li>
+<li><p><a href="#11-load-and-store-instructions">Load and store instructions</a></p>
+</li>
+<li><p><a href="#12-data-segments-and-utf-8-strings">Data segments and UTF-8 strings</a></p>
+</li>
+<li><p><a href="#13-globals-and-state">Globals and state</a></p>
+</li>
+<li><p><a href="#14-imports-and-host-capabilities">Imports and host capabilities</a></p>
+</li>
+<li><p><a href="#15-javascript-instantiation">JavaScript instantiation</a></p>
+</li>
+<li><p><a href="#16-typed-arrays-and-memory-views">Typed arrays and memory views</a></p>
+</li>
+<li><p><a href="#17-tables-and-indirect-calls">Tables and indirect calls</a></p>
+</li>
+<li><p><a href="#18-conversions-and-floating-point-behavior">Conversions and floating-point behavior</a></p>
+</li>
+<li><p><a href="#19-compiling-high-level-languages">Compiling high-level languages</a></p>
+</li>
+<li><p><a href="#20-wasi-and-standalone-runtimes">WASI and standalone runtimes</a></p>
+</li>
+<li><p><a href="#21-traps-and-debugging">Traps and debugging</a></p>
+</li>
+<li><p><a href="#22-performance-and-portability">Performance and portability</a></p>
+</li>
+<li><p><a href="#23-security-and-interface-design">Security and interface design</a></p>
+</li>
+</ol>
+<hr>
+<h2 id="1-modules-and-execution-model">1. Modules and execution model</h2>
+<p>WebAssembly, abbreviated Wasm, is a portable binary instruction format for a stack-based abstract machine. It is not a replacement for JavaScript, an operating system, or a general file format for native executables. A module describes functions, imports, exports, tables, memories and globals. A host validates, compiles and instantiates it; an instance has the runtime state associated with that module. Several instances may share compiled code without sharing mutable state unless deliberately configured.</p>
+<p><strong>Syntax and example</strong></p>
+<pre><code class="language-wat">(module
+  (func (export "answer") (result i32)
+    i32.const 42))
+</code></pre>
+<p><strong>Interpretation and pitfalls.</strong> WAT is a readable textual representation, not the binary itself. The function places the result on the operand stack. The export is a host-visible name, independent of any source-language name. Validation checks instruction types and control structure before execution, but it does not prove application correctness.</p>
+<p><strong>Practice and self-check.</strong> Compile the module, instantiate it, and call answer. The integer 42 should be returned on every call. Create two instances with identical exports; each instance can be used independently.</p>
+<h2 id="2-binary-tooling-and-inspection">2. Binary tooling and inspection</h2>
+<p>A .wasm binary contains a magic header, version and ordered sections representing types, imports, functions, memory, data and other declarations. WABT provides utilities for converting text to binary and inspecting the binary. An assembler is useful when learning the virtual instruction set directly. For application-sized programs, a compiler normally generates Wasm from a higher-level language. Keep the original sources and appropriate debugging information rather than treating disassembly as a complete representation of source semantics.</p>
+<p><strong>Syntax and example</strong></p>
+<pre><code class="language-bash">wat2wasm answer.wat -o answer.wasm
+wasm-validate answer.wasm
+wasm2wat answer.wasm -o roundtrip.wat
+wasm-objdump -x answer.wasm
+</code></pre>
+<p><strong>Interpretation and pitfalls.</strong> A successful validation confirms well-formedness for the enabled features, not that the chosen host provides all imports. Binary encodings use variable-length LEB128 integers in many fields; tools handle these details. Different text formatting may round-trip to equivalent binary behavior.</p>
+<p><strong>Practice and self-check.</strong> Add an incorrect result type to a text function and observe the validation error. Restore the correct declaration and inspect its export and code sections.</p>
+<h2 id="3-numeric-types-and-constants">3. Numeric types and constants</h2>
+<p>Baseline numeric values are i32, i64, f32 and f64, corresponding to 32-bit and 64-bit integers and IEEE floating-point formats. Integers are fixed-width bit patterns; an instruction determines signed versus unsigned interpretation. Core arithmetic does not silently widen an i32 operation into an i64 operation. Reference types and vector types exist in appropriate feature sets. Unlike JavaScript Number, integer arithmetic has precise modular semantics, which is important for hashes, parsers and binary protocols.</p>
+<p><strong>Syntax and example</strong></p>
+<pre><code class="language-wat">(func (export "wrap") (result i32)
+  i32.const -1
+  i32.const 1
+  i32.add)
+</code></pre>
+<p><strong>Interpretation and pitfalls.</strong> The sum wraps to zero modulo 2^32. i32.div_s interprets operands as signed, while i32.div_u treats them as unsigned. Integer division by zero traps; signed division of the minimum signed value by negative one also traps. Floating division follows floating-point semantics.</p>
+<p><strong>Practice and self-check.</strong> Calculate the result of i32.const 7, i32.const 3, i32.div_u; expect 2. Replace division by remainder and expect 1. Compare signed and unsigned interpretations of -1.</p>
+<h2 id="4-operand-stack-and-local-variables">4. Operand stack and local variables</h2>
+<p>Unlike x86 assembly, WebAssembly does not name physical registers for its basic arithmetic operations. Each instruction consumes typed operands from an abstract operand stack and pushes results. Parameters and locals are indexed, with optional symbolic names in WAT. Locals have a declared type and default initialization. local.get pushes a value, local.set consumes one, and local.tee stores a value while also leaving it on the stack. The runtime may compile this representation to registers internally.</p>
+<p><strong>Syntax and example</strong></p>
+<pre><code class="language-wat">(func (export "square") (param $n i32) (result i32)
+  (local $tmp i32)
+  local.get $n
+  local.tee $tmp
+  local.get $tmp
+  i32.mul)
+</code></pre>
+<p><strong>Interpretation and pitfalls.</strong> Both multiplication operands are present when i32.mul executes. The final stack value matches the function's declared result. A stray extra value or incompatible local type can make a function invalid. The operand stack differs from a manually managed C stack in linear memory.</p>
+<p><strong>Practice and self-check.</strong> Trace the operand stack for square(5), writing its values after every instruction. The function returns 25. Rewrite using two local.get instructions and verify the same result.</p>
+<h2 id="5-arithmetic-and-bit-operations">5. Arithmetic and bit operations</h2>
+<p>Arithmetic instructions have type prefixes. i32.add, i32.sub, i32.mul, i32.and, i32.or and i32.xor manipulate 32-bit patterns. Shift instructions distinguish logical and arithmetic right shifts; rotation instructions preserve shifted-out bits by wrapping them around. i32.clz counts leading zeros, i32.ctz counts trailing zeros and i32.popcnt counts set bits. Shift counts are interpreted modulo the integer width, so a count of 32 on i32 behaves like zero. These operations are frequently useful in compact binary code.</p>
+<p><strong>Syntax and example</strong></p>
+<pre><code class="language-wat">(func (export "extract") (param $x i32) (result i32)
+  local.get $x
+  i32.const 8
+  i32.shr_u
+  i32.const 255
+  i32.and)
+</code></pre>
+<p><strong>Interpretation and pitfalls.</strong> This extracts bits eight through fifteen from a 32-bit number. The unsigned right shift inserts zero bits, whereas signed right shift replicates the sign bit. Bit masks should match the bit width of the value.</p>
+<p><strong>Practice and self-check.</strong> Pass hexadecimal 0x12345678 and expect 0x56, which is decimal 86. Try zero and all-one inputs. Adapt the function to extract the highest byte.</p>
+<h2 id="6-comparisons-and-selecting-values">6. Comparisons and selecting values</h2>
+<p>Comparison instructions consume two operands of the stated type and return i32 zero or one. Signed integer comparisons use suffixes such as lt_s and ge_s; unsigned comparisons use lt_u and ge_u. i32.eqz compares a single integer against zero. Unlike x86 condition flags, a comparison result is an ordinary stack value. The select instruction takes two values followed by an i32 condition, producing the first value when the condition is nonzero and the second when it is zero.</p>
+<p><strong>Syntax and example</strong></p>
+<pre><code class="language-wat">(func (export "max") (param $a i32) (param $b i32) (result i32)
+  local.get $a
+  local.get $b
+  local.get $a
+  local.get $b
+  i32.gt_s
+  select)
+</code></pre>
+<p><strong>Interpretation and pitfalls.</strong> This selects the larger signed integer. Both candidate expressions are evaluated before select; it is not a lazy if expression and is unsuitable for guarding a trapping operation. Floating comparisons and NaN require separate attention.</p>
+<p><strong>Practice and self-check.</strong> Check max(-5, -2) returns -2. Replace the comparison with i32.gt_u and predict why the signed result for max(-1, 1) changes.</p>
+<h2 id="7-structured-control-flow">7. Structured control flow</h2>
+<p>Wasm uses structured block, loop and if constructs rather than arbitrary jumps to instruction addresses. br targets an enclosing structured label; br_if branches conditionally based on an i32 value; br_table selects a target from a list. A branch to a block exits that block, while a branch to a loop begins another loop iteration. A label can be symbolic in WAT or numeric by nesting depth. Values carried across branch boundaries must satisfy the target label type.</p>
+<p><strong>Syntax and example</strong></p>
+<pre><code class="language-wat">(func (export "absish") (param $x i32) (result i32)
+  local.get $x
+  i32.const 0
+  i32.lt_s
+  if (result i32)
+    i32.const 0
+    local.get $x
+    i32.sub
+  else
+    local.get $x
+  end)
+</code></pre>
+<p><strong>Interpretation and pitfalls.</strong> The two branches both provide an i32 result. Negating the most negative i32 wraps to itself, so this function is a modular absolute value, not a checked mathematical absolute value. Structured control simplifies validation but does not guarantee termination.</p>
+<p><strong>Practice and self-check.</strong> Test -12, 12 and 0. Design a distinct error result or wider result type for the signed minimum input.</p>
+<h2 id="8-loop-example">8. Loop example</h2>
+<p>A loop is a structural branch target, not an automatic counter. Establish loop invariants explicitly and ensure each iteration either advances toward termination or deliberately waits for a host action. For unsigned counters, a decrement after checking for zero often avoids underflow. A loop may execute zero times when wrapped by an outer exit block. Return values must match declared result types; using a local accumulator is convenient in introductory examples.</p>
+<p><strong>Syntax and example</strong></p>
+<pre><code class="language-wat">(func (export "sum") (param $n i32) (result i32)
+  (local $s i32)
+  block $done
+    loop $again
+      local.get $n
+      i32.eqz
+      br_if $done
+      local.get $s
+      local.get $n
+      i32.add
+      local.set $s
+      local.get $n
+      i32.const 1
+      i32.sub
+      local.set $n
+      br $again
+    end
+  end
+  local.get $s)
+</code></pre>
+<p><strong>Interpretation and pitfalls.</strong> Treat n as an unsigned count. A negative host argument represents a very large count and could consume substantial execution time. The sum wraps modulo 2^32. Hosts may impose execution limits, but many browser embeddings provide no automatic instruction budget.</p>
+<p><strong>Practice and self-check.</strong> Verify sum(0)=0 and sum(4)=10. Introduce a host-side maximum accepted count. Trace the accumulator at the start of each iteration for input three.</p>
+<h2 id="9-functions-and-signatures">9. Functions and signatures</h2>
+<p>A module can declare named function types and define functions with multiple parameters and results supported by the selected feature set. Direct call invokes a function by index; WAT permits symbolic references. Parameters are values, not pointers except by application convention. A function has no automatic access to arbitrary host objects. Arguments must appear on the operand stack in the declared order, followed by call. Results are pushed back onto the caller's stack.</p>
+<p><strong>Syntax and example</strong></p>
+<pre><code class="language-wat">(module
+  (func $double (param $v i32) (result i32)
+    local.get $v i32.const 2 i32.mul)
+  (func (export "tripleDouble") (param $x i32) (result i32)
+    local.get $x call $double
+    i32.const 3 i32.mul))
+</code></pre>
+<p><strong>Interpretation and pitfalls.</strong> Calling an internal function does not require exporting it. The runtime enforces compatible function types. Recursion and deep call trees may exhaust the runtime stack. Do not assume that Wasm implementations perform all tail-call optimizations.</p>
+<p><strong>Practice and self-check.</strong> Call tripleDouble(7) and expect 42. Change the helper to add its operand to itself; the exported behavior remains equivalent modulo 2^32.</p>
+<h2 id="10-linear-memory">10. Linear memory</h2>
+<p>A memory is a contiguous byte-addressed region with a size measured in 64 KiB pages. Memory access uses an integer address interpreted as an offset. A memory declaration may set a minimum and optional maximum; memory.grow requests more pages and returns the previous page count or -1 on failure for memory32. Bounds checks prevent accessing beyond the declared memory, but a pointer into the wrong valid region can still corrupt application data. Separate allocations and object lifetimes remain software concerns.</p>
+<p><strong>Syntax and example</strong></p>
+<pre><code class="language-wat">(module
+  (memory (export "memory") 1 4)
+  (func (export "size") (result i32)
+    memory.size)
+  (func (export "grow") (param i32) (result i32)
+    local.get 0 memory.grow))
+</code></pre>
+<p><strong>Interpretation and pitfalls.</strong> The initial size is one page. A request to grow by two returns one on success, after which size returns three. A subsequent growth exceeding the maximum fails without increasing the size. Browser views of memory may need to be recreated after growth.</p>
+<p><strong>Practice and self-check.</strong> Check initial buffer length equals 65536 bytes. Grow the memory and obtain a new typed array from memory.buffer. Confirm the new bounds before writing.</p>
+<h2 id="11-load-and-store-instructions">11. Load and store instructions</h2>
+<p>Linear memory is little-endian. A load consumes an address and pushes the requested value; a store consumes an address and a value. Narrow integer loads may sign-extend or zero-extend, such as i32.load8_s and i32.load8_u. Stores like i32.store8 retain only the low byte. Optional immediate offsets and alignment hints specify memory access details. Ordinary memory accesses need not be naturally aligned, but atomic memory operations have specific alignment requirements.</p>
+<p><strong>Syntax and example</strong></p>
+<pre><code class="language-wat">(func (export "put") (param $addr i32) (param $x i32)
+  local.get $addr local.get $x i32.store)
+(func (export "get") (param $addr i32) (result i32)
+  local.get $addr i32.load)
+</code></pre>
+<p><strong>Interpretation and pitfalls.</strong> These functions assume the enclosing module declares memory. Accessing four bytes near the end of a memory can trap if any accessed byte is out of bounds. An offset is added to the base address without permitting an out-of-bounds location.</p>
+<p><strong>Practice and self-check.</strong> Store 0x12345678 at address zero and use the host to inspect bytes 78, 56, 34, 12 in hexadecimal. Load at zero to recover the original value.</p>
+<h2 id="12-data-segments-and-utf-8-strings">12. Data segments and UTF-8 strings</h2>
+<p>A data segment initializes selected bytes of linear memory when a module is instantiated, or can be used with bulk memory operations if passive. The core instruction set does not define a universal string type for linear memory. Interfaces commonly use a pointer and byte length; a compiler-specific allocator may manage those locations. UTF-8 is often used at the host boundary. Count bytes rather than Unicode code points or JavaScript UTF-16 code units when passing buffer lengths.</p>
+<p><strong>Syntax and example</strong></p>
+<pre><code class="language-wat">(module
+  (memory (export "memory") 1)
+  (data (i32.const 16) "hello")
+  (func (export "ptr") (result i32) i32.const 16)
+  (func (export "len") (result i32) i32.const 5))
+</code></pre>
+<p><strong>Interpretation and pitfalls.</strong> This data segment writes five bytes, without a NUL terminator. The host reads exactly five bytes and decodes them. A C interface expecting a NUL-terminated string would need an additional byte and compatible lifetime conventions.</p>
+<p><strong>Practice and self-check.</strong> Use new TextDecoder().decode(new Uint8Array(memory.buffer, ptr(), len())) in JavaScript. Expect hello. Try a multibyte UTF-8 string with an accurately calculated byte length.</p>
+<h2 id="13-globals-and-state">13. Globals and state</h2>
+<p>Globals contain typed values and may be immutable or mutable. They can be imported or exported to communicate selected state between a module and its host. A mutable global can be changed with global.set; global.get retrieves the current value. Immutable globals cannot be assigned by instructions. A separate instance generally has its own defined mutable globals, while imported globals may be shared intentionally. Globals are not the same as arbitrarily addressed memory.</p>
+<p><strong>Syntax and example</strong></p>
+<pre><code class="language-wat">(module
+  (global $count (mut i32) (i32.const 0))
+  (func (export "next") (result i32)
+    global.get $count i32.const 1 i32.add global.set $count
+    global.get $count))
+</code></pre>
+<p><strong>Interpretation and pitfalls.</strong> Calls increment the counter with modular overflow. Mutable state makes results depend on call history. If the host needs deterministic tests, create fresh instances or provide a well-defined reset operation. Global access does not imply inter-thread atomicity.</p>
+<p><strong>Practice and self-check.</strong> Call next three times and expect 1, 2, 3. Create a fresh instance and confirm its first call returns 1. Consider a reset export if the instance is intentionally long-lived.</p>
+<h2 id="14-imports-and-host-capabilities">14. Imports and host capabilities</h2>
+<p>An imported function, memory, table or global is supplied by the host during instantiation, with a matching type. An import is identified by a module name and field name. The core virtual machine has no built-in arbitrary network, filesystem or DOM access: these capabilities come through the embedding or ABI. Imports are capability boundaries, so grant only the resources needed. An import may throw a host exception or produce side effects outside the module.</p>
+<p><strong>Syntax and example</strong></p>
+<pre><code class="language-wat">(module
+  (import "env" "log" (func $log (param i32)))
+  (func (export "run")
+    i32.const 42 call $log))
+</code></pre>
+<p><strong>Interpretation and pitfalls.</strong> A browser host supplies {env:{log: console.log}} when instantiating. Logging is not part of WebAssembly core. A missing or incompatible import produces an instantiation/linking error, while a provided function may fail during execution.</p>
+<p><strong>Practice and self-check.</strong> Provide a custom log function that appends values to an array. Call run, then verify the array equals [42]. Remove the import and compare the reported error.</p>
+<h2 id="15-javascript-instantiation">15. JavaScript instantiation</h2>
+<p>The browser WebAssembly API can compile and instantiate binary data. instantiate returns a module and instance when given bytes, but returns an instance directly when given an already compiled Module. instantiateStreaming combines fetching, compilation and instantiation when server configuration is suitable. The module binary must be accessible under ordinary network and cross-origin rules. Handle asynchronous failures explicitly and avoid relying on global variable names for exported functions.</p>
+<p><strong>Syntax and example</strong></p>
+<pre><code class="language-javascript">const resp = await fetch("answer.wasm");
+if (!resp.ok) throw new Error("HTTP " + resp.status);
+const bytes = await resp.arrayBuffer();
+const { instance } = await WebAssembly.instantiate(bytes, {});
+console.log(instance.exports.answer());
+</code></pre>
+<p><strong>Interpretation and pitfalls.</strong> The example assumes the answer module and a JavaScript module or async scope. Streaming instantiation normally requires a correct application/wasm MIME type. Exported i64 values cross modern JavaScript APIs as BigInt, not ordinary Number.</p>
+<p><strong>Practice and self-check.</strong> Try a missing URL, then a valid module. Add a function accepting i64 and pass 42n rather than 42. Distinguish a network failure from a Wasm compile or link error.</p>
+<h2 id="16-typed-arrays-and-memory-views">16. Typed arrays and memory views</h2>
+<p>JavaScript uses ArrayBuffer or SharedArrayBuffer and typed views to inspect Wasm linear memory. Uint8Array is convenient for raw bytes; DataView offers explicit endian control for multibyte fields. A view must cover valid offsets and lengths. When nonshared memory grows, earlier buffers can become detached; shared memory also has view-length considerations. Refresh views from memory.buffer after operations that might grow or reallocate memory. Host-side code should not retain a pointer after a module frees its allocation.</p>
+<p><strong>Syntax and example</strong></p>
+<pre><code class="language-javascript">const mem = instance.exports.memory;
+const bytes = new Uint8Array(mem.buffer);
+bytes.set([1, 2, 3, 4], 0);
+const view = new DataView(mem.buffer);
+console.log(view.getUint32(0, true));
+</code></pre>
+<p><strong>Interpretation and pitfalls.</strong> true requests little-endian interpretation, matching Wasm memory. The result is 0x04030201. A typed array's element index is not necessarily a byte offset: Uint32Array index 1 refers to bytes four through seven.</p>
+<p><strong>Practice and self-check.</strong> Read an unaligned 16-bit field at byte offset one using DataView. Check your byte calculations and recreate views after any memory growth.</p>
+<h2 id="17-tables-and-indirect-calls">17. Tables and indirect calls</h2>
+<p>Tables hold reference values and provide the machinery for indirect calls, including many compiler-generated virtual dispatch and function-pointer patterns. The call_indirect instruction specifies an expected function type and consumes a table index along with function arguments. A runtime checks that the referenced entry exists and matches the expected type. Null entries, out-of-range indices and mismatched types cause traps. These dynamic checks are distinct from application-level authorization or input validation.</p>
+<p><strong>Syntax and example</strong></p>
+<pre><code class="language-wat">(module
+  (type $op (func (param i32) (result i32)))
+  (func $id (type $op) local.get 0)
+  (table 1 funcref)
+  (elem (i32.const 0) $id)
+  (func (export "apply") (param i32 i32) (result i32)
+    local.get 0 local.get 1 call_indirect (type $op)))
+</code></pre>
+<p><strong>Interpretation and pitfalls.</strong> The exported apply expects a value followed by a table index; only index zero is populated here. Tables are not byte buffers and their entries are not ordinary memory pointers. Indirect-call checks do not guarantee that calling the chosen function is logically appropriate.</p>
+<p><strong>Practice and self-check.</strong> Verify apply(10,0)=10 and observe a trap for apply(10,1). Add another matching function and explicitly initialize an additional table entry.</p>
+<h2 id="18-conversions-and-floating-point-behavior">18. Conversions and floating-point behavior</h2>
+<p>Integer and floating conversions have explicit source and destination types. i64.extend_i32_s sign-extends; i64.extend_i32_u zero-extends. i32.wrap_i64 discards the high half. Floating truncation instructions convert toward zero and may trap for NaN or out-of-range values; saturating variants have different behavior where available. Reinterpret instructions preserve bits rather than computing numeric conversions. Floating arithmetic may propagate NaN, and some NaN payload details should not be treated as portable application data.</p>
+<p><strong>Syntax and example</strong></p>
+<pre><code class="language-wat">(func (export "toDouble") (param i32) (result f64)
+  local.get 0 f64.convert_i32_s)
+(func (export "low") (param i64) (result i32)
+  local.get 0 i32.wrap_i64)
+</code></pre>
+<p><strong>Interpretation and pitfalls.</strong> The signed conversion maps -1 to floating -1.0; an unsigned conversion maps the same pattern to 4294967295. Conversion is different from reinterpreting the bits of an f32 as an i32.</p>
+<p><strong>Practice and self-check.</strong> Convert a negative integer via signed and unsigned instructions. Try wrapping i64 value 4294967297n and expect 1. Define handling for floating inputs outside the target integer range.</p>
+<h2 id="19-compiling-high-level-languages">19. Compiling high-level languages</h2>
+<p>Many Wasm applications originate in C, C++, Rust or other languages. A toolchain selects a target, emits object code, links runtime helpers, and determines host integration. Emscripten provides a browser-oriented environment and JavaScript glue for many C and C++ programs. WASI-oriented toolchains instead target specific standardized host interfaces. A bare core module may not have a standard allocator, main function or libc. Preserve the exact build configuration and distinguish debugging from optimized output.</p>
+<p><strong>Syntax and example</strong></p>
+<pre><code class="language-bash"># Emscripten: add.c defines int add(int a,int b)
+emcc add.c -O2 --no-entry -sEXPORTED_FUNCTIONS='["_add"]' -sMODULARIZE=1 -o add.js
+</code></pre>
+<p><strong>Interpretation and pitfalls.</strong> The generated JavaScript wrapper and Wasm file work together and are not necessarily interchangeable with a bare module built by another compiler. Emscripten export naming and configuration should be checked against the selected toolchain. Source-language undefined behavior can still cause incorrect compiled code.</p>
+<p><strong>Practice and self-check.</strong> Write a two-argument C addition function; load the generated modularized runtime per its documentation. Compare output for 20 and 22 with the WAT implementation.</p>
+<h2 id="20-wasi-and-standalone-runtimes">20. WASI and standalone runtimes</h2>
+<p>WASI defines host interface families for Wasm programs outside or alongside web embeddings. A WASI program can access resources such as clocks, streams or preopened directories when its runtime grants them. The precise imports, component conventions and supported interface version vary by target and runtime. WASI is not identical to Linux system calls, POSIX or browser JavaScript. Avoid assuming an application can open arbitrary host files by default. Use explicit permissions and predictable working directories.</p>
+<p><strong>Syntax and example</strong></p>
+<pre><code class="language-bash"># Example for a WASI-compatible command module
+wasmtime run application.wasm
+</code></pre>
+<p><strong>Interpretation and pitfalls.</strong> This command presumes a compatible Wasmtime installation and suitable module; tool options and interface versions depend on the environment. A module built for Emscripten browser glue may not run as a WASI command. Distinguish core modules, components and host adapters.</p>
+<p><strong>Practice and self-check.</strong> Build a small standard-output program using a WASI-targeted toolchain. Run without directory permissions first. If it needs a fixture file, grant only the separate test directory according to runtime documentation.</p>
+<h2 id="21-traps-and-debugging">21. Traps and debugging</h2>
+<p>A trap aborts the current Wasm execution for conditions such as unreachable, integer division by zero or out-of-bounds memory access. JavaScript embeddings commonly report WebAssembly.RuntimeError. CompileError and LinkError identify other stages; imported host code can throw its own exceptions. A trap does not necessarily reset all prior mutable state or reverse externally visible side effects. Record the inputs and inspect exported state before deciding whether an instance can safely be reused.</p>
+<p><strong>Syntax and example</strong></p>
+<pre><code class="language-wat">(func (export "divide") (param i32 i32) (result i32)
+  local.get 0 local.get 1 i32.div_s)
+</code></pre>
+<p><strong>Interpretation and pitfalls.</strong> divide(10,2) returns 5; divide(10,0) traps. A robust interface can reject invalid input at the boundary or return an explicitly modeled error. Source maps or DWARF may help map compiled code to source, depending on toolchain and debugger.</p>
+<p><strong>Practice and self-check.</strong> Catch the exception around divide(10,0) in the host. Check valid calls separately. Avoid a catch-all that silently presents every error as a successful zero result.</p>
+<h2 id="22-performance-and-portability">22. Performance and portability</h2>
+<p>Wasm can provide efficient typed numeric computation and predictable compilation, but it is not automatically faster than optimized JavaScript. Costs include startup compilation, boundary calls, copying arrays, memory allocation and data conversion. Group work into substantial batches rather than crossing the host boundary for every pixel or element. Optional SIMD, threads and other instructions require feature compatibility and sometimes security-related host configuration. Benchmark full workloads with warmup, representative input and correctness checks.</p>
+<p><strong>Syntax and example</strong></p>
+<pre><code class="language-javascript">const start = performance.now();
+const result = instance.exports.sum(10000);
+const elapsed = performance.now() - start;
+console.log({result, elapsed});
+</code></pre>
+<p><strong>Interpretation and pitfalls.</strong> A single timing is noisy and may include startup effects. Keep validation separate from performance measurement, use multiple repetitions and compare against an equivalent baseline. Shared-memory concurrency requires atomic operations and a sound protocol, not just shared views.</p>
+<p><strong>Practice and self-check.</strong> Compare repeated tiny calls with a batched implementation. Record total elapsed time, input size and memory-copy costs separately. Confirm both outputs match before interpreting any speedup.</p>
+<h2 id="23-security-and-interface-design">23. Security and interface design</h2>
+<p>Wasm validation, typed control flow and linear-memory bounds offer isolation within a correctly implemented runtime, but they are not an automatic guarantee of application security. Untrusted modules can consume CPU or memory, send invalid requests through imports, or exploit bugs in the runtime or host interface. Source languages can contain memory-safety bugs within the module's accessible linear memory. Restrict imports, resource limits and data sizes. Treat module binaries and decoded data as untrusted inputs.</p>
+<p><strong>Syntax and example</strong></p>
+<pre><code class="language-javascript">function checkedRange(ptr, len, memory) {
+  if (!Number.isInteger(ptr) || !Number.isInteger(len) || ptr &lt; 0 || len &lt; 0 || ptr &gt; memory.buffer.byteLength || len &gt; memory.buffer.byteLength - ptr) throw new RangeError("Invalid range");
+  return new Uint8Array(memory.buffer, ptr, len);
+}
+</code></pre>
+<p><strong>Interpretation and pitfalls.</strong> Subtraction-based checking avoids relying on addition overflowing a fixed-width representation. Normalize unsigned i32 pointer representations when appropriate, and enforce application allocation bounds as well as raw memory bounds. Check ownership and lifetime of returned views.</p>
+<p><strong>Practice and self-check.</strong> Attempt negative offsets, oversized lengths and a zero-length range at the memory end. Define an explicit policy for maximum allowed payload sizes even if linear memory is much larger.</p>
+<h2 id="further-reading">Further reading</h2>
+<ul>
+<li>WebAssembly Core Specification and JavaScript API specification (webassembly.org).</li>
+<li>MDN WebAssembly guides and API reference.</li>
+<li>WABT and Emscripten documentation; WASI documentation for the selected runtime.</li>
+</ul>
+<hr>
+<p>Use the examples to build small controlled experiments, then consult the named primary references for complete specifications and edge cases. Verify assumptions about inputs, outputs, dependencies, execution environment and error behavior before integrating a snippet into a larger program.</p>
+
+<!-- POST BODY END -->
+</div>
+<nav class="more-guides" aria-label="Related guides"><strong>More in Programming</strong><div><a href="../python/">Python ↗</a><a href="../javascript/">JavaScript ↗</a><a href="../typescript/">TypeScript ↗</a><a href="../../#cat-1">View all 27</a></div></nav><div class="neighbors" role="navigation" aria-label="Adjacent cheat sheets"><a rel="prev" href="../typescript/"><small>← Previous</small><strong>TypeScript</strong><span>Programming</span></a><a rel="next" href="../windows-batch/"><small>Next →</small><strong>Windows Batch</strong><span>Programming</span></a></div><a class="back" href="../../#library">← All cheat sheets</a></div>
+<aside id="outline"><b data-i="onThisPage">On this page</b><a href="#command-guide">WebAssembly commands</a><a href="#working-examples">Working examples</a><a href="#contents">Contents</a><a href="#1-modules-and-execution-model">1. Modules and execution model</a><a href="#2-binary-tooling-and-inspection">2. Binary tooling and inspection</a><a href="#3-numeric-types-and-constants">3. Numeric types and constants</a><a href="#4-operand-stack-and-local-variables">4. Operand stack and local variables</a><a href="#5-arithmetic-and-bit-operations">5. Arithmetic and bit operations</a><a href="#6-comparisons-and-selecting-values">6. Comparisons and selecting values</a><a href="#7-structured-control-flow">7. Structured control flow</a><a href="#8-loop-example">8. Loop example</a><a href="#9-functions-and-signatures">9. Functions and signatures</a><a href="#10-linear-memory">10. Linear memory</a><a href="#11-load-and-store-instructions">11. Load and store instructions</a><a href="#12-data-segments-and-utf-8-strings">12. Data segments and UTF-8 strings</a><a href="#13-globals-and-state">13. Globals and state</a><a href="#14-imports-and-host-capabilities">14. Imports and host capabilities</a><a href="#15-javascript-instantiation">15. JavaScript instantiation</a><a href="#16-typed-arrays-and-memory-views">16. Typed arrays and memory views</a><a href="#17-tables-and-indirect-calls">17. Tables and indirect calls</a><a href="#18-conversions-and-floating-point-behavior">18. Conversions and floating-point behavior</a><a href="#19-compiling-high-level-languages">19. Compiling high-level languages</a><a href="#20-wasi-and-standalone-runtimes">20. WASI and standalone runtimes</a><a href="#21-traps-and-debugging">21. Traps and debugging</a><a href="#22-performance-and-portability">22. Performance and portability</a><a href="#23-security-and-interface-design">23. Security and interface design</a><a href="#further-reading">Further reading</a></aside></div>
+<div class="floats"><button class="settings" aria-label="Reading settings" title="Settings"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 7h5m4 0h11M2 17h11m4 0h5"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg></button><a href="#top" aria-label="Back to top">↑</a></div>
+<dialog id="prefs"><div class="cap"><strong data-i="settings">Settings</strong><button data-close aria-label="Close">✕</button></div><div id="options"></div></dialog>
+<dialog id="zoom"><button data-close aria-label="Close">✕</button><img alt="Expanded diagram"></dialog>
+</main>
+<footer><div class="wrap"><div class="columns"><div><a class="brand" href="../../"><img src="../../assets/mark.svg" width="36" height="36" alt="">CheatNotes</a><p>Open-source references for programming, databases, and security.</p><a href="mailto:awjunaid@proton.me">awjunaid@proton.me</a></div><div><h2>Explore</h2><a href="../../#library">Cheat sheets</a><a href="../../#bookmarks">Bookmarks</a><a href="../../about/">About us</a></div><div><h2>Community</h2><a href="../../contribution/">Contribute</a><a href="../../contact/">Contact</a><a href="https://github.com/cheatnotes/cheatnotes">GitHub ↗</a></div><div><h2>Policies</h2><a href="../../privacy-policy/">Privacy policy</a><a href="../../terms-and-conditions/">Terms and conditions</a><a href="https://github.com/cheatnotes/cheatnotes/blob/main/SECURITY.md">Security policy ↗</a></div></div><div class="bottom"><span>© <span id="year">2026</span> Cheat Notes For Dummies</span><div><button id="sharelink">Copy page link</button><a href="#top">Back to top ↑</a></div></div></div></footer><div role="status" id="toast"></div><script defer src="../../assets/common.js"></script>
+<script src="../../assets/vendor/purify.js"></script>
+<script src="../../assets/vendor/marked.js"></script>
+<script src="../../assets/markdown.js"></script>
+<script src="../../assets/reader.js"></script><script>if(location.protocol==='file:')for(const a of document.links){const h=a.getAttribute('href');if(h && /^\.\.?\/[^#]*\/(?:#.*)?$|^\.\.?\/?(?:#.*)?$/.test(h))a.href=h.replace(/\/(?=#|$)/,'/index.html')}</script><script src="../../assets/header.js"></script><script src="../../assets/commands.js"></script><a class="support-fallback" href="https://www.buymeacoffee.com/awjunaid" target="_blank" rel="noopener noreferrer">Buy me a coffee ↗</a>
+<script defer data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="awjunaid" data-description="Support me on Buy me a coffee!" data-message="Support my work and help me create more free cybersecurity, programming, and technical resources." data-color="#FF5F5F" data-position="Right" data-x_margin="18" data-y_margin="18"></script></body></html>

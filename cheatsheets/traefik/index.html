@@ -1,0 +1,913 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="tR05lOekMlvyW2aQhkb6RSHb5uMJy-KS9ENMnnBA7nk" />
+<meta name="msvalidate.01" content="C478675322B3A175B29EBD6032D910E5" />
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TB678975"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Traefik Cheat Sheet | CheatNotes</title>
+<meta name="description" content="Traefik cheat sheet. Connect an entry point, path router, prefix middleware and local backend with the file provider.">
+<link rel="canonical" href="https://cheatnotes.github.io/cheatsheets/traefik/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="theme-color" content="#f2fcf6">
+<meta name="application-name" content="CheatNotes">
+<meta name="author" content="CheatNotes">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="CheatNotes">
+<meta property="og:url" content="https://cheatnotes.github.io/cheatsheets/traefik/">
+<meta property="og:title" content="Traefik Cheat Sheet | CheatNotes">
+<meta property="og:description" content="Traefik cheat sheet. Connect an entry point, path router, prefix middleware and local backend with the file provider.">
+<meta property="og:image" content="https://cheatnotes.github.io/social-images/traefik.png">
+<meta property="og:image:secure_url" content="https://cheatnotes.github.io/social-images/traefik.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Traefik Cheat Sheet by CheatNotes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Traefik Cheat Sheet | CheatNotes">
+<meta name="twitter:description" content="Traefik cheat sheet. Connect an entry point, path router, prefix middleware and local backend with the file provider.">
+<meta name="twitter:image" content="https://cheatnotes.github.io/social-images/traefik-twitter.png">
+<meta name="twitter:image:alt" content="Traefik Cheat Sheet by CheatNotes">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Traefik Cheat Sheet", "description": "Traefik cheat sheet. Connect an entry point, path router, prefix middleware and local backend with the file provider.", "url": "https://cheatnotes.github.io/cheatsheets/traefik/", "mainEntityOfPage": "https://cheatnotes.github.io/cheatsheets/traefik/", "author": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/"}, "image": "https://cheatnotes.github.io/social-images/traefik.png", "inLanguage": "en", "keywords": ["Traefik Cheat Sheet", "DevOps Tools", "Traefik examples", "Traefik reference"], "articleSection": "DevOps Tools", "publisher": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/", "logo": "https://cheatnotes.github.io/assets/apple-touch-icon.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CheatNotes", "item": "https://cheatnotes.github.io/"}, {"@type": "ListItem", "position": 2, "name": "DevOps Tools", "item": "https://cheatnotes.github.io/#cat-8"}, {"@type": "ListItem", "position": 3, "name": "Traefik Cheat Sheet", "item": "https://cheatnotes.github.io/cheatsheets/traefik/"}]}]}</script>
+<link rel="stylesheet" href="../../assets/site.css"><meta name="keywords" content="Traefik Cheat Sheet, DevOps Tools, Traefik examples, Traefik reference"><link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/markdown.css">
+<link rel="stylesheet" href="../../assets/header.css">
+<link rel="stylesheet" href="../../assets/commands.css"></head>
+<body id="top">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TB678975" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<header class="mast"><div class="wrap">
+<a class="brand" href="../../" aria-label="CheatNotes home"><img src="../../assets/mark.svg" width="36" height="36" alt=""><span>Cheat<b>Notes</b></span></a>
+<nav aria-label="Main" id="main-nav"><a id="browse" aria-current="true" href="../../#library"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m16 6 4 14" />
+  <path d="M12 6v14" />
+  <path d="M8 8v12" />
+  <path d="M4 4v16" />
+</svg>Cheat sheets</a><a id="saved" href="../../#bookmarks"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+</svg>Bookmarks<span id="count"></span></a><a  href="../../contribution/">Contribute</a><a id="about" href="../../about/">About</a><a class="reach" href="../../contact/">Contact</a></nav>
+<div class="head-tools"><a class="head-find" aria-label="Search cheat sheets" title="Search cheat sheets" href="../../#find-"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" />
+</svg></a>
+<a class="github" href="https://github.com/cheatnotes/cheatnotes.github.io" target="_blank" rel="noopener" aria-label="GitHub repository"><img src="../../assets/github.svg" width="19" height="19" alt=""><span>GitHub</span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg></a>
+<button class="menu-btn" aria-controls="main-nav" aria-expanded="false" aria-label="Open navigation"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <line x1="4" x2="20" y1="12" y2="12" />
+  <line x1="4" x2="20" y1="6" y2="6" />
+  <line x1="4" x2="20" y1="18" y2="18" />
+</svg></button></div>
+</div></header>
+<main id="reader" data-slug="traefik">
+<div id="progressline"></div>
+<div class="strip"><div class="crumbs"><a href="../../">Home</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><a href="../../#cat-8">DevOps Tools</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><strong>Traefik</strong></div>
+<div class="controls"><button id="sides" data-i="docsBtn">Docs</button><button id="tocToggle" data-i="onThisPage">On this page</button><button id="theme">Light</button><button class="settings" data-i="settings">Settings</button></div></div>
+<div class="columns3">
+<aside id="libraryside" aria-label="Cheat sheet navigation"><div class="libhead"><div class="tabbar"><button id="libtab" aria-pressed="true">Library · 182</button><button id="topictab" aria-pressed="false">Topics</button></div><label class="libsearch"><i class="glyph search-icon"></i><input type="search" id="filtertopic" autocomplete="off" aria-label="Search cheat sheets" placeholder="Search sheets…"></label></div><div id="directory"><details data-category="Programming"><summary>Programming<span>27</span></summary><a href="../assembly-language/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../c/"><img src="../../assets/c.svg" width="17" height="17" alt="">C</a><a href="../csharp/"><img src="../../assets/csharp.svg" width="17" height="17" alt="">C#</a><a href="../cpp/"><img src="../../assets/cplusplus.svg" width="17" height="17" alt="">C++</a><a href="../dart/"><img src="../../assets/dart.svg" width="17" height="17" alt="">Dart</a><a href="../erlang/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Erlang</a><a href="../fortran/"><img src="../../assets/icons/sigma.svg" width="17" height="17" alt="">Fortran</a><a href="../go/"><img src="../../assets/go.svg" width="17" height="17" alt="">Go</a><a href="../java/"><img src="../../assets/java.svg" width="17" height="17" alt="">Java</a><a href="../javascript/"><img src="../../assets/javascript.svg" width="17" height="17" alt="">JavaScript</a><a href="../json/"><img src="../../assets/icons/braces.svg" width="17" height="17" alt="">JSON</a><a href="../julia/"><img src="../../assets/icons/orbit.svg" width="17" height="17" alt="">Julia</a><a href="../kotlin/"><img src="../../assets/kotlin.svg" width="17" height="17" alt="">Kotlin</a><a href="../mastering-python/"><img src="../../assets/icons/book-marked.svg" width="17" height="17" alt="">Mastering Python</a><a href="../matlab/"><img src="../../assets/icons/chart-spline.svg" width="17" height="17" alt="">MATLAB</a><a href="../perl/"><img src="../../assets/perl.svg" width="17" height="17" alt="">Perl</a><a href="../php/"><img src="../../assets/php.svg" width="17" height="17" alt="">PHP</a><a href="../powershell-reference/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">PowerShell Essentials</a><a href="../python/"><img src="../../assets/python.svg" width="17" height="17" alt="">Python</a><a href="../r/"><img src="../../assets/icons/chart-scatter.svg" width="17" height="17" alt="">R</a><a href="../ruby/"><img src="../../assets/ruby.svg" width="17" height="17" alt="">Ruby</a><a href="../rust/"><img src="../../assets/rust.svg" width="17" height="17" alt="">Rust</a><a href="../secure-scripting/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">Secure Scripting</a><a href="../swift/"><img src="../../assets/swift.svg" width="17" height="17" alt="">Swift</a><a href="../typescript/"><img src="../../assets/typescript.svg" width="17" height="17" alt="">TypeScript</a><a href="../webassembly/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">WebAssembly</a><a href="../windows-batch/"><img src="../../assets/icons/file-code.svg" width="17" height="17" alt="">Windows Batch</a></details><details data-category="Databases"><summary>Databases<span>13</span></summary><a href="../database-controls/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Hardening</a><a href="../elasticsearch/"><img src="../../assets/elasticsearch.svg" width="17" height="17" alt="">Elasticsearch</a><a href="../mariadb/"><img src="../../assets/mariadb.svg" width="17" height="17" alt="">MariaDB</a><a href="../mongodb/"><img src="../../assets/mongodb.svg" width="17" height="17" alt="">MongoDB</a><a href="../mysql/"><img src="../../assets/mysql.svg" width="17" height="17" alt="">MySQL</a><a href="../nosql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">NoSQL</a><a href="../oracledb/"><img src="../../assets/oracle.svg" width="17" height="17" alt="">Oracle Database</a><a href="../postgresql/"><img src="../../assets/postgresql.svg" width="17" height="17" alt="">PostgreSQL</a><a href="../redis/"><img src="../../assets/redis.svg" width="17" height="17" alt="">Redis</a><a href="../query-design/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">Secure Query Design</a><a href="../sql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">SQL</a><a href="../mssql/"><img src="../../assets/microsoftsqlserver.svg" width="17" height="17" alt="">SQL Server</a><a href="../sqlite/"><img src="../../assets/sqlite.svg" width="17" height="17" alt="">SQLite</a></details><details data-category="Security"><summary>Security<span>25</span></summary><a href="../access-models/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Access Control Models</a><a href="../cryptography/"><img src="../../assets/icons/lock-keyhole.svg" width="17" height="17" alt="">Applied Cryptography</a><a href="../assessment-scope/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Assessment Scope</a><a href="../defensive-tools/"><img src="../../assets/icons/shield-plus.svg" width="17" height="17" alt="">Defensive Security Tools</a><a href="../dependency-audits/"><img src="../../assets/icons/package-check.svg" width="17" height="17" alt="">Dependency Audits</a><a href="../forensic-response/"><img src="../../assets/icons/fingerprint.svg" width="17" height="17" alt="">Forensic Response</a><a href="../framework-controls/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">Framework Security</a><a href="../hardware-controls/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Hardware Protection</a><a href="../js-sql-injection/"><img src="../../assets/icons/file-lock-2.svg" width="17" height="17" alt="">JavaScript SQL Safety</a><a href="../layer-2-security/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Layer 2 Security</a><a href="../layered-controls/"><img src="../../assets/icons/shield.svg" width="17" height="17" alt="">Layered Defenses</a><a href="../osint-ethics/"><img src="../../assets/icons/scale.svg" width="17" height="17" alt="">OSINT Ethics</a><a href="../owasp-checklist/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">OWASP Review Checklist</a><a href="../owasp-concepts/"><img src="../../assets/icons/book-open.svg" width="17" height="17" alt="">OWASP Risk Concepts</a><a href="../owasp-top-10/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">OWASP Top 10</a><a href="../privilege-review/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Privilege Review</a><a href="../responsible-reporting/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Responsible Disclosure</a><a href="../tool-governance/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Security Tool Controls</a><a href="../session-security/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Session Security</a><a href="../startup-audit/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">Startup Auditing</a><a href="../stored-sqli/"><img src="../../assets/icons/database-backup.svg" width="17" height="17" alt="">Stored SQL Injection Prevention</a><a href="../union-sql-injection-attack/"><img src="../../assets/icons/combine.svg" width="17" height="17" alt="">UNION SQL Injection Prevention</a><a href="../web-ctf/"><img src="../../assets/icons/flag.svg" width="17" height="17" alt="">Web CTF Defense</a><a href="../web-assessment/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Web Security Reviews</a><a href="../browser-security/"><img src="../../assets/icons/panels-top-left.svg" width="17" height="17" alt="">XSS Prevention</a></details><details data-category="Computer Science"><summary>Computer Science<span>11</span></summary><a href="../algorithms/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Algorithms &amp; Data Structures</a><a href="../assembly/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../binary-foundations/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Binary Foundations</a><a href="../computer-circuits/"><img src="../../assets/icons/circuit-board.svg" width="17" height="17" alt="">Computer Circuits</a><a href="../hardware/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Hardware</a><a href="../computer-organization/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Organization</a><a href="../computer-vision/"><img src="../../assets/icons/scan-eye.svg" width="17" height="17" alt="">Computer Vision</a><a href="../deep-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Deep Learning</a><a href="../large-language-models/"><img src="../../assets/icons/messages-square.svg" width="17" height="17" alt="">Large Language Models</a><a href="../local-mac/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Local MAC Addresses</a><a href="../machine-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Machine Learning</a></details><details data-category="Infrastructure"><summary>Infrastructure<span>13</span></summary><a href="../cisco-ios/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">Cisco IOS</a><a href="../cloud-systems/"><img src="../../assets/icons/cloud.svg" width="17" height="17" alt="">Cloud Systems</a><a href="../networking/"><img src="../../assets/icons/globe.svg" width="17" height="17" alt="">Computer Networking</a><a href="../container-controls/"><img src="../../assets/icons/container.svg" width="17" height="17" alt="">Container Security</a><a href="../devops/"><img src="../../assets/icons/infinity.svg" width="17" height="17" alt="">DevOps Engineering</a><a href="../industrial-security/"><img src="../../assets/icons/factory.svg" width="17" height="17" alt="">Industrial Security</a><a href="../ip-headers/"><img src="../../assets/icons/layers.svg" width="17" height="17" alt="">IP Packet Headers</a><a href="../network-boundaries/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Network Boundaries</a><a href="../service-ports/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Network Service Ports</a><a href="../tcp-ip/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">TCP/IP</a><a href="../tcpdump/"><img src="../../assets/icons/cable.svg" width="17" height="17" alt="">tcpdump</a><a href="../windows-cmd/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Windows CMD</a><a href="../wireshark/"><img src="../../assets/icons/activity.svg" width="17" height="17" alt="">Wireshark Filters</a></details><details data-category="Further Reading"><summary>Further Reading<span>8</span></summary><a href="../arp-defense/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">ARP Defense</a><a href="../database-systems/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Systems</a><a href="../kali-administration/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Kali Linux Administration</a><a href="../quantum-foundations/"><img src="../../assets/icons/atom.svg" width="17" height="17" alt="">Quantum Mechanics</a><a href="../search-operators/"><img src="../../assets/icons/search.svg" width="17" height="17" alt="">Search Operators</a><a href="../security-reporting/"><img src="../../assets/icons/file-check-2.svg" width="17" height="17" alt="">Security Assessment Reporting</a><a href="../social-engineering-defense/"><img src="../../assets/icons/users-round.svg" width="17" height="17" alt="">Social Engineering Defense</a><a href="../human-brain/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">The Human Brain</a></details><details data-category="Frameworks"><summary>Frameworks<span>20</span></summary><a href="../angular/"><img src="../../assets/icons/fw-angular.svg" width="17" height="17" alt="">Angular</a><a href="../aspnet-core/"><img src="../../assets/icons/fw-aspnet-core.svg" width="17" height="17" alt="">ASP.NET Core</a><a href="../astro/"><img src="../../assets/icons/fw-astro.svg" width="17" height="17" alt="">Astro</a><a href="../django/"><img src="../../assets/icons/fw-django.svg" width="17" height="17" alt="">Django</a><a href="../express/"><img src="../../assets/icons/fw-express.svg" width="17" height="17" alt="">Express.js</a><a href="../fastapi/"><img src="../../assets/icons/fw-fastapi.svg" width="17" height="17" alt="">FastAPI</a><a href="../fastify/"><img src="../../assets/icons/fw-fastify.svg" width="17" height="17" alt="">Fastify</a><a href="../flask/"><img src="../../assets/icons/fw-flask.svg" width="17" height="17" alt="">Flask</a><a href="../flutter/"><img src="../../assets/icons/fw-flutter.svg" width="17" height="17" alt="">Flutter</a><a href="../laravel/"><img src="../../assets/icons/fw-laravel.svg" width="17" height="17" alt="">Laravel</a><a href="../nestjs/"><img src="../../assets/icons/fw-nestjs.svg" width="17" height="17" alt="">NestJS</a><a href="../nextjs/"><img src="../../assets/icons/fw-nextjs.svg" width="17" height="17" alt="">Next.js</a><a href="../nuxt/"><img src="../../assets/icons/fw-nuxt.svg" width="17" height="17" alt="">Nuxt</a><a href="../react/"><img src="../../assets/icons/fw-react.svg" width="17" height="17" alt="">React</a><a href="../rails/"><img src="../../assets/icons/fw-rails.svg" width="17" height="17" alt="">Ruby on Rails</a><a href="../solidjs/"><img src="../../assets/icons/fw-solidjs.svg" width="17" height="17" alt="">SolidJS</a><a href="../spring-boot/"><img src="../../assets/icons/fw-spring-boot.svg" width="17" height="17" alt="">Spring Boot</a><a href="../svelte/"><img src="../../assets/icons/fw-svelte.svg" width="17" height="17" alt="">Svelte</a><a href="../sveltekit/"><img src="../../assets/icons/fw-sveltekit.svg" width="17" height="17" alt="">SvelteKit</a><a href="../vue/"><img src="../../assets/icons/fw-vue.svg" width="17" height="17" alt="">Vue.js</a></details><details data-category="DevOps Tools" open><summary>DevOps Tools<span>20</span></summary><a href="../ansible/"><img src="../../assets/icons/ops-ansible.svg" width="17" height="17" alt="">Ansible</a><a href="../argo-cd/"><img src="../../assets/icons/ops-argo-cd.svg" width="17" height="17" alt="">Argo CD</a><a href="../caddy/"><img src="../../assets/icons/ops-caddy.svg" width="17" height="17" alt="">Caddy</a><a href="../circleci/"><img src="../../assets/icons/ops-circleci.svg" width="17" height="17" alt="">CircleCI</a><a href="../docker/"><img src="../../assets/icons/ops-docker.svg" width="17" height="17" alt="">Docker</a><a href="../git/"><img src="../../assets/icons/ops-git.svg" width="17" height="17" alt="">Git</a><a href="../github-actions/"><img src="../../assets/icons/ops-github-actions.svg" width="17" height="17" alt="">GitHub Actions</a><a href="../gitlab-ci/"><img src="../../assets/icons/ops-gitlab-ci.svg" width="17" height="17" alt="">GitLab CI/CD</a><a href="../grafana/"><img src="../../assets/icons/ops-grafana.svg" width="17" height="17" alt="">Grafana</a><a href="../helm/"><img src="../../assets/icons/ops-helm.svg" width="17" height="17" alt="">Helm</a><a href="../jenkins/"><img src="../../assets/icons/ops-jenkins.svg" width="17" height="17" alt="">Jenkins</a><a href="../kubernetes/"><img src="../../assets/icons/ops-kubernetes.svg" width="17" height="17" alt="">Kubernetes</a><a href="../nginx/"><img src="../../assets/icons/ops-nginx.svg" width="17" height="17" alt="">NGINX</a><a href="../opentelemetry/"><img src="../../assets/icons/ops-opentelemetry.svg" width="17" height="17" alt="">OpenTelemetry</a><a href="../opentofu/"><img src="../../assets/icons/ops-opentofu.svg" width="17" height="17" alt="">OpenTofu</a><a href="../podman/"><img src="../../assets/icons/ops-podman.svg" width="17" height="17" alt="">Podman</a><a href="../prometheus/"><img src="../../assets/icons/ops-prometheus.svg" width="17" height="17" alt="">Prometheus</a><a href="../pulumi/"><img src="../../assets/icons/ops-pulumi.svg" width="17" height="17" alt="">Pulumi</a><a href="../terraform/"><img src="../../assets/icons/ops-terraform.svg" width="17" height="17" alt="">Terraform</a><a href="../traefik/" aria-current="page" class="current"><img src="../../assets/icons/ops-traefik.svg" width="17" height="17" alt="">Traefik</a></details><details data-category="Cloud"><summary>Cloud<span>20</span></summary><a href="../linode/"><img src="../../assets/icons/cl-linode.svg" width="17" height="17" alt="">Akamai Linode</a><a href="../alibaba-cloud/"><img src="../../assets/icons/cl-alibaba-cloud.svg" width="17" height="17" alt="">Alibaba Cloud</a><a href="../aws/"><img src="../../assets/icons/cl-aws.svg" width="17" height="17" alt="">AWS</a><a href="../backblaze/"><img src="../../assets/icons/cl-backblaze.svg" width="17" height="17" alt="">Backblaze B2</a><a href="../cloudflare/"><img src="../../assets/icons/cl-cloudflare.svg" width="17" height="17" alt="">Cloudflare Workers</a><a href="../digitalocean/"><img src="../../assets/icons/cl-digitalocean.svg" width="17" height="17" alt="">DigitalOcean</a><a href="../firebase/"><img src="../../assets/icons/cl-firebase.svg" width="17" height="17" alt="">Firebase Hosting</a><a href="../google-cloud/"><img src="../../assets/icons/cl-google-cloud.svg" width="17" height="17" alt="">Google Cloud</a><a href="../hetzner/"><img src="../../assets/icons/cl-hetzner.svg" width="17" height="17" alt="">Hetzner Cloud</a><a href="../ibm-cloud/"><img src="../../assets/icons/cl-ibm-cloud.svg" width="17" height="17" alt="">IBM Cloud</a><a href="../azure/"><img src="../../assets/icons/cl-azure.svg" width="17" height="17" alt="">Microsoft Azure</a><a href="../netlify/"><img src="../../assets/icons/cl-netlify.svg" width="17" height="17" alt="">Netlify</a><a href="../openstack/"><img src="../../assets/icons/cl-openstack.svg" width="17" height="17" alt="">OpenStack</a><a href="../oracle-cloud/"><img src="../../assets/icons/cl-oracle-cloud.svg" width="17" height="17" alt="">Oracle Cloud Infrastructure</a><a href="../railway/"><img src="../../assets/icons/cl-railway.svg" width="17" height="17" alt="">Railway</a><a href="../render/"><img src="../../assets/icons/cl-render.svg" width="17" height="17" alt="">Render</a><a href="../snowflake/"><img src="../../assets/icons/cl-snowflake.svg" width="17" height="17" alt="">Snowflake</a><a href="../supabase/"><img src="../../assets/icons/cl-supabase.svg" width="17" height="17" alt="">Supabase</a><a href="../vercel/"><img src="../../assets/icons/cl-vercel.svg" width="17" height="17" alt="">Vercel</a><a href="../vultr/"><img src="../../assets/icons/cl-vultr.svg" width="17" height="17" alt="">Vultr</a></details><details data-category="AI Development"><summary>AI Development<span>25</span></summary><a href="../ai-agents/"><img src="../../assets/icons/cl-ai-agents.svg" width="17" height="17" alt="">AI Agents</a><a href="../ai-coding/"><img src="../../assets/icons/cl-ai-coding.svg" width="17" height="17" alt="">AI-Assisted Coding</a><a href="../claude/"><img src="../../assets/icons/ai-claude.svg" width="17" height="17" alt="">Claude API</a><a href="../claude-code/"><img src="../../assets/icons/ai-claude-code.svg" width="17" height="17" alt="">Claude Code</a><a href="../cursor/"><img src="../../assets/icons/ai-cursor.svg" width="17" height="17" alt="">Cursor</a><a href="../gemini/"><img src="../../assets/icons/ai-gemini.svg" width="17" height="17" alt="">Google Gemini API</a><a href="../gradio/"><img src="../../assets/icons/ai-gradio.svg" width="17" height="17" alt="">Gradio</a><a href="../hugging-face/"><img src="../../assets/icons/ai-hugging-face.svg" width="17" height="17" alt="">Hugging Face Transformers</a><a href="../keras/"><img src="../../assets/icons/ai-keras.svg" width="17" height="17" alt="">Keras</a><a href="../langchain/"><img src="../../assets/icons/ai-langchain.svg" width="17" height="17" alt="">LangChain</a><a href="../langgraph/"><img src="../../assets/icons/ai-langgraph.svg" width="17" height="17" alt="">LangGraph</a><a href="../mlflow/"><img src="../../assets/icons/ai-mlflow.svg" width="17" height="17" alt="">MLflow</a><a href="../mcp/"><img src="../../assets/icons/cl-mcp.svg" width="17" height="17" alt="">Model Context Protocol</a><a href="../n8n/"><img src="../../assets/icons/ai-n8n.svg" width="17" height="17" alt="">n8n</a><a href="../ollama/"><img src="../../assets/icons/ai-ollama.svg" width="17" height="17" alt="">Ollama</a><a href="../onnx/"><img src="../../assets/icons/ai-onnx.svg" width="17" height="17" alt="">ONNX Runtime</a><a href="../openai/"><img src="../../assets/icons/ai-openai.svg" width="17" height="17" alt="">OpenAI Responses API</a><a href="../opencv/"><img src="../../assets/icons/ai-opencv.svg" width="17" height="17" alt="">OpenCV</a><a href="../pytorch/"><img src="../../assets/icons/ai-pytorch.svg" width="17" height="17" alt="">PyTorch</a><a href="../qdrant/"><img src="../../assets/icons/ai-qdrant.svg" width="17" height="17" alt="">Qdrant</a><a href="../rag/"><img src="../../assets/icons/cl-rag.svg" width="17" height="17" alt="">Retrieval-Augmented Generation</a><a href="../scikit-learn/"><img src="../../assets/icons/ai-scikit-learn.svg" width="17" height="17" alt="">scikit-learn</a><a href="../streamlit/"><img src="../../assets/icons/ai-streamlit.svg" width="17" height="17" alt="">Streamlit</a><a href="../tensorflow/"><img src="../../assets/icons/ai-tensorflow.svg" width="17" height="17" alt="">TensorFlow</a><a href="../token-efficiency/"><img src="../../assets/icons/cl-token-efficiency.svg" width="17" height="17" alt="">Token Efficiency</a></details></div><div id="topiclinks" hidden><a href="#command-guide">Traefik commands</a><a href="#traefikyml">traefik.yml</a><a href="#routesyml">routes.yml</a><a href="#publicstatustxt">public/status.txt</a><a href="#ref-1-practice-lab">Practice lab</a><a href="#ref-3-traefik-reference">Traefik reference</a><a href="#ref-4-entrypoints">Entrypoints</a><a href="#ref-19-docker">Docker</a><a href="#ref-30-ingress">Ingress</a><a href="#ref-38-file">File</a><a href="#ref-56-metrics">Metrics</a><a href="#ref-70-retry">Retry</a><a href="#ref-73-docker-routing-configuration">Docker · Routing configuration</a><a href="#ref-84-headers">Headers</a><a href="#ref-90-ingress-nginx">Ingress nginx</a><a href="#ref-99-compress">Compress</a><a href="#ref-103-ratelimit">Ratelimit</a><a href="#ref-111-stripprefix">Stripprefix</a><a href="#ref-112-redirectscheme">Redirectscheme</a><a href="#ref-113-logs-and-accesslogs">Logs and accesslogs</a><a href="#ref-127-stripprefixregex">Stripprefixregex</a><a href="#ref-128-sources-and-reuse">Sources and reuse</a></div><small role="status" id="none" hidden data-i="noMatches">No matches.</small></aside>
+<div id="paper"><div class="banner">
+<a class="eyebrow" href="../../#cat-8"><img src="../../assets/icons/ops-traefik.svg" alt="">DevOps Tools</a><h1>Traefik Cheat Sheet<span>.</span></h1>
+<p>Connect an entry point, path router, prefix middleware and local backend with the file provider.</p>
+<div class="controls"><span class="filetag">HTML</span><a href="README.md"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M10 12.5 8 15l2 2.5" />
+  <path d="m14 12.5 2 2.5-2 2.5" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z" />
+</svg><span data-i="viewSource">View source</span></a><a href="traefik-cheat-sheet.pdf" download><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <polyline points="7 10 12 15 17 10" />
+  <line x1="12" x2="12" y1="15" y2="3" />
+</svg>PDF</a><a download="traefik-starter.zip" href="starter.zip">Starter ZIP</a><a href="reference-sources.zip" download>Sources</a><button id="share" data-i="copyLink">Copy link</button><button id="mark">Bookmark</button></div></div>
+
+<div id="docbody" class="markdown-body">
+<!-- POST BODY START -->
+<p>Connect an entry point, path router, prefix middleware and local backend with the file provider.</p>
+<section id="cli-reference"><h2 id="command-guide">Traefik commands</h2><p>Use Traefik v3 with a reviewed static configuration. Keep the dashboard and API private. The examples assume a secured dashboard route at admin.example.test and a curl configuration file containing authorized credentials with owner-only permissions. For local tests enable ping only on a loopback entry point.</p><p>Choose individual Bash examples by task. These are independent recipes, not a script to run in order. Replace sample names and IDs before use. Check covers inspection and diagnostics. Change includes local writes, service actions and deployments. Remove marks cleanup that can delete data. Verify the target and backups first.</p><p><a href="https://doc.traefik.io/traefik/reference/install-configuration/observability/healthcheck/cli/">Official reference</a> · 33 commands</p><div class="cli-jump"><a href="#cli-group-0">Startup and health</a><a href="#cli-group-1">Protected dashboard API</a><a href="#cli-group-2">Containers and Kubernetes</a></div><div class="cli-group"><h3 id="cli-group-0">Startup and health</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect the proxy version.</p><pre><code class="language-bash">traefik version</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Find available static flags.</p><pre><code class="language-bash">traefik --help</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Review the ping probe parameters.</p><pre><code class="language-bash">traefik healthcheck --help</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Launch with the chosen static file in the foreground.</p><pre><code class="language-bash">traefik --configFile=./traefik.yml</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Run a file-provider lab using flags instead of a static file.</p><pre><code class="language-bash">traefik --entrypoints.web.address=127.0.0.1:8000 --providers.file.filename=./dynamic.yml --providers.file.watch=true</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Launch a separate loopback health-check lab with default probe port.</p><pre><code class="language-bash">traefik --entrypoints.traefik.address=127.0.0.1:8080 --ping=true --ping.entrypoint=traefik</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check the local process through the enabled ping endpoint.</p><pre><code class="language-bash">traefik healthcheck --ping</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Verify a successful ping response on the lab entry point.</p><pre><code class="language-bash">curl -fsS http://127.0.0.1:8080/ping</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect a systemd installation.</p><pre><code class="language-bash">systemctl status traefik --no-pager</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Review provider and router errors.</p><pre><code class="language-bash">journalctl -u traefik -n 100 --no-pager</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-1">Protected dashboard API</h3><div class="cli-item" data-effect="Change"><p><strong>Change</strong> Set the trusted dashboard base URL.</p><pre><code class="language-bash">export ADMIN=https://admin.example.test</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Define a private API helper in Bash.</p><pre><code class="language-bash">ta() { curl -fsS --config &quot;$HOME/.traefik-curl&quot; &quot;$ADMIN/api/$1&quot;; }</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Confirm the version behind the dashboard.</p><pre><code class="language-bash">ta version</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect the count of active routers and services.</p><pre><code class="language-bash">ta overview</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check available traffic entry points.</p><pre><code class="language-bash">ta entrypoints</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> List provider-qualified HTTP router names.</p><pre><code class="language-bash">ta http/routers | jq -r &#x27;.[].name&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Review the web router rule, TLS and service.</p><pre><code class="language-bash">ta &#x27;http/routers/web@file&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Find actual backend service names.</p><pre><code class="language-bash">ta http/services | jq -r &#x27;.[].name&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect a file-provider service and server status.</p><pre><code class="language-bash">ta &#x27;http/services/web@file&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Review middleware configuration privately.</p><pre><code class="language-bash">ta http/middlewares</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check TCP routes when HTTP routing is bypassed.</p><pre><code class="language-bash">ta tcp/routers</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect UDP backends.</p><pre><code class="language-bash">ta udp/services</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Look for configuration errors. Also inspect individual objects when this field is empty.</p><pre><code class="language-bash">ta rawdata | jq &#x27;.errors&#x27;</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-2">Containers and Kubernetes</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Validate the Compose file before applying changes.</p><pre><code class="language-bash">docker compose config --quiet</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect provider refresh and backend selection.</p><pre><code class="language-bash">docker compose logs --tail 100 traefik</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check whether the backend shares a proxy network.</p><pre><code class="language-bash">docker inspect web --format &#x27;{{json .NetworkSettings.Networks}}&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Test a local host rule against the file-provider lab.</p><pre><code class="language-bash">curl -sSI -H &#x27;Host: web.example.test&#x27; http://127.0.0.1:8000/</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Identify the installed IngressClass.</p><pre><code class="language-bash">kubectl get ingressclass</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Review host and address assignments.</p><pre><code class="language-bash">kubectl get ingress -A</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect custom routes when the CRDs are installed.</p><pre><code class="language-bash">kubectl get ingressroutes.traefik.io -A</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Verify namespace-scoped middleware references.</p><pre><code class="language-bash">kubectl get middlewares.traefik.io -n demo</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Read proxy logs in a Kubernetes deployment.</p><pre><code class="language-bash">kubectl logs -n traefik deployment/traefik --tail=100</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Wait for an approved update to complete.</p><pre><code class="language-bash">kubectl rollout status -n traefik deployment/traefik --timeout=120s</code></pre></div>
+</div></section>
+<h2 id="quick-reference">Quick reference</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>entryPoint</code></td>
+<td>Listening socket</td>
+</tr>
+<tr>
+<td><code>router</code></td>
+<td>Match rule and service</td>
+</tr>
+<tr>
+<td><code>middleware</code></td>
+<td>Modify request before forwarding</td>
+</tr>
+<tr>
+<td><code>service</code></td>
+<td>Backend pool</td>
+</tr>
+</tbody></table>
+<h2 id="before-you-start">Before you start</h2>
+<p>Traefik v3, curl and Python 3. Run all commands from the extracted directory. The static file starts the listener and the dynamic file controls requests.</p>
+<p>Extract the Starter ZIP or save the files below with the indicated paths. Shell examples use a POSIX terminal.</p>
+<h2 id="starter-files">Starter files</h2>
+<h3 id="traefikyml"><code>traefik.yml</code></h3>
+<pre><code class="language-yaml">entryPoints:
+  preview:
+    address: "127.0.0.1:8085"
+providers:
+  file:
+    filename: ./routes.yml
+    watch: true
+</code></pre>
+<h3 id="routesyml"><code>routes.yml</code></h3>
+<pre><code class="language-yaml">http:
+  routers:
+    notes:
+      entryPoints: [preview]
+      rule: "PathPrefix(`/notes/`)"
+      middlewares: [trim]
+      service: local
+  middlewares:
+    trim:
+      stripPrefix:
+        prefixes: [/notes]
+  services:
+    local:
+      loadBalancer:
+        servers:
+          - url: "http://127.0.0.1:9002"
+</code></pre>
+<h3 id="publicstatustxt"><code>public/status.txt</code></h3>
+<pre><code class="language-text">preview online
+</code></pre>
+<h2 id="start-two-foreground-processes">Start two foreground processes</h2>
+<pre><code class="language-bash"># Terminal 1
+python3 -m http.server 9002 --bind 127.0.0.1 --directory public
+# Terminal 2
+traefik --configFile=traefik.yml
+</code></pre>
+<p>The router matches the incoming path first. The middleware removes /notes before Python receives the request. Keep both processes running during the checks.</p>
+<h2 id="compare-matching-and-unmatched-requests">Compare matching and unmatched requests</h2>
+<pre><code class="language-bash">curl -i http://127.0.0.1:8085/notes/status.txt
+curl -i http://127.0.0.1:8085/status.txt
+curl -i http://127.0.0.1:9002/status.txt
+</code></pre>
+<p>Expect 200, 404 and 200 in order. Only the first and last calls should reach Python. Stop both processes with Ctrl+C.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<p><strong>Unexpected 404</strong> — Read the Python access log. A request with /notes still present suggests the middleware was skipped.</p>
+<p><strong>Changes ignored</strong> — Review the watched file path. Entry point changes require restarting Traefik.</p>
+<h2 id="further-reading">Further reading</h2>
+<p><a href="https://doc.traefik.io/traefik/reference/routing-configuration/http/routing/router/">Traefik documentation</a></p>
+
+<h2 id="ref-1-practice-lab">Practice lab</h2>
+<h3 id="ref-2-two-routers-match-one-request">Two routers match one request</h3>
+<p>Create overlapping host and path rules in a lab. Send one request to each unique path and one to the overlap. Inspect the selected router, then check middleware order and the path received by the backend. Set explicit priorities when the intended choice is ambiguous.</p>
+<h2 id="ref-3-traefik-reference">Traefik reference</h2>
+<p>The following sections adapt project documentation. Examples are independent excerpts and may require the surrounding setup in their linked sources.</p>
+<h2 id="ref-4-entrypoints">Entrypoints</h2>
+<p><a href="https://github.com/traefik/traefik/blob/master/docs/content/reference/install-configuration/entrypoints.md">Source · traefik/traefik</a></p>
+<p>Listening for Incoming Connections/Requests</p>
+<h3 id="ref-5-configuration-example">Configuration Example</h3>
+<p>In the Helm Chart, the entryPoints <code>web</code> (port 80), <code>websecure</code> (port 443), <code>traefik</code> (port 8080) and <code>metrics</code> (port 9100) are created by default. The entryPoints <code>web</code>, <code>websecure</code> are exposed by default using a Service.</p>
+<p>The default behaviors can be overridden in the Helm Chart.</p>
+<h3 id="ref-6-asdefault">asDefault</h3>
+<p>If there is no entryPoint with the <code>asDefault</code> option set to <code>true</code>, then the list of default entryPoints includes all HTTP/TCP entryPoints.</p>
+<p>If at least one entryPoint has the <code>asDefault</code> option set to <code>true</code>, then the list of default entryPoints includes only entryPoints that have the <code>asDefault</code> option set to <code>true</code>.</p>
+<p>Some built-in entryPoints are always excluded from the list, namely: <code>traefik</code>.</p>
+<p>The <code>asDefault</code> option has no effect on UDP entryPoints. When a UDP router does not define the entryPoints option, it is attached to all available UDP entryPoints.</p>
+<h3 id="ref-7-allowacmebypass">allowACMEByPass</h3>
+<p>By default, Traefik creates an internal router with the highest possible priority (<code>MaxInt</code>) to handle ACME HTTP and TLS challenges. This ensures that certificate challenges always succeed, but it also prevents any user-defined router from intercepting challenge requests on the same entrypoint.</p>
+<p>The internal ACME HTTP challenge router is created without an explicit high priority, allowing user-defined routers to handle challenge requests instead.</p>
+<p>The TLS-ALPN challenge passthrough is enabled on the entrypoint, allowing user-defined TLS routers to handle TLS challenges.</p>
+<p>This is useful when you need custom handling of ACME challenges, for example when using a dedicated service to solve HTTP-01 or TLS-ALPN-01 challenges.</p>
+<p>When no TLS challenge resolver is configured, <code>allowACMEByPass</code> is implicitly enabled for TLS passthrough on all entrypoints.</p>
+<p>When <code>allowACMEByPass</code> is enabled and the entrypoint has an HTTP redirect configured (via <code>http.redirections.entryPoint</code>), the redirect router automatically excludes the ACME challenge path (<code>/.well-known/acme-challenge/</code>). This allows user-defined ACME challenge routers to handle challenge requests without being overridden by the redirect.</p>
+<pre><code class="language-yaml">entryPoints:
+  web:
+    address: ":80"
+    allowACMEByPass: true
+</code></pre>
+<h3 id="ref-8-http-middlewares">http.middlewares</h3>
+<p>You can attach a list of middlewares to each entryPoint.</p>
+<p>The middlewares will take effect only if the rule matches, and before forwarding the request to the service.</p>
+<p>Middlewares are applied in the same order as their declaration.</p>
+<p>Middlewares are applied by default to every router exposed through the EntryPoint (the Middlewares declared on the IngressRoute or the Ingress are applied after the ones declared on the Entrypoint)</p>
+<p>When <code>safeNaming</code> is enabled, the Kubernetes CRD value becomes <code>_@kubernetescrd</code>, using the same <code>_</code> separator as the other names generated by the provider.</p>
+<pre><code class="language-yaml">entryPoints:
+  web:
+    address: :80
+    http:
+      middlewares:
+        - default-auth@kubernetescrd
+        - strip@file
+</code></pre>
+<h3 id="ref-9-aliasheadersstrategy">aliasHeadersStrategy</h3>
+<p><code>keep</code>: request headers with an aliasing name are forwarded as is (default).</p>
+<p><code>delete</code>: any request header whose name contains a character which is neither a letter, a digit, nor a dash is silently removed from the request.</p>
+<p><code>reject</code>: any request carrying a header whose name contains a character which is neither a letter, a digit, nor a dash is rejected with a <code>400 Bad Request</code> response.</p>
+<p>Go canonicalizes header names on dashes only, so it handles <code>X-Auth-User</code>, <code>X_Auth_User</code> and <code>X.Auth.User</code> as three distinct headers, while the backends deriving their variable names from the header names (CGI, WSGI, PHP, NGINX,...) read them all as the same <code>HTTP_X_AUTH_USER</code> variable.</p>
+<p>Underscores and dots are not the only characters concerned: every character HTTP allows in a header name except the letters, the digits and the dash builds such an alias, that is !, #, $, %, &amp;, ', *, +, ., ^, _,   , | and . See the Headers with Aliasing Names security documentation for more details.</p>
+<p>The middlewares managing request headers (e.g. the ForwardAuth <code>authResponseHeaders</code> option) only manage the canonical form of the headers they set, and rely on this option to not be spoofed with an aliasing name. Traefik logs a warning at startup for every entry point left without this option configured.</p>
+<p>A default for every entry point can be set once with the <code>global.aliasHeadersStrategy</code> option. An explicit per-entry-point value always takes precedence, and when neither is set the behavior is unchanged (<code>keep</code>). Entry points that still use the deprecated <code>underscoreHeadersStrategy</code> option are left alone, so their behavior is unchanged as well.</p>
+<p>Backends normalizing the header names can be spoofed with an aliasing name of a header they trust. Setting the <code>aliasHeadersStrategy</code> option to <code>delete</code> or <code>reject</code> is recommended when such backends are exposed.</p>
+<p>The <code>delete</code> and <code>reject</code> strategies apply to every request header: a legitimate header whose name contains such a character (e.g. <code>X_Request_Id</code>) is dropped or rejected as well.</p>
+<pre><code class="language-yaml">entryPoints:
+  websecure:
+    address: ':443'
+    http:
+      aliasHeadersStrategy: delete
+</code></pre>
+<h3 id="ref-10-sanitizepath">sanitizePath</h3>
+<p>The <code>sanitizePath</code> option defines whether to enable the request path sanitization. When disabled, the incoming request path is passed to the backend as is. This can be useful when dealing with legacy clients that are not url-encoding data in the request path. For example, as base64 uses the “/” character internally, if it's not url encoded, it can lead to unsafe routing when the <code>sanitizePath</code> option is set to <code>false</code>.</p>
+<p>Setting the sanitizePath option to false is not safe. Ensure every request is properly url encoded instead.</p>
+<h3 id="ref-11-encoded-characters">Encoded Characters</h3>
+<p>You can configure Traefik to control the handling of encoded characters in request paths for security purposes. By default, Traefik do not reject requests with path containing certain encoded characters that could be used in path traversal or other security attacks.</p>
+<p>This check is not done against the request query parameters, but only against the request path as defined in RFC3986 section-3.</p>
+<h3 id="ref-12-forwarded-headers">Forwarded Headers</h3>
+<p>You can configure Traefik to trust the forwarded headers information (<code>X-Forwarded-*</code>).</p>
+<p>The <code>forwardedHeaders</code> options apply only to the <code>X-Forwarded-*</code> headers. Traefik does not process the RFC 7239 <code>Forwarded</code> header: it passes the header from the client to the backend unchanged, whether the client is trusted or not. If your backends read the <code>Forwarded</code> header, remove it from untrusted requests with a Headers middleware:</p>
+<pre><code class="language-yaml">    http:
+      middlewares:
+        remove-forwarded:
+          headers:
+            customRequestHeaders:
+              Forwarded: ""
+</code></pre>
+<p>Trusting Forwarded Headers from specific IPs.</p>
+<pre><code class="language-yaml">    ## Static configuration
+    entryPoints:
+      web:
+        address: ":80"
+        forwardedHeaders:
+          trustedIPs:
+            - "127.0.0.1/32"
+            - "192.168.1.7"
+</code></pre>
+<p>Insecure Mode (Always Trusting Forwarded Headers).</p>
+<pre><code class="language-yaml">    ## Static configuration
+    entryPoints:
+      web:
+        address: ":80"
+        forwardedHeaders:
+          insecure: true
+</code></pre>
+<p>As per RFC7230, Traefik respects the Connection options from the client request. By doing so, it removes any header field(s) listed in the request Connection header and the Connection header field itself when empty. The removal happens as soon as the request is handled by Traefik, thus the removed headers are not available when the request passes through the middleware chain. The <code>connection</code> option lists the Connection headers allowed to passthrough the middleware chain before their removal.</p>
+<pre><code class="language-yaml">    ## Static configuration
+    entryPoints:
+      web:
+        address: ":80"
+        forwardedHeaders:
+          connection:
+            - foobar
+</code></pre>
+<p>Add the compatibility headers <code>X-Forwarded-Scheme</code> and <code>X-Scheme</code> next to <code>X-Forwarded-Proto</code>. This is primarily useful when migrating from ingress-nginx and your applications still rely on these legacy headers. When enabled, these compatibility headers follow the same value as <code>X-Forwarded-Proto</code>.</p>
+<pre><code class="language-yaml">    ## Static configuration
+    entryPoints:
+      websecure:
+        address: ":443"
+        forwardedHeaders:
+          addXForwardedSchemeHeaders: true
+</code></pre>
+<h3 id="ref-13-http3">HTTP3</h3>
+<p>As HTTP/3 actually uses UDP, when Traefik is configured with a TCP <code>entryPoint</code> on port N with HTTP/3 enabled, the underlying HTTP/3 server that is started automatically listens on UDP port N too. As a consequence, it means port N cannot be used by another UDP <code>entryPoint</code>. Since HTTP/3 requires the use of TLS, only routers with TLS enabled will be usable with HTTP/3.</p>
+<h3 id="ref-14-proxyprotocol-and-load-balancers">ProxyProtocol and Load-Balancers</h3>
+<p>The replacement of the remote client address will occur only for IP addresses listed in <code>trustedIPs</code>. This is where you specify your load balancer IPs or CIDR ranges.</p>
+<p>When queuing Traefik behind another load-balancer, make sure to configure PROXY protocol on both sides. Not doing so could introduce a security risk in your system (enabling request forgery).</p>
+<h3 id="ref-15-supported-platforms">Supported platforms</h3>
+<p>The <code>reusePort</code> option currently works only on Linux, FreeBSD, OpenBSD and Darwin. It will be ignored on other platforms.</p>
+<p>There is a known bug in the Linux kernel that may cause unintended TCP connection failures when using the <code>reusePort</code> option.</p>
+<h3 id="ref-16-canary-deployment">Canary deployment</h3>
+<p>Use the <code>reusePort</code> option with the other option <code>transport.lifeCycle.gracetimeout</code> to do canary deployments against Traefik itself. Like upgrading Traefik version or reloading the static configuration without any service downtime.</p>
+<h3 id="ref-17-traceverbosity">traceVerbosity</h3>
+<p><code>observability.traceVerbosity</code> defines the tracing verbosity level for routers attached to this EntryPoint. Routers can override this value in their own observability configuration.</p>
+<p><code>minimal</code>: produces a single server span and one client span for each request processed by a router.</p>
+<p><code>detailed</code>: enables the creation of additional spans for each middleware executed for each request processed by a router.</p>
+<h3 id="ref-18-systemd-socket-activation">Systemd Socket Activation</h3>
+<p>Traefik supports systemd socket activation.</p>
+<p>When a socket activation file descriptor name matches an EntryPoint name, the corresponding file descriptor will be used as the TCP/UDP listener for the matching EntryPoint.</p>
+<p>When a socket activation file descriptor name matches an EntryPoint name, its address configuration is ignored. To support UDP routing, the address must have the <code>/udp</code> suffix (<code>--entrypoints.my-udp-entrypoint.address=/udp</code>).</p>
+<p>Socket activation is not supported by Docker but works with Podman containers.</p>
+<p>Each systemd socket file must contain only one Listen directive, except in the case of HTTP/3, where the file must include both ListenStream and ListenDatagram directives. To set up TCP and UDP listeners on the same port, use multiple socket files with different entrypoints names.</p>
+<h2 id="ref-19-docker">Docker</h2>
+<p><a href="https://github.com/traefik/traefik/blob/master/docs/content/reference/install-configuration/providers/docker.md">Source · traefik/traefik</a></p>
+<h3 id="ref-20-configuration-example">Configuration Example</h3>
+<p>You can enable the Docker provider as detailed below:</p>
+<pre><code class="language-yaml">providers:
+  docker: {}
+</code></pre>
+<p>Attach labels to containers (in your Docker compose file)</p>
+<h3 id="ref-21-endpoint">endpoint</h3>
+<p>The docker-compose file shares the docker sock with the Traefik container</p>
+<pre><code class="language-yaml">    services:
+      traefik:
+         image: traefik:v3.1 # The official v3 Traefik docker image
+         ports:
+           - "80:80"
+         volumes:
+           - /var/run/docker.sock:/var/run/docker.sock
+</code></pre>
+<p>We specify the docker.sock in traefik's configuration file.</p>
+<p>Using Docker 18.09+ you can connect Traefik to daemon using SSH. We specify the SSH host and user in Traefik's configuration file. Note that if the server requires public keys for authentication, you must have them accessible for the user running Traefik.</p>
+<p>Using Docker Engine API you can connect Traefik to remote daemon using HTTP.</p>
+<p>Using Docker Engine API you can connect Traefik to remote daemon using TCP.</p>
+<h3 id="ref-22-usebindportip">useBindPortIP</h3>
+<p>Traefik routes requests to the IP/port of the matching container. When setting <code>useBindPortIP=true</code>, you tell Traefik to use the IP/Port attached to the container's <em>binding</em> instead of its inner network IP/Port.</p>
+<p>When used in conjunction with the <code>traefik.http.services..loadbalancer.server.port</code> label (that tells Traefik to route requests to a specific port), Traefik tries to find a binding on port <code>traefik.http.services..loadbalancer.server.port</code>. If it cannot find such a binding, Traefik falls back on the internal network IP of the container, but still uses the <code>traefik.http.services..loadbalancer.server.port</code> that is set in the label.</p>
+<p><code>ExtIp</code> stands for "external IP found in the binding"</p>
+<p><code>ExtPort</code> stands for "external Port found in the binding"</p>
+<p><code>IntPort</code> stands for "internal network container's port."</p>
+<h3 id="ref-23-defaultrule">defaultRule</h3>
+<p>The <code>defaultRule</code> option defines what routing rule to apply to a container if no rule is defined by a label.</p>
+<p>It must be a valid Go template, and can use sprig template functions. The container name can be accessed with the <code>ContainerName</code> identifier. The service name can be accessed with the <code>Name</code> identifier. The template has access to all the labels defined on this container with the <code>Labels</code> identifier.</p>
+<p>The exposure of the Traefik container, combined with the default rule mechanism, can lead to create a router targeting itself in a loop. In this case, to prevent an infinite loop, Traefik adds an internal middleware to refuse the request if it comes from the same router.</p>
+<h3 id="ref-24-constraints">constraints</h3>
+<p>The <code>constraints</code> option can be set to an expression that Traefik matches against the container labels to determine whether to create any route for that container. If none of the container labels match the expression, no route for that container is created. If the expression is empty, all detected containers are included.</p>
+<p>The expression syntax is based on the <code>Label("key", "value")</code>, and <code>LabelRegex("key", "value")</code> functions, as well as the usual boolean logic, as shown in examples below.</p>
+<p>Note that <code>traefik.*</code> is a reserved label namespace for configuration and can not be used as a key for custom constraints.</p>
+<pre><code class="language-toml">    # Includes only containers having a label with key `a.label.name` and value `foo`
+    constraints = "Label(`a.label.name`, `foo`)"
+</code></pre>
+<p>For additional information, refer to Restrict the Scope of Service Discovery.</p>
+<h3 id="ref-25-routing-configuration">Routing Configuration</h3>
+<p>When using Docker as a provider, Traefik uses container labels to retrieve its routing configuration.</p>
+<h3 id="ref-26-routing-configuration-with-labels">Routing Configuration with Labels</h3>
+<p>By default, Traefik watches for container level labels on a standalone Docker Engine.</p>
+<p>When using Docker Compose, labels are specified by the directive <code>labels</code> from the "services" objects.</p>
+<p>Please note that any tool like Nomad, Terraform, Ansible, etc. that is able to define a Docker container with labels can work with Traefik and the Docker provider.</p>
+<h3 id="ref-27-port-detection">Port Detection</h3>
+<p>Traefik retrieves the private IP and port of containers from the Docker API.</p>
+<p>If a container exposes a single port, then Traefik uses this port.</p>
+<p>If a container exposes multiple ports, then Traefik uses the lowest port. E.g. if <code>80</code> and <code>8080</code> are exposed, Traefik will use <code>80</code>.</p>
+<h3 id="ref-28-host-networking">Host networking</h3>
+<p>try a lookup of <code>host.docker.internal</code></p>
+<p>if the lookup was unsuccessful, try a lookup of <code>host.containers.internal</code>, (Podman equivalent of <code>host.docker.internal</code>)</p>
+<p>if that lookup was also unsuccessful, fall back to <code>127.0.0.1</code></p>
+<p>On Linux, for versions of Docker older than 20.10.0, for <code>host.docker.internal</code> to be defined, it should be provided as an <code>extra_host</code> to the Traefik container, using the <code>--add-host</code> flag. For example, to set it to the IP address of the bridge interface (<code>docker0</code> by default): <code>--add-host=host.docker.internal:172.17.0.1</code>.</p>
+<p>When using a docker stack that uses IPv6, Traefik will use the IPv4 container IP before its IPv6 counterpart. Therefore, on an IPv6 Docker stack, Traefik will use the IPv6 container IP.</p>
+<h3 id="ref-29-docker-api-access">Docker API Access</h3>
+<p>Traefik requires access to the docker socket to get its dynamic configuration.</p>
+<p>You can specify which Docker API Endpoint to use with the directive <code>endpoint</code>.</p>
+<p>Accessing the Docker API without any restriction is a security concern: If Traefik is attacked, then the attacker might get access to the underlying host.</p>
+<p>Authentication with Client Certificates as described in "Protect the Docker daemon socket."</p>
+<p>Authorize and filter requests to restrict possible actions with the TecnativaDocker Socket Proxy.</p>
+<p>Authorization with the Docker Authorization Plugin Mechanism</p>
+<p>Accounting at networking level, by exposing the socket only inside a Docker private network, only available for Traefik.</p>
+<p>Accounting at container level, by exposing the socket on a another container than Traefik's.</p>
+<p>Accounting at kernel level, by enforcing kernel calls with mechanisms like SELinux, to only allows an identified set of actions for Traefik's process (or the "socket exposer" process).</p>
+<p>SSH public key authentication (SSH is supported with Docker &gt; 18.09)</p>
+<p>Authentication using HTTP Basic authentication through an HTTP proxy that exposes the Docker daemon socket.</p>
+<p>"Paranoid about mounting /var/run/docker.sock?"</p>
+<p>Traefik and Docker: A Discussion with Docker Captain, Bret Fisher</p>
+<p>KubeCon EU 2018 Keynote, Running with Scissors, from Liz Rice</p>
+<p>Don't expose the Docker socket (not even to a container)</p>
+<p>To DinD or not to DinD</p>
+<p>Traefik issue GH-4174 about security with Docker socket</p>
+<p>Inspecting Docker Activity with Socat</p>
+<p>Letting Traefik run on Worker Nodes</p>
+<p>Docker Socket Proxy from Tecnativa</p>
+<h2 id="ref-30-ingress">Ingress</h2>
+<p><a href="https://github.com/traefik/traefik/blob/master/docs/content/reference/routing-configuration/kubernetes/ingress.md">Source · traefik/traefik</a></p>
+<h3 id="ref-31-annotations">Annotations</h3>
+<p>In an annotation, when referencing a resource defined by another provider, the provider namespace syntax must be used.</p>
+<p>When <code>safeNaming</code> is enabled, a namespaced <code>@kubernetescrd</code> reference must be of form <code>namespace_name@kubernetescrd</code> instead of <code>namespace-name@kubernetescrd</code>, using the same <code>_</code> separator as the other names generated by the provider.</p>
+<h3 id="ref-32-on-service">On Service</h3>
+<p>These <code>service</code> annotations configure a Kubernetes Service only when it is used as a backend of the Ingress. They are not applied to a Service that is referenced by a middleware, such as the ErrorPages middleware: the middleware's service is configured from the middleware definition, which does not read annotations set on Kubernetes Services. To set the <code>serversTransport</code> in that case, declare it in the middleware definition instead.</p>
+<pre><code class="language-yaml">    traefik.ingress.kubernetes.io/service.middlewares: auth@file,prefix@kubernetescrd
+</code></pre>
+<h3 id="ref-33-enabling-tls-via-http-options-on-entrypoint">Enabling TLS via HTTP Options on Entrypoint</h3>
+<p>TLS can be enabled through the HTTP options of an Entrypoint:</p>
+<pre><code class="language-bash"># Static configuration
+--entryPoints.websecure.address=:443
+--entryPoints.websecure.http.tls
+</code></pre>
+<p>This way, any Ingress attached to this Entrypoint will have TLS termination by default.</p>
+<h3 id="ref-34-enabling-tls-via-annotations">Enabling TLS via Annotations</h3>
+<p>To enable TLS on the underlying router created from an Ingress, one should configure it through annotations:</p>
+<pre><code class="language-yaml">traefik.ingress.kubernetes.io/router.tls: "true"
+</code></pre>
+<p>For more options, please refer to the available annotations.</p>
+<h3 id="ref-35-certificates-management">Certificates Management</h3>
+<p>TLS certificates can be managed in Secrets objects.</p>
+<p>Only TLS certificates provided by users can be stored in Kubernetes Secrets. Let's Encrypt certificates cannot be managed in Kubernetes Secrets yet.</p>
+<h3 id="ref-36-communication-between-traefik-and-pods">Communication Between Traefik and Pods</h3>
+<p>To route directly to the Kubernetes service, one can use the <code>traefik.ingress.kubernetes.io/service.nativelb</code> annotation on the Kubernetes service. It controls, when creating the load-balancer, whether the LB's children are directly the pods IPs or if the only child is the Kubernetes Service clusterIP.</p>
+<p>One alternative is to use an <code>ExternalName</code> service to forward requests to the Kubernetes service through DNS. To do so, one must allow external name services.</p>
+<p>Traefik automatically requests endpoint information based on the service provided in the ingress spec. Although Traefik will connect directly to the endpoints (pods), it still checks the service port to see if TLS communication is required.</p>
+<p>If the service port defined in the ingress spec is <code>443</code> (note that you can still use <code>targetPort</code> to use a different port on your pod).</p>
+<p>If the service port defined in the ingress spec has a name that starts with <code>https</code> (such as <code>https-api</code>, <code>https-web</code> or just <code>https</code>).</p>
+<p>If the service spec includes the annotation <code>traefik.ingress.kubernetes.io/service.serversscheme: https</code>.</p>
+<p>If either of those configuration options exist, then the backend communication protocol is assumed to be TLS, and will connect via TLS automatically.</p>
+<p>Please note that by enabling TLS communication between traefik and your pods, you will have to have trusted certificates that have the proper trust chain and IP subject name. If this is not an option, you may need to skip TLS certificate verification. See the <code>insecureSkipVerify</code> TLSOption setting for more details.</p>
+<h3 id="ref-37-global-default-backend-ingresses">Global Default Backend Ingresses</h3>
+<p>Ingresses can be created that look like the following:</p>
+<pre><code class="language-yaml">apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+ name: cheese
+
+spec:
+  defaultBackend:
+    service:
+      name: stilton
+      port:
+        number: 80
+</code></pre>
+<p>This ingress follows the Global Default Backend property of ingresses. This will allow users to create a "default router" that will match all unmatched requests.</p>
+<p>Due to Traefik's use of priorities, you may have to set this ingress priority lower than other ingresses in your environment, to avoid this global ingress from satisfying requests that could match other ingresses.</p>
+<p>To do this, use the <code>traefik.ingress.kubernetes.io/router.priority</code> annotation (as seen in Annotations on Ingress) on your ingresses accordingly.</p>
+<h2 id="ref-38-file">File</h2>
+<p><a href="https://github.com/traefik/traefik/blob/master/docs/content/reference/routing-configuration/other-providers/file.md">Source · traefik/traefik</a></p>
+<h3 id="ref-39-traefik-file-routing-configuration">Traefik File Routing Configuration</h3>
+<p>The file provider lets you define routing configuration in YAML or TOML. Use it to declare routers, services, middlewares, TCP and UDP routing, and TLS options that Traefik should load from a file or a directory.</p>
+<p>To configure the file provider itself, see the File provider install configuration page.</p>
+<h3 id="ref-40-configuration-examples">Configuration Examples</h3>
+<p>Enabling the file provider:</p>
+<pre><code class="language-yaml">    providers:
+      file:
+        filename: /etc/traefik/dynamic.yml
+</code></pre>
+<p>Declaring the dynamic HTTP configuration:</p>
+<pre><code class="language-yaml">    http:
+      routers:
+        app:
+          rule: Host(`example.com`)
+          entryPoints:
+            - websecure
+          service: app
+          tls: {}
+
+      services:
+        app:
+          loadBalancer:
+            servers:
+              - url: http://127.0.0.1:8080
+</code></pre>
+<p>Define each router and explicitly attach it to the service that should handle matching requests.</p>
+<pre><code class="language-yaml">    http:
+      routers:
+        app:
+          rule: Host(`example-a.com`)
+          service: app
+        admin:
+          rule: Host(`example-b.com`)
+          service: admin
+
+      services:
+        app:
+          loadBalancer:
+            servers:
+              - url: http://127.0.0.1:8000
+        admin:
+          loadBalancer:
+            servers:
+              - url: http://127.0.0.1:9000
+</code></pre>
+<p>Middlewares declared by the file provider can be used by routers from the file provider or by routers from other providers. When another provider references them, use the <code>@file</code> provider suffix.</p>
+<p>Configure the file provider with a directory when you want to split dynamic configuration across multiple files.</p>
+<pre><code class="language-yaml">    providers:
+      file:
+        directory: /etc/traefik/dynamic
+        watch: true
+</code></pre>
+<h3 id="ref-41-general">General</h3>
+<p>The file provider does not discover services automatically. Define every router, service, middleware, and TLS resource explicitly in the routing configuration file.</p>
+<p>When another provider references a resource declared by the file provider, append the <code>@file</code> provider suffix. For example, a Docker label can reference a file-provider middleware with <code>secure-headers@file</code>.</p>
+<p>The examples below use YAML-style field paths. In TOML, use the equivalent table and array syntax, such as <code>[http.routers.]</code> and <code>http.services..loadBalancer.servers</code>.</p>
+<h3 id="ref-42-routers">Routers</h3>
+<p>Define HTTP routers under <code>http.routers.</code>.</p>
+<h3 id="ref-43-services">Services</h3>
+<p>Define HTTP services under <code>http.services.</code>.</p>
+<h3 id="ref-44-middlewares">Middlewares</h3>
+<p>Define HTTP middlewares under <code>http.middlewares.</code>.</p>
+<p>For example, to declare an <code>AddPrefix</code> middleware named <code>add-api</code>, set <code>http.middlewares.add-api.addPrefix.prefix=/api</code>.</p>
+<p>If you declare multiple middlewares with the same name but different parameters, the middleware fails to be declared.</p>
+<h3 id="ref-45-serverstransports">ServersTransports</h3>
+<p>Define HTTP ServersTransports under <code>http.serversTransports.</code>.</p>
+<h3 id="ref-46-tcp">TCP</h3>
+<p>You can declare TCP routers, services, middlewares, and ServersTransports with the file provider.</p>
+<h3 id="ref-47-tcp-routers">TCP Routers</h3>
+<p>Define TCP routers under <code>tcp.routers.</code>.</p>
+<h3 id="ref-48-tcp-services">TCP Services</h3>
+<p>Define TCP services under <code>tcp.services.</code>.</p>
+<h3 id="ref-49-tcp-middlewares">TCP Middlewares</h3>
+<p>Define TCP middlewares under <code>tcp.middlewares.</code>.</p>
+<p>For example, to declare an <code>InFlightConn</code> middleware named <code>limit</code>, set <code>tcp.middlewares.limit.inFlightConn.amount=10</code>.</p>
+<h3 id="ref-50-tcp-serverstransports">TCP ServersTransports</h3>
+<p>Define TCP ServersTransports under <code>tcp.serversTransports.</code>.</p>
+<h3 id="ref-51-udp">UDP</h3>
+<p>You can declare UDP routers and services with the file provider.</p>
+<h3 id="ref-52-udp-routers">UDP Routers</h3>
+<p>Define UDP routers under <code>udp.routers.</code>.</p>
+<h3 id="ref-53-udp-services">UDP Services</h3>
+<p>Define UDP services under <code>udp.services.</code>.</p>
+<h3 id="ref-54-tls">TLS</h3>
+<p>You can declare TLS certificates, options, and stores with the file provider.</p>
+<h3 id="ref-55-go-templating">Go Templating</h3>
+<p>Go Templating only works with dedicated dynamic configuration files. Templating does not work in the Traefik main static configuration file.</p>
+<p>Traefik supports using Go templating to automatically generate repetitive sections of configuration files. These sections must be a valid Go template, and can use sprig template functions.</p>
+<h2 id="ref-56-metrics">Metrics</h2>
+<p><a href="https://github.com/traefik/traefik/blob/master/docs/content/reference/install-configuration/observability/metrics.md">Source · traefik/traefik</a></p>
+<p>Traefik Proxy has an official Grafana dashboard for both on-premises and Kubernetes deployments.</p>
+<h3 id="ref-57-configuration-example">Configuration Example</h3>
+<p>To enable the OpenTelemetry metrics:</p>
+<pre><code class="language-yaml">metrics:
+  otlp: {}
+</code></pre>
+<p>Traefik can be configured to provide metrics in the OpenTelemetry format using the Helm Chart values. To know more about the Helm Chart options, refer to the Helm Chart (Find options <code>metrics.otlp</code>).</p>
+<h3 id="ref-58-resourceattributes">resourceAttributes</h3>
+<p>The <code>resourceAttributes</code> option allows setting the resource attributes sent along the traces. Traefik also supports the <code>OTEL_RESOURCE_ATTRIBUTES</code> env variable to set up the resource attributes.</p>
+<p>Note that this automatic detection can fail, like if the Traefik pod is running in host network mode. In this case, you should provide the attributes with the option or the env variable.</p>
+<h3 id="ref-59-configuration-example">Configuration Example</h3>
+<p>To enable the Datadog:</p>
+<pre><code class="language-yaml">metrics:
+  datadog: {}
+</code></pre>
+<h3 id="ref-60-address">address</h3>
+<p>Address instructs exporter to send metrics to datadog-agent at this address.</p>
+<p>This address can be a Unix Domain Socket (UDS) in the following format: <code>unix:///path/to/datadog.socket</code>. When the prefix is set to <code>unix</code>, the socket type will be automatically determined. To explicitly define the socket type and avoid automatic detection, you can use the prefixes <code>unixgram</code> for <code>SOCK_DGRAM</code> (datagram sockets) and <code>unixstream</code> for <code>SOCK_STREAM</code> (stream sockets), respectively.</p>
+<pre><code class="language-yaml">metrics:
+  datadog:
+    address: localhost:8125
+</code></pre>
+<h3 id="ref-61-configuration-example">Configuration Example</h3>
+<p>To enable the Prometheus:</p>
+<pre><code class="language-yaml">metrics:
+  prometheus:
+    buckets:
+      - 0.1
+      - 0.3
+      - 1.2
+      - 5.0
+</code></pre>
+<h3 id="ref-62-headerlabels">headerLabels</h3>
+<p>Defines the extra labels for the <code>requests_total</code> metrics, and for each of them, the request header containing the value for this label. If the header is not present in the request it will be added nonetheless with an empty value. The label must be a valid label name for Prometheus metrics, otherwise, the Prometheus metrics provider will fail to serve any Traefik-related metric.</p>
+<pre><code class="language-golang">      // For incoming requests, the Host header is promoted to the
+      // Request.Host field and removed from the Header map.
+</code></pre>
+<p>As a workaround, to obtain the Host of a request as a label, use instead the <code>X-Forwarded-Host</code> header.</p>
+<h3 id="ref-63-configuration-example">Configuration Example</h3>
+<p>Here is an example of the entryPoint <code>requests_total</code> metric with an additional "useragent" label.</p>
+<p>When configuring the label in Static Configuration:</p>
+<pre><code class="language-yaml"># static_configuration.yaml
+metrics:
+  prometheus:
+    headerLabels:
+      useragent: User-Agent
+</code></pre>
+<p>To enable the Statsd:</p>
+<pre><code class="language-yaml">metrics:
+  statsD:
+    address: localhost:8125
+</code></pre>
+<h3 id="ref-64-opentelemetry-semantic-conventions">OpenTelemetry Semantic Conventions</h3>
+<p>Traefik Proxy follows official OpenTelemetry semantic conventions v1.23.1.</p>
+<h3 id="ref-65-http-metrics">HTTP Metrics</h3>
+<p>On top of the official OpenTelemetry semantic conventions, Traefik provides its own metrics to monitor the incoming traffic.</p>
+<h3 id="ref-66-labels">Labels</h3>
+<p>If the HTTP method verb on a request is not one defined in the set of common methods for <code>HTTP/1.1</code> or the <code>PRI</code> verb (for <code>HTTP/2</code>), then the value for the method label becomes <code>EXTENSION_METHOD</code>.</p>
+<h3 id="ref-67-tcp-metrics">TCP Metrics</h3>
+<p>Traefik also provides metrics to monitor the connections handled by TCP routers. The connections handled by HTTP routers are not counted by these metrics, even though HTTP runs over TCP. The <code>open_connections</code> global metric counts all the open connections of an entrypoint, HTTP ones included.</p>
+<h3 id="ref-68-tcp-router-metrics">TCP Router Metrics</h3>
+<p>The TCP router metrics are disabled by default. Enable them with the <code>enableTCPRouterMetrics</code> option of the metrics exporter.</p>
+<p>The TLS metrics only count the connections whose TLS is terminated by Traefik, once the TLS handshake is done. These connections are also counted by the matching non-TLS metrics. The connections of a router with TLS passthrough are only counted by the non-TLS metrics, because Traefik forwards them without knowing the negotiated TLS version and cipher.</p>
+<p>The connection durations are observed when the connections are closed, so a connection that is still open is only counted by the open connections metrics. They are measured from when the connection is routed, and include the TLS handshake for the TLS connections. With Prometheus, they use the buckets of the <code>buckets</code> option, and with OpenTelemetry, the boundaries of the <code>explicitBoundaries</code> option, as the HTTP request durations do.</p>
+<h3 id="ref-69-labels">Labels</h3>
+<p>With Prometheus 2, the dots are replaced by underscores (e.g. <code>traefik_router_name</code>), as dots in label names are only supported since Prometheus 3.</p>
+<h2 id="ref-70-retry">Retry</h2>
+<p><a href="https://github.com/traefik/traefik/blob/master/docs/content/reference/routing-configuration/http/middlewares/retry.md">Source · traefik/traefik</a></p>
+<p>The <code>retry</code> middleware retries requests a given number of times to a backend server if that server does not reply. As soon as the server answers, the middleware stops retrying, regardless of the response status.</p>
+<p>The Retry middleware has an optional configuration to enable an exponential backoff.</p>
+<h3 id="ref-71-maxrequestbodybytes">maxRequestBodyBytes</h3>
+<p>The <code>maxRequestBodyBytes</code> option controls the maximum size of request bodies that will be sent to the server.</p>
+<p>Security Risk: Attackers can send extremely large request bodies, potentially causing DoS attacks or memory exhaustion</p>
+<p>Performance Impact: Large request bodies consume memory and processing resources, affecting overall system performance</p>
+<p>Resource Consumption: Unlimited body size can lead to unexpected resource usage patterns</p>
+<p>It is strongly recommended to set an appropriate <code>maxRequestBodyBytes</code> value for your use case:</p>
+<pre><code class="language-yaml"># For most web applications (1MB limit)
+maxRequestBodyBytes: 1048576  # 1MB in bytes
+
+# For API endpoints expecting larger payloads (10MB limit)  
+maxRequestBodyBytes: 10485760  # 10MB in bytes
+
+# For file upload authentication (100MB limit)
+maxRequestBodyBytes: 104857600  # 100MB in bytes
+</code></pre>
+<p>Web Forms: 1-5MB is typically sufficient for most form submissions</p>
+<p>API Endpoints: Consider your largest expected JSON/XML payload + buffer</p>
+<p>File Uploads: Set based on your maximum expected file size</p>
+<p>High-Traffic Services: Use smaller limits to prevent resource exhaustion</p>
+<h3 id="ref-72-disableretryonnetworkerror-and-status">disableRetryOnNetworkError and status</h3>
+<p>The <code>disableRetryOnNetworkError</code> option disables the retry if an error occurs when transmitting the request to the server, at the TCP layer. However, if you want to retry only for specific HTTP status codes, you can configure the <code>status</code> option with the relevant status codes to retry on.</p>
+<p>If <code>disableRetryOnNetworkError</code> is set to <code>true</code>, you must define the <code>status</code> option. Otherwise, the middleware will raise a configuration error.</p>
+<h2 id="ref-73-docker-routing-configuration">Docker · Routing configuration</h2>
+<p><a href="https://github.com/traefik/traefik/blob/master/docs/content/reference/routing-configuration/other-providers/docker.md">Source · traefik/traefik</a></p>
+<p>One of the best feature of Traefik is to delegate the routing configuration to the application level. With Docker, Traefik can leverage labels attached to a container to generate routing rules.</p>
+<p>We recommend to <em>not</em> use labels to store sensitive data (certificates, credentials, etc). Instead, we recommend to store sensitive data in a safer storage (secrets, file, etc).</p>
+<h3 id="ref-74-configuration-examples">Configuration Examples</h3>
+<p>Enabling the docker provider</p>
+<p>Attaching labels to containers (in your docker compose file)</p>
+<p>Setting the label <code>traefik.http.services.xxx.loadbalancer.server.port</code> overrides that behavior.</p>
+<p>Forwarding requests to more than one port on a container requires referencing the service loadbalancer port definition using the service parameter on the router.</p>
+<h3 id="ref-75-configuration-options">Configuration Options</h3>
+<p>To learn how to configure Traefik default generated certificate, refer to the TLS Certificates page.</p>
+<h3 id="ref-76-general">General</h3>
+<p>Traefik creates, for each container, a corresponding service and router.</p>
+<p>The Service automatically gets a server per instance of the container, and the router automatically gets a rule defined by <code>defaultRule</code> (if no rule for it was defined in labels).</p>
+<h3 id="ref-77-service-definition">Service definition</h3>
+<p>With labels in a compose file</p>
+<pre><code class="language-yaml">    labels:
+      - "traefik.http.routers.myproxy.rule=Host(`example.net`)"
+      # service myservice gets automatically assigned to router myproxy
+      - "traefik.http.services.myservice.loadbalancer.server.port=80"
+</code></pre>
+<h3 id="ref-78-routers">Routers</h3>
+<p>To update the configuration of the Router automatically attached to the container, add labels starting with <code>traefik.http.routers..</code> and followed by the option you want to change.</p>
+<p>For example, to change the rule, you could add the label <code>traefik.http.routers.my-container.rule=Host(`example.com`)</code>.</p>
+<h3 id="ref-79-services">Services</h3>
+<p>To update the configuration of the Service automatically attached to the container, add labels starting with <code>traefik.http.services..</code>, followed by the option you want to change.</p>
+<p>For example, to change the <code>passHostHeader</code> behavior, you'd add the label <code>traefik.http.services..loadbalancer.passhostheader=false</code>.</p>
+<h3 id="ref-80-middleware">Middleware</h3>
+<p>You can declare pieces of middleware using labels starting with <code>traefik.http.middlewares..</code>, followed by the middleware type/options.</p>
+<p>For example, to declare a middleware <code>redirectscheme</code> named <code>my-redirect</code>, you'd write <code>traefik.http.middlewares.my-redirect.redirectscheme.scheme=https</code>.</p>
+<p>If you declare multiple middleware with the same name but with different parameters, the middleware fails to be declared.</p>
+<h3 id="ref-81-tcp">TCP</h3>
+<p>You can declare TCP Routers and/or Services using labels.</p>
+<p>If you declare a TCP Router/Service, it will prevent Traefik from automatically creating an HTTP Router/Service (like it does by default if no TCP Router/Service is defined). You can declare both a TCP Router/Service and an HTTP Router/Service for the same container (but you have to do so manually).</p>
+<h3 id="ref-82-tcp-middleware">TCP Middleware</h3>
+<p>You can declare pieces of middleware using tags starting with <code>traefik.tcp.middlewares.{name-of-your-choice}.</code>, followed by the middleware type/options.</p>
+<p>For example, to declare a middleware <code>InFlightConn</code> named <code>test-inflightconn</code>, you'd write <code>traefik.tcp.middlewares.test-inflightconn.inflightconn.amount=10</code>.</p>
+<h3 id="ref-83-udp">UDP</h3>
+<p>You can declare UDP Routers and/or Services using labels.</p>
+<p>If you declare a UDP Router/Service, it will prevent Traefik from automatically creating an HTTP Router/Service (like it does by default if no UDP Router/Service is defined). You can declare both a UDP Router/Service and an HTTP Router/Service for the same container (but you have to do so manually).</p>
+<h2 id="ref-84-headers">Headers</h2>
+<p><a href="https://github.com/traefik/traefik/blob/master/docs/content/reference/routing-configuration/http/middlewares/headers.md">Source · traefik/traefik</a></p>
+<p>The Headers middleware manages the headers of requests and responses.</p>
+<h3 id="ref-85-using-security-headers">Using Security Headers</h3>
+<p>Security-related headers (HSTS headers, Browser XSS filter, etc) can be managed similarly to custom headers as shown above. This functionality makes it possible to easily use security features by adding headers.</p>
+<pre><code class="language-yaml">http:
+  middlewares:
+    testHeader:
+      headers:
+        frameDeny: true
+        browserXssFilter: true
+</code></pre>
+<h3 id="ref-86-cors-headers">CORS Headers</h3>
+<p>CORS (Cross-Origin Resource Sharing) headers can be added and configured in a manner similar to the custom headers above. This functionality allows for more advanced security features to quickly be set. If CORS headers are set, then the middleware does not pass preflight requests to any service, instead the response will be generated and sent back to the client directly. Please note that the example below is by no means authoritative or exhaustive, and should not be used as is for production.</p>
+<pre><code class="language-yaml">http:
+  middlewares:
+    testHeader:
+      headers:
+        accessControlAllowMethods:
+          - GET
+          - OPTIONS
+          - PUT
+        accessControlAllowHeaders:
+          - "*"
+        accessControlAllowOriginList:
+          - https://foo.bar.org
+          - https://example.org
+        accessControlMaxAge: 100
+        addVaryHeader: true
+</code></pre>
+<h3 id="ref-87-configuration-options">Configuration Options</h3>
+<p>Custom headers will overwrite existing headers if they have identical names.</p>
+<p>The detailed documentation for security headers can be found in unrolled/secure.</p>
+<h3 id="ref-88-accesscontrolalloworiginlist">accessControlAllowOriginList</h3>
+<p>The <code>accessControlAllowOriginList</code> indicates whether a resource can be shared by returning different values.</p>
+<p>A wildcard origin <code>*</code> can also be configured, and matches all requests. If this value is set by a backend service, it will be overwritten by Traefik.</p>
+<p>This value can contain a list of allowed origins.</p>
+<p>Traefik no longer supports the <code>null</code> value, as it is no longer recommended as a return value.</p>
+<h3 id="ref-89-accesscontrolalloworiginlistregex">accessControlAllowOriginListRegex</h3>
+<p>The <code>accessControlAllowOriginListRegex</code> option is the counterpart of the <code>accessControlAllowOriginList</code> option with regular expressions instead of origin values. It allows all origins that contain any match of a regular expression in the <code>accessControlAllowOriginList</code>.</p>
+<p>Regular expressions and replacements can be tested using online tools such as Go Playground or the Regex101.</p>
+<p>When defining a regular expression within YAML, any escaped character needs to be escaped twice: <code>example.com</code> needs to be written as <code>example\.com</code>.</p>
+<h2 id="ref-90-ingress-nginx">Ingress nginx</h2>
+<p><a href="https://github.com/traefik/traefik/blob/master/docs/content/reference/routing-configuration/kubernetes/ingress-nginx.md">Source · traefik/traefik</a></p>
+<p>Enable seamless migration from NGINX Ingress Controller to Traefik with NGINX annotation compatibility.</p>
+<p>The Kubernetes NGINX Ingress Controller project has announced its retirement in March 2026 and will no longer receive updates or security patches. Traefik provides a migration path by supporting NGINX annotations, allowing you to transition your workloads without rewriting all your Ingress configurations.</p>
+<p>→ See the NGINX to Traefik Migration Guide for step-by-step instructions.</p>
+<h3 id="ref-91-ingress-discovery">Ingress Discovery</h3>
+<p>This provider discovers all Ingresses in the cluster by default, which may lead to duplicated routers if you are also using the standard Kubernetes Ingress provider.</p>
+<p>Use IngressClass to specify which Ingresses should be handled by this provider</p>
+<p>Configure <code>watchNamespace</code> to limit discovery to a single namespace</p>
+<p>Use <code>watchNamespaceSelector</code> to target Ingresses based on namespace labels</p>
+<h3 id="ref-92-routing-configuration">Routing Configuration</h3>
+<p>This provider watches for incoming Ingress events and automatically translates NGINX annotations into Traefik's dynamic configuration, creating the corresponding routers, services, middlewares, and other components needed to handle your traffic.</p>
+<p>Routing annotations take precedence over provider-level defaults, but they don't control all behaviors that NGINX Ingress Controller's ConfigMap configuration would handle globally.</p>
+<p>Request buffering: NGINX enables <code>proxy-request-buffering</code> by default, while Traefik requires explicit opt-in via the provider's <code>proxyRequestBuffering</code> option.</p>
+<p>Legacy scheme headers: If your applications depend on <code>X-Forwarded-Scheme</code> or <code>X-Scheme</code>, enable <code>entryPoints..forwardedHeaders.addXForwardedSchemeHeaders=true</code> on the relevant entrypoints.</p>
+<p>To ensure consistent behavior during migration, review and configure Traefik's provider-level options to match your current NGINX ConfigMap settings. See the provider configuration options for available settings.</p>
+<h3 id="ref-93-annotations-support">Annotations Support</h3>
+<p>This section lists all known NGINX Ingress annotations. The following annotations are organized by category for easier navigation.</p>
+<h3 id="ref-94-authentication">Authentication</h3>
+<p>When <code>auth-url</code> or the <code>globalAuthURL</code> option is set, Traefik sets the <code>X-Original-Url</code>, <code>X-Original-Uri</code>, <code>X-Original-Method</code>, <code>X-Auth-Request-Redirect</code>, <code>X-Real-IP</code> and <code>X-Scheme</code> headers of the auth request from the incoming request, as ingress-nginx does, and removes the <code>X-Sent-From</code> header. <code>X-Real-IP</code> is the first address of the <code>X-Forwarded-For</code> header when the entrypoint trusts the forwarded headers (<code>forwardedHeaders.insecure</code> or <code>forwardedHeaders.trustedIPs</code>), as ingress-nginx does with <code>use-forwarded-headers</code>. Otherwise, it is the IP address of the connection. In the same way, <code>X-Scheme</code> is the <code>X-Forwarded-Proto</code> header when the entrypoint trusts the forwarded headers, and the scheme of the connection otherwise. A <code>proxy_set_header</code> directive in <code>auth-snippet</code> overrides these values. Unlike ingress-nginx, Traefik also sets <code>X-Original-Uri</code> and <code>X-Scheme</code> when <code>auth-method</code> is not set.</p>
+<h3 id="ref-95-ip-whitelist">IP Whitelist</h3>
+<p>By default, the client IP is determined from the remote address of the incoming request. When Traefik is behind a reverse proxy, the actual client IP is often found in the <code>X-Forwarded-For</code> header instead. This can be configured globally using the provider option <code>ipAllowListStrategy</code>.</p>
+<h3 id="ref-96-caveats-and-key-behavioral-differences">Caveats and Key Behavioral Differences</h3>
+<p>Authentication: Forward auth behaves differently and session caching is not supported. NGINX supports sub-request based auth, while Traefik forwards the original request.</p>
+<p>Session Affinity: Only persistent mode is supported.</p>
+<p>Leader Election: Not supported; no cluster mode with leader election.</p>
+<p>Load Balancing: Only round_robin is supported; EWMA and IP hash are not supported.</p>
+<p>CORS: NGINX responds with all configured headers unconditionally; Traefik handles headers differently between pre-flight and regular requests.</p>
+<p>TLS/Backend Protocols: AUTO_HTTP, FCGI and some TLS options are not supported in Traefik.</p>
+<p>Path Handling: Traefik preserves trailing slashes by default; NGINX removes them unless configured otherwise.</p>
+<p>Retry: NGINX guarantee that the next retry will be passed to the next server, while on Traefik there is a possibility that the retry would be passed to the same server.</p>
+<p>Rate Limiting: NGINX uses the Leaky Bucket algorithm, where requests are queued and drained at a fixed rate. Once the queue (burst) is full, excess requests are rejected immediately with <code>503</code>. Traefik uses the Token Bucket algorithm, where the bucket starts full at <code>burst</code> tokens, each request consumes one token, and tokens refill at the <code>limit-rps</code> rate. When the bucket is empty, the request is either delayed until more tokens are available or rejected with <code>429</code> if the delay would be too long. In practice, Traefik is slightly more lenient under bursty load, as it smooths out burst traffic rather than dropping it, but the steady-state throughput cap is similar.</p>
+<h3 id="ref-97-unsupported-annotations">Unsupported Annotations</h3>
+<p>Open a PR with the new annotation support.</p>
+<p>Reach out to the Traefik Labs support team.</p>
+<p>All contributions and suggestions are welcome — let's build this together!</p>
+<h3 id="ref-98-global-configuration">Global Configuration</h3>
+<p>Traefik does not expose all global configuration options to control default behaviors for Ingresses in the same way NGINX does.</p>
+<p>Some behaviors that are globally configurable in NGINX (such as default SSL redirect, rate limiting, or affinity) are currently not supported and cannot be overridden per-Ingress as in NGINX. These limitations are noted in the annotation tables below where applicable.</p>
+<h2 id="ref-99-compress">Compress</h2>
+<p><a href="https://github.com/traefik/traefik/blob/master/docs/content/reference/routing-configuration/http/middlewares/compress.md">Source · traefik/traefik</a></p>
+<p>The <code>compress</code> middleware compresses response. It supports Gzip, Brotli and Zstandard compression</p>
+<h3 id="ref-100-compression-activation">Compression activation</h3>
+<p>The activation of compression, and the compression method choice rely (among other things) on the request's <code>Accept-Encoding</code> header.</p>
+<p>The <code>Accept-Encoding</code> request header contains <code>gzip</code>, <code>*</code>, and/or <code>br</code>, and/or <code>zstd</code> with or without quality values. If the <code>Accept-Encoding</code> request header is absent, the response won't be encoded. When <code>defaultEncoding</code> is configured, the response is encoded even when <code>Accept-Encoding</code> is absent. If it is present, but its value is the empty string, then compression is turned off.</p>
+<p>The response is not already compressed, that is the <code>Content-Encoding</code> response header is not already set.</p>
+<p>The response<code>Content-Type</code> header is not one among the <code>excludedContentTypes</code> options, or is one among the <code>includedContentTypes</code> options.</p>
+<p>The response body is larger than the configured minimum amount of bytes(option <code>minResponseBodyBytes</code>) (default is <code>1024</code>).</p>
+<h3 id="ref-101-empty-content-type-header">Empty Content-Type Header</h3>
+<p>If the <code>Content-Type</code> header is not defined, or empty, the compress middleware will automatically detect a content type. It will also set the <code>Content-Type</code> header according to the detected MIME type.</p>
+<h3 id="ref-102-grpc-application">GRPC application</h3>
+<p>Note that <code>application/grpc</code> is never compressed.</p>
+<h2 id="ref-103-ratelimit">Ratelimit</h2>
+<p><a href="https://github.com/traefik/traefik/blob/master/docs/content/reference/routing-configuration/http/middlewares/ratelimit.md">Source · traefik/traefik</a></p>
+<p>The <code>rateLimit</code> middleware ensures that services will receive a <em>fair</em> amount of requests, and allows you to define what fair is.</p>
+<p>It is based on a token bucket implementation. In this analogy, the <code>average</code> and <code>period</code> parameters define the rate at which the bucket refills, and the <code>burst</code> is the size (volume) of the bucket</p>
+<h3 id="ref-104-rate-and-burst">Rate and Burst</h3>
+<p>The rate is defined by dividing <code>average</code> by <code>period</code>. For a rate below 1 req/s, define a <code>period</code> larger than a second</p>
+<h3 id="ref-105-sourcecriterion">sourceCriterion</h3>
+<p>The <code>sourceCriterion</code> option defines what criterion is used to group requests as originating from a common source. If several strategies are defined at the same time, an error will be raised. If none are set, the default is to use the request's remote address field (as an <code>ipStrategy</code>).</p>
+<h3 id="ref-106-ipstrategy">ipStrategy</h3>
+<p>The <code>ipStrategy</code> option defines three parameters that configures how Traefik determines the client IP: <code>depth</code>, <code>excludedIPs</code> and <code>ipv6Subnet</code>.</p>
+<p>As a middleware, rate-limiting happens before the actual proxying to the backend takes place. In addition, the previous network hop only gets appended to <code>X-Forwarded-For</code> during the last stages of proxying, that is after it has already passed through rate-limiting. Therefore, during rate-limiting, as the previous network hop is not yet present in <code>X-Forwarded-For</code>, it cannot be found and/or relied upon.</p>
+<h3 id="ref-107-sourcecriterion-ipstrategy-ipv6subnet">sourceCriterion.ipStrategy.ipv6Subnet</h3>
+<p>This is useful for grouping IPv6 addresses into subnets to prevent bypassing this middleware by obtaining a new IPv6.</p>
+<p><code>ipv6Subnet</code> is ignored if its value is outside of 0-128 interval</p>
+<h3 id="ref-108-example-of-ipv6subnet">Example of ipv6Subnet</h3>
+<p>If <code>ipv6Subnet</code> is provided, the IP is transformed in the following way.</p>
+<h3 id="ref-109-sourcecriterion-ipstrategy-depth">sourceCriterion.ipStrategy.depth</h3>
+<p>If <code>depth</code> is set to 2, and the request <code>X-Forwarded-For</code> header is <code>"10.0.0.1,11.0.0.1,12.0.0.1,13.0.0.1"</code> then the "real" client IP is <code>"10.0.0.1"</code> (at depth 4) but the IP used as the criterion is <code>"12.0.0.1"</code> (<code>depth=2</code>).</p>
+<h3 id="ref-110-sourcecriterion-ipstrategy-excludedips">sourceCriterion.ipStrategy.excludedIPs</h3>
+<p>Contrary to what the name might suggest, this option is <em>not</em> about excluding an IP from the rate limiter, and therefore cannot be used to deactivate rate limiting for some IPs.</p>
+<p>Distinguish IPs which are behind the same (set of) reverse-proxies so that each of them contributes, independently to the others, to its own rate-limit "bucket" (cf the token bucket). In this case, <code>excludedIPs</code> should be set to match the list of <code>X-Forwarded-For IPs</code> that are to be excluded, in order to find the actual clientIP.</p>
+<p>Group together a set of IPs (also behind a common set of reverse-proxies) so that they are considered the same source, and all contribute to the same rate-limit bucket.</p>
+<h2 id="ref-111-stripprefix">Stripprefix</h2>
+<p><a href="https://github.com/traefik/traefik/blob/master/docs/content/reference/routing-configuration/http/middlewares/stripprefix.md">Source · traefik/traefik</a></p>
+<p>The <code>stripPrefix</code> middleware strips the matching path prefix and stores it in an <code>X-Forwarded-Prefix</code> header.</p>
+<p>Use a <code>StripPrefix</code> middleware if your backend listens on the root path (<code>/</code>) but should be exposed on a specific prefix.</p>
+<h2 id="ref-112-redirectscheme">Redirectscheme</h2>
+<p><a href="https://github.com/traefik/traefik/blob/master/docs/content/reference/routing-configuration/http/middlewares/redirectscheme.md">Source · traefik/traefik</a></p>
+<p>The <code>RedirectScheme</code> middleware redirects the request if the request scheme is different from the configured scheme.</p>
+<p>When there is at least one other reverse-proxy between the client and Traefik, the other reverse-proxy (i.e. the last hop) needs to be a trusted one.</p>
+<p>Otherwise, Traefik would clean up the <code>X-Forwarded</code> headers coming from this last hop, and as the RedirectScheme middleware relies on them to determine the scheme used, it would not function as intended.</p>
+<h2 id="ref-113-logs-and-accesslogs">Logs and accesslogs</h2>
+<p><a href="https://github.com/traefik/traefik/blob/master/docs/content/reference/install-configuration/observability/logs-and-accesslogs.md">Source · traefik/traefik</a></p>
+<h3 id="ref-114-logs">Logs</h3>
+<p>Logs concern everything that happens to Traefik itself (startup, configuration, events, shutdown, and so on).</p>
+<h3 id="ref-115-configuration-options">Configuration Options</h3>
+<p>The section below describe how to configure Traefik logs using the static configuration.</p>
+<h3 id="ref-116-opentelemetry">OpenTelemetry</h3>
+<p>Traefik supports OpenTelemetry for logging. To enable OpenTelemetry, you need to set the following in the static configuration:</p>
+<pre><code class="language-yaml">experimental:
+  otlpLogs: true
+</code></pre>
+<h3 id="ref-117-accesslogs">AccessLogs</h3>
+<p>Access logs concern everything that happens to the requests handled by Traefik.</p>
+<h3 id="ref-118-configuration-options">Configuration Options</h3>
+<p>The section below describes how to configure Traefik access logs using the static configuration.</p>
+<h3 id="ref-119-traefik-clf-format-fields">Traefik CLF format fields</h3>
+<p>It's the default format provided by Traefik. Below the fields displayed with the Traefik CLF format:</p>
+<pre><code class="language-html">&lt;remote_IP_address&gt; - &lt;client_user_name_if_available&gt; [&lt;timestamp&gt;] 
+"&lt;request_method&gt; &lt;request_path&gt; &lt;request_protocol&gt;" &lt;HTTP_status&gt; &lt;content-length&gt; 
+"&lt;request_referrer&gt;" "&lt;request_user_agent&gt;" &lt;number_of_requests_received_since_Traefik_started&gt;
+"&lt;Traefik_router_name&gt;" "&lt;Traefik_server_URL&gt;" &lt;request_duration_in_ms&gt;ms
+</code></pre>
+<p>In both CLF formats,  is the DownstreamStatus, the status sent to the client. The backend status (OriginStatus) is only available with the json format.</p>
+<p>In both CLF formats, <code>is the</code>ClientHost<code>field. When the entry point keeps an incoming</code>X-Forwarded-For<code>header,</code> is the value of that header and can be a comma-separated list of addresses.</p>
+<h3 id="ref-120-generic-clf-format-fields">Generic CLF format fields</h3>
+<p>Below the fields displayed with the generic CLF format:</p>
+<pre><code class="language-html">&lt;remote_IP_address&gt; - &lt;client_user_name_if_available&gt; [&lt;timestamp&gt;] 
+"&lt;request_method&gt; &lt;request_path&gt; &lt;request_protocol&gt;" &lt;HTTP_status&gt; &lt;content-length&gt; 
+"&lt;request_referrer&gt;" "&lt;request_user_agent&gt;"
+</code></pre>
+<h3 id="ref-121-log-rotation">Log Rotation</h3>
+<p>Traefik does not rotate the access log file. When Traefik receives a USR1 signal, it closes and opens again the access log file. This lets an external program, such as <code>logrotate</code>, rotate the access log file.</p>
+<p>The USR1 signal has no effect on the Traefik log file. Traefik rotates the Traefik log file with the options <code>log.maxSize</code>, <code>log.maxAge</code>, and <code>log.maxBackups</code>.</p>
+<h3 id="ref-122-time-zones">Time Zones</h3>
+<p>Traefik will timestamp each log line in UTC time by default.</p>
+<p>Provide time zone data to <code>/etc/localtime</code> or <code>/usr/share/zoneinfo</code> (based on your distribution) or set the environment variable TZ to the desired timezone.</p>
+<p>Specify the field <code>StartLocal</code> by dropping the field named <code>StartUTC</code> (available on the default Common Log Format (CLF) as well as JSON): <code>accesslog.fields.names.StartUTC=drop</code>.</p>
+<p>Example utilizing Docker Compose:</p>
+<pre><code class="language-yaml">services:
+  traefik:
+    image: traefik:v3.8
+    environment:
+      - TZ=US/Alaska
+    command:
+      - --accesslog.fields.names.StartUTC=drop
+      - --providers.docker
+    ports:
+      - 80:80
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+</code></pre>
+<h3 id="ref-123-tcp-access-logs">TCP Access Logs</h3>
+<p>TCP access logs concern the connections handled by the TCP routers. They are configured independently from the HTTP access logs: enabling one does not enable the other. The <code>observability</code> options of the EntryPoints and routers do not apply to them.</p>
+<p>Traefik writes one log line per connection, in the JSON format, once the connection is closed. The fields are named after the OpenTelemetry semantic conventions attributes, and use the <code>traefik.</code> prefix when no attribute exists.</p>
+<h3 id="ref-124-log-rotation">Log Rotation</h3>
+<p>As for the HTTP access logs, when Traefik receives a USR1 signal, it closes and opens again the TCP access log file. This lets an external program, such as <code>logrotate</code>, rotate the TCP access log file. See Log Rotation for more details.</p>
+<h3 id="ref-125-opentelemetry">OpenTelemetry</h3>
+<p>Traefik supports OpenTelemetry for TCP access logs. As for the HTTP access logs, it requires the <code>experimental.otlpLogs</code> option to be enabled.</p>
+<p>The <code>tcpAccessLog.otlp</code> options are the same as the <code>accessLog.otlp</code> ones. Each field is sent as an attribute of the OpenTelemetry log record.</p>
+<pre><code class="language-yaml">experimental:
+  otlpLogs: true
+
+tcpAccessLog:
+  # Keep Stdio logs alongside OTEL logging
+  dualOutput: true
+  otlp:
+    http:
+      endpoint: https://collector:4318/v1/logs
+</code></pre>
+<h3 id="ref-126-connections-not-handled-by-a-router">Connections Not Handled by a Router</h3>
+<p>Traefik also logs the connections an EntryPoint closes before a router handles them. Their <code>error.type</code> field tells why. They have no service and no byte counts, and the other fields are only present when Traefik knows them, e.g. the <code>server.address</code> once the TLS ClientHello is read.</p>
+<p>The connections forwarded to the HTTP routers are only part of the TCP access logs when they serve no request, as the HTTP access logs log their requests.</p>
+<h2 id="ref-127-stripprefixregex">Stripprefixregex</h2>
+<p><a href="https://github.com/traefik/traefik/blob/master/docs/content/reference/routing-configuration/http/middlewares/stripprefixregex.md">Source · traefik/traefik</a></p>
+<p>The <code>stripPrefixRegex</code> middleware strips the matching path prefix and stores it in an <code>X-Forwarded-Prefix</code> header.</p>
+<p>Use a <code>stripPrefixRegex</code> middleware if your backend listens on the root path (<code>/</code>) but should be exposed on a specific prefix.</p>
+<h2 id="ref-128-sources-and-reuse">Sources and reuse</h2>
+<p>The extended reference contains selected passages from the projects below. The excerpts have been reorganized, shortened and reformatted for CheatNotes. Their original authors retain copyright. Each adapted portion follows the license listed for its source. The starter examples and practice exercise are separate from those excerpts.</p>
+<ul>
+<li>traefik/traefik contributors — MIT</li>
+</ul>
+<p><a href="SOURCES.txt">Source list</a> · <a href="reference-sources.zip">License notices and source materials</a></p>
+
+<!-- POST BODY END -->
+</div>
+<nav class="more-guides" aria-label="Related guides"><strong>More in DevOps Tools</strong><div><a href="../git/">Git ↗</a><a href="../docker/">Docker ↗</a><a href="../podman/">Podman ↗</a><a href="../../#cat-8">View all 20</a></div></nav><div class="neighbors" role="navigation" aria-label="Adjacent cheat sheets"><a rel="prev" href="../terraform/"><small>← Previous</small><strong>Terraform</strong><span>DevOps Tools</span></a><a rel="next" href="../linode/"><small>Next →</small><strong>Akamai Linode</strong><span>Cloud</span></a></div><a class="back" href="../../#library">← All cheat sheets</a></div>
+<aside id="outline"><b data-i="onThisPage">On this page</b><a href="#command-guide">Traefik commands</a><a href="#quick-reference">Quick reference</a><a href="#before-you-start">Before you start</a><a href="#starter-files">Starter files</a><a href="#start-two-foreground-processes">Start two foreground processes</a><a href="#compare-matching-and-unmatched-requests">Compare matching and unmatched requests</a><a href="#troubleshooting">Troubleshooting</a><a href="#further-reading">Further reading</a><a href="#ref-1-practice-lab">Practice lab</a><a href="#ref-3-traefik-reference">Traefik reference</a><a href="#ref-4-entrypoints">Entrypoints</a><a href="#ref-19-docker">Docker</a><a href="#ref-30-ingress">Ingress</a><a href="#ref-38-file">File</a><a href="#ref-56-metrics">Metrics</a><a href="#ref-70-retry">Retry</a><a href="#ref-73-docker-routing-configuration">Docker · Routing configuration</a><a href="#ref-84-headers">Headers</a><a href="#ref-90-ingress-nginx">Ingress nginx</a><a href="#ref-99-compress">Compress</a><a href="#ref-103-ratelimit">Ratelimit</a><a href="#ref-111-stripprefix">Stripprefix</a><a href="#ref-112-redirectscheme">Redirectscheme</a><a href="#ref-113-logs-and-accesslogs">Logs and accesslogs</a><a href="#ref-127-stripprefixregex">Stripprefixregex</a><a href="#ref-128-sources-and-reuse">Sources and reuse</a></aside></div>
+<div class="floats"><button class="settings" aria-label="Reading settings" title="Settings"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 7h5m4 0h11M2 17h11m4 0h5"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg></button><a href="#top" aria-label="Back to top">↑</a></div>
+<dialog id="prefs"><div class="cap"><strong data-i="settings">Settings</strong><button data-close aria-label="Close">✕</button></div><div id="options"></div></dialog>
+<dialog id="zoom"><button data-close aria-label="Close">✕</button><img alt="Expanded diagram"></dialog>
+</main>
+<footer><div class="wrap"><div class="columns"><div><a class="brand" href="../../"><img src="../../assets/mark.svg" width="36" height="36" alt="">CheatNotes</a><p>Open-source references for programming, databases, and security.</p><a href="mailto:awjunaid@proton.me">awjunaid@proton.me</a></div><div><h2>Explore</h2><a href="../../#library">Cheat sheets</a><a href="../../#bookmarks">Bookmarks</a><a href="../../about/">About us</a></div><div><h2>Community</h2><a href="../../contribution/">Contribute</a><a href="../../contact/">Contact</a><a href="https://github.com/cheatnotes/cheatnotes">GitHub ↗</a></div><div><h2>Policies</h2><a href="../../privacy-policy/">Privacy policy</a><a href="../../terms-and-conditions/">Terms and conditions</a><a href="https://github.com/cheatnotes/cheatnotes/blob/main/SECURITY.md">Security policy ↗</a></div></div><div class="bottom"><span>© <span id="year">2026</span> Cheat Notes For Dummies</span><div><button id="sharelink">Copy page link</button><a href="#top">Back to top ↑</a></div></div></div></footer><div role="status" id="toast"></div><script defer src="../../assets/common.js"></script>
+<script src="../../assets/vendor/purify.js"></script>
+<script src="../../assets/vendor/marked.js"></script>
+<script src="../../assets/markdown.js"></script>
+<script src="../../assets/reader.js"></script><script>if(location.protocol==='file:')for(const a of document.links){const h=a.getAttribute('href');if(h && /^\.\.?\/[^#]*\/(?:#.*)?$|^\.\.?\/?(?:#.*)?$/.test(h))a.href=h.replace(/\/(?=#|$)/,'/index.html')}</script><script src="../../assets/header.js"></script><script src="../../assets/commands.js"></script><a class="support-fallback" href="https://www.buymeacoffee.com/awjunaid" target="_blank" rel="noopener noreferrer">Buy me a coffee ↗</a>
+<script defer data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="awjunaid" data-description="Support me on Buy me a coffee!" data-message="Support my work and help me create more free cybersecurity, programming, and technical resources." data-color="#FF5F5F" data-position="Right" data-x_margin="18" data-y_margin="18"></script></body></html>
