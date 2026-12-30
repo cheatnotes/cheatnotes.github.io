@@ -1,0 +1,889 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="tR05lOekMlvyW2aQhkb6RSHb5uMJy-KS9ENMnnBA7nk" />
+<meta name="msvalidate.01" content="C478675322B3A175B29EBD6032D910E5" />
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TB678975"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snowflake Cheat Sheet | CheatNotes</title>
+<meta name="description" content="Snowflake cheat sheet. Flatten JSON arrays with Snowflake SQL, preserve empty orders and check totals using a local reference.">
+<link rel="canonical" href="https://cheatnotes.github.io/cheatsheets/snowflake/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="theme-color" content="#f2fcf6">
+<meta name="application-name" content="CheatNotes">
+<meta name="author" content="CheatNotes">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="CheatNotes">
+<meta property="og:url" content="https://cheatnotes.github.io/cheatsheets/snowflake/">
+<meta property="og:title" content="Snowflake Cheat Sheet | CheatNotes">
+<meta property="og:description" content="Snowflake cheat sheet. Flatten JSON arrays with Snowflake SQL, preserve empty orders and check totals using a local reference.">
+<meta property="og:image" content="https://cheatnotes.github.io/social-images/snowflake.png">
+<meta property="og:image:secure_url" content="https://cheatnotes.github.io/social-images/snowflake.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Snowflake Cheat Sheet by CheatNotes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Snowflake Cheat Sheet | CheatNotes">
+<meta name="twitter:description" content="Snowflake cheat sheet. Flatten JSON arrays with Snowflake SQL, preserve empty orders and check totals using a local reference.">
+<meta name="twitter:image" content="https://cheatnotes.github.io/social-images/snowflake-twitter.png">
+<meta name="twitter:image:alt" content="Snowflake Cheat Sheet by CheatNotes">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Snowflake Cheat Sheet", "description": "Snowflake cheat sheet. Flatten JSON arrays with Snowflake SQL, preserve empty orders and check totals using a local reference.", "url": "https://cheatnotes.github.io/cheatsheets/snowflake/", "mainEntityOfPage": "https://cheatnotes.github.io/cheatsheets/snowflake/", "author": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/"}, "image": "https://cheatnotes.github.io/social-images/snowflake.png", "inLanguage": "en", "keywords": ["Snowflake Cheat Sheet", "Cloud", "Snowflake examples", "Snowflake reference"], "articleSection": "Cloud", "publisher": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/", "logo": "https://cheatnotes.github.io/assets/apple-touch-icon.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CheatNotes", "item": "https://cheatnotes.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Cloud", "item": "https://cheatnotes.github.io/#cat-9"}, {"@type": "ListItem", "position": 3, "name": "Snowflake Cheat Sheet", "item": "https://cheatnotes.github.io/cheatsheets/snowflake/"}]}]}</script>
+<link rel="stylesheet" href="../../assets/site.css"><meta name="keywords" content="Snowflake Cheat Sheet, Cloud, Snowflake examples, Snowflake reference"><link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/markdown.css">
+<link rel="stylesheet" href="../../assets/header.css">
+<link rel="stylesheet" href="../../assets/commands.css"></head>
+<body id="top">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TB678975" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<header class="mast"><div class="wrap">
+<a class="brand" href="../../" aria-label="CheatNotes home"><img src="../../assets/mark.svg" width="36" height="36" alt=""><span>Cheat<b>Notes</b></span></a>
+<nav aria-label="Main" id="main-nav"><a id="browse" aria-current="true" href="../../#library"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m16 6 4 14" />
+  <path d="M12 6v14" />
+  <path d="M8 8v12" />
+  <path d="M4 4v16" />
+</svg>Cheat sheets</a><a id="saved" href="../../#bookmarks"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+</svg>Bookmarks<span id="count"></span></a><a  href="../../contribution/">Contribute</a><a id="about" href="../../about/">About</a><a class="reach" href="../../contact/">Contact</a></nav>
+<div class="head-tools"><a class="head-find" aria-label="Search cheat sheets" title="Search cheat sheets" href="../../#find-"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" />
+</svg></a>
+<a class="github" href="https://github.com/cheatnotes/cheatnotes.github.io" target="_blank" rel="noopener" aria-label="GitHub repository"><img src="../../assets/github.svg" width="19" height="19" alt=""><span>GitHub</span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg></a>
+<button class="menu-btn" aria-controls="main-nav" aria-expanded="false" aria-label="Open navigation"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <line x1="4" x2="20" y1="12" y2="12" />
+  <line x1="4" x2="20" y1="6" y2="6" />
+  <line x1="4" x2="20" y1="18" y2="18" />
+</svg></button></div>
+</div></header>
+<main id="reader" data-slug="snowflake">
+<div id="progressline"></div>
+<div class="strip"><div class="crumbs"><a href="../../">Home</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><a href="../../#cat-9">Cloud</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><strong>Snowflake</strong></div>
+<div class="controls"><button id="sides" data-i="docsBtn">Docs</button><button id="tocToggle" data-i="onThisPage">On this page</button><button id="theme">Light</button><button class="settings" data-i="settings">Settings</button></div></div>
+<div class="columns3">
+<aside id="libraryside" aria-label="Cheat sheet navigation"><div class="libhead"><div class="tabbar"><button id="libtab" aria-pressed="true">Library · 182</button><button id="topictab" aria-pressed="false">Topics</button></div><label class="libsearch"><i class="glyph search-icon"></i><input type="search" id="filtertopic" autocomplete="off" aria-label="Search cheat sheets" placeholder="Search sheets…"></label></div><div id="directory"><details data-category="Programming"><summary>Programming<span>27</span></summary><a href="../assembly-language/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../c/"><img src="../../assets/c.svg" width="17" height="17" alt="">C</a><a href="../csharp/"><img src="../../assets/csharp.svg" width="17" height="17" alt="">C#</a><a href="../cpp/"><img src="../../assets/cplusplus.svg" width="17" height="17" alt="">C++</a><a href="../dart/"><img src="../../assets/dart.svg" width="17" height="17" alt="">Dart</a><a href="../erlang/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Erlang</a><a href="../fortran/"><img src="../../assets/icons/sigma.svg" width="17" height="17" alt="">Fortran</a><a href="../go/"><img src="../../assets/go.svg" width="17" height="17" alt="">Go</a><a href="../java/"><img src="../../assets/java.svg" width="17" height="17" alt="">Java</a><a href="../javascript/"><img src="../../assets/javascript.svg" width="17" height="17" alt="">JavaScript</a><a href="../json/"><img src="../../assets/icons/braces.svg" width="17" height="17" alt="">JSON</a><a href="../julia/"><img src="../../assets/icons/orbit.svg" width="17" height="17" alt="">Julia</a><a href="../kotlin/"><img src="../../assets/kotlin.svg" width="17" height="17" alt="">Kotlin</a><a href="../mastering-python/"><img src="../../assets/icons/book-marked.svg" width="17" height="17" alt="">Mastering Python</a><a href="../matlab/"><img src="../../assets/icons/chart-spline.svg" width="17" height="17" alt="">MATLAB</a><a href="../perl/"><img src="../../assets/perl.svg" width="17" height="17" alt="">Perl</a><a href="../php/"><img src="../../assets/php.svg" width="17" height="17" alt="">PHP</a><a href="../powershell-reference/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">PowerShell Essentials</a><a href="../python/"><img src="../../assets/python.svg" width="17" height="17" alt="">Python</a><a href="../r/"><img src="../../assets/icons/chart-scatter.svg" width="17" height="17" alt="">R</a><a href="../ruby/"><img src="../../assets/ruby.svg" width="17" height="17" alt="">Ruby</a><a href="../rust/"><img src="../../assets/rust.svg" width="17" height="17" alt="">Rust</a><a href="../secure-scripting/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">Secure Scripting</a><a href="../swift/"><img src="../../assets/swift.svg" width="17" height="17" alt="">Swift</a><a href="../typescript/"><img src="../../assets/typescript.svg" width="17" height="17" alt="">TypeScript</a><a href="../webassembly/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">WebAssembly</a><a href="../windows-batch/"><img src="../../assets/icons/file-code.svg" width="17" height="17" alt="">Windows Batch</a></details><details data-category="Databases"><summary>Databases<span>13</span></summary><a href="../database-controls/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Hardening</a><a href="../elasticsearch/"><img src="../../assets/elasticsearch.svg" width="17" height="17" alt="">Elasticsearch</a><a href="../mariadb/"><img src="../../assets/mariadb.svg" width="17" height="17" alt="">MariaDB</a><a href="../mongodb/"><img src="../../assets/mongodb.svg" width="17" height="17" alt="">MongoDB</a><a href="../mysql/"><img src="../../assets/mysql.svg" width="17" height="17" alt="">MySQL</a><a href="../nosql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">NoSQL</a><a href="../oracledb/"><img src="../../assets/oracle.svg" width="17" height="17" alt="">Oracle Database</a><a href="../postgresql/"><img src="../../assets/postgresql.svg" width="17" height="17" alt="">PostgreSQL</a><a href="../redis/"><img src="../../assets/redis.svg" width="17" height="17" alt="">Redis</a><a href="../query-design/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">Secure Query Design</a><a href="../sql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">SQL</a><a href="../mssql/"><img src="../../assets/microsoftsqlserver.svg" width="17" height="17" alt="">SQL Server</a><a href="../sqlite/"><img src="../../assets/sqlite.svg" width="17" height="17" alt="">SQLite</a></details><details data-category="Security"><summary>Security<span>25</span></summary><a href="../access-models/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Access Control Models</a><a href="../cryptography/"><img src="../../assets/icons/lock-keyhole.svg" width="17" height="17" alt="">Applied Cryptography</a><a href="../assessment-scope/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Assessment Scope</a><a href="../defensive-tools/"><img src="../../assets/icons/shield-plus.svg" width="17" height="17" alt="">Defensive Security Tools</a><a href="../dependency-audits/"><img src="../../assets/icons/package-check.svg" width="17" height="17" alt="">Dependency Audits</a><a href="../forensic-response/"><img src="../../assets/icons/fingerprint.svg" width="17" height="17" alt="">Forensic Response</a><a href="../framework-controls/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">Framework Security</a><a href="../hardware-controls/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Hardware Protection</a><a href="../js-sql-injection/"><img src="../../assets/icons/file-lock-2.svg" width="17" height="17" alt="">JavaScript SQL Safety</a><a href="../layer-2-security/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Layer 2 Security</a><a href="../layered-controls/"><img src="../../assets/icons/shield.svg" width="17" height="17" alt="">Layered Defenses</a><a href="../osint-ethics/"><img src="../../assets/icons/scale.svg" width="17" height="17" alt="">OSINT Ethics</a><a href="../owasp-checklist/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">OWASP Review Checklist</a><a href="../owasp-concepts/"><img src="../../assets/icons/book-open.svg" width="17" height="17" alt="">OWASP Risk Concepts</a><a href="../owasp-top-10/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">OWASP Top 10</a><a href="../privilege-review/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Privilege Review</a><a href="../responsible-reporting/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Responsible Disclosure</a><a href="../tool-governance/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Security Tool Controls</a><a href="../session-security/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Session Security</a><a href="../startup-audit/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">Startup Auditing</a><a href="../stored-sqli/"><img src="../../assets/icons/database-backup.svg" width="17" height="17" alt="">Stored SQL Injection Prevention</a><a href="../union-sql-injection-attack/"><img src="../../assets/icons/combine.svg" width="17" height="17" alt="">UNION SQL Injection Prevention</a><a href="../web-ctf/"><img src="../../assets/icons/flag.svg" width="17" height="17" alt="">Web CTF Defense</a><a href="../web-assessment/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Web Security Reviews</a><a href="../browser-security/"><img src="../../assets/icons/panels-top-left.svg" width="17" height="17" alt="">XSS Prevention</a></details><details data-category="Computer Science"><summary>Computer Science<span>11</span></summary><a href="../algorithms/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Algorithms &amp; Data Structures</a><a href="../assembly/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../binary-foundations/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Binary Foundations</a><a href="../computer-circuits/"><img src="../../assets/icons/circuit-board.svg" width="17" height="17" alt="">Computer Circuits</a><a href="../hardware/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Hardware</a><a href="../computer-organization/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Organization</a><a href="../computer-vision/"><img src="../../assets/icons/scan-eye.svg" width="17" height="17" alt="">Computer Vision</a><a href="../deep-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Deep Learning</a><a href="../large-language-models/"><img src="../../assets/icons/messages-square.svg" width="17" height="17" alt="">Large Language Models</a><a href="../local-mac/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Local MAC Addresses</a><a href="../machine-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Machine Learning</a></details><details data-category="Infrastructure"><summary>Infrastructure<span>13</span></summary><a href="../cisco-ios/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">Cisco IOS</a><a href="../cloud-systems/"><img src="../../assets/icons/cloud.svg" width="17" height="17" alt="">Cloud Systems</a><a href="../networking/"><img src="../../assets/icons/globe.svg" width="17" height="17" alt="">Computer Networking</a><a href="../container-controls/"><img src="../../assets/icons/container.svg" width="17" height="17" alt="">Container Security</a><a href="../devops/"><img src="../../assets/icons/infinity.svg" width="17" height="17" alt="">DevOps Engineering</a><a href="../industrial-security/"><img src="../../assets/icons/factory.svg" width="17" height="17" alt="">Industrial Security</a><a href="../ip-headers/"><img src="../../assets/icons/layers.svg" width="17" height="17" alt="">IP Packet Headers</a><a href="../network-boundaries/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Network Boundaries</a><a href="../service-ports/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Network Service Ports</a><a href="../tcp-ip/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">TCP/IP</a><a href="../tcpdump/"><img src="../../assets/icons/cable.svg" width="17" height="17" alt="">tcpdump</a><a href="../windows-cmd/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Windows CMD</a><a href="../wireshark/"><img src="../../assets/icons/activity.svg" width="17" height="17" alt="">Wireshark Filters</a></details><details data-category="Further Reading"><summary>Further Reading<span>8</span></summary><a href="../arp-defense/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">ARP Defense</a><a href="../database-systems/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Systems</a><a href="../kali-administration/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Kali Linux Administration</a><a href="../quantum-foundations/"><img src="../../assets/icons/atom.svg" width="17" height="17" alt="">Quantum Mechanics</a><a href="../search-operators/"><img src="../../assets/icons/search.svg" width="17" height="17" alt="">Search Operators</a><a href="../security-reporting/"><img src="../../assets/icons/file-check-2.svg" width="17" height="17" alt="">Security Assessment Reporting</a><a href="../social-engineering-defense/"><img src="../../assets/icons/users-round.svg" width="17" height="17" alt="">Social Engineering Defense</a><a href="../human-brain/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">The Human Brain</a></details><details data-category="Frameworks"><summary>Frameworks<span>20</span></summary><a href="../angular/"><img src="../../assets/icons/fw-angular.svg" width="17" height="17" alt="">Angular</a><a href="../aspnet-core/"><img src="../../assets/icons/fw-aspnet-core.svg" width="17" height="17" alt="">ASP.NET Core</a><a href="../astro/"><img src="../../assets/icons/fw-astro.svg" width="17" height="17" alt="">Astro</a><a href="../django/"><img src="../../assets/icons/fw-django.svg" width="17" height="17" alt="">Django</a><a href="../express/"><img src="../../assets/icons/fw-express.svg" width="17" height="17" alt="">Express.js</a><a href="../fastapi/"><img src="../../assets/icons/fw-fastapi.svg" width="17" height="17" alt="">FastAPI</a><a href="../fastify/"><img src="../../assets/icons/fw-fastify.svg" width="17" height="17" alt="">Fastify</a><a href="../flask/"><img src="../../assets/icons/fw-flask.svg" width="17" height="17" alt="">Flask</a><a href="../flutter/"><img src="../../assets/icons/fw-flutter.svg" width="17" height="17" alt="">Flutter</a><a href="../laravel/"><img src="../../assets/icons/fw-laravel.svg" width="17" height="17" alt="">Laravel</a><a href="../nestjs/"><img src="../../assets/icons/fw-nestjs.svg" width="17" height="17" alt="">NestJS</a><a href="../nextjs/"><img src="../../assets/icons/fw-nextjs.svg" width="17" height="17" alt="">Next.js</a><a href="../nuxt/"><img src="../../assets/icons/fw-nuxt.svg" width="17" height="17" alt="">Nuxt</a><a href="../react/"><img src="../../assets/icons/fw-react.svg" width="17" height="17" alt="">React</a><a href="../rails/"><img src="../../assets/icons/fw-rails.svg" width="17" height="17" alt="">Ruby on Rails</a><a href="../solidjs/"><img src="../../assets/icons/fw-solidjs.svg" width="17" height="17" alt="">SolidJS</a><a href="../spring-boot/"><img src="../../assets/icons/fw-spring-boot.svg" width="17" height="17" alt="">Spring Boot</a><a href="../svelte/"><img src="../../assets/icons/fw-svelte.svg" width="17" height="17" alt="">Svelte</a><a href="../sveltekit/"><img src="../../assets/icons/fw-sveltekit.svg" width="17" height="17" alt="">SvelteKit</a><a href="../vue/"><img src="../../assets/icons/fw-vue.svg" width="17" height="17" alt="">Vue.js</a></details><details data-category="DevOps Tools"><summary>DevOps Tools<span>20</span></summary><a href="../ansible/"><img src="../../assets/icons/ops-ansible.svg" width="17" height="17" alt="">Ansible</a><a href="../argo-cd/"><img src="../../assets/icons/ops-argo-cd.svg" width="17" height="17" alt="">Argo CD</a><a href="../caddy/"><img src="../../assets/icons/ops-caddy.svg" width="17" height="17" alt="">Caddy</a><a href="../circleci/"><img src="../../assets/icons/ops-circleci.svg" width="17" height="17" alt="">CircleCI</a><a href="../docker/"><img src="../../assets/icons/ops-docker.svg" width="17" height="17" alt="">Docker</a><a href="../git/"><img src="../../assets/icons/ops-git.svg" width="17" height="17" alt="">Git</a><a href="../github-actions/"><img src="../../assets/icons/ops-github-actions.svg" width="17" height="17" alt="">GitHub Actions</a><a href="../gitlab-ci/"><img src="../../assets/icons/ops-gitlab-ci.svg" width="17" height="17" alt="">GitLab CI/CD</a><a href="../grafana/"><img src="../../assets/icons/ops-grafana.svg" width="17" height="17" alt="">Grafana</a><a href="../helm/"><img src="../../assets/icons/ops-helm.svg" width="17" height="17" alt="">Helm</a><a href="../jenkins/"><img src="../../assets/icons/ops-jenkins.svg" width="17" height="17" alt="">Jenkins</a><a href="../kubernetes/"><img src="../../assets/icons/ops-kubernetes.svg" width="17" height="17" alt="">Kubernetes</a><a href="../nginx/"><img src="../../assets/icons/ops-nginx.svg" width="17" height="17" alt="">NGINX</a><a href="../opentelemetry/"><img src="../../assets/icons/ops-opentelemetry.svg" width="17" height="17" alt="">OpenTelemetry</a><a href="../opentofu/"><img src="../../assets/icons/ops-opentofu.svg" width="17" height="17" alt="">OpenTofu</a><a href="../podman/"><img src="../../assets/icons/ops-podman.svg" width="17" height="17" alt="">Podman</a><a href="../prometheus/"><img src="../../assets/icons/ops-prometheus.svg" width="17" height="17" alt="">Prometheus</a><a href="../pulumi/"><img src="../../assets/icons/ops-pulumi.svg" width="17" height="17" alt="">Pulumi</a><a href="../terraform/"><img src="../../assets/icons/ops-terraform.svg" width="17" height="17" alt="">Terraform</a><a href="../traefik/"><img src="../../assets/icons/ops-traefik.svg" width="17" height="17" alt="">Traefik</a></details><details data-category="Cloud" open><summary>Cloud<span>20</span></summary><a href="../linode/"><img src="../../assets/icons/cl-linode.svg" width="17" height="17" alt="">Akamai Linode</a><a href="../alibaba-cloud/"><img src="../../assets/icons/cl-alibaba-cloud.svg" width="17" height="17" alt="">Alibaba Cloud</a><a href="../aws/"><img src="../../assets/icons/cl-aws.svg" width="17" height="17" alt="">AWS</a><a href="../backblaze/"><img src="../../assets/icons/cl-backblaze.svg" width="17" height="17" alt="">Backblaze B2</a><a href="../cloudflare/"><img src="../../assets/icons/cl-cloudflare.svg" width="17" height="17" alt="">Cloudflare Workers</a><a href="../digitalocean/"><img src="../../assets/icons/cl-digitalocean.svg" width="17" height="17" alt="">DigitalOcean</a><a href="../firebase/"><img src="../../assets/icons/cl-firebase.svg" width="17" height="17" alt="">Firebase Hosting</a><a href="../google-cloud/"><img src="../../assets/icons/cl-google-cloud.svg" width="17" height="17" alt="">Google Cloud</a><a href="../hetzner/"><img src="../../assets/icons/cl-hetzner.svg" width="17" height="17" alt="">Hetzner Cloud</a><a href="../ibm-cloud/"><img src="../../assets/icons/cl-ibm-cloud.svg" width="17" height="17" alt="">IBM Cloud</a><a href="../azure/"><img src="../../assets/icons/cl-azure.svg" width="17" height="17" alt="">Microsoft Azure</a><a href="../netlify/"><img src="../../assets/icons/cl-netlify.svg" width="17" height="17" alt="">Netlify</a><a href="../openstack/"><img src="../../assets/icons/cl-openstack.svg" width="17" height="17" alt="">OpenStack</a><a href="../oracle-cloud/"><img src="../../assets/icons/cl-oracle-cloud.svg" width="17" height="17" alt="">Oracle Cloud Infrastructure</a><a href="../railway/"><img src="../../assets/icons/cl-railway.svg" width="17" height="17" alt="">Railway</a><a href="../render/"><img src="../../assets/icons/cl-render.svg" width="17" height="17" alt="">Render</a><a href="../snowflake/" aria-current="page" class="current"><img src="../../assets/icons/cl-snowflake.svg" width="17" height="17" alt="">Snowflake</a><a href="../supabase/"><img src="../../assets/icons/cl-supabase.svg" width="17" height="17" alt="">Supabase</a><a href="../vercel/"><img src="../../assets/icons/cl-vercel.svg" width="17" height="17" alt="">Vercel</a><a href="../vultr/"><img src="../../assets/icons/cl-vultr.svg" width="17" height="17" alt="">Vultr</a></details><details data-category="AI Development"><summary>AI Development<span>25</span></summary><a href="../ai-agents/"><img src="../../assets/icons/cl-ai-agents.svg" width="17" height="17" alt="">AI Agents</a><a href="../ai-coding/"><img src="../../assets/icons/cl-ai-coding.svg" width="17" height="17" alt="">AI-Assisted Coding</a><a href="../claude/"><img src="../../assets/icons/ai-claude.svg" width="17" height="17" alt="">Claude API</a><a href="../claude-code/"><img src="../../assets/icons/ai-claude-code.svg" width="17" height="17" alt="">Claude Code</a><a href="../cursor/"><img src="../../assets/icons/ai-cursor.svg" width="17" height="17" alt="">Cursor</a><a href="../gemini/"><img src="../../assets/icons/ai-gemini.svg" width="17" height="17" alt="">Google Gemini API</a><a href="../gradio/"><img src="../../assets/icons/ai-gradio.svg" width="17" height="17" alt="">Gradio</a><a href="../hugging-face/"><img src="../../assets/icons/ai-hugging-face.svg" width="17" height="17" alt="">Hugging Face Transformers</a><a href="../keras/"><img src="../../assets/icons/ai-keras.svg" width="17" height="17" alt="">Keras</a><a href="../langchain/"><img src="../../assets/icons/ai-langchain.svg" width="17" height="17" alt="">LangChain</a><a href="../langgraph/"><img src="../../assets/icons/ai-langgraph.svg" width="17" height="17" alt="">LangGraph</a><a href="../mlflow/"><img src="../../assets/icons/ai-mlflow.svg" width="17" height="17" alt="">MLflow</a><a href="../mcp/"><img src="../../assets/icons/cl-mcp.svg" width="17" height="17" alt="">Model Context Protocol</a><a href="../n8n/"><img src="../../assets/icons/ai-n8n.svg" width="17" height="17" alt="">n8n</a><a href="../ollama/"><img src="../../assets/icons/ai-ollama.svg" width="17" height="17" alt="">Ollama</a><a href="../onnx/"><img src="../../assets/icons/ai-onnx.svg" width="17" height="17" alt="">ONNX Runtime</a><a href="../openai/"><img src="../../assets/icons/ai-openai.svg" width="17" height="17" alt="">OpenAI Responses API</a><a href="../opencv/"><img src="../../assets/icons/ai-opencv.svg" width="17" height="17" alt="">OpenCV</a><a href="../pytorch/"><img src="../../assets/icons/ai-pytorch.svg" width="17" height="17" alt="">PyTorch</a><a href="../qdrant/"><img src="../../assets/icons/ai-qdrant.svg" width="17" height="17" alt="">Qdrant</a><a href="../rag/"><img src="../../assets/icons/cl-rag.svg" width="17" height="17" alt="">Retrieval-Augmented Generation</a><a href="../scikit-learn/"><img src="../../assets/icons/ai-scikit-learn.svg" width="17" height="17" alt="">scikit-learn</a><a href="../streamlit/"><img src="../../assets/icons/ai-streamlit.svg" width="17" height="17" alt="">Streamlit</a><a href="../tensorflow/"><img src="../../assets/icons/ai-tensorflow.svg" width="17" height="17" alt="">TensorFlow</a><a href="../token-efficiency/"><img src="../../assets/icons/cl-token-efficiency.svg" width="17" height="17" alt="">Token Efficiency</a></details></div><div id="topiclinks" hidden><a href="#command-guide">Snowflake commands</a><a href="#orderssql">orders.sql</a><a href="#comparepy">compare.py</a><a href="#ref-1-practice-lab">Practice lab</a><a href="#ref-3-snowpark-for-python">Snowpark for Python</a><a href="#ref-4-session">Session</a><a href="#ref-5-dataframe">Dataframe</a><a href="#ref-6-column">Column</a><a href="#ref-7-functions">Functions</a><a href="#ref-8-dataframe-reader">Dataframe reader</a><a href="#ref-9-dataframe-writer">Dataframe writer</a><a href="#ref-10-sources-and-reuse">Sources and reuse</a></div><small role="status" id="none" hidden data-i="noMatches">No matches.</small></aside>
+<div id="paper"><div class="banner">
+<a class="eyebrow" href="../../#cat-9"><img src="../../assets/icons/cl-snowflake.svg" alt="">Cloud</a><h1>Snowflake Cheat Sheet<span>.</span></h1>
+<p>Flatten JSON arrays with Snowflake SQL, preserve empty orders and check totals using a local reference.</p>
+<div class="controls"><span class="filetag">HTML</span><a href="README.md"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M10 12.5 8 15l2 2.5" />
+  <path d="m14 12.5 2 2.5-2 2.5" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z" />
+</svg><span data-i="viewSource">View source</span></a><a href="snowflake-cheat-sheet.pdf" download><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <polyline points="7 10 12 15 17 10" />
+  <line x1="12" x2="12" y1="15" y2="3" />
+</svg>PDF</a><a download="snowflake-starter.zip" href="starter.zip">Starter ZIP</a><a href="reference-sources.zip" download>Sources</a><button id="share" data-i="copyLink">Copy link</button><button id="mark">Bookmark</button></div></div>
+
+<div id="docbody" class="markdown-body">
+<!-- POST BODY START -->
+<p>Flatten JSON arrays with Snowflake SQL, preserve empty orders and check totals using a local reference.</p>
+<section id="cli-reference"><h2 id="command-guide">Snowflake commands</h2><p>Use Snowflake CLI with a named lab connection, a restricted role and a small warehouse. These are snow commands rather than the older snowsql client. Each invocation opens a separate session. Use fully qualified object names and remember that resumed warehouses consume credits.</p><p>Choose individual Bash examples by task. These are independent recipes, not a script to run in order. Replace sample names and IDs before use. Check covers inspection and diagnostics. Change includes local writes, service actions and deployments. Remove marks cleanup that can delete data. Verify the target and backups first. Replace sample values and set all referenced shell variables before use. Check permissions and pricing even for read operations.</p><p><a href="https://docs.snowflake.com/en/developer-guide/snowflake-cli/command-reference/overview">Official reference</a> · 33 commands</p><div class="cli-jump"><a href="#cli-group-0">Connection and context</a><a href="#cli-group-1">Objects and queries</a><a href="#cli-group-2">Stages and loading</a><a href="#cli-group-3">Cost controls and cleanup</a></div><div class="cli-group"><h3 id="cli-group-0">Connection and context</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Confirm the CLI generation before comparing option names.</p><pre><code class="language-bash">snow --version</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Review configured connection names without printing secrets into build logs.</p><pre><code class="language-bash">snow connection list</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Configure a named connection interactively with the authentication method approved by your organization.</p><pre><code class="language-bash">snow connection add</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Verify network reachability and sign-in for the intended connection.</p><pre><code class="language-bash">snow connection test -c lab</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Confirm account, user and active role before issuing any DDL.</p><pre><code class="language-bash">snow sql -c lab -q &#x27;SELECT CURRENT_ACCOUNT(), CURRENT_USER(), CURRENT_ROLE();&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Identify missing or unexpected session defaults.</p><pre><code class="language-bash">snow sql -c lab -q &#x27;SELECT CURRENT_DATABASE(), CURRENT_SCHEMA(), CURRENT_WAREHOUSE();&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Record platform region and release for support diagnostics.</p><pre><code class="language-bash">snow sql -c lab -q &#x27;SELECT CURRENT_REGION(), CURRENT_VERSION();&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Review warehouse states, sizes and automatic suspension settings.</p><pre><code class="language-bash">snow sql -c lab -q &#x27;SHOW WAREHOUSES;&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> List databases visible to the active role.</p><pre><code class="language-bash">snow sql -c lab -q &#x27;SHOW DATABASES;&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Find the target schema before generating object names.</p><pre><code class="language-bash">snow sql -c lab -q &#x27;SHOW SCHEMAS IN DATABASE LAB_DB;&#x27;</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-1">Objects and queries</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Review table ownership and metadata without reading user rows.</p><pre><code class="language-bash">snow sql -c lab -q &#x27;SHOW TABLES IN SCHEMA LAB_DB.PUBLIC;&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check column types and nullability before loading a file.</p><pre><code class="language-bash">snow sql -c lab -q &#x27;DESCRIBE TABLE LAB_DB.PUBLIC.EVENTS;&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Discover reporting views separately from physical storage.</p><pre><code class="language-bash">snow sql -c lab -q &#x27;SHOW VIEWS IN SCHEMA LAB_DB.PUBLIC;&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Review object privileges without altering role assignments.</p><pre><code class="language-bash">snow sql -c lab -q &#x27;SHOW GRANTS ON TABLE LAB_DB.PUBLIC.EVENTS;&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Produce structured stage metadata for inspection by scripts.</p><pre><code class="language-bash">snow sql -c lab --format JSON -q &#x27;SHOW STAGES IN SCHEMA LAB_DB.PUBLIC;&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect a query plan before authorizing a large scan.</p><pre><code class="language-bash">snow sql -c lab -q &#x27;EXPLAIN USING TEXT SELECT COUNT(*) FROM LAB_DB.PUBLIC.EVENTS;&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Obtain the row count for a before-and-after load check. A warehouse may be needed.</p><pre><code class="language-bash">snow sql -c lab -q &#x27;SELECT COUNT(*) FROM LAB_DB.PUBLIC.EVENTS;&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check the session timestamp and offset before correlating events.</p><pre><code class="language-bash">snow sql -c lab -q &#x27;SELECT CURRENT_TIMESTAMP();&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Execute an inspected SQL file. DDL can commit independently of surrounding statements.</p><pre><code class="language-bash">snow sql -c lab -f ./reviewed-migration.sql</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-2">Stages and loading</h3><div class="cli-item" data-effect="Change"><p><strong>Change</strong> Create a named internal stage if absent. Verify ownership before sharing it.</p><pre><code class="language-bash">snow sql -c lab -q &#x27;CREATE STAGE IF NOT EXISTS LAB_DB.PUBLIC.LAB_STAGE;&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect staged filenames and sizes before copying data.</p><pre><code class="language-bash">snow stage list @LAB_DB.PUBLIC.LAB_STAGE -c lab</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Upload a reviewed CSV through the CLI. Inspect the resulting name for compression suffixes.</p><pre><code class="language-bash">snow stage copy ./events.csv @LAB_DB.PUBLIC.LAB_STAGE -c lab</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Verify which staged objects would be matched by a load statement.</p><pre><code class="language-bash">snow sql -c lab -q &#x27;LIST @LAB_DB.PUBLIC.LAB_STAGE;&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Prepare a two-column lab table for the sample CSV with one header row.</p><pre><code class="language-bash">snow sql -c lab -q &#x27;CREATE TABLE IF NOT EXISTS LAB_DB.PUBLIC.LAB_EVENTS (ID INTEGER, LABEL VARCHAR);&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Validate parsing without inserting rows. Use a dedicated stage containing only intended CSV files.</p><pre><code class="language-bash">snow sql -c lab -q &quot;COPY INTO LAB_DB.PUBLIC.LAB_EVENTS FROM @LAB_DB.PUBLIC.LAB_STAGE FILE_FORMAT=(TYPE=CSV SKIP_HEADER=1) VALIDATION_MODE=&#x27;RETURN_ERRORS&#x27;;&quot;</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Load the reviewed stage and abort on errors. Inspect the returned loaded and skipped file counts.</p><pre><code class="language-bash">snow sql -c lab -q &quot;COPY INTO LAB_DB.PUBLIC.LAB_EVENTS FROM @LAB_DB.PUBLIC.LAB_STAGE FILE_FORMAT=(TYPE=CSV SKIP_HEADER=1) ON_ERROR=&#x27;ABORT_STATEMENT&#x27;;&quot;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Compare total rows with distinct identifiers to detect duplicates or null IDs.</p><pre><code class="language-bash">snow sql -c lab -q &#x27;SELECT COUNT(*), COUNT(DISTINCT ID) FROM LAB_DB.PUBLIC.LAB_EVENTS;&#x27;</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-3">Cost controls and cleanup</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect warehouse-specific settings before changing the compute policy.</p><pre><code class="language-bash">snow sql -c lab -q &#x27;SHOW PARAMETERS IN WAREHOUSE LAB_WH;&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Set a one-minute idle threshold on a dedicated lab warehouse after checking workload requirements.</p><pre><code class="language-bash">snow sql -c lab -q &#x27;ALTER WAREHOUSE LAB_WH SET AUTO_SUSPEND=60;&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Start compute for an approved workload. Billing resumes when resources start.</p><pre><code class="language-bash">snow sql -c lab -q &#x27;ALTER WAREHOUSE LAB_WH RESUME IF SUSPENDED;&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Suspend dedicated compute when lab work is complete. Coordinate with other users first.</p><pre><code class="language-bash">snow sql -c lab -q &#x27;ALTER WAREHOUSE LAB_WH SUSPEND;&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Remove"><p><strong>Remove</strong> Remove the disposable lab table after confirming its identity and recovery requirements.</p><pre><code class="language-bash">snow sql -c lab -q &#x27;DROP TABLE IF EXISTS LAB_DB.PUBLIC.LAB_EVENTS;&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Remove"><p><strong>Remove</strong> Remove the internal stage and its stored files only after retaining any originals you need.</p><pre><code class="language-bash">snow sql -c lab -q &#x27;DROP STAGE IF EXISTS LAB_DB.PUBLIC.LAB_STAGE;&#x27;</code></pre></div>
+</div></section>
+<h2 id="quick-reference">Quick reference</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>VARIANT</code></td>
+<td>Semi-structured value</td>
+</tr>
+<tr>
+<td><code>PARSE_JSON</code></td>
+<td>Convert JSON text</td>
+</tr>
+<tr>
+<td><code>LATERAL</code></td>
+<td>Reference a preceding row</td>
+</tr>
+<tr>
+<td><code>FLATTEN</code></td>
+<td>Expand nested values</td>
+</tr>
+</tbody></table>
+<h2 id="before-you-start">Before you start</h2>
+<p>Use Python 3 for the offline result. Optional SQL requires a Snowflake worksheet with an active warehouse. Running queries can consume credits.</p>
+<p>Extract the Starter ZIP or save the files below with the indicated paths. Shell examples use a POSIX terminal.</p>
+<h2 id="starter-files">Starter files</h2>
+<h3 id="orderssql"><code>orders.sql</code></h3>
+<pre><code class="language-sql">WITH orders AS (
+  SELECT 1 AS id, PARSE_JSON('[{"qty":2},{"qty":3}]') AS items
+  UNION ALL
+  SELECT 2, PARSE_JSON('[]')
+)
+SELECT o.id, COALESCE(SUM(f.value:qty::INTEGER), 0) AS units
+FROM orders o, LATERAL FLATTEN(input =&gt; o.items, outer =&gt; TRUE) f
+GROUP BY o.id
+ORDER BY o.id;
+</code></pre>
+<h3 id="comparepy"><code>compare.py</code></h3>
+<pre><code class="language-python">orders = {1: [{"qty": 2}, {"qty": 3}], 2: []}
+for key, items in orders.items():
+    print(key, sum(item["qty"] for item in items))
+</code></pre>
+<h2 id="generate-the-expected-rows">Generate the expected rows</h2>
+<pre><code class="language-bash">python3 compare.py
+</code></pre>
+<p>Expect order 1 with five units and order 2 with zero. Compare the two rows with orders.sql in a worksheet.</p>
+<h2 id="inspect-individual-array-entries">Inspect individual array entries</h2>
+<pre><code class="language-sql">SELECT f.index, f.value:qty::INTEGER AS qty
+FROM TABLE(FLATTEN(input =&gt; PARSE_JSON('[{"qty":2},{"qty":3}]'))) f
+ORDER BY f.index;
+</code></pre>
+<p>The array indexes start at zero. In the main query OUTER preserves the empty order, and COALESCE converts a null sum to zero.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<p><strong>Missing empty orders</strong> — Check OUTER and any filters on the flattened value that could drop null rows.</p>
+<p><strong>Wrong totals</strong> — Inspect the flattened rows before joining another array. Two expansions can multiply the number of rows.</p>
+<h2 id="further-reading">Further reading</h2>
+<p><a href="https://docs.snowflake.com/en/sql-reference/functions/flatten">Snowflake documentation</a></p>
+
+<h2 id="ref-1-practice-lab">Practice lab</h2>
+<h3 id="ref-2-a-join-multiplies-the-order-total">A join multiplies the order total</h3>
+<p>Count rows before and after flattening an array. Compare one ordinary order with an empty order and an order containing duplicate items. Aggregate each independent array by order ID before joining the results and inspect the query profile for unexpected expansion.</p>
+<h2 id="ref-3-snowpark-for-python">Snowpark for Python</h2>
+<p>The API notes below are grouped by resource or module. The source links identify the library and version behind each excerpt. Check that version against the dependencies in your project.</p>
+<p>The following sections adapt project documentation. Examples are independent excerpts and may require the surrounding setup in their linked sources.</p>
+<h2 id="ref-4-session">Session</h2>
+<p><a href="https://pypi.org/project/snowflake-snowpark-python/1.60.0/">Source · snowflake-snowpark-python 1.60.0</a></p>
+<p>Module file · <code>snowflake/snowpark/session.py</code></p>
+<p>Establishes a connection with a Snowflake database and provides methods for creating DataFrames and accessing objects for working with files in stages.</p>
+<p>When you create a Session object, you provide connection parameters to establish a connection with a Snowflake database (e.g. an account, a user name, etc.). You can specify these settings in a dict that associates connection parameters names with values. The Snowpark library uses the Snowflake Connector for Python to connect to Snowflake. Refer to Connecting to Snowflake using the Python Connector for the details of Connection Parameters.</p>
+<p>Session contains functions to construct a DataFrame like table, sql and read, etc.</p>
+<p>A Session object is thread-safe. You can share a single session across multiple threads to submit queries concurrently, using Python's standard threading APIs. This requires version 1.24.0 or later. Note that a single session does not support concurrent transactions, and changing session configuration - such as the current database or schema - while other threads are active can lead to unexpected behavior. Use a separate Session object for each thread in those cases.</p>
+<p><strong><code>Session.is_feature_enabled_for_version</code></strong></p>
+<p>This method checks if a feature is enabled for the current session based on the server side parameter.</p>
+<p><strong><code>Session.get_active_session</code></strong></p>
+<p>Gets the active session if one is created. If no session is created, returns None.</p>
+<p><strong><code>Session.catalog</code></strong></p>
+<p>Returns a Catalog object rooted on current session.</p>
+<p><strong><code>Session.sql_simplifier_enabled</code></strong></p>
+<p>Set to <code>True</code> to use the SQL simplifier (defaults to <code>True</code>). The generated SQLs from <code>DataFrame</code> transformations would have fewer layers of nested queries if the SQL simplifier is enabled.</p>
+<p>Set this property before constructing the DataFrame whose SQL you want to inspect. SQL text can change between library versions; compare DataFrame.queries rather than relying on a specific SQL string.</p>
+<p><strong><code>Session.ast_enabled</code></strong></p>
+<p>Set to <code>True</code> to enable the AST (Abstract Syntax Tree) capture for <code>DataFrame</code> operations.</p>
+<p>This is an internal, experimental feature that is not yet fully supported. The value of the parameter is controlled by the Snowflake service.</p>
+<p>It is not possible to re-enable this feature if the system or a user explicitly disables it. Setting this property to <code>True</code> can result in no change if the setting was already set explicitly to <code>False</code> internally.</p>
+<p><strong><code>Session.cte_optimization_enabled</code></strong></p>
+<p>Set to <code>True</code> to enable the CTE optimization (defaults to <code>False</code>). The generated SQLs from <code>DataFrame</code> transformations would have duplicate subquery as CTEs if the CTE optimization is enabled.</p>
+<p><strong><code>Session.auto_clean_up_temp_table_enabled</code></strong></p>
+<p>When setting this parameter to <code>True</code>, Snowpark will automatically clean up temporary tables created by DataFrame.cache_result in the current session when the DataFrame is no longer referenced (i.e., gets garbage collected). The default value is <code>False</code>.</p>
+<p><code>Note</code> — If a temporary table is no longer referenced when the parameter is on, it will be dropped during garbage collection. However, if garbage collection occurs while the parameter is off, the table will not be removed. Note that Python's garbage collection is triggered opportunistically, with no guaranteed timing.</p>
+<p><strong><code>Session.reduce_describe_query_enabled</code></strong></p>
+<p>When setting this parameter to <code>True</code>, Snowpark will infer the schema of DataFrame locally if possible, instead of issuing an internal describe query to get the schema from the Snowflake server. This optimization improves the performance of your workloads by reducing the number of describe queries issued to the server. The default value is <code>False</code>.</p>
+<p><strong><code>Session.dummy_row_pos_optimization_enabled</code></strong></p>
+<p>Set to <code>True</code> to enable the dummy row position optimization (defaults to <code>True</code>). The generated SQLs from pandas transformations would potentially have fewer expensive window functions to compute the row position column.</p>
+<p><strong><code>Session.pandas_hybrid_execution_enabled</code></strong></p>
+<p>Set to <code>True</code> to enable hybrid execution mode (has the same default as AutoSwitchBackend). When enabled, certain operations on smaller data will automatically execute in native pandas in-memory. This can significantly improve performance for operations that are more efficient in pandas than in Snowflake.</p>
+<p><strong><code>Session.custom_package_usage_config</code></strong></p>
+<p>Get or set configuration parameters related to usage of custom Python packages in Snowflake.</p>
+<p>If enabled, pure Python packages that are not available in Snowflake will be installed locally via pip and made available as an import (see add_import for more information on imports). You can speed up this process by mentioning a remote stage path as <code>cache_path</code> where unsupported pure Python packages will be persisted. To use a specific version of pip, you can set the environment variable <code>PIP_PATH</code> to point to your pip executable. To use custom Python packages which are not purely Python, specify the <code>force_push</code> configuration parameter (<em>note that using non-pure Python packages is not recommended!</em>).</p>
+<p>This feature is experimental, please do not use it in production!</p>
+<p><code>Configurations</code> — - force_push (<em>bool</em>): Use Python packages regardless of whether the packages are pure Python or not. - cache_path (<em>str</em>): Cache custom Python packages on a stage directory. This parameter greatly reduces latency of custom package import. - force_cache (<em>bool</em>): Use this parameter if you specified a <code>cache_path</code> but wish to create a fresh cache of your environment.</p>
+<p><code>config</code> — Dictionary containing configuration parameters mentioned above (defaults to empty dictionary).</p>
+<p><code>Note</code> — - These configurations also allow custom package addition for all UDFs or stored procedures created later in the current session. If you only want to add custom packages for a specific UDF, you can use <code>packages</code> argument in functions.udf or session.udf.register().</p>
+<p><strong><code>Session.eliminate_numeric_sql_value_cast_enabled</code></strong></p>
+<p>Set the value for eliminate_numeric_sql_value_cast_enabled</p>
+<p><strong><code>Session.auto_clean_up_temp_table_enabled</code></strong></p>
+<p>Set the value for auto_clean_up_temp_table_enabled</p>
+<p><strong><code>Session.large_query_breakdown_enabled</code></strong></p>
+<p>Set the value for large_query_breakdown_enabled. When enabled, the client will automatically detect large query plans and break them down into smaller partitions, materialize the partitions, and then combine them to execute the query to improve overall performance.</p>
+<p><strong><code>Session.large_query_breakdown_complexity_bounds</code></strong></p>
+<p>Set the lower and upper bounds for the complexity score used in large query breakdown optimization.</p>
+<p><strong><code>Session.reduce_describe_query_enabled</code></strong></p>
+<p>Set the value for reduce_describe_query_enabled</p>
+<p><strong><code>Session.dummy_row_pos_optimization_enabled</code></strong></p>
+<p>Set the value for dummy_row_pos_optimization_enabled</p>
+<p><strong><code>Session.pandas_hybrid_execution_enabled</code></strong></p>
+<p>Set the value for pandas_hybrid_execution_enabled</p>
+<p><strong><code>Session.cancel_all</code></strong></p>
+<p>Cancel all action methods that are running currently. This does not affect any action methods called in the future.</p>
+<p><strong><code>Session.get_imports</code></strong></p>
+<p>Returns a list of imports added for user defined functions (UDFs). This list includes any Python or zip files that were added automatically by the library.</p>
+<p><strong><code>Session.add_import</code></strong></p>
+<p>Registers a remote file in stage or a local file as an import of a user-defined function (UDF). The local file can be a compressed file (e.g., zip), a Python file (.py), a directory, or any other file resource. You can also find examples in snowflake.snowpark.udf.UDFRegistration.</p>
+<p><code>Args</code> — * if the path points to a local file, this file will be uploaded to the stage where the UDF is registered and Snowflake will import the file when executing that UDF.</p>
+<p><code>import_path</code> — The relative Python import path for a UDF. If it is not provided or it is None, the UDF will import the package directly without any leading package/module. This argument will become a no-op if the path points to a stage file or a non-Python local file.</p>
+<p><code>chunk_size</code> — The number of bytes to hash per chunk of the uploaded files.</p>
+<p><code>whole_file_hash</code> — By default only the first chunk of the uploaded import is hashed to save time. When this is set to True each uploaded file is fully hashed instead.</p>
+<p><code>Note</code> — immediately, and it will be uploaded when a UDF is created.</p>
+<p>The Snowpark library calculates a sha256 checksum for every file/directory. Each file is uploaded to a subdirectory named after the checksum for the file in the stage. If there is an existing file or directory, the Snowpark library will compare their checksums to determine whether it should be re-uploaded. Therefore, after uploading a local file to the stage, if the user makes some changes to this file and intends to upload it again, just call this function with the file path again, the existing file in the stage will be overwritten by the re-uploaded file.</p>
+<p>Adding two files with the same file name is not allowed, because UDFs can't be created with two imports with the same name.</p>
+<p>This method will register the file for all UDFs created later in the current session. If you only want to import a file for a specific UDF, you can use <code>imports</code> argument in functions.udf or session.udf.register().</p>
+<p><strong><code>Session.clear_imports</code></strong></p>
+<p>Clears all files in a stage or local files from the imports of a user-defined function (UDF).</p>
+<p><strong><code>Session.get_packages</code></strong></p>
+<p>Returns a <code>dict</code> of packages added for user-defined functions (UDFs). The key of this <code>dict</code> is the package name and the value of this <code>dict</code> is the corresponding requirement specifier.</p>
+<p><code>Args</code> — Otherwise, uses the default artifact repository configured in the current context.</p>
+<p><strong><code>Session.add_packages</code></strong></p>
+<p>Adds third-party packages as dependencies of a user-defined function (UDF). Use this method to add packages for UDFs as installing packages using conda. You can also find examples in snowflake.snowpark.udf.UDFRegistration. See details of third-party Python packages in Snowflake.</p>
+<p>To use Python packages that are not available in Snowflake, refer to snowflake.snowpark.Session.custom_package_usage_config.</p>
+<p><code>Args</code> — a <code>module</code> object or a list of them for installing the packages. An exception will be raised if two conflicting requirement specifiers are provided. The syntax of a requirement specifier is defined in full in PEP 508, but currently only the version matching clause (<code>==</code>) is supported as a version specifier for this argument. If a <code>module</code> object is provided, the package will be installed with the version in the local environment.</p>
+<p><code>artifact_repository</code> — When set this parameter specifies the artifact repository that packages will be added from. Only functions using that repository will use the packages. (Default None). Otherwise, uses the default artifact repository configured in the current context.</p>
+<p><code>Note</code> — session. If you only want to add packages for a specific UDF, you can use <code>packages</code> argument in functions.udf or session.udf.register().</p>
+<p>We recommend you to setup the local environment with Anaconda, to ensure the consistent experience of a UDF between your local environment and the Snowflake server.</p>
+<p><strong><code>Session.clear_packages</code></strong></p>
+<p>Clears all third-party packages of a user-defined function (UDF). When artifact_repository is set packages are only clear from the specified repository.</p>
+<p><strong><code>Session.add_requirements</code></strong></p>
+<p>Adds a requirement file that contains a list of packages as dependencies of a user-defined function (UDF). This function also supports addition of requirements via a conda environment file.</p>
+<p><code>file_path</code> — The path of a local requirement file.</p>
+<p><strong><code>Session.replicate_local_environment</code></strong></p>
+<p>Adds all third-party packages in your local environment as dependencies of a user-defined function (UDF). Use this method to add packages for UDFs as installing packages using conda. You can also find examples in snowflake.snowpark.udf.UDFRegistration. See details of third-party Python packages in Snowflake.</p>
+<p>If you find that certain packages are causing failures related to duplicate dependencies, try adding duplicate dependencies to the <code>ignore_packages</code> parameter. If your local environment contains Python packages that are not available in Snowflake, refer to snowflake.snowpark.Session.custom_package_usage_config.</p>
+<p>This function is experimental, please do not use it in production!</p>
+<p><code>ignore_packages</code> — Set of package names that will be ignored.</p>
+<p><code>relax</code> — If set to True, package versions will not be considered.</p>
+<p><strong><code>Session.query_tag</code></strong></p>
+<p>The query tag for this session.</p>
+<p><code>Note</code> — in some environments such as Owner's rights stored procedures. Refer to Owner's rights stored procedures. for more details.</p>
+<p><strong><code>Session.append_query_tag</code></strong></p>
+<p>Appends a tag to the current query tag. The input tag is appended to the current sessions query tag with the given separator.</p>
+<p><code>tag</code> — The tag to append to the current query tag.</p>
+<p><code>separator</code> — The string used to separate values in the query tag. Note: Assigning a value via session.query_tag will remove any appended query tags.</p>
+<p><strong><code>Session.update_query_tag</code></strong></p>
+<p>Updates a query tag that is a json encoded string. Throws an exception if the sessions current query tag is not a valid json string.</p>
+<p><code>tag</code> — The dict that provides updates to the current query tag dict. Note: Assigning a value via session.query_tag will remove any current query tag state.</p>
+<p><strong><code>Session.table</code></strong></p>
+<p>Returns a Table that points the specified table.</p>
+<p><code>Args</code> — fully-qualified object identifier (database name, schema name, and table name).</p>
+<p>_emit_ast: Whether to emit AST statements.</p>
+<p><code>time_travel_mode</code> — Time travel mode, either 'at' or 'before'. Exactly one of statement, offset, timestamp, or stream must be provided when time_travel_mode is set.</p>
+<p><code>statement</code> — Query ID for time travel.</p>
+<p><code>offset</code> — Negative integer representing seconds in the past for time travel.</p>
+<p><code>timestamp</code> — Timestamp string or datetime object.</p>
+<p><code>timestamp_type</code> — Type of timestamp interpretation ('NTZ', 'LTZ', or 'TZ').</p>
+<p><code>stream</code> — Stream name for time travel.</p>
+<p><code>changes</code> — Reads the changes made to a table with change tracking enabled, instead of the table itself: <code>'default'</code> or <code>'append_only'</code>. Emits <code>CHANGES (INFORMATION =&amp;gt;...)</code>. Requires <code>time_travel_mode</code> and exactly one of statement, offset, timestamp, or stream, which set the start of the changes. The result has the extra columns <code>METADATA$ACTION</code>, <code>METADATA$ISUPDATE</code> and <code>METADATA$ROW_ID</code>. See CHANGES.</p>
+<h2 id="ref-5-dataframe">Dataframe</h2>
+<p><a href="https://pypi.org/project/snowflake-snowpark-python/1.60.0/">Source · snowflake-snowpark-python 1.60.0</a></p>
+<p>Module file · <code>snowflake/snowpark/dataframe.py</code></p>
+<p>Represents a lazily-evaluated relational dataset that contains a collection of Row objects with columns defined by a schema (column name and type).</p>
+<p>A DataFrame is considered lazy because it encapsulates the computation or query required to produce a relational dataset. The computation is not performed until you call a method that performs an action (e.g. collect).</p>
+<p>You can create a DataFrame in a number of different ways, as shown in the examples below.</p>
+<p>Performing operations on a DataFrame</p>
+<p>Performing an action on a DataFrame</p>
+<p><strong><code>DataFrame.collect</code></strong></p>
+<p>Executes the query representing this DataFrame and returns the result as a list of Row objects.</p>
+<p><code>block</code> — A bool value indicating whether this function will wait until the result is available. When it is <code>False</code>, this function executes the underlying queries of the dataframe asynchronously and returns an AsyncJob.</p>
+<p><code>case_sensitive</code> — A bool value which controls the case sensitivity of the fields in the Row objects returned by the <code>collect</code>. Defaults to <code>True</code>.</p>
+<p>The default blocking call retrieves all result rows into client memory. For large results, consider to_local_iterator instead of materializing a list. Use sort before collecting when the order of rows matters.</p>
+<p><strong><code>DataFrame.collect_nowait</code></strong></p>
+<p>Executes the query representing this DataFrame asynchronously and returns: class:<code>AsyncJob</code>. It is equivalent to <code>collect(block=False)</code>.</p>
+<p><code>case_sensitive</code> — A bool value which is controls the case sensitivity of the fields in the Row objects after collecting the result using AsyncJob.result. Defaults to <code>True</code>.</p>
+<p><strong><code>DataFrame.to_local_iterator</code></strong></p>
+<p>Executes the query representing this DataFrame and returns an iterator of Row objects that you can use to retrieve the results.</p>
+<p>Unlike collect, this method does not load all data into memory at once.</p>
+<p><code>case_sensitive</code> — A bool value which controls the case sensitivity of the fields in the Row objects returned by the <code>to_local_iterator</code>. Defaults to <code>True</code>.</p>
+<p><strong><code>DataFrame.to_pandas</code></strong></p>
+<p>Executes the query representing this DataFrame and returns the result as a pandas DataFrame.</p>
+<p>When the data is too large to fit into memory, you can use to_pandas_batches.</p>
+<p><code>Note</code> — 2. If you use Session.sql with this method, the input query of Session.sql can only be a SELECT statement.</p>
+<p>Data type mapping: Conversion uses pandas representations rather than preserving the Snowflake schema exactly. The following table describes typical mappings for Arrow query results. Numeric widths can depend on the returned values; results can also vary with the pandas and Python Connector versions.</p>
+<p>Floating-point conversion can lose precision for decimals and large integers, including integer columns containing NULLs. Casting the pandas column afterward cannot recover precision already lost. Python datetime.time has microsecond precision, so TIME values with finer precision are truncated. pandas does not preserve the distinction between TIMESTAMP_LTZ and TIMESTAMP_TZ.</p>
+<p><strong><code>DataFrame.to_pandas_batches</code></strong></p>
+<p>Executes the query representing this DataFrame and returns an iterator of pandas dataframes (containing a subset of rows) that you can use to retrieve the results.</p>
+<p>Unlike to_pandas, this method does not load all data into memory at once.</p>
+<p><strong><code>DataFrame.to_arrow</code></strong></p>
+<p>Executes the query representing this DataFrame and returns the result as a pyarrow Table &lt;</p>
+<p>When the data is too large to fit into memory, you can use to_arrow_batches.</p>
+<p><strong><code>DataFrame.to_arrow_batches</code></strong></p>
+<p>Executes the query representing this DataFrame and returns an iterator of pyarrow Tables (containing a subset of rows) that you can use to retrieve the results.</p>
+<p>Unlike to_arrow, this method does not load all data into memory at once.</p>
+<p><strong><code>DataFrame.to_polars</code></strong></p>
+<p>Executes the query representing this DataFrame and returns the result as a Polars DataFrame.</p>
+<p>Usage Notes: - Transport selection: - <code>"parquet"</code> (default): The default transport. Snowflake's <code>COPY INTO</code> splits the result into multiple Parquet files that are opened and read concurrently. In server-side environments such as stored procedures, each file open is a parallelizable I/O operation, so the concurrent access substantially reduces wall-clock time compared to the Arrow path. On a local client, connection bandwidth is the primary constraint, and the benefit is more modest; for small or medium result sets the <code>COPY INTO</code> setup cost may outweigh the gain, making Arrow the more efficient choice. - <code>"arrow"</code>: Streams result batches directly from the cursor without staging to disk. Preserves full Snowflake type fidelity. Use when type accuracy is required, or when the result set is small enough that the Parquet path's <code>COPY INTO</code> overhead is not justified. - Parallelism tuning: <code>max_workers</code> controls the thread pool for opening and reading staged Parquet files. Only applies to the <code>"parquet"</code> transport; ignored for <code>"arrow"</code>. The default (<code>None</code>) defers to concurrent.futures.ThreadPoolExecutor.</p>
+<p><code>Args</code> — <code>"parquet"</code>, unload the result to Parquet on the session stage and read the files back in parallel. Can be faster than the <code>"arrow"</code> transport for large, data-transfer-dominated workloads — especially in a stored procedure — but subject to the type-fidelity limits below.</p>
+<p><code>max_workers</code> — Maximum number of threads for parallel stage-file opens and reads. Only applies to the <code>"parquet"</code> transport (<code>transport="parquet"</code>). Defaults to <code>None</code>.</p>
+<p><strong><code>DataFrame.to_df</code></strong></p>
+<p>Creates a new DataFrame containing columns with the specified names.</p>
+<p>The number of column names that you pass in must match the number of columns in the existing DataFrame.</p>
+<p><code>names</code> — list of new column names</p>
+<p><strong><code>DataFrame.to_snowpark_pandas</code></strong></p>
+<p>Convert the Snowpark DataFrame to Snowpark pandas DataFrame.</p>
+<p><code>index_col</code> — A column name or a list of column names to use as index.</p>
+<p><code>columns</code> — A list of column names for the columns to select from the Snowpark DataFrame. If not specified, select all columns except ones configured in index_col.</p>
+<p><code>enforce_ordering</code> — If False, Snowpark pandas will provide relaxed consistency and ordering guarantees for the returned DataFrame object. Otherwise, strict consistency and ordering guarantees are provided. Please refer to the documentation of modin.pandas.read_snowflake for more details. If DDL or DML queries have been used in this query this parameter is ignored and ordering is enforced.</p>
+<p><code>Returns</code> — A Snowpark pandas DataFrame contains index and data columns based on the snapshot of the current Snowpark DataFrame, which triggers an eager evaluation.</p>
+<p>If index_col is provided, the specified index_col is selected as the index column(s) for the result dataframe, otherwise, a default range index from 0 to n - 1 is created as the index column, where n is the number of rows. Please note that is also used as the start row ordering for the dataframe, but there is no guarantee that the default row ordering is the same for two Snowpark pandas dataframe created from the same Snowpark Dataframe.</p>
+<p>If columns are provided, the specified columns are selected as the data column(s) for the result dataframe, otherwise, all Snowpark DataFrame columns (exclude index_col) are selected as data columns.</p>
+<p><code>Note</code> — from which it was created. Call - modin.pandas.to_snowpark to transform a Snowpark pandas DataFrame back to a Snowpark DataFrame.</p>
+<p>The column names used for columns or index_cols must be Normalized Snowflake Identifiers, and the Normalized Snowflake Identifiers of a Snowpark DataFrame can be displayed by calling df.show(). For details about Normalized Snowflake Identifiers, please refer to the Note in modin.pandas.read_snowflake</p>
+<p><code>to_snowpark_pandas</code> works only when the environment is set up correctly for Snowpark pandas. This environment may require version of Python and pandas different from what Snowpark Python uses If the environment is setup incorrectly, an error will be raised when <code>to_snowpark_pandas</code> is called.</p>
+<p>For Python version support information, please refer to: - the prerequisites section - the installation section</p>
+<p><strong><code>DataFrame.columns</code></strong></p>
+<p>Returns all column names as a list.</p>
+<p>The returned column names are consistent with the Snowflake database object identifier syntax.</p>
+<p><strong><code>DataFrame.col</code></strong></p>
+<p>Returns a reference to a column in the DataFrame.</p>
+<p>Use the returned Column expression in operations such as select and filter. This method doesn't retrieve the column's values; call an action such as collect on the resulting DataFrame to retrieve rows.</p>
+<p><strong><code>DataFrame.select</code></strong></p>
+<p>Returns a new DataFrame with the specified Column expressions as output (similar to SELECT in SQL). Only the Columns specified as arguments will be present in the resulting DataFrame.</p>
+<p>You can use any Column expression or strings for named columns.</p>
+<p><code>Note</code> — the hierarchy in which the joins are applied.</p>
+<p><code>Args</code> — table_function.TableFunctionCall object is supported within a select call. _ast_stmt: when invoked internally, supplies the AST to use for the resulting dataframe. _emit_ast: Whether to emit AST statements.</p>
+<p><strong><code>DataFrame.select_expr</code></strong></p>
+<p>Projects a set of SQL expressions and returns a new DataFrame. This method is equivalent to <code>select(sql_expr(...))</code> with select and functions.sql_expr.</p>
+<p>selectExpr is an alias of select_expr.</p>
+<p><strong><code>DataFrame.drop</code></strong></p>
+<p>Returns a new DataFrame that excludes the columns with the specified names from the output.</p>
+<p>This is functionally equivalent to calling select() and passing in all columns except the ones to exclude. This is a no-op if schema does not contain the given column name(s).</p>
+<p><strong><code>DataFrame.col_ilike</code></strong></p>
+<p>Returns a new DataFrame with only the columns whose names match the specified pattern using case-insensitive ILIKE matching (similar to SELECT * ILIKE 'pattern' in SQL).</p>
+<p><code>Args</code> — - Use an underscore (_) to match any single character. - Use a percent sign (%) to match any sequence of zero or more characters. - To match a sequence anywhere within the column name, begin and end the pattern with %.</p>
+<p><code>DataFrame</code> — A new DataFrame containing only columns matching the pattern.</p>
+<p><strong><code>DataFrame.filter</code></strong></p>
+<p>Filters rows based on the specified conditional expression (similar to WHERE in SQL).</p>
+<p><code>Args</code> — _ast_stmt: when invoked internally, supplies the AST to use for the resulting dataframe.</p>
+<p>where is an alias of filter.</p>
+<p><strong><code>DataFrame.sort</code></strong></p>
+<p>Sorts a DataFrame by the specified expressions (similar to ORDER BY in SQL).</p>
+<p>When called with no column arguments, sorts by all columns (ORDER BY ALL).</p>
+<p><code>Args</code> — columns to sort by. If no columns are provided, the DataFrame is sorted by all columns in the order they appear (equivalent to <code>ORDER BY ALL</code> in SQL).</p>
+<p>The aliases <code>order_by()</code> and <code>orderBy()</code> have the same behavior.</p>
+<p><strong><code>DataFrame.alias</code></strong></p>
+<p>Returns an aliased dataframe in which the columns can now be referenced to using <code>col(, )</code>.</p>
+<p><code>name</code> — The alias as str.</p>
+<p><strong><code>DataFrame.agg</code></strong></p>
+<p>Aggregate the data in the DataFrame. Use this method if you don't need to group the data (group_by).</p>
+<p><code>Args</code> — - A Column object - A tuple where the first element is a column object or a column name and the second element is the name of the aggregate function - A list of the above</p>
+<p>or a <code>dict</code> maps column names to aggregate function names.</p>
+<p><strong><code>DataFrame.rollup</code></strong></p>
+<p>Performs a SQL GROUP BY ROLLUP. on the DataFrame.</p>
+<p><code>cols</code> — The columns to group by rollup.</p>
+<p><strong><code>DataFrame.group_by</code></strong></p>
+<p>Groups rows by the columns specified by expressions (similar to GROUP BY in SQL).</p>
+<p>This method returns a RelationalGroupedDataFrame that you can use to perform aggregations on each group of data.</p>
+<p>With no columns (<code>df.group_by()</code> or <code>df.group_by([])</code>), the entire DataFrame forms one group for aggregation. With one or more columns, rows that have the same values for those columns form a group. Calling this method defines the groups; call an aggregation method such as RelationalGroupedDataFrame.agg to produce a result DataFrame.</p>
+<p><code>Args</code> — this argument or pass an empty list to aggregate all rows together.</p>
+<p><strong><code>DataFrame.group_by_grouping_sets</code></strong></p>
+<p>Performs a SQL GROUP BY GROUPING SETS. on the DataFrame.</p>
+<p>GROUP BY GROUPING SETS is an extension of the GROUP BY clause that allows computing multiple GROUP BY clauses in a single statement. The group set is a set of dimension columns.</p>
+<p>GROUP BY GROUPING SETS is equivalent to the UNION of two or more GROUP BY operations in the same result set.</p>
+<p><code>grouping_sets</code> — The list of GroupingSets to group by.</p>
+<p><strong><code>DataFrame.cube</code></strong></p>
+<p>Performs a SQL GROUP BY CUBE. on the DataFrame.</p>
+<p><code>cols</code> — The columns to group by cube.</p>
+<p><strong><code>DataFrame.distinct</code></strong></p>
+<p>Returns a new DataFrame that contains only the rows with distinct values from the current DataFrame.</p>
+<p>This is equivalent to performing a SELECT DISTINCT in SQL.</p>
+<p>Duplicate rows are compared across all columns. To return distinct values for selected columns, call select before calling this method. The result has no guaranteed row order; use sort when order matters.</p>
+<p><strong><code>DataFrame.pivot</code></strong></p>
+<p>Rotates this DataFrame by turning the unique values from one column in the input expression into multiple columns and aggregating results where required on any remaining column values.</p>
+<p>Only one aggregate is supported with pivot.</p>
+<p><code>pivot_col</code> — The column or name of the column to use.</p>
+<p><code>values</code> — A list of values in the column, or dynamic based on the DataFrame query, or None (default) will use all values of the pivot column.</p>
+<p><code>default_on_null</code> — Expression to replace empty result values.</p>
+<p><strong><code>DataFrame.unpivot</code></strong></p>
+<p>Rotates a table by transforming columns into rows. UNPIVOT is a relational operator that accepts two columns (from a table or subquery), along with a list of columns, and generates a row for each column specified in the list. In a query, it is specified in the FROM clause after the table name or subquery. Note that UNPIVOT is not exactly the reverse of PIVOT as it cannot undo aggregations made by PIVOT.</p>
+<h2 id="ref-6-column">Column</h2>
+<p><a href="https://pypi.org/project/snowflake-snowpark-python/1.60.0/">Source · snowflake-snowpark-python 1.60.0</a></p>
+<p>Module file · <code>snowflake/snowpark/column.py</code></p>
+<p>Represents a column or an expression in a DataFrame.</p>
+<p>Snowflake object identifiers, including column names, may or may not be case sensitive depending on a set of rules. Refer to Snowflake Object Identifier Requirements for details. When you use column names with a DataFrame, you should follow these rules.</p>
+<p>The returned column names after a DataFrame is evaluated follow the case-sensitivity rules too. The above <code>df</code> was created with column name "name" while the returned column name after <code>collect()</code> was called became "NAME". It's because the column is regarded as ignore-case so the Snowflake database returns the upper case.</p>
+<p>Do not use <code>and</code>, <code>or</code>, and <code>not</code> logical operators on column objects, for instance, <code>(df.col1 &amp;gt; 1) and (df.col2 &amp;gt; 2)</code> is wrong. The reason is Python doesn't have a magic method, or dunder method for them. It will raise an error and tell you to use <code>|</code>, <code>&amp;</code> or ``, for which Python has magic methods. A side effect is <code>if column:</code> will raise an error because it has a hidden call to <code>bool(a_column)</code>, like using the <code>and</code> operator. Use <code>if a_column is None:</code> instead.</p>
+<p>This class has methods for the most frequently used column transformations and operators. Module snowflake.snowpark.functions defines many functions to transform columns.</p>
+<p><strong><code>Column.in_</code></strong></p>
+<p>The expression evaluates to true if the value in the column is one of the values in a specified sequence.</p>
+<p>isin is an alias for in_.</p>
+<p><code>Args</code> — to check for membership against this column.</p>
+<p><strong><code>Column.between</code></strong></p>
+<p>Between lower bound and upper bound.</p>
+<p><strong><code>Column.equal_null</code></strong></p>
+<p>Equal to. You can use this for comparisons against a null value.</p>
+<p><strong><code>Column.cast</code></strong></p>
+<p>Casts the value of the Column to the specified data type. It raises an error when the conversion can not be performed.</p>
+<p><strong><code>Column.try_cast</code></strong></p>
+<p>Tries to cast the value of the Column to the specified data type. It returns a NULL value instead of raising an error when the conversion can not be performed.</p>
+<p><strong><code>Column.desc</code></strong></p>
+<p>Returns a Column expression with values sorted in descending order.</p>
+<p><strong><code>Column.desc_nulls_first</code></strong></p>
+<p>Returns a Column expression with values sorted in descending order (null values sorted before non-null values).</p>
+<p><strong><code>Column.desc_nulls_last</code></strong></p>
+<p>Returns a Column expression with values sorted in descending order (null values sorted after non-null values).</p>
+<p><strong><code>Column.asc</code></strong></p>
+<p>Returns a Column expression with values sorted in ascending order.</p>
+<p><strong><code>Column.asc_nulls_first</code></strong></p>
+<p>Returns a Column expression with values sorted in ascending order (null values sorted before non-null values).</p>
+<p><strong><code>Column.asc_nulls_last</code></strong></p>
+<p>Returns a Column expression with values sorted in ascending order (null values sorted after non-null values).</p>
+<p><strong><code>Column.like</code></strong></p>
+<p>Allows case-sensitive matching of strings based on comparison with a pattern.</p>
+<p><code>Args</code> — A <code>str</code> will be interpreted as a literal value instead of a column name.</p>
+<p><strong><code>Column.regexp</code></strong></p>
+<p>Returns true if this Column matches the specified regular expression.</p>
+<p>rlike is an alias of regexp.</p>
+<p><strong><code>Column.startswith</code></strong></p>
+<p>Returns true if this Column starts with another string.</p>
+<p><strong><code>Column.endswith</code></strong></p>
+<p>Returns true if this Column ends with another string.</p>
+<p><strong><code>Column.substr</code></strong></p>
+<p>Returns a substring of this string column.</p>
+<p><code>start_pos</code> — The starting position of the substring. Please note that the first character has position 1 instead of 0 in Snowflake database.</p>
+<p><code>length</code> — The length of the substring.</p>
+<p>substring is an alias of substr.</p>
+<p><strong><code>Column.collate</code></strong></p>
+<p>Returns a copy of the original Column with the specified <code>collation_spec</code> property, rather than the original collation specification property.</p>
+<p><strong><code>Column.contains</code></strong></p>
+<p>Returns true if the column contains <code>string</code> for each row.</p>
+<p><code>string</code> — the string to search for in this column.</p>
+<p><strong><code>Column.get_name</code></strong></p>
+<p>Returns the column name (if the column has a name).</p>
+<p><strong><code>Column.as_</code></strong></p>
+<p>Returns a new renamed Column. Alias of name.</p>
+<p><strong><code>Column.name</code></strong></p>
+<p>Returns a new renamed Column.</p>
+<p><strong><code>Column.over</code></strong></p>
+<p>Returns a window frame, based on the specified snowflake.snowpark.window.WindowSpec.</p>
+<p><strong><code>Column.within_group</code></strong></p>
+<p>Returns a Column expression that adds a WITHIN GROUP clause to sort the rows by the specified columns.</p>
+<p>This method is supported on Column expressions returned by some of the aggregate functions, including functions.array_agg, functions.listagg, PERCENTILE_CONT(), and PERCENTILE_DISC(). For details, see the Snowflake documentation for the aggregate function that you are using (e.g. ARRAY_AGG).</p>
+<p><strong><code>CaseExpr</code></strong></p>
+<p>Represents a CASE expression.</p>
+<p>To construct this object for a CASE expression, call the functions.when specifying a condition and the corresponding result for that condition. Then, call when and otherwise methods to specify additional conditions and results.</p>
+<p><strong><code>CaseExpr.when</code></strong></p>
+<p>Appends one more WHEN condition to the CASE expression.</p>
+<p><code>condition</code> — A Column expression or SQL text representing the specified condition.</p>
+<p><code>value</code> — A Column expression or a literal value, which will be returned if <code>condition</code> is true.</p>
+<p><strong><code>CaseExpr.otherwise</code></strong></p>
+<p>Sets the default result for this CASE expression.</p>
+<p>else_ is an alias of otherwise.</p>
+<h2 id="ref-7-functions">Functions</h2>
+<p><a href="https://pypi.org/project/snowflake-snowpark-python/1.60.0/">Source · snowflake-snowpark-python 1.60.0</a></p>
+<p>Module file · <code>snowflake/snowpark/functions.py</code></p>
+<p><strong><code>col</code></strong></p>
+<p>Returns the snowflake.snowpark.Column with the specified name.</p>
+<p><code>col_name</code> — The name of the column.</p>
+<p>Returns the snowflake.snowpark.Column with the specified dataframe alias and column name.</p>
+<p><strong><code>column</code></strong></p>
+<p>Returns a snowflake.snowpark.Column with the specified name. Alias for col.</p>
+<p>Returns a snowflake.snowpark.Column with the specified name and dataframe alias name. Alias for col.</p>
+<p><strong><code>lit</code></strong></p>
+<p>Creates a snowflake.snowpark.Column expression for a literal value. It supports basic Python data types, including <code>int</code>, <code>float</code>, <code>str</code>, <code>bool</code>, <code>bytes</code>, <code>bytearray</code>, <code>datetime.time</code>, <code>datetime.date</code>, <code>datetime.datetime</code> and <code>decimal.Decimal</code>. Also, it supports Python structured data types, including <code>list</code>, <code>tuple</code> and <code>dict</code>, but this container must be JSON serializable. If a <code>Column</code> object is passed, it is returned as is.</p>
+<p><strong><code>sql_expr</code></strong></p>
+<p>Creates a snowflake.snowpark.Column expression from raw SQL text. Note that the function does not interpret or check the SQL text.</p>
+<p><code>sql</code> — The raw SQL text to embed as a column expression.</p>
+<p><code>is_constant</code> — When <code>True</code>, indicates that <code>sql</code> is a constant value (for example an object/array/scalar literal) that does not reference any input columns. This allows the SQL simplifier to treat the expression as having no column dependencies.</p>
+<p><strong><code>system_reference</code></strong></p>
+<p>Returns a reference to an object (a table, view, or function). When you execute SQL actions on a reference to an object, the actions are performed using the role of the user who created the reference.</p>
+<p><strong><code>current_session</code></strong></p>
+<p>Returns a unique system identifier for the Snowflake session corresponding to the present connection. This will generally be a system-generated alphanumeric string. It is NOT derived from the user name or user account.</p>
+<p><strong><code>current_statement</code></strong></p>
+<p>Returns the SQL text of the statement that is currently executing.</p>
+<p><strong><code>current_user</code></strong></p>
+<p>Returns the name of the user currently logged into the system.</p>
+<p><strong><code>current_version</code></strong></p>
+<p>Returns the current Snowflake version.</p>
+<p><strong><code>current_database</code></strong></p>
+<p>Returns the name of the database in use for the current session.</p>
+<p><strong><code>current_role</code></strong></p>
+<p>Returns the name of the role in use for the current session.</p>
+<p><strong><code>current_schema</code></strong></p>
+<p>Returns the name of the schema in use for the current session.</p>
+<p><strong><code>current_schemas</code></strong></p>
+<p>Returns active search path schemas.</p>
+<p><strong><code>current_account</code></strong></p>
+<p>Returns the name of the account used in the current session.</p>
+<p><strong><code>current_available_roles</code></strong></p>
+<p>Returns a JSON string that lists all roles granted to the current user.</p>
+<p><strong><code>add_months</code></strong></p>
+<p>Adds or subtracts a specified number of months to a date or timestamp, preserving the end-of-month information.</p>
+<p><strong><code>any_value</code></strong></p>
+<p>Returns a non-deterministic any value for the specified column. This is an aggregate and window function.</p>
+<p><strong><code>bitnot</code></strong></p>
+<p>Returns the bitwise negation of a numeric expression.</p>
+<p><strong><code>bround</code></strong></p>
+<p>Rounds the number using <code>HALF_TO_EVEN</code> option. The <code>HALF_TO_EVEN</code> rounding mode rounds the given decimal value to the specified scale (number of decimal places) as follows: * If scale is greater than or equal to 0, round to the specified number of decimal places using half-even rounding. This rounds towards the nearest value with ties (equally close values) rounding to the nearest even digit. * If scale is less than 0, round to the integral part of the decimal. This rounds towards 0 and truncates the decimal places.</p>
+<p>Data types for floating point numbers (e.g. FLOAT) are not supported with this argument.</p>
+<p>If the expression data type is not supported, the expression must be explicitly cast to decimal before calling.</p>
+<p><strong><code>convert_timezone</code></strong></p>
+<p>Converts the given source_time to the target timezone.</p>
+<p>For timezone information, refer to the Snowflake SQL convert_timezone notes</p>
+<p><code>target_timezone</code> — The time zone to which the input timestamp should be converted.=</p>
+<p><code>source_time</code> — The timestamp to convert. When it's a TIMESTAMP_LTZ, use <code>None</code> for <code>source_timezone</code>.</p>
+<p><code>source_timezone</code> — The time zone for the <code>source_time</code>. Required for timestamps with no time zone (i.e. TIMESTAMP_NTZ). Use <code>None</code> if the timestamps have a time zone (i.e. TIMESTAMP_LTZ). Default is <code>None</code>.</p>
+<p>The first parameter <code>source_tz</code> is optional. But in Python an optional argument shouldn't be placed at the first. So <code>source_timezone</code> is after <code>source_time</code>.</p>
+<p><strong><code>avg</code></strong></p>
+<p>Returns the average of non-NULL records. If all records inside a group are NULL, the function returns NULL.</p>
+<p><strong><code>corr</code></strong></p>
+<p>Returns the correlation coefficient for non-null pairs in a group.</p>
+<p><strong><code>count</code></strong></p>
+<p>Returns either the number of non-NULL records for the specified columns, or the total number of records.</p>
+<p><strong><code>count_distinct</code></strong></p>
+<p>Returns either the number of non-NULL distinct records for the specified columns, or the total number of the distinct records.</p>
+<p><strong><code>covar_pop</code></strong></p>
+<p>Returns the population covariance for non-null pairs in a group.</p>
+<p><strong><code>covar_samp</code></strong></p>
+<p>Returns the sample covariance for non-null pairs in a group.</p>
+<p><strong><code>create_map</code></strong></p>
+<p>Transforms multiple column pairs into a single map snowflake.snowpark.Column where each pair of columns is treated as a key-value pair in the resulting map.</p>
+<p><code>Args</code> — expressed as a list of columns. The function expects an even number of arguments, where each pair of arguments represents a key-value pair for the map.</p>
+<p><strong><code>kurtosis</code></strong></p>
+<p>Returns the population excess kurtosis of non-NULL records. If all records inside a group are NULL, the function returns NULL.</p>
+<p><strong><code>max</code></strong></p>
+<p>Returns the maximum value for the records in a group. NULL values are ignored unless all the records are NULL, in which case a NULL value is returned.</p>
+<p><strong><code>mean</code></strong></p>
+<p>Return the average for the specific numeric columns. Alias of avg.</p>
+<p><strong><code>median</code></strong></p>
+<p>Returns the median value for the records in a group. NULL values are ignored unless all the records are NULL, in which case a NULL value is returned.</p>
+<p><strong><code>min</code></strong></p>
+<p>Returns the minimum value for the records in a group. NULL values are ignored unless all the records are NULL, in which case a NULL value is returned.</p>
+<p><strong><code>mode</code></strong></p>
+<p>Returns the most frequent value for the records in a group. NULL values are ignored. If all the values are NULL, or there are 0 rows, then the function returns NULL.</p>
+<p><strong><code>skew</code></strong></p>
+<p>Returns the sample skewness of non-NULL records. If all records inside a group are NULL, the function returns NULL.</p>
+<p><strong><code>stddev</code></strong></p>
+<p>Returns the sample standard deviation (square root of sample variance) of non-NULL values. If all records inside a group are NULL, returns NULL.</p>
+<p><strong><code>stddev_samp</code></strong></p>
+<p>Returns the sample standard deviation (square root of sample variance) of non-NULL values. If all records inside a group are NULL, returns NULL. Alias of stddev.</p>
+<p><strong><code>stddev_pop</code></strong></p>
+<p>Returns the population standard deviation (square root of variance) of non-NULL values. If all records inside a group are NULL, returns NULL.</p>
+<p><strong><code>sum</code></strong></p>
+<p>Returns the sum of non-NULL records in a group. You can use the DISTINCT keyword to compute the sum of unique non-null values. If all records inside a group are NULL, the function returns NULL.</p>
+<p><strong><code>sum_distinct</code></strong></p>
+<p>Returns the sum of non-NULL distinct records in a group. You can use the DISTINCT keyword to compute the sum of unique non-null values. If all records inside a group are NULL, the function returns NULL.</p>
+<p><strong><code>variance</code></strong></p>
+<p>Returns the sample variance of non-NULL records in a group. If all records inside a group are NULL, a NULL is returned. For a single row, NULL is returned as sample variance.</p>
+<p><strong><code>var_samp</code></strong></p>
+<p>Returns the sample variance of non-NULL records in a group. If all records inside a group are NULL, a NULL is returned. For a single row, NULL is returned as sample variance. Alias of variance</p>
+<p><strong><code>var_pop</code></strong></p>
+<p>Returns the population variance of non-NULL records in a group. If all records inside a group are NULL, a NULL is returned. The population variance of a single row is 0.0.</p>
+<p><strong><code>approx_percentile</code></strong></p>
+<p>Returns an approximated value for the desired percentile. This function uses the t-Digest algorithm.</p>
+<p><strong><code>approx_percentile_accumulate</code></strong></p>
+<p>Returns the internal representation of the t-Digest state (as a JSON object) at the end of aggregation. This function uses the t-Digest algorithm.</p>
+<p><strong><code>approx_percentile_estimate</code></strong></p>
+<p>Returns the desired approximated percentile value for the specified t-Digest state. APPROX_PERCENTILE_ESTIMATE(APPROX_PERCENTILE_ACCUMULATE(.)) is equivalent to APPROX_PERCENTILE(.).</p>
+<p><strong><code>approx_percentile_combine</code></strong></p>
+<p>Combines (merges) percentile input states into a single output state. This allows scenarios where APPROX_PERCENTILE_ACCUMULATE is run over horizontal partitions of the same table, producing an algorithm state for each table partition. These states can later be combined using APPROX_PERCENTILE_COMBINE, producing the same output state as a single run of APPROX_PERCENTILE_ACCUMULATE over the entire table.</p>
+<p><strong><code>explode</code></strong></p>
+<p>Flattens a given array or map type column into individual rows. The default column name for the output column in case of array input column is <code>VALUE</code>, and is <code>KEY</code> and <code>VALUE</code> in case of map input column.</p>
+<p><strong><code>explode_outer</code></strong></p>
+<p>Flattens a given array or map type column into individual rows. Unlike explode, if array or map is empty, null or empty, then null values are produced. The default column name for the output column in case of array input column is <code>VALUE</code>, and is <code>KEY</code> and <code>VALUE</code> in case of map input column.</p>
+<p><code>col</code> — Column object or string name of the desired column</p>
+<p><strong><code>flatten</code></strong></p>
+<p>FLATTEN explodes compound values into multiple rows. This table function takes a VARIANT, OBJECT, or ARRAY column and produces a lateral view.</p>
+<p><code>path</code> — The path to the element within VARIANT data structure which needs to be flattened. Defaults to "".</p>
+<p><code>outer</code> — When <code>False</code>, any input rows that cannot be expanded are completely omitted from the output. When <code>True</code>, exactly one row s generated for zero-row expansions. Defaults to <code>False</code>.</p>
+<p><code>recursive</code> — When <code>False</code>, only the reference by <code>path</code> is expanded. When <code>True</code>, the expansion is performed for all sub-elements recursively. Defaults to <code>False</code>.</p>
+<p><code>mode</code> — Specifies whether only objects, arrays, or both should be flattened. Defaults to "both".</p>
+<p><strong><code>grouping</code></strong></p>
+<p>Describes which of a list of expressions are grouped in a row produced by a GROUP BY query.</p>
+<p>grouping_id is an alias of grouping.</p>
+<p><strong><code>coalesce</code></strong></p>
+<p>Returns the first non-NULL expression among its arguments, or NULL if all its arguments are NULL.</p>
+<p><strong><code>equal_nan</code></strong></p>
+<p>Return true if the value in the column is not a number (NaN).</p>
+<p><strong><code>is_null</code></strong></p>
+<p>Return true if the value in the column is null.</p>
+<p><strong><code>negate</code></strong></p>
+<p>Returns the negation of the value in the column (equivalent to a unary minus).</p>
+<p><strong><code>not_</code></strong></p>
+<p>Returns the inverse of a boolean expression.</p>
+<p><strong><code>random</code></strong></p>
+<p>Each call returns a pseudo-random 64-bit integer.</p>
+<p><strong><code>uniform</code></strong></p>
+<p>Returns a uniformly random number.</p>
+<p><strong><code>seq1</code></strong></p>
+<p>Returns a sequence of monotonically increasing integers, with wrap-around which happens after largest representable integer of integer width 1 byte.</p>
+<p><code>Args</code> — continues at smallest representable 1 byte integer. Defaults to 0.</p>
+<p><strong><code>seq2</code></strong></p>
+<p>Returns a sequence of monotonically increasing integers, with wrap-around which happens after largest representable integer of integer width 2 byte.</p>
+<p><code>Args</code> — continues at smallest representable 2 byte integer. Defaults to 0.</p>
+<p><strong><code>seq4</code></strong></p>
+<p>Returns a sequence of monotonically increasing integers, with wrap-around which happens after largest representable integer of integer width 4 byte.</p>
+<p><code>Args</code> — continues at smallest representable 4 byte integer. Defaults to 0.</p>
+<p><strong><code>seq8</code></strong></p>
+<p>Returns a sequence of monotonically increasing integers, with wrap-around which happens after largest representable integer of integer width 8 byte.</p>
+<p><code>Args</code> — continues at smallest representable 8 byte integer. Defaults to 0.</p>
+<p><strong><code>to_boolean</code></strong></p>
+<p>Converts an input expression to a boolean.</p>
+<p><strong><code>to_decimal</code></strong></p>
+<p>Converts an input expression to a decimal.</p>
+<p>df.select(to_decimal(col('a'), 38, 2).as_('ans')).collect() [Row(ANS=Decimal('12.00')), Row(ANS=Decimal('11.30')), Row(ANS=Decimal('-90.12'))]</p>
+<p><strong><code>to_double</code></strong></p>
+<p>Converts an input expression to a double-precision floating-point number.</p>
+<p><strong><code>to_decfloat</code></strong></p>
+<p>Converts an input expression to a decimal floating-point number.</p>
+<p><strong><code>div0</code></strong></p>
+<p>Performs division like the division operator (/), but returns 0 when the divisor is 0 (rather than reporting an error).</p>
+<p><strong><code>divnull</code></strong></p>
+<p>Performs division like the division operator (/), but returns NULL when the divisor is 0 (rather then reporting error).</p>
+<p><strong><code>nullifzero</code></strong></p>
+<p>Returns NULL if the argument evaluates to 0; otherwise, returns the argument.</p>
+<p><strong><code>sqrt</code></strong></p>
+<p>Returns the square-root of a non-negative numeric expression.</p>
+<p><strong><code>abs</code></strong></p>
+<p>Returns the absolute value of a numeric expression.</p>
+<p><strong><code>acos</code></strong></p>
+<p>Computes the inverse cosine (arc cosine) of its input; the result is a number in the interval [-pi, pi].</p>
+<p><strong><code>asin</code></strong></p>
+<p>Computes the inverse sine (arc sine) of its input; the result is a number in the interval [-pi, pi].</p>
+<p><strong><code>atan</code></strong></p>
+<p>Computes the inverse tangent (arc tangent) of its input; the result is a number in the interval [-pi, pi].</p>
+<p><strong><code>ceil</code></strong></p>
+<p>Returns values from the specified column rounded to the nearest equal or larger integer.</p>
+<p><strong><code>cos</code></strong></p>
+<p>Computes the cosine of its argument; the argument should be expressed in radians.</p>
+<p><strong><code>cosh</code></strong></p>
+<p>Computes the hyperbolic cosine of its argument.</p>
+<p><strong><code>exp</code></strong></p>
+<p>Computes Euler's number e raised to a floating-point value.</p>
+<p><strong><code>factorial</code></strong></p>
+<p>Computes the factorial of its input. The input argument must be an integer expression in the range of 0 to 33.</p>
+<p><strong><code>floor</code></strong></p>
+<p>Returns values from the specified column rounded to the nearest equal or smaller integer.</p>
+<p><strong><code>format_number</code></strong></p>
+<p>Format numbers to a specific number of decimal places with HALF_TO_EVEN rounding.</p>
+<p><strong><code>sin</code></strong></p>
+<p>Computes the sine of its argument; the argument should be expressed in radians.</p>
+<p><strong><code>sinh</code></strong></p>
+<p>Computes the hyperbolic sine of its argument.</p>
+<p><strong><code>tan</code></strong></p>
+<p>Computes the tangent of its argument; the argument should be expressed in radians.</p>
+<p><strong><code>tanh</code></strong></p>
+<p>Computes the hyperbolic tangent of its argument.</p>
+<p><strong><code>degrees</code></strong></p>
+<p>Converts radians to degrees.</p>
+<p><strong><code>radians</code></strong></p>
+<p>Converts degrees to radians.</p>
+<p><strong><code>md5</code></strong></p>
+<p>Returns a 32-character hex-encoded string containing the 128-bit MD5 message digest.</p>
+<h2 id="ref-8-dataframe-reader">Dataframe reader</h2>
+<p><a href="https://pypi.org/project/snowflake-snowpark-python/1.60.0/">Source · snowflake-snowpark-python 1.60.0</a></p>
+<p>Module file · <code>snowflake/snowpark/dataframe_reader.py</code></p>
+<p><strong><code>DataFrameReader</code></strong></p>
+<p>Provides methods to load data in various supported formats from a Snowflake stage to a DataFrame. The paths provided to the DataFrameReader must refer to Snowflake stages.</p>
+<p>Access an instance of a DataFrameReader by using the Session.read property.</p>
+<p>Specify any format-specific options and copy options by calling the option or options method. These methods return a DataFrameReader that is configured with these options. (Note that although specifying copy options can make error handling more robust during the reading process, it may have an effect on performance.)</p>
+<p>Specify the schema of the data that you plan to load by constructing a types.StructType object and passing it to the schema method if the file format is CSV. Other file formats such as JSON, XML, Parquet, ORC, and AVRO don't accept a schema. This method returns a DataFrameReader that is configured to read data that uses the specified schema. Currently, inferring schema is also supported for CSV and JSON formats as a preview feature open to all accounts.</p>
+<p>Specify the format of the data by calling the method named after the format (e.g. csv, json, etc.). These methods return a DataFrame that is configured to load data in the specified format.</p>
+<p>Call a DataFrame method that performs an action (e.g. DataFrame.collect) to load the data from the file.</p>
+<p>In addition, if you want to load only a subset of files from the stage, you can use the pattern option to specify a regular expression that matches the files that you want to load.</p>
+<p>To load Parquet, ORC and AVRO files, no schema is accepted because the schema will be automatically inferred. Inferring the schema can be disabled by setting option "infer_schema" to <code>False</code>. Then you can use <code>$1</code> to access the column data as an OBJECT.</p>
+<p>Loading JSON and XML files doesn't support schema either. You also need to use <code>$1</code> to access the column data as an OBJECT.</p>
+<p><strong><code>DataFrameReader.table</code></strong></p>
+<p>Returns a Table that points to the specified table.</p>
+<p>This method is an alias of snowflake.snowpark.session.Session.table with additional support for setting time travel options via the option method.</p>
+<p><code>name</code> — Name of the table to use.</p>
+<p><code>time_travel_mode</code> — Time travel mode, either 'at' or 'before'. Can also be set via <code>option("time_travel_mode", "at")</code>.</p>
+<p><code>statement</code> — Query ID for time travel. Can also be set via <code>option("statement", "query_id")</code>.</p>
+<p><code>offset</code> — Negative integer representing seconds in the past for time travel. Can also be set via <code>option("offset", -60)</code>.</p>
+<p><code>timestamp</code> — Timestamp string or datetime object for time travel. Can also be set via <code>option("timestamp", "2023-01-01 12:00:00")</code> or <code>option("as-of-timestamp", "2023-01-01 12:00:00")</code>.</p>
+<p><code>timestamp_type</code> — Type of timestamp interpretation ('NTZ', 'LTZ', or 'TZ'). Can also be set via <code>option("timestamp_type", "LTZ")</code>.</p>
+<p><code>stream</code> — Stream name for time travel. Can also be set via <code>option("stream", "stream_name")</code>.</p>
+<p><code>changes</code> — <code>'default'</code> or <code>'append_only'</code> to read the changes of a table with change tracking enabled (<code>CHANGES (INFORMATION =&amp;gt;...)</code>). Requires <code>time_travel_mode</code> and exactly one of statement, offset, timestamp or stream. Can also be set via <code>option("changes", "default")</code>. See Session.table.</p>
+<p><code>end_statement</code> — Query ID that sets the end of the changes. Requires <code>changes</code>. At most one of <code>end_statement</code>, <code>end_offset</code> and <code>end_timestamp</code> can be given. Can also be set via <code>option("end_statement", "query_id")</code>.</p>
+<p><code>end_offset</code> — Zero or a negative integer representing seconds in the past that sets the end of the changes. Requires <code>changes</code>. Can also be set via <code>option("end_offset", -60)</code>.</p>
+<p><code>end_timestamp</code> — Timestamp string or datetime object that sets the end of the changes. Requires <code>changes</code>. Can also be set via <code>option("end_timestamp", "2023-01-01 12:00:00")</code>. A string or naive datetime is not interpreted in the session time zone, so pass <code>end_timestamp_type</code> or a tz-aware datetime to be explicit.</p>
+<p><code>end_timestamp_type</code> — Type of <code>end_timestamp</code> interpretation ('NTZ', 'LTZ', or 'TZ'). Can also be set via <code>option("end_timestamp_type", "LTZ")</code>.</p>
+<p><code>Note</code> — option method, but NOT both. If any direct time travel parameter is provided, all time travel options will be ignored to avoid conflicts. The exception is <code>changes</code> and the <code>end_*</code> parameters: if any of them is used, mixing direct parameters and options raises a <code>ValueError</code>.</p>
+<p>PySpark Compatibility: The <code>as-of-timestamp</code> option automatically sets <code>time_travel_mode="at"</code> and cannot be used with <code>time_travel_mode="before"</code>.</p>
+<p><strong><code>DataFrameReader.schema</code></strong></p>
+<p>Define the schema for CSV, JSON, Parquet, or XML files that you want to read.</p>
+<p><code>Args</code> — <code>"id INT, name STRING"</code> is also accepted. It uses Snowflake data types and identifier rules, like the names passed to <code>StructField</code>: a double-quoted name is case-sensitive, and an unquoted name is case-insensitive, except that JSON, Parquet and XML reads match it exactly as written. <code>TIMESTAMP</code> follows the <code>TIMESTAMP_TYPE_MAPPING</code> of the session, and <code>COMMENT '...'</code> after a column is accepted.</p>
+<p><strong><code>DataFrameReader.with_metadata</code></strong></p>
+<p>Define the metadata columns that need to be selected from stage files.</p>
+<p><strong><code>DataFrameReader.format</code></strong></p>
+<p>Specify the format of the file(s) to load.</p>
+<p><code>Args</code> — Snowpark data source type is also supported, currently support dbapi and jdbc.</p>
+<p><strong><code>DataFrameReader.load</code></strong></p>
+<p>Specify the path of the file(s) to load.</p>
+<p><code>Args</code> — This parameter is required for all formats except dbapi.</p>
+<p><strong><code>DataFrameReader.csv</code></strong></p>
+<p>Specify the path of the CSV file(s) to load.</p>
+<p>Configure the reader with option, options, and schema before calling <code>csv</code>. Options are not keyword arguments of this method. Common CSV format options include <code>FIELD_DELIMITER</code>, <code>SKIP_HEADER</code>, and <code>FIELD_OPTIONALLY_ENCLOSED_BY</code>. See the CSV format options for their accepted values.</p>
+<p>Provide a schema explicitly or enable the reader's <code>INFER_SCHEMA</code> option. Schema inference can issue queries while constructing the DataFrame and is not supported for CSV in local testing mode.</p>
+<p><code>path</code> — The stage location of a CSV file, or a stage location that has CSV files.</p>
+<p><strong><code>DataFrameReader.json</code></strong></p>
+<p>Specify the path of the JSON file(s) to load.</p>
+<p><code>path</code> — The stage location of a JSON file, or a stage location that has JSON files.</p>
+<p><strong><code>DataFrameReader.avro</code></strong></p>
+<p>Specify the path of the AVRO file(s) to load.</p>
+<p><code>path</code> — The stage location of an AVRO file, or a stage location that has AVRO files.</p>
+<p><code>Note</code> — This is needed because converting from AVRO to <code>class</code>:<code>DataFrame</code> does not capitalize the column names from the original columns and a DataFrame.select without quote looks for capitalized column names.</p>
+<p><strong><code>DataFrameReader.parquet</code></strong></p>
+<p>Specify the path of the PARQUET file(s) to load.</p>
+<p><code>path</code> — The stage location of a PARQUET file, or a stage location that has PARQUET files.</p>
+<p><code>Note</code> — This is needed because converting from PARQUET to <code>class</code>:<code>DataFrame</code> does not capitalize the column names from the original columns and a DataFrame.select without quote looks for capitalized column names.</p>
+<p><strong><code>DataFrameReader.orc</code></strong></p>
+<p>Specify the path of the ORC file(s) to load.</p>
+<p><code>path</code> — The stage location of a ORC file, or a stage location that has ORC files.</p>
+<p><code>Note</code> — This is needed because converting from ORC to <code>class</code>:<code>DataFrame</code> does not capitalize the column names from the original columns and a DataFrame.select without quote looks for capitalized column names.</p>
+<p><strong><code>DataFrameReader.xml</code></strong></p>
+<p>Specify the path of the XML file(s) to load.</p>
+<p><code>path</code> — The stage location of an XML file, or a stage location that has XML files.</p>
+<p><strong><code>DataFrameReader.documents</code></strong></p>
+<p>Specify the path of the document(s) to read. Each document is read as text, or, with a <code>schema</code> or a <code>prompt</code>, structured values or an answer are extracted from it.</p>
+<p>The result is a Snowpark DataFrame, so you can join it with other tables or save it with DataFrameWriter.save_as_table.</p>
+<p><code>INPUT_TOKENS</code> and <code>OUTPUT_TOKENS</code> are the token usage AI_COMPLETE reports for the document. Input tokens cover everything sent to the model for it (the document, the prompt and the schema). Use them as a cost estimate: billing can be higher, for example when Snowflake retries a model call internally, and the billed usage is in <code>SNOWFLAKE.ACCOUNT_USAGE.CORTEX_AI_FUNCTIONS_USAGE_HISTORY</code>. The counts are <code>NULL</code> when no usage was reported for the document, for example when its file type is not supported. Parsing is billed per page, which <code>TOTAL_PAGES</code> reports. A schema field cannot be named like one of these columns.</p>
+<p>Every read also has a case-sensitive <code>"_document_error"</code> column (<code>ArrayType</code>; quote the name when you select it). A document that fails does not fail the read: its row holds an array of <code>{stage, message}</code> entries describing what went wrong, and <code>NULL</code> when the document succeeded. A read stops early with an error when most of its documents fail, or when document extraction is not available to the account.</p>
+<p><code>Note</code> — procedure must run with caller's rights (<code>execute_as="caller"</code>).</p>
+<p><code>Note</code> — <code>collect()</code> or <code>show()</code> runs, and every action runs the whole read again. To use the result more than once, call <code>df.cache_result()</code> or write the DataFrame to a table first.</p>
+<p>session.sql("ALTER WAREHOUSE my_wh SET MAX_CONCURRENCY_LEVEL = 32").collect()</p>
+<p><code>Note</code> — SharePoint, have to be copied to a stage first. A stage path ending in <code>/</code> reads every file under that path. Without a trailing <code>/</code>, the path is matched as a prefix, so <code>@mystage/doc</code> also reads <code>doc2.pdf</code> and the files under <code>docs/</code>.</p>
+<p><code>path</code> — The stage location of a document, or a stage location that has documents.</p>
+<p><strong><code>DataFrameReader.option</code></strong></p>
+<p>Sets the specified option in the DataFrameReader.</p>
+<p>Use this method to configure any format-specific options, copy options, and time travel options. (Note that although specifying copy options can make error handling more robust during the reading process, it may have an effect on performance.)</p>
+<p>Time travel options can be used with <code>table()</code> method: - <code>time_travel_mode</code>: Either "at" or "before" - <code>statement</code>: Query ID for statement-based time travel - <code>offset</code>: Seconds to go back in time (negative integer) - <code>timestamp</code>: Specific timestamp for time travel - <code>timestamp_type</code>: Type of timestamp interpretation ('NTZ', 'LTZ', or 'TZ'). - <code>stream</code>: Stream name for time travel. - <code>changes</code>: <code>'default'</code> or <code>'append_only'</code> to read the changes of a table with change tracking enabled. - <code>end_statement</code>: Query ID that sets the end of the changes. - <code>end_offset</code>: Seconds to go back in time that set the end of the changes (zero or a negative integer). - <code>end_timestamp</code>: Timestamp that sets the end of the changes. - <code>end_timestamp_type</code>: Type of <code>end_timestamp</code> interpretation ('NTZ', 'LTZ', or 'TZ').</p>
+<p>Special PySpark compatibility option: - <code>as-of-timestamp</code>: Automatically sets <code>time_travel_mode</code> to "at" and uses the provided timestamp. Cannot be used with <code>time_travel_mode="before"</code>.</p>
+<p><code>key</code> — Name of the option (e.g. <code>compression</code>, <code>skip_header</code>, <code>time_travel_mode</code>, etc.).</p>
+<p><code>value</code> — Value of the option.</p>
+<p><strong><code>DataFrameReader.options</code></strong></p>
+<p>Sets multiple specified options in the DataFrameReader.</p>
+<p>This method is the same as the option except that you can set multiple options in one call.</p>
+<p><strong><code>DataFrameReader.jdbc</code></strong></p>
+<p>Reads data from a database table or query into a DataFrame using a JDBC connection string, with support for optional partitioning, parallel processing, and query customization.</p>
+<p>The result may contain at most 500 columns (the Snowflake UDTF limit). For wider tables, use <code>query</code> to select fewer columns.</p>
+<p>1.Use column, lower_bound, upper_bound and num_partitions at the same time when you need to split large tables into smaller partitions for parallel processing. These must all be specified together, otherwise error will be raised. 2.Set max_workers to a proper positive integer. This defines the maximum number of processes and threads used for parallel execution. 3.Adjusting fetch_size can optimize performance by reducing the number of round trips to the database. 4.Use predicates to defining WHERE conditions for partitions, predicates will be ignored if column is specified to generate partition. 5.Set custom_schema to avoid snowpark infer schema, custom_schema must have a matched column name with table in external data source.</p>
+<p><code>Args</code> — Please do not include any secrets in this parameter. Secret in connection string will be removed and ignored.</p>
+<p><code>udtf_configs</code> — A dictionary containing configuration parameters for ingesting external data using a Snowflake UDTF. This parameter is required for jdbc.</p>
+<p><code>properties</code> — A dictionary containing key-value pair that is needed during establishing connection with external data source. Please do not include any secrets in this parameter.</p>
+<p><code>table</code> — The name of the table in the external data source. This parameter cannot be used together with the <code>query</code> parameter.</p>
+<p><code>query</code> — A valid SQL query to be used as the data source in the FROM clause. This parameter cannot be used together with the <code>table</code> parameter.</p>
+<p><code>column</code> — The column name used for partitioning the table. Partitions will be retrieved in parallel. The column must be of a numeric type (e.g., int or float) or a date type. When specifying <code>column</code>, <code>lower_bound</code>, <code>upper_bound</code>, and <code>num_partitions</code> must also be provided.</p>
+<p><code>lower_bound</code> — lower bound of partition, decide the stride of partition along with <code>upper_bound</code>. This parameter does not filter out data. It must be provided when <code>column</code> is specified.</p>
+<p><code>upper_bound</code> — upper bound of partition, decide the stride of partition along with <code>lower_bound</code>. This parameter does not filter out data. It must be provided when <code>column</code> is specified.</p>
+<p><code>num_partitions</code> — number of partitions to create when reading in parallel from multiple processes and threads. It must be provided when <code>column</code> is specified.</p>
+<p><code>query_timeout</code> — The timeout (in seconds) for each query execution. Must be a non-boolean integer between 0 and 2147483647, or <code>None</code>. A value of <code>0</code> (the default) or <code>None</code> means the query will never time out. The timeout behavior can also be configured within the <code>create_connection</code> method when establishing the database connection, depending on the capabilities of the DBMS and its driver.</p>
+<h2 id="ref-9-dataframe-writer">Dataframe writer</h2>
+<p><a href="https://pypi.org/project/snowflake-snowpark-python/1.60.0/">Source · snowflake-snowpark-python 1.60.0</a></p>
+<p>Module file · <code>snowflake/snowpark/dataframe_writer.py</code></p>
+<p><strong><code>DataFrameWriter</code></strong></p>
+<p>Provides methods for writing data from a DataFrame to supported output destinations.</p>
+<p>Create an instance of a DataFrameWriter by accessing the DataFrame.write property. 2. (Optional) Specify the save mode by calling mode, which returns the same DataFrameWriter that is configured to save data using the specified mode. The default mode is "errorifexists". 3. Call save_as_table or copy_into_location to save the data to the specified destination.</p>
+<p><strong><code>DataFrameWriter.mode</code></strong></p>
+<p>Set the save mode of this DataFrameWriter.</p>
+<p><code>Args</code> — "append": Append data of this DataFrame to the existing table. Creates a table if it does not exist.</p>
+<p>"overwrite": Overwrite the existing table by dropping old table.</p>
+<p>"truncate": Overwrite the existing table by truncating old table.</p>
+<p>"errorifexists": Throw an exception if the table already exists.</p>
+<p>"ignore": Ignore this operation if the table already exists.</p>
+<p>Default value is "errorifexists".</p>
+<p><strong><code>DataFrameWriter.partition_by</code></strong></p>
+<p>Specifies an expression used to partition the unloaded table rows into separate files. It can be a Column, a column name, or a SQL expression.</p>
+<p><strong><code>DataFrameWriter.option</code></strong></p>
+<p>Depending on the <code>file_format_type</code> specified, you can include more format specific options. Use the options documented in the Format Type Options.</p>
+<p><strong><code>DataFrameWriter.options</code></strong></p>
+<p>Sets multiple specified options for this DataFrameWriter.</p>
+<p>This method is same as calling option except that you can set multiple options at once.</p>
+<p><strong><code>DataFrameWriter.save_as_table</code></strong></p>
+<p>Writes the data to the specified table in a Snowflake database.</p>
+<p><code>mode</code> — One of the following values. When it's <code>None</code> or not provided, the save mode set by mode is used.</p>
+<p>"append": Append data of this DataFrame to the existing table. Creates a table if it does not exist.</p>
+<p>"overwrite": Overwrite the existing table. By default, drops and recreates the table. When <code>overwrite_condition</code> is specified, performs selective overwrite: deletes only rows matching the condition, then inserts new data.</p>
+<p><code>column_order</code> — When <code>mode</code> is "append", data will be inserted into the target table by matching column sequence or column name. Default is "index". When <code>mode</code> is not "append", the <code>column_order</code> makes no difference.</p>
+<p><code>create_temp_table</code> — (Deprecated) The to-be-created table will be temporary if this is set to <code>True</code>.</p>
+<p><code>table_type</code> — The table type of table to be created. The supported values are: <code>temp</code>, <code>temporary</code>, and <code>transient</code>. An empty string means to create a permanent table. Not applicable for iceberg tables. Learn more about table types here.</p>
+<p><code>comment</code> — Adds a comment for the created table. See COMMENT. This argument is ignored if a table already exists and save mode is <code>append</code> or <code>truncate</code>.</p>
+<p><code>enable_schema_evolution</code> — Enables or disables automatic changes to the table schema from data loaded into the table from source files. Setting to <code>True</code> enables automatic schema evolution and setting to <code>False</code> disables it. If not set, the default behavior is used.</p>
+<p><code>data_retention_time</code> — Specifies the retention period for the table in days so that Time Travel actions (SELECT, CLONE, UNDROP) can be performed on historical data in the table.</p>
+<p><code>max_data_extension_time</code> — Specifies the maximum number of days for which Snowflake can extend the data retention period for the table to prevent streams on the table from becoming stale.</p>
+<p><code>change_tracking</code> — Specifies whether to enable change tracking for the table. If not set, the default behavior is used.</p>
+<p><code>copy_grants</code> — When true, retain the access privileges from the original table when a new table is created with "overwrite" mode.</p>
+<p><code>table_exists</code> — Optional parameter to specify if the table is known to exist or not. Set to <code>True</code> if table exists, <code>False</code> if it doesn't, or <code>None</code> (default) for automatic detection. Primarily useful for "append", "truncate", and "overwrite" with overwrite_condition modes to avoid running query for automatic detection.</p>
+<p><code>overwrite_condition</code> — Specifies the overwrite condition to perform atomic targeted delete-insert. Can only be used when <code>mode</code> is "overwrite". When provided and the table exists, rows matching the condition are atomically deleted and all rows from the DataFrame are inserted, preserving non-matching rows. When not provided, the default "overwrite" behavior applies (drop and recreate table). If the table does not exist, <code>overwrite_condition</code> is ignored and the table is created normally.</p>
+<p>Saving DataFrame to an Iceberg table. Note that the external_volume, catalog, and base_location should have been setup externally. See Create your first Iceberg table</p>
+<p><strong><code>DataFrameWriter.copy_into_location</code></strong></p>
+<p>Executes a COPY INTO to unload data from a <code>DataFrame</code> into one or more files in a stage or external stage.</p>
+<p><code>location</code> — The destination stage location.</p>
+<p><code>partition_by</code> — Specifies an expression used to partition the unloaded table rows into separate files. It can be a Column, a column name, or a SQL expression.</p>
+<p><code>file_format_name</code> — Specifies an existing named file format to use for unloading data from the table. The named file format determines the format type (CSV, JSON, PARQUET), as well as any other format options, for the data files.</p>
+<p><code>file_format_type</code> — Specifies the type of files unloaded from the table. If a format type is specified, additional format-specific options can be specified in <code>format_type_options</code>.</p>
+<p><code>format_type_options</code> — Depending on the <code>file_format_type</code> specified, you can include more format specific options. Use the options documented in the Format Type Options.</p>
+<p><code>header</code> — Specifies whether to include the table column headings in the output files.</p>
+<p><code>copy_options</code> — The kwargs that are used to specify the copy options. Use the options documented in the Copy Options.</p>
+<p><code>validation_mode</code> — String (constant) that instructs the COPY command to return the results of the query in the SQL statement instead of unloading the results to the specified cloud storage location. The only supported validation option is RETURN_ROWS. This option returns all rows produced by the query.</p>
+<p><code>storage_integration</code> — Specifies the name of the storage integration used to delegate authentication responsibility for external cloud storage to a Snowflake identity and access management (IAM) entity.</p>
+<p><code>credentials</code> — Specifies the security credentials for connecting to the cloud provider and accessing the private/protected cloud storage.</p>
+<p><code>encryption</code> — Specifies the encryption settings used to decrypt encrypted files in the storage location.</p>
+<p><strong><code>DataFrameWriter.format</code></strong></p>
+<p>Specifies the file format type to use for unloading data from the table. Allowed values are "csv", "json", and "parquet". The file format name can be case insensitive and will be used when calling save.</p>
+<p><strong><code>DataFrameWriter.save</code></strong></p>
+<p>Executes internally a COPY INTO to unload data from a <code>DataFrame</code> into a file in a stage or external stage. The file format type is determined by the last call to format.</p>
+<p><code>validation_mode</code> — Specifies the validation mode to use for unloading data from the table.</p>
+<p><strong><code>DataFrameWriter.csv</code></strong></p>
+<p>Executes internally a COPY INTO to unload data from a <code>DataFrame</code> into one or more CSV files in a stage or external stage.</p>
+<p><strong><code>DataFrameWriter.json</code></strong></p>
+<p>Executes internally a COPY INTO to unload data from a <code>DataFrame</code> into a JSON file in a stage or external stage.</p>
+<p><strong><code>DataFrameWriter.parquet</code></strong></p>
+<p>Executes internally a COPY INTO to unload data from a <code>DataFrame</code> into a PARQUET file in a stage or external stage.</p>
+<p><strong><code>DataFrameWriter.insert_into</code></strong></p>
+<p>Inserts the content of the DataFrame to the specified table. It requires that the schema of the DataFrame is the same as the schema of the table.</p>
+<p><code>overwrite</code> — If True, the content of table will be overwritten. If False, the data will be appended to the table. Default is False.</p>
+<h2 id="ref-10-sources-and-reuse">Sources and reuse</h2>
+<p>The extended reference contains selected passages from the projects below. The excerpts have been reorganized, shortened and reformatted for CheatNotes. Their original authors retain copyright. Each adapted portion follows the license listed for its source. The starter examples and practice exercise are separate from those excerpts.</p>
+<ul>
+<li>snowflake-snowpark-python 1.60.0 contributors — Apache 2.0</li>
+</ul>
+<p><a href="SOURCES.txt">Source list</a> · <a href="reference-sources.zip">License notices and source materials</a></p>
+
+<!-- POST BODY END -->
+</div>
+<nav class="more-guides" aria-label="Related guides"><strong>More in Cloud</strong><div><a href="../aws/">AWS ↗</a><a href="../azure/">Microsoft Azure ↗</a><a href="../google-cloud/">Google Cloud ↗</a><a href="../../#cat-9">View all 20</a></div></nav><div class="neighbors" role="navigation" aria-label="Adjacent cheat sheets"><a rel="prev" href="../render/"><small>← Previous</small><strong>Render</strong><span>Cloud</span></a><a rel="next" href="../supabase/"><small>Next →</small><strong>Supabase</strong><span>Cloud</span></a></div><a class="back" href="../../#library">← All cheat sheets</a></div>
+<aside id="outline"><b data-i="onThisPage">On this page</b><a href="#command-guide">Snowflake commands</a><a href="#quick-reference">Quick reference</a><a href="#before-you-start">Before you start</a><a href="#starter-files">Starter files</a><a href="#generate-the-expected-rows">Generate the expected rows</a><a href="#inspect-individual-array-entries">Inspect individual array entries</a><a href="#troubleshooting">Troubleshooting</a><a href="#further-reading">Further reading</a><a href="#ref-1-practice-lab">Practice lab</a><a href="#ref-3-snowpark-for-python">Snowpark for Python</a><a href="#ref-4-session">Session</a><a href="#ref-5-dataframe">Dataframe</a><a href="#ref-6-column">Column</a><a href="#ref-7-functions">Functions</a><a href="#ref-8-dataframe-reader">Dataframe reader</a><a href="#ref-9-dataframe-writer">Dataframe writer</a><a href="#ref-10-sources-and-reuse">Sources and reuse</a></aside></div>
+<div class="floats"><button class="settings" aria-label="Reading settings" title="Settings"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 7h5m4 0h11M2 17h11m4 0h5"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg></button><a href="#top" aria-label="Back to top">↑</a></div>
+<dialog id="prefs"><div class="cap"><strong data-i="settings">Settings</strong><button data-close aria-label="Close">✕</button></div><div id="options"></div></dialog>
+<dialog id="zoom"><button data-close aria-label="Close">✕</button><img alt="Expanded diagram"></dialog>
+</main>
+<footer><div class="wrap"><div class="columns"><div><a class="brand" href="../../"><img src="../../assets/mark.svg" width="36" height="36" alt="">CheatNotes</a><p>Open-source references for programming, databases, and security.</p><a href="mailto:awjunaid@proton.me">awjunaid@proton.me</a></div><div><h2>Explore</h2><a href="../../#library">Cheat sheets</a><a href="../../#bookmarks">Bookmarks</a><a href="../../about/">About us</a></div><div><h2>Community</h2><a href="../../contribution/">Contribute</a><a href="../../contact/">Contact</a><a href="https://github.com/cheatnotes/cheatnotes">GitHub ↗</a></div><div><h2>Policies</h2><a href="../../privacy-policy/">Privacy policy</a><a href="../../terms-and-conditions/">Terms and conditions</a><a href="https://github.com/cheatnotes/cheatnotes/blob/main/SECURITY.md">Security policy ↗</a></div></div><div class="bottom"><span>© <span id="year">2026</span> Cheat Notes For Dummies</span><div><button id="sharelink">Copy page link</button><a href="#top">Back to top ↑</a></div></div></div></footer><div role="status" id="toast"></div><script defer src="../../assets/common.js"></script>
+<script src="../../assets/vendor/purify.js"></script>
+<script src="../../assets/vendor/marked.js"></script>
+<script src="../../assets/markdown.js"></script>
+<script src="../../assets/reader.js"></script><script>if(location.protocol==='file:')for(const a of document.links){const h=a.getAttribute('href');if(h && /^\.\.?\/[^#]*\/(?:#.*)?$|^\.\.?\/?(?:#.*)?$/.test(h))a.href=h.replace(/\/(?=#|$)/,'/index.html')}</script><script src="../../assets/header.js"></script><script src="../../assets/commands.js"></script><a class="support-fallback" href="https://www.buymeacoffee.com/awjunaid" target="_blank" rel="noopener noreferrer">Buy me a coffee ↗</a>
+<script defer data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="awjunaid" data-description="Support me on Buy me a coffee!" data-message="Support my work and help me create more free cybersecurity, programming, and technical resources." data-color="#FF5F5F" data-position="Right" data-x_margin="18" data-y_margin="18"></script></body></html>

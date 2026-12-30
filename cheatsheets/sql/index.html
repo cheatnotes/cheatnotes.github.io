@@ -1,0 +1,1939 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="tR05lOekMlvyW2aQhkb6RSHb5uMJy-KS9ENMnnBA7nk" />
+<meta name="msvalidate.01" content="C478675322B3A175B29EBD6032D910E5" />
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TB678975"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQL Cheat Sheet – MySQL Syntax, Joins &amp; Functions | CheatNotes</title>
+<meta name="description" content="SQL cheat sheet. Queries, joins, aggregate functions, and subqueries with examples. Browse the guide or download the PDF.">
+<link rel="canonical" href="https://cheatnotes.github.io/cheatsheets/sql/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="theme-color" content="#f2fcf6">
+<meta name="application-name" content="CheatNotes">
+<meta name="author" content="CheatNotes">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="CheatNotes">
+<meta property="og:url" content="https://cheatnotes.github.io/cheatsheets/sql/">
+<meta property="og:title" content="SQL Cheat Sheet – MySQL Syntax, Joins &amp; Functions | CheatNotes">
+<meta property="og:description" content="SQL cheat sheet. Queries, joins, aggregate functions, and subqueries with examples. Browse the guide or download the PDF.">
+<meta property="og:image" content="https://cheatnotes.github.io/social-images/sql.png">
+<meta property="og:image:secure_url" content="https://cheatnotes.github.io/social-images/sql.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SQL Cheat Sheet by CheatNotes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SQL Cheat Sheet – MySQL Syntax, Joins &amp; Functions | CheatNotes">
+<meta name="twitter:description" content="SQL cheat sheet. Queries, joins, aggregate functions, and subqueries with examples. Browse the guide or download the PDF.">
+<meta name="twitter:image" content="https://cheatnotes.github.io/social-images/sql-twitter.png">
+<meta name="twitter:image:alt" content="SQL Cheat Sheet by CheatNotes">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "SQL Cheat Sheet", "description": "SQL cheat sheet. Queries, joins, aggregate functions, and subqueries with examples. Browse the guide or download the PDF.", "url": "https://cheatnotes.github.io/cheatsheets/sql/", "mainEntityOfPage": "https://cheatnotes.github.io/cheatsheets/sql/", "author": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/"}, "image": "https://cheatnotes.github.io/social-images/sql.png", "inLanguage": "en", "keywords": ["SQL", "MySQL", "joins", "functions", "views", "indexes"], "articleSection": "Databases", "publisher": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/", "logo": "https://cheatnotes.github.io/assets/apple-touch-icon.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CheatNotes", "item": "https://cheatnotes.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Databases", "item": "https://cheatnotes.github.io/#cat-2"}, {"@type": "ListItem", "position": 3, "name": "SQL Cheat Sheet", "item": "https://cheatnotes.github.io/cheatsheets/sql/"}]}]}</script>
+<link rel="stylesheet" href="../../assets/site.css"><meta name="keywords" content="SQL cheat sheet, MySQL commands, SELECT, JOIN, GROUP BY, SQL functions, indexes, database reference"><link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/markdown.css">
+<link rel="stylesheet" href="../../assets/header.css">
+<link rel="stylesheet" href="../../assets/commands.css"></head>
+<body id="top">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TB678975" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<header class="mast"><div class="wrap">
+<a class="brand" href="../../" aria-label="CheatNotes home"><img src="../../assets/mark.svg" width="36" height="36" alt=""><span>Cheat<b>Notes</b></span></a>
+<nav aria-label="Main" id="main-nav"><a id="browse" aria-current="true" href="../../#library"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m16 6 4 14" />
+  <path d="M12 6v14" />
+  <path d="M8 8v12" />
+  <path d="M4 4v16" />
+</svg>Cheat sheets</a><a id="saved" href="../../#bookmarks"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+</svg>Bookmarks<span id="count"></span></a><a  href="../../contribution/">Contribute</a><a id="about" href="../../about/">About</a><a class="reach" href="../../contact/">Contact</a></nav>
+<div class="head-tools"><a class="head-find" aria-label="Search cheat sheets" title="Search cheat sheets" href="../../#find-"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" />
+</svg></a>
+<a class="github" href="https://github.com/cheatnotes/cheatnotes.github.io" target="_blank" rel="noopener" aria-label="GitHub repository"><img src="../../assets/github.svg" width="19" height="19" alt=""><span>GitHub</span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg></a>
+<button class="menu-btn" aria-controls="main-nav" aria-expanded="false" aria-label="Open navigation"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <line x1="4" x2="20" y1="12" y2="12" />
+  <line x1="4" x2="20" y1="6" y2="6" />
+  <line x1="4" x2="20" y1="18" y2="18" />
+</svg></button></div>
+</div></header>
+<main id="reader">
+<div id="progressline"></div>
+<div class="strip"><div class="crumbs"><a href="../../">Home</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><a href="../../#cat-2">Databases</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><strong>SQL</strong></div>
+<div class="controls"><button id="sides" data-i="docsBtn">Docs</button><button id="tocToggle" data-i="onThisPage">On this page</button><button id="theme">Light</button><button class="settings" data-i="settings">Settings</button></div></div>
+<div class="columns3">
+<aside id="libraryside" aria-label="Cheat sheet navigation"><div class="libhead"><div class="tabbar"><button id="libtab" aria-pressed="true">Library · 182</button><button id="topictab" aria-pressed="false">Topics</button></div><label class="libsearch"><i class="glyph search-icon"></i><input type="search" id="filtertopic" autocomplete="off" aria-label="Search cheat sheets" placeholder="Search sheets…"></label></div><div id="directory"><details data-category="Programming"><summary>Programming<span>27</span></summary><a href="../assembly-language/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../c/"><img src="../../assets/c.svg" width="17" height="17" alt="">C</a><a href="../csharp/"><img src="../../assets/csharp.svg" width="17" height="17" alt="">C#</a><a href="../cpp/"><img src="../../assets/cplusplus.svg" width="17" height="17" alt="">C++</a><a href="../dart/"><img src="../../assets/dart.svg" width="17" height="17" alt="">Dart</a><a href="../erlang/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Erlang</a><a href="../fortran/"><img src="../../assets/icons/sigma.svg" width="17" height="17" alt="">Fortran</a><a href="../go/"><img src="../../assets/go.svg" width="17" height="17" alt="">Go</a><a href="../java/"><img src="../../assets/java.svg" width="17" height="17" alt="">Java</a><a href="../javascript/"><img src="../../assets/javascript.svg" width="17" height="17" alt="">JavaScript</a><a href="../json/"><img src="../../assets/icons/braces.svg" width="17" height="17" alt="">JSON</a><a href="../julia/"><img src="../../assets/icons/orbit.svg" width="17" height="17" alt="">Julia</a><a href="../kotlin/"><img src="../../assets/kotlin.svg" width="17" height="17" alt="">Kotlin</a><a href="../mastering-python/"><img src="../../assets/icons/book-marked.svg" width="17" height="17" alt="">Mastering Python</a><a href="../matlab/"><img src="../../assets/icons/chart-spline.svg" width="17" height="17" alt="">MATLAB</a><a href="../perl/"><img src="../../assets/perl.svg" width="17" height="17" alt="">Perl</a><a href="../php/"><img src="../../assets/php.svg" width="17" height="17" alt="">PHP</a><a href="../powershell-reference/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">PowerShell Essentials</a><a href="../python/"><img src="../../assets/python.svg" width="17" height="17" alt="">Python</a><a href="../r/"><img src="../../assets/icons/chart-scatter.svg" width="17" height="17" alt="">R</a><a href="../ruby/"><img src="../../assets/ruby.svg" width="17" height="17" alt="">Ruby</a><a href="../rust/"><img src="../../assets/rust.svg" width="17" height="17" alt="">Rust</a><a href="../secure-scripting/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">Secure Scripting</a><a href="../swift/"><img src="../../assets/swift.svg" width="17" height="17" alt="">Swift</a><a href="../typescript/"><img src="../../assets/typescript.svg" width="17" height="17" alt="">TypeScript</a><a href="../webassembly/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">WebAssembly</a><a href="../windows-batch/"><img src="../../assets/icons/file-code.svg" width="17" height="17" alt="">Windows Batch</a></details><details data-category="Databases" open><summary>Databases<span>13</span></summary><a href="../database-controls/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Hardening</a><a href="../elasticsearch/"><img src="../../assets/elasticsearch.svg" width="17" height="17" alt="">Elasticsearch</a><a href="../mariadb/"><img src="../../assets/mariadb.svg" width="17" height="17" alt="">MariaDB</a><a href="../mongodb/"><img src="../../assets/mongodb.svg" width="17" height="17" alt="">MongoDB</a><a href="../mysql/"><img src="../../assets/mysql.svg" width="17" height="17" alt="">MySQL</a><a href="../nosql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">NoSQL</a><a href="../oracledb/"><img src="../../assets/oracle.svg" width="17" height="17" alt="">Oracle Database</a><a href="../postgresql/"><img src="../../assets/postgresql.svg" width="17" height="17" alt="">PostgreSQL</a><a href="../redis/"><img src="../../assets/redis.svg" width="17" height="17" alt="">Redis</a><a href="../query-design/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">Secure Query Design</a><a href="../sql/" aria-current="page" class="current"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">SQL</a><a href="../mssql/"><img src="../../assets/microsoftsqlserver.svg" width="17" height="17" alt="">SQL Server</a><a href="../sqlite/"><img src="../../assets/sqlite.svg" width="17" height="17" alt="">SQLite</a></details><details data-category="Security"><summary>Security<span>25</span></summary><a href="../access-models/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Access Control Models</a><a href="../cryptography/"><img src="../../assets/icons/lock-keyhole.svg" width="17" height="17" alt="">Applied Cryptography</a><a href="../assessment-scope/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Assessment Scope</a><a href="../defensive-tools/"><img src="../../assets/icons/shield-plus.svg" width="17" height="17" alt="">Defensive Security Tools</a><a href="../dependency-audits/"><img src="../../assets/icons/package-check.svg" width="17" height="17" alt="">Dependency Audits</a><a href="../forensic-response/"><img src="../../assets/icons/fingerprint.svg" width="17" height="17" alt="">Forensic Response</a><a href="../framework-controls/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">Framework Security</a><a href="../hardware-controls/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Hardware Protection</a><a href="../js-sql-injection/"><img src="../../assets/icons/file-lock-2.svg" width="17" height="17" alt="">JavaScript SQL Safety</a><a href="../layer-2-security/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Layer 2 Security</a><a href="../layered-controls/"><img src="../../assets/icons/shield.svg" width="17" height="17" alt="">Layered Defenses</a><a href="../osint-ethics/"><img src="../../assets/icons/scale.svg" width="17" height="17" alt="">OSINT Ethics</a><a href="../owasp-checklist/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">OWASP Review Checklist</a><a href="../owasp-concepts/"><img src="../../assets/icons/book-open.svg" width="17" height="17" alt="">OWASP Risk Concepts</a><a href="../owasp-top-10/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">OWASP Top 10</a><a href="../privilege-review/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Privilege Review</a><a href="../responsible-reporting/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Responsible Disclosure</a><a href="../tool-governance/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Security Tool Controls</a><a href="../session-security/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Session Security</a><a href="../startup-audit/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">Startup Auditing</a><a href="../stored-sqli/"><img src="../../assets/icons/database-backup.svg" width="17" height="17" alt="">Stored SQL Injection Prevention</a><a href="../union-sql-injection-attack/"><img src="../../assets/icons/combine.svg" width="17" height="17" alt="">UNION SQL Injection Prevention</a><a href="../web-ctf/"><img src="../../assets/icons/flag.svg" width="17" height="17" alt="">Web CTF Defense</a><a href="../web-assessment/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Web Security Reviews</a><a href="../browser-security/"><img src="../../assets/icons/panels-top-left.svg" width="17" height="17" alt="">XSS Prevention</a></details><details data-category="Computer Science"><summary>Computer Science<span>11</span></summary><a href="../algorithms/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Algorithms &amp; Data Structures</a><a href="../assembly/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../binary-foundations/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Binary Foundations</a><a href="../computer-circuits/"><img src="../../assets/icons/circuit-board.svg" width="17" height="17" alt="">Computer Circuits</a><a href="../hardware/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Hardware</a><a href="../computer-organization/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Organization</a><a href="../computer-vision/"><img src="../../assets/icons/scan-eye.svg" width="17" height="17" alt="">Computer Vision</a><a href="../deep-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Deep Learning</a><a href="../large-language-models/"><img src="../../assets/icons/messages-square.svg" width="17" height="17" alt="">Large Language Models</a><a href="../local-mac/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Local MAC Addresses</a><a href="../machine-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Machine Learning</a></details><details data-category="Infrastructure"><summary>Infrastructure<span>13</span></summary><a href="../cisco-ios/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">Cisco IOS</a><a href="../cloud-systems/"><img src="../../assets/icons/cloud.svg" width="17" height="17" alt="">Cloud Systems</a><a href="../networking/"><img src="../../assets/icons/globe.svg" width="17" height="17" alt="">Computer Networking</a><a href="../container-controls/"><img src="../../assets/icons/container.svg" width="17" height="17" alt="">Container Security</a><a href="../devops/"><img src="../../assets/icons/infinity.svg" width="17" height="17" alt="">DevOps Engineering</a><a href="../industrial-security/"><img src="../../assets/icons/factory.svg" width="17" height="17" alt="">Industrial Security</a><a href="../ip-headers/"><img src="../../assets/icons/layers.svg" width="17" height="17" alt="">IP Packet Headers</a><a href="../network-boundaries/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Network Boundaries</a><a href="../service-ports/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Network Service Ports</a><a href="../tcp-ip/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">TCP/IP</a><a href="../tcpdump/"><img src="../../assets/icons/cable.svg" width="17" height="17" alt="">tcpdump</a><a href="../windows-cmd/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Windows CMD</a><a href="../wireshark/"><img src="../../assets/icons/activity.svg" width="17" height="17" alt="">Wireshark Filters</a></details><details data-category="Further Reading"><summary>Further Reading<span>8</span></summary><a href="../arp-defense/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">ARP Defense</a><a href="../database-systems/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Systems</a><a href="../kali-administration/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Kali Linux Administration</a><a href="../quantum-foundations/"><img src="../../assets/icons/atom.svg" width="17" height="17" alt="">Quantum Mechanics</a><a href="../search-operators/"><img src="../../assets/icons/search.svg" width="17" height="17" alt="">Search Operators</a><a href="../security-reporting/"><img src="../../assets/icons/file-check-2.svg" width="17" height="17" alt="">Security Assessment Reporting</a><a href="../social-engineering-defense/"><img src="../../assets/icons/users-round.svg" width="17" height="17" alt="">Social Engineering Defense</a><a href="../human-brain/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">The Human Brain</a></details><details data-category="Frameworks"><summary>Frameworks<span>20</span></summary><a href="../angular/"><img src="../../assets/icons/fw-angular.svg" width="17" height="17" alt="">Angular</a><a href="../aspnet-core/"><img src="../../assets/icons/fw-aspnet-core.svg" width="17" height="17" alt="">ASP.NET Core</a><a href="../astro/"><img src="../../assets/icons/fw-astro.svg" width="17" height="17" alt="">Astro</a><a href="../django/"><img src="../../assets/icons/fw-django.svg" width="17" height="17" alt="">Django</a><a href="../express/"><img src="../../assets/icons/fw-express.svg" width="17" height="17" alt="">Express.js</a><a href="../fastapi/"><img src="../../assets/icons/fw-fastapi.svg" width="17" height="17" alt="">FastAPI</a><a href="../fastify/"><img src="../../assets/icons/fw-fastify.svg" width="17" height="17" alt="">Fastify</a><a href="../flask/"><img src="../../assets/icons/fw-flask.svg" width="17" height="17" alt="">Flask</a><a href="../flutter/"><img src="../../assets/icons/fw-flutter.svg" width="17" height="17" alt="">Flutter</a><a href="../laravel/"><img src="../../assets/icons/fw-laravel.svg" width="17" height="17" alt="">Laravel</a><a href="../nestjs/"><img src="../../assets/icons/fw-nestjs.svg" width="17" height="17" alt="">NestJS</a><a href="../nextjs/"><img src="../../assets/icons/fw-nextjs.svg" width="17" height="17" alt="">Next.js</a><a href="../nuxt/"><img src="../../assets/icons/fw-nuxt.svg" width="17" height="17" alt="">Nuxt</a><a href="../react/"><img src="../../assets/icons/fw-react.svg" width="17" height="17" alt="">React</a><a href="../rails/"><img src="../../assets/icons/fw-rails.svg" width="17" height="17" alt="">Ruby on Rails</a><a href="../solidjs/"><img src="../../assets/icons/fw-solidjs.svg" width="17" height="17" alt="">SolidJS</a><a href="../spring-boot/"><img src="../../assets/icons/fw-spring-boot.svg" width="17" height="17" alt="">Spring Boot</a><a href="../svelte/"><img src="../../assets/icons/fw-svelte.svg" width="17" height="17" alt="">Svelte</a><a href="../sveltekit/"><img src="../../assets/icons/fw-sveltekit.svg" width="17" height="17" alt="">SvelteKit</a><a href="../vue/"><img src="../../assets/icons/fw-vue.svg" width="17" height="17" alt="">Vue.js</a></details><details data-category="DevOps Tools"><summary>DevOps Tools<span>20</span></summary><a href="../ansible/"><img src="../../assets/icons/ops-ansible.svg" width="17" height="17" alt="">Ansible</a><a href="../argo-cd/"><img src="../../assets/icons/ops-argo-cd.svg" width="17" height="17" alt="">Argo CD</a><a href="../caddy/"><img src="../../assets/icons/ops-caddy.svg" width="17" height="17" alt="">Caddy</a><a href="../circleci/"><img src="../../assets/icons/ops-circleci.svg" width="17" height="17" alt="">CircleCI</a><a href="../docker/"><img src="../../assets/icons/ops-docker.svg" width="17" height="17" alt="">Docker</a><a href="../git/"><img src="../../assets/icons/ops-git.svg" width="17" height="17" alt="">Git</a><a href="../github-actions/"><img src="../../assets/icons/ops-github-actions.svg" width="17" height="17" alt="">GitHub Actions</a><a href="../gitlab-ci/"><img src="../../assets/icons/ops-gitlab-ci.svg" width="17" height="17" alt="">GitLab CI/CD</a><a href="../grafana/"><img src="../../assets/icons/ops-grafana.svg" width="17" height="17" alt="">Grafana</a><a href="../helm/"><img src="../../assets/icons/ops-helm.svg" width="17" height="17" alt="">Helm</a><a href="../jenkins/"><img src="../../assets/icons/ops-jenkins.svg" width="17" height="17" alt="">Jenkins</a><a href="../kubernetes/"><img src="../../assets/icons/ops-kubernetes.svg" width="17" height="17" alt="">Kubernetes</a><a href="../nginx/"><img src="../../assets/icons/ops-nginx.svg" width="17" height="17" alt="">NGINX</a><a href="../opentelemetry/"><img src="../../assets/icons/ops-opentelemetry.svg" width="17" height="17" alt="">OpenTelemetry</a><a href="../opentofu/"><img src="../../assets/icons/ops-opentofu.svg" width="17" height="17" alt="">OpenTofu</a><a href="../podman/"><img src="../../assets/icons/ops-podman.svg" width="17" height="17" alt="">Podman</a><a href="../prometheus/"><img src="../../assets/icons/ops-prometheus.svg" width="17" height="17" alt="">Prometheus</a><a href="../pulumi/"><img src="../../assets/icons/ops-pulumi.svg" width="17" height="17" alt="">Pulumi</a><a href="../terraform/"><img src="../../assets/icons/ops-terraform.svg" width="17" height="17" alt="">Terraform</a><a href="../traefik/"><img src="../../assets/icons/ops-traefik.svg" width="17" height="17" alt="">Traefik</a></details><details data-category="Cloud"><summary>Cloud<span>20</span></summary><a href="../linode/"><img src="../../assets/icons/cl-linode.svg" width="17" height="17" alt="">Akamai Linode</a><a href="../alibaba-cloud/"><img src="../../assets/icons/cl-alibaba-cloud.svg" width="17" height="17" alt="">Alibaba Cloud</a><a href="../aws/"><img src="../../assets/icons/cl-aws.svg" width="17" height="17" alt="">AWS</a><a href="../backblaze/"><img src="../../assets/icons/cl-backblaze.svg" width="17" height="17" alt="">Backblaze B2</a><a href="../cloudflare/"><img src="../../assets/icons/cl-cloudflare.svg" width="17" height="17" alt="">Cloudflare Workers</a><a href="../digitalocean/"><img src="../../assets/icons/cl-digitalocean.svg" width="17" height="17" alt="">DigitalOcean</a><a href="../firebase/"><img src="../../assets/icons/cl-firebase.svg" width="17" height="17" alt="">Firebase Hosting</a><a href="../google-cloud/"><img src="../../assets/icons/cl-google-cloud.svg" width="17" height="17" alt="">Google Cloud</a><a href="../hetzner/"><img src="../../assets/icons/cl-hetzner.svg" width="17" height="17" alt="">Hetzner Cloud</a><a href="../ibm-cloud/"><img src="../../assets/icons/cl-ibm-cloud.svg" width="17" height="17" alt="">IBM Cloud</a><a href="../azure/"><img src="../../assets/icons/cl-azure.svg" width="17" height="17" alt="">Microsoft Azure</a><a href="../netlify/"><img src="../../assets/icons/cl-netlify.svg" width="17" height="17" alt="">Netlify</a><a href="../openstack/"><img src="../../assets/icons/cl-openstack.svg" width="17" height="17" alt="">OpenStack</a><a href="../oracle-cloud/"><img src="../../assets/icons/cl-oracle-cloud.svg" width="17" height="17" alt="">Oracle Cloud Infrastructure</a><a href="../railway/"><img src="../../assets/icons/cl-railway.svg" width="17" height="17" alt="">Railway</a><a href="../render/"><img src="../../assets/icons/cl-render.svg" width="17" height="17" alt="">Render</a><a href="../snowflake/"><img src="../../assets/icons/cl-snowflake.svg" width="17" height="17" alt="">Snowflake</a><a href="../supabase/"><img src="../../assets/icons/cl-supabase.svg" width="17" height="17" alt="">Supabase</a><a href="../vercel/"><img src="../../assets/icons/cl-vercel.svg" width="17" height="17" alt="">Vercel</a><a href="../vultr/"><img src="../../assets/icons/cl-vultr.svg" width="17" height="17" alt="">Vultr</a></details><details data-category="AI Development"><summary>AI Development<span>25</span></summary><a href="../ai-agents/"><img src="../../assets/icons/cl-ai-agents.svg" width="17" height="17" alt="">AI Agents</a><a href="../ai-coding/"><img src="../../assets/icons/cl-ai-coding.svg" width="17" height="17" alt="">AI-Assisted Coding</a><a href="../claude/"><img src="../../assets/icons/ai-claude.svg" width="17" height="17" alt="">Claude API</a><a href="../claude-code/"><img src="../../assets/icons/ai-claude-code.svg" width="17" height="17" alt="">Claude Code</a><a href="../cursor/"><img src="../../assets/icons/ai-cursor.svg" width="17" height="17" alt="">Cursor</a><a href="../gemini/"><img src="../../assets/icons/ai-gemini.svg" width="17" height="17" alt="">Google Gemini API</a><a href="../gradio/"><img src="../../assets/icons/ai-gradio.svg" width="17" height="17" alt="">Gradio</a><a href="../hugging-face/"><img src="../../assets/icons/ai-hugging-face.svg" width="17" height="17" alt="">Hugging Face Transformers</a><a href="../keras/"><img src="../../assets/icons/ai-keras.svg" width="17" height="17" alt="">Keras</a><a href="../langchain/"><img src="../../assets/icons/ai-langchain.svg" width="17" height="17" alt="">LangChain</a><a href="../langgraph/"><img src="../../assets/icons/ai-langgraph.svg" width="17" height="17" alt="">LangGraph</a><a href="../mlflow/"><img src="../../assets/icons/ai-mlflow.svg" width="17" height="17" alt="">MLflow</a><a href="../mcp/"><img src="../../assets/icons/cl-mcp.svg" width="17" height="17" alt="">Model Context Protocol</a><a href="../n8n/"><img src="../../assets/icons/ai-n8n.svg" width="17" height="17" alt="">n8n</a><a href="../ollama/"><img src="../../assets/icons/ai-ollama.svg" width="17" height="17" alt="">Ollama</a><a href="../onnx/"><img src="../../assets/icons/ai-onnx.svg" width="17" height="17" alt="">ONNX Runtime</a><a href="../openai/"><img src="../../assets/icons/ai-openai.svg" width="17" height="17" alt="">OpenAI Responses API</a><a href="../opencv/"><img src="../../assets/icons/ai-opencv.svg" width="17" height="17" alt="">OpenCV</a><a href="../pytorch/"><img src="../../assets/icons/ai-pytorch.svg" width="17" height="17" alt="">PyTorch</a><a href="../qdrant/"><img src="../../assets/icons/ai-qdrant.svg" width="17" height="17" alt="">Qdrant</a><a href="../rag/"><img src="../../assets/icons/cl-rag.svg" width="17" height="17" alt="">Retrieval-Augmented Generation</a><a href="../scikit-learn/"><img src="../../assets/icons/ai-scikit-learn.svg" width="17" height="17" alt="">scikit-learn</a><a href="../streamlit/"><img src="../../assets/icons/ai-streamlit.svg" width="17" height="17" alt="">Streamlit</a><a href="../tensorflow/"><img src="../../assets/icons/ai-tensorflow.svg" width="17" height="17" alt="">TensorFlow</a><a href="../token-efficiency/"><img src="../../assets/icons/cl-token-efficiency.svg" width="17" height="17" alt="">Token Efficiency</a></details></div><div id="topiclinks" hidden><a href="#command-guide">SQL commands</a><a href="#working-examples">Query examples</a><a href="#how-a-relational-database-works">How a Relational Database Works</a><a href="#basic-sql-operations-flow">Basic SQL Operations Flow</a><a href="#example-queries">Example Queries</a><a href="#popular-sql-database-systems">Popular SQL Database Systems</a><a href="#windows-installation">Windows Installation</a><a href="#macos-installation">macOS Installation</a><a href="#recommended-management-tools">Recommended Management Tools</a><a href="#practice-with-sample-databases">Practice with Sample Databases</a><a href="#data-definition-language-ddl">Data Definition Language (DDL)</a><a href="#data-manipulation-language-dml">Data Manipulation Language (DML)</a><a href="#query-clauses-and-conditions">Query Clauses and Conditions</a><a href="#advanced-query-keywords">Advanced Query Keywords</a><a href="#constraint-keywords">Constraint Keywords</a><a href="#null-handling">NULL Handling</a><a href="#comment-types-overview">Comment Types Overview</a><a href="#single-line-comments">Single-Line Comments</a><a href="#multi-line-comments">Multi-Line Comments</a><a href="#data-type-categories">Data Type Categories</a><a href="#string-data-types">String Data Types</a><a href="#numeric-data-types">Numeric Data Types</a><a href="#date-and-time-data-types">Date and Time Data Types</a><a href="#operator-categories">Operator Categories</a><a href="#arithmetic-operators">Arithmetic Operators</a><a href="#comparison-operators">Comparison Operators</a><a href="#bitwise-operators">Bitwise Operators</a><a href="#compound-operators">Compound Operators</a><a href="#function-categories">Function Categories</a><a href="#string-functions">String Functions</a><a href="#numeric-functions">Numeric Functions</a><a href="#aggregate-functions">Aggregate Functions</a><a href="#date-and-time-functions">Date and Time Functions</a><a href="#miscellaneous-functions">Miscellaneous Functions</a><a href="#wildcard-pattern-matching-flow">Wildcard Pattern Matching Flow</a><a href="#wildcard-characters-1">Wildcard Characters</a><a href="#key-relationships">Key Relationships</a><a href="#primary-key">Primary Key</a><a href="#foreign-key">Foreign Key</a><a href="#index-types">Index Types</a><a href="#creating-indexes">Creating Indexes</a><a href="#dropping-indexes">Dropping Indexes</a><a href="#join-types-visualization">Join Types Visualization</a><a href="#join-types">Join Types</a><a href="#practical-join-example">Practical Join Example</a><a href="#additional-join-examples">Additional Join Examples</a><a href="#how-views-work">How Views Work</a><a href="#creating-views">Creating Views</a><a href="#modifying-views">Modifying Views</a><a href="#deleting-views">Deleting Views</a><a href="#view-benefits">View Benefits</a><a href="#essential-select-query-structure">Essential SELECT Query Structure</a><a href="#crud-operations-summary">CRUD Operations Summary</a></div><small role="status" id="none" hidden data-i="noMatches">No matches.</small></aside>
+<div id="paper"><div class="banner">
+<a class="eyebrow" href="../../#cat-2"><img src="../../assets/icons/database.svg" alt="">Databases</a><h1>SQL Cheat Sheet<span>.</span></h1>
+<p>Look up MySQL syntax, compare joins, and copy queries from 15 illustrated sections.</p>
+<div class="controls"><span class="filetag">HTML</span><a href="README.md"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M10 12.5 8 15l2 2.5" />
+  <path d="m14 12.5 2 2.5-2 2.5" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z" />
+</svg><span data-i="viewSource">View source</span></a><a href="SQL-Cheat-Sheet.pdf" download><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <polyline points="7 10 12 15 17 10" />
+  <line x1="12" x2="12" y1="15" y2="3" />
+</svg>PDF</a><a href="starter.zip" download>Starter ZIP</a><button id="share" data-i="copyLink">Copy link</button><button id="mark">Bookmark</button></div></div>
+
+<div id="docbody" class="markdown-body">
+<!-- POST BODY START -->
+<section id="cli-reference"><h2 id="command-guide">SQL commands</h2><p>Open the examples folder from Starter ZIP in Bash. SQLite 3.38+ serves as the local SQL runner. Each query uses inline rows and starts in a new in-memory database. Run each example independently. Use practice data only.</p><p>Check covers reads and calculations. Change marks writes and exports. Each terminal command starts a new client. Use only databases you are authorized to access.</p><p><a href="https://sqlite.org/cli.html">Official reference</a> · 30 commands</p><div class="cli-jump"><a href="#working-examples">3 query examples ↓</a><a href="#cli-group-0">Run the examples</a><a href="#cli-group-1">SQLite shell</a><a href="#cli-group-2">Relational building blocks</a><a href="#cli-group-3">Sets and windows</a></div><div class="cli-group"><h3 id="cli-group-0">Run the examples</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Keep customers without orders. Ada has 2 orders totaling 750 cents. Bo has 0 orders and 0 cents.</p><pre><code class="language-bash">sqlite3 -bail -header -column :memory: &lt; customers.sql</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Compare each price to its category. Only the 900-cent book qualifies.</p><pre><code class="language-bash">sqlite3 -bail -header -column :memory: &lt; above.sql</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Find records without a match. Order 2 is the only unshipped order.</p><pre><code class="language-bash">sqlite3 -bail -header -column :memory: &lt; missing.sql</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-1">SQLite shell</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check the library bundled with the command shell. It can differ from the version linked into Python.</p><pre><code class="language-bash">sqlite3 --version</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check the current connection and confirm that the main database has no persistent filename.</p><pre><code class="language-bash">sqlite3 :memory: &#x27;.databases&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Review headers, separators and output settings before comparing reports.</p><pre><code class="language-bash">sqlite3 :memory: &#x27;.show&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect optional features in this build before relying on a specialized extension.</p><pre><code class="language-bash">sqlite3 :memory: &#x27;PRAGMA compile_options;&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check which table and export formats this shell accepts.</p><pre><code class="language-bash">sqlite3 :memory: &#x27;.help mode&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Use aligned columns for a quick human-readable report.</p><pre><code class="language-bash">sqlite3 -header -column :memory: &#x27;SELECT 7 AS units;&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Return numeric fields as JSON for a downstream parser.</p><pre><code class="language-bash">sqlite3 -json :memory: &#x27;SELECT 7 AS units;&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Print a header row and a data row for CSV consumers.</p><pre><code class="language-bash">sqlite3 -csv -header :memory: &#x27;SELECT 7 AS units;&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Return a failing process status on SQL errors when integrating with a shell script.</p><pre><code class="language-bash">sqlite3 -bail :memory: &#x27;SELECT 1;&#x27;</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-2">Relational building blocks</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Give an expression a stable name so consuming code can address the result by column.</p><pre><code class="language-bash">sqlite3 -header -column :memory: &#x27;SELECT 5 + 2 AS total&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Remove duplicate values before counting categories. Ordering still requires an explicit sort.</p><pre><code class="language-bash">sqlite3 -header -column :memory: &#x27;SELECT DISTINCT column1 FROM (VALUES (2),(2),(3))&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Return the two largest values by sorting before limiting.</p><pre><code class="language-bash">sqlite3 -header -column :memory: &#x27;SELECT column1 FROM (VALUES (2),(1),(4)) ORDER BY 1 DESC LIMIT 2&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Compare the full row count with the number of non-null observations.</p><pre><code class="language-bash">sqlite3 -header -column :memory: &#x27;SELECT COUNT(*), COUNT(column1) FROM (VALUES (1),(NULL))&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Compare a total of ten with a mean of five over the same two observations.</p><pre><code class="language-bash">sqlite3 -header -column :memory: &#x27;SELECT SUM(column1), AVG(column1) FROM (VALUES (4),(6))&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Use a fallback only for missing values. A stored zero is preserved.</p><pre><code class="language-bash">sqlite3 -header -column :memory: &#x27;SELECT COALESCE(NULL,7) AS fallback&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Turn a zero denominator into a missing ratio and test that result explicitly.</p><pre><code class="language-bash">sqlite3 -header -column :memory: &#x27;SELECT 5.0 / NULLIF(0,0) IS NULL AS skipped&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Convert a condition to a numeric flag that can be summed across records.</p><pre><code class="language-bash">sqlite3 -header -column :memory: &#x27;SELECT CASE WHEN 7 &gt;= 5 THEN 1 ELSE 0 END AS passed&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Confirm that both endpoints of a BETWEEN comparison are included.</p><pre><code class="language-bash">sqlite3 -header -column :memory: &#x27;SELECT 2 BETWEEN 1 AND 2 AS included&#x27;</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-3">Sets and windows</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Combine identical results while removing duplicates.</p><pre><code class="language-bash">sqlite3 -header -column :memory: &#x27;SELECT 1 UNION SELECT 1&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Preserve both rows when multiplicity is significant.</p><pre><code class="language-bash">sqlite3 -header -column :memory: &#x27;SELECT 1 UNION ALL SELECT 1&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Find values shared by two result sets.</p><pre><code class="language-bash">sqlite3 -header -column :memory: &#x27;SELECT 2 INTERSECT SELECT 2&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Keep values present only on the left side of the set difference.</p><pre><code class="language-bash">sqlite3 -header -column :memory: &#x27;SELECT 2 EXCEPT SELECT 3&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Apply HAVING after grouping to return only repeated identifiers.</p><pre><code class="language-bash">sqlite3 -header -column :memory: &#x27;WITH t(n) AS (VALUES (1),(1),(2)) SELECT n,COUNT(*) FROM t GROUP BY n HAVING COUNT(*)&gt;1&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Assign sequential positions without collapsing source rows.</p><pre><code class="language-bash">sqlite3 -header -column :memory: &#x27;WITH a(n) AS (VALUES (2),(4)) SELECT n,ROW_NUMBER() OVER (ORDER BY n) FROM a&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Compare each observation with the preceding one. The first predecessor is null.</p><pre><code class="language-bash">sqlite3 -header -column :memory: &#x27;WITH a(n) AS (VALUES (2),(4)) SELECT n,LAG(n) OVER (ORDER BY n) FROM a&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Attach a grand total to every individual row.</p><pre><code class="language-bash">sqlite3 -header -column :memory: &#x27;WITH a(n) AS (VALUES (2),(4)) SELECT n,SUM(n) OVER () FROM a&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect the plan for an inline relation before reading a more complicated join plan.</p><pre><code class="language-bash">sqlite3 -header -column :memory: &#x27;EXPLAIN QUERY PLAN SELECT * FROM (VALUES (1),(2))&#x27;</code></pre></div>
+</div></section><section class="workshop"><h2 id="working-examples">Query examples</h2><p>Open the examples folder from Starter ZIP in Bash. SQLite 3.38+ serves as the local SQL runner. Each query uses inline rows and starts in a new in-memory database. Run each example independently. Use practice data only.</p><h3 id="recipe-1">1. Keep customers without orders</h3><p>A left join preserves each customer. Count the matched order identifier rather than all result rows because an unmatched customer still produces one row. COALESCE replaces the missing aggregate with zero.</p><p>Save as <code>customers.sql</code></p><pre><code class="language-sql">WITH customers(id, name) AS (VALUES (1,&#x27;Ada&#x27;), (2,&#x27;Bo&#x27;)),
+orders(id, customer_id, cents) AS (
+  VALUES (10,1,500), (11,1,250)
+)
+SELECT c.name, COUNT(o.id) AS orders,
+       COALESCE(SUM(o.cents),0) AS cents
+FROM customers AS c
+LEFT JOIN orders AS o ON o.customer_id = c.id
+GROUP BY c.id, c.name
+ORDER BY c.id;</code></pre><p><strong>Run</strong></p><pre><code class="language-bash">sqlite3 -bail -header -column :memory: &lt; customers.sql</code></pre><blockquote><p><strong>Expected result</strong> · Ada has 2 orders totaling 750 cents. Bo has 0 orders and 0 cents.</p></blockquote><h3 id="recipe-2">2. Compare each price to its category</h3><p>The correlated subquery calculates a separate baseline per category. Compare each price to the matching average. A category with just one product cannot exceed its own mean.</p><p>Save as <code>above.sql</code></p><pre><code class="language-sql">WITH items(kind, cents) AS (
+  VALUES (&#x27;book&#x27;,300), (&#x27;book&#x27;,900), (&#x27;pen&#x27;,500)
+)
+SELECT kind, cents
+FROM items AS i
+WHERE i.cents &gt; (
+  SELECT AVG(j.cents) FROM items AS j WHERE j.kind = i.kind
+);</code></pre><p><strong>Run</strong></p><pre><code class="language-bash">sqlite3 -bail -header -column :memory: &lt; above.sql</code></pre><blockquote><p><strong>Expected result</strong> · Only the 900-cent book qualifies.</p></blockquote><h3 id="recipe-3">3. Find records without a match</h3><p>NOT EXISTS tests for a matching shipment per order. An unrelated null shipment never satisfies the equality. This avoids the unknown result that a null inside a NOT IN list can introduce.</p><p>Save as <code>missing.sql</code></p><pre><code class="language-sql">WITH orders(id) AS (VALUES (1),(2),(3)),
+shipped(order_id) AS (VALUES (1),(NULL),(3))
+SELECT id FROM orders AS o
+WHERE NOT EXISTS (
+  SELECT 1 FROM shipped AS s WHERE s.order_id = o.id
+);</code></pre><p><strong>Run</strong></p><pre><code class="language-bash">sqlite3 -bail -header -column :memory: &lt; missing.sql</code></pre><blockquote><p><strong>Expected result</strong> · Order 2 is the only unshipped order.</p></blockquote></section>
+
+<details class="sourceintro"><summary>Original title and contents</summary>
+<p><strong>SQL Cheat Sheet</strong></p>
+<p>This comprehensive cheat sheet documents commonly used SQL elements, from basic syntax to advanced concepts. Whether you're a beginner learning SQL or an experienced developer needing a quick reference, this guide has you covered.</p>
+<hr />
+<p><strong>Table of Contents</strong></p>
+<ol type="1">
+<li>What is SQL?</li>
+<li>SQL vs MySQL</li>
+<li>Installing MySQL</li>
+<li>Using MySQL</li>
+<li>SQL Keywords Reference</li>
+<li>Comments</li>
+<li>MySQL Data Types</li>
+<li>Operators</li>
+<li>Functions</li>
+<li>Wildcard Characters</li>
+<li>Keys</li>
+<li>Indexes</li>
+<li>Joins</li>
+<li>Views</li>
+</ol>
+<hr />
+</details>
+
+<h2 id="what-is-sql">What is SQL?</h2>
+<p><strong>SQL (Structured Query Language)</strong> is the standard language for storing, manipulating, and retrieving data in relational databases. It powers the data behind most websites and applications you use daily.</p>
+<h3 id="how-a-relational-database-works">How a Relational Database Works</h3>
+<p>A relational database organizes data into tables that can be linked through relationships. Here's a visual representation of how tables interact:</p>
+<figure><div class="cap">Relationships between users, orders, and products<button data-expand data-i="expand">Expand</button></div><img src="fig0.svg" alt="Relationships between users, orders, and products"><details><summary data-i="source">Source</summary><pre><code>erDiagram
+    USERS ||--o{ ORDERS : places
+    PRODUCTS ||--o{ ORDERS : contains
+    
+    USERS {
+        int id PK
+        string first_name
+        string last_name
+        string email
+        string address
+    }
+    
+    PRODUCTS {
+        int id PK
+        string name
+        float price
+        int stock_count
+    }
+    
+    ORDERS {
+        int id PK
+        int user_id FK
+        int product_id FK
+        int quantity
+        date order_date
+    }</code></pre></details></figure>
+<h3 id="basic-sql-operations-flow">Basic SQL Operations Flow</h3>
+<figure><div class="cap">SQL operations<button data-expand data-i="expand">Expand</button></div><img src="fig1.svg" alt="SQL operations"><details><summary data-i="source">Source</summary><pre><code>flowchart LR
+    A[Database] --&gt; B[Table]
+    B --&gt; C{SQL Query}
+    C --&gt;|SELECT| D[Retrieve Data]
+    C --&gt;|INSERT| E[Add Data]
+    C --&gt;|UPDATE| F[Modify Data]
+    C --&gt;|DELETE| G[Remove Data]
+    D --&gt; H[Results Set]</code></pre></details></figure>
+<h3 id="example-queries">Example Queries</h3>
+<p><strong>Selecting all data from a table:</strong></p>
+<pre><code class="language-sql">SELECT * FROM users;</code></pre>
+<p>This query retrieves every column and row from the <code>users</code> table, returning a results set like this:</p>
+<table>
+<thead>
+<tr class="header">
+<th>id</th>
+<th>first_name</th>
+<th>last_name</th>
+<th>email</th>
+<th>address</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>John</td>
+<td>Doe</td>
+<td><a href="mailto:john@email.com">john@email.com</a></td>
+<td>123 Main St</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Jane</td>
+<td>Smith</td>
+<td><a href="mailto:jane@email.com">jane@email.com</a></td>
+<td>456 Oak Ave</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Selecting specific columns:</strong></p>
+<pre><code class="language-sql">SELECT first_name, last_name FROM users;</code></pre>
+<p><strong>Filtering with conditions:</strong></p>
+<pre><code class="language-sql">SELECT * FROM products 
+WHERE stock_count &lt;= 10 
+ORDER BY stock_count ASC;</code></pre>
+<p>This returns all products with low stock (10 or fewer), sorted from lowest to highest.</p>
+<p><strong>Inserting new data:</strong></p>
+<pre><code class="language-sql">INSERT INTO users (first_name, last_name, address, email)
+VALUES ('Tester', 'Jester', '123 Fake Street, Sheffield, United Kingdom', 'test@example.com');</code></pre>
+
+<h2 id="sql-vs-mysql">SQL vs MySQL</h2>
+<p>Understanding the distinction between SQL and MySQL is crucial:</p>
+<table>
+<thead>
+<tr class="header">
+<th>SQL</th>
+<th>MySQL</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Language</strong> - defines the syntax for querying databases</td>
+<td><strong>Database System</strong> - software that implements SQL</td>
+</tr>
+<tr class="even">
+<td>A standard used across database systems</td>
+<td>One of many database management systems</td>
+</tr>
+<tr class="odd">
+<td>Cannot be "installed" - it's a language specification</td>
+<td>Can be installed on servers and local machines</td>
+</tr>
+</tbody>
+</table>
+<h3 id="popular-sql-database-systems">Popular SQL Database Systems</h3>
+<figure><div class="cap">SQL database families<button data-expand data-i="expand">Expand</button></div><img src="fig2.svg" alt="SQL database families"><details><summary data-i="source">Source</summary><pre><code>mindmap
+  root((SQL Databases))
+    Relational
+      MySQL
+      PostgreSQL
+      Oracle Database
+      Microsoft SQL Server
+    Embedded
+      SQLite
+    Cloud-Based
+      Amazon RDS
+      Google Cloud SQL
+      Azure SQL Database</code></pre></details></figure>
+
+<h2 id="installing-mysql">Installing MySQL</h2>
+<h3 id="windows-installation">Windows Installation</h3>
+<p>The recommended method is using the official MySQL installer from the MySQL website. This provides a guided setup wizard that handles all configurations.</p>
+<h3 id="macos-installation">macOS Installation</h3>
+<p><strong>Using Native Packages:</strong> Download the official MySQL installer for macOS from the MySQL website.</p>
+<p><strong>Using Homebrew (Recommended for developers):</strong></p>
+<p>For the latest version:</p>
+<pre><code class="language-bash">brew install mysql</code></pre>
+<p>For MySQL 5.7 (still widely used in production):</p>
+<pre><code class="language-bash">brew install mysql@5.7</code></pre>
+
+<h2 id="using-mysql">Using MySQL</h2>
+<p>Once MySQL is installed, use a database management application to interact with your databases efficiently.</p>
+<h3 id="recommended-management-tools">Recommended Management Tools</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Tool</th>
+<th>Platform</th>
+<th>Best For</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>MySQL Workbench</strong></td>
+<td>Windows/Mac/Linux</td>
+<td>Official Oracle tool, comprehensive features</td>
+</tr>
+<tr class="even">
+<td><strong>HeidiSQL</strong></td>
+<td>Windows</td>
+<td>Lightweight, free, open-source</td>
+</tr>
+<tr class="odd">
+<td><strong>Sequel Pro</strong></td>
+<td>macOS</td>
+<td>Clean interface, macOS native</td>
+</tr>
+<tr class="even">
+<td><strong>phpMyAdmin</strong></td>
+<td>Web-based</td>
+<td>Server management via browser</td>
+</tr>
+<tr class="odd">
+<td><strong>DBeaver</strong></td>
+<td>Cross-platform</td>
+<td>Multi-database support</td>
+</tr>
+</tbody>
+</table>
+<h3 id="practice-with-sample-databases">Practice with Sample Databases</h3>
+<p>MySQL provides free sample databases for learning:</p>
+<p><strong>Example Query - Countries with Queen Elizabeth II as Head of State:</strong></p>
+<pre><code class="language-sql">SELECT name, continent, population 
+FROM country 
+WHERE head_of_state = 'Elisabeth II';</code></pre>
+<p><strong>Example Query - Large European Countries:</strong></p>
+<pre><code class="language-sql">SELECT country.name, city.name AS capital, city.population 
+FROM country 
+JOIN city ON country.capital = city.id 
+WHERE country.continent = 'Europe' 
+AND country.population &gt; 50000000;</code></pre>
+
+<h2 id="sql-keywords-reference">SQL Keywords Reference</h2>
+<p>A comprehensive collection of SQL keywords with descriptions and practical examples.</p>
+<h3 id="data-definition-language-ddl">Data Definition Language (DDL)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Keyword</th>
+<th>Description</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>CREATE TABLE</strong></td>
+<td>Creates a new table in the database</td>
+<td><code>CREATE TABLE users (id int, name varchar(255));</code></td>
+</tr>
+<tr class="even">
+<td><strong>ALTER TABLE</strong></td>
+<td>Modifies an existing table structure</td>
+<td><code>ALTER TABLE users ADD email varchar(255);</code></td>
+</tr>
+<tr class="odd">
+<td><strong>DROP TABLE</strong></td>
+<td>Removes a table completely</td>
+<td><code>DROP TABLE users;</code></td>
+</tr>
+<tr class="even">
+<td><strong>TRUNCATE TABLE</strong></td>
+<td>Removes all data but keeps table structure</td>
+<td><code>TRUNCATE TABLE sessions;</code></td>
+</tr>
+<tr class="odd">
+<td><strong>CREATE DATABASE</strong></td>
+<td>Creates a new database</td>
+<td><code>CREATE DATABASE websitesetup;</code></td>
+</tr>
+<tr class="even">
+<td><strong>DROP DATABASE</strong></td>
+<td>Removes a database entirely</td>
+<td><code>DROP DATABASE websitesetup;</code></td>
+</tr>
+</tbody>
+</table>
+<h4 id="examples">Examples:</h4>
+<p><strong>Adding a column:</strong></p>
+<pre><code class="language-sql">ALTER TABLE users ADD email_address varchar(255);</code></pre>
+<p><strong>Adding a constraint:</strong></p>
+<pre><code class="language-sql">ALTER TABLE users ADD CONSTRAINT user PRIMARY KEY (id, surname);</code></pre>
+<p><strong>Adding and removing columns:</strong></p>
+<pre><code class="language-sql">-- Add a column
+ALTER TABLE deals ADD approved boolean;
+
+-- Remove a column
+ALTER TABLE deals DROP COLUMN approved;</code></pre>
+<p><strong>Changing column data type:</strong></p>
+<pre><code class="language-sql">ALTER TABLE users ALTER COLUMN incept_date datetime;</code></pre>
+<h3 id="data-manipulation-language-dml">Data Manipulation Language (DML)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Keyword</th>
+<th>Description</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>SELECT</strong></td>
+<td>Retrieves data from tables</td>
+<td><code>SELECT * FROM users;</code></td>
+</tr>
+<tr class="even">
+<td><strong>INSERT INTO</strong></td>
+<td>Adds new records</td>
+<td><code>INSERT INTO users VALUES (...);</code></td>
+</tr>
+<tr class="odd">
+<td><strong>UPDATE</strong></td>
+<td>Modifies existing records</td>
+<td><code>UPDATE users SET name = 'John' WHERE id = 1;</code></td>
+</tr>
+<tr class="even">
+<td><strong>DELETE</strong></td>
+<td>Removes records</td>
+<td><code>DELETE FROM users WHERE id = 1;</code></td>
+</tr>
+</tbody>
+</table>
+<h4 id="examples-1">Examples:</h4>
+<p><strong>Select with column filtering:</strong></p>
+<pre><code class="language-sql">SELECT first_name, surname FROM users;</code></pre>
+<p><strong>Insert with specific columns:</strong></p>
+<pre><code class="language-sql">INSERT INTO cars (make, model, mileage, year)
+VALUES ('Audi', 'A3', 30000, 2016);</code></pre>
+<p><strong>Update specific records:</strong></p>
+<pre><code class="language-sql">UPDATE orders 
+SET value = 19.49, quantity = 2 
+WHERE id = 642;</code></pre>
+<p><strong>Update multiple columns:</strong></p>
+<pre><code class="language-sql">UPDATE cars 
+SET mileage = 23500, serviceDue = 0 
+WHERE id = 45;</code></pre>
+<p><strong>Delete specific records:</strong></p>
+<pre><code class="language-sql">DELETE FROM users WHERE user_id = 674;</code></pre>
+<h3 id="query-clauses-and-conditions">Query Clauses and Conditions</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Keyword</th>
+<th>Description</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>WHERE</strong></td>
+<td>Filters records based on conditions</td>
+<td><code>WHERE quantity &gt; 1</code></td>
+</tr>
+<tr class="even">
+<td><strong>ORDER BY</strong></td>
+<td>Sorts results (ASC/DESC)</td>
+<td><code>ORDER BY name DESC</code></td>
+</tr>
+<tr class="odd">
+<td><strong>GROUP BY</strong></td>
+<td>Groups rows for aggregation</td>
+<td><code>GROUP BY department</code></td>
+</tr>
+<tr class="even">
+<td><strong>HAVING</strong></td>
+<td>Filters grouped results</td>
+<td><code>HAVING COUNT(*) &gt; 5</code></td>
+</tr>
+<tr class="odd">
+<td><strong>LIMIT/TOP</strong></td>
+<td>Restricts number of results</td>
+<td><code>LIMIT 10</code> or <code>TOP 10</code></td>
+</tr>
+</tbody>
+</table>
+<h4 id="examples-2">Examples:</h4>
+<p><strong>WHERE clause:</strong></p>
+<pre><code class="language-sql">SELECT * FROM orders WHERE quantity &gt; 1;</code></pre>
+<p><strong>Multiple conditions with AND:</strong></p>
+<pre><code class="language-sql">SELECT * FROM events 
+WHERE host_country = 'United Kingdom' 
+AND host_city = 'London';</code></pre>
+<p><strong>OR condition:</strong></p>
+<pre><code class="language-sql">SELECT * FROM users 
+WHERE city = 'Sheffield' OR city = 'Manchester';</code></pre>
+<p><strong>IN shorthand (replaces multiple OR):</strong></p>
+<pre><code class="language-sql">-- Instead of: WHERE country = 'USA' OR country = 'UK' OR country = 'Australia'
+SELECT * FROM users 
+WHERE country IN ('USA', 'United Kingdom', 'Australia');</code></pre>
+<p><strong>Sorting results:</strong></p>
+<pre><code class="language-sql">-- Ascending (A-Z, 1-10)
+SELECT * FROM countries ORDER BY name ASC;
+
+-- Descending (Z-A, 10-1)
+SELECT * FROM products ORDER BY price DESC;</code></pre>
+<p><strong>Limiting results:</strong></p>
+<pre><code class="language-sql">-- Top N records
+SELECT TOP 5 * FROM users;
+
+-- With row number
+SELECT * FROM countries WHERE ROWNUM &lt;= 10;</code></pre>
+<h3 id="advanced-query-keywords">Advanced Query Keywords</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Keyword</th>
+<th>Description</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>BETWEEN</strong></td>
+<td>Selects values in a range</td>
+<td><code>WHERE price BETWEEN 10 AND 20</code></td>
+</tr>
+<tr class="even">
+<td><strong>LIKE</strong></td>
+<td>Pattern matching</td>
+<td><code>WHERE name LIKE 'J%'</code></td>
+</tr>
+<tr class="odd">
+<td><strong>IN</strong></td>
+<td>Matches any value in a list</td>
+<td><code>WHERE country IN ('UK', 'US')</code></td>
+</tr>
+<tr class="even">
+<td><strong>EXISTS</strong></td>
+<td>Tests for record existence</td>
+<td><code>WHERE EXISTS (subquery)</code></td>
+</tr>
+<tr class="odd">
+<td><strong>ANY/ALL</strong></td>
+<td>Compares with subquery values</td>
+<td><code>WHERE value &gt; ANY (subquery)</code></td>
+</tr>
+<tr class="even">
+<td><strong>CASE</strong></td>
+<td>Conditional logic in queries</td>
+<td><code>CASE WHEN ... THEN ... END</code></td>
+</tr>
+<tr class="odd">
+<td><strong>DISTINCT</strong></td>
+<td>Removes duplicate values</td>
+<td><code>SELECT DISTINCT country FROM users</code></td>
+</tr>
+<tr class="even">
+<td><strong>UNION</strong></td>
+<td>Combines result sets</td>
+<td><code>SELECT ... UNION SELECT ...</code></td>
+</tr>
+</tbody>
+</table>
+<h4 id="examples-3">Examples:</h4>
+<p><strong>BETWEEN:</strong></p>
+<pre><code class="language-sql">-- Within range
+SELECT * FROM stock WHERE quantity BETWEEN 100 AND 150;
+
+-- Outside range
+SELECT * FROM stock WHERE quantity NOT BETWEEN 100 AND 150;</code></pre>
+<p><strong>LIKE pattern matching:</strong></p>
+<pre><code class="language-sql">-- Ends with 'son'
+SELECT * FROM users WHERE first_name LIKE '%son';
+
+-- Contains 'son'
+SELECT * FROM users WHERE first_name LIKE '%son%';</code></pre>
+<p><strong>ANY - compares against subquery:</strong></p>
+<pre><code class="language-sql">SELECT name FROM products 
+WHERE productId = ANY (
+  SELECT productId FROM orders WHERE quantity &gt; 5
+);</code></pre>
+<p><strong>ALL - must satisfy all subquery values:</strong></p>
+<pre><code class="language-sql">SELECT first_name, surname, tasks_no 
+FROM users 
+WHERE tasks_no &gt; ALL (
+  SELECT tasks FROM user WHERE department_id = 2
+);</code></pre>
+<p><strong>CASE for conditional output:</strong></p>
+<pre><code class="language-sql">SELECT first_name, surname, subscriptions,
+  CASE 
+    WHEN subscriptions &gt; 10 THEN 'Very active'
+    WHEN subscriptions BETWEEN 3 AND 10 THEN 'Active'
+    ELSE 'Inactive'
+  END AS activity_levels
+FROM users;</code></pre>
+<p><strong>UNION - combining results without duplicates:</strong></p>
+<pre><code class="language-sql">SELECT city FROM events
+UNION
+SELECT city FROM subscribers;</code></pre>
+<p><strong>UNION ALL - combining results with duplicates:</strong></p>
+<pre><code class="language-sql">SELECT city FROM events
+UNION ALL
+SELECT city FROM subscribers;</code></pre>
+<h3 id="constraint-keywords">Constraint Keywords</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Keyword</th>
+<th>Description</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>PRIMARY KEY</strong></td>
+<td>Unique identifier for records</td>
+<td><code>PRIMARY KEY (id)</code></td>
+</tr>
+<tr class="even">
+<td><strong>FOREIGN KEY</strong></td>
+<td>Links tables together</td>
+<td><code>FOREIGN KEY (user_id) REFERENCES users(id)</code></td>
+</tr>
+<tr class="odd">
+<td><strong>UNIQUE</strong></td>
+<td>Ensures unique values</td>
+<td><code>UNIQUE (email)</code></td>
+</tr>
+<tr class="even">
+<td><strong>CHECK</strong></td>
+<td>Validates data conditions</td>
+<td><code>CHECK (age &gt;= 18)</code></td>
+</tr>
+<tr class="odd">
+<td><strong>DEFAULT</strong></td>
+<td>Sets default column value</td>
+<td><code>DEFAULT 'Unknown'</code></td>
+</tr>
+<tr class="even">
+<td><strong>NOT NULL</strong></td>
+<td>Prevents empty values</td>
+<td><code>name varchar(255) NOT NULL</code></td>
+</tr>
+</tbody>
+</table>
+<h4 id="examples-4">Examples:</h4>
+<p><strong>CHECK constraint during table creation:</strong></p>
+<pre><code class="language-sql">CREATE TABLE users (
+  first_name varchar(255),
+  age int,
+  CHECK (age &gt;= 18)
+);</code></pre>
+<p><strong>Adding CHECK to existing table:</strong></p>
+<pre><code class="language-sql">ALTER TABLE users ADD CHECK (age &gt;= 18);</code></pre>
+<p><strong>UNIQUE constraint:</strong></p>
+<pre><code class="language-sql">-- During creation
+CREATE TABLE users (
+  id int NOT NULL,
+  name varchar(255) NOT NULL,
+  UNIQUE (id)
+);
+
+-- Adding later
+ALTER TABLE users ADD UNIQUE (id);</code></pre>
+<p><strong>DEFAULT values:</strong></p>
+<pre><code class="language-sql">-- During creation
+CREATE TABLE products (
+  id int,
+  name varchar(255) DEFAULT 'Placeholder Name',
+  available_from date DEFAULT GETDATE()
+);
+
+-- Modifying existing table
+ALTER TABLE products 
+ALTER name SET DEFAULT 'Placeholder Name';</code></pre>
+<p><strong>Removing defaults:</strong></p>
+<pre><code class="language-sql">ALTER TABLE products ALTER COLUMN name DROP DEFAULT;</code></pre>
+<h3 id="null-handling">NULL Handling</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Keyword</th>
+<th>Description</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>IS NULL</strong></td>
+<td>Tests for NULL values</td>
+<td><code>WHERE phone IS NULL</code></td>
+</tr>
+<tr class="even">
+<td><strong>IS NOT NULL</strong></td>
+<td>Tests for non-NULL values</td>
+<td><code>WHERE phone IS NOT NULL</code></td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-sql">-- Find users without contact numbers
+SELECT * FROM users WHERE contact_number IS NULL;
+
+-- Find users with contact numbers
+SELECT * FROM users WHERE contact_number IS NOT NULL;</code></pre>
+
+<h2 id="comments">Comments</h2>
+<p>Comments explain SQL code or temporarily prevent execution. SQL supports two comment styles.</p>
+<h3 id="comment-types-overview">Comment Types Overview</h3>
+<figure><div class="cap">Comment syntax<button data-expand data-i="expand">Expand</button></div><img src="fig3.svg" alt="Comment syntax"><details><summary data-i="source">Source</summary><pre><code>graph LR
+    A[SQL Comments] --&gt; B[Single Line]
+    A --&gt; C[Multi Line]
+    B --&gt; D[&quot;-- Comment text&quot;]
+    C --&gt; E[&quot;/* Comment text */&quot;]</code></pre></details></figure>
+<h3 id="single-line-comments">Single-Line Comments</h3>
+<p>Start with <code>--</code>. Everything after these characters on the same line is ignored.</p>
+<pre><code class="language-sql">-- Retrieve all user records
+SELECT * FROM users;
+
+SELECT first_name, last_name FROM users; -- Only get names</code></pre>
+<h3 id="multi-line-comments">Multi-Line Comments</h3>
+<p>Start with <code>/*</code> and end with <code>*/</code>. Can span multiple lines.</p>
+<pre><code class="language-sql">/*
+  This query retrieves all users
+  who have placed orders in the
+  last 30 days
+*/
+SELECT * FROM users 
+WHERE last_order_date &gt; '2024-01-01';
+
+/*
+  Temporarily disabled query
+  SELECT * FROM tasks;
+*/</code></pre>
+
+<h2 id="mysql-data-types">MySQL Data Types</h2>
+<p>When creating tables, each column requires a data type specification. This determines what kind of data can be stored and how it's handled.</p>
+<h3 id="data-type-categories">Data Type Categories</h3>
+<figure><div class="cap">Data type categories<button data-expand data-i="expand">Expand</button></div><img src="fig4.svg" alt="Data type categories"><details><summary data-i="source">Source</summary><pre><code>graph TB
+    A[MySQL Data Types] --&gt; B[String Types]
+    A --&gt; C[Numeric Types]
+    A --&gt; D[Date/Time Types]
+    B --&gt; B1[CHAR/VARCHAR]
+    B --&gt; B2[TEXT variants]
+    B --&gt; B3[BLOB variants]
+    B --&gt; B4[ENUM/SET]
+    C --&gt; C1[Integer Types]
+    C --&gt; C2[Decimal Types]
+    C --&gt; C3[Bit Type]
+    D --&gt; D1[DATE/TIME]
+    D --&gt; D2[DATETIME]
+    D --&gt; D3[TIMESTAMP]</code></pre></details></figure>
+<h3 id="string-data-types">String Data Types</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Data Type</th>
+<th>Description</th>
+<th>Max Size</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>CHAR(size)</strong></td>
+<td>Fixed-length string</td>
+<td>255 chars</td>
+<td><code>CHAR(10)</code> - always 10 chars</td>
+</tr>
+<tr class="even">
+<td><strong>VARCHAR(size)</strong></td>
+<td>Variable-length string</td>
+<td>65,535 chars</td>
+<td><code>VARCHAR(255)</code> - up to 255 chars</td>
+</tr>
+<tr class="odd">
+<td><strong>TEXT(size)</strong></td>
+<td>Long text strings</td>
+<td>65,535 bytes</td>
+<td><code>TEXT</code> - articles, descriptions</td>
+</tr>
+<tr class="even">
+<td><strong>TINYTEXT</strong></td>
+<td>Very small text</td>
+<td>255 chars</td>
+<td>Short notes</td>
+</tr>
+<tr class="odd">
+<td><strong>MEDIUMTEXT</strong></td>
+<td>Medium text</td>
+<td>16,777,215 chars</td>
+<td>Books, large documents</td>
+</tr>
+<tr class="even">
+<td><strong>LONGTEXT</strong></td>
+<td>Very large text</td>
+<td>4,294,967,295 chars</td>
+<td>Full books, logs</td>
+</tr>
+<tr class="odd">
+<td><strong>BLOB(size)</strong></td>
+<td>Binary large objects</td>
+<td>65,535 bytes</td>
+<td>Images, files (small)</td>
+</tr>
+<tr class="even">
+<td><strong>MEDIUMBLOB</strong></td>
+<td>Medium binary</td>
+<td>16,777,215 bytes</td>
+<td>Larger files</td>
+</tr>
+<tr class="odd">
+<td><strong>LONGBLOB</strong></td>
+<td>Very large binary</td>
+<td>4,294,967,295 bytes</td>
+<td>Very large files</td>
+</tr>
+<tr class="even">
+<td><strong>ENUM(a,b,c...)</strong></td>
+<td>Single value from list</td>
+<td>65,535 values</td>
+<td><code>ENUM('small','medium','large')</code></td>
+</tr>
+<tr class="odd">
+<td><strong>SET(a,b,c...)</strong></td>
+<td>Multiple values from list</td>
+<td>64 values</td>
+<td><code>SET('red','green','blue')</code></td>
+</tr>
+<tr class="even">
+<td><strong>BINARY(size)</strong></td>
+<td>Fixed binary string</td>
+<td>255 bytes</td>
+<td>Binary data</td>
+</tr>
+<tr class="odd">
+<td><strong>VARBINARY(size)</strong></td>
+<td>Variable binary</td>
+<td>65,535 bytes</td>
+<td>Variable binary data</td>
+</tr>
+</tbody>
+</table>
+<h4 id="string-type-examples">String Type Examples:</h4>
+<pre><code class="language-sql">-- CHAR vs VARCHAR
+CREATE TABLE users (
+  country_code CHAR(2),      -- Always 2 characters (US, UK, IN)
+  full_name VARCHAR(100)      -- Variable length, up to 100
+);
+
+-- ENUM example (like radio buttons - single choice)
+CREATE TABLE tshirts (
+  color ENUM('red', 'green', 'blue', 'yellow', 'purple')
+);
+
+-- SET example (like checkboxes - multiple choices)
+CREATE TABLE user_permissions (
+  permissions SET('read', 'write', 'delete', 'admin')
+);</code></pre>
+<h3 id="numeric-data-types">Numeric Data Types</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Data Type</th>
+<th>Range (Signed)</th>
+<th>Range (Unsigned)</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>TINYINT</strong></td>
+<td>-128 to 127</td>
+<td>0 to 255</td>
+<td>Age (0-255)</td>
+</tr>
+<tr class="even">
+<td><strong>SMALLINT</strong></td>
+<td>-32,768 to 32,767</td>
+<td>0 to 65,535</td>
+<td>Year, count</td>
+</tr>
+<tr class="odd">
+<td><strong>MEDIUMINT</strong></td>
+<td>-8,388,608 to 8,388,607</td>
+<td>0 to 16,777,215</td>
+<td>Medium counts</td>
+</tr>
+<tr class="even">
+<td><strong>INT/INTEGER</strong></td>
+<td>-2.14B to 2.14B</td>
+<td>0 to 4.29B</td>
+<td>IDs, quantities</td>
+</tr>
+<tr class="odd">
+<td><strong>BIGINT</strong></td>
+<td>-9.22 quintillion to 9.22 quintillion</td>
+<td>0 to 18.44 quintillion</td>
+<td>Very large numbers</td>
+</tr>
+<tr class="even">
+<td><strong>FLOAT(p)</strong></td>
+<td>Variable precision</td>
+<td>Variable precision</td>
+<td>Scientific data</td>
+</tr>
+<tr class="odd">
+<td><strong>DOUBLE</strong></td>
+<td>Higher precision</td>
+<td>Higher precision</td>
+<td>Financial calculations</td>
+</tr>
+<tr class="even">
+<td><strong>DECIMAL(size,d)</strong></td>
+<td>Exact fixed point</td>
+<td>Exact fixed point</td>
+<td>Money (DECIMAL(10,2))</td>
+</tr>
+<tr class="odd">
+<td><strong>BIT(size)</strong></td>
+<td>Bit value (1-64 bits)</td>
+<td>N/A</td>
+<td>Boolean, flags</td>
+</tr>
+<tr class="even">
+<td><strong>BOOL/BOOLEAN</strong></td>
+<td>0 (false) or 1 (true)</td>
+<td>N/A</td>
+<td>Yes/No flags</td>
+</tr>
+</tbody>
+</table>
+<h4 id="numeric-type-examples">Numeric Type Examples:</h4>
+<pre><code class="language-sql">-- Integer types
+CREATE TABLE products (
+  id INT AUTO_INCREMENT,
+  quantity SMALLINT,
+  views BIGINT
+);
+
+-- Decimal for precise calculations
+CREATE TABLE orders (
+  id INT,
+  amount DECIMAL(10,2),    -- 10 digits total, 2 after decimal
+  tax_rate DECIMAL(4,2)     -- 4 digits total, 2 after decimal (99.99%)
+);
+
+-- Boolean
+CREATE TABLE users (
+  is_active BOOLEAN,        -- Stored as TINYINT(1)
+  is_verified BOOL          -- Same as BOOLEAN
+);</code></pre>
+<h3 id="date-and-time-data-types">Date and Time Data Types</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Data Type</th>
+<th>Format</th>
+<th>Range</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>DATE</strong></td>
+<td>YYYY-MM-DD</td>
+<td>1000-01-01 to 9999-12-31</td>
+<td><code>'2024-03-15'</code></td>
+</tr>
+<tr class="even">
+<td><strong>DATETIME</strong></td>
+<td>YYYY-MM-DD HH:MM:SS</td>
+<td>1000-01-01 to 9999-12-31</td>
+<td><code>'2024-03-15 14:30:00'</code></td>
+</tr>
+<tr class="odd">
+<td><strong>TIMESTAMP</strong></td>
+<td>Unix timestamp</td>
+<td>1970-01-01 to 2038-01-19</td>
+<td>Auto-updated</td>
+</tr>
+<tr class="even">
+<td><strong>TIME</strong></td>
+<td>HH:MM:SS</td>
+<td>-838:59:59 to 838:59:59</td>
+<td><code>'14:30:00'</code></td>
+</tr>
+<tr class="odd">
+<td><strong>YEAR</strong></td>
+<td>YYYY</td>
+<td>1901 to 2155</td>
+<td><code>2024</code></td>
+</tr>
+</tbody>
+</table>
+<h4 id="datetime-type-examples">Date/Time Type Examples:</h4>
+<pre><code class="language-sql">-- Creating tables with date types
+CREATE TABLE events (
+  event_date DATE,
+  event_datetime DATETIME,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  event_time TIME,
+  event_year YEAR
+);
+
+-- Auto-updating timestamp
+CREATE TABLE logs (
+  id INT,
+  message TEXT,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);</code></pre>
+
+<h2 id="operators">Operators</h2>
+<p>SQL operators perform operations on data values.</p>
+<h3 id="operator-categories">Operator Categories</h3>
+<figure><div class="cap">Operator families<button data-expand data-i="expand">Expand</button></div><img src="fig5.svg" alt="Operator families"><details><summary data-i="source">Source</summary><pre><code>graph TB
+    A[SQL Operators] --&gt; B[Arithmetic]
+    A --&gt; C[Comparison]
+    A --&gt; D[Logical]
+    A --&gt; E[Bitwise]
+    A --&gt; F[Compound]
+    
+    B --&gt; B1[&quot;+ - * / %&quot;]
+    C --&gt; C1[&quot;= &gt; &lt; &gt;= &lt;= &lt;&gt;&quot;]
+    D --&gt; D1[&quot;AND OR NOT BETWEEN IN LIKE&quot;]
+    E --&gt; E1[&quot;&amp; | ^&quot;]
+    F --&gt; F1[&quot;+= -= *= /=&quot;]</code></pre></details></figure>
+<h3 id="arithmetic-operators">Arithmetic Operators</h3>
+<p>Perform mathematical calculations.</p>
+<pre><code class="language-sql">-- Basic arithmetic
+SELECT price + tax AS total_price FROM products;
+SELECT salary - deductions AS net_pay FROM employees;
+SELECT quantity * price AS line_total FROM orders;
+SELECT total_amount / quantity AS unit_price FROM orders;
+SELECT number % 2 AS is_even FROM numbers;  -- 0 = even, 1 = odd</code></pre>
+<table>
+<thead>
+<tr class="header">
+<th>Operator</th>
+<th>Description</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>+</strong></td>
+<td>Addition</td>
+<td><code>SELECT 10 + 5;</code> → 15</td>
+</tr>
+<tr class="even">
+<td><strong>-</strong></td>
+<td>Subtraction</td>
+<td><code>SELECT 10 - 5;</code> → 5</td>
+</tr>
+<tr class="odd">
+<td>*****</td>
+<td>Multiplication</td>
+<td><code>SELECT 10 * 5;</code> → 50</td>
+</tr>
+<tr class="even">
+<td><strong>/</strong></td>
+<td>Division</td>
+<td><code>SELECT 10 / 5;</code> → 2</td>
+</tr>
+<tr class="odd">
+<td><strong>%</strong></td>
+<td>Modulo (remainder)</td>
+<td><code>SELECT 10 % 3;</code> → 1</td>
+</tr>
+</tbody>
+</table>
+<h3 id="comparison-operators">Comparison Operators</h3>
+<p>Compare values and return TRUE, FALSE, or NULL.</p>
+<pre><code class="language-sql">-- Comparison examples
+SELECT * FROM products WHERE price = 100;
+SELECT * FROM products WHERE price &gt; 50;
+SELECT * FROM products WHERE quantity &lt; 10;
+SELECT * FROM users WHERE age &gt;= 18;
+SELECT * FROM orders WHERE amount &lt;= 1000;
+SELECT * FROM users WHERE email &lt;&gt; 'spam@example.com';</code></pre>
+<table>
+<thead>
+<tr class="header">
+<th>Operator</th>
+<th>Description</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>=</strong></td>
+<td>Equal to</td>
+<td><code>WHERE id = 5</code></td>
+</tr>
+<tr class="even">
+<td><strong>&gt;</strong></td>
+<td>Greater than</td>
+<td><code>WHERE age &gt; 21</code></td>
+</tr>
+<tr class="odd">
+<td><strong>&lt;</strong></td>
+<td>Less than</td>
+<td><code>WHERE price &lt; 100</code></td>
+</tr>
+<tr class="even">
+<td><strong>&gt;=</strong></td>
+<td>Greater or equal</td>
+<td><code>WHERE quantity &gt;= 10</code></td>
+</tr>
+<tr class="odd">
+<td><strong>&lt;=</strong></td>
+<td>Less or equal</td>
+<td><code>WHERE rating &lt;= 5</code></td>
+</tr>
+<tr class="even">
+<td><strong>&lt;&gt;</strong></td>
+<td>Not equal to</td>
+<td><code>WHERE status &lt;&gt; 'cancelled'</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="bitwise-operators">Bitwise Operators</h3>
+<p>Perform operations on bit patterns.</p>
+<pre><code class="language-sql">-- Bitwise operations
+SELECT 5 &amp; 3;   -- 1 (0101 &amp; 0011 = 0001)
+SELECT 5 | 3;   -- 7 (0101 | 0011 = 0111)
+SELECT 5 ^ 3;   -- 6 (0101 ^ 0011 = 0110)</code></pre>
+<table>
+<thead>
+<tr class="header">
+<th>Operator</th>
+<th>Description</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>&amp;</strong></td>
+<td>Bitwise AND</td>
+<td><code>SELECT 5 &amp; 3;</code> → 1</td>
+</tr>
+<tr class="even">
+<td><strong>|</strong></td>
+<td>Bitwise OR</td>
+<td><code>SELECT 5 | 3;</code> → 7</td>
+</tr>
+<tr class="odd">
+<td><strong>^</strong></td>
+<td>Bitwise XOR</td>
+<td><code>SELECT 5 ^ 3;</code> → 6</td>
+</tr>
+</tbody>
+</table>
+<h3 id="compound-operators">Compound Operators</h3>
+<p>Shorthand for performing an operation and assignment.</p>
+<pre><code class="language-sql">-- Compound operations (used in UPDATE)
+UPDATE orders SET quantity += 1 WHERE id = 100;    -- Increment
+UPDATE products SET price -= 5 WHERE category = 'sale';
+UPDATE line_items SET total *= 1.1;                -- Add 10%
+UPDATE totals SET average /= 2;</code></pre>
+<table>
+<thead>
+<tr class="header">
+<th>Operator</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>+=</strong></td>
+<td>Add and assign</td>
+</tr>
+<tr class="even">
+<td><strong>-=</strong></td>
+<td>Subtract and assign</td>
+</tr>
+<tr class="odd">
+<td>*<strong>=</strong></td>
+<td>Multiply and assign</td>
+</tr>
+<tr class="even">
+<td><strong>/=</strong></td>
+<td>Divide and assign</td>
+</tr>
+<tr class="odd">
+<td><strong>%=</strong></td>
+<td>Modulo and assign</td>
+</tr>
+</tbody>
+</table>
+
+<h2 id="functions">Functions</h2>
+<p>SQL functions perform operations on data and return results.</p>
+<h3 id="function-categories">Function Categories</h3>
+<figure><div class="cap">Function families<button data-expand data-i="expand">Expand</button></div><img src="fig6.svg" alt="Function families"><details><summary data-i="source">Source</summary><pre><code>graph TB
+    A[SQL Functions] --&gt; B[String Functions]
+    A --&gt; C[Numeric Functions]
+    A --&gt; D[Date Functions]
+    A --&gt; E[Aggregate Functions]
+    A --&gt; F[Misc Functions]
+    
+    B --&gt; B1[&quot;CONCAT, SUBSTRING, LENGTH...&quot;]
+    C --&gt; C1[&quot;ABS, ROUND, CEIL, FLOOR...&quot;]
+    D --&gt; D1[&quot;NOW, DATEDIFF, DATE_FORMAT...&quot;]
+    E --&gt; E1[&quot;COUNT, SUM, AVG, MAX, MIN...&quot;]
+    F --&gt; F1[&quot;IF, COALESCE, CAST...&quot;]</code></pre></details></figure>
+<h3 id="string-functions">String Functions</h3>
+<p>Manipulate and analyze text data.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Function</th>
+<th>Description</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>CONCAT(s1,s2,...)</strong></td>
+<td>Joins strings together</td>
+<td><code>CONCAT('Hello',' World')</code> → 'Hello World'</td>
+</tr>
+<tr class="even">
+<td><strong>UPPER(s)</strong></td>
+<td>Converts to uppercase</td>
+<td><code>UPPER('hello')</code> → 'HELLO'</td>
+</tr>
+<tr class="odd">
+<td><strong>LOWER(s)</strong></td>
+<td>Converts to lowercase</td>
+<td><code>LOWER('HELLO')</code> → 'hello'</td>
+</tr>
+<tr class="even">
+<td><strong>LENGTH(s)</strong></td>
+<td>Returns string length in bytes</td>
+<td><code>LENGTH('hello')</code> → 5</td>
+</tr>
+<tr class="odd">
+<td><strong>SUBSTRING(s,start,len)</strong></td>
+<td>Extracts part of string</td>
+<td><code>SUBSTRING('hello',1,2)</code> → 'he'</td>
+</tr>
+<tr class="even">
+<td><strong>TRIM(s)</strong></td>
+<td>Removes leading/trailing spaces</td>
+<td><code>TRIM(' hello ')</code> → 'hello'</td>
+</tr>
+<tr class="odd">
+<td><strong>REPLACE(s,old,new)</strong></td>
+<td>Replaces substring</td>
+<td><code>REPLACE('hello','l','L')</code> → 'heLLo'</td>
+</tr>
+<tr class="even">
+<td><strong>LEFT(s,n)</strong></td>
+<td>Returns n chars from left</td>
+<td><code>LEFT('hello',2)</code> → 'he'</td>
+</tr>
+<tr class="odd">
+<td><strong>RIGHT(s,n)</strong></td>
+<td>Returns n chars from right</td>
+<td><code>RIGHT('hello',2)</code> → 'lo'</td>
+</tr>
+<tr class="even">
+<td><strong>REVERSE(s)</strong></td>
+<td>Reverses string</td>
+<td><code>REVERSE('hello')</code> → 'olleh'</td>
+</tr>
+</tbody>
+</table>
+<h4 id="string-function-examples">String Function Examples:</h4>
+<pre><code class="language-sql">-- Concatenation
+SELECT CONCAT(first_name, ' ', last_name) AS full_name FROM users;
+
+-- Pattern search position
+SELECT INSTR('hello world', 'world');  -- Returns 7
+
+-- Case conversion
+SELECT UPPER(first_name), LOWER(last_name) FROM users;
+
+-- Padding
+SELECT LPAD('123', 5, '0');   -- '00123'
+SELECT RPAD('123', 5, '0');   -- '12300'
+
+-- Space removal
+SELECT LTRIM('   hello');     -- 'hello' (left spaces removed)
+SELECT RTRIM('hello   ');     -- 'hello' (right spaces removed)
+SELECT TRIM('  hello  ');     -- 'hello' (both sides)
+
+-- Substring extraction
+SELECT SUBSTRING('Hello World', 7, 5);  -- 'World'</code></pre>
+<h3 id="numeric-functions">Numeric Functions</h3>
+<p>Perform mathematical operations.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Function</th>
+<th>Description</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>ABS(n)</strong></td>
+<td>Absolute value</td>
+<td><code>ABS(-5)</code> → 5</td>
+</tr>
+<tr class="even">
+<td><strong>ROUND(n,d)</strong></td>
+<td>Round to d decimals</td>
+<td><code>ROUND(3.14159,2)</code> → 3.14</td>
+</tr>
+<tr class="odd">
+<td><strong>CEIL(n)</strong></td>
+<td>Round up to integer</td>
+<td><code>CEIL(3.1)</code> → 4</td>
+</tr>
+<tr class="even">
+<td><strong>FLOOR(n)</strong></td>
+<td>Round down to integer</td>
+<td><code>FLOOR(3.9)</code> → 3</td>
+</tr>
+<tr class="odd">
+<td><strong>MOD(n,m)</strong></td>
+<td>Remainder of n/m</td>
+<td><code>MOD(10,3)</code> → 1</td>
+</tr>
+<tr class="even">
+<td><strong>POWER(n,m)</strong></td>
+<td>n raised to power m</td>
+<td><code>POWER(2,3)</code> → 8</td>
+</tr>
+<tr class="odd">
+<td><strong>SQRT(n)</strong></td>
+<td>Square root</td>
+<td><code>SQRT(16)</code> → 4</td>
+</tr>
+<tr class="even">
+<td><strong>RAND()</strong></td>
+<td>Random number 0-1</td>
+<td><code>RAND()</code> → 0.1234...</td>
+</tr>
+<tr class="odd">
+<td><strong>PI()</strong></td>
+<td>Returns π</td>
+<td><code>PI()</code> → 3.141592...</td>
+</tr>
+</tbody>
+</table>
+<h4 id="numeric-function-examples">Numeric Function Examples:</h4>
+<pre><code class="language-sql">-- Rounding
+SELECT ROUND(price, 2) FROM products;
+SELECT CEIL(4.2);        -- 5
+SELECT FLOOR(4.8);       -- 4
+
+-- Power and root
+SELECT POWER(2, 10);     -- 1024
+SELECT SQRT(144);        -- 12
+
+-- Random
+SELECT RAND();           -- Random between 0 and 1
+SELECT FLOOR(RAND() * 100);  -- Random integer 0-99
+
+-- Math constants
+SELECT PI();             -- 3.14159265358979</code></pre>
+<h3 id="aggregate-functions">Aggregate Functions</h3>
+<p>Perform calculations on sets of rows.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Function</th>
+<th>Description</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>COUNT(*)</strong></td>
+<td>Counts rows</td>
+<td><code>COUNT(*)</code> → total records</td>
+</tr>
+<tr class="even">
+<td><strong>SUM(col)</strong></td>
+<td>Sums values</td>
+<td><code>SUM(amount)</code> → total</td>
+</tr>
+<tr class="odd">
+<td><strong>AVG(col)</strong></td>
+<td>Averages values</td>
+<td><code>AVG(price)</code> → average</td>
+</tr>
+<tr class="even">
+<td><strong>MAX(col)</strong></td>
+<td>Highest value</td>
+<td><code>MAX(salary)</code> → highest</td>
+</tr>
+<tr class="odd">
+<td><strong>MIN(col)</strong></td>
+<td>Lowest value</td>
+<td><code>MIN(price)</code> → lowest</td>
+</tr>
+</tbody>
+</table>
+<h4 id="aggregate-function-examples">Aggregate Function Examples:</h4>
+<pre><code class="language-sql">-- Count records
+SELECT COUNT(*) AS total_users FROM users;
+SELECT COUNT(DISTINCT country) FROM users;
+
+-- Sum and average
+SELECT SUM(amount) AS total_revenue FROM orders;
+SELECT AVG(rating) AS avg_rating FROM reviews;
+
+-- Min and max
+SELECT MIN(price) AS cheapest, MAX(price) AS most_expensive 
+FROM products;
+
+-- Grouping aggregates
+SELECT category, COUNT(*) AS count, AVG(price) AS avg_price
+FROM products
+GROUP BY category;</code></pre>
+<h3 id="date-and-time-functions">Date and Time Functions</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Function</th>
+<th>Description</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>NOW()</strong></td>
+<td>Current date and time</td>
+<td><code>NOW()</code> → '2024-03-15 14:30:00'</td>
+</tr>
+<tr class="even">
+<td><strong>CURDATE()</strong></td>
+<td>Current date</td>
+<td><code>CURDATE()</code> → '2024-03-15'</td>
+</tr>
+<tr class="odd">
+<td><strong>CURTIME()</strong></td>
+<td>Current time</td>
+<td><code>CURTIME()</code> → '14:30:00'</td>
+</tr>
+<tr class="even">
+<td><strong>DATE(datetime)</strong></td>
+<td>Extracts date part</td>
+<td><code>DATE('2024-03-15 14:30:00')</code> → '2024-03-15'</td>
+</tr>
+<tr class="odd">
+<td><strong>YEAR(date)</strong></td>
+<td>Extracts year</td>
+<td><code>YEAR('2024-03-15')</code> → 2024</td>
+</tr>
+<tr class="even">
+<td><strong>MONTH(date)</strong></td>
+<td>Extracts month</td>
+<td><code>MONTH('2024-03-15')</code> → 3</td>
+</tr>
+<tr class="odd">
+<td><strong>DAY(date)</strong></td>
+<td>Extracts day</td>
+<td><code>DAY('2024-03-15')</code> → 15</td>
+</tr>
+<tr class="even">
+<td><strong>DATEDIFF(d1,d2)</strong></td>
+<td>Days between dates</td>
+<td><code>DATEDIFF('2024-03-15','2024-03-01')</code> → 14</td>
+</tr>
+<tr class="odd">
+<td><strong>DATE_ADD(d, INTERVAL)</strong></td>
+<td>Add to date</td>
+<td><code>DATE_ADD('2024-03-15', INTERVAL 7 DAY)</code></td>
+</tr>
+</tbody>
+</table>
+<h4 id="date-function-examples">Date Function Examples:</h4>
+<pre><code class="language-sql">-- Current date/time
+SELECT NOW();              -- 2024-03-15 14:30:00
+SELECT CURDATE();          -- 2024-03-15
+SELECT CURTIME();          -- 14:30:00
+
+-- Extract parts
+SELECT YEAR(order_date) FROM orders;
+SELECT MONTHNAME(order_date) FROM orders;  -- 'March'
+
+-- Date arithmetic
+SELECT DATEDIFF('2024-12-31', '2024-01-01');  -- 365
+
+-- Add/subtract intervals
+SELECT DATE_ADD('2024-03-15', INTERVAL 30 DAY);
+SELECT DATE_SUB('2024-03-15', INTERVAL 1 MONTH);
+
+-- Format dates
+SELECT DATE_FORMAT('2024-03-15', '%M %d, %Y');  -- 'March 15, 2024'</code></pre>
+<h3 id="miscellaneous-functions">Miscellaneous Functions</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Function</th>
+<th>Description</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>IF(cond,val1,val2)</strong></td>
+<td>Conditional value</td>
+<td><code>IF(age&gt;=18,'Adult','Minor')</code></td>
+</tr>
+<tr class="even">
+<td><strong>COALESCE(val1,val2,...)</strong></td>
+<td>First non-null value</td>
+<td><code>COALESCE(phone,'N/A')</code></td>
+</tr>
+<tr class="odd">
+<td><strong>CAST(val AS type)</strong></td>
+<td>Convert data type</td>
+<td><code>CAST('123' AS UNSIGNED)</code></td>
+</tr>
+<tr class="even">
+<td><strong>DATABASE()</strong></td>
+<td>Current database name</td>
+<td><code>DATABASE()</code> → 'mydb'</td>
+</tr>
+<tr class="odd">
+<td><strong>VERSION()</strong></td>
+<td>MySQL version</td>
+<td><code>VERSION()</code> → '8.0.36'</td>
+</tr>
+</tbody>
+</table>
+<h4 id="miscellaneous-function-examples">Miscellaneous Function Examples:</h4>
+<pre><code class="language-sql">-- IF function
+SELECT IF(price &gt; 100, 'Expensive', 'Affordable') FROM products;
+
+-- Handle NULL values
+SELECT COALESCE(phone, email, 'No contact') FROM users;
+
+-- Type conversion
+SELECT CAST('2024-03-15' AS DATE);
+SELECT CONVERT('123', SIGNED INTEGER);
+
+-- System information
+SELECT DATABASE();
+SELECT VERSION();
+SELECT CURRENT_USER();</code></pre>
+
+<h2 id="wildcard-characters">Wildcard Characters</h2>
+<p>Wildcards enable powerful pattern matching with the LIKE operator.</p>
+<h3 id="wildcard-pattern-matching-flow">Wildcard Pattern Matching Flow</h3>
+<figure><div class="cap">Wildcard matching<button data-expand data-i="expand">Expand</button></div><img src="fig7.svg" alt="Wildcard matching"><details><summary data-i="source">Source</summary><pre><code>flowchart LR
+    A[Search String] --&gt; B{Wildcard Pattern}
+    B --&gt;|%| C[Matches any sequence&lt;br/&gt;of characters]
+    B --&gt;|_| D[Matches exactly&lt;br/&gt;one character]
+    B --&gt;|Charlist| E[Matches any character&lt;br/&gt;in the brackets]
+    B --&gt;|Not Charlist| F[Matches any character&lt;br/&gt;NOT in brackets]</code></pre></details></figure>
+<h3 id="wildcard-characters-1">Wildcard Characters</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Wildcard</th>
+<th>Description</th>
+<th>Example Pattern</th>
+<th>Matches</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>%</strong></td>
+<td>Zero or more characters</td>
+<td><code>'a%'</code></td>
+<td>Starts with 'a'</td>
+</tr>
+<tr class="even">
+<td><strong>_ (underscore)</strong></td>
+<td>Exactly one character</td>
+<td><code>'_at'</code></td>
+<td>'cat', 'hat', 'bat'</td>
+</tr>
+<tr class="odd">
+<td><strong>[chars]</strong></td>
+<td>Any single char in list</td>
+<td><code>'[abc]%'</code></td>
+<td>Starts with a, b, or c</td>
+</tr>
+<tr class="even">
+<td><strong>[!chars]</strong></td>
+<td>Any single char NOT in list</td>
+<td><code>'[!abc]%'</code></td>
+<td>Doesn't start with a, b, or c</td>
+</tr>
+<tr class="odd">
+<td><strong>[a-z]</strong></td>
+<td>Any char in range</td>
+<td><code>'[a-z]%'</code></td>
+<td>Starts with lowercase letter</td>
+</tr>
+</tbody>
+</table>
+<h4 id="wildcard-examples">Wildcard Examples:</h4>
+<p><strong>Using % (percent):</strong></p>
+<pre><code class="language-sql">-- Names ending with 'son'
+SELECT * FROM users WHERE surname LIKE '%son';
+-- Matches: Johnson, Richardson, Wilson
+
+-- Names containing 'che'
+SELECT * FROM users WHERE city LIKE '%che%';
+-- Matches: Manchester, Rochester, Chelmsford</code></pre>
+<p><strong>Using _ (underscore):</strong></p>
+<pre><code class="language-sql">-- Cities with exactly 3 chars followed by 'chester'
+SELECT * FROM users WHERE city LIKE '___chester';
+-- Matches: Manchester, Winchester
+-- Doesn't match: Rochester (only 2 chars before 'chester')</code></pre>
+<p><strong>Using [charlist]:</strong></p>
+<pre><code class="language-sql">-- Names starting with J, H, or M
+SELECT * FROM users WHERE first_name LIKE '[jhm]%';
+-- Matches: John, Henry, Mary
+
+-- Names starting with A through L
+SELECT * FROM users WHERE first_name LIKE '[a-l]%';
+-- Matches: Alice, Bob, Carol
+-- Doesn't match: Mary, Nancy, Zara
+
+-- Names NOT ending with n through s
+SELECT * FROM users WHERE first_name LIKE '%[!n-s]';
+-- Matches: Robert, Alice
+-- Doesn't match: John, Carlos, James</code></pre>
+
+<h2 id="keys">Keys</h2>
+<p>Keys establish relationships between tables and ensure data integrity.</p>
+<h3 id="key-relationships">Key Relationships</h3>
+<figure><div class="cap">Keys and relationships<button data-expand data-i="expand">Expand</button></div><img src="fig8.svg" alt="Keys and relationships"><details><summary data-i="source">Source</summary><pre><code>erDiagram
+    CUSTOMERS ||--o{ ORDERS : &quot;has many&quot;
+    ORDERS ||--|{ ORDER_ITEMS : contains
+    PRODUCTS ||--o{ ORDER_ITEMS : &quot;ordered as&quot;
+    
+    CUSTOMERS {
+        int customer_id PK &quot;Primary Key&quot;
+        string name
+        string email
+    }
+    
+    ORDERS {
+        int order_id PK &quot;Primary Key&quot;
+        int customer_id FK &quot;Foreign Key&quot;
+        date order_date
+    }
+    
+    ORDER_ITEMS {
+        int item_id PK &quot;Primary Key&quot;
+        int order_id FK &quot;Foreign Key&quot;
+        int product_id FK &quot;Foreign Key&quot;
+    }
+    
+    PRODUCTS {
+        int product_id PK &quot;Primary Key&quot;
+        string name
+        float price
+    }</code></pre></details></figure>
+<h3 id="primary-key">Primary Key</h3>
+<p>A primary key uniquely identifies each record in a table. Each table can have only ONE primary key.</p>
+<p><strong>Creating a primary key during table creation:</strong></p>
+<pre><code class="language-sql">CREATE TABLE users (
+  id INT NOT NULL AUTO_INCREMENT,
+  first_name VARCHAR(255),
+  last_name VARCHAR(255) NOT NULL,
+  address VARCHAR(255),
+  email VARCHAR(255),
+  PRIMARY KEY (id)
+);</code></pre>
+<p><strong>Adding primary key to existing table:</strong></p>
+<pre><code class="language-sql">ALTER TABLE users ADD PRIMARY KEY (first_name);</code></pre>
+<p><strong>Composite primary key (multiple columns):</strong></p>
+<pre><code class="language-sql">ALTER TABLE users ADD CONSTRAINT user PRIMARY KEY (id, surname);</code></pre>
+<h3 id="foreign-key">Foreign Key</h3>
+<p>A foreign key links two tables together, creating a parent-child relationship.</p>
+<p><strong>Creating foreign keys during table creation:</strong></p>
+<pre><code class="language-sql">CREATE TABLE orders (
+  id INT NOT NULL,
+  user_id INT,
+  product_id INT,
+  PRIMARY KEY (id),
+  FOREIGN KEY (user_id) REFERENCES users(id),
+  FOREIGN KEY (product_id) REFERENCES products(id)
+);</code></pre>
+<p><strong>Adding foreign key to existing table:</strong></p>
+<pre><code class="language-sql">ALTER TABLE orders ADD FOREIGN KEY (user_id) REFERENCES users(id);</code></pre>
+
+<h2 id="indexes">Indexes</h2>
+<p>Indexes speed up data retrieval for frequently searched columns. However, they slow down data insertion and updates because the index must be updated too.</p>
+<h3 id="index-types">Index Types</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Index Type</th>
+<th>Description</th>
+<th>When to Use</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Regular Index</strong></td>
+<td>Speeds up searches, allows duplicates</td>
+<td>Frequently searched columns</td>
+</tr>
+<tr class="even">
+<td><strong>Unique Index</strong></td>
+<td>Speeds up searches, prevents duplicates</td>
+<td>Email, username columns</td>
+</tr>
+<tr class="odd">
+<td><strong>Composite Index</strong></td>
+<td>Index on multiple columns</td>
+<td>Columns often queried together</td>
+</tr>
+<tr class="even">
+<td><strong>Primary Key Index</strong></td>
+<td>Automatically created for primary keys</td>
+<td>Always exists on PK column</td>
+</tr>
+</tbody>
+</table>
+<h3 id="creating-indexes">Creating Indexes</h3>
+<p><strong>Standard Index (allows duplicates):</strong></p>
+<pre><code class="language-sql">CREATE INDEX idx_lastname ON users (last_name);
+
+-- Composite index
+CREATE INDEX idx_name ON users (first_name, surname);</code></pre>
+<p><strong>Unique Index (prevents duplicates):</strong></p>
+<pre><code class="language-sql">CREATE UNIQUE INDEX idx_email ON users (email);</code></pre>
+<h3 id="dropping-indexes">Dropping Indexes</h3>
+<pre><code class="language-sql">ALTER TABLE users DROP INDEX idx_lastname;</code></pre>
+
+<h2 id="joins">Joins</h2>
+<p>JOIN clauses combine data from multiple tables based on related columns.</p>
+<h3 id="join-types-visualization">Join Types Visualization</h3>
+<figure><div class="cap">Join types<button data-expand data-i="expand">Expand</button></div><img src="fig9.svg" alt="Join types"><details><summary data-i="source">Source</summary><pre><code>graph TB
+    subgraph &quot;INNER JOIN&quot;
+        A1[Table A] --- C1[Matched Records] --- B1[Table B]
+    end
+    
+    subgraph &quot;LEFT JOIN&quot;
+        A2[All of Table A] --- C2[Matched from B&lt;br/&gt;+ NULL for unmatched]
+    end
+    
+    subgraph &quot;RIGHT JOIN&quot;
+        B3[All of Table B] --- C3[Matched from A&lt;br/&gt;+ NULL for unmatched]
+    end
+    
+    subgraph &quot;FULL OUTER JOIN&quot;
+        A4[All of Table A] --- C4[All Records&lt;br/&gt;NULL where no match]
+        B4[All of Table B] --- C4
+    end</code></pre></details></figure>
+<h3 id="join-types">Join Types</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Join Type</th>
+<th>Returns</th>
+<th>Visual</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>INNER JOIN</strong></td>
+<td>Only matching records from both tables</td>
+<td>Intersection of two sets</td>
+</tr>
+<tr class="even">
+<td><strong>LEFT JOIN</strong></td>
+<td>All records from left table + matching from right</td>
+<td>Complete left circle</td>
+</tr>
+<tr class="odd">
+<td><strong>RIGHT JOIN</strong></td>
+<td>All records from right table + matching from left</td>
+<td>Complete right circle</td>
+</tr>
+<tr class="even">
+<td><strong>FULL OUTER JOIN</strong></td>
+<td>All records from both tables</td>
+<td>Both complete circles</td>
+</tr>
+<tr class="odd">
+<td><strong>CROSS JOIN</strong></td>
+<td>Every combination of rows</td>
+<td>Cartesian product</td>
+</tr>
+</tbody>
+</table>
+<h3 id="practical-join-example">Practical Join Example</h3>
+<p>Consider three tables: <code>orders</code>, <code>users</code>, and <code>products</code>.</p>
+<p><strong>Query joining three tables:</strong></p>
+<pre><code class="language-sql">SELECT 
+  orders.id,
+  users.first_name, 
+  users.surname, 
+  products.name AS 'product name'
+FROM orders
+INNER JOIN users ON orders.user_id = users.id
+INNER JOIN products ON orders.product_id = products.id;</code></pre>
+<p><strong>Result set:</strong> | id | first_name | surname | product name | |----|------------|---------|--------------| | 1 | John | Doe | Laptop | | 2 | Jane | Smith | Mouse | | 3 | Bob | Wilson | Keyboard |</p>
+<h3 id="additional-join-examples">Additional Join Examples</h3>
+<p><strong>LEFT JOIN - All users with their orders (if any):</strong></p>
+<pre><code class="language-sql">SELECT users.name, orders.id AS order_id
+FROM users
+LEFT JOIN orders ON users.id = orders.user_id;</code></pre>
+<p>Returns all users, showing NULL for order_id if they haven't ordered.</p>
+<p><strong>Self Join - Employees and their managers:</strong></p>
+<pre><code class="language-sql">SELECT 
+  e.name AS employee,
+  m.name AS manager
+FROM employees e
+LEFT JOIN employees m ON e.manager_id = m.id;</code></pre>
+
+<h2 id="views">Views</h2>
+<p>A view is a saved SQL query stored under a label in the database. It acts as a virtual table that you can query later without re-running the original query.</p>
+<h3 id="how-views-work">How Views Work</h3>
+<figure><div class="cap">Creating a view<button data-expand data-i="expand">Expand</button></div><img src="fig10.svg" alt="Creating a view"><details><summary data-i="source">Source</summary><pre><code>flowchart LR
+    A[Complex SQL Query] --&gt;|CREATE VIEW| B[Stored View]
+    B --&gt;|SELECT FROM| C[Results Set]
+    D[Underlying Tables] -.-&gt;|Data Source| B
+    E[Users/Apps] --&gt;|Query| B</code></pre></details></figure>
+<h3 id="creating-views">Creating Views</h3>
+<pre><code class="language-sql">CREATE VIEW priority_users AS
+SELECT * FROM users
+WHERE country = 'United Kingdom';</code></pre>
+<p><strong>Using the view:</strong></p>
+<pre><code class="language-sql">SELECT * FROM [priority_users];</code></pre>
+<h3 id="modifying-views">Modifying Views</h3>
+<p><strong>Update an existing view:</strong></p>
+<pre><code class="language-sql">CREATE OR REPLACE VIEW [priority_users] AS
+SELECT * FROM users
+WHERE country = 'United Kingdom' 
+   OR country = 'USA';</code></pre>
+<h3 id="deleting-views">Deleting Views</h3>
+<pre><code class="language-sql">DROP VIEW priority_users;</code></pre>
+<h3 id="view-benefits">View Benefits</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Benefit</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Performance</strong></td>
+<td>Store expensive queries once, reuse results</td>
+</tr>
+<tr class="even">
+<td><strong>Security</strong></td>
+<td>Expose only specific columns to users</td>
+</tr>
+<tr class="odd">
+<td><strong>Simplicity</strong></td>
+<td>Simplify complex queries for end users</td>
+</tr>
+<tr class="even">
+<td><strong>Consistency</strong></td>
+<td>Ensure consistent query logic across applications</td>
+</tr>
+</tbody>
+</table>
+
+<h2 id="quick-reference-cards">Quick Reference Cards</h2>
+<h3 id="essential-select-query-structure">Essential SELECT Query Structure</h3>
+<pre><code class="language-sql">SELECT [DISTINCT] column1, column2, ...
+FROM table_name
+[JOIN other_table ON condition]
+[WHERE condition]
+[GROUP BY column]
+[HAVING group_condition]
+[ORDER BY column [ASC|DESC]]
+[LIMIT count];</code></pre>
+<h3 id="crud-operations-summary">CRUD Operations Summary</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Operation</th>
+<th>Command</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Create</strong></td>
+<td>INSERT INTO</td>
+<td><code>INSERT INTO users VALUES (...);</code></td>
+</tr>
+<tr class="even">
+<td><strong>Read</strong></td>
+<td>SELECT</td>
+<td><code>SELECT * FROM users;</code></td>
+</tr>
+<tr class="odd">
+<td><strong>Update</strong></td>
+<td>UPDATE</td>
+<td><code>UPDATE users SET name='X' WHERE id=1;</code></td>
+</tr>
+<tr class="even">
+<td><strong>Delete</strong></td>
+<td>DELETE</td>
+<td><code>DELETE FROM users WHERE id=1;</code></td>
+</tr>
+</tbody>
+</table>
+
+<p><em>This cheat sheet serves as a comprehensive reference for SQL development. Bookmark it for quick access during your database work.</em></p>
+<!-- POST BODY END -->
+</div>
+<nav class="more-guides" aria-label="Related guides"><strong>More in Databases</strong><div><a href="../mysql/">MySQL ↗</a><a href="../sqlite/">SQLite ↗</a><a href="../mongodb/">MongoDB ↗</a><a href="../../#cat-2">View all 13</a></div></nav><div class="neighbors" role="navigation" aria-label="Adjacent cheat sheets"><a rel="prev" href="../query-design/"><small>← Previous</small><strong>Secure Query Design</strong><span>Databases</span></a><a rel="next" href="../mssql/"><small>Next →</small><strong>SQL Server</strong><span>Databases</span></a></div><a class="back" href="../../#library">← All cheat sheets</a></div>
+<aside id="outline"><b data-i="onThisPage">On this page</b><a href="#command-guide">SQL commands</a><a href="#working-examples">Query examples</a><a href="#what-is-sql">What is SQL?</a><a href="#sql-vs-mysql">SQL vs MySQL</a><a href="#installing-mysql">Installing MySQL</a><a href="#using-mysql">Using MySQL</a><a href="#sql-keywords-reference">SQL Keywords Reference</a><a href="#comments">Comments</a><a href="#mysql-data-types">MySQL Data Types</a><a href="#operators">Operators</a><a href="#functions">Functions</a><a href="#wildcard-characters">Wildcard Characters</a><a href="#keys">Keys</a><a href="#indexes">Indexes</a><a href="#joins">Joins</a><a href="#views">Views</a><a href="#quick-reference-cards">Quick Reference Cards</a></aside></div>
+<div class="floats"><button class="settings" aria-label="Reading settings" title="Settings"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 7h5m4 0h11M2 17h11m4 0h5"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg></button><a href="#top" aria-label="Back to top">↑</a></div>
+<dialog id="prefs"><div class="cap"><strong data-i="settings">Settings</strong><button data-close aria-label="Close">✕</button></div><div id="options"></div></dialog>
+<dialog id="zoom"><button data-close aria-label="Close">✕</button><img alt="Expanded diagram"></dialog>
+</main>
+<footer><div class="wrap"><div class="columns"><div><a class="brand" href="../../"><img src="../../assets/mark.svg" width="36" height="36" alt="">CheatNotes</a><p>Open-source references for programming, databases, and security.</p><a href="mailto:awjunaid@proton.me">awjunaid@proton.me</a></div><div><h2>Explore</h2><a href="../../#library">Cheat sheets</a><a href="../../#bookmarks">Bookmarks</a><a href="../../about/">About us</a></div><div><h2>Community</h2><a href="../../contribution/">Contribute</a><a href="../../contact/">Contact</a><a href="https://github.com/cheatnotes/cheatnotes">GitHub ↗</a></div><div><h2>Policies</h2><a href="../../privacy-policy/">Privacy policy</a><a href="../../terms-and-conditions/">Terms and conditions</a><a href="https://github.com/cheatnotes/cheatnotes/blob/main/SECURITY.md">Security policy ↗</a></div></div><div class="bottom"><span>© <span id="year">2026</span> Cheat Notes For Dummies</span><div><button id="sharelink">Copy page link</button><a href="#top">Back to top ↑</a></div></div></div></footer><div role="status" id="toast"></div><script defer src="../../assets/common.js"></script>
+<script src="../../assets/vendor/purify.js"></script>
+<script src="../../assets/vendor/marked.js"></script>
+<script src="../../assets/markdown.js"></script>
+<script src="../../assets/reader.js"></script><script>if(location.protocol==='file:')for(const a of document.links){const h=a.getAttribute('href');if(h && /^\.\.?\/[^#]*\/(?:#.*)?$|^\.\.?\/?(?:#.*)?$/.test(h))a.href=h.replace(/\/(?=#|$)/,'/index.html')}</script><script src="../../assets/header.js"></script><script src="../../assets/commands.js"></script><a class="support-fallback" href="https://www.buymeacoffee.com/awjunaid" target="_blank" rel="noopener noreferrer">Buy me a coffee ↗</a>
+<script defer data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="awjunaid" data-description="Support me on Buy me a coffee!" data-message="Support my work and help me create more free cybersecurity, programming, and technical resources." data-color="#FF5F5F" data-position="Right" data-x_margin="18" data-y_margin="18"></script></body></html>

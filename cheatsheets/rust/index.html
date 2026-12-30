@@ -1,0 +1,1436 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="tR05lOekMlvyW2aQhkb6RSHb5uMJy-KS9ENMnnBA7nk" />
+<meta name="msvalidate.01" content="C478675322B3A175B29EBD6032D910E5" />
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TB678975"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rust Cheat Sheet | CheatNotes</title>
+<meta name="description" content="Rust cheat sheet. Ownership, borrowing, lifetimes, enums, and pattern matching. Browse the guide or download the PDF.">
+<link rel="canonical" href="https://cheatnotes.github.io/cheatsheets/rust/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="theme-color" content="#f2fcf6">
+<meta name="application-name" content="CheatNotes">
+<meta name="author" content="CheatNotes">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="CheatNotes">
+<meta property="og:url" content="https://cheatnotes.github.io/cheatsheets/rust/">
+<meta property="og:title" content="Rust Cheat Sheet | CheatNotes">
+<meta property="og:description" content="Rust cheat sheet. Ownership, borrowing, lifetimes, enums, and pattern matching. Browse the guide or download the PDF.">
+<meta property="og:image" content="https://cheatnotes.github.io/social-images/rust.png">
+<meta property="og:image:secure_url" content="https://cheatnotes.github.io/social-images/rust.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Rust Cheat Sheet by CheatNotes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Rust Cheat Sheet | CheatNotes">
+<meta name="twitter:description" content="Rust cheat sheet. Ownership, borrowing, lifetimes, enums, and pattern matching. Browse the guide or download the PDF.">
+<meta name="twitter:image" content="https://cheatnotes.github.io/social-images/rust-twitter.png">
+<meta name="twitter:image:alt" content="Rust Cheat Sheet by CheatNotes">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Rust Cheat Sheet", "description": "Rust cheat sheet. Ownership, borrowing, lifetimes, enums, and pattern matching. Browse the guide or download the PDF.", "url": "https://cheatnotes.github.io/cheatsheets/rust/", "mainEntityOfPage": "https://cheatnotes.github.io/cheatsheets/rust/", "author": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/"}, "image": "https://cheatnotes.github.io/social-images/rust.png", "inLanguage": "en", "keywords": ["Rust Cheat Sheet", "Programming", "Rust examples", "Basic Syntax", "Variables and Mutability", "Data Types", "Functions", "Control Flow"], "articleSection": "Programming", "publisher": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/", "logo": "https://cheatnotes.github.io/assets/apple-touch-icon.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CheatNotes", "item": "https://cheatnotes.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Programming", "item": "https://cheatnotes.github.io/#cat-1"}, {"@type": "ListItem", "position": 3, "name": "Rust Cheat Sheet", "item": "https://cheatnotes.github.io/cheatsheets/rust/"}]}]}</script>
+<link rel="stylesheet" href="../../assets/site.css"><meta name="keywords" content="Rust Cheat Sheet, Programming, Rust examples, Basic Syntax, Variables and Mutability, Data Types, Functions, Control Flow"><link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/markdown.css">
+<link rel="stylesheet" href="../../assets/header.css">
+<link rel="stylesheet" href="../../assets/commands.css"></head>
+<body id="top">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TB678975" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<header class="mast"><div class="wrap">
+<a class="brand" href="../../" aria-label="CheatNotes home"><img src="../../assets/mark.svg" width="36" height="36" alt=""><span>Cheat<b>Notes</b></span></a>
+<nav aria-label="Main" id="main-nav"><a id="browse" aria-current="true" href="../../#library"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m16 6 4 14" />
+  <path d="M12 6v14" />
+  <path d="M8 8v12" />
+  <path d="M4 4v16" />
+</svg>Cheat sheets</a><a id="saved" href="../../#bookmarks"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+</svg>Bookmarks<span id="count"></span></a><a  href="../../contribution/">Contribute</a><a id="about" href="../../about/">About</a><a class="reach" href="../../contact/">Contact</a></nav>
+<div class="head-tools"><a class="head-find" aria-label="Search cheat sheets" title="Search cheat sheets" href="../../#find-"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" />
+</svg></a>
+<a class="github" href="https://github.com/cheatnotes/cheatnotes.github.io" target="_blank" rel="noopener" aria-label="GitHub repository"><img src="../../assets/github.svg" width="19" height="19" alt=""><span>GitHub</span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg></a>
+<button class="menu-btn" aria-controls="main-nav" aria-expanded="false" aria-label="Open navigation"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <line x1="4" x2="20" y1="12" y2="12" />
+  <line x1="4" x2="20" y1="6" y2="6" />
+  <line x1="4" x2="20" y1="18" y2="18" />
+</svg></button></div>
+</div></header>
+<main id="reader" data-slug="rust">
+<div id="progressline"></div>
+<div class="strip"><div class="crumbs"><a href="../../">Home</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><a href="../../#cat-1">Programming</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><strong>Rust</strong></div>
+<div class="controls"><button id="sides" data-i="docsBtn">Docs</button><button id="tocToggle" data-i="onThisPage">On this page</button><button id="theme">Light</button><button class="settings" data-i="settings">Settings</button></div></div>
+<div class="columns3">
+<aside id="libraryside" aria-label="Cheat sheet navigation"><div class="libhead"><div class="tabbar"><button id="libtab" aria-pressed="true">Library · 182</button><button id="topictab" aria-pressed="false">Topics</button></div><label class="libsearch"><i class="glyph search-icon"></i><input type="search" id="filtertopic" autocomplete="off" aria-label="Search cheat sheets" placeholder="Search sheets…"></label></div><div id="directory"><details data-category="Programming" open><summary>Programming<span>27</span></summary><a href="../assembly-language/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../c/"><img src="../../assets/c.svg" width="17" height="17" alt="">C</a><a href="../csharp/"><img src="../../assets/csharp.svg" width="17" height="17" alt="">C#</a><a href="../cpp/"><img src="../../assets/cplusplus.svg" width="17" height="17" alt="">C++</a><a href="../dart/"><img src="../../assets/dart.svg" width="17" height="17" alt="">Dart</a><a href="../erlang/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Erlang</a><a href="../fortran/"><img src="../../assets/icons/sigma.svg" width="17" height="17" alt="">Fortran</a><a href="../go/"><img src="../../assets/go.svg" width="17" height="17" alt="">Go</a><a href="../java/"><img src="../../assets/java.svg" width="17" height="17" alt="">Java</a><a href="../javascript/"><img src="../../assets/javascript.svg" width="17" height="17" alt="">JavaScript</a><a href="../json/"><img src="../../assets/icons/braces.svg" width="17" height="17" alt="">JSON</a><a href="../julia/"><img src="../../assets/icons/orbit.svg" width="17" height="17" alt="">Julia</a><a href="../kotlin/"><img src="../../assets/kotlin.svg" width="17" height="17" alt="">Kotlin</a><a href="../mastering-python/"><img src="../../assets/icons/book-marked.svg" width="17" height="17" alt="">Mastering Python</a><a href="../matlab/"><img src="../../assets/icons/chart-spline.svg" width="17" height="17" alt="">MATLAB</a><a href="../perl/"><img src="../../assets/perl.svg" width="17" height="17" alt="">Perl</a><a href="../php/"><img src="../../assets/php.svg" width="17" height="17" alt="">PHP</a><a href="../powershell-reference/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">PowerShell Essentials</a><a href="../python/"><img src="../../assets/python.svg" width="17" height="17" alt="">Python</a><a href="../r/"><img src="../../assets/icons/chart-scatter.svg" width="17" height="17" alt="">R</a><a href="../ruby/"><img src="../../assets/ruby.svg" width="17" height="17" alt="">Ruby</a><a href="../rust/" aria-current="page" class="current"><img src="../../assets/rust.svg" width="17" height="17" alt="">Rust</a><a href="../secure-scripting/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">Secure Scripting</a><a href="../swift/"><img src="../../assets/swift.svg" width="17" height="17" alt="">Swift</a><a href="../typescript/"><img src="../../assets/typescript.svg" width="17" height="17" alt="">TypeScript</a><a href="../webassembly/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">WebAssembly</a><a href="../windows-batch/"><img src="../../assets/icons/file-code.svg" width="17" height="17" alt="">Windows Batch</a></details><details data-category="Databases"><summary>Databases<span>13</span></summary><a href="../database-controls/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Hardening</a><a href="../elasticsearch/"><img src="../../assets/elasticsearch.svg" width="17" height="17" alt="">Elasticsearch</a><a href="../mariadb/"><img src="../../assets/mariadb.svg" width="17" height="17" alt="">MariaDB</a><a href="../mongodb/"><img src="../../assets/mongodb.svg" width="17" height="17" alt="">MongoDB</a><a href="../mysql/"><img src="../../assets/mysql.svg" width="17" height="17" alt="">MySQL</a><a href="../nosql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">NoSQL</a><a href="../oracledb/"><img src="../../assets/oracle.svg" width="17" height="17" alt="">Oracle Database</a><a href="../postgresql/"><img src="../../assets/postgresql.svg" width="17" height="17" alt="">PostgreSQL</a><a href="../redis/"><img src="../../assets/redis.svg" width="17" height="17" alt="">Redis</a><a href="../query-design/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">Secure Query Design</a><a href="../sql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">SQL</a><a href="../mssql/"><img src="../../assets/microsoftsqlserver.svg" width="17" height="17" alt="">SQL Server</a><a href="../sqlite/"><img src="../../assets/sqlite.svg" width="17" height="17" alt="">SQLite</a></details><details data-category="Security"><summary>Security<span>25</span></summary><a href="../access-models/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Access Control Models</a><a href="../cryptography/"><img src="../../assets/icons/lock-keyhole.svg" width="17" height="17" alt="">Applied Cryptography</a><a href="../assessment-scope/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Assessment Scope</a><a href="../defensive-tools/"><img src="../../assets/icons/shield-plus.svg" width="17" height="17" alt="">Defensive Security Tools</a><a href="../dependency-audits/"><img src="../../assets/icons/package-check.svg" width="17" height="17" alt="">Dependency Audits</a><a href="../forensic-response/"><img src="../../assets/icons/fingerprint.svg" width="17" height="17" alt="">Forensic Response</a><a href="../framework-controls/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">Framework Security</a><a href="../hardware-controls/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Hardware Protection</a><a href="../js-sql-injection/"><img src="../../assets/icons/file-lock-2.svg" width="17" height="17" alt="">JavaScript SQL Safety</a><a href="../layer-2-security/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Layer 2 Security</a><a href="../layered-controls/"><img src="../../assets/icons/shield.svg" width="17" height="17" alt="">Layered Defenses</a><a href="../osint-ethics/"><img src="../../assets/icons/scale.svg" width="17" height="17" alt="">OSINT Ethics</a><a href="../owasp-checklist/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">OWASP Review Checklist</a><a href="../owasp-concepts/"><img src="../../assets/icons/book-open.svg" width="17" height="17" alt="">OWASP Risk Concepts</a><a href="../owasp-top-10/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">OWASP Top 10</a><a href="../privilege-review/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Privilege Review</a><a href="../responsible-reporting/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Responsible Disclosure</a><a href="../tool-governance/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Security Tool Controls</a><a href="../session-security/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Session Security</a><a href="../startup-audit/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">Startup Auditing</a><a href="../stored-sqli/"><img src="../../assets/icons/database-backup.svg" width="17" height="17" alt="">Stored SQL Injection Prevention</a><a href="../union-sql-injection-attack/"><img src="../../assets/icons/combine.svg" width="17" height="17" alt="">UNION SQL Injection Prevention</a><a href="../web-ctf/"><img src="../../assets/icons/flag.svg" width="17" height="17" alt="">Web CTF Defense</a><a href="../web-assessment/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Web Security Reviews</a><a href="../browser-security/"><img src="../../assets/icons/panels-top-left.svg" width="17" height="17" alt="">XSS Prevention</a></details><details data-category="Computer Science"><summary>Computer Science<span>11</span></summary><a href="../algorithms/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Algorithms &amp; Data Structures</a><a href="../assembly/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../binary-foundations/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Binary Foundations</a><a href="../computer-circuits/"><img src="../../assets/icons/circuit-board.svg" width="17" height="17" alt="">Computer Circuits</a><a href="../hardware/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Hardware</a><a href="../computer-organization/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Organization</a><a href="../computer-vision/"><img src="../../assets/icons/scan-eye.svg" width="17" height="17" alt="">Computer Vision</a><a href="../deep-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Deep Learning</a><a href="../large-language-models/"><img src="../../assets/icons/messages-square.svg" width="17" height="17" alt="">Large Language Models</a><a href="../local-mac/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Local MAC Addresses</a><a href="../machine-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Machine Learning</a></details><details data-category="Infrastructure"><summary>Infrastructure<span>13</span></summary><a href="../cisco-ios/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">Cisco IOS</a><a href="../cloud-systems/"><img src="../../assets/icons/cloud.svg" width="17" height="17" alt="">Cloud Systems</a><a href="../networking/"><img src="../../assets/icons/globe.svg" width="17" height="17" alt="">Computer Networking</a><a href="../container-controls/"><img src="../../assets/icons/container.svg" width="17" height="17" alt="">Container Security</a><a href="../devops/"><img src="../../assets/icons/infinity.svg" width="17" height="17" alt="">DevOps Engineering</a><a href="../industrial-security/"><img src="../../assets/icons/factory.svg" width="17" height="17" alt="">Industrial Security</a><a href="../ip-headers/"><img src="../../assets/icons/layers.svg" width="17" height="17" alt="">IP Packet Headers</a><a href="../network-boundaries/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Network Boundaries</a><a href="../service-ports/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Network Service Ports</a><a href="../tcp-ip/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">TCP/IP</a><a href="../tcpdump/"><img src="../../assets/icons/cable.svg" width="17" height="17" alt="">tcpdump</a><a href="../windows-cmd/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Windows CMD</a><a href="../wireshark/"><img src="../../assets/icons/activity.svg" width="17" height="17" alt="">Wireshark Filters</a></details><details data-category="Further Reading"><summary>Further Reading<span>8</span></summary><a href="../arp-defense/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">ARP Defense</a><a href="../database-systems/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Systems</a><a href="../kali-administration/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Kali Linux Administration</a><a href="../quantum-foundations/"><img src="../../assets/icons/atom.svg" width="17" height="17" alt="">Quantum Mechanics</a><a href="../search-operators/"><img src="../../assets/icons/search.svg" width="17" height="17" alt="">Search Operators</a><a href="../security-reporting/"><img src="../../assets/icons/file-check-2.svg" width="17" height="17" alt="">Security Assessment Reporting</a><a href="../social-engineering-defense/"><img src="../../assets/icons/users-round.svg" width="17" height="17" alt="">Social Engineering Defense</a><a href="../human-brain/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">The Human Brain</a></details><details data-category="Frameworks"><summary>Frameworks<span>20</span></summary><a href="../angular/"><img src="../../assets/icons/fw-angular.svg" width="17" height="17" alt="">Angular</a><a href="../aspnet-core/"><img src="../../assets/icons/fw-aspnet-core.svg" width="17" height="17" alt="">ASP.NET Core</a><a href="../astro/"><img src="../../assets/icons/fw-astro.svg" width="17" height="17" alt="">Astro</a><a href="../django/"><img src="../../assets/icons/fw-django.svg" width="17" height="17" alt="">Django</a><a href="../express/"><img src="../../assets/icons/fw-express.svg" width="17" height="17" alt="">Express.js</a><a href="../fastapi/"><img src="../../assets/icons/fw-fastapi.svg" width="17" height="17" alt="">FastAPI</a><a href="../fastify/"><img src="../../assets/icons/fw-fastify.svg" width="17" height="17" alt="">Fastify</a><a href="../flask/"><img src="../../assets/icons/fw-flask.svg" width="17" height="17" alt="">Flask</a><a href="../flutter/"><img src="../../assets/icons/fw-flutter.svg" width="17" height="17" alt="">Flutter</a><a href="../laravel/"><img src="../../assets/icons/fw-laravel.svg" width="17" height="17" alt="">Laravel</a><a href="../nestjs/"><img src="../../assets/icons/fw-nestjs.svg" width="17" height="17" alt="">NestJS</a><a href="../nextjs/"><img src="../../assets/icons/fw-nextjs.svg" width="17" height="17" alt="">Next.js</a><a href="../nuxt/"><img src="../../assets/icons/fw-nuxt.svg" width="17" height="17" alt="">Nuxt</a><a href="../react/"><img src="../../assets/icons/fw-react.svg" width="17" height="17" alt="">React</a><a href="../rails/"><img src="../../assets/icons/fw-rails.svg" width="17" height="17" alt="">Ruby on Rails</a><a href="../solidjs/"><img src="../../assets/icons/fw-solidjs.svg" width="17" height="17" alt="">SolidJS</a><a href="../spring-boot/"><img src="../../assets/icons/fw-spring-boot.svg" width="17" height="17" alt="">Spring Boot</a><a href="../svelte/"><img src="../../assets/icons/fw-svelte.svg" width="17" height="17" alt="">Svelte</a><a href="../sveltekit/"><img src="../../assets/icons/fw-sveltekit.svg" width="17" height="17" alt="">SvelteKit</a><a href="../vue/"><img src="../../assets/icons/fw-vue.svg" width="17" height="17" alt="">Vue.js</a></details><details data-category="DevOps Tools"><summary>DevOps Tools<span>20</span></summary><a href="../ansible/"><img src="../../assets/icons/ops-ansible.svg" width="17" height="17" alt="">Ansible</a><a href="../argo-cd/"><img src="../../assets/icons/ops-argo-cd.svg" width="17" height="17" alt="">Argo CD</a><a href="../caddy/"><img src="../../assets/icons/ops-caddy.svg" width="17" height="17" alt="">Caddy</a><a href="../circleci/"><img src="../../assets/icons/ops-circleci.svg" width="17" height="17" alt="">CircleCI</a><a href="../docker/"><img src="../../assets/icons/ops-docker.svg" width="17" height="17" alt="">Docker</a><a href="../git/"><img src="../../assets/icons/ops-git.svg" width="17" height="17" alt="">Git</a><a href="../github-actions/"><img src="../../assets/icons/ops-github-actions.svg" width="17" height="17" alt="">GitHub Actions</a><a href="../gitlab-ci/"><img src="../../assets/icons/ops-gitlab-ci.svg" width="17" height="17" alt="">GitLab CI/CD</a><a href="../grafana/"><img src="../../assets/icons/ops-grafana.svg" width="17" height="17" alt="">Grafana</a><a href="../helm/"><img src="../../assets/icons/ops-helm.svg" width="17" height="17" alt="">Helm</a><a href="../jenkins/"><img src="../../assets/icons/ops-jenkins.svg" width="17" height="17" alt="">Jenkins</a><a href="../kubernetes/"><img src="../../assets/icons/ops-kubernetes.svg" width="17" height="17" alt="">Kubernetes</a><a href="../nginx/"><img src="../../assets/icons/ops-nginx.svg" width="17" height="17" alt="">NGINX</a><a href="../opentelemetry/"><img src="../../assets/icons/ops-opentelemetry.svg" width="17" height="17" alt="">OpenTelemetry</a><a href="../opentofu/"><img src="../../assets/icons/ops-opentofu.svg" width="17" height="17" alt="">OpenTofu</a><a href="../podman/"><img src="../../assets/icons/ops-podman.svg" width="17" height="17" alt="">Podman</a><a href="../prometheus/"><img src="../../assets/icons/ops-prometheus.svg" width="17" height="17" alt="">Prometheus</a><a href="../pulumi/"><img src="../../assets/icons/ops-pulumi.svg" width="17" height="17" alt="">Pulumi</a><a href="../terraform/"><img src="../../assets/icons/ops-terraform.svg" width="17" height="17" alt="">Terraform</a><a href="../traefik/"><img src="../../assets/icons/ops-traefik.svg" width="17" height="17" alt="">Traefik</a></details><details data-category="Cloud"><summary>Cloud<span>20</span></summary><a href="../linode/"><img src="../../assets/icons/cl-linode.svg" width="17" height="17" alt="">Akamai Linode</a><a href="../alibaba-cloud/"><img src="../../assets/icons/cl-alibaba-cloud.svg" width="17" height="17" alt="">Alibaba Cloud</a><a href="../aws/"><img src="../../assets/icons/cl-aws.svg" width="17" height="17" alt="">AWS</a><a href="../backblaze/"><img src="../../assets/icons/cl-backblaze.svg" width="17" height="17" alt="">Backblaze B2</a><a href="../cloudflare/"><img src="../../assets/icons/cl-cloudflare.svg" width="17" height="17" alt="">Cloudflare Workers</a><a href="../digitalocean/"><img src="../../assets/icons/cl-digitalocean.svg" width="17" height="17" alt="">DigitalOcean</a><a href="../firebase/"><img src="../../assets/icons/cl-firebase.svg" width="17" height="17" alt="">Firebase Hosting</a><a href="../google-cloud/"><img src="../../assets/icons/cl-google-cloud.svg" width="17" height="17" alt="">Google Cloud</a><a href="../hetzner/"><img src="../../assets/icons/cl-hetzner.svg" width="17" height="17" alt="">Hetzner Cloud</a><a href="../ibm-cloud/"><img src="../../assets/icons/cl-ibm-cloud.svg" width="17" height="17" alt="">IBM Cloud</a><a href="../azure/"><img src="../../assets/icons/cl-azure.svg" width="17" height="17" alt="">Microsoft Azure</a><a href="../netlify/"><img src="../../assets/icons/cl-netlify.svg" width="17" height="17" alt="">Netlify</a><a href="../openstack/"><img src="../../assets/icons/cl-openstack.svg" width="17" height="17" alt="">OpenStack</a><a href="../oracle-cloud/"><img src="../../assets/icons/cl-oracle-cloud.svg" width="17" height="17" alt="">Oracle Cloud Infrastructure</a><a href="../railway/"><img src="../../assets/icons/cl-railway.svg" width="17" height="17" alt="">Railway</a><a href="../render/"><img src="../../assets/icons/cl-render.svg" width="17" height="17" alt="">Render</a><a href="../snowflake/"><img src="../../assets/icons/cl-snowflake.svg" width="17" height="17" alt="">Snowflake</a><a href="../supabase/"><img src="../../assets/icons/cl-supabase.svg" width="17" height="17" alt="">Supabase</a><a href="../vercel/"><img src="../../assets/icons/cl-vercel.svg" width="17" height="17" alt="">Vercel</a><a href="../vultr/"><img src="../../assets/icons/cl-vultr.svg" width="17" height="17" alt="">Vultr</a></details><details data-category="AI Development"><summary>AI Development<span>25</span></summary><a href="../ai-agents/"><img src="../../assets/icons/cl-ai-agents.svg" width="17" height="17" alt="">AI Agents</a><a href="../ai-coding/"><img src="../../assets/icons/cl-ai-coding.svg" width="17" height="17" alt="">AI-Assisted Coding</a><a href="../claude/"><img src="../../assets/icons/ai-claude.svg" width="17" height="17" alt="">Claude API</a><a href="../claude-code/"><img src="../../assets/icons/ai-claude-code.svg" width="17" height="17" alt="">Claude Code</a><a href="../cursor/"><img src="../../assets/icons/ai-cursor.svg" width="17" height="17" alt="">Cursor</a><a href="../gemini/"><img src="../../assets/icons/ai-gemini.svg" width="17" height="17" alt="">Google Gemini API</a><a href="../gradio/"><img src="../../assets/icons/ai-gradio.svg" width="17" height="17" alt="">Gradio</a><a href="../hugging-face/"><img src="../../assets/icons/ai-hugging-face.svg" width="17" height="17" alt="">Hugging Face Transformers</a><a href="../keras/"><img src="../../assets/icons/ai-keras.svg" width="17" height="17" alt="">Keras</a><a href="../langchain/"><img src="../../assets/icons/ai-langchain.svg" width="17" height="17" alt="">LangChain</a><a href="../langgraph/"><img src="../../assets/icons/ai-langgraph.svg" width="17" height="17" alt="">LangGraph</a><a href="../mlflow/"><img src="../../assets/icons/ai-mlflow.svg" width="17" height="17" alt="">MLflow</a><a href="../mcp/"><img src="../../assets/icons/cl-mcp.svg" width="17" height="17" alt="">Model Context Protocol</a><a href="../n8n/"><img src="../../assets/icons/ai-n8n.svg" width="17" height="17" alt="">n8n</a><a href="../ollama/"><img src="../../assets/icons/ai-ollama.svg" width="17" height="17" alt="">Ollama</a><a href="../onnx/"><img src="../../assets/icons/ai-onnx.svg" width="17" height="17" alt="">ONNX Runtime</a><a href="../openai/"><img src="../../assets/icons/ai-openai.svg" width="17" height="17" alt="">OpenAI Responses API</a><a href="../opencv/"><img src="../../assets/icons/ai-opencv.svg" width="17" height="17" alt="">OpenCV</a><a href="../pytorch/"><img src="../../assets/icons/ai-pytorch.svg" width="17" height="17" alt="">PyTorch</a><a href="../qdrant/"><img src="../../assets/icons/ai-qdrant.svg" width="17" height="17" alt="">Qdrant</a><a href="../rag/"><img src="../../assets/icons/cl-rag.svg" width="17" height="17" alt="">Retrieval-Augmented Generation</a><a href="../scikit-learn/"><img src="../../assets/icons/ai-scikit-learn.svg" width="17" height="17" alt="">scikit-learn</a><a href="../streamlit/"><img src="../../assets/icons/ai-streamlit.svg" width="17" height="17" alt="">Streamlit</a><a href="../tensorflow/"><img src="../../assets/icons/ai-tensorflow.svg" width="17" height="17" alt="">TensorFlow</a><a href="../token-efficiency/"><img src="../../assets/icons/cl-token-efficiency.svg" width="17" height="17" alt="">Token Efficiency</a></details></div><div id="topiclinks" hidden><a href="#command-guide">Rust commands</a><a href="#working-examples">Working examples</a><a href="#sec-hello-world">Hello World</a><a href="#sec-comments">Comments</a><a href="#sec-printing">Printing</a><a href="#sec-variable-declaration">Variable Declaration</a><a href="#sec-shadowing">Shadowing</a><a href="#sec-destructuring">Destructuring</a><a href="#sec-scalar-types">Scalar Types</a><a href="#sec-compound-types">Compound Types</a><a href="#sec-type-aliases">Type Aliases</a><a href="#sec-basic-function">Basic Function</a><a href="#sec-function-with-return">Function with Return</a><a href="#sec-methods">Methods</a><a href="#sec-if-else">if-else</a><a href="#sec-loop">Loop</a><a href="#sec-match">Match</a><a href="#sec-if-let">if let</a><a href="#sec-while-let">while let</a><a href="#sec-ownership-rules">Ownership Rules</a><a href="#sec-move-semantics">Move Semantics</a><a href="#sec-clone-deep-copy">Clone (Deep Copy)</a><a href="#sec-borrowing-references">Borrowing (References)</a><a href="#sec-borrowing-rules">Borrowing Rules</a><a href="#sec-dereferencing">Dereferencing</a><a href="#sec-defining-structs">Defining Structs</a><a href="#sec-creating-and-using">Creating and Using</a><a href="#sec-methods-and-associated-functions">Methods and Associated Functions</a><a href="#sec-derivable-traits">Derivable Traits</a><a href="#sec-defining-enums">Defining Enums</a><a href="#sec-option-enum">Option Enum</a><a href="#sec-result-enum">Result Enum</a><a href="#sec-methods-on-optionresult">Methods on Option/Result</a><a href="#sec-pattern-matching">Pattern Matching</a><a href="#sec-vector-vec">Vector (Vec)</a><a href="#sec-hashmapk-v">HashMap&lt;K, V&gt;</a><a href="#sec-hashset">HashSet</a><a href="#sec-string">String</a><a href="#sec-panic-unrecoverable">Panic (Unrecoverable)</a><a href="#sec-result-recoverable">Result (Recoverable)</a><a href="#sec-shortcuts">Shortcuts</a><a href="#sec-custom-error-types">Custom Error Types</a><a href="#sec-generic-functions">Generic Functions</a><a href="#sec-generic-structs">Generic Structs</a><a href="#sec-generic-enums">Generic Enums</a><a href="#sec-generic-methods">Generic Methods</a><a href="#sec-multiple-generics">Multiple Generics</a><a href="#sec-defining-and-implementing-traits">Defining and Implementing Traits</a><a href="#sec-trait-bounds">Trait Bounds</a><a href="#sec-returning-trait-types">Returning Trait Types</a><a href="#sec-derivable-traits-1">Derivable Traits</a><a href="#sec-common-traits">Common Traits</a><a href="#sec-lifetime-annotations">Lifetime Annotations</a><a href="#sec-struct-with-lifetime">Struct with Lifetime</a><a href="#sec-lifetime-elision-rules">Lifetime Elision Rules</a><a href="#sec-static-lifetime">Static Lifetime</a><a href="#sec-defining-closures">Defining Closures</a><a href="#sec-capture-environment">Capture Environment</a><a href="#sec-closures-as-parameters">Closures as Parameters</a><a href="#sec-closure-examples">Closure Examples</a><a href="#sec-creating-iterators">Creating Iterators</a><a href="#sec-iterator-adaptors-lazy">Iterator Adaptors (Lazy)</a><a href="#sec-consumer-methods">Consumer Methods</a><a href="#sec-custom-iterator">Custom Iterator</a><a href="#sec-box-heap-allocation">Box (Heap allocation)</a><a href="#sec-rc-reference-counted">Rc (Reference counted)</a><a href="#sec-refcell-interior-mutability">RefCell (Interior mutability)</a><a href="#sec-combined-patterns">Combined Patterns</a><a href="#sec-weak-prevent-cycles">Weak (Prevent cycles)</a><a href="#sec-deref-and-drop-traits">Deref and Drop Traits</a><a href="#sec-threads">Threads</a><a href="#sec-move-closures-into-threads">Move Closures into Threads</a><a href="#sec-message-passing-mpsc">Message Passing (mpsc)</a><a href="#sec-shared-state-mutex">Shared State (Mutex)</a><a href="#sec-atomic-types">Atomic Types</a><a href="#sec-send-and-sync-traits">Send and Sync Traits</a><a href="#sec-module-system">Module System</a><a href="#sec-paths">Paths</a><a href="#sec-visibility">Visibility</a><a href="#sec-using-keyword">Using Keyword</a><a href="#sec-external-crates-cargotoml">External Crates (Cargo.toml)</a><a href="#sec-re-exporting">Re-exporting</a><a href="#sec-unit-tests">Unit Tests</a><a href="#sec-assertions">Assertions</a><a href="#sec-test-attributes">Test Attributes</a><a href="#sec-result-based-tests">Result-based Tests</a><a href="#sec-integration-tests-tests-directory">Integration Tests (tests directory)</a><a href="#sec-running-tests">Running Tests</a><a href="#sec-unsafe-rust">Unsafe Rust</a><a href="#sec-macros-declarative">Macros (Declarative)</a><a href="#sec-procedural-macros-derive">Procedural Macros (derive)</a><a href="#sec-associated-types">Associated Types</a><a href="#sec-operator-overloading">Operator Overloading</a><a href="#sec-type-conversions-frominto">Type Conversions (From/Into)</a><a href="#sec-basic-commands">Basic Commands</a><a href="#sec-advanced-commands">Advanced Commands</a><a href="#sec-workspace-commands">Workspace Commands</a><a href="#sec-configuration-configtoml">Configuration (config.toml)</a><a href="#sec-common-patterns">Common Patterns</a></div><small role="status" id="none" hidden data-i="noMatches">No matches.</small></aside>
+<div id="paper"><div class="banner">
+<a class="eyebrow" href="../../#cat-1"><img src="../../assets/rust.svg" alt="">Programming</a><h1>Rust Cheat Sheet<span>.</span></h1>
+<p>Ownership, borrowing, lifetimes, enums, and pattern matching.</p>
+<div class="controls"><span class="filetag">HTML</span><a href="README.md"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M10 12.5 8 15l2 2.5" />
+  <path d="m14 12.5 2 2.5-2 2.5" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z" />
+</svg><span data-i="viewSource">View source</span></a><a href="rust-cheat-sheet.pdf" download><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <polyline points="7 10 12 15 17 10" />
+  <line x1="12" x2="12" y1="15" y2="3" />
+</svg>PDF</a><a href="starter.zip" download>Starter ZIP</a><button id="share" data-i="copyLink">Copy link</button><button id="mark">Bookmark</button></div></div>
+
+<div id="docbody" class="markdown-body">
+<!-- POST BODY START -->
+<section id="cli-reference"><h2 id="command-guide">Rust commands</h2><p>Open the examples folder from Starter ZIP in Bash. Rust 1.75+ with the 2021 edition and a system linker. Run each example independently. Return to this directory after trying project commands. Use a scratch copy because build steps can replace output files.</p><p>Check covers inspection and local calculations. Change includes builds, installs and script runs. Use trusted source files only.</p><p><a href="https://doc.rust-lang.org/rustc/command-line-arguments.html">Official reference</a> · 30 commands</p><div class="cli-jump"><a href="#working-examples">3 code examples ↓</a><a href="#cli-group-0">Run the examples</a><a href="#cli-group-1">Tools and runtime</a><a href="#cli-group-2">Cargo projects</a><a href="#cli-group-3">Check individual files</a><a href="#cli-group-4">Review files in Bash</a></div><div class="cli-group"><h3 id="cli-group-0">Run the examples</h3><div class="cli-item" data-effect="Change"><p><strong>Change</strong> Propagate conversion errors. 12 then invalid.</p><pre><code class="language-bash">rustc --edition=2021 parse.rs -o demo &amp;&amp; ./demo</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Return a borrowed word. red then red blue.</p><pre><code class="language-bash">rustc --edition=2021 borrow.rs -o demo &amp;&amp; ./demo</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Count keys deterministically. a 1 followed by b 2.</p><pre><code class="language-bash">rustc --edition=2021 counts.rs -o demo &amp;&amp; ./demo</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-1">Tools and runtime</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Print the host triple and compiler release together.</p><pre><code class="language-bash">rustc -Vv</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Locate the libraries selected by this compiler installation.</p><pre><code class="language-bash">rustc --print sysroot</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> List recognized targets. Cross-compilation also requires target libraries and a linker.</p><pre><code class="language-bash">rustc --print target-list</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check conditional compilation values for the current target.</p><pre><code class="language-bash">rustc --print cfg</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Treat warnings as build failures in a small standalone program.</p><pre><code class="language-bash">rustc --edition=2021 -D warnings parse.rs -o strict</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Enable optimization for a release comparison.</p><pre><code class="language-bash">rustc -O --edition=2021 borrow.rs -o fast</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Write assembly for examining the ordered-map implementation.</p><pre><code class="language-bash">rustc --edition=2021 --emit=asm counts.rs</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Emit intermediate representation for a compiler study exercise.</p><pre><code class="language-bash">rustc --edition=2021 --emit=llvm-ir parse.rs</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check canonical formatting without changing the file.</p><pre><code class="language-bash">rustfmt --edition 2021 --check borrow.rs</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-2">Cargo projects</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Confirm the package manager is installed alongside rustc.</p><pre><code class="language-bash">cargo --version</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Create a separate binary project. Enter lab for the following Cargo commands.</p><pre><code class="language-bash">cargo new lab --bin</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Type-check the project without producing the final executable.</p><pre><code class="language-bash">cargo check</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Build and launch the configured binary target.</p><pre><code class="language-bash">cargo run</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Produce an optimized binary in target/release.</p><pre><code class="language-bash">cargo build --release</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Run configured tests and documentation examples where applicable.</p><pre><code class="language-bash">cargo test</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Run the optional Clippy component across targets and fail on warnings.</p><pre><code class="language-bash">cargo clippy --all-targets -- -D warnings</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect resolved dependency relationships before changing crate versions.</p><pre><code class="language-bash">cargo tree</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Generate local documentation for the package without rendering dependencies.</p><pre><code class="language-bash">cargo doc --no-deps</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-3">Check individual files</h3><div class="cli-item" data-effect="Change"><p><strong>Change</strong> Propagate conversion errors. Type-check the standalone crate and write metadata without linking.</p><pre><code class="language-bash">rustc --edition=2021 --emit=metadata parse.rs</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Return a borrowed word. Type-check the standalone crate and write metadata without linking.</p><pre><code class="language-bash">rustc --edition=2021 --emit=metadata borrow.rs</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Count keys deterministically. Type-check the standalone crate and write metadata without linking.</p><pre><code class="language-bash">rustc --edition=2021 --emit=metadata counts.rs</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-4">Review files in Bash</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check that all three downloads are present and nonempty before troubleshooting a missing entry point.</p><pre><code class="language-bash">ls -lh parse.rs borrow.rs counts.rs</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Number blank lines as well as source lines to match the locations in diagnostics for the first example.</p><pre><code class="language-bash">nl -ba parse.rs | head -n 24</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect the file type and line endings when the second example behaves differently after transfer.</p><pre><code class="language-bash">file borrow.rs</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Read the opening declarations of the third example without executing it.</p><pre><code class="language-bash">sed -n &#x27;1,12p&#x27; counts.rs</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Compare source line counts after copying snippets. A missing final newline can affect the totals.</p><pre><code class="language-bash">wc -l parse.rs borrow.rs counts.rs</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> After saving an untouched copy in a sibling original folder, compare it with your edits. A status of one means the files differ.</p><pre><code class="language-bash">diff -u ../original/parse.rs parse.rs</code></pre></div>
+</div></section><section class="workshop"><h2 id="working-examples">Working examples</h2><p>Open the examples folder from Starter ZIP in Bash. Rust 1.75+ with the 2021 edition and a system linker. Run each example independently. Return to this directory after trying project commands. Use a scratch copy because build steps can replace output files.</p><h3 id="recipe-1">1. Propagate conversion errors</h3><p>The question mark returns the first parse failure without a panic. Matching on Result at the boundary lets the caller decide how to report invalid input.</p><p>Save as <code>parse.rs</code></p><pre><code class="language-rust">fn double(s: &amp;str) -&gt; Result&lt;i64, std::num::ParseIntError&gt; {
+    let n = s.parse::&lt;i32&gt;()?;
+    Ok(i64::from(n) * 2)
+}
+fn main() {
+    for s in [&quot;6&quot;, &quot;x&quot;] {
+        match double(s) {
+            Ok(n) =&gt; println!(&quot;{n}&quot;),
+            Err(_) =&gt; println!(&quot;invalid&quot;),
+        }
+    }
+}</code></pre><p><strong>Run</strong></p><pre><code class="language-bash">rustc --edition=2021 parse.rs -o demo &amp;&amp; ./demo</code></pre><blockquote><p><strong>Expected result</strong> · 12 then invalid</p></blockquote><h3 id="recipe-2">2. Return a borrowed word</h3><p>split_whitespace yields slices of the original string. The return lifetime follows the input reference. Reading the owned string again demonstrates that the function did not consume it.</p><p>Save as <code>borrow.rs</code></p><pre><code class="language-rust">fn first(text: &amp;str) -&gt; &amp;str {
+    text.split_whitespace().next().unwrap_or(&quot;&quot;)
+}
+fn main() {
+    let label = String::from(&quot;red blue&quot;);
+    println!(&quot;{}&quot;, first(&amp;label));
+    println!(&quot;{label}&quot;);
+}</code></pre><p><strong>Run</strong></p><pre><code class="language-bash">rustc --edition=2021 borrow.rs -o demo &amp;&amp; ./demo</code></pre><blockquote><p><strong>Expected result</strong> · red then red blue</p></blockquote><h3 id="recipe-3">3. Count keys deterministically</h3><p>BTreeMap iterates keys in sorted order. The entry API provides a mutable reference to a new or existing counter so the loop needs only one lookup per word.</p><p>Save as <code>counts.rs</code></p><pre><code class="language-rust">use std::collections::BTreeMap;
+fn main() {
+    let mut counts = BTreeMap::new();
+    for key in [&quot;b&quot;, &quot;a&quot;, &quot;b&quot;] {
+        *counts.entry(key).or_insert(0) += 1;
+    }
+    for (key, n) in counts {
+        println!(&quot;{key} {n}&quot;);
+    }
+}</code></pre><p><strong>Run</strong></p><pre><code class="language-bash">rustc --edition=2021 counts.rs -o demo &amp;&amp; ./demo</code></pre><blockquote><p><strong>Expected result</strong> · a 1 followed by b 2</p></blockquote></section>
+
+<details class="sourceintro"><summary>Original title and contents</summary>
+<p><strong>Rust Programming Comprehensive Cheatsheet</strong></p>
+<p><strong>Table of Contents</strong></p>
+<ol type="1">
+<li>Basic Syntax</li>
+<li>Variables and Mutability</li>
+<li>Data Types</li>
+<li>Functions</li>
+<li>Control Flow</li>
+<li>Ownership and Borrowing</li>
+<li>Structs</li>
+<li>Enums and Pattern Matching</li>
+<li>Collections</li>
+<li>Error Handling</li>
+<li>Generics</li>
+<li>Traits</li>
+<li>Lifetimes</li>
+<li>Closures</li>
+<li>Iterators</li>
+<li>Smart Pointers</li>
+<li>Concurrency</li>
+<li>Modules and Crates</li>
+<li>Testing</li>
+<li>Advanced Features</li>
+<li>Common Macros</li>
+<li>Cargo Commands</li>
+</ol>
+<hr />
+</details>
+
+<blockquote>
+<p><strong>Complete Rust reference covering syntax, ownership, lifetimes, generics, traits, collections, error handling, concurrency, smart pointers, modules, testing, and Cargo commands. Includes 22 sections with code examples—from basics to advanced features like async, macros, and unsafe Rust. Perfect for quick lookup.</strong></p>
+</blockquote>
+<h2 id="sec-1-basic-syntax">1. Basic Syntax</h2>
+<h3 id="sec-hello-world">Hello World</h3>
+<pre><code class="language-rust">fn main() {
+    println!("Hello, World!");
+}</code></pre><h3 id="sec-comments">Comments</h3>
+<pre><code class="language-rust">// Line comment
+
+/* Block comment
+   Multi-line */
+
+/// Documentation comment (outer)
+//! Inner documentation comment</code></pre><h3 id="sec-printing">Printing</h3>
+<pre><code class="language-rust">println!("Hello");                    // with newline
+print!("Hello");                      // without newline
+println!("Number: {}", 42);           // placeholder
+println!("{0} {1} {0}", 1, 2);        // positional
+println!("{name}: {age}", name="Bob", age=30); // named
+println!("{:b}", 10);                 // binary: 1010
+println!("{:x}", 255);                // hex: ff
+println!("{:.2}", 3.14159);           // 2 decimal places</code></pre><h2 id="sec-2-variables-and-mutability">2. Variables and Mutability</h2>
+<h3 id="sec-variable-declaration">Variable Declaration</h3>
+<pre><code class="language-rust">let x = 5;           // immutable (default)
+let mut y = 5;       // mutable
+y = 10;              // OK
+
+const MAX_POINTS: u32 = 100_000;  // constant (always immutable)
+static HELLO: &amp;str = "Hello";      // static variable</code></pre><h3 id="sec-shadowing">Shadowing</h3>
+<pre><code class="language-rust">let x = 5;
+let x = x + 1;        // shadowing (new variable)
+let x = "hello";      // type can change</code></pre><h3 id="sec-destructuring">Destructuring</h3>
+<pre><code class="language-rust">let (a, b) = (1, 2);
+let [x, y] = [1, 2];
+let Point { x, y } = point;</code></pre><h2 id="sec-3-data-types">3. Data Types</h2>
+<h3 id="sec-scalar-types">Scalar Types</h3>
+<pre><code class="language-rust">// Integers
+let a: i8 = -128;      // -128 to 127
+let b: u8 = 255;       // 0 to 255
+let c: i16 = -32768;   // i32, i64, i128, isize, usize
+let d: u32 = 42;       // u16, u64, u128
+
+// Floats
+let e: f32 = 3.14;      // f64 (double) default
+let f: f64 = 2.71828;
+
+// Boolean
+let g: bool = true;
+
+// Character
+let h: char = '😀';     // 4 bytes Unicode</code></pre><h3 id="sec-compound-types">Compound Types</h3>
+<pre><code class="language-rust">// Tuple
+let tup: (i32, f64, char) = (500, 6.4, 'A');
+let (a, b, c) = tup;   // destructuring
+let first = tup.0;      // index access
+
+// Array (fixed length, same type)
+let arr: [i32; 5] = [1, 2, 3, 4, 5];
+let zeros = [0; 10];    // array of 10 zeros
+let first = arr[0];
+
+// Slice (reference to contiguous sequence)
+let slice: &amp;[i32] = &amp;arr[1..4];  // [2, 3, 4]
+let slice_full = &amp;arr[..];        // whole array</code></pre><h3 id="sec-type-aliases">Type Aliases</h3>
+<pre><code class="language-rust">type Kilometers = i32;
+let distance: Kilometers = 100;</code></pre><h2 id="sec-4-functions">4. Functions</h2>
+<h3 id="sec-basic-function">Basic Function</h3>
+<pre><code class="language-rust">fn add(x: i32, y: i32) -&gt; i32 {
+    x + y    // no semicolon = expression (return value)
+}
+
+fn print_message() {
+    println!("Hello");  // no return value -&gt; ()
+}</code></pre><h3 id="sec-function-with-return">Function with Return</h3>
+<pre><code class="language-rust">fn divide(x: f64, y: f64) -&gt; Result&lt;f64, String&gt; {
+    if y == 0.0 {
+        Err(String::from("Division by zero"))
+    } else {
+        Ok(x / y)
+    }
+}</code></pre><h3 id="sec-methods">Methods</h3>
+<pre><code class="language-rust">impl Rectangle {
+    fn area(&amp;self) -&gt; u32 {
+        self.width * self.height
+    }
+    
+    fn new(width: u32, height: u32) -&gt; Self {  // associated function
+        Self { width, height }
+    }
+}</code></pre><h2 id="sec-5-control-flow">5. Control Flow</h2>
+<h3 id="sec-if-else">if-else</h3>
+<pre><code class="language-rust">let number = 6;
+if number % 4 == 0 {
+    println!("divisible by 4");
+} else if number % 3 == 0 {
+    println!("divisible by 3");
+} else {
+    println!("not divisible");
+}
+
+// if as expression
+let condition = true;
+let number = if condition { 5 } else { 6 };</code></pre><h3 id="sec-loop">Loop</h3>
+<pre><code class="language-rust">// Infinite loop
+loop {
+    println!("forever");
+    break;  // exit loop
+}
+
+// while loop
+let mut n = 0;
+while n &lt; 5 {
+    println!("{}", n);
+    n += 1;
+}
+
+// for loop (range)
+for i in 0..5 {      // 0 to 4
+    println!("{}", i);
+}
+
+for i in 0..=5 {     // 0 to 5 (inclusive)
+    println!("{}", i);
+}
+
+// Iterate over collection
+let fruits = vec!["apple", "banana", "cherry"];
+for fruit in &amp;fruits {
+    println!("{}", fruit);
+}
+
+// Loop with index
+for (i, fruit) in fruits.iter().enumerate() {
+    println!("{}: {}", i, fruit);
+}</code></pre><h3 id="sec-match">Match</h3>
+<pre><code class="language-rust">let x = 1;
+match x {
+    1 =&gt; println!("one"),
+    2 =&gt; println!("two"),
+    3 | 4 =&gt; println!("three or four"),
+    5..=10 =&gt; println!("five to ten"),
+    _ =&gt; println!("other"),  // catch-all
+}
+
+// match as expression
+let result = match x {
+    1 =&gt; "one",
+    2 =&gt; "two",
+    _ =&gt; "other",
+};</code></pre><h3 id="sec-if-let">if let</h3>
+<pre><code class="language-rust">let some_option = Some(5);
+if let Some(x) = some_option {
+    println!("{}", x);
+}
+
+let optional = Some(7);
+if let Some(7) = optional {
+    println!("seven");
+}</code></pre><h3 id="sec-while-let">while let</h3>
+<pre><code class="language-rust">let mut stack = Vec::new();
+stack.push(1);
+stack.push(2);
+
+while let Some(top) = stack.pop() {
+    println!("{}", top);
+}</code></pre><h2 id="sec-6-ownership-and-borrowing">6. Ownership and Borrowing</h2>
+<h3 id="sec-ownership-rules">Ownership Rules</h3>
+<ol type="1">
+<li>Each value has a variable (owner)</li>
+<li>Only one owner at a time</li>
+<li>When owner goes out of scope, value dropped</li>
+</ol>
+<h3 id="sec-move-semantics">Move Semantics</h3>
+<pre><code class="language-rust">let s1 = String::from("hello");
+let s2 = s1;           // s1 moved to s2 (s1 invalid)
+// println!("{}", s1); // ERROR: s1 moved
+
+let x = 5;
+let y = x;             // Copy (integers are Copy trait)
+println!("{}", x);     // OK</code></pre><h3 id="sec-clone-deep-copy">Clone (Deep Copy)</h3>
+<pre><code class="language-rust">let s1 = String::from("hello");
+let s2 = s1.clone();   // Deep copy
+println!("{} {}", s1, s2); // OK</code></pre><h3 id="sec-borrowing-references">Borrowing (References)</h3>
+<pre><code class="language-rust">// Immutable reference (multiple allowed)
+let s1 = String::from("hello");
+let len = calculate_length(&amp;s1);  // borrow s1
+
+fn calculate_length(s: &amp;String) -&gt; usize {
+    s.len()  // s is dropped, but not the value
+}
+
+// Mutable reference (only one allowed)
+let mut s = String::from("hello");
+change(&amp;mut s);
+
+fn change(some_string: &amp;mut String) {
+    some_string.push_str(", world");
+}</code></pre><h3 id="sec-borrowing-rules">Borrowing Rules</h3>
+<ul>
+<li>One mutable OR any number of immutable references</li>
+<li>References must always be valid (no dangling)</li>
+</ul>
+<h3 id="sec-dereferencing">Dereferencing</h3>
+<pre><code class="language-rust">let mut x = 5;
+let y = &amp;mut x;
+*y += 1;  // dereference mutable reference</code></pre><h2 id="sec-7-structs">7. Structs</h2>
+<h3 id="sec-defining-structs">Defining Structs</h3>
+<pre><code class="language-rust">// Classic struct
+struct Person {
+    name: String,
+    age: u32,
+    email: String,
+}
+
+// Tuple struct
+struct Color(u8, u8, u8);
+let black = Color(0, 0, 0);
+
+// Unit struct (no fields)
+struct AlwaysEqual;
+let subject = AlwaysEqual;</code></pre><h3 id="sec-creating-and-using">Creating and Using</h3>
+<pre><code class="language-rust">let person = Person {
+    name: String::from("Alice"),
+    age: 30,
+    email: String::from("alice@example.com"),
+};
+
+// Access fields
+println!("{}", person.name);
+
+// Update syntax
+let person2 = Person {
+    name: String::from("Bob"),
+    ..person  // remaining fields from person
+};
+
+// Tuple struct access
+let Color(r, g, b) = black;
+println!("{} {} {}", r, g, b);
+println!("{}", black.0);</code></pre><h3 id="sec-methods-and-associated-functions">Methods and Associated Functions</h3>
+<pre><code class="language-rust">struct Rectangle {
+    width: u32,
+    height: u32,
+}
+
+impl Rectangle {
+    // Method (takes self)
+    fn area(&amp;self) -&gt; u32 {
+        self.width * self.height
+    }
+    
+    // Method with parameters
+    fn can_hold(&amp;self, other: &amp;Rectangle) -&gt; bool {
+        self.width &gt; other.width &amp;&amp; self.height &gt; other.height
+    }
+    
+    // Associated function (like static method)
+    fn square(size: u32) -&gt; Self {
+        Self { width: size, height: size }
+    }
+}
+
+let rect = Rectangle { width: 30, height: 50 };
+println!("Area: {}", rect.area());
+let square = Rectangle::square(10);</code></pre><h3 id="sec-derivable-traits">Derivable Traits</h3>
+<pre><code class="language-rust">#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+struct Point {
+    x: i32,
+    y: i32,
+}</code></pre><h2 id="sec-8-enums-and-pattern-matching">8. Enums and Pattern Matching</h2>
+<h3 id="sec-defining-enums">Defining Enums</h3>
+<pre><code class="language-rust">enum IpAddr {
+    V4(String),
+    V6(String),
+}
+
+enum Message {
+    Quit,
+    Move { x: i32, y: i32 },
+    Write(String),
+    ChangeColor(u8, u8, u8),
+}
+
+// With methods
+impl Message {
+    fn call(&amp;self) {
+        // method body
+    }
+}</code></pre><h3 id="sec-option-enum">Option Enum</h3>
+<pre><code class="language-rust">enum Option&lt;T&gt; {
+    Some(T),
+    None,
+}
+
+let some_number = Some(5);
+let some_string = Some("hello");
+let absent_number: Option&lt;i32&gt; = None;
+
+// Using Option
+match some_number {
+    Some(i) =&gt; println!("{}", i),
+    None =&gt; println!("none"),
+}</code></pre><h3 id="sec-result-enum">Result Enum</h3>
+<pre><code class="language-rust">enum Result&lt;T, E&gt; {
+    Ok(T),
+    Err(E),
+}
+
+let result = std::fs::read_to_string("file.txt");
+match result {
+    Ok(content) =&gt; println!("{}", content),
+    Err(error) =&gt; eprintln!("Error: {}", error),
+}</code></pre><h3 id="sec-methods-on-optionresult">Methods on Option/Result</h3>
+<pre><code class="language-rust">// Option methods
+Some(5).unwrap();           // returns value or panics
+Some(5).unwrap_or(0);       // returns value or default
+Some(5).expect("message");  // panic with custom message
+Some(5).is_some();          // true if Some
+None.is_none();             // true if None
+
+// Result methods
+Ok(5).unwrap();             // returns value or panics
+Ok(5).unwrap_or(0);         // returns value or default
+Ok(5).is_ok();              // true if Ok
+Err(5).is_err();            // true if Err
+Ok(5).ok();                 // convert to Option</code></pre><h3 id="sec-pattern-matching">Pattern Matching</h3>
+<pre><code class="language-rust">let x = Some(5);
+match x {
+    Some(y) if y &lt; 5 =&gt; println!("less than 5"),
+    Some(y) =&gt; println!("{}", y),
+    None =&gt; println!("none"),
+}
+
+// Match guards
+match value {
+    Some(x) if x &lt; 5 =&gt; println!("less"),
+    Some(x) =&gt; println!("{}", x),
+    None =&gt; (),
+}
+
+// @ bindings
+match value {
+    Some(x @ 1..=5) =&gt; println!("{} in range", x),
+    Some(x) =&gt; println!("{} outside range", x),
+    None =&gt; (),
+}</code></pre><h2 id="sec-9-collections">9. Collections</h2>
+<h3 id="sec-vector-vec">Vector (Vec<t>)</t></h3>
+<pre><code class="language-rust">// Creation
+let mut v: Vec&lt;i32&gt; = Vec::new();
+let v = vec![1, 2, 3];
+
+// Adding
+v.push(4);
+
+// Access
+let third = &amp;v[2];          // panics if out of bounds
+let third = v.get(2);       // returns Option
+
+// Iteration
+for i in &amp;v {
+    println!("{}", i);
+}
+
+for i in &amp;mut v {
+    *i += 10;  // mutate values
+}
+
+// Removing
+v.pop();                    // removes last element
+v.remove(1);                // removes element at index
+
+// Utilities
+v.len();                    // length
+v.is_empty();               // check empty
+v.contains(&amp;2);             // check if contains
+v.sort();                   // sort
+v.reverse();                // reverse
+v.dedup();                  // remove consecutive duplicates</code></pre><h3 id="sec-hashmapk-v">HashMap&lt;K, V&gt;</h3>
+<pre><code class="language-rust">use std::collections::HashMap;
+
+let mut scores = HashMap::new();
+scores.insert(String::from("Blue"), 10);
+scores.insert(String::from("Yellow"), 50);
+
+// Access
+let blue_score = scores.get("Blue");  // Option&lt;&amp;V&gt;
+let blue_score = scores["Blue"];      // panics if not found
+
+// Iterate
+for (key, value) in &amp;scores {
+    println!("{}: {}", key, value);
+}
+
+// Update
+scores.entry(String::from("Blue")).or_insert(25);
+scores.entry(String::from("Red")).or_insert(100);
+
+// Remove
+scores.remove("Blue");</code></pre><h3 id="sec-hashset">HashSet<t></t></h3>
+<pre><code class="language-rust">use std::collections::HashSet;
+
+let mut set = HashSet::new();
+set.insert(1);
+set.insert(2);
+
+set.contains(&amp;1);  // check membership
+set.remove(&amp;1);    // remove</code></pre><h3 id="sec-string">String</h3>
+<pre><code class="language-rust">let mut s = String::new();
+let s = "hello".to_string();
+let s = String::from("hello");
+
+// Concatenation
+let s1 = String::from("Hello");
+let s2 = String::from("World");
+let s3 = s1 + &amp;s2;  // s1 moved, can't use further
+
+// Format macro
+let s = format!("{}-{}-{}", a, b, c);
+
+// Manipulation
+s.push('c');        // add char
+s.push_str("har");  // add string
+s.pop();            // remove last char
+
+// Slicing (can panic on char boundaries)
+let hello = "hello";
+let slice = &amp;hello[0..4];  // "hell"
+
+// Iteration
+for c in "नमस्ते".chars() {  // characters
+    println!("{}", c);
+}
+for b in "नमस्ते".bytes() {   // raw bytes
+    println!("{}", b);
+}</code></pre><h2 id="sec-10-error-handling">10. Error Handling</h2>
+<h3 id="sec-panic-unrecoverable">Panic (Unrecoverable)</h3>
+<pre><code class="language-rust">panic!("crash and burn");
+
+// Debug assertions
+debug_assert!(condition);
+assert_eq!(a, b);
+assert_ne!(a, b);</code></pre><h3 id="sec-result-recoverable">Result (Recoverable)</h3>
+<pre><code class="language-rust">use std::fs::File;
+use std::io::ErrorKind;
+
+let file = File::open("hello.txt");
+let file = match file {
+    Ok(file) =&gt; file,
+    Err(error) =&gt; match error.kind() {
+        ErrorKind::NotFound =&gt; match File::create("hello.txt") {
+            Ok(fc) =&gt; fc,
+            Err(e) =&gt; panic!("Problem creating file: {:?}", e),
+        },
+        other_error =&gt; panic!("Problem opening file: {:?}", other_error),
+    },
+};</code></pre><h3 id="sec-shortcuts">Shortcuts</h3>
+<pre><code class="language-rust">// unwrap - panics if Err
+let file = File::open("hello.txt").unwrap();
+
+// expect - panics with custom message
+let file = File::open("hello.txt").expect("Failed to open file");
+
+// ? operator - propagate error
+fn read_file() -&gt; Result&lt;String, io::Error&gt; {
+    let mut s = String::new();
+    File::open("hello.txt")?.read_to_string(&amp;mut s)?;
+    Ok(s)
+}</code></pre><h3 id="sec-custom-error-types">Custom Error Types</h3>
+<pre><code class="language-rust">use std::fmt;
+
+#[derive(Debug)]
+struct AppError {
+    message: String,
+}
+
+impl fmt::Display for AppError {
+    fn fmt(&amp;self, f: &amp;mut fmt::Formatter) -&gt; fmt::Result {
+        write!(f, "{}", self.message)
+    }
+}
+
+impl std::error::Error for AppError {}
+
+fn do_something() -&gt; Result&lt;(), AppError&gt; {
+    Err(AppError { message: "Something went wrong".to_string() })
+}</code></pre><h2 id="sec-11-generics">11. Generics</h2>
+<h3 id="sec-generic-functions">Generic Functions</h3>
+<pre><code class="language-rust">fn largest&lt;T: PartialOrd&gt;(list: &amp;[T]) -&gt; &amp;T {
+    let mut largest = &amp;list[0];
+    for item in list {
+        if item &gt; largest {
+            largest = item;
+        }
+    }
+    largest
+}</code></pre><h3 id="sec-generic-structs">Generic Structs</h3>
+<pre><code class="language-rust">struct Point&lt;T, U&gt; {
+    x: T,
+    y: U,
+}
+
+let integer = Point { x: 5, y: 10 };
+let float = Point { x: 1.0, y: 4.0 };
+let mixed = Point { x: 5, y: 4.0 };</code></pre><h3 id="sec-generic-enums">Generic Enums</h3>
+<pre><code class="language-rust">enum Result&lt;T, E&gt; {
+    Ok(T),
+    Err(E),
+}</code></pre><h3 id="sec-generic-methods">Generic Methods</h3>
+<pre><code class="language-rust">impl&lt;T&gt; Point&lt;T&gt; {
+    fn x(&amp;self) -&gt; &amp;T {
+        &amp;self.x
+    }
+}
+
+// Specific implementation
+impl Point&lt;f32&gt; {
+    fn distance_from_origin(&amp;self) -&gt; f32 {
+        (self.x.powi(2) + self.y.powi(2)).sqrt()
+    }
+}</code></pre><h3 id="sec-multiple-generics">Multiple Generics</h3>
+<pre><code class="language-rust">fn add&lt;T: std::ops::Add&lt;Output = T&gt;&gt;(a: T, b: T) -&gt; T {
+    a + b
+}</code></pre><h2 id="sec-12-traits">12. Traits</h2>
+<h3 id="sec-defining-and-implementing-traits">Defining and Implementing Traits</h3>
+<pre><code class="language-rust">trait Summary {
+    fn summarize(&amp;self) -&gt; String;
+    
+    // Default implementation
+    fn summarize_author(&amp;self) -&gt; String {
+        String::from("Unknown")
+    }
+}
+
+struct NewsArticle {
+    headline: String,
+    location: String,
+}
+
+impl Summary for NewsArticle {
+    fn summarize(&amp;self) -&gt; String {
+        format!("{}, by {}", self.headline, self.location)
+    }
+}</code></pre><h3 id="sec-trait-bounds">Trait Bounds</h3>
+<pre><code class="language-rust">// Syntax 1
+fn notify(item: &amp;impl Summary) {
+    println!("{}", item.summarize());
+}
+
+// Syntax 2 (trait bound)
+fn notify&lt;T: Summary&gt;(item: &amp;T) {
+    println!("{}", item.summarize());
+}
+
+// Multiple traits
+fn notify(item: &amp;(impl Summary + Display)) {}
+
+fn notify&lt;T: Summary + Display&gt;(item: &amp;T) {}
+
+// where clause
+fn some_function&lt;T, U&gt;(t: &amp;T, u: &amp;U) -&gt; i32
+where
+    T: Display + Clone,
+    U: Clone + Debug,
+{
+    42
+}</code></pre><h3 id="sec-returning-trait-types">Returning Trait Types</h3>
+<pre><code class="language-rust">fn returns_summarizable() -&gt; impl Summary {
+    NewsArticle {
+        headline: String::from("News"),
+        location: String::from("NYC"),
+    }
+}</code></pre><h3 id="sec-derivable-traits-1">Derivable Traits</h3>
+<pre><code class="language-rust">#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
+struct MyStruct {
+    value: i32,
+}</code></pre><h3 id="sec-common-traits">Common Traits</h3>
+<div class="tablebox"><table>
+<thead>
+<tr class="header">
+<th>Trait</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Debug</code></td>
+<td>Formatting with <code>{:?}</code></td>
+</tr>
+<tr class="even">
+<td><code>Clone</code></td>
+<td>Explicit deep copy</td>
+</tr>
+<tr class="odd">
+<td><code>Copy</code></td>
+<td>Implicit shallow copy</td>
+</tr>
+<tr class="even">
+<td><code>PartialEq</code></td>
+<td>Equality comparison (<code>==</code>, <code>!=</code>)</td>
+</tr>
+<tr class="odd">
+<td><code>Eq</code></td>
+<td>Full equivalence</td>
+</tr>
+<tr class="even">
+<td><code>PartialOrd</code></td>
+<td>Partial ordering</td>
+</tr>
+<tr class="odd">
+<td><code>Ord</code></td>
+<td>Total ordering</td>
+</tr>
+<tr class="even">
+<td><code>Hash</code></td>
+<td>Hashing for HashMap</td>
+</tr>
+<tr class="odd">
+<td><code>Default</code></td>
+<td>Default values</td>
+</tr>
+<tr class="even">
+<td><code>Display</code></td>
+<td>Formatted output (<code>{}</code>)</td>
+</tr>
+<tr class="odd">
+<td><code>From/Into</code></td>
+<td>Type conversions</td>
+</tr>
+</tbody>
+</table>
+
+</div><h2 id="sec-13-lifetimes">13. Lifetimes</h2>
+<h3 id="sec-lifetime-annotations">Lifetime Annotations</h3>
+<pre><code class="language-rust">fn longest&lt;'a&gt;(x: &amp;'a str, y: &amp;'a str) -&gt; &amp;'a str {
+    if x.len() &gt; y.len() { x } else { y }
+}</code></pre><h3 id="sec-struct-with-lifetime">Struct with Lifetime</h3>
+<pre><code class="language-rust">struct ImportantExcerpt&lt;'a&gt; {
+    part: &amp;'a str,
+}
+
+impl&lt;'a&gt; ImportantExcerpt&lt;'a&gt; {
+    fn level(&amp;self) -&gt; i32 {
+        3
+    }
+    
+    fn announce_and_return_part(&amp;self, announcement: &amp;str) -&gt; &amp;str {
+        println!("{}", announcement);
+        self.part
+    }
+}</code></pre><h3 id="sec-lifetime-elision-rules">Lifetime Elision Rules</h3>
+<pre><code class="language-rust">// Single input -&gt; output gets same lifetime
+fn first_word(s: &amp;str) -&gt; &amp;str {}
+
+// Multiple inputs, one is self or &amp;self
+fn method(&amp;self, s: &amp;str) -&gt; &amp;str {}</code></pre><h3 id="sec-static-lifetime">Static Lifetime</h3>
+<pre><code class="language-rust">let s: &amp;'static str = "I live forever";</code></pre><h2 id="sec-14-closures">14. Closures</h2>
+<h3 id="sec-defining-closures">Defining Closures</h3>
+<pre><code class="language-rust">// Full syntax
+let add_one = |x: i32| -&gt; i32 { x + 1 };
+
+// Inferred types
+let add_one = |x| x + 1;
+
+// Multiple parameters
+let add = |x, y| x + y;
+
+// No parameters
+let random = || 42;</code></pre><h3 id="sec-capture-environment">Capture Environment</h3>
+<pre><code class="language-rust">let x = 4;
+let equal_to_x = |z| z == x;
+
+// Move ownership
+let y = vec![1, 2, 3];
+let move_closure = move |z| z == y;</code></pre><h3 id="sec-closures-as-parameters">Closures as Parameters</h3>
+<pre><code class="language-rust">fn call_with_one&lt;F&gt;(some_closure: F) -&gt; i32
+where
+    F: Fn(i32) -&gt; i32,
+{
+    some_closure(1)
+}
+
+// Different traits
+// Fn: borrows immutably
+// FnMut: borrows mutably
+// FnOnce: takes ownership</code></pre><h3 id="sec-closure-examples">Closure Examples</h3>
+<pre><code class="language-rust">let numbers = vec![1, 2, 3];
+let doubled: Vec&lt;_&gt; = numbers.iter().map(|x| x * 2).collect();
+
+let mut counter = 0;
+let mut increment = || counter += 1;
+increment();</code></pre><h2 id="sec-15-iterators">15. Iterators</h2>
+<h3 id="sec-creating-iterators">Creating Iterators</h3>
+<pre><code class="language-rust">let v = vec![1, 2, 3];
+let iter = v.iter();        // Iterator over &amp;T
+let iter_mut = v.iter_mut(); // Iterator over &amp;mut T
+let into_iter = v.into_iter(); // Iterator over T (consumes)</code></pre><h3 id="sec-iterator-adaptors-lazy">Iterator Adaptors (Lazy)</h3>
+<pre><code class="language-rust">// map - transform each element
+let doubled: Vec&lt;_&gt; = v.iter().map(|x| x * 2).collect();
+
+// filter - keep elements satisfying condition
+let evens: Vec&lt;_&gt; = v.iter().filter(|&amp;&amp;x| x % 2 == 0).collect();
+
+// enumerate - add index
+for (i, val) in v.iter().enumerate() {
+    println!("{}: {}", i, val);
+}
+
+// zip - combine two iterators
+let sum_pairs: Vec&lt;_&gt; = v1.iter().zip(v2.iter()).collect();
+
+// take - first n elements
+let first_two: Vec&lt;_&gt; = v.iter().take(2).collect();
+
+// skip - skip first n elements
+let rest: Vec&lt;_&gt; = v.iter().skip(2).collect();
+
+// rev - reverse
+let reversed: Vec&lt;_&gt; = v.iter().rev().collect();
+
+// chain - concatenate iterators
+let chain = a.iter().chain(b.iter());</code></pre><h3 id="sec-consumer-methods">Consumer Methods</h3>
+<pre><code class="language-rust">let v = vec![1, 2, 3];
+
+let sum: i32 = v.iter().sum();
+let product: i32 = v.iter().product();
+
+let min = v.iter().min();
+let max = v.iter().max();
+
+let any_even = v.iter().any(|&amp;x| x % 2 == 0);
+let all_positive = v.iter().all(|&amp;x| x &gt; 0);
+
+let first = v.iter().find(|&amp;&amp;x| x &gt; 1);
+let position = v.iter().position(|&amp;x| x == 2);
+
+let count = v.iter().count();
+let folded = v.iter().fold(0, |acc, &amp;x| acc + x);</code></pre><h3 id="sec-custom-iterator">Custom Iterator</h3>
+<pre><code class="language-rust">struct Counter {
+    count: u32,
+}
+
+impl Counter {
+    fn new() -&gt; Counter {
+        Counter { count: 0 }
+    }
+}
+
+impl Iterator for Counter {
+    type Item = u32;
+    
+    fn next(&amp;mut self) -&gt; Option&lt;Self::Item&gt; {
+        self.count += 1;
+        if self.count &lt; 6 {
+            Some(self.count)
+        } else {
+            None
+        }
+    }
+}</code></pre><h2 id="sec-16-smart-pointers">16. Smart Pointers</h2>
+<h3 id="sec-box-heap-allocation">Box<t> (Heap allocation)</t></h3>
+<pre><code class="language-rust">let b = Box::new(5);
+println!("b = {}", b);
+
+// Recursive type (cons list)
+enum List {
+    Cons(i32, Box&lt;List&gt;),
+    Nil,
+}
+use List::{Cons, Nil};
+let list = Cons(1, Box::new(Cons(2, Box::new(Cons(3, Box::new(Nil))))));</code></pre><h3 id="sec-rc-reference-counted">Rc<t> (Reference counted)</t></h3>
+<pre><code class="language-rust">use std::rc::Rc;
+
+let a = Rc::new(String::from("hello"));
+let b = Rc::clone(&amp;a);  // increase ref count
+let c = Rc::clone(&amp;a);
+
+println!("count: {}", Rc::strong_count(&amp;a));</code></pre><h3 id="sec-refcell-interior-mutability">RefCell<t> (Interior mutability)</t></h3>
+<pre><code class="language-rust">use std::cell::RefCell;
+
+let data = RefCell::new(5);
+*data.borrow_mut() = 10;  // mutate through immutable reference
+println!("{}", data.borrow());</code></pre><h3 id="sec-combined-patterns">Combined Patterns</h3>
+<pre><code class="language-rust">use std::rc::Rc;
+use std::cell::RefCell;
+
+// Multiple ownership of mutable data
+let shared = Rc::new(RefCell::new(5));
+let a = Rc::clone(&amp;shared);
+let b = Rc::clone(&amp;shared);
+
+*a.borrow_mut() += 1;
+println!("{}", b.borrow());</code></pre><h3 id="sec-weak-prevent-cycles">Weak<t> (Prevent cycles)</t></h3>
+<pre><code class="language-rust">use std::rc::{Rc, Weak};
+
+struct Node {
+    value: i32,
+    parent: RefCell&lt;Weak&lt;Node&gt;&gt;,
+    children: RefCell&lt;Vec&lt;Rc&lt;Node&gt;&gt;&gt;,
+}</code></pre><h3 id="sec-deref-and-drop-traits">Deref and Drop Traits</h3>
+<pre><code class="language-rust">use std::ops::{Deref, Drop};
+
+impl&lt;T&gt; Deref for MyBox&lt;T&gt; {
+    type Target = T;
+    
+    fn deref(&amp;self) -&gt; &amp;Self::Target {
+        &amp;self.0
+    }
+}
+
+impl&lt;T&gt; Drop for MyBox&lt;T&gt; {
+    fn drop(&amp;mut self) {
+        println!("Dropping!");
+    }
+}</code></pre><h2 id="sec-17-concurrency">17. Concurrency</h2>
+<h3 id="sec-threads">Threads</h3>
+<pre><code class="language-rust">use std::thread;
+use std::time::Duration;
+
+// Spawn thread
+let handle = thread::spawn(|| {
+    for i in 1..10 {
+        println!("number {} from spawned thread", i);
+        thread::sleep(Duration::from_millis(1));
+    }
+});
+
+for i in 1..5 {
+    println!("number {} from main thread", i);
+    thread::sleep(Duration::from_millis(1));
+}
+
+handle.join().unwrap();  // wait for thread</code></pre><h3 id="sec-move-closures-into-threads">Move Closures into Threads</h3>
+<pre><code class="language-rust">let v = vec![1, 2, 3];
+
+let handle = thread::spawn(move || {
+    println!("{:?}", v);
+});
+
+handle.join().unwrap();
+// v no longer accessible</code></pre><h3 id="sec-message-passing-mpsc">Message Passing (mpsc)</h3>
+<pre><code class="language-rust">use std::sync::mpsc;
+
+let (tx, rx) = mpsc::channel();
+
+thread::spawn(move || {
+    tx.send(String::from("hello")).unwrap();
+});
+
+let received = rx.recv().unwrap();  // blocking
+println!("Got: {}", received);
+
+// Multiple producers
+let tx1 = tx.clone();</code></pre><h3 id="sec-shared-state-mutex">Shared State (Mutex)</h3>
+<pre><code class="language-rust">use std::sync::{Arc, Mutex};
+
+let counter = Arc::new(Mutex::new(0));
+let mut handles = vec![];
+
+for _ in 0..10 {
+    let counter = Arc::clone(&amp;counter);
+    let handle = thread::spawn(move || {
+        let mut num = counter.lock().unwrap();
+        *num += 1;
+    });
+    handles.push(handle);
+}
+
+for handle in handles {
+    handle.join().unwrap();
+}
+
+println!("Result: {}", *counter.lock().unwrap());</code></pre><h3 id="sec-atomic-types">Atomic Types</h3>
+<pre><code class="language-rust">use std::sync::atomic::{AtomicUsize, Ordering};
+
+let atomic = AtomicUsize::new(0);
+atomic.fetch_add(1, Ordering::SeqCst);
+atomic.store(42, Ordering::SeqCst);
+println!("{}", atomic.load(Ordering::SeqCst));</code></pre><h3 id="sec-send-and-sync-traits">Send and Sync Traits</h3>
+<ul>
+<li><code>Send</code>: Types that can be transferred between threads</li>
+<li><code>Sync</code>: Types that can be shared between threads</li>
+</ul>
+
+<h2 id="sec-18-modules-and-crates">18. Modules and Crates</h2>
+<h3 id="sec-module-system">Module System</h3>
+<pre><code class="language-rust">// lib.rs or main.rs
+mod front_of_house {
+    mod hosting {
+        fn add_to_waitlist() {}
+        fn seat_at_table() {}
+    }
+    
+    mod serving {
+        fn take_order() {}
+        fn serve_order() {}
+    }
+}</code></pre><h3 id="sec-paths">Paths</h3>
+<pre><code class="language-rust">// Absolute path
+crate::front_of_house::hosting::add_to_waitlist();
+
+// Relative path
+front_of_house::hosting::add_to_waitlist();
+
+// super (parent module)
+fn serve_order() {}
+mod back_of_house {
+    fn fix_incorrect_order() {
+        super::serve_order();
+    }
+}</code></pre><h3 id="sec-visibility">Visibility</h3>
+<pre><code class="language-rust">pub fn public_function() {}      // public
+fn private_function() {}         // private
+
+pub mod module {                  // public module
+    pub fn public() {}            // public function
+    fn private() {}               // private function
+}
+
+pub struct PublicStruct {
+    pub public_field: i32,        // public field
+    private_field: i32,           // private field
+}
+
+pub enum PublicEnum {
+    Variant1,                     // all variants public
+    Variant2,
+}</code></pre><h3 id="sec-using-keyword">Using Keyword</h3>
+<pre><code class="language-rust">use std::collections::HashMap;
+
+// Multiple imports
+use std::fmt::{self, Display, Debug};
+
+// Nested paths
+use std::{
+    collections::HashMap,
+    fs::File,
+    io::{self, Read},
+};
+
+// Glob import
+use std::collections::*;
+
+// Renaming (as)
+use std::fmt::Result as FmtResult;</code></pre><h3 id="sec-external-crates-cargotoml">External Crates (Cargo.toml)</h3>
+<pre><code class="language-toml">[dependencies]
+serde = "1.0"
+rand = "0.8"
+tokio = { version = "1.0", features = ["full"] }</code></pre><h3 id="sec-re-exporting">Re-exporting</h3>
+<pre><code class="language-rust">pub use self::hosting::add_to_waitlist;  // re-export</code></pre><h2 id="sec-19-testing">19. Testing</h2>
+<h3 id="sec-unit-tests">Unit Tests</h3>
+<pre><code class="language-rust">#[cfg(test)]
+mod tests {
+    use super::*;
+    
+    #[test]
+    fn it_works() {
+        assert_eq!(2 + 2, 4);
+    }
+    
+    #[test]
+    fn another_test() {
+        panic!("This test fails!");
+    }
+}</code></pre><h3 id="sec-assertions">Assertions</h3>
+<pre><code class="language-rust">assert!(condition);
+assert_eq!(a, b);
+assert_ne!(a, b);
+
+// With custom messages
+assert!(condition, "Custom message: {}", value);
+assert_eq!(a, b, "Expected {} but got {}", b, a);</code></pre><h3 id="sec-test-attributes">Test Attributes</h3>
+<pre><code class="language-rust">#[test]
+#[ignore]  // ignore this test
+fn expensive_test() {
+    // code
+}
+
+#[test]
+#[should_panic(expected = "specific error message")]
+fn test_panic() {
+    panic!("specific error message");
+}
+
+#[test]
+#[should_panic]
+fn test_generic_panic() {
+    panic!("any error");
+}</code></pre><h3 id="sec-result-based-tests">Result-based Tests</h3>
+<pre><code class="language-rust">#[test]
+fn test_result() -&gt; Result&lt;(), String&gt; {
+    if 2 + 2 == 4 {
+        Ok(())
+    } else {
+        Err(String::from("two plus two does not equal four"))
+    }
+}</code></pre><h3 id="sec-integration-tests-tests-directory">Integration Tests (tests directory)</h3>
+<pre><code class="language-rust">// tests/integration_test.rs
+use my_crate;
+
+#[test]
+fn integration_test() {
+    assert_eq!(my_crate::add(2, 2), 4);
+}</code></pre><h3 id="sec-running-tests">Running Tests</h3>
+<pre><code class="language-bash">cargo test                    # run all tests
+cargo test -- --nocapture    # show println! output
+cargo test test_name         # run specific test
+cargo test -- --ignored      # run ignored tests
+cargo test --test integration_test  # specific integration test</code></pre><h2 id="sec-20-advanced-features">20. Advanced Features</h2>
+<h3 id="sec-unsafe-rust">Unsafe Rust</h3>
+<pre><code class="language-rust">// Dereference raw pointers
+let mut num = 5;
+let r1 = &amp;num as *const i32;
+let r2 = &amp;mut num as *mut i32;
+unsafe {
+    println!("r1 is: {}", *r1);
+    println!("r2 is: {}", *r2);
+}
+
+// Call unsafe functions
+unsafe fn dangerous() {}
+unsafe { dangerous(); }
+
+// Access/modify mutable static variables
+static mut COUNTER: u32 = 0;
+unsafe { COUNTER += 1; }
+
+// Implement unsafe trait
+unsafe trait Foo {}
+unsafe impl Foo for i32 {}</code></pre><h3 id="sec-macros-declarative">Macros (Declarative)</h3>
+<pre><code class="language-rust">macro_rules! vec {
+    ( $( $x:expr ),* ) =&gt; {
+        {
+            let mut temp_vec = Vec::new();
+            $(
+                temp_vec.push($x);
+            )*
+            temp_vec
+        }
+    };
+}
+
+// Usage
+let v = vec![1, 2, 3];</code></pre><h3 id="sec-procedural-macros-derive">Procedural Macros (derive)</h3>
+<pre><code class="language-rust">// In a separate crate
+use proc_macro::TokenStream;
+
+#[proc_macro_derive(HelloMacro)]
+pub fn hello_macro_derive(input: TokenStream) -&gt; TokenStream {
+    // implementation
+}</code></pre><h3 id="sec-associated-types">Associated Types</h3>
+<pre><code class="language-rust">trait Iterator {
+    type Item;  // associated type
+    
+    fn next(&amp;mut self) -&gt; Option&lt;Self::Item&gt;;
+}</code></pre><h3 id="sec-operator-overloading">Operator Overloading</h3>
+<pre><code class="language-rust">use std::ops::Add;
+
+#[derive(Debug, PartialEq)]
+struct Point {
+    x: i32,
+    y: i32,
+}
+
+impl Add for Point {
+    type Output = Point;
+    
+    fn add(self, other: Point) -&gt; Point {
+        Point {
+            x: self.x + other.x,
+            y: self.y + other.y,
+        }
+    }
+}</code></pre><h3 id="sec-type-conversions-frominto">Type Conversions (From/Into)</h3>
+<pre><code class="language-rust">impl From&lt;String&gt; for MyType {
+    fn from(s: String) -&gt; Self {
+        MyType { value: s }
+    }
+}
+
+let my = MyType::from(String::from("hello"));
+
+// Into is automatic when From is implemented
+let my: MyType = String::from("hello").into();</code></pre><h2 id="sec-21-common-macros">21. Common Macros</h2>
+<div class="tablebox"><table>
+<thead>
+<tr class="header">
+<th>Macro</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>println!()</code></td>
+<td>Print with newline</td>
+</tr>
+<tr class="even">
+<td><code>print!()</code></td>
+<td>Print without newline</td>
+</tr>
+<tr class="odd">
+<td><code>format!()</code></td>
+<td>Format string</td>
+</tr>
+<tr class="even">
+<td><code>vec![]</code></td>
+<td>Create vector</td>
+</tr>
+<tr class="odd">
+<td><code>assert!()</code></td>
+<td>Assert condition</td>
+</tr>
+<tr class="even">
+<td><code>assert_eq!()</code></td>
+<td>Assert equality</td>
+</tr>
+<tr class="odd">
+<td><code>unreachable!()</code></td>
+<td>Mark unreachable code</td>
+</tr>
+<tr class="even">
+<td><code>todo!()</code></td>
+<td>Mark incomplete code</td>
+</tr>
+<tr class="odd">
+<td><code>unimplemented!()</code></td>
+<td>Mark unimplemented code</td>
+</tr>
+<tr class="even">
+<td><code>panic!()</code></td>
+<td>Panic with message</td>
+</tr>
+<tr class="odd">
+<td><code>include_str!()</code></td>
+<td>Include file as string</td>
+</tr>
+<tr class="even">
+<td><code>include_bytes!()</code></td>
+<td>Include file as bytes</td>
+</tr>
+<tr class="odd">
+<td><code>concat!()</code></td>
+<td>Concatenate literals</td>
+</tr>
+<tr class="even">
+<td><code>stringify!()</code></td>
+<td>Stringify expression</td>
+</tr>
+<tr class="odd">
+<td><code>cfg!()</code></td>
+<td>Compile-time configuration</td>
+</tr>
+<tr class="even">
+<td><code>env!()</code></td>
+<td>Environment variable</td>
+</tr>
+<tr class="odd">
+<td><code>file!()</code></td>
+<td>Current file</td>
+</tr>
+<tr class="even">
+<td><code>line!()</code></td>
+<td>Current line</td>
+</tr>
+<tr class="odd">
+<td><code>column!()</code></td>
+<td>Current column</td>
+</tr>
+<tr class="even">
+<td><code>module_path!()</code></td>
+<td>Current module path</td>
+</tr>
+</tbody>
+</table>
+
+</div><h2 id="sec-22-cargo-commands">22. Cargo Commands</h2>
+<h3 id="sec-basic-commands">Basic Commands</h3>
+<pre><code class="language-bash">cargo new project_name     # create new binary project
+cargo new --lib project_name  # create new library
+cargo build                # build project
+cargo build --release      # build with optimizations
+cargo run                  # build and run
+cargo check                # check without building
+cargo test                 # run tests
+cargo doc                  # generate documentation
+cargo doc --open           # open docs in browser
+cargo clean                # remove target directory
+cargo update               # update dependencies</code></pre><h3 id="sec-advanced-commands">Advanced Commands</h3>
+<pre><code class="language-bash">cargo add crate_name       # add dependency
+cargo remove crate_name    # remove dependency
+cargo tree                 # show dependency tree
+cargo fmt                  # format code
+cargo clippy               # lint code
+cargo bench                # run benchmarks
+cargo install crate_name   # install binary crate
+cargo uninstall crate_name # uninstall
+cargo publish              # publish to crates.io
+cargo login                # login to crates.io</code></pre><h3 id="sec-workspace-commands">Workspace Commands</h3>
+<pre><code class="language-bash">cargo new my-workspace --bin
+# Create Cargo.toml workspace
+[workspace]
+members = ["adder", "subtractor"]</code></pre><h3 id="sec-configuration-configtoml">Configuration (config.toml)</h3>
+<pre><code class="language-toml">[build]
+rustflags = ["-C", "target-cpu=native"]
+
+[target.x86_64-unknown-linux-gnu]
+linker = "clang"
+
+[alias]
+a = "run --release"
+t = "test"</code></pre><h2 id="sec-quick-reference">Quick Reference</h2>
+<h3 id="sec-common-patterns">Common Patterns</h3>
+<p><strong>Read file contents:</strong></p>
+<pre><code class="language-rust">use std::fs;
+let contents = fs::read_to_string("file.txt")?;</code></pre><p><strong>Write to file:</strong></p>
+<pre><code class="language-rust">use std::fs::File;
+use std::io::Write;
+let mut file = File::create("file.txt")?;
+file.write_all(b"Hello")?;</code></pre><p><strong>Parse string to number:</strong></p>
+<pre><code class="language-rust">let num: i32 = "42".parse()?;</code></pre><p><strong>Match multiple patterns:</strong></p>
+<pre><code class="language-rust">match value {
+    1 | 2 | 3 =&gt; println!("1-3"),
+    4..=10 =&gt; println!("4-10"),
+    _ =&gt; (),
+}</code></pre><p><strong>String to Vec<char>:</char></strong></p>
+<pre><code class="language-rust">let chars: Vec&lt;char&gt; = "hello".chars().collect();</code></pre><p><strong>Vec to String:</strong></p>
+<pre><code class="language-rust">let s: String = vec!['h', 'e', 'l', 'l', 'o'].into_iter().collect();</code></pre><p><strong>Sleep/delay:</strong></p>
+<pre><code class="language-rust">use std::thread;
+use std::time::Duration;
+thread::sleep(Duration::from_secs(1));
+thread::sleep(Duration::from_millis(100));</code></pre><p><strong>Time measurement:</strong></p>
+<pre><code class="language-rust">use std::time::Instant;
+let start = Instant::now();
+// code
+println!("{:?}", start.elapsed());</code></pre><p><em>This cheatsheet covers the most essential Rust programming concepts. For more details, refer to <a href="https://doc.rust-lang.org/book/">The Rust Book</a> and <a href="https://doc.rust-lang.org/rust-by-example/">Rust by Example</a>.</em></p>
+<!-- POST BODY END -->
+</div>
+<nav class="more-guides" aria-label="Related guides"><strong>More in Programming</strong><div><a href="../c/">C ↗</a><a href="../csharp/">C# ↗</a><a href="../php/">PHP ↗</a><a href="../../#cat-1">View all 27</a></div></nav><div class="neighbors" role="navigation" aria-label="Adjacent cheat sheets"><a rel="prev" href="../ruby/"><small>← Previous</small><strong>Ruby</strong><span>Programming</span></a><a rel="next" href="../secure-scripting/"><small>Next →</small><strong>Secure Scripting</strong><span>Programming</span></a></div><a class="back" href="../../#library">← All cheat sheets</a></div>
+<aside id="outline"><b data-i="onThisPage">On this page</b><a href="#command-guide">Rust commands</a><a href="#working-examples">Working examples</a><a href="#sec-1-basic-syntax">1. Basic Syntax</a><a href="#sec-2-variables-and-mutability">2. Variables and Mutability</a><a href="#sec-3-data-types">3. Data Types</a><a href="#sec-4-functions">4. Functions</a><a href="#sec-5-control-flow">5. Control Flow</a><a href="#sec-6-ownership-and-borrowing">6. Ownership and Borrowing</a><a href="#sec-7-structs">7. Structs</a><a href="#sec-8-enums-and-pattern-matching">8. Enums and Pattern Matching</a><a href="#sec-9-collections">9. Collections</a><a href="#sec-10-error-handling">10. Error Handling</a><a href="#sec-11-generics">11. Generics</a><a href="#sec-12-traits">12. Traits</a><a href="#sec-13-lifetimes">13. Lifetimes</a><a href="#sec-14-closures">14. Closures</a><a href="#sec-15-iterators">15. Iterators</a><a href="#sec-16-smart-pointers">16. Smart Pointers</a><a href="#sec-17-concurrency">17. Concurrency</a><a href="#sec-18-modules-and-crates">18. Modules and Crates</a><a href="#sec-19-testing">19. Testing</a><a href="#sec-20-advanced-features">20. Advanced Features</a><a href="#sec-21-common-macros">21. Common Macros</a><a href="#sec-22-cargo-commands">22. Cargo Commands</a><a href="#sec-quick-reference">Quick Reference</a></aside></div>
+<div class="floats"><button class="settings" aria-label="Reading settings" title="Settings"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 7h5m4 0h11M2 17h11m4 0h5"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg></button><a href="#top" aria-label="Back to top">↑</a></div>
+<dialog id="prefs"><div class="cap"><strong data-i="settings">Settings</strong><button data-close aria-label="Close">✕</button></div><div id="options"></div></dialog>
+<dialog id="zoom"><button data-close aria-label="Close">✕</button><img alt="Expanded diagram"></dialog>
+</main>
+<footer><div class="wrap"><div class="columns"><div><a class="brand" href="../../"><img src="../../assets/mark.svg" width="36" height="36" alt="">CheatNotes</a><p>Open-source references for programming, databases, and security.</p><a href="mailto:awjunaid@proton.me">awjunaid@proton.me</a></div><div><h2>Explore</h2><a href="../../#library">Cheat sheets</a><a href="../../#bookmarks">Bookmarks</a><a href="../../about/">About us</a></div><div><h2>Community</h2><a href="../../contribution/">Contribute</a><a href="../../contact/">Contact</a><a href="https://github.com/cheatnotes/cheatnotes">GitHub ↗</a></div><div><h2>Policies</h2><a href="../../privacy-policy/">Privacy policy</a><a href="../../terms-and-conditions/">Terms and conditions</a><a href="https://github.com/cheatnotes/cheatnotes/blob/main/SECURITY.md">Security policy ↗</a></div></div><div class="bottom"><span>© <span id="year">2026</span> Cheat Notes For Dummies</span><div><button id="sharelink">Copy page link</button><a href="#top">Back to top ↑</a></div></div></div></footer><div role="status" id="toast"></div><script defer src="../../assets/common.js"></script>
+<script src="../../assets/vendor/purify.js"></script>
+<script src="../../assets/vendor/marked.js"></script>
+<script src="../../assets/markdown.js"></script>
+<script src="../../assets/reader.js"></script><script>if(location.protocol==='file:')for(const a of document.links){const h=a.getAttribute('href');if(h && /^\.\.?\/[^#]*\/(?:#.*)?$|^\.\.?\/?(?:#.*)?$/.test(h))a.href=h.replace(/\/(?=#|$)/,'/index.html')}</script><script src="../../assets/header.js"></script><script src="../../assets/commands.js"></script><a class="support-fallback" href="https://www.buymeacoffee.com/awjunaid" target="_blank" rel="noopener noreferrer">Buy me a coffee ↗</a>
+<script defer data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="awjunaid" data-description="Support me on Buy me a coffee!" data-message="Support my work and help me create more free cybersecurity, programming, and technical resources." data-color="#FF5F5F" data-position="Right" data-x_margin="18" data-y_margin="18"></script></body></html>
