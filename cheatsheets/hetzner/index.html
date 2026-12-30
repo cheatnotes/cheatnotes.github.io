@@ -1,0 +1,1886 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="tR05lOekMlvyW2aQhkb6RSHb5uMJy-KS9ENMnnBA7nk" />
+<meta name="msvalidate.01" content="C478675322B3A175B29EBD6032D910E5" />
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TB678975"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hetzner Cloud Cheat Sheet | CheatNotes</title>
+<meta name="description" content="Hetzner Cloud cheat sheet. Export server inventory with hcloud and flag machines outside the running state.">
+<link rel="canonical" href="https://cheatnotes.github.io/cheatsheets/hetzner/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="theme-color" content="#f2fcf6">
+<meta name="application-name" content="CheatNotes">
+<meta name="author" content="CheatNotes">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="CheatNotes">
+<meta property="og:url" content="https://cheatnotes.github.io/cheatsheets/hetzner/">
+<meta property="og:title" content="Hetzner Cloud Cheat Sheet | CheatNotes">
+<meta property="og:description" content="Hetzner Cloud cheat sheet. Export server inventory with hcloud and flag machines outside the running state.">
+<meta property="og:image" content="https://cheatnotes.github.io/social-images/hetzner.png">
+<meta property="og:image:secure_url" content="https://cheatnotes.github.io/social-images/hetzner.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hetzner Cloud Cheat Sheet by CheatNotes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hetzner Cloud Cheat Sheet | CheatNotes">
+<meta name="twitter:description" content="Hetzner Cloud cheat sheet. Export server inventory with hcloud and flag machines outside the running state.">
+<meta name="twitter:image" content="https://cheatnotes.github.io/social-images/hetzner-twitter.png">
+<meta name="twitter:image:alt" content="Hetzner Cloud Cheat Sheet by CheatNotes">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Hetzner Cloud Cheat Sheet", "description": "Hetzner Cloud cheat sheet. Export server inventory with hcloud and flag machines outside the running state.", "url": "https://cheatnotes.github.io/cheatsheets/hetzner/", "mainEntityOfPage": "https://cheatnotes.github.io/cheatsheets/hetzner/", "author": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/"}, "image": "https://cheatnotes.github.io/social-images/hetzner.png", "inLanguage": "en", "keywords": ["Hetzner Cloud Cheat Sheet", "Cloud", "Hetzner Cloud examples", "Hetzner Cloud reference"], "articleSection": "Cloud", "publisher": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/", "logo": "https://cheatnotes.github.io/assets/apple-touch-icon.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CheatNotes", "item": "https://cheatnotes.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Cloud", "item": "https://cheatnotes.github.io/#cat-9"}, {"@type": "ListItem", "position": 3, "name": "Hetzner Cloud Cheat Sheet", "item": "https://cheatnotes.github.io/cheatsheets/hetzner/"}]}]}</script>
+<link rel="stylesheet" href="../../assets/site.css"><meta name="keywords" content="Hetzner Cloud Cheat Sheet, Cloud, Hetzner Cloud examples, Hetzner Cloud reference"><link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/markdown.css">
+<link rel="stylesheet" href="../../assets/header.css">
+<link rel="stylesheet" href="../../assets/commands.css"></head>
+<body id="top">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TB678975" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<header class="mast"><div class="wrap">
+<a class="brand" href="../../" aria-label="CheatNotes home"><img src="../../assets/mark.svg" width="36" height="36" alt=""><span>Cheat<b>Notes</b></span></a>
+<nav aria-label="Main" id="main-nav"><a id="browse" aria-current="true" href="../../#library"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m16 6 4 14" />
+  <path d="M12 6v14" />
+  <path d="M8 8v12" />
+  <path d="M4 4v16" />
+</svg>Cheat sheets</a><a id="saved" href="../../#bookmarks"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+</svg>Bookmarks<span id="count"></span></a><a  href="../../contribution/">Contribute</a><a id="about" href="../../about/">About</a><a class="reach" href="../../contact/">Contact</a></nav>
+<div class="head-tools"><a class="head-find" aria-label="Search cheat sheets" title="Search cheat sheets" href="../../#find-"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" />
+</svg></a>
+<a class="github" href="https://github.com/cheatnotes/cheatnotes.github.io" target="_blank" rel="noopener" aria-label="GitHub repository"><img src="../../assets/github.svg" width="19" height="19" alt=""><span>GitHub</span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg></a>
+<button class="menu-btn" aria-controls="main-nav" aria-expanded="false" aria-label="Open navigation"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <line x1="4" x2="20" y1="12" y2="12" />
+  <line x1="4" x2="20" y1="6" y2="6" />
+  <line x1="4" x2="20" y1="18" y2="18" />
+</svg></button></div>
+</div></header>
+<main id="reader" data-slug="hetzner">
+<div id="progressline"></div>
+<div class="strip"><div class="crumbs"><a href="../../">Home</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><a href="../../#cat-9">Cloud</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><strong>Hetzner Cloud</strong></div>
+<div class="controls"><button id="sides" data-i="docsBtn">Docs</button><button id="tocToggle" data-i="onThisPage">On this page</button><button id="theme">Light</button><button class="settings" data-i="settings">Settings</button></div></div>
+<div class="columns3">
+<aside id="libraryside" aria-label="Cheat sheet navigation"><div class="libhead"><div class="tabbar"><button id="libtab" aria-pressed="true">Library · 182</button><button id="topictab" aria-pressed="false">Topics</button></div><label class="libsearch"><i class="glyph search-icon"></i><input type="search" id="filtertopic" autocomplete="off" aria-label="Search cheat sheets" placeholder="Search sheets…"></label></div><div id="directory"><details data-category="Programming"><summary>Programming<span>27</span></summary><a href="../assembly-language/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../c/"><img src="../../assets/c.svg" width="17" height="17" alt="">C</a><a href="../csharp/"><img src="../../assets/csharp.svg" width="17" height="17" alt="">C#</a><a href="../cpp/"><img src="../../assets/cplusplus.svg" width="17" height="17" alt="">C++</a><a href="../dart/"><img src="../../assets/dart.svg" width="17" height="17" alt="">Dart</a><a href="../erlang/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Erlang</a><a href="../fortran/"><img src="../../assets/icons/sigma.svg" width="17" height="17" alt="">Fortran</a><a href="../go/"><img src="../../assets/go.svg" width="17" height="17" alt="">Go</a><a href="../java/"><img src="../../assets/java.svg" width="17" height="17" alt="">Java</a><a href="../javascript/"><img src="../../assets/javascript.svg" width="17" height="17" alt="">JavaScript</a><a href="../json/"><img src="../../assets/icons/braces.svg" width="17" height="17" alt="">JSON</a><a href="../julia/"><img src="../../assets/icons/orbit.svg" width="17" height="17" alt="">Julia</a><a href="../kotlin/"><img src="../../assets/kotlin.svg" width="17" height="17" alt="">Kotlin</a><a href="../mastering-python/"><img src="../../assets/icons/book-marked.svg" width="17" height="17" alt="">Mastering Python</a><a href="../matlab/"><img src="../../assets/icons/chart-spline.svg" width="17" height="17" alt="">MATLAB</a><a href="../perl/"><img src="../../assets/perl.svg" width="17" height="17" alt="">Perl</a><a href="../php/"><img src="../../assets/php.svg" width="17" height="17" alt="">PHP</a><a href="../powershell-reference/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">PowerShell Essentials</a><a href="../python/"><img src="../../assets/python.svg" width="17" height="17" alt="">Python</a><a href="../r/"><img src="../../assets/icons/chart-scatter.svg" width="17" height="17" alt="">R</a><a href="../ruby/"><img src="../../assets/ruby.svg" width="17" height="17" alt="">Ruby</a><a href="../rust/"><img src="../../assets/rust.svg" width="17" height="17" alt="">Rust</a><a href="../secure-scripting/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">Secure Scripting</a><a href="../swift/"><img src="../../assets/swift.svg" width="17" height="17" alt="">Swift</a><a href="../typescript/"><img src="../../assets/typescript.svg" width="17" height="17" alt="">TypeScript</a><a href="../webassembly/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">WebAssembly</a><a href="../windows-batch/"><img src="../../assets/icons/file-code.svg" width="17" height="17" alt="">Windows Batch</a></details><details data-category="Databases"><summary>Databases<span>13</span></summary><a href="../database-controls/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Hardening</a><a href="../elasticsearch/"><img src="../../assets/elasticsearch.svg" width="17" height="17" alt="">Elasticsearch</a><a href="../mariadb/"><img src="../../assets/mariadb.svg" width="17" height="17" alt="">MariaDB</a><a href="../mongodb/"><img src="../../assets/mongodb.svg" width="17" height="17" alt="">MongoDB</a><a href="../mysql/"><img src="../../assets/mysql.svg" width="17" height="17" alt="">MySQL</a><a href="../nosql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">NoSQL</a><a href="../oracledb/"><img src="../../assets/oracle.svg" width="17" height="17" alt="">Oracle Database</a><a href="../postgresql/"><img src="../../assets/postgresql.svg" width="17" height="17" alt="">PostgreSQL</a><a href="../redis/"><img src="../../assets/redis.svg" width="17" height="17" alt="">Redis</a><a href="../query-design/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">Secure Query Design</a><a href="../sql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">SQL</a><a href="../mssql/"><img src="../../assets/microsoftsqlserver.svg" width="17" height="17" alt="">SQL Server</a><a href="../sqlite/"><img src="../../assets/sqlite.svg" width="17" height="17" alt="">SQLite</a></details><details data-category="Security"><summary>Security<span>25</span></summary><a href="../access-models/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Access Control Models</a><a href="../cryptography/"><img src="../../assets/icons/lock-keyhole.svg" width="17" height="17" alt="">Applied Cryptography</a><a href="../assessment-scope/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Assessment Scope</a><a href="../defensive-tools/"><img src="../../assets/icons/shield-plus.svg" width="17" height="17" alt="">Defensive Security Tools</a><a href="../dependency-audits/"><img src="../../assets/icons/package-check.svg" width="17" height="17" alt="">Dependency Audits</a><a href="../forensic-response/"><img src="../../assets/icons/fingerprint.svg" width="17" height="17" alt="">Forensic Response</a><a href="../framework-controls/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">Framework Security</a><a href="../hardware-controls/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Hardware Protection</a><a href="../js-sql-injection/"><img src="../../assets/icons/file-lock-2.svg" width="17" height="17" alt="">JavaScript SQL Safety</a><a href="../layer-2-security/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Layer 2 Security</a><a href="../layered-controls/"><img src="../../assets/icons/shield.svg" width="17" height="17" alt="">Layered Defenses</a><a href="../osint-ethics/"><img src="../../assets/icons/scale.svg" width="17" height="17" alt="">OSINT Ethics</a><a href="../owasp-checklist/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">OWASP Review Checklist</a><a href="../owasp-concepts/"><img src="../../assets/icons/book-open.svg" width="17" height="17" alt="">OWASP Risk Concepts</a><a href="../owasp-top-10/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">OWASP Top 10</a><a href="../privilege-review/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Privilege Review</a><a href="../responsible-reporting/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Responsible Disclosure</a><a href="../tool-governance/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Security Tool Controls</a><a href="../session-security/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Session Security</a><a href="../startup-audit/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">Startup Auditing</a><a href="../stored-sqli/"><img src="../../assets/icons/database-backup.svg" width="17" height="17" alt="">Stored SQL Injection Prevention</a><a href="../union-sql-injection-attack/"><img src="../../assets/icons/combine.svg" width="17" height="17" alt="">UNION SQL Injection Prevention</a><a href="../web-ctf/"><img src="../../assets/icons/flag.svg" width="17" height="17" alt="">Web CTF Defense</a><a href="../web-assessment/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Web Security Reviews</a><a href="../browser-security/"><img src="../../assets/icons/panels-top-left.svg" width="17" height="17" alt="">XSS Prevention</a></details><details data-category="Computer Science"><summary>Computer Science<span>11</span></summary><a href="../algorithms/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Algorithms &amp; Data Structures</a><a href="../assembly/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../binary-foundations/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Binary Foundations</a><a href="../computer-circuits/"><img src="../../assets/icons/circuit-board.svg" width="17" height="17" alt="">Computer Circuits</a><a href="../hardware/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Hardware</a><a href="../computer-organization/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Organization</a><a href="../computer-vision/"><img src="../../assets/icons/scan-eye.svg" width="17" height="17" alt="">Computer Vision</a><a href="../deep-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Deep Learning</a><a href="../large-language-models/"><img src="../../assets/icons/messages-square.svg" width="17" height="17" alt="">Large Language Models</a><a href="../local-mac/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Local MAC Addresses</a><a href="../machine-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Machine Learning</a></details><details data-category="Infrastructure"><summary>Infrastructure<span>13</span></summary><a href="../cisco-ios/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">Cisco IOS</a><a href="../cloud-systems/"><img src="../../assets/icons/cloud.svg" width="17" height="17" alt="">Cloud Systems</a><a href="../networking/"><img src="../../assets/icons/globe.svg" width="17" height="17" alt="">Computer Networking</a><a href="../container-controls/"><img src="../../assets/icons/container.svg" width="17" height="17" alt="">Container Security</a><a href="../devops/"><img src="../../assets/icons/infinity.svg" width="17" height="17" alt="">DevOps Engineering</a><a href="../industrial-security/"><img src="../../assets/icons/factory.svg" width="17" height="17" alt="">Industrial Security</a><a href="../ip-headers/"><img src="../../assets/icons/layers.svg" width="17" height="17" alt="">IP Packet Headers</a><a href="../network-boundaries/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Network Boundaries</a><a href="../service-ports/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Network Service Ports</a><a href="../tcp-ip/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">TCP/IP</a><a href="../tcpdump/"><img src="../../assets/icons/cable.svg" width="17" height="17" alt="">tcpdump</a><a href="../windows-cmd/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Windows CMD</a><a href="../wireshark/"><img src="../../assets/icons/activity.svg" width="17" height="17" alt="">Wireshark Filters</a></details><details data-category="Further Reading"><summary>Further Reading<span>8</span></summary><a href="../arp-defense/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">ARP Defense</a><a href="../database-systems/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Systems</a><a href="../kali-administration/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Kali Linux Administration</a><a href="../quantum-foundations/"><img src="../../assets/icons/atom.svg" width="17" height="17" alt="">Quantum Mechanics</a><a href="../search-operators/"><img src="../../assets/icons/search.svg" width="17" height="17" alt="">Search Operators</a><a href="../security-reporting/"><img src="../../assets/icons/file-check-2.svg" width="17" height="17" alt="">Security Assessment Reporting</a><a href="../social-engineering-defense/"><img src="../../assets/icons/users-round.svg" width="17" height="17" alt="">Social Engineering Defense</a><a href="../human-brain/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">The Human Brain</a></details><details data-category="Frameworks"><summary>Frameworks<span>20</span></summary><a href="../angular/"><img src="../../assets/icons/fw-angular.svg" width="17" height="17" alt="">Angular</a><a href="../aspnet-core/"><img src="../../assets/icons/fw-aspnet-core.svg" width="17" height="17" alt="">ASP.NET Core</a><a href="../astro/"><img src="../../assets/icons/fw-astro.svg" width="17" height="17" alt="">Astro</a><a href="../django/"><img src="../../assets/icons/fw-django.svg" width="17" height="17" alt="">Django</a><a href="../express/"><img src="../../assets/icons/fw-express.svg" width="17" height="17" alt="">Express.js</a><a href="../fastapi/"><img src="../../assets/icons/fw-fastapi.svg" width="17" height="17" alt="">FastAPI</a><a href="../fastify/"><img src="../../assets/icons/fw-fastify.svg" width="17" height="17" alt="">Fastify</a><a href="../flask/"><img src="../../assets/icons/fw-flask.svg" width="17" height="17" alt="">Flask</a><a href="../flutter/"><img src="../../assets/icons/fw-flutter.svg" width="17" height="17" alt="">Flutter</a><a href="../laravel/"><img src="../../assets/icons/fw-laravel.svg" width="17" height="17" alt="">Laravel</a><a href="../nestjs/"><img src="../../assets/icons/fw-nestjs.svg" width="17" height="17" alt="">NestJS</a><a href="../nextjs/"><img src="../../assets/icons/fw-nextjs.svg" width="17" height="17" alt="">Next.js</a><a href="../nuxt/"><img src="../../assets/icons/fw-nuxt.svg" width="17" height="17" alt="">Nuxt</a><a href="../react/"><img src="../../assets/icons/fw-react.svg" width="17" height="17" alt="">React</a><a href="../rails/"><img src="../../assets/icons/fw-rails.svg" width="17" height="17" alt="">Ruby on Rails</a><a href="../solidjs/"><img src="../../assets/icons/fw-solidjs.svg" width="17" height="17" alt="">SolidJS</a><a href="../spring-boot/"><img src="../../assets/icons/fw-spring-boot.svg" width="17" height="17" alt="">Spring Boot</a><a href="../svelte/"><img src="../../assets/icons/fw-svelte.svg" width="17" height="17" alt="">Svelte</a><a href="../sveltekit/"><img src="../../assets/icons/fw-sveltekit.svg" width="17" height="17" alt="">SvelteKit</a><a href="../vue/"><img src="../../assets/icons/fw-vue.svg" width="17" height="17" alt="">Vue.js</a></details><details data-category="DevOps Tools"><summary>DevOps Tools<span>20</span></summary><a href="../ansible/"><img src="../../assets/icons/ops-ansible.svg" width="17" height="17" alt="">Ansible</a><a href="../argo-cd/"><img src="../../assets/icons/ops-argo-cd.svg" width="17" height="17" alt="">Argo CD</a><a href="../caddy/"><img src="../../assets/icons/ops-caddy.svg" width="17" height="17" alt="">Caddy</a><a href="../circleci/"><img src="../../assets/icons/ops-circleci.svg" width="17" height="17" alt="">CircleCI</a><a href="../docker/"><img src="../../assets/icons/ops-docker.svg" width="17" height="17" alt="">Docker</a><a href="../git/"><img src="../../assets/icons/ops-git.svg" width="17" height="17" alt="">Git</a><a href="../github-actions/"><img src="../../assets/icons/ops-github-actions.svg" width="17" height="17" alt="">GitHub Actions</a><a href="../gitlab-ci/"><img src="../../assets/icons/ops-gitlab-ci.svg" width="17" height="17" alt="">GitLab CI/CD</a><a href="../grafana/"><img src="../../assets/icons/ops-grafana.svg" width="17" height="17" alt="">Grafana</a><a href="../helm/"><img src="../../assets/icons/ops-helm.svg" width="17" height="17" alt="">Helm</a><a href="../jenkins/"><img src="../../assets/icons/ops-jenkins.svg" width="17" height="17" alt="">Jenkins</a><a href="../kubernetes/"><img src="../../assets/icons/ops-kubernetes.svg" width="17" height="17" alt="">Kubernetes</a><a href="../nginx/"><img src="../../assets/icons/ops-nginx.svg" width="17" height="17" alt="">NGINX</a><a href="../opentelemetry/"><img src="../../assets/icons/ops-opentelemetry.svg" width="17" height="17" alt="">OpenTelemetry</a><a href="../opentofu/"><img src="../../assets/icons/ops-opentofu.svg" width="17" height="17" alt="">OpenTofu</a><a href="../podman/"><img src="../../assets/icons/ops-podman.svg" width="17" height="17" alt="">Podman</a><a href="../prometheus/"><img src="../../assets/icons/ops-prometheus.svg" width="17" height="17" alt="">Prometheus</a><a href="../pulumi/"><img src="../../assets/icons/ops-pulumi.svg" width="17" height="17" alt="">Pulumi</a><a href="../terraform/"><img src="../../assets/icons/ops-terraform.svg" width="17" height="17" alt="">Terraform</a><a href="../traefik/"><img src="../../assets/icons/ops-traefik.svg" width="17" height="17" alt="">Traefik</a></details><details data-category="Cloud" open><summary>Cloud<span>20</span></summary><a href="../linode/"><img src="../../assets/icons/cl-linode.svg" width="17" height="17" alt="">Akamai Linode</a><a href="../alibaba-cloud/"><img src="../../assets/icons/cl-alibaba-cloud.svg" width="17" height="17" alt="">Alibaba Cloud</a><a href="../aws/"><img src="../../assets/icons/cl-aws.svg" width="17" height="17" alt="">AWS</a><a href="../backblaze/"><img src="../../assets/icons/cl-backblaze.svg" width="17" height="17" alt="">Backblaze B2</a><a href="../cloudflare/"><img src="../../assets/icons/cl-cloudflare.svg" width="17" height="17" alt="">Cloudflare Workers</a><a href="../digitalocean/"><img src="../../assets/icons/cl-digitalocean.svg" width="17" height="17" alt="">DigitalOcean</a><a href="../firebase/"><img src="../../assets/icons/cl-firebase.svg" width="17" height="17" alt="">Firebase Hosting</a><a href="../google-cloud/"><img src="../../assets/icons/cl-google-cloud.svg" width="17" height="17" alt="">Google Cloud</a><a href="../hetzner/" aria-current="page" class="current"><img src="../../assets/icons/cl-hetzner.svg" width="17" height="17" alt="">Hetzner Cloud</a><a href="../ibm-cloud/"><img src="../../assets/icons/cl-ibm-cloud.svg" width="17" height="17" alt="">IBM Cloud</a><a href="../azure/"><img src="../../assets/icons/cl-azure.svg" width="17" height="17" alt="">Microsoft Azure</a><a href="../netlify/"><img src="../../assets/icons/cl-netlify.svg" width="17" height="17" alt="">Netlify</a><a href="../openstack/"><img src="../../assets/icons/cl-openstack.svg" width="17" height="17" alt="">OpenStack</a><a href="../oracle-cloud/"><img src="../../assets/icons/cl-oracle-cloud.svg" width="17" height="17" alt="">Oracle Cloud Infrastructure</a><a href="../railway/"><img src="../../assets/icons/cl-railway.svg" width="17" height="17" alt="">Railway</a><a href="../render/"><img src="../../assets/icons/cl-render.svg" width="17" height="17" alt="">Render</a><a href="../snowflake/"><img src="../../assets/icons/cl-snowflake.svg" width="17" height="17" alt="">Snowflake</a><a href="../supabase/"><img src="../../assets/icons/cl-supabase.svg" width="17" height="17" alt="">Supabase</a><a href="../vercel/"><img src="../../assets/icons/cl-vercel.svg" width="17" height="17" alt="">Vercel</a><a href="../vultr/"><img src="../../assets/icons/cl-vultr.svg" width="17" height="17" alt="">Vultr</a></details><details data-category="AI Development"><summary>AI Development<span>25</span></summary><a href="../ai-agents/"><img src="../../assets/icons/cl-ai-agents.svg" width="17" height="17" alt="">AI Agents</a><a href="../ai-coding/"><img src="../../assets/icons/cl-ai-coding.svg" width="17" height="17" alt="">AI-Assisted Coding</a><a href="../claude/"><img src="../../assets/icons/ai-claude.svg" width="17" height="17" alt="">Claude API</a><a href="../claude-code/"><img src="../../assets/icons/ai-claude-code.svg" width="17" height="17" alt="">Claude Code</a><a href="../cursor/"><img src="../../assets/icons/ai-cursor.svg" width="17" height="17" alt="">Cursor</a><a href="../gemini/"><img src="../../assets/icons/ai-gemini.svg" width="17" height="17" alt="">Google Gemini API</a><a href="../gradio/"><img src="../../assets/icons/ai-gradio.svg" width="17" height="17" alt="">Gradio</a><a href="../hugging-face/"><img src="../../assets/icons/ai-hugging-face.svg" width="17" height="17" alt="">Hugging Face Transformers</a><a href="../keras/"><img src="../../assets/icons/ai-keras.svg" width="17" height="17" alt="">Keras</a><a href="../langchain/"><img src="../../assets/icons/ai-langchain.svg" width="17" height="17" alt="">LangChain</a><a href="../langgraph/"><img src="../../assets/icons/ai-langgraph.svg" width="17" height="17" alt="">LangGraph</a><a href="../mlflow/"><img src="../../assets/icons/ai-mlflow.svg" width="17" height="17" alt="">MLflow</a><a href="../mcp/"><img src="../../assets/icons/cl-mcp.svg" width="17" height="17" alt="">Model Context Protocol</a><a href="../n8n/"><img src="../../assets/icons/ai-n8n.svg" width="17" height="17" alt="">n8n</a><a href="../ollama/"><img src="../../assets/icons/ai-ollama.svg" width="17" height="17" alt="">Ollama</a><a href="../onnx/"><img src="../../assets/icons/ai-onnx.svg" width="17" height="17" alt="">ONNX Runtime</a><a href="../openai/"><img src="../../assets/icons/ai-openai.svg" width="17" height="17" alt="">OpenAI Responses API</a><a href="../opencv/"><img src="../../assets/icons/ai-opencv.svg" width="17" height="17" alt="">OpenCV</a><a href="../pytorch/"><img src="../../assets/icons/ai-pytorch.svg" width="17" height="17" alt="">PyTorch</a><a href="../qdrant/"><img src="../../assets/icons/ai-qdrant.svg" width="17" height="17" alt="">Qdrant</a><a href="../rag/"><img src="../../assets/icons/cl-rag.svg" width="17" height="17" alt="">Retrieval-Augmented Generation</a><a href="../scikit-learn/"><img src="../../assets/icons/ai-scikit-learn.svg" width="17" height="17" alt="">scikit-learn</a><a href="../streamlit/"><img src="../../assets/icons/ai-streamlit.svg" width="17" height="17" alt="">Streamlit</a><a href="../tensorflow/"><img src="../../assets/icons/ai-tensorflow.svg" width="17" height="17" alt="">TensorFlow</a><a href="../token-efficiency/"><img src="../../assets/icons/cl-token-efficiency.svg" width="17" height="17" alt="">Token Efficiency</a></details></div><div id="topiclinks" hidden><a href="#command-guide">Hetzner Cloud commands</a><a href="#samplejson">sample.json</a><a href="#reviewpy">review.py</a><a href="#ref-1-practice-lab">Practice lab</a><a href="#ref-3-hetzner-cloud-reference">Hetzner Cloud reference</a><a href="#ref-4-terraform-docs-docs-terraform-firewall-lookup">Terraform · Docs · Docs / Terraform · Firewall lookup</a><a href="#ref-25-terraform-firewalls-lookup-terraform-inference-model-lookup">Terraform · Firewalls lookup / Terraform · Inference model lookup</a><a href="#ref-45-terraform-inference-token-lookup-terraform-load-balancers-lo">Terraform · Inference token lookup / Terraform · Load balancers lookup</a><a href="#ref-66-terraform-location-lookup-terraform-placement-group-lookup">Terraform · Location lookup / Terraform · Placement group lookup</a><a href="#ref-85-terraform-placement-groups-lookup-terraform-servers-lookup">Terraform · Placement groups lookup / Terraform · Servers lookup</a><a href="#ref-104-terraform-ssh-key-lookup-terraform-storage-box-type-lookup">Terraform · SSH key lookup / Terraform · Storage box type lookup</a><a href="#ref-130-terraform-volume-lookup-terraform-multiple-projects">Terraform · Volume lookup / Terraform · Multiple projects</a><a href="#ref-150-terraform-s3-object-storage-terraform-floating-ip-assignment">Terraform · S3 object storage / Terraform · Floating IP assignment</a><a href="#ref-173-terraform-inference-token-terraform-load-balancer-target">Terraform · Inference token / Terraform · Load balancer target</a><a href="#ref-195-terraform-managed-certificate-terraform-placement-group">Terraform · Managed certificate / Terraform · Placement group</a><a href="#ref-219-terraform-primary-ip-terraform-snapshot">Terraform · Primary IP / Terraform · Snapshot</a><a href="#ref-241-terraform-ssh-key-terraform-volume">Terraform · SSH key / Terraform · Volume</a><a href="#ref-262-terraform-volume-attachment-pulumi-network">Terraform · Volume attachment / Pulumi · Network</a><a href="#ref-277-pulumi-network-subnet-pulumi-primary-ip">Pulumi · Network subnet / Pulumi · Primary IP</a><a href="#ref-283-pulumi-load-balancer-pulumi-load-balancer-network">Pulumi · Load balancer / Pulumi · Load balancer network</a><a href="#ref-289-pulumi-zone-pulumi-get-image">Pulumi · Zone / Pulumi · Get image</a><a href="#ref-295-pulumi-get-images-python-networks-client">Pulumi · Get images / Python · Networks · Client</a><a href="#ref-301-python-load-balancers-client-python-floating-ips-client">Python · Load balancers · Client / Python · Floating ips · Client</a><a href="#ref-307-python-certificates-client-python-hcloud-client">Python · Certificates · Client / Python · Hcloud · Client</a><a href="#ref-311-sources-and-reuse">Sources and reuse</a></div><small role="status" id="none" hidden data-i="noMatches">No matches.</small></aside>
+<div id="paper"><div class="banner">
+<a class="eyebrow" href="../../#cat-9"><img src="../../assets/icons/cl-hetzner.svg" alt="">Cloud</a><h1>Hetzner Cloud Cheat Sheet<span>.</span></h1>
+<p>Export server inventory with hcloud and flag machines outside the running state.</p>
+<div class="controls"><span class="filetag">HTML</span><a href="README.md"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M10 12.5 8 15l2 2.5" />
+  <path d="m14 12.5 2 2.5-2 2.5" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z" />
+</svg><span data-i="viewSource">View source</span></a><a href="hetzner-cheat-sheet.pdf" download><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <polyline points="7 10 12 15 17 10" />
+  <line x1="12" x2="12" y1="15" y2="3" />
+</svg>PDF</a><a download="hetzner-starter.zip" href="starter.zip">Starter ZIP</a><a href="reference-sources.zip" download>Sources</a><button id="share" data-i="copyLink">Copy link</button><button id="mark">Bookmark</button></div></div>
+
+<div id="docbody" class="markdown-body">
+<!-- POST BODY START -->
+<p>Export server inventory with hcloud and flag machines outside the running state.</p>
+<section id="cli-reference"><h2 id="command-guide">Hetzner Cloud commands</h2><p>Use hcloud with a token scoped to a dedicated Hetzner Cloud project. Replace web-lab and lab-key with your own names. Confirm current server types and location availability before provisioning. A powered-off server still incurs charges.</p><p>Choose individual Bash examples by task. These are independent recipes, not a script to run in order. Replace sample names and IDs before use. Check covers inspection and diagnostics. Change includes local writes, service actions and deployments. Remove marks cleanup that can delete data. Verify the target and backups first. Replace sample values and set all referenced shell variables before use. Check permissions and pricing even for read operations.</p><p><a href="https://github.com/hetznercloud/cli">Official reference</a> · 32 commands</p><div class="cli-jump"><a href="#cli-group-0">Context and placement</a><a href="#cli-group-1">Server operations</a><a href="#cli-group-2">Network and volumes</a></div><div class="cli-group"><h3 id="cli-group-0">Context and placement</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Identify the installed CLI build.</p><pre><code class="language-bash">hcloud version</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Find configured projects and the active context.</p><pre><code class="language-bash">hcloud context list</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Create a local context interactively using a project token.</p><pre><code class="language-bash">hcloud context create sandbox</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Select the sandbox before changing any resources.</p><pre><code class="language-bash">hcloud context use sandbox</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Match regional location codes to cities.</p><pre><code class="language-bash">hcloud location list</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check datacenters and supported placement choices.</p><pre><code class="language-bash">hcloud datacenter list</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Look up valid type names and hardware capacity.</p><pre><code class="language-bash">hcloud server-type list</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Review operating system images without listing private snapshots.</p><pre><code class="language-bash">hcloud image list --type system</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Verify the public key name and fingerprint used for access.</p><pre><code class="language-bash">hcloud ssh-key list</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check whether servers share an anti-affinity policy.</p><pre><code class="language-bash">hcloud placement-group list</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-1">Server operations</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Map server names to IDs, IP addresses and state.</p><pre><code class="language-bash">hcloud server list</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Return structured inventory for comparison between deployments.</p><pre><code class="language-bash">hcloud server list -o json</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Review disks, location, networking and protection settings.</p><pre><code class="language-bash">hcloud server describe web-lab</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Provision a billable lab server using a compatible type from the catalog.</p><pre><code class="language-bash">hcloud server create --name web-lab --type &quot;$SERVER_TYPE&quot; --image ubuntu-24.04 --location fsn1 --ssh-key lab-key</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Mark the instance for inventory filtering. Check label-based firewall and routing rules first.</p><pre><code class="language-bash">hcloud server add-label web-lab env=lab</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Verify the selector returns the intended machines.</p><pre><code class="language-bash">hcloud server list -l env=lab</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Request an orderly guest shutdown and confirm the state before imaging.</p><pre><code class="language-bash">hcloud server shutdown web-lab</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Create a billable recovery snapshot while writes are stopped.</p><pre><code class="language-bash">hcloud server create-image web-lab --type snapshot --description lab-checkpoint</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Confirm snapshot availability and record its ID.</p><pre><code class="language-bash">hcloud image list --type snapshot</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Bring the stopped server back online after maintenance.</p><pre><code class="language-bash">hcloud server poweron web-lab</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Request a reboot after notifying users and draining application traffic.</p><pre><code class="language-bash">hcloud server reboot web-lab</code></pre></div>
+<div class="cli-item" data-effect="Remove"><p><strong>Remove</strong> Remove a disposable instance only after confirming recovery and attached storage.</p><pre><code class="language-bash">hcloud server delete web-lab</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-2">Network and volumes</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check private address ranges before allocating a network.</p><pre><code class="language-bash">hcloud network list</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Define a private network after checking overlap with existing routes.</p><pre><code class="language-bash">hcloud network create --name lab-net --ip-range 10.40.0.0/16</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Reserve a smaller cloud subnet inside the network range.</p><pre><code class="language-bash">hcloud network add-subnet lab-net --type cloud --network-zone eu-central --ip-range 10.40.1.0/24</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Connect a running lab server and verify guest network configuration.</p><pre><code class="language-bash">hcloud server attach-to-network web-lab --network lab-net</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect subnet assignments and connected servers.</p><pre><code class="language-bash">hcloud network describe lab-net</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Review firewall names and attachment counts.</p><pre><code class="language-bash">hcloud firewall list</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Find independently managed primary addresses and association status.</p><pre><code class="language-bash">hcloud primary-ip list</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check movable addresses during failover planning.</p><pre><code class="language-bash">hcloud floating-ip list</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Review regional traffic entry points.</p><pre><code class="language-bash">hcloud load-balancer list</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Identify persistent volumes that remain after compute cleanup.</p><pre><code class="language-bash">hcloud volume list</code></pre></div>
+</div></section>
+<h2 id="quick-reference">Quick reference</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Context</code></td>
+<td>Project credentials</td>
+</tr>
+<tr>
+<td><code>Location</code></td>
+<td>Data center area</td>
+</tr>
+<tr>
+<td><code>Label</code></td>
+<td>Key and value for grouping</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>State field used in this report</td>
+</tr>
+</tbody></table>
+<h2 id="before-you-start">Before you start</h2>
+<p>Use Python 3 locally. For the optional live report configure hcloud for a test project with read access. Keep exported inventory private.</p>
+<p>Extract the Starter ZIP or save the files below with the indicated paths. Shell examples use a POSIX terminal.</p>
+<h2 id="starter-files">Starter files</h2>
+<h3 id="samplejson"><code>sample.json</code></h3>
+<pre><code class="language-json">[
+  {
+    "name": "api",
+    "status": "running"
+  },
+  {
+    "name": "worker",
+    "status": "off"
+  }
+]
+</code></pre>
+<h3 id="reviewpy"><code>review.py</code></h3>
+<pre><code class="language-python">import json, sys
+with open(sys.argv[1]) as f:
+    rows = json.load(f)
+if isinstance(rows, dict):
+    rows = rows["instances"]
+for row in rows:
+    if row.get("status") != "running":
+        print(row["name"], row.get("status", "unknown"))
+print("Rows checked:", len(rows))
+</code></pre>
+<h2 id="test-the-state-filter">Test the state filter</h2>
+<pre><code class="language-bash">python3 review.py sample.json
+</code></pre>
+<p>Expect <code>worker off</code> followed by a count of two. Edit the sample to give both machines the expected state and rerun. Only the count should remain.</p>
+<h2 id="compare-the-live-inventory">Compare the live inventory</h2>
+<pre><code class="language-bash">hcloud context list
+hcloud server list -o json &gt; inventory.json
+python3 review.py inventory.json
+hcloud server list -l env=lab
+</code></pre>
+<p>The label selector returns only servers tagged env=lab. Compare it with the unfiltered report to locate resources outside the lab label.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<p><strong>Empty report</strong> — Verify the selected project and credentials. Check the returned row count before treating a blank exception list as success.</p>
+<p><strong>Unexpected fields</strong> — Inspect a single record with <code>python3 -m json.tool inventory.json</code>. The field names are case-sensitive. Check pagination before using the report as a fleet total.</p>
+<h2 id="further-reading">Further reading</h2>
+<p><a href="https://github.com/hetznercloud/cli">Hetzner Cloud documentation</a></p>
+
+<h2 id="ref-1-practice-lab">Practice lab</h2>
+<h3 id="ref-2-a-private-address-is-unreachable">A private address is unreachable</h3>
+<p>Compare the network address range, subnet, network zone and assigned server address. Check the route on each endpoint. Verify the return path and distinguish the public primary address from the private attachment before changing any network configuration.</p>
+<h2 id="ref-3-hetzner-cloud-reference">Hetzner Cloud reference</h2>
+<p>These notes compare resource settings available through Terraform, Pulumi and the Python SDK. Each section names its interface.</p>
+<p>The following sections adapt project documentation. Examples are independent excerpts and may require the surrounding setup in their linked sources.</p>
+<h2 id="ref-4-terraform-docs-docs-terraform-firewall-lookup">Terraform · Docs · Docs / Terraform · Firewall lookup</h2>
+<h3 id="ref-5-terraform-docs-docs">Terraform · Docs · Docs</h3>
+<p><a href="https://github.com/hetznercloud/terraform-provider-hcloud/blob/main/docs/index.md">Source · hetznercloud/terraform-provider-hcloud</a></p>
+<h4 id="ref-6-hetzner-cloud-provider">Hetzner Cloud Provider</h4>
+<p>The Hetzner Cloud (hcloud) provider is used to interact with the resources supported by Hetzner Cloud. The provider needs to be configured with the proper credentials before it can be used.</p>
+<h4 id="ref-7-argument-reference">Argument Reference</h4>
+<p><code>token</code> - (Required, string) This is the Hetzner Cloud API Token, can also be specified with the <code>HCLOUD_TOKEN</code> environment variable.</p>
+<p>endpoint - (Optional, string) Hetzner Cloud API endpoint, can be used to override the default API Endpoint</p>
+<p>endpoint_hetzner - (Optional, string) Hetzner API endpoint, can be used to override the default API Endpoint</p>
+<p><code>poll_interval</code> - (Optional, string) Configures the interval in which actions are polled by the client. Default <code>500ms</code>. Increase this interval if you run into rate limiting errors.</p>
+<p><code>poll_function</code> - (Optional, string) Configures the type of function to be used during the polling. Valid values are <code>constant</code> and <code>exponential</code>. Default <code>exponential</code>.</p>
+<h4 id="ref-8-delete-protection">Delete Protection</h4>
+<p>The Hetzner Cloud API allows to protect resources from deletion by putting a "lock" on them. This can also be configured through Terraform through the <code>delete_protection</code> argument on resources that support it.</p>
+<p>Please note, that this does not protect deletion from Terraform itself, as the Provider will lift the lock in that case. If you also want to protect your resources from deletion by Terraform, you can use the <code>prevent_destroy</code> lifecycle attribute.</p>
+<h4 id="ref-9-experimental-features">Experimental features</h4>
+<p>Experimental features are published as part of our regular releases (e.g. a product public beta). During an experimental phase, breaking changes on those features may occur within minor releases.</p>
+<p>The stability of experimental features is not related to the stability of its upstream API.</p>
+<p>Experimental features have different levels of maturity (e.g. experimental, alpha, beta) based on the maturity of the upstream API.</p>
+<p>While experimental features will be announced in the release notes, you can also find whether a resource, datasource or function is experimental in its documentation:</p>
+<pre><code class="language-markdown">Experimental: $PRODUCT is $MATURITY, breaking changes may occur within minor releases. See https://docs.hetzner.cloud/changelog#$SLUG for more details.
+</code></pre>
+<h3 id="ref-10-terraform-certificate-lookup">Terraform · Certificate lookup</h3>
+<p><a href="https://github.com/hetznercloud/terraform-provider-hcloud/blob/main/docs/data-sources/certificate.md">Source · hetznercloud/terraform-provider-hcloud</a></p>
+<h4 id="ref-11-hcloud-certificate">hcloud_certificate</h4>
+<p>Provides details about a specific Hetzner Cloud Certificate.</p>
+<pre><code class="language-terraform">data "hcloud_certificate" "sample_certificate_1" {
+  name = "sample-certificate-1"
+}
+
+data "hcloud_certificate" "sample_certificate_2" {
+  id = "4711"
+}
+</code></pre>
+<h4 id="ref-12-argument-reference">Argument Reference</h4>
+<p><code>id</code> - ID of the certificate.</p>
+<p><code>name</code> - Name of the certificate.</p>
+<p><code>with_selector</code> - (Optional, string) Label selector</p>
+<h4 id="ref-13-attribute-reference">Attribute Reference</h4>
+<p><code>id</code> - (int) Unique ID of the certificate.</p>
+<p><code>name</code> - (string) Name of the Certificate.</p>
+<p><code>certificate</code> - (string) PEM encoded TLS certificate.</p>
+<p><code>labels</code> - (map) User-defined labels (key-value pairs) assigned to the certificate.</p>
+<p><code>domain_names</code> - (list) Domains and subdomains covered by the certificate.</p>
+<p><code>fingerprint</code> - (string) Fingerprint of the certificate.</p>
+<p><code>created</code> - (string) Point in time when the Certificate was created at Hetzner Cloud (in ISO-8601 format).</p>
+<p><code>not_valid_before</code> - (string) Point in time when the Certificate becomes valid (in ISO-8601 format).</p>
+<p><code>not_valid_after</code> - (string) Point in time when the Certificate stops being valid (in ISO-8601 format).</p>
+<h3 id="ref-14-terraform-datacenter-lookup">Terraform · Datacenter lookup</h3>
+<p><a href="https://github.com/hetznercloud/terraform-provider-hcloud/blob/main/docs/data-sources/datacenter.md">Source · hetznercloud/terraform-provider-hcloud</a></p>
+<h4 id="ref-15-hcloud-datacenter-data-source">hcloud_datacenter (Data Source)</h4>
+<p>Provides details about a specific Hetzner Cloud Datacenter.</p>
+<p>Use this resource to get detailed information about a specific Datacenter.</p>
+<h4 id="ref-16-optional">Optional</h4>
+<p><code>id</code> (Number) ID of the Datacenter.</p>
+<p><code>name</code> (String) Name of the Datacenter.</p>
+<h4 id="ref-17-read-only">Read-Only</h4>
+<p><code>available_server_type_ids</code> (List of Number, Deprecated) List of currently available Server Types in the Datacenter.</p>
+<p><code>description</code> (String) Description of the Datacenter.</p>
+<p><code>location</code> (Map of String) Location of the Datacenter. See the Hetzner Docs</p>
+<p><code>supported_server_type_ids</code> (List of Number, Deprecated) List of supported Server Types in the Datacenter.</p>
+<h3 id="ref-18-terraform-datacenters-lookup">Terraform · Datacenters lookup</h3>
+<p><a href="https://github.com/hetznercloud/terraform-provider-hcloud/blob/main/docs/data-sources/datacenters.md">Source · hetznercloud/terraform-provider-hcloud</a></p>
+<h4 id="ref-19-hcloud-datacenters-data-source">hcloud_datacenters (Data Source)</h4>
+<p>Provides a list of available Hetzner Cloud Datacenters.</p>
+<p>This resource may be useful to create highly available infrastructure, distributed across several Datacenters.</p>
+<h4 id="ref-20-read-only">Read-Only</h4>
+<p><code>datacenter_ids</code> (List of String, Deprecated)</p>
+<p><code>descriptions</code> (List of String, Deprecated)</p>
+<p><code>id</code> (String) The ID of this resource.</p>
+<p><code>names</code> (List of String, Deprecated)</p>
+<h3 id="ref-21-terraform-firewall-lookup">Terraform · Firewall lookup</h3>
+<p><a href="https://github.com/hetznercloud/terraform-provider-hcloud/blob/main/docs/data-sources/firewall.md">Source · hetznercloud/terraform-provider-hcloud</a></p>
+<h4 id="ref-22-hcloud-firewall">hcloud_firewall</h4>
+<p>Provides details about a specific Hetzner Cloud Firewall.</p>
+<pre><code class="language-terraform">data "hcloud_firewall" "sample_firewall_1" {
+  name = "sample-firewall-1"
+}
+
+data "hcloud_firewall" "sample_firewall_2" {
+  id = "4711"
+}
+</code></pre>
+<h4 id="ref-23-argument-reference">Argument Reference</h4>
+<p><code>id</code> - ID of the firewall.</p>
+<p><code>name</code> - Name of the firewall.</p>
+<p><code>most_recent</code> - (Optional, bool) Return most recent firewall if multiple are found.</p>
+<h4 id="ref-24-attribute-reference">Attribute Reference</h4>
+<p><code>id</code> - (int) Unique ID of the Firewall.</p>
+<p><code>name</code> - (string) Name of the Firewall.</p>
+<p><code>rule</code> - (string) Configuration of a Rule from this Firewall.</p>
+<p><code>labels</code> - (map) User-defined labels (key-value pairs)</p>
+<p><code>apply_to</code> - Configuration of the Applied Resources</p>
+<p><code>direction</code> - (Required, string) Direction of the Firewall Rule. <code>in</code>, <code>out</code></p>
+<p><code>protocol</code> - (Required, string) Protocol of the Firewall Rule. <code>tcp</code>, <code>icmp</code>, <code>udp</code>, <code>gre</code>, <code>esp</code></p>
+<p><code>port</code> - (Required, string) Port of the Firewall Rule. Required when <code>protocol</code> is <code>tcp</code> or <code>udp</code></p>
+<p><code>source_ips</code> - (Required, List) List of CIDRs that are allowed within this Firewall Rule (when <code>direction</code> is <code>in</code>)</p>
+<p><code>destination_ips</code> - (Required, List) List of CIDRs that are allowed within this Firewall Rule (when <code>direction</code> is <code>out</code>)</p>
+<p><code>description</code> - (Optional, string) Description of the firewall rule</p>
+<p><code>label_selector</code> - (string) Label Selector to select servers the firewall is applied to. Empty if a server is directly referenced</p>
+<p><code>server</code> - (int) ID of a server where the firewall is applied to. <code>0</code> if applied to a label_selector</p>
+<h2 id="ref-25-terraform-firewalls-lookup-terraform-inference-model-lookup">Terraform · Firewalls lookup / Terraform · Inference model lookup</h2>
+<h3 id="ref-26-terraform-firewalls-lookup">Terraform · Firewalls lookup</h3>
+<p><a href="https://github.com/hetznercloud/terraform-provider-hcloud/blob/main/docs/data-sources/firewalls.md">Source · hetznercloud/terraform-provider-hcloud</a></p>
+<h4 id="ref-27-hcloud-firewalls">hcloud_firewalls</h4>
+<p>Provides details about multiple Hetzner Cloud Firewall.</p>
+<h4 id="ref-28-argument-reference">Argument Reference</h4>
+<p><code>most_recent</code> - (Optional, bool) Sorts list by date.</p>
+<h4 id="ref-29-attribute-reference">Attribute Reference</h4>
+<p><code>firewalls</code> - (list) List of all matching firewalls. See <code>data.hcloud_firewall</code> for schema.</p>
+<h3 id="ref-30-terraform-floating-ip-lookup">Terraform · Floating IP lookup</h3>
+<p><a href="https://github.com/hetznercloud/terraform-provider-hcloud/blob/main/docs/data-sources/floating_ip.md">Source · hetznercloud/terraform-provider-hcloud</a></p>
+<h4 id="ref-31-hcloud-floating-ip-data-source">hcloud_floating_ip (Data Source)</h4>
+<p>Provides details about a Hetzner Cloud Floating IP.</p>
+<h4 id="ref-32-optional">Optional</h4>
+<p><code>id</code> (Number) ID of the Floating IP.</p>
+<p><code>ip_address</code> (String) IP address of the Floating IP.</p>
+<p><code>name</code> (String) Name of the Floating IP.</p>
+<p><code>selector</code> (String, Deprecated) Filter results using a Label Selector.</p>
+<p><code>with_selector</code> (String) Filter results using a Label Selector.</p>
+<h4 id="ref-33-read-only">Read-Only</h4>
+<p><code>delete_protection</code> (Boolean) Whether delete protection is enabled.</p>
+<p><code>description</code> (String) Description of the Floating IP.</p>
+<p><code>home_location</code> (String) Name of the Location for the Floating IP (routing is optimized for that location). Optional if <code>server_id</code> attribute is passed. See the Hetzner Docs</p>
+<p><code>ip_network</code> (String) IP network of the Floating IP for IPv6 addresses. Only set if <code>type</code> is <code>ipv6</code>.</p>
+<p><code>labels</code> (Map of String) User-defined labels (key-value pairs) for the resource.</p>
+<p><code>server_id</code> (Number) ID of the Server the Floating IP should be assigned to. Optional if <code>home_location</code> attribute is passed.</p>
+<p><code>type</code> (String) Type of the Floating IP (<code>ipv4</code> or <code>ipv6</code>).</p>
+<h3 id="ref-34-terraform-image-lookup">Terraform · Image lookup</h3>
+<p><a href="https://github.com/hetznercloud/terraform-provider-hcloud/blob/main/docs/data-sources/image.md">Source · hetznercloud/terraform-provider-hcloud</a></p>
+<h4 id="ref-35-hcloud-image-data-source">hcloud_image (Data Source)</h4>
+<p>Provides details about a Hetzner Cloud Image.</p>
+<p>It is recommended to always provide the image architecture (using ''with_architecture'').</p>
+<h4 id="ref-36-optional">Optional</h4>
+<p><code>id</code> (Number) ID of the Image.</p>
+<p><code>include_deprecated</code> (Boolean) Include deprecated images.</p>
+<p><code>most_recent</code> (Boolean) Sort results by created date, and return the most recent result.</p>
+<p><code>name</code> (String) Name of the Image, only present when the type is <code>system</code>.</p>
+<p><code>with_architecture</code> (String) Filter results by architecture, for example <code>x86</code> (default) or <code>arm</code>.</p>
+<p><code>with_status</code> (Set of String) Filter results by statuses, for example <code>creating</code> or <code>available</code>.</p>
+<h4 id="ref-37-read-only">Read-Only</h4>
+<p><code>architecture</code> (String) CPU architecture compatible with the Image.</p>
+<p><code>created</code> (String) Point in time when the Image was created (in RFC3339 format).</p>
+<p><code>deprecated</code> (String, Deprecated) Point in time when the Image was marked as deprecated (in RFC3339 format).</p>
+<p><code>deprecation_announced</code> (String) Date of the Image deprecation announcement.</p>
+<p><code>description</code> (String) Description of the Image.</p>
+<p><code>is_deprecated</code> (Boolean) Whether the Image is deprecated.</p>
+<p><code>os_flavor</code> (String) Flavor of the operating system contained in the Image.</p>
+<p><code>os_version</code> (String) Version of the operating system contained in the Image.</p>
+<p><code>rapid_deploy</code> (Boolean) Whether the Image is optimized for a rapid deployment.</p>
+<p><code>type</code> (String) Type of the Image, for example <code>system</code>, <code>backup</code> or <code>snapshot</code>.</p>
+<p><code>unavailable_after</code> (String) Date of the Image removal. After this date, the Image cannot be used anymore.</p>
+<h3 id="ref-38-terraform-images-lookup">Terraform · Images lookup</h3>
+<p><a href="https://github.com/hetznercloud/terraform-provider-hcloud/blob/main/docs/data-sources/images.md">Source · hetznercloud/terraform-provider-hcloud</a></p>
+<h4 id="ref-39-hcloud-images-data-source">hcloud_images (Data Source)</h4>
+<p>Provides a list of Hetzner Storage Images.</p>
+<h4 id="ref-40-optional">Optional</h4>
+<p><code>most_recent</code> (Boolean) Sort results by created date.</p>
+<p><code>with_architecture</code> (Set of String) Filter results by architecture, for example <code>x86</code> or <code>arm</code>.</p>
+<h3 id="ref-41-terraform-inference-model-lookup">Terraform · Inference model lookup</h3>
+<p><a href="https://github.com/hetznercloud/terraform-provider-hcloud/blob/main/docs/data-sources/inference_model.md">Source · hetznercloud/terraform-provider-hcloud</a></p>
+<h4 id="ref-42-hcloud-inference-model-data-source">hcloud_inference_model (Data Source)</h4>
+<p>Provides details about a Hetzner Inference Model.</p>
+<p>Experimental: Support for the Inference API is experimental, breaking changes may occur within minor releases. See for more details.</p>
+<h4 id="ref-43-optional">Optional</h4>
+<p><code>id</code> (Number) ID of the Inference Model.</p>
+<p><code>name</code> (String) Name of the Inference Model.</p>
+<h4 id="ref-44-read-only">Read-Only</h4>
+<p><code>category</code> (String) Category of the Inference Model.</p>
+<p><code>context_size</code> (Number) Context window of the Inference Model in tokens.</p>
+<p><code>deprecation_announced</code> (String) Date of the Inference Model deprecation announcement.</p>
+<p><code>description</code> (String) Display name of the Inference Model.</p>
+<p><code>is_deprecated</code> (Boolean) Whether the Inference Model is deprecated.</p>
+<p><code>parameter_size</code> (String) Parameter size of the Inference Model.</p>
+<p><code>quantization</code> (String) Quantization of the Inference Model.</p>
+<p><code>tasks</code> (List of String) Tasks of the Inference Model.</p>
+<p><code>unavailable_after</code> (String) Date of the Inference Model removal. After this date, the Inference Model cannot be used anymore.</p>
+<h2 id="ref-45-terraform-inference-token-lookup-terraform-load-balancers-lo">Terraform · Inference token lookup / Terraform · Load balancers lookup</h2>
+<h3 id="ref-46-terraform-inference-token-lookup">Terraform · Inference token lookup</h3>
+<p><a href="https://github.com/hetznercloud/terraform-provider-hcloud/blob/main/docs/data-sources/inference_token.md">Source · hetznercloud/terraform-provider-hcloud</a></p>
+<h4 id="ref-47-hcloud-inference-token-data-source">hcloud_inference_token (Data Source)</h4>
+<p>Provides details about a Hetzner Inference Token.</p>
+<p>The Inference Token per-model usage details are not supported in this provider.</p>
+<h4 id="ref-48-optional">Optional</h4>
+<p><code>id</code> (Number) ID of the Inference Token.</p>
+<p><code>name</code> (String) Name of the Inference Token.</p>
+<h4 id="ref-49-read-only">Read-Only</h4>
+<p><code>inference_token_type</code> (String) Name of the Inference Token Type.</p>
+<p><code>key_prefix</code> (String) Prefix of the Inference Token key.</p>
+<h4 id="ref-50-nested-schema-for-cost-cap">Nested Schema for cost_cap</h4>
+<p><code>net</code> (String) Amount without VAT as a decimal string.</p>
+<h3 id="ref-51-terraform-inference-token-type-lookup">Terraform · Inference token type lookup</h3>
+<p><a href="https://github.com/hetznercloud/terraform-provider-hcloud/blob/main/docs/data-sources/inference_token_type.md">Source · hetznercloud/terraform-provider-hcloud</a></p>
+<h4 id="ref-52-hcloud-inference-token-type-data-source">hcloud_inference_token_type (Data Source)</h4>
+<p>Provides details about a Hetzner Inference Token Type.</p>
+<h4 id="ref-53-optional">Optional</h4>
+<p><code>id</code> (Number) ID of the Inference Token Type.</p>
+<p><code>name</code> (String) Name of the Inference Token Type.</p>
+<h4 id="ref-54-read-only">Read-Only</h4>
+<p><code>available</code> (Boolean) Whether Inference Tokens of this type can currently be created.</p>
+<p><code>deprecation_announced</code> (String) Date of the Inference Token Type deprecation announcement.</p>
+<p><code>description</code> (String) Description of the Inference Token Type.</p>
+<p><code>is_deprecated</code> (Boolean) Whether the Inference Token Type is deprecated.</p>
+<p><code>kind</code> (String) How an Inference Token of this type is billed.</p>
+<p><code>unavailable_after</code> (String) Date of the Inference Token Type removal. After this date, the Inference Token Type cannot be used anymore.</p>
+<h3 id="ref-55-terraform-load-balancer-lookup">Terraform · Load balancer lookup</h3>
+<p><a href="https://github.com/hetznercloud/terraform-provider-hcloud/blob/main/docs/data-sources/load_balancer.md">Source · hetznercloud/terraform-provider-hcloud</a></p>
+<h4 id="ref-56-hcloud-load-balancer">hcloud_load_balancer</h4>
+<p>Provides details about a specific Hetzner Cloud Load Balancer.</p>
+<h4 id="ref-57-argument-reference">Argument Reference</h4>
+<p><code>id</code> - ID of the Load Balancer.</p>
+<p><code>name</code> - Name of the Load Balancer.</p>
+<p><code>with_selector</code> - Label Selector.</p>
+<h4 id="ref-58-attributes-reference">Attributes Reference</h4>
+<p><code>id</code> - (int) Unique ID of the Load Balancer.</p>
+<p><code>load_balancer_type</code> - (string) Name of the Type of the Load Balancer.</p>
+<p><code>name</code> - (string) Name of the Load Balancer.</p>
+<p><code>location</code> - (string) Name of the location the Load Balancer is in. See the Hetzner Docs</p>
+<p><code>ipv4</code> - (string) IPv4 Address of the Load Balancer.</p>
+<p><code>ipv4_id</code> - (Optional, string) ID of the Primary IPv4 of the Load Balancer.</p>
+<p><code>ipv6</code> - (string) IPv4 Address of the Load Balancer.</p>
+<p><code>ipv6_id</code> - (Optional, string) ID of the Primary IPv6 of the Load Balancer.</p>
+<p><code>algorithm</code> - (Optional) Configuration of the algorithm the Load Balancer use.</p>
+<p><code>target</code> - (list) List of targets of the Load Balancer.</p>
+<p><code>service</code> - (list) List of services a Load Balancer provides.</p>
+<p><code>delete_protection</code> - (bool) Whether delete protection is enabled.</p>
+<p><code>type</code> - (string) Type of the Load Balancer Algorithm. <code>round_robin</code> or <code>least_connection</code></p>
+<p><code>type</code> - (string) Type of the target. <code>server</code> or <code>label_selector</code></p>
+<p><code>server_id</code> - (int) ID of the server which should be a target for this Load Balancer.</p>
+<p><code>label_selector</code> - (string) Label Selector to add a group of resources based on the label.</p>
+<p><code>protocol</code> - (string) Protocol of the service. <code>http</code>, <code>https</code> or <code>tcp</code></p>
+<p><code>listen_port</code> - (int) Port the service listen on. Can be everything between <code>1</code> and <code>65535</code>. Must be unique per Load Balancer.</p>
+<p><code>destination_port</code> - (int) Port the service connects to the targets on. Can be everything between <code>1</code> and <code>65535</code>.</p>
+<p><code>http</code> - (list) List of http configurations when <code>protocol</code> is <code>http</code> or <code>https</code>.</p>
+<p><code>health_check</code> - (list) List of http configurations when <code>protocol</code> is <code>http</code> or <code>https</code>.</p>
+<p><code>sticky_sessions</code> - (string) Determine if sticky sessions are enabled or not.</p>
+<p><code>cookie_name</code> - (string) Name of the cookie for sticky session.</p>
+<p><code>cookie_lifetime</code> - (int) Lifetime of the cookie for sticky session (in seconds).</p>
+<p><code>certificates</code> - (list[int]) List of IDs from certificates which the Load Balancer has.</p>
+<p><code>redirect_http</code> - (string) Determine if all requests from port 80 should be redirected to port 443.</p>
+<p><code>protocol</code> - (string) Protocol the health check uses. <code>http</code>, <code>https</code> or <code>tcp</code></p>
+<p><code>port</code> - (int) Port the health check tries to connect to. Can be everything between <code>1</code> and <code>65535</code>.</p>
+<h3 id="ref-59-terraform-load-balancer-type-lookup">Terraform · Load balancer type lookup</h3>
+<p><a href="https://github.com/hetznercloud/terraform-provider-hcloud/blob/main/docs/data-sources/load_balancer_type.md">Source · hetznercloud/terraform-provider-hcloud</a></p>
+<h4 id="ref-60-hcloud-load-balancer-type-data-source">hcloud_load_balancer_type (Data Source)</h4>
+<p>Provides details about a specific Hetzner Cloud Load Balancer Type.</p>
+<p>Use this resource to get detailed information about a specific Load Balancer Type.</p>
+<h4 id="ref-61-optional">Optional</h4>
+<p><code>id</code> (Number) ID of the Load Balancer Type.</p>
+<p><code>name</code> (String) Name of the Load Balancer Type.</p>
+<h4 id="ref-62-read-only">Read-Only</h4>
+<p><code>deprecation_announced</code> (String) Date of the Load Balancer Type deprecation announcement.</p>
+<p><code>description</code> (String) Description of the Load Balancer Type.</p>
+<p><code>is_deprecated</code> (Boolean) Whether the Load Balancer Type is deprecated.</p>
+<p><code>max_assigned_certificates</code> (Number) Maximum number of certificates that can be assigned for the Load Balancer of this type.</p>
+<p><code>max_connections</code> (Number) Maximum number of simultaneous open connections for the Load Balancer of this type.</p>
+<p><code>max_services</code> (Number) Maximum number of services for the Load Balancer of this type.</p>
+<p><code>max_targets</code> (Number) Maximum number of targets for the Load Balancer of this type.</p>
+<p><code>unavailable_after</code> (String) Date of the Load Balancer Type removal. After this date, the Load Balancer Type cannot be used anymore.</p>
+<h3 id="ref-63-terraform-load-balancers-lookup">Terraform · Load balancers lookup</h3>
+<p><a href="https://github.com/hetznercloud/terraform-provider-hcloud/blob/main/docs/data-sources/load_balancers.md">Source · hetznercloud/terraform-provider-hcloud</a></p>
+<h4 id="ref-64-hcloud-load-balancer">hcloud_load_balancer</h4>
+<p>Provides details about multiple Hetzner Cloud Load Balancers.</p>
+<h4 id="ref-65-attributes-reference">Attributes Reference</h4>
+<p><code>load_balancers</code> - (list) List of all matching load balancers. See <code>data.hcloud_load_balancer</code> for schema.</p>
+<h2 id="ref-66-terraform-location-lookup-terraform-placement-group-lookup">Terraform · Location lookup / Terraform · Placement group lookup</h2>
+<h3 id="ref-67-terraform-location-lookup">Terraform · Location lookup</h3>
+<p><a href="https://github.com/hetznercloud/terraform-provider-hcloud/blob/main/docs/data-sources/location.md">Source · hetznercloud/terraform-provider-hcloud</a></p>
+<h4 id="ref-68-hcloud-location-data-source">hcloud_location (Data Source)</h4>
+<p>Provides details about a specific Hetzner Cloud Location.</p>
+<p>Use this resource to get detailed information about a specific Location.</p>
+<h4 id="ref-69-optional">Optional</h4>
+<p><code>id</code> (Number) ID of the Location.</p>
+<p><code>name</code> (String) Name of the Location.</p>
+<h4 id="ref-70-read-only">Read-Only</h4>
+<p><code>city</code> (String) Name of the closest city to the Location. City name and optionally state in short form.</p>
+<p><code>country</code> (String) Country the Location resides in. ISO 3166-1 alpha-2 code of the country.</p>
+<p><code>description</code> (String) Description of the Location.</p>
+<p><code>latitude</code> (Number) Latitude of the city closest to the Location.</p>
+<p><code>longitude</code> (Number) Longitude of the city closest to the Location.</p>
+<h3 id="ref-71-terraform-locations-lookup">Terraform · Locations lookup</h3>
+<p><a href="https://github.com/hetznercloud/terraform-provider-hcloud/blob/main/docs/data-sources/locations.md">Source · hetznercloud/terraform-provider-hcloud</a></p>
+<h4 id="ref-72-hcloud-locations-data-source">hcloud_locations (Data Source)</h4>
+<p>Provides a list of available Hetzner Cloud Locations.</p>
+<p>This resource may be useful to create highly available infrastructure, distributed across several locations.</p>
+<h4 id="ref-73-read-only">Read-Only</h4>
+<p><code>location_ids</code> (List of String, Deprecated)</p>
+<h3 id="ref-74-terraform-network-lookup">Terraform · Network lookup</h3>
+<p><a href="https://github.com/hetznercloud/terraform-provider-hcloud/blob/main/docs/data-sources/network.md">Source · hetznercloud/terraform-provider-hcloud</a></p>
+<p>Provides details about a Hetzner Cloud network. This resource is useful if you want to use a non-terraform managed network.</p>
+<h4 id="ref-75-argument-reference">Argument Reference</h4>
+<p><code>id</code> - ID of the Network.</p>
+<p><code>name</code> - Name of the Network.</p>
+<h4 id="ref-76-attributes-reference">Attributes Reference</h4>
+<p><code>id</code> - Unique ID of the Network.</p>
+<p><code>ip_range</code> - IPv4 prefix of the Network.</p>
+<p><code>expose_routes_to_vswitch</code> - (bool) Indicates if the routes from this network should be exposed to the vSwitch connection. The exposing only takes effect if a vSwitch connection is active.</p>
+<h3 id="ref-77-terraform-network-members-lookup">Terraform · Network members lookup</h3>
+<p><a href="https://github.com/hetznercloud/terraform-provider-hcloud/blob/main/docs/data-sources/network_members.md">Source · hetznercloud/terraform-provider-hcloud</a></p>
+<h4 id="ref-78-hcloud-network-members-data-source">hcloud_network_members (Data Source)</h4>
+<p>Provides a list of Hetzner Cloud Network Members.</p>
+<h4 id="ref-79-optional">Optional</h4>
+<p><code>with_status</code> (Set of String) Filter members by status. May be used multiple times.</p>
+<p><code>with_subnet</code> (Set of String) Filter members by subnet. May be used multiple times.</p>
+<p><code>with_type</code> (Set of String) Filter members by type. May be used multiple times.</p>
+<h4 id="ref-80-nested-schema-for-members">Nested Schema for members</h4>
+<p><code>alias_ips</code> (Set of String) Additional IP addresses of the Resource within the Network.</p>
+<p><code>id</code> (Number) ID of the Resource attached to the Network.</p>
+<p><code>ip</code> (String) IP address of the Resource within the Network.</p>
+<p><code>status</code> (String) Status of the Resource within the Network.</p>
+<p><code>type</code> (String) Type of the Resource attached to the Network.</p>
+<h3 id="ref-81-terraform-placement-group-lookup">Terraform · Placement group lookup</h3>
+<p><a href="https://github.com/hetznercloud/terraform-provider-hcloud/blob/main/docs/data-sources/placement_group.md">Source · hetznercloud/terraform-provider-hcloud</a></p>
+<h4 id="ref-82-hcloud-placement-group">hcloud_placement_group</h4>
+<p>Provides details about a specific Hetzner Cloud Placement Group.</p>
+<pre><code class="language-terraform">data "hcloud_placement_group" "sample_placement_group_1" {
+  name = "sample-placement-group-1"
+}
+
+data "hcloud_placement_group" "sample_placement_group_2" {
+  id = "4711"
+}
+</code></pre>
+<h4 id="ref-83-argument-reference">Argument Reference</h4>
+<p><code>id</code> - ID of the placement group.</p>
+<p><code>name</code> - Name of the placement group.</p>
+<p><code>most_recent</code> - (Optional, bool) Return most recent placement group if multiple are found.</p>
+<h4 id="ref-84-attribute-reference">Attribute Reference</h4>
+<p><code>id</code> - (int) Unique ID of the Placement Group.</p>
+<p><code>name</code> - (string) Name of the Placement Group.</p>
+<p><code>type</code> - (string) Type of the Placement Group.</p>
+<h2 id="ref-85-terraform-placement-groups-lookup-terraform-servers-lookup">Terraform · Placement groups lookup / Terraform · Servers lookup</h2>
+<h3 id="ref-86-terraform-placement-groups-lookup">Terraform · Placement groups lookup</h3>
+<p><a href="https://github.com/hetznercloud/terraform-provider-hcloud/blob/main/docs/data-sources/placement_groups.md">Source · hetznercloud/terraform-provider-hcloud</a></p>
+<h4 id="ref-87-hcloud-placement-groups">hcloud_placement_groups</h4>
+<p>Provides details about multiple Hetzner Cloud Placement Groups.</p>
+<h4 id="ref-88-attribute-reference">Attribute Reference</h4>
+<p><code>placement_groups</code> - (list) List of all matching placement groups. See <code>data.hcloud_placement_group</code> for schema.</p>
+<h3 id="ref-89-terraform-primary-ip-lookup">Terraform · Primary IP lookup</h3>
+<p><a href="https://github.com/hetznercloud/terraform-provider-hcloud/blob/main/docs/data-sources/primary_ip.md">Source · hetznercloud/terraform-provider-hcloud</a></p>
+<h4 id="ref-90-hcloud-primary-ip-data-source">hcloud_primary_ip (Data Source)</h4>
+<p>Provides details about a Hetzner Cloud Primary IP.</p>
+<h4 id="ref-91-datacenter-attribute">datacenter attribute</h4>
+<p>The <code>datacenter</code> attribute is marked for removal since <code>v1.67.0</code>, you must use the <code>location</code> attribute instead.</p>
+<h4 id="ref-92-optional">Optional</h4>
+<p><code>id</code> (Number) ID of the Primary IP.</p>
+<p><code>ip_address</code> (String) IP address of the Primary IP.</p>
+<p><code>name</code> (String) Name of the Primary IP.</p>
+<h4 id="ref-93-read-only">Read-Only</h4>
+<p><code>auto_delete</code> (Boolean) Whether auto delete is enabled.</p>
+<p><code>datacenter</code> (String, Deprecated) Name of the Datacenter of the Primary IP.</p>
+<p><code>ip_network</code> (String) IP network of the Primary IP for IPv6 addresses. Only set if <code>type</code> is <code>ipv6</code>.</p>
+<p><code>location</code> (String) Name of the Location of the Primary IP.</p>
+<p><code>type</code> (String) Type of the Primary IP (<code>ipv4</code> or <code>ipv6</code>).</p>
+<h3 id="ref-94-terraform-server-lookup">Terraform · Server lookup</h3>
+<p><a href="https://github.com/hetznercloud/terraform-provider-hcloud/blob/main/docs/data-sources/server.md">Source · hetznercloud/terraform-provider-hcloud</a></p>
+<p>Provides details about a Hetzner Cloud Server. This resource is useful if you want to use a non-terraform managed server.</p>
+<h4 id="ref-95-argument-reference">Argument Reference</h4>
+<p><code>id</code> - ID of the server.</p>
+<p><code>name</code> - Name of the server.</p>
+<p><code>with_status</code> - (Optional, list) List only servers with the specified status, could contain <code>initializing</code>, <code>starting</code>, <code>running</code>, <code>stopping</code>, <code>off</code>, <code>deleting</code>, <code>rebuilding</code>, <code>migrating</code>, <code>unknown</code>.</p>
+<h4 id="ref-96-attributes-reference">Attributes Reference</h4>
+<p><code>id</code> - (int) Unique ID of the server.</p>
+<p><code>name</code> - (string) Name of the server.</p>
+<p><code>server_type</code> - (string) Name of the server type.</p>
+<p><code>image</code> - (string) Name or ID of the image the server was created from.</p>
+<p><code>location</code> - (string) The location name. See the Hetzner Docs</p>
+<p><code>datacenter</code> - (string, deprecated) The datacenter name. See the Hetzner Docs</p>
+<p><code>backup_window</code> - (string) The backup window of the server, if enabled.</p>
+<p><code>backups</code> - (bool) Whether backups are enabled.</p>
+<p><code>iso</code> - (string) ID or Name of the mounted ISO image. Architecture of ISO must equal the server (type) architecture.</p>
+<p><code>ipv6_address</code> - (string) The first IPv6 address of the assigned network.</p>
+<p><code>status</code> - (string) The status of the server.</p>
+<p><code>rebuild_protection</code> - (bool) Whether rebuild protection is enabled.</p>
+<p><code>primary_disk_size</code> - (int) The size of the primary disk in GB.</p>
+<p><code>network_id</code> - (int) The unique identifier for the network.</p>
+<p><code>ip</code> - (string) The server's IP address within the network.</p>
+<p><code>alias_ips</code> - (list) A list of alias IP addresses assigned to the server in the network.</p>
+<p><code>mac_address</code> - (string) The MAC address associated with the server's private network interface.</p>
+<h3 id="ref-97-terraform-server-type-lookup">Terraform · Server type lookup</h3>
+<p><a href="https://github.com/hetznercloud/terraform-provider-hcloud/blob/main/docs/data-sources/server_type.md">Source · hetznercloud/terraform-provider-hcloud</a></p>
+<h4 id="ref-98-hcloud-server-type-data-source">hcloud_server_type (Data Source)</h4>
+<p>Provides details about a specific Hetzner Cloud Server Type.</p>
+<p>Use this resource to get detailed information about specific Server Type.</p>
+<h4 id="ref-99-optional">Optional</h4>
+<p><code>id</code> (Number) ID of the Server Type.</p>
+<p><code>name</code> (String) Name of the Server Type.</p>
+<h4 id="ref-100-read-only">Read-Only</h4>
+<p><code>architecture</code> (String) Architecture of the cpu for a Server of this type.</p>
+<p><code>category</code> (String) Category of the Server Type.</p>
+<p><code>cores</code> (Number) Number of cpu cores for a Server of this type.</p>
+<p><code>cpu_type</code> (String) Type of cpu for a Server of this type.</p>
+<p><code>deprecation_announced</code> (String, Deprecated) Date of the Server Type deprecation announcement.</p>
+<p><code>description</code> (String) Description of the Server Type.</p>
+<p><code>disk</code> (Number) Disk size in GB for a Server of this type.</p>
+<p><code>is_deprecated</code> (Boolean, Deprecated) Whether the Server Type is deprecated.</p>
+<p><code>memory</code> (Number) Memory in GB for a Server of this type.</p>
+<p><code>storage_type</code> (String) Type of boot drive for a Server of this type.</p>
+<p><code>unavailable_after</code> (String, Deprecated) Date of the Server Type removal. After this date, the Server Type cannot be used anymore.</p>
+<h4 id="ref-101-nested-schema-for-locations">Nested Schema for locations</h4>
+<p><code>available</code> (Boolean) Whether the Server Type is temporarily unavailable in this Location.</p>
+<p><code>deprecation_announced</code> (String) Date of the Server Type deprecation announcement.</p>
+<p><code>is_deprecated</code> (Boolean) Whether the Server Type is deprecated.</p>
+<p><code>recommended</code> (Boolean) Whether the Server Type is recommended in this Location.</p>
+<p><code>unavailable_after</code> (String) Date of the Server Type removal. After this date, the Server Type cannot be used anymore.</p>
+<h3 id="ref-102-terraform-servers-lookup">Terraform · Servers lookup</h3>
+<p><a href="https://github.com/hetznercloud/terraform-provider-hcloud/blob/main/docs/data-sources/servers.md">Source · hetznercloud/terraform-provider-hcloud</a></p>
+<p>Provides details about multiple Hetzner Cloud Servers. This resource is useful if you want to use non-terraform managed servers.</p>
+<h4 id="ref-103-attributes-reference">Attributes Reference</h4>
+<p><code>servers</code> - (list) List of all matching servers. See <code>data.hcloud_server</code> for schema.</p>
+<h2 id="ref-104-terraform-ssh-key-lookup-terraform-storage-box-type-lookup">Terraform · SSH key lookup / Terraform · Storage box type lookup</h2>
+<h3 id="ref-105-terraform-ssh-key-lookup">Terraform · SSH key lookup</h3>
+<p><a href="https://github.com/hetznercloud/terraform-provider-hcloud/blob/main/docs/data-sources/ssh_key.md">Source · hetznercloud/terraform-provider-hcloud</a></p>
+<h4 id="ref-106-hcloud-ssh-key-data-source">hcloud_ssh_key (Data Source)</h4>
+<p>Provides details about a specific Hetzner Cloud SSH Key.</p>
+<p>This resource is useful if you want to use a non-terraform managed SSH Key.</p>
+<h4 id="ref-107-optional">Optional</h4>
+<p><code>fingerprint</code> (String) Fingerprint of the SSH Key.</p>
+<p><code>id</code> (Number) ID of the SSH Key.</p>
+<p><code>name</code> (String) Name of the SSH Key.</p>
+<h4 id="ref-108-read-only">Read-Only</h4>
+<p><code>public_key</code> (String) Public key of the SSH Key pair.</p>
+<h3 id="ref-109-terraform-storage-box-lookup">Terraform · Storage box lookup</h3>
+<p><a href="https://github.com/hetznercloud/terraform-provider-hcloud/blob/main/docs/data-sources/storage_box.md">Source · hetznercloud/terraform-provider-hcloud</a></p>
+<h4 id="ref-110-hcloud-storage-box-data-source">hcloud_storage_box (Data Source)</h4>
+<p>Provides details about a Hetzner Storage Box.</p>
+<h4 id="ref-111-optional">Optional</h4>
+<p><code>id</code> (Number) ID of the Storage Box.</p>
+<p><code>name</code> (String) Name of the Storage Box.</p>
+<h4 id="ref-112-read-only">Read-Only</h4>
+<p><code>location</code> (String) Name of the Location.</p>
+<p><code>server</code> (String) FQDN of the Storage Box.</p>
+<p><code>storage_box_type</code> (String) Name of the Storage Box Type.</p>
+<p><code>system</code> (String) Host system of the Storage Box.</p>
+<p><code>username</code> (String) Primary username of the Storage Box.</p>
+<h4 id="ref-113-nested-schema-for-access-settings">Nested Schema for access_settings</h4>
+<p><code>reachable_externally</code> (Boolean) Whether access from outside the Hetzner network is allowed.</p>
+<p><code>samba_enabled</code> (Boolean) Whether the Samba subsystem is enabled.</p>
+<p><code>ssh_enabled</code> (Boolean) Whether the SSH subsystem is enabled.</p>
+<p><code>webdav_enabled</code> (Boolean) Whether the WebDAV subsystem is enabled.</p>
+<p><code>zfs_enabled</code> (Boolean) Whether the ZFS snapshot folder is visible.</p>
+<h4 id="ref-114-nested-schema-for-snapshot-plan">Nested Schema for snapshot_plan</h4>
+<p><code>day_of_month</code> (Number) Day of the month when the Snapshot Plan is executed. Null means every day.</p>
+<p><code>day_of_week</code> (Number) Day of the week when the Snapshot Plan is executed. Starts at 0 for Sunday til 6 for Saturday. Note that this differs from the API, which uses 1 (Monday) through 7 (Sunday). Null means every day.</p>
+<p><code>hour</code> (Number) Hour when the Snapshot Plan is executed (UTC).</p>
+<p><code>max_snapshots</code> (Number) Maximum amount of Snapshots that will be created by this Snapshot Plan. Older Snapshots will be deleted.</p>
+<p><code>minute</code> (Number) Minute when the Snapshot Plan is executed (UTC).</p>
+<h3 id="ref-115-terraform-storage-box-snapshot-lookup">Terraform · Storage box snapshot lookup</h3>
+<p><a href="https://github.com/hetznercloud/terraform-provider-hcloud/blob/main/docs/data-sources/storage_box_snapshot.md">Source · hetznercloud/terraform-provider-hcloud</a></p>
+<h4 id="ref-116-hcloud-storage-box-snapshot-data-source">hcloud_storage_box_snapshot (Data Source)</h4>
+<p>Provides details about a Hetzner Storage Box Snapshot.</p>
+<h4 id="ref-117-required">Required</h4>
+<p><code>storage_box_id</code> (Number) ID of the Storage Box.</p>
+<h4 id="ref-118-optional">Optional</h4>
+<p><code>id</code> (Number) ID of the Storage Box Snapshot.</p>
+<p><code>name</code> (String) Name of the Storage Box Snapshot.</p>
+<h4 id="ref-119-read-only">Read-Only</h4>
+<p><code>description</code> (String) Description of the Storage Box Snapshot.</p>
+<p><code>is_automatic</code> (Boolean) Whether the Storage Box Snapshot was created automatically.</p>
+<h4 id="ref-120-nested-schema-for-stats">Nested Schema for stats</h4>
+<p><code>size</code> (Number) Current storage requirements of the Snapshot in bytes.</p>
+<p><code>size_filesystem</code> (Number) Size of the compressed file system contained in the Snapshot in bytes.</p>
+<h3 id="ref-121-terraform-storage-box-subaccount-lookup">Terraform · Storage box subaccount lookup</h3>
+<p><a href="https://github.com/hetznercloud/terraform-provider-hcloud/blob/main/docs/data-sources/storage_box_subaccount.md">Source · hetznercloud/terraform-provider-hcloud</a></p>
+<h4 id="ref-122-hcloud-storage-box-subaccount-data-source">hcloud_storage_box_subaccount (Data Source)</h4>
+<p>Provides details about a Hetzner Storage Box Subaccount.</p>
+<h4 id="ref-123-optional">Optional</h4>
+<p><code>id</code> (Number) ID of the Storage Box Subaccount.</p>
+<p><code>name</code> (String) Name of the Storage Box Subaccount.</p>
+<p><code>username</code> (String) Username of the Storage Box Subaccount.</p>
+<h4 id="ref-124-read-only">Read-Only</h4>
+<p><code>description</code> (String) Description of the Storage Box Subaccount.</p>
+<p><code>home_directory</code> (String) Home directory of the Storage Box Subaccount.</p>
+<p><code>server</code> (String) FQDN of the Storage Box Subaccount.</p>
+<h4 id="ref-125-nested-schema-for-access-settings">Nested Schema for access_settings</h4>
+<p><code>readonly</code> (Boolean) Whether the Subaccount is read-only.</p>
+<h3 id="ref-126-terraform-storage-box-type-lookup">Terraform · Storage box type lookup</h3>
+<p><a href="https://github.com/hetznercloud/terraform-provider-hcloud/blob/main/docs/data-sources/storage_box_type.md">Source · hetznercloud/terraform-provider-hcloud</a></p>
+<h4 id="ref-127-hcloud-storage-box-type-data-source">hcloud_storage_box_type (Data Source)</h4>
+<p>Provides details about a Hetzner Storage Box Type.</p>
+<h4 id="ref-128-optional">Optional</h4>
+<p><code>id</code> (Number) ID of the Storage Box Type.</p>
+<p><code>name</code> (String) Name of the Storage Box Type.</p>
+<h4 id="ref-129-read-only">Read-Only</h4>
+<p><code>automatic_snapshot_limit</code> (Number) Maximum number of snapshots created automatically by a snapshot plan.</p>
+<p><code>deprecation_announced</code> (String) Date of the Storage Box Type deprecation announcement.</p>
+<p><code>description</code> (String) Description of the Storage Box Type.</p>
+<p><code>is_deprecated</code> (Boolean) Whether the Storage Box Type is deprecated.</p>
+<p><code>size</code> (Number) Available storage in bytes.</p>
+<p><code>snapshot_limit</code> (Number) Maximum number of allowed manual snapshots.</p>
+<p><code>subaccounts_limit</code> (Number) Maximum number of subaccounts.</p>
+<p><code>unavailable_after</code> (String) Date of the Storage Box Type removal. After this date, the Storage Box Type cannot be used anymore.</p>
+<h2 id="ref-130-terraform-volume-lookup-terraform-multiple-projects">Terraform · Volume lookup / Terraform · Multiple projects</h2>
+<h3 id="ref-131-terraform-volume-lookup">Terraform · Volume lookup</h3>
+<p><a href="https://github.com/hetznercloud/terraform-provider-hcloud/blob/main/docs/data-sources/volume.md">Source · hetznercloud/terraform-provider-hcloud</a></p>
+<p>Provides details about a Hetzner Cloud volume. This resource is useful if you want to use a non-terraform managed volume.</p>
+<h4 id="ref-132-argument-reference">Argument Reference</h4>
+<p><code>id</code> - ID of the volume.</p>
+<p><code>name</code> - Name of the volume.</p>
+<p><code>with_status</code> - (Optional, list) List only volumes with the specified status, could contain <code>creating</code> or <code>available</code>.</p>
+<h4 id="ref-133-attributes-reference">Attributes Reference</h4>
+<p><code>id</code> - (int) Unique ID of the volume.</p>
+<p><code>name</code> - (string) Name of the volume.</p>
+<p><code>size</code> - (int) Size of the volume.</p>
+<p><code>linux_device</code> - (string) Device path on the file system for the Volume.</p>
+<h3 id="ref-134-terraform-zone-lookup">Terraform · Zone lookup</h3>
+<p><a href="https://github.com/hetznercloud/terraform-provider-hcloud/blob/main/docs/data-sources/zone.md">Source · hetznercloud/terraform-provider-hcloud</a></p>
+<h4 id="ref-135-hcloud-zone-data-source">hcloud_zone (Data Source)</h4>
+<p>Provides details about a Hetzner Cloud Zone.</p>
+<p>For Internationalized domain names (IDN), see the <code>provider::hcloud::idna</code> function.</p>
+<h4 id="ref-136-optional">Optional</h4>
+<p><code>id</code> (Number) ID of the Zone.</p>
+<p><code>name</code> (String) Name of the Zone.</p>
+<h4 id="ref-137-read-only">Read-Only</h4>
+<p><code>mode</code> (String) Mode of the Zone.</p>
+<p><code>registrar</code> (String) Registrar of the Zone.</p>
+<p><code>ttl</code> (Number) Default Time To Live (TTL) of the Zone.</p>
+<h4 id="ref-138-nested-schema-for-authoritative-nameservers">Nested Schema for authoritative_nameservers</h4>
+<p><code>assigned</code> (List of String) Authoritative Hetzner nameservers assigned to the Zone.</p>
+<h4 id="ref-139-nested-schema-for-primary-nameservers">Nested Schema for primary_nameservers</h4>
+<p><code>address</code> (String) Public IPv4 or IPv6 address of the primary nameserver.</p>
+<p><code>port</code> (Number) Port of the primary nameserver.</p>
+<p><code>tsig_algorithm</code> (String) Transaction signature (TSIG) algorithm used to generate the TSIG key.</p>
+<p><code>tsig_key</code> (String, Sensitive) Transaction signature (TSIG) key</p>
+<h3 id="ref-140-terraform-zone-rrset-lookup">Terraform · Zone rrset lookup</h3>
+<p><a href="https://github.com/hetznercloud/terraform-provider-hcloud/blob/main/docs/data-sources/zone_rrset.md">Source · hetznercloud/terraform-provider-hcloud</a></p>
+<h4 id="ref-141-hcloud-zone-rrset-data-source">hcloud_zone_rrset (Data Source)</h4>
+<p>Provides details about a Hetzner Cloud Zone Resource Record Set (RRSet).</p>
+<h4 id="ref-142-required">Required</h4>
+<p><code>zone</code> (String) ID or Name of the parent Zone.</p>
+<h4 id="ref-143-optional">Optional</h4>
+<p><code>id</code> (String) ID of the Zone RRSet.</p>
+<p><code>name</code> (String) Name of the Zone RRSet.</p>
+<p><code>type</code> (String) Type of the Zone RRSet.</p>
+<h4 id="ref-144-read-only">Read-Only</h4>
+<p><code>change_protection</code> (Boolean) Whether change protection is enabled.</p>
+<p><code>ttl</code> (Number) Time To Live (TTL) of the Zone RRSet.</p>
+<h4 id="ref-145-nested-schema-for-records">Nested Schema for records</h4>
+<p><code>comment</code> (String) Comment of the record.</p>
+<p><code>value</code> (String) Value of the record.</p>
+<h3 id="ref-146-terraform-idna">Terraform · Idna</h3>
+<p><a href="https://github.com/hetznercloud/terraform-provider-hcloud/blob/main/docs/functions/idna.md">Source · hetznercloud/terraform-provider-hcloud</a></p>
+<p>Converts a Internationalized Domain Name (IDN) to ASCII using Punycode.</p>
+<p>The conversion is defined by Golang's IDNA package. See for more details.</p>
+<h4 id="ref-147-arguments">Arguments</h4>
+<p><code>domain</code> (String) Domain to convert.</p>
+<h3 id="ref-148-terraform-multiple-projects">Terraform · Multiple projects</h3>
+<p><a href="https://github.com/hetznercloud/terraform-provider-hcloud/blob/main/docs/guides/multiple-projects.md">Source · hetznercloud/terraform-provider-hcloud</a></p>
+<h4 id="ref-149-manage-resources-across-multiple-hetzner-projects">Manage resources across multiple Hetzner projects</h4>
+<p>In some scenarios, it is useful to manage you Hetzner Cloud resources across multiple projects.</p>
+<h2 id="ref-150-terraform-s3-object-storage-terraform-floating-ip-assignment">Terraform · S3 object storage / Terraform · Floating IP assignment</h2>
+<h3 id="ref-151-terraform-s3-object-storage">Terraform · S3 object storage</h3>
+<p><a href="https://github.com/hetznercloud/terraform-provider-hcloud/blob/main/docs/guides/s3-object-storage.md">Source · hetznercloud/terraform-provider-hcloud</a></p>
+<h4 id="ref-152-use-hetzner-object-storage-s3">Use Hetzner Object Storage (S3)</h4>
+<p>As of today, there's no native Hetzner Cloud API to manage the S3 buckets and credentials. Therefore, the only supported method for managing the resources of a Hetzner Object Storage is via third-party providers.</p>
+<p>We provide an example workflow for creating buckets in the Hetzner documentation.</p>
+<h3 id="ref-153-terraform-firewall">Terraform · Firewall</h3>
+<p><a href="https://github.com/hetznercloud/terraform-provider-hcloud/blob/main/docs/resources/firewall.md">Source · hetznercloud/terraform-provider-hcloud</a></p>
+<h4 id="ref-154-hcloud-firewall">hcloud_firewall</h4>
+<p>Provides a Hetzner Cloud Firewall to represent a Firewall in the Hetzner Cloud.</p>
+<h4 id="ref-155-argument-reference">Argument Reference</h4>
+<p><code>name</code> - (Optional, string) Name of the Firewall.</p>
+<p><code>labels</code> - (Optional, map) User-defined labels (key-value pairs) should be created with.</p>
+<p><code>rule</code> - (Optional) Configuration of a Rule from this Firewall.</p>
+<p><code>direction</code> - (Required, string) Direction of the Firewall Rule. <code>in</code></p>
+<p><code>port</code> - (Required, string) Port of the Firewall Rule. Required when <code>protocol</code> is <code>tcp</code> or <code>udp</code>. You can use <code>any</code> to allow all ports for the specific protocol. Port ranges are also possible: <code>80-85</code> allows all ports between 80 and 85.</p>
+<p><code>source_ips</code> - (Required, List) List of IPs or CIDRs that are allowed within this Firewall Rule (when <code>direction</code> is <code>in</code>)</p>
+<p><code>destination_ips</code> - (Required, List) List of IPs or CIDRs that are allowed within this Firewall Rule (when <code>direction</code> is <code>out</code>)</p>
+<p><code>label_selector</code> - (Optional, string) Label Selector to select servers the firewall should be applied to (only one of <code>server</code> and <code>label_selector</code>can be applied in one block)</p>
+<p><code>server</code> - (Optional, int) ID of the server you want to apply the firewall to (only one of <code>server</code> and <code>label_selector</code>can be applied in one block)</p>
+<h4 id="ref-156-attributes-reference">Attributes Reference</h4>
+<p><code>rule</code> - Configuration of a Rule from this Firewall.</p>
+<h4 id="ref-157-import">Import</h4>
+<p>Firewalls can be imported using its <code>id</code>:</p>
+<pre><code class="language-shell">terraform import hcloud_firewall.example "$FIREWALL_ID"
+</code></pre>
+<h3 id="ref-158-terraform-firewall-attachment">Terraform · Firewall attachment</h3>
+<p><a href="https://github.com/hetznercloud/terraform-provider-hcloud/blob/main/docs/resources/firewall_attachment.md">Source · hetznercloud/terraform-provider-hcloud</a></p>
+<h4 id="ref-159-hcloud-firewall-attachment">hcloud_firewall_attachment</h4>
+<p>Attaches resource to a Hetzner Cloud Firewall.</p>
+<p><em>Note</em>: only one <code>hcloud_firewall_attachment</code> per Firewall is allowed. Any resources that should be attached to that Firewall need to be specified in that <code>hcloud_firewall_attachment</code>.</p>
+<h4 id="ref-160-ensure-a-server-is-attached-to-a-firewall-on-first-boot">Ensure a server is attached to a Firewall on first boot</h4>
+<p>The <code>firewall_ids</code> property of the <code>hcloud_server</code> resource ensures that a server is attached to the specified Firewalls before its first boot. This is not the case when using the <code>hcloud_firewall_attachment</code> resource to attach servers to a Firewall. In some scenarios this may pose a security risk.</p>
+<p>The following workaround ensures that a server is attached to a Firewall <em>before</em> it first boots. However, the workaround requires two Firewalls. Additionally the server resource definition needs to ignore any remote changes to the <code>hcloud_server.firewall_ids</code> property. This is done using the <code>ignore_remote_firewall_ids</code> property of <code>hcloud_server</code>.</p>
+<h4 id="ref-161-argument-reference">Argument Reference</h4>
+<p><code>server_ids</code> - (Optional, List) List of Server IDs to attach to the firewall.</p>
+<p><code>label_selectors</code> - (Optional, List) List of label selectors used to select resources to attach to the firewall.</p>
+<h4 id="ref-162-attribute-reference">Attribute Reference</h4>
+<p><code>id</code> (int) - Unique ID representing this <code>hcloud_firewall_attachment</code>.</p>
+<p><code>server_ids</code> (List) - List of Server IDs attached to the Firewall.</p>
+<p><code>label_selectors</code> (List) - List of label selectors attached to the Firewall.</p>
+<h4 id="ref-163-import">Import</h4>
+<p>Firewall Attachments can be imported using the <code>id</code> of the firewall:</p>
+<pre><code class="language-shell">terraform import hcloud_firewall_attachment.example "$FIREWALL_ID"
+</code></pre>
+<h3 id="ref-164-terraform-floating-ip">Terraform · Floating IP</h3>
+<p><a href="https://github.com/hetznercloud/terraform-provider-hcloud/blob/main/docs/resources/floating_ip.md">Source · hetznercloud/terraform-provider-hcloud</a></p>
+<h4 id="ref-165-hcloud-floating-ip-resource">hcloud_floating_ip (Resource)</h4>
+<p>Provides a Hetzner Cloud Floating IP resource.</p>
+<h4 id="ref-166-optional">Optional</h4>
+<p><code>server_id</code> (Number) ID of the Server the Floating IP should be assigned to. Optional if the <code>home_location</code> attribute is passed.</p>
+<h4 id="ref-167-read-only">Read-Only</h4>
+<p><code>id</code> (String) ID of the Floating IP.</p>
+<h4 id="ref-168-import">Import</h4>
+<p>In Terraform v1.5.0 and later, the <code>import</code> block can be used with the <code>id</code> attribute, for example:</p>
+<pre><code class="language-terraform">import {
+  to = hcloud_floating_ip.example
+  id = "$FLOATING_IP_ID"
+}
+</code></pre>
+<p>The <code>terraform import</code> command can be used, for example:</p>
+<pre><code class="language-shell">terraform import hcloud_floating_ip.example "$FLOATING_IP_ID"
+</code></pre>
+<h3 id="ref-169-terraform-floating-ip-assignment">Terraform · Floating IP assignment</h3>
+<p><a href="https://github.com/hetznercloud/terraform-provider-hcloud/blob/main/docs/resources/floating_ip_assignment.md">Source · hetznercloud/terraform-provider-hcloud</a></p>
+<h4 id="ref-170-hcloud-floating-ip-assignment-resource">hcloud_floating_ip_assignment (Resource)</h4>
+<p>Provides a Hetzner Cloud Floating IP Assignment resource.</p>
+<h4 id="ref-171-required">Required</h4>
+<p><code>floating_ip_id</code> (Number) ID of the Floating IP.</p>
+<h4 id="ref-172-read-only">Read-Only</h4>
+<p><code>id</code> (String) ID of the Floating IP Assignment.</p>
+<pre><code class="language-terraform">import {
+  to = hcloud_floating_ip_assignment.example
+  id = "$FLOATING_IP_ID"
+}
+</code></pre>
+<h2 id="ref-173-terraform-inference-token-terraform-load-balancer-target">Terraform · Inference token / Terraform · Load balancer target</h2>
+<h3 id="ref-174-terraform-inference-token">Terraform · Inference token</h3>
+<p><a href="https://github.com/hetznercloud/terraform-provider-hcloud/blob/main/docs/resources/inference_token.md">Source · hetznercloud/terraform-provider-hcloud</a></p>
+<h4 id="ref-175-hcloud-inference-token-resource">hcloud_inference_token (Resource)</h4>
+<p>Provides a Hetzner Inference Token resource.</p>
+<p>This can be used to create, modify, and delete Inference Tokens.</p>
+<p>If the Inference Token resource was imported, the key value will be null because it is only returned by the API during creation.</p>
+<h4 id="ref-176-read-only">Read-Only</h4>
+<p><code>key</code> (String, Sensitive) Key of the Inference Token.</p>
+<pre><code class="language-terraform">import {
+  to = hcloud_inference_token.example
+  id = "$INFERENCE_TOKEN_ID"
+}
+
+import {
+  to = hcloud_inference_token.example
+  id = "$INFERENCE_TOKEN_NAME"
+}
+</code></pre>
+<h3 id="ref-177-terraform-load-balancer">Terraform · Load balancer</h3>
+<p><a href="https://github.com/hetznercloud/terraform-provider-hcloud/blob/main/docs/resources/load_balancer.md">Source · hetznercloud/terraform-provider-hcloud</a></p>
+<h4 id="ref-178-hcloud-load-balancer">hcloud_load_balancer</h4>
+<p>Provides a Hetzner Cloud Load Balancer to represent a Load Balancer in the Hetzner Cloud.</p>
+<h4 id="ref-179-argument-reference">Argument Reference</h4>
+<p><code>name</code> - (Required, string) Name of the Load Balancer.</p>
+<p><code>load_balancer_type</code> - (Required, string) Type of the Load Balancer.</p>
+<p><code>location</code> - (Optional, string) The location name of the Load Balancer. Require when no network_zone is set. See the Hetzner Docs</p>
+<p><code>network_zone</code> - (Optional, string) The Network Zone of the Load Balancer. Require when no location is set.</p>
+<p><code>delete_protection</code> - (Optional, bool) Enable or disable delete protection. See "Delete Protection" in the Provider Docs for details.</p>
+<p><code>ipv4_id</code> - (Optional, string) ID of the Primary IPv4 for the Load Balancer.</p>
+<p><code>ipv6_id</code> - (Optional, string) ID of the Primary IPv6 for the Load Balancer.</p>
+<p><code>type</code> - (Required, string) Type of the Load Balancer Algorithm. <code>round_robin</code> or <code>least_connections</code></p>
+<h4 id="ref-180-attributes-reference">Attributes Reference</h4>
+<p><code>ipv6</code> - (string) IPv6 Address of the Load Balancer.</p>
+<p><code>type</code> - (string) Type of the Load Balancer Algorithm. <code>round_robin</code> or <code>least_connections</code></p>
+<h4 id="ref-181-import">Import</h4>
+<p>Load Balancers can be imported using its <code>id</code>:</p>
+<pre><code class="language-shell">terraform import hcloud_load_balancer.example "$LOAD_BALANCER_ID"
+</code></pre>
+<h3 id="ref-182-terraform-load-balancer-network">Terraform · Load balancer network</h3>
+<p><a href="https://github.com/hetznercloud/terraform-provider-hcloud/blob/main/docs/resources/load_balancer_network.md">Source · hetznercloud/terraform-provider-hcloud</a></p>
+<h4 id="ref-183-hcloud-load-balancer-network-resource">hcloud_load_balancer_network (Resource)</h4>
+<p>Manage the attachment of a Load Balancer in a Network in the Hetzner Cloud.</p>
+<h4 id="ref-184-required">Required</h4>
+<p><code>load_balancer_id</code> (Number) ID of the Load Balancer.</p>
+<h4 id="ref-185-optional">Optional</h4>
+<p><code>enable_public_interface</code> (Boolean) Wether the Load Balancer public interface is enabled. Default is <code>true</code>.</p>
+<p><code>ip</code> (String) IP to assign to the Load Balancer.</p>
+<p><code>network_id</code> (Number) ID of the Network to attach the Load Balancer to. Using <code>subnet_id</code> is preferred. Required if <code>subnet_id</code> is not set. If <code>subnet_id</code> or <code>ip</code> are not set, the Load Balancer will be attached to the last subnet (ordered by <code>ip_range</code>).</p>
+<p><code>subnet_id</code> (String) ID of the Subnet to attach the Load Balancer to. Required if <code>network_id</code> is not set.</p>
+<pre><code class="language-terraform">import {
+  id = "${hcloud_load_balancer.example.id}-${hcloud_network.example.id}"
+  to = hcloud_load_balancer_network.attachment
+}
+</code></pre>
+<h3 id="ref-186-terraform-load-balancer-service">Terraform · Load balancer service</h3>
+<p><a href="https://github.com/hetznercloud/terraform-provider-hcloud/blob/main/docs/resources/load_balancer_service.md">Source · hetznercloud/terraform-provider-hcloud</a></p>
+<h4 id="ref-187-hcloud-load-balancer-service">hcloud_load_balancer_service</h4>
+<p>Define services for Hetzner Cloud Load Balancers.</p>
+<h4 id="ref-188-tls-termination-and-passthrough">TLS Termination and Passthrough</h4>
+<p>TLS termination — set <code>protocol = "https"</code> and attach one or more <code>certificates</code>. The Load Balancer terminates the TLS connection, so it can inspect and modify HTTP traffic (sticky sessions, HTTP-to-HTTPS redirects, HTTP health checks, etc.).</p>
+<pre><code class="language-terraform">  resource "hcloud_load_balancer_service" "tls_termination" {
+    load_balancer_id = hcloud_load_balancer.load_balancer.id
+    protocol         = "https"
+    listen_port      = 443
+    destination_port = 80
+
+    http {
+      certificates = [hcloud_managed_certificate.cert.id]
+    }
+  }
+</code></pre>
+<p>TLS passthrough — set <code>protocol = "tcp"</code> and forward the TLS port (usually <code>443</code>). The Load Balancer forwards the raw TCP stream to the targets, which terminate TLS themselves. No <code>certificates</code> are configured on the Load Balancer, and HTTP-level features are unavailable because the traffic stays encrypted.</p>
+<pre><code class="language-terraform">  resource "hcloud_load_balancer_service" "tls_passthrough" {
+    load_balancer_id = hcloud_load_balancer.load_balancer.id
+    protocol         = "tcp"
+    listen_port      = 443
+    destination_port = 443
+  }
+</code></pre>
+<h4 id="ref-189-argument-reference">Argument Reference</h4>
+<p><code>protocol</code> - (Required, string) Protocol of the service. <code>http</code>, <code>https</code> or <code>tcp</code></p>
+<p><code>listen_port</code> - (Optional, int) Port the service listen on, required if protocol is <code>tcp</code>. Can be everything between <code>1</code> and <code>65535</code>. Must be unique per Load Balancer.</p>
+<p><code>destination_port</code> - (Optional, int) Port the service connects to the targets on, required if protocol is <code>tcp</code>. Can be everything between <code>1</code> and <code>65535</code>.</p>
+<p><code>proxyprotocol</code> - (Optional, bool) Enable proxyprotocol.</p>
+<p><code>http</code> - (Optional, block) HTTP configuration when <code>protocol</code> is <code>http</code> or <code>https</code>.</p>
+<p><code>health_check</code> - (Optional, block) Health Check configuration when <code>protocol</code> is <code>http</code> or <code>https</code>.</p>
+<p><code>sticky_sessions</code> - (Optional, bool) Enable sticky sessions</p>
+<p><code>cookie_name</code> - (Optional, string) Name of the cookie for sticky session. Default: <code>HCLBSTICKY</code></p>
+<p><code>cookie_lifetime</code> - (Optional, int) Lifetime of the cookie for sticky session (in seconds). Default: <code>300</code></p>
+<p><code>certificates</code> - (Optional, list[int]) List of IDs from certificates which the Load Balancer has.</p>
+<p><code>redirect_http</code> - (Optional, bool) Redirect HTTP to HTTPS traffic. Only supported for services with <code>protocol</code> <code>https</code> using the default HTTP port <code>80</code>.</p>
+<p><code>timeout_idle</code> - (Optional, int) Idle timeout for HTTP connections in seconds. Must be between <code>30</code> and <code>300</code>.</p>
+<p><code>protocol</code> - (Required, string) Protocol the health check uses. <code>http</code> or <code>tcp</code></p>
+<p><code>port</code> - (Required, int) Port the health check tries to connect to, required if protocol is <code>tcp</code>. Can be everything between <code>1</code> and <code>65535</code>. Must be unique per Load Balancer.</p>
+<p><code>interval</code> - (Required, int) Interval how often the health check will be performed, in seconds.</p>
+<p><code>timeout</code> - (Required, int) Timeout when a health check try will be canceled if there is no response, in seconds.</p>
+<h3 id="ref-190-terraform-load-balancer-target">Terraform · Load balancer target</h3>
+<p><a href="https://github.com/hetznercloud/terraform-provider-hcloud/blob/main/docs/resources/load_balancer_target.md">Source · hetznercloud/terraform-provider-hcloud</a></p>
+<h4 id="ref-191-hcloud-load-balancer-target">hcloud_load_balancer_target</h4>
+<p>Adds a target to a Hetzner Cloud Load Balancer.</p>
+<h4 id="ref-192-argument-reference">Argument Reference</h4>
+<p><code>type</code> - (Required, string) Type of the target. Possible values <code>server</code>, <code>label_selector</code>, <code>ip</code>.</p>
+<p><code>load_balancer_id</code> - (Required, int) ID of the Load Balancer to which the target gets attached.</p>
+<p><code>server_id</code> - (Optional, int) ID of the server which should be a target for this Load Balancer. Required if <code>type</code> is <code>server</code></p>
+<p><code>label_selector</code> - (Optional, string) Label Selector selecting targets for this Load Balancer. Required if <code>type</code> is <code>label_selector</code>.</p>
+<p><code>ip</code> - (Optional, string) IP address for an IP Target. Required if <code>type</code> is <code>ip</code>.</p>
+<p><code>use_private_ip</code> - (Optional, bool) use the private IP to connect to Load Balancer targets. Only allowed if type is <code>server</code> or <code>label_selector</code>.</p>
+<h4 id="ref-193-attributes-reference">Attributes Reference</h4>
+<p><code>type</code> - (string) Type of the target. <code>server</code></p>
+<p><code>label_selector</code> - (string) Label Selector selecting targets for this Load Balancer.</p>
+<p><code>ip</code> - (string) IP address of an IP Target.</p>
+<p><code>use_private_ip</code> - (bool) use the private IP to connect to Load Balancer targets.</p>
+<h4 id="ref-194-import">Import</h4>
+<p><code>server</code>: server id, for example: <code>123</code></p>
+<p><code>label_selector</code>: label selector, for example: <code>foo=bar</code></p>
+<p><code>ip</code>: ip address, for example: <code>203.0.113.123</code></p>
+<pre><code class="language-shell">terraform import hcloud_load_balancer_target.server "${LOAD_BALANCER_ID}__server__${SERVER_ID}"
+terraform import hcloud_load_balancer_target.label "${LOAD_BALANCER_ID}__label_selector__${LABEL_SELECTOR}"
+terraform import hcloud_load_balancer_target.ip "${LOAD_BALANCER_ID}__ip__${IP}"
+</code></pre>
+<h2 id="ref-195-terraform-managed-certificate-terraform-placement-group">Terraform · Managed certificate / Terraform · Placement group</h2>
+<h3 id="ref-196-terraform-managed-certificate">Terraform · Managed certificate</h3>
+<p><a href="https://github.com/hetznercloud/terraform-provider-hcloud/blob/main/docs/resources/managed_certificate.md">Source · hetznercloud/terraform-provider-hcloud</a></p>
+<h4 id="ref-197-hcloud-managed-certificate">hcloud_managed_certificate</h4>
+<p>Obtain a Hetzner Cloud managed TLS certificate.</p>
+<h4 id="ref-198-import">Import</h4>
+<p>Managed certificates can be imported using their <code>id</code>:</p>
+<pre><code class="language-shell">terraform import hcloud_managed_certificate.example "$CERTIFICATE_ID"
+</code></pre>
+<h4 id="ref-199-argument-reference">Argument Reference</h4>
+<p><code>name</code> - (Required, string) Name of the Certificate.</p>
+<p><code>domain_names</code> - (Required, list) Domain names for which a certificate should be obtained.</p>
+<p><code>labels</code> - (Optional, map) User-defined labels (key-value pairs) the certificate should be created with.</p>
+<h3 id="ref-200-terraform-network">Terraform · Network</h3>
+<p><a href="https://github.com/hetznercloud/terraform-provider-hcloud/blob/main/docs/resources/network.md">Source · hetznercloud/terraform-provider-hcloud</a></p>
+<h4 id="ref-201-hcloud-network">hcloud_network</h4>
+<p>Provides a Hetzner Cloud Network to represent a Network in the Hetzner Cloud.</p>
+<h4 id="ref-202-argument-reference">Argument Reference</h4>
+<p><code>name</code> - (Required, string) Name of the Network to create (must be unique per project).</p>
+<p><code>ip_range</code> - (Required, string) IP Range of the whole Network which must span all included subnets and route destinations. Must be one of the private ipv4 ranges of RFC1918.</p>
+<p><code>expose_routes_to_vswitch</code> - (Optional, bool) Enable or disable exposing the routes to the vSwitch connection. The exposing only takes effect if a vSwitch connection is active.</p>
+<h4 id="ref-203-attributes-reference">Attributes Reference</h4>
+<p><code>id</code> - (int) Unique ID of the network.</p>
+<p><code>name</code> - (string) Name of the network.</p>
+<p><code>ip_range</code> - (string) IPv4 Prefix of the whole Network.</p>
+<h4 id="ref-204-import">Import</h4>
+<p>Networks can be imported using its <code>id</code>:</p>
+<pre><code class="language-shell">terraform import hcloud_network.example "$NETWORK_ID"
+</code></pre>
+<h3 id="ref-205-terraform-network-route">Terraform · Network route</h3>
+<p><a href="https://github.com/hetznercloud/terraform-provider-hcloud/blob/main/docs/resources/network_route.md">Source · hetznercloud/terraform-provider-hcloud</a></p>
+<h4 id="ref-206-hcloud-network-route">hcloud_network_route</h4>
+<p>Provides a Hetzner Cloud Network Route to represent a Network route in the Hetzner Cloud.</p>
+<h4 id="ref-207-argument-reference">Argument Reference</h4>
+<p><code>destination</code> - (Required, string) Destination network or host of this route. Must be a subnet of the ip_range of the Network. Must not overlap with an existing ip_range in any subnets or with any destinations in other routes or with the first ip of the networks ip_range or with 172.31.1.1.</p>
+<p><code>gateway</code> - (Required, string) Gateway for the route. Cannot be the first ip of the networks ip_range and also cannot be 172.31.1.1 as this IP is being used as a gateway for the public network interface of servers.</p>
+<h4 id="ref-208-attributes-reference">Attributes Reference</h4>
+<p><code>id</code> - (int) Unique ID of the Network route.</p>
+<p><code>network_id</code> - (int) ID of the Network.</p>
+<p><code>destination</code> - (string) Destination of this route.</p>
+<p><code>gateway</code> - (string) Gateway of the route.</p>
+<h4 id="ref-209-import">Import</h4>
+<p>Network Route entries can be imported using a compound ID with the following format: <code>-</code></p>
+<pre><code class="language-shell">terraform import hcloud_network_route.example "$NETWORK_ID-$DESTINATION"
+</code></pre>
+<h3 id="ref-210-terraform-network-subnet">Terraform · Network subnet</h3>
+<p><a href="https://github.com/hetznercloud/terraform-provider-hcloud/blob/main/docs/resources/network_subnet.md">Source · hetznercloud/terraform-provider-hcloud</a></p>
+<h4 id="ref-211-hcloud-network-subnet">hcloud_network_subnet</h4>
+<p>Provides a Hetzner Cloud Network Subnet to represent a Subnet in the Hetzner Cloud.</p>
+<h4 id="ref-212-argument-reference">Argument Reference</h4>
+<p><code>type</code> - (Required, string) Type of subnet. <code>server</code>, <code>cloud</code> or <code>vswitch</code></p>
+<p><code>ip_range</code> - (Required, string) Range to allocate IPs from. Must be a subnet of the ip_range of the Network and must not overlap with any other subnets or with any destinations in routes.</p>
+<p><code>network_zone</code> - (Required, string) Name of network zone.</p>
+<p><code>vswitch_id</code> - (Optional, int) ID of the vswitch, Required if type is <code>vswitch</code></p>
+<h4 id="ref-213-attributes-reference">Attributes Reference</h4>
+<p><code>id</code> - (string) ID of the Network subnet.</p>
+<p><code>type</code> - (string) Type of subnet.</p>
+<p><code>ip_range</code> - (string) Range to allocate IPs from.</p>
+<p><code>network_zone</code> - (string) Name of network zone.</p>
+<p><code>vswitch_id</code> - (int) ID of the vswitch, when type is <code>vswitch</code>.</p>
+<h4 id="ref-214-import">Import</h4>
+<p>Network Subnet entries can be imported using a compound ID with the following format: <code>-</code></p>
+<pre><code class="language-shell">terraform import hcloud_network_subnet.example "$NETWORK_ID-$IP_RANGE"
+</code></pre>
+<h3 id="ref-215-terraform-placement-group">Terraform · Placement group</h3>
+<p><a href="https://github.com/hetznercloud/terraform-provider-hcloud/blob/main/docs/resources/placement_group.md">Source · hetznercloud/terraform-provider-hcloud</a></p>
+<h4 id="ref-216-hcloud-placement-group">hcloud_placement_group</h4>
+<p>Provides a Hetzner Cloud Placement Group to represent a Placement Group in the Hetzner Cloud.</p>
+<h4 id="ref-217-argument-reference">Argument Reference</h4>
+<p><code>name</code> - (Optional, string) Name of the Placement Group.</p>
+<p><code>type</code> - (Required, string) Type of the Placement Group.</p>
+<h4 id="ref-218-import">Import</h4>
+<p>Placement Groups can be imported using its <code>id</code>:</p>
+<pre><code class="language-shell">terraform import hcloud_placement_group.example "$PLACEMENT_GROUP_ID"
+</code></pre>
+<h2 id="ref-219-terraform-primary-ip-terraform-snapshot">Terraform · Primary IP / Terraform · Snapshot</h2>
+<h3 id="ref-220-terraform-primary-ip">Terraform · Primary IP</h3>
+<p><a href="https://github.com/hetznercloud/terraform-provider-hcloud/blob/main/docs/resources/primary_ip.md">Source · hetznercloud/terraform-provider-hcloud</a></p>
+<h4 id="ref-221-hcloud-primary-ip-resource">hcloud_primary_ip (Resource)</h4>
+<p>Provides a Hetzner Cloud Primary IP resource.</p>
+<h4 id="ref-222-optional">Optional</h4>
+<p><code>auto_delete</code> (Boolean) Whether auto delete is enabled. Setting <code>auto_delete</code> to <code>true</code> is not recommended, because if a server assigned to the managed ip is deleted, it will also delete the primary IP which will break the terraform state.</p>
+<p><code>datacenter</code> (String, Deprecated) Name of the Datacenter for the Primary IP. See the Hetzner Docs</p>
+<p><code>location</code> (String) Name of the Location for the Primary IP. See the Hetzner Docs</p>
+<pre><code class="language-terraform">import {
+  to = hcloud_primary_ip.example
+  id = "$PRIMARY_IP_ID"
+}
+</code></pre>
+<h3 id="ref-223-terraform-rdns">Terraform · Rdns</h3>
+<p><a href="https://github.com/hetznercloud/terraform-provider-hcloud/blob/main/docs/resources/rdns.md">Source · hetznercloud/terraform-provider-hcloud</a></p>
+<h4 id="ref-224-hcloud-rdns-resource">hcloud_rdns (Resource)</h4>
+<p>Provides Hetzner Cloud reverse DNS (rDNS) entries for Servers, Primary IPs, Floating IPs or Load Balancers.</p>
+<h4 id="ref-225-required">Required</h4>
+<p><code>ip_address</code> (String) IP address that should point to <code>dns_ptr</code>.</p>
+<h4 id="ref-226-read-only">Read-Only</h4>
+<p><code>id</code> (String) ID of the Reverse DNS entry. Formatted like <code>$RESOURCE_PREFIX-$RESOURCE_ID-$IP_ADDRESS</code>, where <code>$RESOURCE_PREFIX</code> is <code>s</code> for Servers, <code>p</code> for Primary IPs, <code>f</code> for Floating IPs and <code>l</code> for Load Balancers.</p>
+<pre><code class="language-terraform">import {
+  to = hcloud_rdns.example
+  id = "$RESOURCE_PREFIX-$RESOURCE_ID-$IP_ADDRESS"
+
+  # A Server with id 132022102 and ip 203.0.113.10
+  # id = "s-132022102-203.0.113.10"
+
+  # A Primary IP with id 582026301 and ip 2001:db8::1
+  # id = "p-582026301-2001:db8::1"
+
+  # A Floating IP with id 912300308 and ip 2001:db8::1
+  # id = "f-912300308-2001:db8::1"
+
+  # A Load Balancer with id 747590326 and ip 203.0.113.25
+  # id = "l-747590326-203.0.113.25"
+}
+</code></pre>
+<h3 id="ref-227-terraform-server">Terraform · Server</h3>
+<p><a href="https://github.com/hetznercloud/terraform-provider-hcloud/blob/main/docs/resources/server.md">Source · hetznercloud/terraform-provider-hcloud</a></p>
+<h4 id="ref-228-hcloud-server">hcloud_server</h4>
+<p>Provides an Hetzner Cloud server resource. This can be used to create, modify, and delete servers. Servers also support provisioning.</p>
+<h4 id="ref-229-primary-ips">Primary IPs</h4>
+<p>When creating a server without linking at least one ´primary_ip´, it automatically creates &amp; assigns two (ipv4 &amp; ipv6). With the public_net block, you can enable or link primary ips. If you don't define this block, two primary ips (ipv4, ipv6) will be created and assigned to the server automatically.</p>
+<h4 id="ref-230-argument-reference">Argument Reference</h4>
+<p><code>name</code> - (Required, string) Name of the server to create (must be unique per project and a valid hostname as per RFC 1123).</p>
+<p><code>server_type</code> - (Required, string) Name of the server type this server should be created with.</p>
+<p><code>image</code> - (Required, string) Name or ID of the image the server is created from. Note the <code>image</code> property is only required when using the resource to create servers. As the Hetzner Cloud API may return servers without an image ID set it is not marked as required in the Terraform Provider itself. Thus, users will get an error from the underlying client library if they forget to set the property and try to create a server.</p>
+<p><code>location</code> - (Optional, string) The location name to create the server in. See the Hetzner Docs</p>
+<p><code>datacenter</code> - (Optional, string, deprecated) The datacenter name to create the server in. See the Hetzner Docs</p>
+<p><code>user_data</code> - (Optional, string) Cloud-Init user data to use during server creation. This field is limited to 32KiB.</p>
+<p><code>ssh_keys</code> - (Optional, list) SSH key IDs or names which should be injected into the server at creation time. Once the server is created, you can not update the list of SSH Keys. If you do change this, you will be prompted to destroy and recreate the server. You can avoid this by setting lifecycle.ignore_changes to <code>[ ssh_keys ]</code>.</p>
+<p><code>public_net</code> - (Optional, block) In this block you can either enable / disable ipv4 and ipv6 or link existing primary IPs (checkout the examples). If this block is not defined, two primary (ipv4 &amp; ipv6) ips getting auto generated.</p>
+<p><code>keep_disk</code> - (Optional, bool) If true, do not upgrade the disk. This allows downgrading the server type later.</p>
+<h3 id="ref-231-terraform-server-network">Terraform · Server network</h3>
+<p><a href="https://github.com/hetznercloud/terraform-provider-hcloud/blob/main/docs/resources/server_network.md">Source · hetznercloud/terraform-provider-hcloud</a></p>
+<h4 id="ref-232-hcloud-server-network-resource">hcloud_server_network (Resource)</h4>
+<p>Manage the attachment of a Server in a Network in the Hetzner Cloud.</p>
+<h4 id="ref-233-required">Required</h4>
+<p><code>server_id</code> (Number) ID of the Server.</p>
+<h4 id="ref-234-optional">Optional</h4>
+<p><code>alias_ips</code> (Set of String) Additional IPs to assign to the Server.</p>
+<p><code>ip</code> (String) IP to assign to the Server.</p>
+<p><code>network_id</code> (Number) ID of the Network to attach the Server to. Using <code>subnet_id</code> is preferred. Required if <code>subnet_id</code> is not set. If <code>subnet_id</code> or <code>ip</code> are not set, the Server will be attached to the last subnet (ordered by <code>ip_range</code>).</p>
+<p><code>subnet_id</code> (String) ID of the Subnet to attach the Server to. Required if <code>network_id</code> is not set.</p>
+<h4 id="ref-235-read-only">Read-Only</h4>
+<p><code>mac_address</code> (String) MAC address of the Server on the Network.</p>
+<pre><code class="language-shell">terraform import hcloud_server_network.example "$SERVER_ID-$NETWORK_ID"
+</code></pre>
+<h3 id="ref-236-terraform-snapshot">Terraform · Snapshot</h3>
+<p><a href="https://github.com/hetznercloud/terraform-provider-hcloud/blob/main/docs/resources/snapshot.md">Source · hetznercloud/terraform-provider-hcloud</a></p>
+<h4 id="ref-237-hcloud-snapshot">hcloud_snapshot</h4>
+<p>Provides a Hetzner Cloud snapshot to represent an image with type snapshot in the Hetzner Cloud. This resource makes it easy to create a snapshot of your server.</p>
+<h4 id="ref-238-argument-reference">Argument Reference</h4>
+<p><code>server_id</code> - (Required, int) Server to the snapshot should be created from.</p>
+<p><code>description</code> - (Optional, string) Description of the snapshot.</p>
+<h4 id="ref-239-attributes-reference">Attributes Reference</h4>
+<p><code>id</code> - (int) Unique ID of the snapshot.</p>
+<p><code>server_id</code> - (int) Server the snapshot was created from.</p>
+<p><code>description</code> - (string) Description of the snapshot.</p>
+<h4 id="ref-240-import">Import</h4>
+<p>Snapshots can be imported using its image <code>id</code>:</p>
+<pre><code class="language-shell">terraform import hcloud_snapshot.example "$IMAGE_ID"
+</code></pre>
+<h2 id="ref-241-terraform-ssh-key-terraform-volume">Terraform · SSH key / Terraform · Volume</h2>
+<h3 id="ref-242-terraform-ssh-key">Terraform · SSH key</h3>
+<p><a href="https://github.com/hetznercloud/terraform-provider-hcloud/blob/main/docs/resources/ssh_key.md">Source · hetznercloud/terraform-provider-hcloud</a></p>
+<h4 id="ref-243-hcloud-ssh-key-resource">hcloud_ssh_key (Resource)</h4>
+<p>Provides a Hetzner Cloud SSH Key resource to manage SSH Keys for server access.</p>
+<h4 id="ref-244-required">Required</h4>
+<p><code>public_key</code> (String) Public key of the SSH Key pair. If this is a file, it can be read using the <code>file</code> interpolation function.</p>
+<h4 id="ref-245-read-only">Read-Only</h4>
+<p><code>fingerprint</code> (String) Fingerprint of the SSH public key.</p>
+<p><code>id</code> (String) ID of the SSH Key.</p>
+<pre><code class="language-terraform">import {
+  to = hcloud_ssh_key.main
+  id = "$SSH_KEY_ID"
+}
+</code></pre>
+<h3 id="ref-246-terraform-storage-box">Terraform · Storage box</h3>
+<p><a href="https://github.com/hetznercloud/terraform-provider-hcloud/blob/main/docs/resources/storage_box.md">Source · hetznercloud/terraform-provider-hcloud</a></p>
+<h4 id="ref-247-hcloud-storage-box-resource">hcloud_storage_box (Resource)</h4>
+<p>Provides a Hetzner Storage Box resource.</p>
+<h4 id="ref-248-required">Required</h4>
+<p><code>password</code> (String, Sensitive) Password of the Storage Box.</p>
+<h4 id="ref-249-optional">Optional</h4>
+<p><code>delete_protection</code> (Boolean) Prevent the Storage Box from being accidentally deleted outside of Terraform.</p>
+<p><code>ssh_keys</code> (Set of String) SSH public keys in OpenSSH format to inject into the Storage Box. It is not possible to update the SSH Keys through the API, so changing this attribute forces a replace of the Storage Box.</p>
+<pre><code class="language-terraform">import {
+  to = hcloud_storage_box.example
+  id = "$STORAGE_BOX_ID"
+}
+</code></pre>
+<h3 id="ref-250-terraform-storage-box-subaccount">Terraform · Storage box subaccount</h3>
+<p><a href="https://github.com/hetznercloud/terraform-provider-hcloud/blob/main/docs/resources/storage_box_subaccount.md">Source · hetznercloud/terraform-provider-hcloud</a></p>
+<h4 id="ref-251-hcloud-storage-box-subaccount-resource">hcloud_storage_box_subaccount (Resource)</h4>
+<p>Provides a Hetzner Storage Box Subaccount resource.</p>
+<h4 id="ref-252-required">Required</h4>
+<p><code>home_directory</code> (String) Home directory of the Storage Box Subaccount. The directory will be created if it doesn't exist yet. Must not include a leading slash (<code>/</code>).</p>
+<h4 id="ref-253-optional">Optional</h4>
+<p><code>description</code> (String) A description of the Storage Box Subaccount.</p>
+<pre><code class="language-terraform">import {
+  to = hcloud_storage_box_subaccount.example
+  id = "$STORAGE_BOX_ID/$STORAGE_BOX_SUBACCOUNT_ID"
+}
+</code></pre>
+<h3 id="ref-254-terraform-uploaded-certificate">Terraform · Uploaded certificate</h3>
+<p><a href="https://github.com/hetznercloud/terraform-provider-hcloud/blob/main/docs/resources/uploaded_certificate.md">Source · hetznercloud/terraform-provider-hcloud</a></p>
+<h4 id="ref-255-hcloud-uploaded-certificate">hcloud_uploaded_certificate</h4>
+<p>Upload a TLS certificate to Hetzner Cloud.</p>
+<h4 id="ref-256-argument-reference">Argument Reference</h4>
+<p><code>private_key</code> - (Required, string) PEM encoded private key belonging to the certificate.</p>
+<p><code>certificate</code> - (Required, string) PEM encoded TLS certificate.</p>
+<h4 id="ref-257-import">Import</h4>
+<p>Uploaded certificates can be imported using their <code>id</code>:</p>
+<pre><code class="language-shell">terraform import hcloud_uploaded_certificate.example "$CERTIFICATE_ID"
+</code></pre>
+<h3 id="ref-258-terraform-volume">Terraform · Volume</h3>
+<p><a href="https://github.com/hetznercloud/terraform-provider-hcloud/blob/main/docs/resources/volume.md">Source · hetznercloud/terraform-provider-hcloud</a></p>
+<h4 id="ref-259-hcloud-volume">hcloud_volume</h4>
+<p>Provides a Hetzner Cloud volume resource to manage volumes.</p>
+<h4 id="ref-260-argument-reference">Argument Reference</h4>
+<p><code>name</code> - (Required, string) Name of the volume to create (must be unique per project).</p>
+<p><code>size</code> - (Required, int) Size of the volume (in GB).</p>
+<p><code>labels</code> - (Optional, map) User-defined labels (key-value pairs).</p>
+<p><code>server_id</code> - (Optional, int) Server to attach the Volume to, not allowed if location argument is passed.</p>
+<p><code>location</code> - (Optional, string) The location name of the volume to create, not allowed if server_id argument is passed. See the Hetzner Docs</p>
+<p><code>automount</code> - (Optional, bool) Automount the volume upon attaching it (server_id must be provided).</p>
+<p><code>format</code> - (Optional, string) Format volume after creation. <code>xfs</code> or <code>ext4</code></p>
+<p>When you want to attach multiple volumes to a server, please use the <code>hcloud_volume_attachment</code> resource and the <code>location</code> argument instead of the <code>server_id</code> argument.</p>
+<h4 id="ref-261-import">Import</h4>
+<p>Volumes can be imported using their <code>id</code>:</p>
+<pre><code class="language-shell">terraform import hcloud_volume.example "$VOLUME_ID"
+</code></pre>
+<h2 id="ref-262-terraform-volume-attachment-pulumi-network">Terraform · Volume attachment / Pulumi · Network</h2>
+<h3 id="ref-263-terraform-volume-attachment">Terraform · Volume attachment</h3>
+<p><a href="https://github.com/hetznercloud/terraform-provider-hcloud/blob/main/docs/resources/volume_attachment.md">Source · hetznercloud/terraform-provider-hcloud</a></p>
+<h4 id="ref-264-hcloud-volume-attachment">hcloud_volume_attachment</h4>
+<p>Provides a Hetzner Cloud Volume attachment to attach a Volume to a Hetzner Cloud Server. Deleting a Volume Attachment will detach the Volume from the Server.</p>
+<h4 id="ref-265-argument-reference">Argument Reference</h4>
+<p><code>volume_id</code> - (Required, int) ID of the Volume.</p>
+<p><code>automount</code> - (Optional, bool) Automount the volume upon attaching it.</p>
+<h4 id="ref-266-attributes-reference">Attributes Reference</h4>
+<p><code>id</code> - (int) Unique ID of the Volume Attachment.</p>
+<p><code>volume_id</code> - (int) ID of the Volume.</p>
+<h4 id="ref-267-import">Import</h4>
+<p>Volume Attachments can be imported using the <code>volume_id</code>:</p>
+<pre><code class="language-shell">terraform import hcloud_volume_attachment.example "$VOLUME_ID"
+</code></pre>
+<h3 id="ref-268-terraform-zone-record">Terraform · Zone record</h3>
+<p><a href="https://github.com/hetznercloud/terraform-provider-hcloud/blob/main/docs/resources/zone_record.md">Source · hetznercloud/terraform-provider-hcloud</a></p>
+<h4 id="ref-269-hcloud-zone-record-resource">hcloud_zone_record (Resource)</h4>
+<p>Provides a Hetzner Cloud Zone Record resource.</p>
+<p>This can be used to create, modify, and delete Zone Records.</p>
+<p>Managing the TTL, labels and protection level for the Zone Record Set that the Record belongs to is not possible.</p>
+<p>Importing this resource is only supported using an identity.</p>
+<h4 id="ref-270-required">Required</h4>
+<p><code>name</code> (String) Name of the Zone Record.</p>
+<p><code>type</code> (String) Type of the Zone Record.</p>
+<p><code>value</code> (String) Value of the Zone Record.</p>
+<h4 id="ref-271-optional">Optional</h4>
+<p><code>comment</code> (String) Comment of the Zone Record.</p>
+<h4 id="ref-272-import">Import</h4>
+<p>In Terraform v1.12.0 and later, the <code>import</code> block can be used with the <code>identity</code> attribute, for example:</p>
+<h3 id="ref-273-terraform-zone-rrset">Terraform · Zone rrset</h3>
+<p><a href="https://github.com/hetznercloud/terraform-provider-hcloud/blob/main/docs/resources/zone_rrset.md">Source · hetznercloud/terraform-provider-hcloud</a></p>
+<h4 id="ref-274-hcloud-zone-rrset-resource">hcloud_zone_rrset (Resource)</h4>
+<p>Provides a Hetzner Cloud Zone Resource Record Set (RRSet) resource.</p>
+<p>This can be used to create, modify, and delete Zone RRSets.</p>
+<p>The format of TXT records must consist of one or many quoted strings of 255 characters.</p>
+<p>A helper function to format TXT record is available at <code>provider::hcloud::txt_record</code>. See the examples for more details.</p>
+<p>remove the RRSet from the state, instead of deleting it.</p>
+<p>set the SOA record SERIAL value to 0 before saving it to the state, as this value is automatically incremented by the API and would cause issues otherwise.</p>
+<pre><code class="language-terraform">import {
+  to = hcloud_zone_rrset.example
+  id = "$ZONE_ID_OR_NAME/$RRSET_NAME/$RRSET_TYPE"
+}
+
+import {
+  to = hcloud_zone_rrset.example
+  id = "$ZONE_ID_OR_NAME/$RRSET_ID"
+}
+</code></pre>
+<h3 id="ref-275-pulumi-server">Pulumi · Server</h3>
+<p><a href="https://pypi.org/project/pulumi-hcloud/1.45.0/">Source · pulumi-hcloud 1.45.0</a></p>
+<p>Module file · <code>pulumi_hcloud/server.py</code></p>
+<p><strong><code>ServerArgs</code></strong></p>
+<p><code>server_type</code> — Name of the server type this server should be created with.</p>
+<p><code>allow_deprecated_images</code> — Unused attribute, consider removing it from your configuration.</p>
+<p><code>backups</code> — Enable or disable backups.</p>
+<p><code>datacenter</code> — The datacenter name to create the server in. See the Hetzner Docs</p>
+<p><code>delete_protection</code> — Enable or disable delete protection (Needs to be the same as <code>rebuild_protection</code>). See "Delete Protection" in the Provider Docs for details.</p>
+<p><code>firewall_ids</code> — Firewall IDs the server should be attached to on creation.</p>
+<p><code>ignore_remote_firewall_ids</code> — Ignores any updates to the <code>firewall_ids</code> argument which were received from the server. This should not be used in normal cases. See the documentation of the <code>FirewallAttachment</code> resource for a reason to use this argument.</p>
+<p><code>image</code> — Name or ID of the image the server is created from. Note the <code>image</code> property is only required when using the resource to create servers. As the Hetzner Cloud API may return servers without an image ID set it is not marked as required in the Terraform Provider itself. Thus, users will get an error from the underlying client library if they forget to set the property and try to create a server.</p>
+<p><code>iso</code> — ID or Name of an ISO image to mount.</p>
+<p><code>keep_disk</code> — If true, do not upgrade the disk. This allows downgrading the server type later.</p>
+<p><code>labels</code> — User-defined labels (key-value pairs) should be created with.</p>
+<p><code>location</code> — The location name to create the server in. See the Hetzner Docs</p>
+<p><code>name</code> — Name of the server to create (must be unique per project and a valid hostname as per RFC 1123).</p>
+<p><code>networks</code> — Network the server should be attached to on creation. (Can be specified multiple times)</p>
+<p><code>placement_group_id</code> — Placement Group ID the server added to on creation.</p>
+<p><code>public_nets</code> — In this block you can either enable / disable ipv4 and ipv6 or link existing primary IPs (checkout the examples). If this block is not defined, two primary (ipv4 &amp; ipv6) ips getting auto generated.</p>
+<p><code>rebuild_protection</code> — Enable or disable rebuild protection (Needs to be the same as <code>delete_protection</code>).</p>
+<p><code>rescue</code> — Enable and boot in to the specified rescue system. This enables simple installation of custom operating systems. <code>linux64</code> or <code>linux32</code></p>
+<h3 id="ref-276-pulumi-network">Pulumi · Network</h3>
+<p><a href="https://pypi.org/project/pulumi-hcloud/1.45.0/">Source · pulumi-hcloud 1.45.0</a></p>
+<p>Module file · <code>pulumi_hcloud/network.py</code></p>
+<p><strong><code>NetworkArgs</code></strong></p>
+<p><code>ip_range</code> — IP Range of the whole Network which must span all included subnets and route destinations. Must be one of the private ipv4 ranges of RFC1918.</p>
+<p><code>delete_protection</code> — Enable or disable delete protection. See "Delete Protection" in the Provider Docs for details.</p>
+<p><code>expose_routes_to_vswitch</code> — Enable or disable exposing the routes to the vSwitch connection. The exposing only takes effect if a vSwitch connection is active.</p>
+<p><code>name</code> — Name of the Network to create (must be unique per project).</p>
+<h2 id="ref-277-pulumi-network-subnet-pulumi-primary-ip">Pulumi · Network subnet / Pulumi · Primary IP</h2>
+<h3 id="ref-278-pulumi-network-subnet">Pulumi · Network subnet</h3>
+<p><a href="https://pypi.org/project/pulumi-hcloud/1.45.0/">Source · pulumi-hcloud 1.45.0</a></p>
+<p>Module file · <code>pulumi_hcloud/network_subnet.py</code></p>
+<p><strong><code>NetworkSubnetArgs</code></strong></p>
+<p><code>ip_range</code> — Range to allocate IPs from. Must be a subnet of the ip_range of the Network and must not overlap with any other subnets or with any destinations in routes.</p>
+<p><code>network_zone</code> — Name of network zone.</p>
+<p><code>type</code> — Type of subnet. <code>server</code>, <code>cloud</code> or <code>vswitch</code></p>
+<p><code>vswitch_id</code> — ID of the vswitch, Required if type is <code>vswitch</code></p>
+<h3 id="ref-279-pulumi-server-network">Pulumi · Server network</h3>
+<p><a href="https://pypi.org/project/pulumi-hcloud/1.45.0/">Source · pulumi-hcloud 1.45.0</a></p>
+<p>Module file · <code>pulumi_hcloud/server_network.py</code></p>
+<p><strong><code>ServerNetworkInitArgs</code></strong></p>
+<p><code>server_id</code> — ID of the Server.</p>
+<p><code>alias_ips</code> — Additional IPs to assign to the Server.</p>
+<p><code>ip</code> — IP to assign to the Server.</p>
+<p><code>network_id</code> — ID of the Network to attach the Server to. Using <code>subnet_id</code> is preferred. Required if <code>subnet_id</code> is not set. If <code>subnet_id</code> or <code>ip</code> are not set, the Server will be attached to the last subnet (ordered by <code>ip_range</code>).</p>
+<p><code>subnet_id</code> — ID of the Subnet to attach the Server to. Required if <code>network_id</code> is not set.</p>
+<h3 id="ref-280-pulumi-volume">Pulumi · Volume</h3>
+<p><a href="https://pypi.org/project/pulumi-hcloud/1.45.0/">Source · pulumi-hcloud 1.45.0</a></p>
+<p>Module file · <code>pulumi_hcloud/volume.py</code></p>
+<p><strong><code>VolumeArgs</code></strong></p>
+<p><code>size</code> — Size of the volume (in GB).</p>
+<p><code>automount</code> — Automount the volume upon attaching it (server_id must be provided).</p>
+<p>When you want to attach multiple volumes to a server, please use the <code>VolumeAttachment</code> resource and the <code>location</code> argument instead of the <code>server_id</code> argument.</p>
+<p><code>format</code> — Format volume after creation. <code>xfs</code> or <code>ext4</code></p>
+<p><code>labels</code> — User-defined labels (key-value pairs).</p>
+<p><code>location</code> — The location name of the volume to create, not allowed if server_id argument is passed. See the Hetzner Docs</p>
+<p><code>name</code> — Name of the volume to create (must be unique per project).</p>
+<p><code>server_id</code> — Server to attach the Volume to, not allowed if location argument is passed.</p>
+<h3 id="ref-281-pulumi-floating-ip">Pulumi · Floating IP</h3>
+<p><a href="https://pypi.org/project/pulumi-hcloud/1.45.0/">Source · pulumi-hcloud 1.45.0</a></p>
+<p>Module file · <code>pulumi_hcloud/floating_ip.py</code></p>
+<p><strong><code>FloatingIpArgs</code></strong></p>
+<p><code>type</code> — Type of the Floating IP (<code>ipv4</code> or <code>ipv6</code>).</p>
+<p><code>delete_protection</code> — Whether delete protection is enabled.</p>
+<p><code>description</code> — Description of the Floating IP.</p>
+<p><code>home_location</code> — Name of the Location for the Floating IP (routing is optimized for that location). Optional if <code>server_id</code> attribute is passed. See the Hetzner Docs</p>
+<p><code>labels</code> — User-defined labels (key-value pairs) for the resource.</p>
+<p><code>name</code> — Name of the Floating IP.</p>
+<p><code>server_id</code> — ID of the Server the Floating IP should be assigned to. Optional if the <code>home_location</code> attribute is passed.</p>
+<h3 id="ref-282-pulumi-primary-ip">Pulumi · Primary IP</h3>
+<p><a href="https://pypi.org/project/pulumi-hcloud/1.45.0/">Source · pulumi-hcloud 1.45.0</a></p>
+<p>Module file · <code>pulumi_hcloud/primary_ip.py</code></p>
+<p><strong><code>PrimaryIpArgs</code></strong></p>
+<p><code>type</code> — Type of the Primary IP (<code>ipv4</code> or <code>ipv6</code>).</p>
+<p><code>auto_delete</code> — Whether auto delete is enabled. Setting <code>auto_delete</code> to <code>true</code> is not recommended, because if a server assigned to the managed ip is deleted, it will also delete the primary IP which will break the terraform state.</p>
+<p><code>datacenter</code> — Name of the Datacenter for the Primary IP. See the Hetzner Docs</p>
+<p><code>location</code> — Name of the Location for the Primary IP. See the Hetzner Docs</p>
+<p><code>name</code> — Name of the Primary IP.</p>
+<h2 id="ref-283-pulumi-load-balancer-pulumi-load-balancer-network">Pulumi · Load balancer / Pulumi · Load balancer network</h2>
+<h3 id="ref-284-pulumi-load-balancer">Pulumi · Load balancer</h3>
+<p><a href="https://pypi.org/project/pulumi-hcloud/1.45.0/">Source · pulumi-hcloud 1.45.0</a></p>
+<p>Module file · <code>pulumi_hcloud/load_balancer.py</code></p>
+<p><strong><code>LoadBalancerArgs</code></strong></p>
+<p><code>load_balancer_type</code> — Type of the Load Balancer.</p>
+<p><code>algorithm</code> — Configuration of the algorithm the Load Balancer use.</p>
+<p><code>ipv4_id</code> — ID of the Primary IPv4 for the Load Balancer.</p>
+<p><code>ipv6_id</code> — ID of the Primary IPv6 for the Load Balancer.</p>
+<p><code>location</code> — The location name of the Load Balancer. Require when no network_zone is set. See the Hetzner Docs</p>
+<p><code>network_zone</code> — The Network Zone of the Load Balancer. Require when no location is set.</p>
+<h3 id="ref-285-pulumi-load-balancer-service">Pulumi · Load balancer service</h3>
+<p><a href="https://pypi.org/project/pulumi-hcloud/1.45.0/">Source · pulumi-hcloud 1.45.0</a></p>
+<p>Module file · <code>pulumi_hcloud/load_balancer_service.py</code></p>
+<p><strong><code>LoadBalancerServiceArgs</code></strong></p>
+<p><code>protocol</code> — Protocol of the service. <code>http</code>, <code>https</code> or <code>tcp</code></p>
+<p><code>destination_port</code> — Port the service connects to the targets on, required if protocol is <code>tcp</code>. Can be everything between <code>1</code> and <code>65535</code>.</p>
+<p><code>health_check</code> — Health Check configuration when <code>protocol</code> is <code>http</code> or <code>https</code>.</p>
+<p><code>http</code> — HTTP configuration when <code>protocol</code> is <code>http</code> or <code>https</code>.</p>
+<p><code>listen_port</code> — Port the service listen on, required if protocol is <code>tcp</code>. Can be everything between <code>1</code> and <code>65535</code>. Must be unique per Load Balancer.</p>
+<h3 id="ref-286-pulumi-load-balancer-target">Pulumi · Load balancer target</h3>
+<p><a href="https://pypi.org/project/pulumi-hcloud/1.45.0/">Source · pulumi-hcloud 1.45.0</a></p>
+<p>Module file · <code>pulumi_hcloud/load_balancer_target.py</code></p>
+<p><strong><code>LoadBalancerTargetInitArgs</code></strong></p>
+<p><code>load_balancer_id</code> — ID of the Load Balancer to which the target gets attached.</p>
+<p><code>type</code> — Type of the target. Possible values <code>server</code>, <code>label_selector</code>, <code>ip</code>.</p>
+<p><code>ip</code> — IP address for an IP Target. Required if <code>type</code> is <code>ip</code>.</p>
+<p><code>label_selector</code> — Label Selector selecting targets for this Load Balancer. Required if <code>type</code> is <code>label_selector</code>.</p>
+<p><code>server_id</code> — ID of the server which should be a target for this Load Balancer. Required if <code>type</code> is <code>server</code></p>
+<p><code>use_private_ip</code> — use the private IP to connect to Load Balancer targets. Only allowed if type is <code>server</code> or <code>label_selector</code>.</p>
+<h3 id="ref-287-pulumi-network-route">Pulumi · Network route</h3>
+<p><a href="https://pypi.org/project/pulumi-hcloud/1.45.0/">Source · pulumi-hcloud 1.45.0</a></p>
+<p>Module file · <code>pulumi_hcloud/network_route.py</code></p>
+<p><strong><code>NetworkRouteArgs</code></strong></p>
+<p><code>destination</code> — Destination network or host of this route. Must be a subnet of the ip_range of the Network. Must not overlap with an existing ip_range in any subnets or with any destinations in other routes or with the first ip of the networks ip_range or with 172.31.1.1.</p>
+<p><code>gateway</code> — Gateway for the route. Cannot be the first ip of the networks ip_range and also cannot be 172.31.1.1 as this IP is being used as a gateway for the public network interface of servers.</p>
+<h3 id="ref-288-pulumi-load-balancer-network">Pulumi · Load balancer network</h3>
+<p><a href="https://pypi.org/project/pulumi-hcloud/1.45.0/">Source · pulumi-hcloud 1.45.0</a></p>
+<p>Module file · <code>pulumi_hcloud/load_balancer_network.py</code></p>
+<p><strong><code>LoadBalancerNetworkArgs</code></strong></p>
+<p><code>load_balancer_id</code> — ID of the Load Balancer.</p>
+<p><code>enable_public_interface</code> — Wether the Load Balancer public interface is enabled. Default is <code>true</code>.</p>
+<p><code>ip</code> — IP to assign to the Load Balancer.</p>
+<p><code>network_id</code> — ID of the Network to attach the Load Balancer to. Using <code>subnet_id</code> is preferred. Required if <code>subnet_id</code> is not set. If <code>subnet_id</code> or <code>ip</code> are not set, the Load Balancer will be attached to the last subnet (ordered by <code>ip_range</code>).</p>
+<p><code>subnet_id</code> — ID of the Subnet to attach the Load Balancer to. Required if <code>network_id</code> is not set.</p>
+<h2 id="ref-289-pulumi-zone-pulumi-get-image">Pulumi · Zone / Pulumi · Get image</h2>
+<h3 id="ref-290-pulumi-zone">Pulumi · Zone</h3>
+<p><a href="https://pypi.org/project/pulumi-hcloud/1.45.0/">Source · pulumi-hcloud 1.45.0</a></p>
+<p>Module file · <code>pulumi_hcloud/zone.py</code></p>
+<p><strong><code>ZoneArgs</code></strong></p>
+<p><code>mode</code> — Mode of the Zone.</p>
+<p><code>name</code> — Name of the Zone.</p>
+<p><code>primary_nameservers</code> — Primary nameservers of the Zone. Forbidden when mode is primary and required when mode is secondary.</p>
+<p><code>ttl</code> — Default Time To Live (TTL) of the Zone.</p>
+<h3 id="ref-291-pulumi-zone-rrset">Pulumi · Zone rrset</h3>
+<p><a href="https://pypi.org/project/pulumi-hcloud/1.45.0/">Source · pulumi-hcloud 1.45.0</a></p>
+<p>Module file · <code>pulumi_hcloud/zone_rrset.py</code></p>
+<p><strong><code>ZoneRrsetArgs</code></strong></p>
+<p><code>records</code> — Records of the Zone RRSet.</p>
+<p><code>type</code> — Type of the Zone RRSet.</p>
+<p><code>zone</code> — ID or Name of the parent Zone.</p>
+<p><code>change_protection</code> — Whether change protection is enabled.</p>
+<p><code>name</code> — Name of the Zone RRSet.</p>
+<p><code>ttl</code> — Time To Live (TTL) of the Zone RRSet.</p>
+<h3 id="ref-292-pulumi-storage-box">Pulumi · Storage box</h3>
+<p><a href="https://pypi.org/project/pulumi-hcloud/1.45.0/">Source · pulumi-hcloud 1.45.0</a></p>
+<p>Module file · <code>pulumi_hcloud/storage_box.py</code></p>
+<p><strong><code>StorageBoxArgs</code></strong></p>
+<p><code>location</code> — Name of the Location.</p>
+<p><code>password</code> — Password of the Storage Box.</p>
+<p><code>storage_box_type</code> — Name of the Storage Box Type.</p>
+<p><code>access_settings</code> — Access settings of the Storage Box.</p>
+<p><code>delete_protection</code> — Prevent the Storage Box from being accidentally deleted outside of Terraform.</p>
+<p><code>name</code> — Name of the Storage Box.</p>
+<p><code>snapshot_plan</code> — Details of the active snapshot plan.</p>
+<p><code>ssh_keys</code> — SSH public keys in OpenSSH format to inject into the Storage Box. It is not possible to update the SSH Keys through the API, so changing this attribute forces a replace of the Storage Box.</p>
+<h3 id="ref-293-pulumi-managed-certificate">Pulumi · Managed certificate</h3>
+<p><a href="https://pypi.org/project/pulumi-hcloud/1.45.0/">Source · pulumi-hcloud 1.45.0</a></p>
+<p>Module file · <code>pulumi_hcloud/managed_certificate.py</code></p>
+<p><strong><code>ManagedCertificateArgs</code></strong></p>
+<p><code>domain_names</code> — Domain names for which a certificate should be obtained.</p>
+<p><code>labels</code> — User-defined labels (key-value pairs) the certificate should be created with.</p>
+<h3 id="ref-294-pulumi-get-image">Pulumi · Get image</h3>
+<p><a href="https://pypi.org/project/pulumi-hcloud/1.45.0/">Source · pulumi-hcloud 1.45.0</a></p>
+<p>Module file · <code>pulumi_hcloud/get_image.py</code></p>
+<p><strong><code>GetImageResult</code></strong></p>
+<p>A collection of values returned by getImage.</p>
+<p><strong><code>get_image</code></strong></p>
+<p><code>id</code> — ID of the Image.</p>
+<p><code>most_recent</code> — Sort results by created date, and return the most recent result.</p>
+<p><code>name</code> — Name of the Image, only present when the type is <code>system</code>.</p>
+<p><code>selector</code> — Filter results using a Label Selector.</p>
+<p><code>with_architecture</code> — Filter results by architecture, for example <code>x86</code> (default) or <code>arm</code>.</p>
+<p><code>with_selector</code> — Filter results using a Label Selector.</p>
+<p><code>with_statuses</code> — Filter results by statuses, for example <code>creating</code> or <code>available</code>.</p>
+<h2 id="ref-295-pulumi-get-images-python-networks-client">Pulumi · Get images / Python · Networks · Client</h2>
+<h3 id="ref-296-pulumi-get-images">Pulumi · Get images</h3>
+<p><a href="https://pypi.org/project/pulumi-hcloud/1.45.0/">Source · pulumi-hcloud 1.45.0</a></p>
+<p>Module file · <code>pulumi_hcloud/get_images.py</code></p>
+<p><strong><code>GetImagesResult</code></strong></p>
+<p>A collection of values returned by getImages.</p>
+<p><strong><code>get_images</code></strong></p>
+<p><code>most_recent</code> — Sort results by created date.</p>
+<p><code>with_architectures</code> — Filter results by architecture, for example <code>x86</code> or <code>arm</code>.</p>
+<h3 id="ref-297-pulumi-get-datacenter">Pulumi · Get datacenter</h3>
+<p><a href="https://pypi.org/project/pulumi-hcloud/1.45.0/">Source · pulumi-hcloud 1.45.0</a></p>
+<p>Module file · <code>pulumi_hcloud/get_datacenter.py</code></p>
+<p><strong><code>GetDatacenterResult</code></strong></p>
+<p>A collection of values returned by getDatacenter.</p>
+<p><strong><code>get_datacenter</code></strong></p>
+<p>The <code>get_datacenter</code> data source is deprecated, and will be removed after 1 Oct. 2026. After this date, requests to the datacenters API endpoints will return <code>HTTP 410 Gone</code>. Please use the <code>get_location</code> data source instead. See the changelog for more details.</p>
+<p><code>id</code> — ID of the Datacenter.</p>
+<p><code>name</code> — Name of the Datacenter.</p>
+<h3 id="ref-298-pulumi-pulumi-hcloud-inputs">Pulumi · Pulumi hcloud · Inputs</h3>
+<p><a href="https://pypi.org/project/pulumi-hcloud/1.45.0/">Source · pulumi-hcloud 1.45.0</a></p>
+<p>Module file · <code>pulumi_hcloud/_inputs.py</code></p>
+<p><strong><code>FirewallApplyToArgs</code></strong></p>
+<p><code>label_selector</code> — Label Selector to select servers the firewall should be applied to (only one of <code>server</code> and <code>label_selector</code>can be applied in one block)</p>
+<p><code>server</code> — ID of the server you want to apply the firewall to (only one of <code>server</code> and <code>label_selector</code>can be applied in one block)</p>
+<p><strong><code>FirewallRuleArgs</code></strong></p>
+<p><code>direction</code> — Direction of the Firewall Rule. <code>in</code></p>
+<p><code>protocol</code> — Protocol of the Firewall Rule. <code>tcp</code>, <code>icmp</code>, <code>udp</code>, <code>gre</code>, <code>esp</code></p>
+<p><code>description</code> — Description of the firewall rule</p>
+<p><code>destination_ips</code> — List of IPs or CIDRs that are allowed within this Firewall Rule (when <code>direction</code> is <code>out</code>)</p>
+<p><code>port</code> — Port of the Firewall Rule. Required when <code>protocol</code> is <code>tcp</code> or <code>udp</code>. You can use <code>any</code> to allow all ports for the specific protocol. Port ranges are also possible: <code>80-85</code> allows all ports between 80 and 85.</p>
+<p><code>source_ips</code> — List of IPs or CIDRs that are allowed within this Firewall Rule (when <code>direction</code> is <code>in</code>)</p>
+<p><strong><code>InferenceTokenCostCapArgs</code></strong></p>
+<p><code>net</code> — Amount without VAT as a decimal string.</p>
+<p><strong><code>LoadBalancerAlgorithmArgs</code></strong></p>
+<p><code>type</code> — Type of the Load Balancer Algorithm. <code>round_robin</code> or <code>least_connections</code></p>
+<p><strong><code>LoadBalancerServiceHealthCheckArgs</code></strong></p>
+<p><code>interval</code> — Interval how often the health check will be performed, in seconds.</p>
+<p><code>port</code> — Port the health check tries to connect to, required if protocol is <code>tcp</code>. Can be everything between <code>1</code> and <code>65535</code>. Must be unique per Load Balancer.</p>
+<p><code>protocol</code> — Protocol the health check uses. <code>http</code> or <code>tcp</code></p>
+<p><code>retries</code> — Number of tries a health check will be performed until a target will be listed as <code>unhealthy</code>.</p>
+<p><code>timeout</code> — Timeout when a health check try will be canceled if there is no response, in seconds.</p>
+<p><code>http</code> — HTTP configuration. Required if <code>protocol</code> is <code>http</code>.</p>
+<p><strong><code>LoadBalancerServiceHealthCheckHttpArgs</code></strong></p>
+<p><code>domain</code> — Domain we try to access when performing the Health Check.</p>
+<p><code>path</code> — Path we try to access when performing the Health Check.</p>
+<p><code>response</code> — Response we expect to be included in the Target response when a Health Check was performed.</p>
+<p><code>status_codes</code> — We expect that the target answers with these status codes. If not the target is marked as <code>unhealthy</code>.</p>
+<p><code>tls</code> — Enable TLS certificate checking.</p>
+<p><strong><code>LoadBalancerServiceHttpArgs</code></strong></p>
+<p><code>certificates</code> — List of IDs from certificates which the Load Balancer has.</p>
+<p><code>cookie_lifetime</code> — Lifetime of the cookie for sticky session (in seconds). Default: <code>300</code></p>
+<p><code>cookie_name</code> — Name of the cookie for sticky session. Default: <code>HCLBSTICKY</code></p>
+<p><code>redirect_http</code> — Redirect HTTP to HTTPS traffic. Only supported for services with <code>protocol</code> <code>https</code> using the default HTTP port <code>80</code>.</p>
+<h3 id="ref-299-python-servers-client">Python · Servers · Client</h3>
+<p><a href="https://pypi.org/project/hcloud/2.28.0/">Source · hcloud 2.28.0</a></p>
+<p>Module file · <code>hcloud/servers/client.py</code></p>
+<p><strong><code>BoundServer.get_actions_list</code></strong></p>
+<p>Returns a paginated list of Actions for a Server.</p>
+<p><code>status</code> — Filter the Actions by status.</p>
+<p><code>sort</code> — Sort Actions by field and direction.</p>
+<p><code>page</code> — Page number to get.</p>
+<p><code>per_page</code> — Maximum number of Actions returned per page.</p>
+<p><strong><code>BoundServer.get_actions</code></strong></p>
+<p>Returns all Actions for a Server.</p>
+<p><strong><code>BoundServer.update</code></strong></p>
+<p>Updates a server. You can update a server’s name and a server’s labels.</p>
+<p><code>name</code> — str (optional) New name to set</p>
+<p><code>labels</code> — Dict[str, str] (optional) User-defined labels (key-value pairs)</p>
+<p><strong><code>BoundServer.get_metrics</code></strong></p>
+<p>Get Metrics for a Server.</p>
+<p><code>type</code> — Type of metrics to get.</p>
+<p><code>start</code> — Start of period to get Metrics for (in ISO-8601 format).</p>
+<p><code>end</code> — End of period to get Metrics for (in ISO-8601 format).</p>
+<p><code>step</code> — Resolution of results in seconds.</p>
+<p><strong><code>BoundServer.power_off</code></strong></p>
+<p>Cuts power to the server. This forcefully stops it without giving the server operating system time to gracefully stop</p>
+<p><strong><code>BoundServer.power_on</code></strong></p>
+<p>Starts a server by turning its power on.</p>
+<p><strong><code>BoundServer.reboot</code></strong></p>
+<p>Reboots a server gracefully by sending an ACPI request.</p>
+<p><strong><code>BoundServer.reset</code></strong></p>
+<p>Cuts power to a server and starts it again.</p>
+<p><strong><code>BoundServer.shutdown</code></strong></p>
+<p>Shuts down a server gracefully by sending an ACPI shutdown request.</p>
+<p><strong><code>BoundServer.reset_password</code></strong></p>
+<p>Resets the root password. Only works for Linux systems that are running the qemu guest agent.</p>
+<p><strong><code>BoundServer.enable_rescue</code></strong></p>
+<p>Enable the Hetzner Rescue System for this server.</p>
+<p><code>type</code> — str Type of rescue system to boot (default: linux64)</p>
+<p><code>ssh_keys</code> — List[str] Array of SSH key IDs which should be injected into the rescue system. Only available for types: linux64 and linux32.</p>
+<p><strong><code>BoundServer.disable_rescue</code></strong></p>
+<p>Disables the Hetzner Rescue System for a server.</p>
+<p><strong><code>BoundServer.create_image</code></strong></p>
+<p>Creates an image (snapshot) from a server by copying the contents of its disks.</p>
+<p><code>description</code> — str (optional) Description of the image. If you do not set this we auto-generate one for you.</p>
+<p><code>type</code> — str (optional) Type of image to create (default: snapshot)</p>
+<p><code>labels</code> — Dict[str, str] User-defined labels (key-value pairs)</p>
+<p><strong><code>BoundServer.rebuild</code></strong></p>
+<p>Rebuilds a server overwriting its disk with the content of an image, thereby destroying all data on the target server.</p>
+<p><code>image</code> — Image to use for the rebuilt server</p>
+<p><code>user_data</code> — Cloud-Init user data to use during Server rebuild (optional)</p>
+<p><strong><code>BoundServer.change_type</code></strong></p>
+<p>Changes the type (Cores, RAM and disk sizes) of a server.</p>
+<h3 id="ref-300-python-networks-client">Python · Networks · Client</h3>
+<p><a href="https://pypi.org/project/hcloud/2.28.0/">Source · hcloud 2.28.0</a></p>
+<p>Module file · <code>hcloud/networks/client.py</code></p>
+<p><strong><code>BoundNetwork.update</code></strong></p>
+<p>Updates a network. You can update a network’s name and a networks’s labels.</p>
+<p><code>expose_routes_to_vswitch</code> — Optional[bool] Indicates if the routes from this network should be exposed to the vSwitch connection. The exposing only takes effect if a vSwitch connection is active.</p>
+<p><strong><code>BoundNetwork.get_member_list</code></strong></p>
+<p>Returns a paginated list of Members for the Network.</p>
+<p><code>type</code> — Filter the Members by type.</p>
+<p><code>status</code> — Filter the Members by status.</p>
+<p><code>sort</code> — Sort Members by field and direction.</p>
+<p><code>per_page</code> — Maximum number of Members returned per page.</p>
+<p><strong><code>BoundNetwork.get_member_all</code></strong></p>
+<p>Returns all of Members for the Network.</p>
+<p><strong><code>BoundNetwork.get_actions_list</code></strong></p>
+<p>Returns a paginated list of Actions for a Network.</p>
+<p><strong><code>BoundNetwork.get_actions</code></strong></p>
+<p>Returns all Actions for a Network.</p>
+<p><strong><code>BoundNetwork.add_subnet</code></strong></p>
+<p>Adds a subnet entry to a network.</p>
+<p><code>subnet</code> — NetworkSubnet The NetworkSubnet you want to add to the Network</p>
+<p><strong><code>BoundNetwork.add_route</code></strong></p>
+<p>Adds a route entry to a network.</p>
+<p><code>route</code> — NetworkRoute The NetworkRoute you want to add to the Network</p>
+<p><strong><code>BoundNetwork.change_ip_range</code></strong></p>
+<p>Changes the IP range of a network.</p>
+<p><code>ip_range</code> — str The new prefix for the whole network.</p>
+<p><strong><code>BoundNetwork.change_protection</code></strong></p>
+<p>Changes the protection configuration of a network.</p>
+<p><code>delete</code> — boolean If True, prevents the network from being deleted</p>
+<p><strong><code>NetworksClient.get_by_id</code></strong></p>
+<p>Get a specific network</p>
+<p><strong><code>NetworksClient.get_list</code></strong></p>
+<p>Get a list of networks from this account</p>
+<p><code>name</code> — str (optional) Can be used to filter networks by their name.</p>
+<p><code>label_selector</code> — str (optional) Can be used to filter networks by labels. The response will only contain networks matching the label selector.</p>
+<p><strong><code>NetworksClient.get_all</code></strong></p>
+<p>Get all networks from this account</p>
+<p><strong><code>NetworksClient.get_by_name</code></strong></p>
+<p>Get network by name</p>
+<p><code>name</code> — str Used to get network by name.</p>
+<p><strong><code>NetworksClient.create</code></strong></p>
+<p>Creates a network with range ip_range.</p>
+<p><code>name</code> — str Name of the network</p>
+<p><code>ip_range</code> — str IP range of the whole network which must span all included subnets and route destinations</p>
+<p><code>subnets</code> — List[NetworkSubnet ] Array of subnets allocated</p>
+<p><code>routes</code> — List[NetworkRoute ] Array of routes set in this network</p>
+<p><strong><code>NetworksClient.update</code></strong></p>
+<p>Updates a network. You can update a network’s name and a network’s labels.</p>
+<p><strong><code>NetworksClient.get_member_list</code></strong></p>
+<p>Returns a paginated list of Members for a Network.</p>
+<p><strong><code>NetworksClient.get_member_all</code></strong></p>
+<p>Returns all of Members for a Network.</p>
+<h2 id="ref-301-python-load-balancers-client-python-floating-ips-client">Python · Load balancers · Client / Python · Floating ips · Client</h2>
+<h3 id="ref-302-python-load-balancers-client">Python · Load balancers · Client</h3>
+<p><a href="https://pypi.org/project/hcloud/2.28.0/">Source · hcloud 2.28.0</a></p>
+<p>Module file · <code>hcloud/load_balancers/client.py</code></p>
+<p><strong><code>BoundLoadBalancer.update</code></strong></p>
+<p>Updates a Load Balancer. You can update a Load Balancers name and a Load Balancers labels.</p>
+<p><strong><code>BoundLoadBalancer.get_metrics</code></strong></p>
+<p>Get Metrics for a LoadBalancer.</p>
+<p><strong><code>BoundLoadBalancer.get_actions_list</code></strong></p>
+<p>Returns a paginated list of Actions for a Load Balancer.</p>
+<p><strong><code>BoundLoadBalancer.get_actions</code></strong></p>
+<p>Returns all Actions for a Load Balancer.</p>
+<p><strong><code>BoundLoadBalancer.add_service</code></strong></p>
+<p>Adds a service to a Load Balancer.</p>
+<p><code>service</code> — LoadBalancerService The LoadBalancerService you want to add to the Load Balancer</p>
+<p><strong><code>BoundLoadBalancer.update_service</code></strong></p>
+<p>Updates a service of an Load Balancer.</p>
+<p><code>service</code> — LoadBalancerService The LoadBalancerService you want to update</p>
+<p><strong><code>BoundLoadBalancer.add_target</code></strong></p>
+<p>Adds a target to a Load Balancer.</p>
+<p><code>target</code> — LoadBalancerTarget The LoadBalancerTarget you want to add to the Load Balancer</p>
+<p><strong><code>BoundLoadBalancer.change_algorithm</code></strong></p>
+<p>Changes the algorithm used by the Load Balancer</p>
+<p><code>algorithm</code> — LoadBalancerAlgorithm The LoadBalancerAlgorithm you want to use</p>
+<p><strong><code>BoundLoadBalancer.change_dns_ptr</code></strong></p>
+<p>Changes the hostname that will appear when getting the hostname belonging to the public IPs (IPv4 and IPv6) of this Load Balancer.</p>
+<p><code>dns_ptr</code> — str Hostname to set as a reverse DNS PTR entry, will reset to original default value if <code>None</code></p>
+<p><strong><code>BoundLoadBalancer.change_protection</code></strong></p>
+<p>Changes the protection configuration of a Load Balancer.</p>
+<p><code>delete</code> — boolean If True, prevents the Load Balancer from being deleted</p>
+<p><strong><code>BoundLoadBalancer.attach_to_network</code></strong></p>
+<p>Attaches a Load Balancer to a Network</p>
+<p><code>ip</code> — str IP to request to be assigned to this Load Balancer</p>
+<p><strong><code>BoundLoadBalancer.detach_from_network</code></strong></p>
+<p>Detaches a Load Balancer from a Network.</p>
+<p><strong><code>BoundLoadBalancer.enable_public_interface</code></strong></p>
+<p>Enables the public interface of a Load Balancer.</p>
+<p><strong><code>BoundLoadBalancer.disable_public_interface</code></strong></p>
+<p>Disables the public interface of a Load Balancer.</p>
+<p><strong><code>BoundLoadBalancer.change_type</code></strong></p>
+<p>Changes the type of a Load Balancer.</p>
+<p><strong><code>LoadBalancersClient.get_by_id</code></strong></p>
+<p>Get a specific Load Balancer</p>
+<p><strong><code>LoadBalancersClient.get_list</code></strong></p>
+<p>Get a list of Load Balancers from this account</p>
+<p><code>name</code> — str (optional) Can be used to filter Load Balancers by their name.</p>
+<p><code>label_selector</code> — str (optional) Can be used to filter Load Balancers by labels. The response will only contain Load Balancers matching the label selector.</p>
+<p><strong><code>LoadBalancersClient.get_all</code></strong></p>
+<p>Get all Load Balancers from this account</p>
+<p><strong><code>LoadBalancersClient.get_by_name</code></strong></p>
+<p>Get Load Balancer by name</p>
+<p><code>name</code> — str Used to get Load Balancer by name.</p>
+<p><strong><code>LoadBalancersClient.create</code></strong></p>
+<p>Creates a Load Balancer.</p>
+<p><code>name</code> — str Name of the Load Balancer</p>
+<p><code>load_balancer_type</code> — LoadBalancerType Type of the Load Balancer</p>
+<p><code>location</code> — Location Location of the Load Balancer</p>
+<p><code>network_zone</code> — str Network Zone of the Load Balancer</p>
+<h3 id="ref-303-python-volumes-client">Python · Volumes · Client</h3>
+<p><a href="https://pypi.org/project/hcloud/2.28.0/">Source · hcloud 2.28.0</a></p>
+<p>Module file · <code>hcloud/volumes/client.py</code></p>
+<p><strong><code>BoundVolume.get_actions_list</code></strong></p>
+<p>Returns a paginated list of Actions for a Volume.</p>
+<p><strong><code>BoundVolume.get_actions</code></strong></p>
+<p>Returns all Actions for a Volume.</p>
+<p><strong><code>BoundVolume.update</code></strong></p>
+<p>Updates the volume properties.</p>
+<p><code>name</code> — str (optional) New volume name</p>
+<p><strong><code>BoundVolume.attach</code></strong></p>
+<p>Attaches a volume to a server. Works only if the server is in the same location as the volume.</p>
+<p><strong><code>BoundVolume.detach</code></strong></p>
+<p>Detaches a volume from the server it’s attached to. You may attach it to a server again at a later time.</p>
+<p><strong><code>BoundVolume.resize</code></strong></p>
+<p>Changes the size of a volume. Note that downsizing a volume is not possible.</p>
+<p><code>size</code> — int New volume size in GB (must be greater than current size)</p>
+<p><strong><code>BoundVolume.change_protection</code></strong></p>
+<p>Changes the protection configuration of a volume.</p>
+<p><code>delete</code> — boolean If True, prevents the volume from being deleted</p>
+<p><strong><code>VolumesClient.get_by_id</code></strong></p>
+<p>Get a specific volume by its id</p>
+<p><strong><code>VolumesClient.get_list</code></strong></p>
+<p>Get a list of volumes from this account</p>
+<p><code>name</code> — str (optional) Can be used to filter volumes by their name.</p>
+<p><code>label_selector</code> — str (optional) Can be used to filter volumes by labels. The response will only contain volumes matching the label selector.</p>
+<p><code>status</code> — List[str] (optional) Can be used to filter volumes by their status. The response will only contain volumes matching the status.</p>
+<p><strong><code>VolumesClient.get_all</code></strong></p>
+<p>Get all volumes from this account</p>
+<p><code>label_selector</code> — Can be used to filter volumes by labels. The response will only contain volumes matching the label selector.</p>
+<p><strong><code>VolumesClient.get_by_name</code></strong></p>
+<p>Get volume by name</p>
+<p><code>name</code> — str Used to get volume by name.</p>
+<p><strong><code>VolumesClient.create</code></strong></p>
+<p>Creates a new volume attached to a server.</p>
+<p><code>size</code> — int Size of the volume in GB</p>
+<p><code>name</code> — str Name of the volume</p>
+<p><code>format</code> — str (optional) Format volume after creation. One of: xfs, ext4</p>
+<h3 id="ref-304-python-images-client">Python · Images · Client</h3>
+<p><a href="https://pypi.org/project/hcloud/2.28.0/">Source · hcloud 2.28.0</a></p>
+<p>Module file · <code>hcloud/images/client.py</code></p>
+<p><strong><code>BoundImage.get_actions_list</code></strong></p>
+<p>Returns a paginated list of Actions for a Image.</p>
+<p><strong><code>BoundImage.get_actions</code></strong></p>
+<p>Returns all Actions for a Image.</p>
+<p><strong><code>BoundImage.update</code></strong></p>
+<p>Updates the Image. You may change the description, convert a Backup image to a Snapshot Image or change the image labels.</p>
+<p><code>description</code> — str (optional) New description of Image</p>
+<p><strong><code>BoundImage.change_protection</code></strong></p>
+<p>Changes the protection configuration of the image. Can only be used on snapshots.</p>
+<p><code>delete</code> — bool If true, prevents the snapshot from being deleted</p>
+<p><strong><code>ImagesClient.get_by_id</code></strong></p>
+<p>Get a specific Image</p>
+<p><strong><code>ImagesClient.get_list</code></strong></p>
+<p><code>name</code> — str (optional) Can be used to filter images by their name.</p>
+<p><code>bound_to</code> — List[str] (optional) Server Id linked to the image. Only available for images of type backup</p>
+<p><code>status</code> — List[str] (optional) Can be used to filter images by their status. The response will only contain images matching the status.</p>
+<p><code>Choices</code> — id id:asc id:desc name name:asc name:desc created created:asc created:desc</p>
+<p><code>include_deprecated</code> — bool (optional) Include deprecated images in the response. Default: False</p>
+<p><strong><code>ImagesClient.get_all</code></strong></p>
+<p><code>Choices</code> — id name created (You can add one of ":asc", ":desc" to modify sort order. ( ":asc" is default))</p>
+<p><strong><code>ImagesClient.get_by_name</code></strong></p>
+<p><code>name</code> — str Used to get image by name.</p>
+<p><strong><code>ImagesClient.get_by_name_and_architecture</code></strong></p>
+<p><code>name</code> — str Used to identify the image.</p>
+<p><code>architecture</code> — str Used to identify the image.</p>
+<p><code>include_deprecated</code> — bool (optional) Include deprecated images. Default: False</p>
+<h3 id="ref-305-python-zones-client">Python · Zones · Client</h3>
+<p><a href="https://pypi.org/project/hcloud/2.28.0/">Source · hcloud 2.28.0</a></p>
+<p>Module file · <code>hcloud/zones/client.py</code></p>
+<p><strong><code>BoundZone.export_zonefile</code></strong></p>
+<p>Returns a generated Zone file in BIND (RFC 1034/1035) format.</p>
+<p><strong><code>BoundZone.get_actions_list</code></strong></p>
+<p>Returns a paginated list of Actions for a Zone.</p>
+<p><strong><code>BoundZone.get_actions</code></strong></p>
+<p>Returns all Actions for a Zone.</p>
+<p><strong><code>BoundZone.import_zonefile</code></strong></p>
+<p>Imports a zone file, replacing all resource record sets (ZoneRRSet).</p>
+<p><code>zonefile</code> — Zone file to import.</p>
+<p><strong><code>BoundZone.change_protection</code></strong></p>
+<p>Changes the protection of the Zone.</p>
+<p><code>delete</code> — Prevents the Zone from being deleted.</p>
+<p><strong><code>BoundZone.change_ttl</code></strong></p>
+<p>Changes the TTL of the Zone.</p>
+<p><strong><code>BoundZone.change_primary_nameservers</code></strong></p>
+<p>Changes the primary nameservers of the Zone.</p>
+<p><code>primary_nameservers</code> — Primary nameservers of the Zone.</p>
+<p><strong><code>BoundZone.get_rrset</code></strong></p>
+<p>Returns a single ZoneRRSet from the Zone.</p>
+<p><code>name</code> — Name of the RRSet.</p>
+<p><code>type</code> — Type of the RRSet.</p>
+<p><strong><code>BoundZone.get_rrset_list</code></strong></p>
+<p>Returns all ZoneRRSet in the Zone for a specific page.</p>
+<p><code>name</code> — Filter resources by their name. The response will only contain the resources matching exactly the specified name.</p>
+<p><code>type</code> — Filter resources by their type. The response will only contain the resources matching exactly the specified type.</p>
+<p><code>label_selector</code> — Filter resources by labels. The response will only contain resources matching the label selector.</p>
+<p><code>sort</code> — Sort resources by field and direction.</p>
+<p><code>page</code> — Page number to return.</p>
+<p><code>per_page</code> — Maximum number of entries returned per page.</p>
+<p><strong><code>BoundZone.get_rrset_all</code></strong></p>
+<p>Returns all ZoneRRSet in the Zone.</p>
+<p><strong><code>BoundZone.create_rrset</code></strong></p>
+<p>Creates a ZoneRRSet in the Zone.</p>
+<p><code>ttl</code> — Time To Live (TTL) of the RRSet.</p>
+<p><code>records</code> — Records of the RRSet.</p>
+<p><strong><code>BoundZone.change_rrset_protection</code></strong></p>
+<p>Changes the protection of a ZoneRRSet.</p>
+<p><code>change</code> — Prevent the Zone from being changed (deletion and updates).</p>
+<p><strong><code>BoundZone.change_rrset_ttl</code></strong></p>
+<p>Changes the TTL of a ZoneRRSet.</p>
+<p><code>change</code> — Time To Live (TTL) of the RRSet.</p>
+<p><strong><code>BoundZone.add_rrset_records</code></strong></p>
+<p>Adds records to a ZoneRRSet.</p>
+<p><code>records</code> — Records to add to the RRSet.</p>
+<p><strong><code>BoundZone.update_rrset_records</code></strong></p>
+<p>Updates records in a ZoneRRSet.</p>
+<p><code>records</code> — Records to update in the RRSet.</p>
+<p><strong><code>BoundZone.set_rrset_records</code></strong></p>
+<p>Sets the records of a ZoneRRSet.</p>
+<p><code>records</code> — Records to set in the RRSet.</p>
+<p><strong><code>BoundZoneRRSet.change_rrset_protection</code></strong></p>
+<p>Changes the protection of the ZoneRRSet.</p>
+<p><strong><code>BoundZoneRRSet.change_rrset_ttl</code></strong></p>
+<p>Changes the TTL of the ZoneRRSet.</p>
+<p><strong><code>BoundZoneRRSet.add_rrset_records</code></strong></p>
+<p>Adds records to the ZoneRRSet.</p>
+<p><strong><code>BoundZoneRRSet.set_rrset_records</code></strong></p>
+<p>Sets the records of the ZoneRRSet.</p>
+<p><strong><code>ZonesClient</code></strong></p>
+<p>ZoneClient is a client for the Zone (DNS) API.</p>
+<p><strong><code>ZonesClient.get</code></strong></p>
+<p>Returns a single Zone.</p>
+<p><code>id_or_name</code> — ID or Name of the Zone.</p>
+<p><strong><code>ZonesClient.get_list</code></strong></p>
+<p>Returns a list of Zone for a specific page.</p>
+<p><code>mode</code> — Filter resources by their mode. The response will only contain the resources matching exactly the specified mode.</p>
+<h3 id="ref-306-python-floating-ips-client">Python · Floating ips · Client</h3>
+<p><a href="https://pypi.org/project/hcloud/2.28.0/">Source · hcloud 2.28.0</a></p>
+<p>Module file · <code>hcloud/floating_ips/client.py</code></p>
+<p><strong><code>BoundFloatingIP.get_actions_list</code></strong></p>
+<p>Returns a paginated list of Actions for a Floating IP.</p>
+<p><strong><code>BoundFloatingIP.get_actions</code></strong></p>
+<p>Returns all Actions for a Floating IP.</p>
+<p><strong><code>BoundFloatingIP.update</code></strong></p>
+<p>Updates the description or labels of a Floating IP.</p>
+<p><code>description</code> — str (optional) New Description to set</p>
+<p><strong><code>BoundFloatingIP.change_protection</code></strong></p>
+<p>Changes the protection configuration of the Floating IP.</p>
+<p><code>delete</code> — boolean If true, prevents the Floating IP from being deleted</p>
+<p><strong><code>BoundFloatingIP.assign</code></strong></p>
+<p>Assigns a Floating IP to a server.</p>
+<p><strong><code>BoundFloatingIP.unassign</code></strong></p>
+<p>Unassigns a Floating IP, resulting in it being unreachable. You may assign it to a server again at a later time.</p>
+<p><strong><code>BoundFloatingIP.change_dns_ptr</code></strong></p>
+<p>Changes the hostname that will appear when getting the hostname belonging to this Floating IP.</p>
+<p><strong><code>FloatingIPsClient.get_by_id</code></strong></p>
+<p>Returns a specific Floating IP object.</p>
+<p><strong><code>FloatingIPsClient.get_list</code></strong></p>
+<p>Get a list of floating ips from this account</p>
+<p><code>label_selector</code> — str (optional) Can be used to filter Floating IPs by labels. The response will only contain Floating IPs matching the label selector.able values.</p>
+<p><strong><code>FloatingIPsClient.get_all</code></strong></p>
+<p>Get all floating ips from this account</p>
+<p><strong><code>FloatingIPsClient.get_by_name</code></strong></p>
+<p>Get Floating IP by name</p>
+<p><code>name</code> — str Used to get Floating IP by name.</p>
+<p><strong><code>FloatingIPsClient.create</code></strong></p>
+<p>Creates a new Floating IP assigned to a server.</p>
+<p><code>type</code> — str Floating IP type Choices: ipv4, ipv6</p>
+<h2 id="ref-307-python-certificates-client-python-hcloud-client">Python · Certificates · Client / Python · Hcloud · Client</h2>
+<h3 id="ref-308-python-certificates-client">Python · Certificates · Client</h3>
+<p><a href="https://pypi.org/project/hcloud/2.28.0/">Source · hcloud 2.28.0</a></p>
+<p>Module file · <code>hcloud/certificates/client.py</code></p>
+<p><strong><code>BoundCertificate.get_actions_list</code></strong></p>
+<p>Returns a paginated list of Actions for a Certificate.</p>
+<p><strong><code>BoundCertificate.get_actions</code></strong></p>
+<p>Returns all Actions for a Certificate.</p>
+<p><strong><code>BoundCertificate.update</code></strong></p>
+<p>Updates an certificate. You can update an certificate name and the certificate labels.</p>
+<p><strong><code>BoundCertificate.retry_issuance</code></strong></p>
+<p>Retry a failed Certificate issuance or renewal.</p>
+<p><strong><code>CertificatesClient.get_by_id</code></strong></p>
+<p>Get a specific certificate by its ID.</p>
+<p><strong><code>CertificatesClient.get_list</code></strong></p>
+<p>Get a list of certificates</p>
+<p><code>name</code> — str (optional) Can be used to filter certificates by their name.</p>
+<p><code>label_selector</code> — str (optional) Can be used to filter certificates by labels. The response will only contain certificates matching the label selector.</p>
+<p><strong><code>CertificatesClient.get_by_name</code></strong></p>
+<p>Get certificate by name</p>
+<p><code>name</code> — str Used to get certificate by name.</p>
+<p><strong><code>CertificatesClient.create</code></strong></p>
+<p>Creates a new Certificate with the given name, certificate and private_key. This methods allows only creating custom uploaded certificates. If you want to create a managed certificate use hcloud.certificates.client.CertificatesClient.create_managed</p>
+<p><code>certificate</code> — str Certificate and chain in PEM format, in order so that each record directly certifies the one preceding</p>
+<p><code>private_key</code> — str Certificate key in PEM format</p>
+<p><strong><code>CertificatesClient.create_managed</code></strong></p>
+<p>Creates a new managed Certificate with the given name and domain names. This methods allows only creating managed certificates for domains that are using the Hetzner DNS service. If you want to create a custom uploaded certificate use hcloud.certificates.client.CertificatesClient.create</p>
+<p><code>domain_names</code> — List[str] Domains and subdomains that should be contained in the Certificate</p>
+<p><strong><code>CertificatesClient.update</code></strong></p>
+<p>Updates a Certificate. You can update a certificate name and labels.</p>
+<p><strong><code>CertificatesClient.retry_issuance</code></strong></p>
+<p>Returns all action objects for a Certificate.</p>
+<h3 id="ref-309-python-actions-client">Python · Actions · Client</h3>
+<p><a href="https://pypi.org/project/hcloud/2.28.0/">Source · hcloud 2.28.0</a></p>
+<p>Module file · <code>hcloud/actions/client.py</code></p>
+<p><strong><code>BoundAction.wait_until_finished</code></strong></p>
+<p>Wait until the specific action has status=finished.</p>
+<p><code>max_retries</code> — int Specify how many retries will be performed before an ActionTimeoutException will be raised.</p>
+<p><strong><code>ResourceActionsClient.get_by_id</code></strong></p>
+<p>Returns a specific Action by its ID.</p>
+<p><code>id</code> — ID of the Action.</p>
+<p><strong><code>ResourceActionsClient.get_list</code></strong></p>
+<p>Returns a paginated list of Actions.</p>
+<p><strong><code>ActionsClient.get_list</code></strong></p>
+<p><code>Use</code> — e.g. using hcloud.certificates.client.CertificatesClient.actions.</p>
+<p>Starting 1 October 2023, it will no longer be available.</p>
+<h3 id="ref-310-python-hcloud-client">Python · Hcloud · Client</h3>
+<p><a href="https://pypi.org/project/hcloud/2.28.0/">Source · hcloud 2.28.0</a></p>
+<p>Module file · <code>hcloud/_client.py</code></p>
+<p><strong><code>constant_backoff_function</code></strong></p>
+<p>Return a backoff function, implementing a constant backoff.</p>
+<p><code>interval</code> — Constant interval to return.</p>
+<p><strong><code>exponential_backoff_function</code></strong></p>
+<p>Return a backoff function, implementing a truncated exponential backoff with optional full jitter.</p>
+<p><code>base</code> — Base for the exponential backoff algorithm.</p>
+<p><code>multiplier</code> — Multiplier for the exponential backoff algorithm.</p>
+<p><code>cap</code> — Value at which the interval is truncated.</p>
+<p><code>jitter</code> — Whether to add jitter.</p>
+<p><strong><code>Client</code></strong></p>
+<p>Client for the Hetzner Cloud API.</p>
+<p>The Client.request method will retry failed requests that match certain criteria. The default retry interval is defined by an exponential backoff algorithm truncated to 60s with jitter. The default maximal number of retries is 5.</p>
+<p>Changes to the retry policy might occur between releases, and will not be considered breaking changes.</p>
+<p>Create a new Client instance</p>
+<p><code>token</code> — Hetzner Cloud API token</p>
+<p><code>api_endpoint</code> — Hetzner Cloud API endpoint</p>
+<p><code>poll_interval</code> — Interval in seconds to use when polling actions from the API. You may pass a function to compute a custom poll interval.</p>
+<p><code>poll_max_retries</code> — Max retries before timeout when polling actions from the API.</p>
+<p><code>timeout</code> — Requests timeout in seconds</p>
+<p><strong><code>Client.request</code></strong></p>
+<p>Perform a request to the Hetzner Cloud API.</p>
+<p><code>method</code> — Method to perform the request.</p>
+<p><code>url</code> — URL to perform the request.</p>
+<p><strong><code>ClientBase.request</code></strong></p>
+<p>Perform a request to the provided URL.</p>
+<h2 id="ref-311-sources-and-reuse">Sources and reuse</h2>
+<p>The extended reference contains selected passages from the projects below. The excerpts have been reorganized, shortened and reformatted for CheatNotes. Their original authors retain copyright. Each adapted portion follows the license listed for its source. The starter examples and practice exercise are separate from those excerpts.</p>
+<ul>
+<li>hetznercloud/terraform-provider-hcloud contributors — MPL 2.0</li>
+<li>pulumi-hcloud 1.45.0 contributors — Apache 2.0</li>
+<li>hcloud 2.28.0 contributors — MIT</li>
+</ul>
+<p><a href="SOURCES.txt">Source list</a> · <a href="reference-sources.zip">License notices and source materials</a></p>
+
+<!-- POST BODY END -->
+</div>
+<nav class="more-guides" aria-label="Related guides"><strong>More in Cloud</strong><div><a href="../vultr/">Vultr ↗</a><a href="../openstack/">OpenStack ↗</a><a href="../cloudflare/">Cloudflare Workers ↗</a><a href="../../#cat-9">View all 20</a></div></nav><div class="neighbors" role="navigation" aria-label="Adjacent cheat sheets"><a rel="prev" href="../google-cloud/"><small>← Previous</small><strong>Google Cloud</strong><span>Cloud</span></a><a rel="next" href="../ibm-cloud/"><small>Next →</small><strong>IBM Cloud</strong><span>Cloud</span></a></div><a class="back" href="../../#library">← All cheat sheets</a></div>
+<aside id="outline"><b data-i="onThisPage">On this page</b><a href="#command-guide">Hetzner Cloud commands</a><a href="#quick-reference">Quick reference</a><a href="#before-you-start">Before you start</a><a href="#starter-files">Starter files</a><a href="#test-the-state-filter">Test the state filter</a><a href="#compare-the-live-inventory">Compare the live inventory</a><a href="#troubleshooting">Troubleshooting</a><a href="#further-reading">Further reading</a><a href="#ref-1-practice-lab">Practice lab</a><a href="#ref-3-hetzner-cloud-reference">Hetzner Cloud reference</a><a href="#ref-4-terraform-docs-docs-terraform-firewall-lookup">Terraform · Docs · Docs / Terraform · Firewall lookup</a><a href="#ref-25-terraform-firewalls-lookup-terraform-inference-model-lookup">Terraform · Firewalls lookup / Terraform · Inference model lookup</a><a href="#ref-45-terraform-inference-token-lookup-terraform-load-balancers-lo">Terraform · Inference token lookup / Terraform · Load balancers lookup</a><a href="#ref-66-terraform-location-lookup-terraform-placement-group-lookup">Terraform · Location lookup / Terraform · Placement group lookup</a><a href="#ref-85-terraform-placement-groups-lookup-terraform-servers-lookup">Terraform · Placement groups lookup / Terraform · Servers lookup</a><a href="#ref-104-terraform-ssh-key-lookup-terraform-storage-box-type-lookup">Terraform · SSH key lookup / Terraform · Storage box type lookup</a><a href="#ref-130-terraform-volume-lookup-terraform-multiple-projects">Terraform · Volume lookup / Terraform · Multiple projects</a><a href="#ref-150-terraform-s3-object-storage-terraform-floating-ip-assignment">Terraform · S3 object storage / Terraform · Floating IP assignment</a><a href="#ref-173-terraform-inference-token-terraform-load-balancer-target">Terraform · Inference token / Terraform · Load balancer target</a><a href="#ref-195-terraform-managed-certificate-terraform-placement-group">Terraform · Managed certificate / Terraform · Placement group</a><a href="#ref-219-terraform-primary-ip-terraform-snapshot">Terraform · Primary IP / Terraform · Snapshot</a><a href="#ref-241-terraform-ssh-key-terraform-volume">Terraform · SSH key / Terraform · Volume</a><a href="#ref-262-terraform-volume-attachment-pulumi-network">Terraform · Volume attachment / Pulumi · Network</a><a href="#ref-277-pulumi-network-subnet-pulumi-primary-ip">Pulumi · Network subnet / Pulumi · Primary IP</a><a href="#ref-283-pulumi-load-balancer-pulumi-load-balancer-network">Pulumi · Load balancer / Pulumi · Load balancer network</a><a href="#ref-289-pulumi-zone-pulumi-get-image">Pulumi · Zone / Pulumi · Get image</a><a href="#ref-295-pulumi-get-images-python-networks-client">Pulumi · Get images / Python · Networks · Client</a><a href="#ref-301-python-load-balancers-client-python-floating-ips-client">Python · Load balancers · Client / Python · Floating ips · Client</a><a href="#ref-307-python-certificates-client-python-hcloud-client">Python · Certificates · Client / Python · Hcloud · Client</a><a href="#ref-311-sources-and-reuse">Sources and reuse</a></aside></div>
+<div class="floats"><button class="settings" aria-label="Reading settings" title="Settings"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 7h5m4 0h11M2 17h11m4 0h5"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg></button><a href="#top" aria-label="Back to top">↑</a></div>
+<dialog id="prefs"><div class="cap"><strong data-i="settings">Settings</strong><button data-close aria-label="Close">✕</button></div><div id="options"></div></dialog>
+<dialog id="zoom"><button data-close aria-label="Close">✕</button><img alt="Expanded diagram"></dialog>
+</main>
+<footer><div class="wrap"><div class="columns"><div><a class="brand" href="../../"><img src="../../assets/mark.svg" width="36" height="36" alt="">CheatNotes</a><p>Open-source references for programming, databases, and security.</p><a href="mailto:awjunaid@proton.me">awjunaid@proton.me</a></div><div><h2>Explore</h2><a href="../../#library">Cheat sheets</a><a href="../../#bookmarks">Bookmarks</a><a href="../../about/">About us</a></div><div><h2>Community</h2><a href="../../contribution/">Contribute</a><a href="../../contact/">Contact</a><a href="https://github.com/cheatnotes/cheatnotes">GitHub ↗</a></div><div><h2>Policies</h2><a href="../../privacy-policy/">Privacy policy</a><a href="../../terms-and-conditions/">Terms and conditions</a><a href="https://github.com/cheatnotes/cheatnotes/blob/main/SECURITY.md">Security policy ↗</a></div></div><div class="bottom"><span>© <span id="year">2026</span> Cheat Notes For Dummies</span><div><button id="sharelink">Copy page link</button><a href="#top">Back to top ↑</a></div></div></div></footer><div role="status" id="toast"></div><script defer src="../../assets/common.js"></script>
+<script src="../../assets/vendor/purify.js"></script>
+<script src="../../assets/vendor/marked.js"></script>
+<script src="../../assets/markdown.js"></script>
+<script src="../../assets/reader.js"></script><script>if(location.protocol==='file:')for(const a of document.links){const h=a.getAttribute('href');if(h && /^\.\.?\/[^#]*\/(?:#.*)?$|^\.\.?\/?(?:#.*)?$/.test(h))a.href=h.replace(/\/(?=#|$)/,'/index.html')}</script><script src="../../assets/header.js"></script><script src="../../assets/commands.js"></script><a class="support-fallback" href="https://www.buymeacoffee.com/awjunaid" target="_blank" rel="noopener noreferrer">Buy me a coffee ↗</a>
+<script defer data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="awjunaid" data-description="Support me on Buy me a coffee!" data-message="Support my work and help me create more free cybersecurity, programming, and technical resources." data-color="#FF5F5F" data-position="Right" data-x_margin="18" data-y_margin="18"></script></body></html>

@@ -1,0 +1,1256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="tR05lOekMlvyW2aQhkb6RSHb5uMJy-KS9ENMnnBA7nk" />
+<meta name="msvalidate.01" content="C478675322B3A175B29EBD6032D910E5" />
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TB678975"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hugging Face Transformers Cheat Sheet | CheatNotes</title>
+<meta name="description" content="Hugging Face Transformers cheat sheet. Build a tiny BERT encoder with a local vocabulary, inspect attention masks and pool token embeddings.">
+<link rel="canonical" href="https://cheatnotes.github.io/cheatsheets/hugging-face/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="theme-color" content="#f2fcf6">
+<meta name="application-name" content="CheatNotes">
+<meta name="author" content="CheatNotes">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="CheatNotes">
+<meta property="og:url" content="https://cheatnotes.github.io/cheatsheets/hugging-face/">
+<meta property="og:title" content="Hugging Face Transformers Cheat Sheet | CheatNotes">
+<meta property="og:description" content="Hugging Face Transformers cheat sheet. Build a tiny BERT encoder with a local vocabulary, inspect attention masks and pool token embeddings.">
+<meta property="og:image" content="https://cheatnotes.github.io/social-images/hugging-face.png">
+<meta property="og:image:secure_url" content="https://cheatnotes.github.io/social-images/hugging-face.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hugging Face Transformers Cheat Sheet by CheatNotes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hugging Face Transformers Cheat Sheet | CheatNotes">
+<meta name="twitter:description" content="Hugging Face Transformers cheat sheet. Build a tiny BERT encoder with a local vocabulary, inspect attention masks and pool token embeddings.">
+<meta name="twitter:image" content="https://cheatnotes.github.io/social-images/hugging-face-twitter.png">
+<meta name="twitter:image:alt" content="Hugging Face Transformers Cheat Sheet by CheatNotes">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Hugging Face Transformers Cheat Sheet", "description": "Hugging Face Transformers cheat sheet. Build a tiny BERT encoder with a local vocabulary, inspect attention masks and pool token embeddings.", "url": "https://cheatnotes.github.io/cheatsheets/hugging-face/", "mainEntityOfPage": "https://cheatnotes.github.io/cheatsheets/hugging-face/", "author": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/"}, "image": "https://cheatnotes.github.io/social-images/hugging-face.png", "inLanguage": "en", "keywords": ["Hugging Face Transformers Cheat Sheet", "AI Development", "Hugging Face Transformers examples", "Hugging Face Transformers reference"], "articleSection": "AI Development", "publisher": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/", "logo": "https://cheatnotes.github.io/assets/apple-touch-icon.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CheatNotes", "item": "https://cheatnotes.github.io/"}, {"@type": "ListItem", "position": 2, "name": "AI Development", "item": "https://cheatnotes.github.io/#cat-10"}, {"@type": "ListItem", "position": 3, "name": "Hugging Face Transformers Cheat Sheet", "item": "https://cheatnotes.github.io/cheatsheets/hugging-face/"}]}]}</script>
+<link rel="stylesheet" href="../../assets/site.css"><meta name="keywords" content="Hugging Face Transformers Cheat Sheet, AI Development, Hugging Face Transformers examples, Hugging Face Transformers reference"><link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/markdown.css">
+<link rel="stylesheet" href="../../assets/header.css">
+<link rel="stylesheet" href="../../assets/commands.css"></head>
+<body id="top">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TB678975" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<header class="mast"><div class="wrap">
+<a class="brand" href="../../" aria-label="CheatNotes home"><img src="../../assets/mark.svg" width="36" height="36" alt=""><span>Cheat<b>Notes</b></span></a>
+<nav aria-label="Main" id="main-nav"><a id="browse" aria-current="true" href="../../#library"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m16 6 4 14" />
+  <path d="M12 6v14" />
+  <path d="M8 8v12" />
+  <path d="M4 4v16" />
+</svg>Cheat sheets</a><a id="saved" href="../../#bookmarks"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+</svg>Bookmarks<span id="count"></span></a><a  href="../../contribution/">Contribute</a><a id="about" href="../../about/">About</a><a class="reach" href="../../contact/">Contact</a></nav>
+<div class="head-tools"><a class="head-find" aria-label="Search cheat sheets" title="Search cheat sheets" href="../../#find-"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" />
+</svg></a>
+<a class="github" href="https://github.com/cheatnotes/cheatnotes.github.io" target="_blank" rel="noopener" aria-label="GitHub repository"><img src="../../assets/github.svg" width="19" height="19" alt=""><span>GitHub</span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg></a>
+<button class="menu-btn" aria-controls="main-nav" aria-expanded="false" aria-label="Open navigation"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <line x1="4" x2="20" y1="12" y2="12" />
+  <line x1="4" x2="20" y1="6" y2="6" />
+  <line x1="4" x2="20" y1="18" y2="18" />
+</svg></button></div>
+</div></header>
+<main id="reader" data-slug="hugging-face">
+<div id="progressline"></div>
+<div class="strip"><div class="crumbs"><a href="../../">Home</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><a href="../../#cat-10">AI Development</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><strong>Hugging Face Transformers</strong></div>
+<div class="controls"><button id="sides" data-i="docsBtn">Docs</button><button id="tocToggle" data-i="onThisPage">On this page</button><button id="theme">Light</button><button class="settings" data-i="settings">Settings</button></div></div>
+<div class="columns3">
+<aside id="libraryside" aria-label="Cheat sheet navigation"><div class="libhead"><div class="tabbar"><button id="libtab" aria-pressed="true">Library · 182</button><button id="topictab" aria-pressed="false">Topics</button></div><label class="libsearch"><i class="glyph search-icon"></i><input type="search" id="filtertopic" autocomplete="off" aria-label="Search cheat sheets" placeholder="Search sheets…"></label></div><div id="directory"><details data-category="Programming"><summary>Programming<span>27</span></summary><a href="../assembly-language/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../c/"><img src="../../assets/c.svg" width="17" height="17" alt="">C</a><a href="../csharp/"><img src="../../assets/csharp.svg" width="17" height="17" alt="">C#</a><a href="../cpp/"><img src="../../assets/cplusplus.svg" width="17" height="17" alt="">C++</a><a href="../dart/"><img src="../../assets/dart.svg" width="17" height="17" alt="">Dart</a><a href="../erlang/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Erlang</a><a href="../fortran/"><img src="../../assets/icons/sigma.svg" width="17" height="17" alt="">Fortran</a><a href="../go/"><img src="../../assets/go.svg" width="17" height="17" alt="">Go</a><a href="../java/"><img src="../../assets/java.svg" width="17" height="17" alt="">Java</a><a href="../javascript/"><img src="../../assets/javascript.svg" width="17" height="17" alt="">JavaScript</a><a href="../json/"><img src="../../assets/icons/braces.svg" width="17" height="17" alt="">JSON</a><a href="../julia/"><img src="../../assets/icons/orbit.svg" width="17" height="17" alt="">Julia</a><a href="../kotlin/"><img src="../../assets/kotlin.svg" width="17" height="17" alt="">Kotlin</a><a href="../mastering-python/"><img src="../../assets/icons/book-marked.svg" width="17" height="17" alt="">Mastering Python</a><a href="../matlab/"><img src="../../assets/icons/chart-spline.svg" width="17" height="17" alt="">MATLAB</a><a href="../perl/"><img src="../../assets/perl.svg" width="17" height="17" alt="">Perl</a><a href="../php/"><img src="../../assets/php.svg" width="17" height="17" alt="">PHP</a><a href="../powershell-reference/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">PowerShell Essentials</a><a href="../python/"><img src="../../assets/python.svg" width="17" height="17" alt="">Python</a><a href="../r/"><img src="../../assets/icons/chart-scatter.svg" width="17" height="17" alt="">R</a><a href="../ruby/"><img src="../../assets/ruby.svg" width="17" height="17" alt="">Ruby</a><a href="../rust/"><img src="../../assets/rust.svg" width="17" height="17" alt="">Rust</a><a href="../secure-scripting/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">Secure Scripting</a><a href="../swift/"><img src="../../assets/swift.svg" width="17" height="17" alt="">Swift</a><a href="../typescript/"><img src="../../assets/typescript.svg" width="17" height="17" alt="">TypeScript</a><a href="../webassembly/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">WebAssembly</a><a href="../windows-batch/"><img src="../../assets/icons/file-code.svg" width="17" height="17" alt="">Windows Batch</a></details><details data-category="Databases"><summary>Databases<span>13</span></summary><a href="../database-controls/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Hardening</a><a href="../elasticsearch/"><img src="../../assets/elasticsearch.svg" width="17" height="17" alt="">Elasticsearch</a><a href="../mariadb/"><img src="../../assets/mariadb.svg" width="17" height="17" alt="">MariaDB</a><a href="../mongodb/"><img src="../../assets/mongodb.svg" width="17" height="17" alt="">MongoDB</a><a href="../mysql/"><img src="../../assets/mysql.svg" width="17" height="17" alt="">MySQL</a><a href="../nosql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">NoSQL</a><a href="../oracledb/"><img src="../../assets/oracle.svg" width="17" height="17" alt="">Oracle Database</a><a href="../postgresql/"><img src="../../assets/postgresql.svg" width="17" height="17" alt="">PostgreSQL</a><a href="../redis/"><img src="../../assets/redis.svg" width="17" height="17" alt="">Redis</a><a href="../query-design/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">Secure Query Design</a><a href="../sql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">SQL</a><a href="../mssql/"><img src="../../assets/microsoftsqlserver.svg" width="17" height="17" alt="">SQL Server</a><a href="../sqlite/"><img src="../../assets/sqlite.svg" width="17" height="17" alt="">SQLite</a></details><details data-category="Security"><summary>Security<span>25</span></summary><a href="../access-models/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Access Control Models</a><a href="../cryptography/"><img src="../../assets/icons/lock-keyhole.svg" width="17" height="17" alt="">Applied Cryptography</a><a href="../assessment-scope/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Assessment Scope</a><a href="../defensive-tools/"><img src="../../assets/icons/shield-plus.svg" width="17" height="17" alt="">Defensive Security Tools</a><a href="../dependency-audits/"><img src="../../assets/icons/package-check.svg" width="17" height="17" alt="">Dependency Audits</a><a href="../forensic-response/"><img src="../../assets/icons/fingerprint.svg" width="17" height="17" alt="">Forensic Response</a><a href="../framework-controls/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">Framework Security</a><a href="../hardware-controls/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Hardware Protection</a><a href="../js-sql-injection/"><img src="../../assets/icons/file-lock-2.svg" width="17" height="17" alt="">JavaScript SQL Safety</a><a href="../layer-2-security/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Layer 2 Security</a><a href="../layered-controls/"><img src="../../assets/icons/shield.svg" width="17" height="17" alt="">Layered Defenses</a><a href="../osint-ethics/"><img src="../../assets/icons/scale.svg" width="17" height="17" alt="">OSINT Ethics</a><a href="../owasp-checklist/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">OWASP Review Checklist</a><a href="../owasp-concepts/"><img src="../../assets/icons/book-open.svg" width="17" height="17" alt="">OWASP Risk Concepts</a><a href="../owasp-top-10/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">OWASP Top 10</a><a href="../privilege-review/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Privilege Review</a><a href="../responsible-reporting/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Responsible Disclosure</a><a href="../tool-governance/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Security Tool Controls</a><a href="../session-security/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Session Security</a><a href="../startup-audit/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">Startup Auditing</a><a href="../stored-sqli/"><img src="../../assets/icons/database-backup.svg" width="17" height="17" alt="">Stored SQL Injection Prevention</a><a href="../union-sql-injection-attack/"><img src="../../assets/icons/combine.svg" width="17" height="17" alt="">UNION SQL Injection Prevention</a><a href="../web-ctf/"><img src="../../assets/icons/flag.svg" width="17" height="17" alt="">Web CTF Defense</a><a href="../web-assessment/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Web Security Reviews</a><a href="../browser-security/"><img src="../../assets/icons/panels-top-left.svg" width="17" height="17" alt="">XSS Prevention</a></details><details data-category="Computer Science"><summary>Computer Science<span>11</span></summary><a href="../algorithms/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Algorithms &amp; Data Structures</a><a href="../assembly/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../binary-foundations/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Binary Foundations</a><a href="../computer-circuits/"><img src="../../assets/icons/circuit-board.svg" width="17" height="17" alt="">Computer Circuits</a><a href="../hardware/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Hardware</a><a href="../computer-organization/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Organization</a><a href="../computer-vision/"><img src="../../assets/icons/scan-eye.svg" width="17" height="17" alt="">Computer Vision</a><a href="../deep-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Deep Learning</a><a href="../large-language-models/"><img src="../../assets/icons/messages-square.svg" width="17" height="17" alt="">Large Language Models</a><a href="../local-mac/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Local MAC Addresses</a><a href="../machine-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Machine Learning</a></details><details data-category="Infrastructure"><summary>Infrastructure<span>13</span></summary><a href="../cisco-ios/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">Cisco IOS</a><a href="../cloud-systems/"><img src="../../assets/icons/cloud.svg" width="17" height="17" alt="">Cloud Systems</a><a href="../networking/"><img src="../../assets/icons/globe.svg" width="17" height="17" alt="">Computer Networking</a><a href="../container-controls/"><img src="../../assets/icons/container.svg" width="17" height="17" alt="">Container Security</a><a href="../devops/"><img src="../../assets/icons/infinity.svg" width="17" height="17" alt="">DevOps Engineering</a><a href="../industrial-security/"><img src="../../assets/icons/factory.svg" width="17" height="17" alt="">Industrial Security</a><a href="../ip-headers/"><img src="../../assets/icons/layers.svg" width="17" height="17" alt="">IP Packet Headers</a><a href="../network-boundaries/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Network Boundaries</a><a href="../service-ports/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Network Service Ports</a><a href="../tcp-ip/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">TCP/IP</a><a href="../tcpdump/"><img src="../../assets/icons/cable.svg" width="17" height="17" alt="">tcpdump</a><a href="../windows-cmd/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Windows CMD</a><a href="../wireshark/"><img src="../../assets/icons/activity.svg" width="17" height="17" alt="">Wireshark Filters</a></details><details data-category="Further Reading"><summary>Further Reading<span>8</span></summary><a href="../arp-defense/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">ARP Defense</a><a href="../database-systems/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Systems</a><a href="../kali-administration/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Kali Linux Administration</a><a href="../quantum-foundations/"><img src="../../assets/icons/atom.svg" width="17" height="17" alt="">Quantum Mechanics</a><a href="../search-operators/"><img src="../../assets/icons/search.svg" width="17" height="17" alt="">Search Operators</a><a href="../security-reporting/"><img src="../../assets/icons/file-check-2.svg" width="17" height="17" alt="">Security Assessment Reporting</a><a href="../social-engineering-defense/"><img src="../../assets/icons/users-round.svg" width="17" height="17" alt="">Social Engineering Defense</a><a href="../human-brain/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">The Human Brain</a></details><details data-category="Frameworks"><summary>Frameworks<span>20</span></summary><a href="../angular/"><img src="../../assets/icons/fw-angular.svg" width="17" height="17" alt="">Angular</a><a href="../aspnet-core/"><img src="../../assets/icons/fw-aspnet-core.svg" width="17" height="17" alt="">ASP.NET Core</a><a href="../astro/"><img src="../../assets/icons/fw-astro.svg" width="17" height="17" alt="">Astro</a><a href="../django/"><img src="../../assets/icons/fw-django.svg" width="17" height="17" alt="">Django</a><a href="../express/"><img src="../../assets/icons/fw-express.svg" width="17" height="17" alt="">Express.js</a><a href="../fastapi/"><img src="../../assets/icons/fw-fastapi.svg" width="17" height="17" alt="">FastAPI</a><a href="../fastify/"><img src="../../assets/icons/fw-fastify.svg" width="17" height="17" alt="">Fastify</a><a href="../flask/"><img src="../../assets/icons/fw-flask.svg" width="17" height="17" alt="">Flask</a><a href="../flutter/"><img src="../../assets/icons/fw-flutter.svg" width="17" height="17" alt="">Flutter</a><a href="../laravel/"><img src="../../assets/icons/fw-laravel.svg" width="17" height="17" alt="">Laravel</a><a href="../nestjs/"><img src="../../assets/icons/fw-nestjs.svg" width="17" height="17" alt="">NestJS</a><a href="../nextjs/"><img src="../../assets/icons/fw-nextjs.svg" width="17" height="17" alt="">Next.js</a><a href="../nuxt/"><img src="../../assets/icons/fw-nuxt.svg" width="17" height="17" alt="">Nuxt</a><a href="../react/"><img src="../../assets/icons/fw-react.svg" width="17" height="17" alt="">React</a><a href="../rails/"><img src="../../assets/icons/fw-rails.svg" width="17" height="17" alt="">Ruby on Rails</a><a href="../solidjs/"><img src="../../assets/icons/fw-solidjs.svg" width="17" height="17" alt="">SolidJS</a><a href="../spring-boot/"><img src="../../assets/icons/fw-spring-boot.svg" width="17" height="17" alt="">Spring Boot</a><a href="../svelte/"><img src="../../assets/icons/fw-svelte.svg" width="17" height="17" alt="">Svelte</a><a href="../sveltekit/"><img src="../../assets/icons/fw-sveltekit.svg" width="17" height="17" alt="">SvelteKit</a><a href="../vue/"><img src="../../assets/icons/fw-vue.svg" width="17" height="17" alt="">Vue.js</a></details><details data-category="DevOps Tools"><summary>DevOps Tools<span>20</span></summary><a href="../ansible/"><img src="../../assets/icons/ops-ansible.svg" width="17" height="17" alt="">Ansible</a><a href="../argo-cd/"><img src="../../assets/icons/ops-argo-cd.svg" width="17" height="17" alt="">Argo CD</a><a href="../caddy/"><img src="../../assets/icons/ops-caddy.svg" width="17" height="17" alt="">Caddy</a><a href="../circleci/"><img src="../../assets/icons/ops-circleci.svg" width="17" height="17" alt="">CircleCI</a><a href="../docker/"><img src="../../assets/icons/ops-docker.svg" width="17" height="17" alt="">Docker</a><a href="../git/"><img src="../../assets/icons/ops-git.svg" width="17" height="17" alt="">Git</a><a href="../github-actions/"><img src="../../assets/icons/ops-github-actions.svg" width="17" height="17" alt="">GitHub Actions</a><a href="../gitlab-ci/"><img src="../../assets/icons/ops-gitlab-ci.svg" width="17" height="17" alt="">GitLab CI/CD</a><a href="../grafana/"><img src="../../assets/icons/ops-grafana.svg" width="17" height="17" alt="">Grafana</a><a href="../helm/"><img src="../../assets/icons/ops-helm.svg" width="17" height="17" alt="">Helm</a><a href="../jenkins/"><img src="../../assets/icons/ops-jenkins.svg" width="17" height="17" alt="">Jenkins</a><a href="../kubernetes/"><img src="../../assets/icons/ops-kubernetes.svg" width="17" height="17" alt="">Kubernetes</a><a href="../nginx/"><img src="../../assets/icons/ops-nginx.svg" width="17" height="17" alt="">NGINX</a><a href="../opentelemetry/"><img src="../../assets/icons/ops-opentelemetry.svg" width="17" height="17" alt="">OpenTelemetry</a><a href="../opentofu/"><img src="../../assets/icons/ops-opentofu.svg" width="17" height="17" alt="">OpenTofu</a><a href="../podman/"><img src="../../assets/icons/ops-podman.svg" width="17" height="17" alt="">Podman</a><a href="../prometheus/"><img src="../../assets/icons/ops-prometheus.svg" width="17" height="17" alt="">Prometheus</a><a href="../pulumi/"><img src="../../assets/icons/ops-pulumi.svg" width="17" height="17" alt="">Pulumi</a><a href="../terraform/"><img src="../../assets/icons/ops-terraform.svg" width="17" height="17" alt="">Terraform</a><a href="../traefik/"><img src="../../assets/icons/ops-traefik.svg" width="17" height="17" alt="">Traefik</a></details><details data-category="Cloud"><summary>Cloud<span>20</span></summary><a href="../linode/"><img src="../../assets/icons/cl-linode.svg" width="17" height="17" alt="">Akamai Linode</a><a href="../alibaba-cloud/"><img src="../../assets/icons/cl-alibaba-cloud.svg" width="17" height="17" alt="">Alibaba Cloud</a><a href="../aws/"><img src="../../assets/icons/cl-aws.svg" width="17" height="17" alt="">AWS</a><a href="../backblaze/"><img src="../../assets/icons/cl-backblaze.svg" width="17" height="17" alt="">Backblaze B2</a><a href="../cloudflare/"><img src="../../assets/icons/cl-cloudflare.svg" width="17" height="17" alt="">Cloudflare Workers</a><a href="../digitalocean/"><img src="../../assets/icons/cl-digitalocean.svg" width="17" height="17" alt="">DigitalOcean</a><a href="../firebase/"><img src="../../assets/icons/cl-firebase.svg" width="17" height="17" alt="">Firebase Hosting</a><a href="../google-cloud/"><img src="../../assets/icons/cl-google-cloud.svg" width="17" height="17" alt="">Google Cloud</a><a href="../hetzner/"><img src="../../assets/icons/cl-hetzner.svg" width="17" height="17" alt="">Hetzner Cloud</a><a href="../ibm-cloud/"><img src="../../assets/icons/cl-ibm-cloud.svg" width="17" height="17" alt="">IBM Cloud</a><a href="../azure/"><img src="../../assets/icons/cl-azure.svg" width="17" height="17" alt="">Microsoft Azure</a><a href="../netlify/"><img src="../../assets/icons/cl-netlify.svg" width="17" height="17" alt="">Netlify</a><a href="../openstack/"><img src="../../assets/icons/cl-openstack.svg" width="17" height="17" alt="">OpenStack</a><a href="../oracle-cloud/"><img src="../../assets/icons/cl-oracle-cloud.svg" width="17" height="17" alt="">Oracle Cloud Infrastructure</a><a href="../railway/"><img src="../../assets/icons/cl-railway.svg" width="17" height="17" alt="">Railway</a><a href="../render/"><img src="../../assets/icons/cl-render.svg" width="17" height="17" alt="">Render</a><a href="../snowflake/"><img src="../../assets/icons/cl-snowflake.svg" width="17" height="17" alt="">Snowflake</a><a href="../supabase/"><img src="../../assets/icons/cl-supabase.svg" width="17" height="17" alt="">Supabase</a><a href="../vercel/"><img src="../../assets/icons/cl-vercel.svg" width="17" height="17" alt="">Vercel</a><a href="../vultr/"><img src="../../assets/icons/cl-vultr.svg" width="17" height="17" alt="">Vultr</a></details><details data-category="AI Development" open><summary>AI Development<span>25</span></summary><a href="../ai-agents/"><img src="../../assets/icons/cl-ai-agents.svg" width="17" height="17" alt="">AI Agents</a><a href="../ai-coding/"><img src="../../assets/icons/cl-ai-coding.svg" width="17" height="17" alt="">AI-Assisted Coding</a><a href="../claude/"><img src="../../assets/icons/ai-claude.svg" width="17" height="17" alt="">Claude API</a><a href="../claude-code/"><img src="../../assets/icons/ai-claude-code.svg" width="17" height="17" alt="">Claude Code</a><a href="../cursor/"><img src="../../assets/icons/ai-cursor.svg" width="17" height="17" alt="">Cursor</a><a href="../gemini/"><img src="../../assets/icons/ai-gemini.svg" width="17" height="17" alt="">Google Gemini API</a><a href="../gradio/"><img src="../../assets/icons/ai-gradio.svg" width="17" height="17" alt="">Gradio</a><a href="../hugging-face/" aria-current="page" class="current"><img src="../../assets/icons/ai-hugging-face.svg" width="17" height="17" alt="">Hugging Face Transformers</a><a href="../keras/"><img src="../../assets/icons/ai-keras.svg" width="17" height="17" alt="">Keras</a><a href="../langchain/"><img src="../../assets/icons/ai-langchain.svg" width="17" height="17" alt="">LangChain</a><a href="../langgraph/"><img src="../../assets/icons/ai-langgraph.svg" width="17" height="17" alt="">LangGraph</a><a href="../mlflow/"><img src="../../assets/icons/ai-mlflow.svg" width="17" height="17" alt="">MLflow</a><a href="../mcp/"><img src="../../assets/icons/cl-mcp.svg" width="17" height="17" alt="">Model Context Protocol</a><a href="../n8n/"><img src="../../assets/icons/ai-n8n.svg" width="17" height="17" alt="">n8n</a><a href="../ollama/"><img src="../../assets/icons/ai-ollama.svg" width="17" height="17" alt="">Ollama</a><a href="../onnx/"><img src="../../assets/icons/ai-onnx.svg" width="17" height="17" alt="">ONNX Runtime</a><a href="../openai/"><img src="../../assets/icons/ai-openai.svg" width="17" height="17" alt="">OpenAI Responses API</a><a href="../opencv/"><img src="../../assets/icons/ai-opencv.svg" width="17" height="17" alt="">OpenCV</a><a href="../pytorch/"><img src="../../assets/icons/ai-pytorch.svg" width="17" height="17" alt="">PyTorch</a><a href="../qdrant/"><img src="../../assets/icons/ai-qdrant.svg" width="17" height="17" alt="">Qdrant</a><a href="../rag/"><img src="../../assets/icons/cl-rag.svg" width="17" height="17" alt="">Retrieval-Augmented Generation</a><a href="../scikit-learn/"><img src="../../assets/icons/ai-scikit-learn.svg" width="17" height="17" alt="">scikit-learn</a><a href="../streamlit/"><img src="../../assets/icons/ai-streamlit.svg" width="17" height="17" alt="">Streamlit</a><a href="../tensorflow/"><img src="../../assets/icons/ai-tensorflow.svg" width="17" height="17" alt="">TensorFlow</a><a href="../token-efficiency/"><img src="../../assets/icons/cl-token-efficiency.svg" width="17" height="17" alt="">Token Efficiency</a></details></div><div id="topiclinks" hidden><a href="#command-guide">Hugging Face Transformers commands</a><a href="#working-examples">Working examples</a><a href="#requirementstxt">requirements.txt</a><a href="#encodepy">encode.py</a><a href="#checkpy">check.py</a><a href="#ref-1-practice-lab">Practice lab</a><a href="#ref-3-hugging-face-transformers-reference">Hugging Face Transformers reference</a><a href="#ref-4-fast-tokenizers">Fast tokenizers</a><a href="#ref-16-generation-features">Generation features</a><a href="#ref-19-generation-strategies">Generation strategies</a><a href="#ref-31-installation">Installation</a><a href="#ref-40-kv-cache">Kv cache</a><a href="#ref-48-model-memory-anatomy">Model memory anatomy</a><a href="#ref-52-peft">Peft</a><a href="#ref-64-pipeline-tutorial">Pipeline tutorial</a><a href="#ref-74-quicktour">Quicktour</a><a href="#ref-81-tokenizer-summary">Tokenizer summary</a><a href="#ref-91-trainer">Trainer</a><a href="#ref-92-trainer-callbacks">Trainer callbacks</a><a href="#ref-99-training">Training</a><a href="#ref-105-bert">Bert</a><a href="#ref-107-sources-and-reuse">Sources and reuse</a></div><small role="status" id="none" hidden data-i="noMatches">No matches.</small></aside>
+<div id="paper"><div class="banner">
+<a class="eyebrow" href="../../#cat-10"><img src="../../assets/icons/ai-hugging-face.svg" alt="">AI Development</a><h1>Hugging Face Transformers Cheat Sheet<span>.</span></h1>
+<p>Build a tiny BERT encoder with a local vocabulary, inspect attention masks and pool token embeddings.</p>
+<div class="controls"><span class="filetag">HTML</span><a href="README.md"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M10 12.5 8 15l2 2.5" />
+  <path d="m14 12.5 2 2.5-2 2.5" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z" />
+</svg><span data-i="viewSource">View source</span></a><a href="hugging-face-cheat-sheet.pdf" download><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <polyline points="7 10 12 15 17 10" />
+  <line x1="12" x2="12" y1="15" y2="3" />
+</svg>PDF</a><a download="hugging-face-starter.zip" href="starter.zip">Starter ZIP</a><a href="reference-sources.zip" download>Sources</a><button id="share" data-i="copyLink">Copy link</button><button id="mark">Bookmark</button></div></div>
+
+<div id="docbody" class="markdown-body">
+<!-- POST BODY START -->
+<p>Build a tiny BERT encoder with a local vocabulary, inspect attention masks and pool token embeddings.</p>
+<p>Use integer token IDs to inspect a Transformers model without downloading pretrained weights. This miniature model starts with random parameters. Its outputs demonstrate tensor shapes and padding behavior, not semantic similarity.</p>
+<section id="cli-reference"><h2 id="command-guide">Hugging Face Transformers commands</h2><p>Use a current hf executable and PyTorch backend. Examples run without pretrained weights. Hub downloads need internet access and can consume disk space. Review the repository license and pin a revision.</p><p>Start in the examples folder from Starter ZIP. Follow the setup steps once, then choose individual Bash commands by task. Check covers diagnostics. Change includes local writes, service actions and inference requests. Remove marks cleanup. Review file paths, permissions and usage costs before running a command.</p><p><a href="https://huggingface.co/docs/huggingface_hub/guides/cli">Official reference</a> · 31 commands</p><div class="cli-jump"><a href="#working-examples">3 code examples ↓</a><a href="#cli-group-0">Prepare the workspace</a><a href="#cli-group-1">Run the three included examples</a><a href="#cli-group-2">Hub identity and cache</a><a href="#cli-group-3">Controlled downloads</a></div><div class="cli-group"><h3 id="cli-group-0">Prepare the workspace</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Use Python 3.12 for the included fixtures. Confirm the interpreter before installing dependencies.</p><pre><code class="language-bash">python --version</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Create a clean environment in the extracted examples folder to avoid dependency conflicts.</p><pre><code class="language-bash">python -m venv .venv</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Select the environment in Bash. Run the remaining Python commands in this shell.</p><pre><code class="language-bash">source .venv/bin/activate</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Verify that the shell resolves Python to the intended virtual environment.</p><pre><code class="language-bash">python -c &#x27;import sys; print(sys.executable)&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Install the direct dependency versions supplied with the examples. Resolve any platform-specific wheel differences before continuing.</p><pre><code class="language-bash">python -m pip install -r requirements.txt</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect the main distribution version, installation path and dependencies.</p><pre><code class="language-bash">python -m pip show transformers</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Detect inconsistent installed package requirements before importing the library.</p><pre><code class="language-bash">python -m pip check</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Smoke-test the import without making an inference request.</p><pre><code class="language-bash">python -c &#x27;import transformers as tr; print(&quot;Import OK&quot;)&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Record the full resolved environment in a new file. Review private package URLs before sharing.</p><pre><code class="language-bash">python -m pip freeze &gt; lab-lock.txt</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Compare installed packages with the environment used to reproduce an issue.</p><pre><code class="language-bash">python -m pip list --format=columns</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-1">Run the three included examples</h3><div class="cli-item" data-effect="Change"><p><strong>Change</strong> Check syntax before running the tokenize.py example. This does not execute application logic.</p><pre><code class="language-bash">python -m py_compile tokenize.py</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Build a local vocabulary. The unseen word maps to the unknown token.</p><pre><code class="language-bash">python tokenize.py</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Check syntax before running the encoder.py example. This does not execute application logic.</p><pre><code class="language-bash">python -m py_compile encoder.py</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Run a tiny BERT forward pass. One sequence of length three produces a 1 × 3 × 16 tensor.</p><pre><code class="language-bash">python encoder.py</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Check syntax before running the pool.py example. This does not execute application logic.</p><pre><code class="language-bash">python -m py_compile pool.py</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Exclude padding from pooled features. The large padding values contribute nothing to the mean.</p><pre><code class="language-bash">python pool.py</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-2">Hub identity and cache</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check the Hub CLI release separately from Transformers.</p><pre><code class="language-bash">hf version</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Authenticate interactively with a scoped token. Avoid entering it in a command argument.</p><pre><code class="language-bash">hf auth login</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Confirm which Hub identity is active.</p><pre><code class="language-bash">hf auth whoami</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Review locally saved credential names privately.</p><pre><code class="language-bash">hf auth list</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Pick a different stored identity before submitting changes.</p><pre><code class="language-bash">hf auth switch</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Find cached repositories and their approximate disk use.</p><pre><code class="language-bash">hf cache ls</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Compare multiple snapshots of the same repository.</p><pre><code class="language-bash">hf cache ls --revisions</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Compare local files with published checksums for this model.</p><pre><code class="language-bash">hf cache verify google-bert/bert-base-uncased</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-3">Controlled downloads</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Estimate download size before retrieving a full checkpoint.</p><pre><code class="language-bash">hf download google-bert/bert-base-uncased --dry-run</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Fetch only the architecture metadata into the cache.</p><pre><code class="language-bash">hf download google-bert/bert-base-uncased config.json</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Place the tokenizer definition in a separate local directory.</p><pre><code class="language-bash">hf download google-bert/bert-base-uncased tokenizer.json --local-dir ./tokenizer-lab</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Confirm that the tiny encoder runs without accessing the Hub.</p><pre><code class="language-bash">HF_HUB_OFFLINE=1 python encoder.py</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect the default hidden width without instantiating a model.</p><pre><code class="language-bash">python -c &#x27;import transformers as tr; print(tr.BertConfig().hidden_size)&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Override a configuration field before allocating weights.</p><pre><code class="language-bash">python -c &#x27;import transformers as tr; print(tr.BertConfig(num_hidden_layers=2).num_hidden_layers)&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Remove the active stored login. Environment tokens may still override local state.</p><pre><code class="language-bash">hf auth logout</code></pre></div>
+</div></section>
+<section class="workshop"><h2 id="working-examples">Working examples</h2><p>Extract Starter ZIP and open the examples directory in a terminal. Each file runs independently with the dependencies described here. Use a fresh folder for scripts that write files. Leave RUN_LIVE and RUN_UI unset for the local tests.</p><p><strong>Install in an isolated Python 3.12 environment</strong></p><pre><code class="language-bash">python -m pip install transformers==5.24.1 tokenizers==0.23.3 huggingface-hub==1.33.0 torch==2.8.0</code></pre><h3 id="recipe-1">1. Build a local vocabulary</h3><p>Train a small word-level tokenizer entirely in memory. Reserve an unknown token and use it to handle unseen input. This verifies tokenization without downloading a pretrained checkpoint.</p><p>Save as <code>tokenize.py</code> and run <code>python tokenize.py</code>.</p><pre><code class="language-python">from tokenizers import Tokenizer, models, pre_tokenizers, trainers
+
+tok = Tokenizer(models.WordLevel(unk_token=&quot;[UNK]&quot;))
+tok.pre_tokenizer = pre_tokenizers.Whitespace()
+trainer = trainers.WordLevelTrainer(special_tokens=[&quot;[UNK]&quot;])
+tok.train_from_iterator([&quot;blue sky&quot;, &quot;green grass&quot;], trainer)
+out = tok.encode(&quot;blue ocean&quot;)
+assert out.tokens == [&quot;blue&quot;, &quot;[UNK]&quot;]
+print(out.tokens, out.ids)</code></pre><blockquote><p><strong>Expected result</strong> · The unseen word maps to the unknown token.</p></blockquote><h3 id="recipe-2">2. Run a tiny BERT forward pass</h3><p>Use random weights to test input dimensions and padding masks independently of model quality. Four attention heads divide the 16-dimensional hidden state evenly.</p><p>Save as <code>encoder.py</code> and run <code>python encoder.py</code>.</p><pre><code class="language-python">import torch
+from transformers import BertConfig, BertModel
+
+cfg = BertConfig(vocab_size=12, hidden_size=16, num_hidden_layers=1,
+                 num_attention_heads=4, intermediate_size=32)
+net = BertModel(cfg).eval()
+ids = torch.tensor([[2, 3, 0]])
+with torch.no_grad():
+    h = net(input_ids=ids, attention_mask=ids.ne(0).long()).last_hidden_state
+assert tuple(h.shape) == (1, 3, 16)
+print(tuple(h.shape))</code></pre><blockquote><p><strong>Expected result</strong> · One sequence of length three produces a 1 × 3 × 16 tensor.</p></blockquote><h3 id="recipe-3">3. Exclude padding from pooled features</h3><p>Expand a binary attention mask across hidden dimensions before summing. Clamp the denominator so an all-padding row cannot cause division by zero.</p><p>Save as <code>pool.py</code> and run <code>python pool.py</code>.</p><pre><code class="language-python">import torch
+
+hidden = torch.tensor([[[1., 2.], [3., 4.], [99., 99.]]])
+mask = torch.tensor([[1, 1, 0]]).unsqueeze(-1)
+pooled = (hidden * mask).sum(1) / mask.sum(1).clamp_min(1)
+torch.testing.assert_close(pooled, torch.tensor([[2., 3.]]))
+print(pooled)</code></pre><blockquote><p><strong>Expected result</strong> · The large padding values contribute nothing to the mean.</p></blockquote></section>
+<h2 id="quick-reference">Quick reference</h2>
+<table>
+<thead>
+<tr>
+<th>API or concept</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>BertConfig</code></td>
+<td>Model dimensions</td>
+</tr>
+<tr>
+<td><code>BertModel</code></td>
+<td>Encoder without a task head</td>
+</tr>
+<tr>
+<td><code>attention_mask</code></td>
+<td>Identify non-padding positions</td>
+</tr>
+<tr>
+<td><code>last_hidden_state</code></td>
+<td>Contextual vector per token</td>
+</tr>
+<tr>
+<td><code>save_pretrained</code></td>
+<td>Save configuration and weights</td>
+</tr>
+</tbody></table>
+<h2 id="set-up-the-example">Set up the example</h2>
+<p>Extract the Starter ZIP into a new folder. It contains the files shown below and GUIDE.md. Use Python 3.12 and a separate virtual environment. The activation command below uses a POSIX shell. On Windows PowerShell use <code>.\.venv\Scripts\Activate.ps1</code>.</p>
+<pre><code class="language-bash">python -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+</code></pre>
+<h3 id="requirementstxt">requirements.txt</h3>
+<pre><code class="language-text">transformers&gt;=4.48,&lt;5
+torch==2.8.0
+</code></pre>
+<h2 id="worked-example">Worked example</h2>
+<h3 id="encodepy"><code>encode.py</code></h3>
+<pre><code class="language-python">import torch
+from transformers import BertConfig, BertModel
+
+torch.manual_seed(4)
+vocab = {"[PAD]": 0, "[UNK]": 1, "cloud": 2, "ai": 3, "notes": 4}
+def batch(texts):
+    rows = [[vocab.get(w, 1) for w in t.lower().split()] for t in texts]
+    width = max(map(len, rows))
+    ids = torch.tensor([r + [0] * (width - len(r)) for r in rows])
+    return ids, ids.ne(0).long()
+
+config = BertConfig(vocab_size=len(vocab), hidden_size=24,
+                    num_hidden_layers=1, num_attention_heads=3,
+                    intermediate_size=48, pad_token_id=0)
+model = BertModel(config).eval()
+
+@torch.inference_mode()
+def pool(encoder, texts):
+    ids, mask = batch(texts)
+    hidden = encoder(input_ids=ids, attention_mask=mask).last_hidden_state
+    weights = mask.unsqueeze(-1)
+    return (hidden * weights).sum(1) / weights.sum(1).clamp(min=1)
+
+if __name__ == "__main__":
+    print(batch(["cloud notes", "ai"]))
+    print(pool(model, ["cloud notes", "ai"]).shape)
+    model.save_pretrained("tiny-bert")
+</code></pre>
+<pre><code class="language-bash">python encode.py
+</code></pre>
+<p>The second sentence receives a zero padding ID and a mask of [1, 0]. The encoder produces two token positions per row. Masked pooling reduces the output to two vectors of length 24.</p>
+<h2 id="verify-the-result">Verify the result</h2>
+<h3 id="checkpy"><code>check.py</code></h3>
+<pre><code class="language-python">import torch
+from transformers import BertModel
+from encode import pool
+
+saved = BertModel.from_pretrained("tiny-bert", local_files_only=True).eval()
+alone = pool(saved, ["ai"])[0]
+padded = pool(saved, ["ai", "cloud notes"])[0]
+torch.testing.assert_close(alone, padded, atol=1e-5, rtol=1e-5)
+print("Padding invariant", alone.shape)
+</code></pre>
+<pre><code class="language-bash">python check.py
+</code></pre>
+<p>Run encode.py first. The vector for ai should agree whether it is alone or padded beside a longer sentence. Evaluation mode turns off dropout.</p>
+<h2 id="practice-exercise">Practice exercise</h2>
+<p>Print the IDs for an unseen word. Before using a pretrained checkpoint, replace the toy vocabulary with its matching tokenizer and preserve the checkpoint’s special tokens.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<p><strong>Hidden size error</strong> — Choose a hidden size divisible by the number of attention heads.</p>
+<p><strong>Empty batch</strong> — Reject empty input lists and all-empty text batches before calculating the maximum token width.</p>
+<h2 id="official-documentation">Official documentation</h2>
+<p><a href="https://huggingface.co/docs/transformers/model_doc/bert">Hugging Face Transformers reference</a></p>
+
+<h2 id="ref-1-practice-lab">Practice lab</h2>
+<h3 id="ref-2-a-short-sentence-changes-in-a-longer-batch">A short sentence changes in a longer batch</h3>
+<p>Keep the weights fixed and compare one input alone and with padding. Inspect token IDs, attention masks and pooling denominators. Disable dropout for the comparison. Test a sentence containing an unknown token separately from an empty input.</p>
+<h2 id="ref-3-hugging-face-transformers-reference">Hugging Face Transformers reference</h2>
+<p>The following sections adapt project documentation. Examples are independent excerpts and may require the surrounding setup in their linked sources.</p>
+<h2 id="ref-4-fast-tokenizers">Fast tokenizers</h2>
+<p><a href="https://github.com/huggingface/transformers/blob/main/docs/source/en/fast_tokenizers.md">Source · huggingface/transformers</a></p>
+<h3 id="ref-5-tokenizers">Tokenizers</h3>
+<p>A tokenizer converts text into tensors, which are the inputs to a model. It normalizes and splits text, applies the tokenization algorithm, adds special tokens, and decodes output ids back into text.</p>
+<pre><code class="language-py">from transformers import AutoTokenizer
+
+tokenizer = AutoTokenizer.from_pretrained("google/gemma-2-2b")
+tokenizer("Sphinx of black quartz, judge my vow.", return_tensors="pt")
+{
+    'input_ids': tensor([[     2, 235277,  82913,    576,   2656,  30407, 235269,  11490,    970,  29871, 235265]]),
+    'attention_mask': tensor([[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]])
+}
+</code></pre>
+<h3 id="ref-6-load-a-tokenizer">Load a tokenizer</h3>
+<p>Load a tokenizer with the [<code>AutoTokenizer</code>] class or a model-specific tokenizer class.</p>
+<p>Loading with [<code>AutoTokenizer</code>] is the recommended approach.</p>
+<pre><code class="language-py">from transformers import AutoTokenizer
+
+tokenizer = AutoTokenizer.from_pretrained("google/gemma-2-2b")
+</code></pre>
+<p>A model-specific tokenization class is a pre-configured [<code>TokenizersBackend</code>] that uses the exact tokenization configuration (normalizer, pre-tokenizer, special token conventions, etc.) a model was trained with.</p>
+<p>Use a model-specific class to initialize an empty tokenizer for training or to pass model-specific arguments like vocab or merges (see the Customizing tokenizers guide to learn how). An empty tokenizer is minimal and only contains a model's special tokens like , , or .</p>
+<pre><code class="language-py">from transformers import GemmaTokenizer
+
+tokenizer = GemmaTokenizer()
+corpus = [
+    ["Sphinx of black quartz, judge my vow."],
+    ["Pack my box with five dozen liquor jugs."],
+    ["How vexingly quick daft zebras jump!"],
+]
+new_tokenizer = tokenizer.train_new_from_iterator(corpus, vocab_size=1000)
+</code></pre>
+<h3 id="ref-7-encode-and-decode">Encode and decode</h3>
+<p>The [<code>TokenizersBackend.call</code>] method encodes text or a batch of text into <code>input_ids</code>, <code>attention_mask</code>, and other model inputs. It also controls padding, truncation, and special token insertion.</p>
+<p>[<code>TokenizersBackend.encode</code>] is similar but only returns the <code>input_ids</code>.</p>
+<pre><code class="language-py">from transformers import AutoTokenizer
+
+tokenizer = AutoTokenizer.from_pretrained("google/gemma-2-2b")
+input_ids = tokenizer.encode("Sphinx of black quartz, judge my vow.")
+[2, 235277, 82913, 576, 2656, 30407, 235269, 11490, 970, 29871, 235265]
+</code></pre>
+<p>[<code>TokenizersBackend.decode</code>] converts a single sequence or batch of tokenized <code>input_ids</code> back to text.</p>
+<pre><code class="language-py">tokenizer.decode(input_ids)
+'&lt;bos&gt;Sphinx of black quartz, judge my vow.'
+</code></pre>
+<p>[<code>TokenizersBackend.decode</code>] preserves the exact tokenization spacing. Set <code>clean_up_tokenization_spaces</code> to remove spaces before punctuation, and <code>skip_special_tokens</code> to strip special tokens from the output.</p>
+<pre><code class="language-py">tokenizer.decode(input_ids, skip_special_tokens=True)
+'Sphinx of black quartz, judge my vow.'
+</code></pre>
+<h3 id="ref-8-special-tokens">Special tokens</h3>
+<p>Special tokens mark structural boundaries in a sequence, like the beginning-of-sequence or padding positions. Each model defines its own set of special tokens. The tokenizer adds them when you call it.</p>
+<pre><code class="language-py">input_ids = tokenizer.encode("Sphinx of black quartz, judge my vow.")
+[2, 235277, 82913, 576, 2656, 30407, 235269, 11490, 970, 29871, 235265]
+tokenizer.decode(input_ids)
+'&lt;bos&gt;Sphinx of black quartz, judge my vow.'
+</code></pre>
+<p>Register additional named special tokens with the <code>extra_special_tokens</code> argument. Multimodal models use them as placeholders for images, video, or audio.</p>
+<pre><code class="language-py">from transformers import AutoTokenizer
+
+tokenizer = AutoTokenizer.from_pretrained(
+    "google/gemma-3-4b-pt",
+    extra_special_tokens={"image_token": "&lt;image&gt;"}
+)
+</code></pre>
+<h3 id="ref-9-batch-processing">Batch processing</h3>
+<p>Batch processing tokenizes multiple sequences in a single call. [<code>TokenizersBackend</code>] handles large batches faster because its Rust-based backend parallelizes work across threads.</p>
+<p>Batch processing requires all sequences to share the same length. Padding and truncation are strategies to handle varying-length sequences.</p>
+<h3 id="ref-10-padding">Padding</h3>
+<p>Padding appends special tokens so shorter sequences match the longest sequence in a batch. The attention mask marks padding positions as <code>0</code> so the model ignores them. Set <code>padding=True</code> to pad to the longest sequence or pass <code>max_length</code> to pad to a fixed size.</p>
+<p>Large language models pad on the <em>left</em> side to avoid disrupting generation, which predicts the next token from the <em>right</em> side.</p>
+<h3 id="ref-11-truncation">Truncation</h3>
+<p>Truncation clips tokens so a sequence fits within a maximum length. Set <code>truncation=True</code> and specify <code>max_length</code> to enable it.</p>
+<p>Padding and truncation work together. Short sequences gain padding tokens while long sequences lose trailing tokens. Together, they produce a packed rectangular tensor.</p>
+<h3 id="ref-12-backends">Backends</h3>
+<p>Each model tokenizer is defined in a single file and supports four tokenization backends.</p>
+<p>All backends inherit from [<code>PreTrainedTokenizerBase</code>] and share the same APIs for encoding, decoding, padding, truncation, saving, and loading. The difference is which tokenization pipeline runs underneath.</p>
+<p>It reads the <code>tokenizer_config.json</code> file for the <code>tokenizer_class</code> field.</p>
+<h3 id="ref-13-fallback-to-tokenizersbackend">Fallback to TokenizersBackend</h3>
+<p>Some models do not a dedicated tokenizer class, and some checkpoints have a <code>tokenizer_class</code> that doesn't match their actual <code>tokenizer.json</code> file. [<code>AutoTokenizer</code>] handles both cases by loading the pipeline from <code>tokenizer.json</code> through the generic [<code>TokenizersBackend</code>]. It prioritizes the serialized tokenizer over the class name from the Hub, which fixes issues like when a mismatched <code>tokenizer_class</code> produces incorrect token ids.</p>
+<p>A checkpoint resolves to a generic <code>TokenizersBackend</code> for one of three reasons.</p>
+<p>The affected model types and checkpoints grow as configs are corrected on the Hub. For the current set, see the <code>MODELS_WITH_INCORRECT_HUB_TOKENIZER_CLASS</code> and <code>MODEL_IDS_TO_TOKENIZERS_BACKEND</code> definitions in tokenization_auto.py.</p>
+<p>The fallback is automatic and doesn't change how you call [<code>AutoTokenizer.from_pretrained</code>]. The resulting tokenizer encodes and decodes exactly as <code>tokenizer.json</code> specifies.</p>
+<p>Check which backend a tokenizer is using with the <code>backend</code> property.</p>
+<h3 id="ref-14-inspect-the-tokenizer-architecture">Inspect the tokenizer architecture</h3>
+<p>Inspect a tokenizer's internal components (normalizer, pre-tokenizer, model, decoder) with the <code>_tokenizer</code> attribute.</p>
+<h3 id="ref-15-resources">Resources</h3>
+<p>The Tokenization in Transformers v5 post discusses the motivation behind the new tokenization backends.</p>
+<p>Review the migration guide for an overview of the tokenization changes.</p>
+<h2 id="ref-16-generation-features">Generation features</h2>
+<p><a href="https://github.com/huggingface/transformers/blob/main/docs/source/en/generation_features.md">Source · huggingface/transformers</a></p>
+<p>The [<code>GenerationMixin.generate</code>] API supports a couple features for building applications on top of it.</p>
+<p>This guide will show you how to use these features.</p>
+<h3 id="ref-17-streaming">Streaming</h3>
+<p>Streaming starts returning text as soon as it is generated so you don't have to wait to see the entire generated response all at once. It is important in user-facing applications because it reduces perceived latency and allows users to see the generation progression.</p>
+<p>Create an instance of [<code>TextStreamer</code>] with the tokenizer. Pass [<code>TextStreamer</code>] to the <code>streamer</code> parameter in [<code>GenerationMixin.generate</code>] to stream the output one word at a time.</p>
+<h3 id="ref-18-watermarking">Watermarking</h3>
+<p>Watermarking is useful for detecting whether text is generated. The watermarking strategy in Transformers randomly "colors" a subset of the tokens green. When green tokens are generated, they have a small bias added to their logits, and a higher probability of being generated. You can detect generated text by comparing the proportion of green tokens to the amount of green tokens typically found in human-generated text.</p>
+<p>Watermarking is supported for any generative model in Transformers and doesn't require an extra classification model to detect the watermarked text.</p>
+<p>The [<code>WatermarkDetector</code>] class detects the proportion of green tokens in generated text, which is why it is recommended to strip the prompt text, if it is much longer than the generated text. Padding can also have an effect on [<code>WatermarkDetector</code>].</p>
+<pre><code class="language-py">from transformers import AutoTokenizer, AutoModelForCausalLM, WatermarkDetector, WatermarkingConfig
+
+model = AutoModelForCausalLM.from_pretrained("openai-community/gpt2")
+tokenizer = AutoTokenizer.from_pretrained("openai-community/gpt2")
+tokenizer.pad_token_id = tokenizer.eos_token_id
+tokenizer.padding_side = "left"
+
+inputs = tokenizer(["This is the beginning of a long story", "Alice and Bob are"], padding=True, return_tensors="pt")
+input_len = inputs["input_ids"].shape[-1]
+
+watermarking_config = WatermarkingConfig(bias=2.5, seeding_scheme="selfhash")
+out = model.generate(**inputs, watermarking_config=watermarking_config, do_sample=False, max_length=20)
+</code></pre>
+<p>Create an instance of [<code>WatermarkDetector</code>] and pass the model output to it to detect whether the text is machine-generated. The [<code>WatermarkDetector</code>] must have the same [<code>WatermarkingConfig</code>] used during generation.</p>
+<pre><code class="language-py">detector = WatermarkDetector(model_config=model.config, device="cpu", watermarking_config=watermarking_config)
+detection_out = detector(out, return_dict=True)
+detection_out.prediction
+array([True, True])
+</code></pre>
+<h2 id="ref-19-generation-strategies">Generation strategies</h2>
+<p><a href="https://github.com/huggingface/transformers/blob/main/docs/source/en/generation_strategies.md">Source · huggingface/transformers</a></p>
+<p>A decoding strategy informs how a model should select the next generated token. There are many types of decoding strategies, and choosing the appropriate one has a significant impact on the quality of the generated text.</p>
+<p>This guide will help you understand the different decoding strategies available in Transformers and how and when to use them.</p>
+<h3 id="ref-20-basic-decoding-methods">Basic decoding methods</h3>
+<p>These are well established decoding methods, and should be your starting point for text generation tasks.</p>
+<h3 id="ref-21-greedy-search">Greedy search</h3>
+<p>Greedy search is the default decoding strategy. It selects the next most likely token at each step. Unless specified in [<code>GenerationConfig</code>], this strategy generates a maximum of 20 new tokens.</p>
+<p>Greedy search works well for tasks with relatively short outputs where creativity is not a priority. However, it breaks down when generating longer sequences because it begins to repeat itself.</p>
+<pre><code class="language-py">import torch
+from transformers import AutoModelForCausalLM, AutoTokenizer
+from accelerate import Accelerator
+
+device = Accelerator().device
+
+tokenizer = AutoTokenizer.from_pretrained("meta-llama/Llama-2-7b-hf")
+inputs = tokenizer("Hugging Face is an open-source company", return_tensors="pt").to(device)
+
+model = AutoModelForCausalLM.from_pretrained("meta-llama/Llama-2-7b-hf", dtype=torch.float16).to(device)
+# explicitly set to default length because Llama2 generation length is 4096
+outputs = model.generate(**inputs, max_new_tokens=20)
+tokenizer.batch_decode(outputs, skip_special_tokens=True)
+'Hugging Face is an open-source company that provides a suite of tools and services for building, deploying, and maintaining natural language processing'
+</code></pre>
+<h3 id="ref-22-sampling">Sampling</h3>
+<p>Sampling, or multinomial sampling, randomly selects a token based on the probability distribution over the entire model's vocabulary (as opposed to the most likely token, as in greedy search). This means every token with a non-zero probability has a chance to be selected. Sampling strategies reduce repetition and can generate more creative and diverse outputs.</p>
+<p>Enable multinomial sampling with <code>do_sample=True</code> and <code>num_beams=1</code>.</p>
+<pre><code class="language-py">import torch
+from transformers import AutoModelForCausalLM, AutoTokenizer
+from accelerate import Accelerator
+
+device = Accelerator().device
+
+tokenizer = AutoTokenizer.from_pretrained("meta-llama/Llama-2-7b-hf")
+inputs = tokenizer("Hugging Face is an open-source company", return_tensors="pt").to(device)
+
+model = AutoModelForCausalLM.from_pretrained("meta-llama/Llama-2-7b-hf", dtype=torch.float16).to(device)
+# explicitly set to 100 because Llama2 generation length is 4096
+outputs = model.generate(**inputs, max_new_tokens=50, do_sample=True, num_beams=1)
+tokenizer.batch_decode(outputs, skip_special_tokens=True)
+'Hugging Face is an open-source company 🤗\nWe are open-source and believe that open-source is the best way to build technology. Our mission is to make AI accessible to everyone, and we believe that open-source is the best way to achieve that.'
+</code></pre>
+<h3 id="ref-23-beam-search">Beam search</h3>
+<p>Beam search keeps track of several generated sequences (beams) at each time step. After a certain number of steps, it selects the sequence with the highest <em>overall</em> probability. Unlike greedy search, this strategy can "look ahead" and pick a sequence with a higher probability overall even if the initial tokens have a lower probability. It is best suited for input-grounded tasks, like describing an image or speech recognition. You can also use <code>do_sample=True</code> with beam search to sample at each step, but beam search will still greedily prune out low probability sequences between steps.</p>
+<p>Check out the beam search visualizer to see how beam search works.</p>
+<p>Enable beam search with the <code>num_beams</code> parameter (should be greater than 1 otherwise it's equivalent to greedy search).</p>
+<pre><code class="language-py">import torch
+from transformers import AutoModelForCausalLM, AutoTokenizer
+from accelerate import Accelerator
+
+device = Accelerator().device
+
+tokenizer = AutoTokenizer.from_pretrained("meta-llama/Llama-2-7b-hf")
+inputs = tokenizer("Hugging Face is an open-source company", return_tensors="pt").to(device)
+
+model = AutoModelForCausalLM.from_pretrained("meta-llama/Llama-2-7b-hf", dtype=torch.float16).to(device)
+# explicitly set to 100 because Llama2 generation length is 4096
+outputs = model.generate(**inputs, max_new_tokens=50, num_beams=2)
+tokenizer.batch_decode(outputs, skip_special_tokens=True)
+"['Hugging Face is an open-source company that develops and maintains the Hugging Face platform, which is a collection of tools and libraries for building and deploying natural language processing (NLP) models. Hugging Face was founded in 2018 by Thomas Wolf']"
+</code></pre>
+<h3 id="ref-24-custom-generation-methods">Custom generation methods</h3>
+<p>We enable custom generation methods through model repositories, assuming a specific model tag and file structure (see subsection below). This feature is an extension of custom modeling code and, like such, requires setting <code>trust_remote_code=True</code>.</p>
+<p>If a model repository holds a custom generation method, the easiest way to try it out is to load the model and generate with it:</p>
+<pre><code class="language-py">from transformers import AutoModelForCausalLM, AutoTokenizer
+
+# `transformers-community/custom_generate_example` holds a copy of `Qwen/Qwen2.5-0.5B-Instruct`, but
+# with custom generation code -&gt; calling `generate` uses the custom generation method!
+tokenizer = AutoTokenizer.from_pretrained("transformers-community/custom_generate_example")
+model = AutoModelForCausalLM.from_pretrained(
+    "transformers-community/custom_generate_example", device_map="auto", trust_remote_code=True
+)
+
+inputs = tokenizer(["The quick brown"], return_tensors="pt").to(model.device)
+# The custom generation method is a minimal greedy decoding implementation. It also prints a custom message at run time.
+gen_out = model.generate(**inputs)
+# you should now see its custom message, "✨ using a custom generation method ✨"
+print(tokenizer.batch_decode(gen_out, skip_special_tokens=True))
+'The quick brown fox jumps over a lazy dog, and the dog is a type of animal. Is'
+</code></pre>
+<p>Model repositories with custom generation methods have a special property: their generation method can be loaded from any model through [<code>GenerationMixin.generate</code>]'s <code>custom_generate</code> argument. This means anyone can create and share their custom generation method to potentially work with any Transformers model, without requiring users to install additional Python packages.</p>
+<pre><code class="language-py">from transformers import AutoModelForCausalLM, AutoTokenizer
+
+tokenizer = AutoTokenizer.from_pretrained("Qwen/Qwen2.5-0.5B-Instruct")
+model = AutoModelForCausalLM.from_pretrained("Qwen/Qwen2.5-0.5B-Instruct", device_map="auto")
+
+inputs = tokenizer(["The quick brown"], return_tensors="pt").to(model.device)
+# `custom_generate` replaces the original `generate` by the custom generation method defined in
+# `transformers-community/custom_generate_example`
+gen_out = model.generate(**inputs, custom_generate="transformers-community/custom_generate_example", trust_remote_code=True)
+print(tokenizer.batch_decode(gen_out, skip_special_tokens=True)[0])
+'The quick brown fox jumps over a lazy dog, and the dog is a type of animal. Is'
+</code></pre>
+<p>You should read the <code>README.md</code> file of the repository containing the custom generation strategy to see what the new arguments and output type differences are, if they exist. Otherwise, you can assume it works like the base [<code>GenerationMixin.generate</code>] method.</p>
+<p>You can find all custom generation methods by searching for their custom tag., <code>custom_generate</code>.</p>
+<p>Consider the Hub repository transformers-community/custom_generate_example as an example. The <code>README.md</code> states that it has an additional input argument, <code>left_padding</code>, which adds a number of padding tokens before the prompt.</p>
+<pre><code class="language-py">gen_out = model.generate(
+    **inputs, custom_generate="transformers-community/custom_generate_example", trust_remote_code=True, left_padding=5
+)
+print(tokenizer.batch_decode(gen_out)[0])
+'&lt;|endoftext|&gt;&lt;|endoftext|&gt;&lt;|endoftext|&gt;&lt;|endoftext|&gt;&lt;|endoftext|&gt;The quick brown fox jumps over the lazy dog.\n\nThe sentence "The quick'
+</code></pre>
+<p>If the custom method has pinned Python requirements that your environment doesn't meet, you'll get an exception about missing requirements. For instance, transformers-community/custom_generate_bad_requirements has an impossible set of requirements defined in its <code>custom_generate/requirements.txt</code> file, and you'll see the error message below if you try to run it.</p>
+<p>Updating your Python requirements accordingly will remove this error message.</p>
+<h3 id="ref-25-creating-a-custom-generation-method">Creating a custom generation method</h3>
+<p>To create a new generation method, you need to create a new Model repository and push a few files into it.</p>
+<p>The model you've designed your generation method with.</p>
+<p><code>custom_generate/generate.py</code>, which contains all the logic for your custom generation method.</p>
+<p><code>custom_generate/requirements.txt</code>, used to optionally add new Python requirements and/or lock specific versions to correctly use your method.</p>
+<p><code>README.md</code>, where you should add the <code>custom_generate</code> tag and document any new arguments or output type differences of your custom method here.</p>
+<p>After you've added all required files, your repository should look like this</p>
+<h3 id="ref-26-adding-the-base-model">Adding the base model</h3>
+<p>If you simply want to copy an existing model, you can do</p>
+<pre><code class="language-py">from transformers import AutoModelForCausalLM, AutoTokenizer
+
+tokenizer = AutoTokenizer.from_pretrained("source/model_repo")
+model = AutoModelForCausalLM.from_pretrained("source/model_repo")
+tokenizer.save_pretrained("your/generation_method", push_to_hub=True)
+model.save_pretrained("your/generation_method", push_to_hub=True)
+</code></pre>
+<h3 id="ref-27-generate-py">generate.py</h3>
+<p>This is the core of your generation method. It <em>must</em> contain a method named <code>generate</code>, and this method <em>must</em> contain a <code>model</code> argument as its first argument. <code>model</code> is the model instance, which means you have access to all attributes and methods in the model, including the ones defined in [<code>GenerationMixin</code>] (like the base <code>generate</code> method).</p>
+<p><code>generate.py</code> must be placed in a folder named <code>custom_generate</code>, and not at the root level of the repository. The file paths for this feature are hardcoded.</p>
+<p>Under the hood, when the base [<code>GenerationMixin.generate</code>] method is called with a <code>custom_generate</code> argument, it first checks its Python requirements (if any), then locates the custom <code>generate</code> method in <code>generate.py</code>, and finally calls the custom <code>generate</code>. All received arguments and <code>model</code> are forwarded to your custom <code>generate</code> method, with the exception of the arguments used to trigger the custom generation (<code>trust_remote_code</code> and <code>custom_generate</code>).</p>
+<p>Follow the recommended practices below to ensure your custom generation method works as expected.</p>
+<p>Feel free to reuse the logic for validation and input preparation in the original [<code>GenerationMixin.generate</code>].</p>
+<p>Pin the <code>transformers</code> version in the requirements if you use any private method/attribute in <code>model</code>.</p>
+<p>Consider adding model validation, input validation, or even a separate test file to help users sanity-check your code in their environment.</p>
+<p>Only relative imports from the same-level <code>custom_generate</code> folder are supported. Parent/sibling folder imports are not valid. The <code>custom_generate</code> argument also works locally with any directory that contains a <code>custom_generate</code> structure, which is the recommended workflow for developing your custom generation method.</p>
+<p>Loading a local directory still executes its <code>custom_generate/generate.py</code>, so it requires <code>trust_remote_code=True</code> just like a Hub repository. Only pass <code>trust_remote_code=True</code> for code you've written or reviewed.</p>
+<h3 id="ref-28-requirements-txt">requirements.txt</h3>
+<p>You can optionally specify additional Python requirements in a <code>requirements.txt</code> file inside the <code>custom_generate</code> folder. These are checked at runtime and an exception will be thrown if they're missing, nudging users to update their environment accordingly.</p>
+<h3 id="ref-29-readme-md">README.md</h3>
+<p>The root level <code>README.md</code> in the model repository usually describes the model therein. However, since the focus of the repository is the custom generation method, we highly recommend to shift its focus towards describing the custom generation method. In addition to a description of the method, we recommend documenting any input and/or output differences to the original [<code>GenerationMixin.generate</code>]. This way, users can focus on what's new, and rely on Transformers docs for generic implementation details.</p>
+<p>Document input and output differences in [<code>GenerationMixin.generate</code>].</p>
+<p>Add self-contained examples to enable quick experimentation.</p>
+<p>Describe soft-requirements such as if the method only works well with a certain family of models.</p>
+<p>If you're adding a new decoding loop, you might want to preserve the input preparation present in <code>generate</code> (batch expansion, attention masks, logits processors, stopping criteria, etc.). You can also pass a callable to <code>custom_generate</code> to reuse [<code>GenerationMixin.generate</code>]'s full preparation pipeline while overriding only the decoding loop.</p>
+<p>If you publish a <code>custom_generate</code> repository, your <code>generate</code> implementation can itself define a callable and pass it to <code>model.generate()</code>. This lets you customize the decoding loop while still benefiting from Transformers' built-in input preparation logic.</p>
+<h3 id="ref-30-finding-custom-generation-methods">Finding custom generation methods</h3>
+<p>Custom generation methods - Tutorials -- a collection of reference implementations for methods that previously were part of <code>transformers</code>, as well as tutorials for <code>custom_generate</code>.</p>
+<h2 id="ref-31-installation">Installation</h2>
+<p><a href="https://github.com/huggingface/transformers/blob/main/docs/source/en/installation.md">Source · huggingface/transformers</a></p>
+<p>Transformers works with PyTorch. It has been tested on Python 3.11+ and PyTorch 2.6+.</p>
+<h3 id="ref-32-virtual-environment">Virtual environment</h3>
+<p>uv is an extremely fast Rust-based Python package and project manager and requires a virtual environment by default to manage different projects and avoids compatibility issues between dependencies.</p>
+<p>It can be used as a drop-in replacement for pip, but if you prefer to use pip, remove <code>uv</code> from the commands below.</p>
+<p>Refer to the uv installation docs to install uv.</p>
+<h3 id="ref-33-python">Python</h3>
+<p>Install Transformers with the following command.</p>
+<p>uv is a fast Rust-based Python package and project manager.</p>
+<p>To install Transformers with PyTorch for NVIDIA GPU (CUDA), install the appropriate CUDA drivers for PyTorch.</p>
+<p>Run the command below to check if your system detects an NVIDIA GPU.</p>
+<pre><code class="language-bash">nvidia-smi
+</code></pre>
+<p>To install Transformers with PyTorch on NVIDIA Spark devices (such as an RTX Spark laptop) running ARM64, install PyTorch from the NVIDIA PyPI index. These devices require NVIDIA's ARM64 builds of PyTorch, which are not available on the default PyPI index or the standard PyTorch wheel index.</p>
+<p>Install PyTorch from the NVIDIA PyPI index, then install Transformers.</p>
+<pre><code class="language-bash">uv pip install torch --index-url https://pypi.nvidia.com
+uv pip install transformers
+</code></pre>
+<p>To install a CPU-only version of Transformers, run the following command.</p>
+<pre><code class="language-bash">uv pip install torch --index-url https://download.pytorch.org/whl/cpu
+uv pip install transformers
+</code></pre>
+<p>To install Transformers with PyTorch for Intel GPU (XPU), install the appropriate Intel GPU (XPU) drivers for PyTorch and add the Intel GPU (XPU) PyTorch index URL.</p>
+<p>After installing the drivers, run the command below to check if your system detects an Intel GPU.</p>
+<pre><code class="language-bash">xpu-smi
+</code></pre>
+<p>Test whether the install was successful with the following command. It should return a label and score for the provided text.</p>
+<pre><code class="language-bash">python -c "from transformers import pipeline; print(pipeline('sentiment-analysis')('hugging face is the best'))"
+[{'label': 'POSITIVE', 'score': 0.9998704791069031}]
+</code></pre>
+<h3 id="ref-34-source-install">Source install</h3>
+<p>Installing from source installs the <em>latest</em> version rather than the <em>stable</em> version of the library. It ensures you have the most up-to-date changes in Transformers and it's useful for experimenting with the latest features or fixing a bug that hasn't been officially released in the stable version yet.</p>
+<p>The downside is that the latest version may not always be stable. If you encounter any problems, please open a GitHub Issue so we can fix it as soon as possible.</p>
+<p>Install from source with the following command.</p>
+<pre><code class="language-bash">uv pip install git+https://github.com/huggingface/transformers
+</code></pre>
+<p>Check if the install was successful with the command below. It should return a label and score for the provided text.</p>
+<h3 id="ref-35-editable-install">Editable install</h3>
+<p>An editable install is useful if you're developing locally with Transformers. It links your local copy of Transformers to the Transformers repository instead of copying the files. The files are added to Python's import path.</p>
+<pre><code class="language-bash">git clone https://github.com/huggingface/transformers.git
+cd transformers
+uv pip install -e .
+</code></pre>
+<p>You must keep the local Transformers folder to keep using it.</p>
+<p>Update your local version of Transformers with the latest changes in the main repository with the following command.</p>
+<pre><code class="language-bash">cd ~/transformers/
+git pull
+</code></pre>
+<h3 id="ref-36-conda">conda</h3>
+<p>conda is a language-agnostic package manager. Install Transformers from the conda-forge channel in your newly created virtual environment.</p>
+<h3 id="ref-37-set-up">Set up</h3>
+<p>After installation, you can configure the Transformers cache location or set up the library for offline usage.</p>
+<h3 id="ref-38-cache-directory">Cache directory</h3>
+<p>When you load a pretrained model with [<code>PreTrainedModel.from_pretrained</code>], the model is downloaded from the Hub and locally cached.</p>
+<p>If you pass a commit hash, Transformers uses the local cache for that commit's files and does not re-check the Hub for each one (including files that are known to be missing). This is the default behavior when no revision is specified.</p>
+<p>If you pass a branch or tag, Transformers contacts the Hub once at the start of the load to pick the commit, then uses the cache the same way for that commit's files.</p>
+<p>Cache a model in a different directory by changing the path in the following shell environment variables (listed by priority).</p>
+<p>XDG_CACHE_HOME + <code>/huggingface</code> (only if <code>HF_HOME</code> is not set)</p>
+<h3 id="ref-39-offline-mode">Offline mode</h3>
+<p>To use Transformers in an offline or firewalled environment requires the downloaded and cached files ahead of time. Download a model repository from the Hub with the [<code>huggingface_hub.snapshot_download</code>] method.</p>
+<p>Refer to the Download files from the Hub guide for more options for downloading files from the Hub. You can download files from specific revisions, download from the CLI, and even filter which files to download from a repository.</p>
+<p>Set the environment variable <code>HF_HUB_OFFLINE=1</code> to prevent HTTP calls to the Hub when loading a model.</p>
+<p>Another option for only loading cached files is to set <code>local_files_only=True</code> in [<code>PreTrainedModel.from_pretrained</code>].</p>
+<p>Offline mode (or <code>local_files_only=True</code>) can still turn a branch or tag into a commit if an earlier online load saved that mapping in the cache. If the mapping was never saved, Transformers keeps the branch or tag you asked for and continues with the regular offline load. You get the same cache hits or missing-file errors as a normal offline load.</p>
+<h2 id="ref-40-kv-cache">Kv cache</h2>
+<p><a href="https://github.com/huggingface/transformers/blob/main/docs/source/en/kv_cache.md">Source · huggingface/transformers</a></p>
+<h3 id="ref-41-cache-strategies">Cache strategies</h3>
+<p>The key-value (KV) vectors are used to calculate attention scores. For autoregressive models, KV scores are calculated <em>every</em> time because the model predicts one token at a time. Each prediction depends on the previous tokens, which means the model performs the same computations each time.</p>
+<p>A KV <em>cache</em> stores these calculations so they can be reused without recomputing them. Efficient caching is crucial for optimizing model performance because it reduces computation time and improves response rates. Refer to the Caching doc for a more detailed explanation about how a cache works.</p>
+<p>Transformers offers several [<code>Cache</code>] classes that implement different caching mechanisms. Some of these [<code>Cache</code>] classes are optimized to save memory while others are designed to maximize generation speed. Refer to the table below to compare cache types and use it to help you select the best cache for your use case.</p>
+<p>This guide introduces you to the different [<code>Cache</code>] classes and shows you how to use them for generation.</p>
+<h3 id="ref-42-default-cache">Default cache</h3>
+<p>The [<code>DynamicCache</code>] is the default cache class for all models. It allows the cache size to grow dynamically in order to store an increasing number of keys and values as generation progresses.</p>
+<p>Note that for models using sliding window attention (Mistral, Gemma2,...) or chunked attention (Llama4), the cache will stop growing when the layers using these types of attention have reached their maximum size (the sliding window or chunk size).</p>
+<p>Disable the cache by configuring <code>use_cache=False</code> in [<code>GenerationMixin.generate</code>].</p>
+<pre><code class="language-py">import torch
+from transformers import AutoTokenizer, AutoModelForCausalLM
+
+tokenizer = AutoTokenizer.from_pretrained("meta-llama/Llama-2-7b-chat-hf")
+model = AutoModelForCausalLM.from_pretrained("meta-llama/Llama-2-7b-chat-hf", dtype=torch.float16, device_map="auto")
+inputs = tokenizer("I like rock music because", return_tensors="pt").to(model.device)
+
+model.generate(**inputs, do_sample=False, max_new_tokens=20, use_cache=False)
+</code></pre>
+<p>Cache classes can also be initialized first before calling and passing it to the models [<code>generation.GenerateDecoderOnlyOutput#cache</code>] parameter. This can be useful for more fine-grained control, or more advanced usage such as context caching.</p>
+<p>In most cases, it's easier to define the cache strategy in the [<code>GenerationConfig#cache_implementation</code>] parameter.</p>
+<pre><code class="language-py">import torch
+from transformers import AutoTokenizer, AutoModelForCausalLM, DynamicCache
+
+tokenizer = AutoTokenizer.from_pretrained("meta-llama/Llama-2-7b-chat-hf")
+model = AutoModelForCausalLM.from_pretrained("meta-llama/Llama-2-7b-chat-hf", dtype=torch.float16, device_map="auto")
+inputs = tokenizer("I like rock music because", return_tensors="pt").to(model.device)
+
+cache = DynamicCache(config=model.config)
+out = model.generate(**inputs, do_sample=False, max_new_tokens=20, cache=cache)
+</code></pre>
+<h3 id="ref-43-fixed-size-cache">Fixed-size cache</h3>
+<p>The default [<code>DynamicCache</code>] prevents you from taking advantage of most just-in-time (JIT) optimizations because the cache size isn't fixed. JIT optimizations enable you to minimize latency at the expense of memory usage. All of the following cache types are compatible with JIT optimizations like torch.compile to accelerate generation.</p>
+<p>A fixed-size cache ([<code>StaticCache</code>]) pre-allocates a specific maximum cache size for the kv pairs. You can generate up to the maximum cache size without needing to modify it. However, having a fixed (usually large) size for the key/value states means that while generating, a lot of tokens will actually be masked as they should not take part in the attention. So this trick allows to easily <code>compile</code> the decoding stage, but it incurs a waste of tokens in the attention computation. As all things, it's then a trade-off which should be very good if you generate with several sequence of more or less the same lengths, but may be sub-optimal if you have for example 1 very large sequence, and then only short sequences (as the fix cache size would be large, a lot would be wasted for the short sequences). Make sure you understand the impact if you use it!</p>
+<p>As for [<code>DynamicCache</code>], note that for models using sliding window attention (Mistral, Gemma2,...) or chunked attention (Llama4), the cache will never be larger than the sliding window/chunk size on layers using these types of attention, even if the maximum length specified is larger.</p>
+<p>You can enable [<code>StaticCache</code>] by configuring <code>cache_implementation="static"</code> in [<code>GenerationMixin.generate</code>]. This will also turn on automatic <code>compilation</code> of the decoding stage for greedy, sample and assisted decoding strategies.</p>
+<p>For assisted decoding, the support of static caches is limited to only a few classes of layer types, because the rejected draft tokens must be rolled back in place, which only works as long as no state was evicted from the cache. For example, a sliding window layer is only usable while the number of processed tokens is smaller than the window, otherwise older tokens start to get evicted from the cache, and since its size must be static, we cannot momentarily keep the additional states in memory the same way we do for a [<code>DynamicCache</code>] with a sliding window layer.</p>
+<pre><code class="language-py">import torch
+from transformers import AutoTokenizer, AutoModelForCausalLM
+
+tokenizer = AutoTokenizer.from_pretrained("meta-llama/Llama-2-7b-chat-hf")
+model = AutoModelForCausalLM.from_pretrained("meta-llama/Llama-2-7b-chat-hf", dtype=torch.float16, device_map="auto")
+inputs = tokenizer("Hello, my name is", return_tensors="pt").to(model.device)
+
+out = model.generate(**inputs, do_sample=False, max_new_tokens=20, cache_implementation="static")
+tokenizer.batch_decode(out, skip_special_tokens=True)[0]
+"Hello, my name is [Your Name], and I am a [Your Profession] with [Number of Years] of"
+</code></pre>
+<h3 id="ref-44-keep-generation-tensors-on-cpu">Keep generation tensors on CPU</h3>
+<p>Compiler backends like Neuron and TPU trace your model into a fixed computation graph. The generation loop maintains tensors (output sequence, <code>attention_mask</code>, <code>position_ids</code>) that grow by one token each step. The compiler retraces the graph whenever these tensors change shape on the accelerator, which slows generation.</p>
+<p>[<code>GenerationMixin.generate</code>] moves only the tensors that <code>forward</code> consumes onto the model device, right before each <code>forward</code> call. The output is moved back to match the device of the input. Pass your inputs on CPU to keep the loop's growing tensor bookkeeping off the accelerator. The compiled graph stays stable, and because the output follows the input device, the generated output stays on CPU.</p>
+<pre><code class="language-py">import torch
+from transformers import AutoTokenizer, AutoModelForCausalLM
+
+tokenizer = AutoTokenizer.from_pretrained("Qwen/Qwen3-0.6B")
+model = AutoModelForCausalLM.from_pretrained("Qwen/Qwen3-0.6B", device_map="auto")
+
+# leave the inputs on CPU instead of calling .to(model.device).
+inputs = tokenizer("The French Bread Law states", return_tensors="pt")
+
+# generate runs forward on the model device but returns the output on the input_ids device.
+output = model.generate(**inputs, do_sample=False, max_new_tokens=20)
+print(output.device)
+cpu
+</code></pre>
+<h3 id="ref-45-cache-offloading">Cache offloading</h3>
+<p>The KV cache can occupy a significant portion of memory and become a bottleneck for long-context generation. Memory efficient caches focus on trading off speed for reduced memory usage. This is especially important for large language models (LLMs) and if your hardware is memory constrained.</p>
+<p>Offloading the cache saves GPU memory by moving the KV cache for model layers except one to the CPU. Only the current layer cache is maintained on the GPU during a models <code>forward</code> iteration over the layers. It will asynchronously prefetch the next layer's cache, and send back the current layer's cache back to the CPU after attention computation.</p>
+<p>You may want to consider offloading if you have a small GPU and you're getting out-of-memory (OOM) errors.</p>
+<p>You may notice a small degradation in generation throughput compared to a full on-device cache, depending on your model and generation choices (context size, number of generated tokens, number of beams, etc.). This is because moving the key/value states back and forth requires some work.</p>
+<p>Note that the 2 [<code>Cache</code>] classes mentioned above have an additional option when instantiating them directly, <code>offload_only_non_sliding</code>. This additional argument decides if the layers using sliding window/chunk attention (if any), will be offloaded as well. Since these layers are usually short anyway, it may be better to avoid offloading them, as offloading may incur a speed penalty. By default, this option is <code>False</code> for [<code>DynamicCache</code>], and <code>True</code> for [<code>StaticCache</code>].</p>
+<pre><code class="language-py">import torch
+from transformers import AutoTokenizer, AutoModelForCausalLM
+
+ckpt = "microsoft/Phi-3-mini-4k-instruct"
+tokenizer = AutoTokenizer.from_pretrained(ckpt)
+model = AutoModelForCausalLM.from_pretrained(ckpt, dtype=torch.float16, device_map="auto")
+inputs = tokenizer("Fun fact: The shortest", return_tensors="pt").to(model.device)
+
+out = model.generate(**inputs, do_sample=False, max_new_tokens=23, cache_implementation="offloaded")
+print(tokenizer.batch_decode(out, skip_special_tokens=True)[0])
+Fun fact: The shortest war in history was between Britain and Zanzibar on August 27, 1896.
+</code></pre>
+<h3 id="ref-46-quantized-cache">Quantized cache</h3>
+<p><code>quanto</code> supports int2 and int4 datatypes. This is the default quantization backend.</p>
+<p><code>fp8</code> stores the KV values in 8-bit floating point (<code>float8_e4m3fn</code>). It requires no extra dependency, and quantizes per-tensor rather than per-group, so it rejects <code>nbits</code>, <code>axis_key</code>, <code>axis_value</code>, <code>q_group_size</code> and <code>residual_length</code>.</p>
+<p>Quantizing the cache can harm latency if the context length is short and there is enough GPU memory available for generation without enabling cache quantization. Try to find a balance between memory efficiency and latency.</p>
+<p>Enable [<code>QuantizedCache</code>] by configuring <code>cache_implementation="quantized"</code> in [<code>GenerationConfig</code>]. The quantization backend, along with any additional quantization parameters, are specified in the <code>cache_config</code> dict passed to [<code>GenerationMixin.generate</code>]. You should use the default values for these additional parameters unless you're running out-of-memory. In that case, consider decreasing the residual length.</p>
+<p>For the <code>hqq</code> backend, we recommend setting the <code>axis_key</code> and <code>axis_value</code> parameters to <code>1</code>.</p>
+<pre><code class="language-py">import torch
+from transformers import AutoTokenizer, AutoModelForCausalLM
+
+tokenizer = AutoTokenizer.from_pretrained("meta-llama/Llama-2-7b-chat-hf")
+model = AutoModelForCausalLM.from_pretrained("meta-llama/Llama-2-7b-chat-hf", dtype=torch.float16, device_map="auto")
+inputs = tokenizer("I like rock music because", return_tensors="pt").to(model.device)
+
+out = model.generate(
+    **inputs,
+    do_sample=False,
+    max_new_tokens=20,
+    cache_implementation="quantized",
+    cache_config={
+        "nbits": 4,
+        "backend": "hqq",
+        "axis_key": 1,
+        "axis_value": 1
+    }
+)
+print(tokenizer.batch_decode(out, skip_special_tokens=True)[0])
+I like rock music because it's loud and energetic. It's a great way to express myself and rel
+</code></pre>
+<p>For the <code>quanto</code> backend, we recommend setting the <code>axis_key</code> and <code>axis_value</code> parameters to <code>0</code>.</p>
+<pre><code class="language-py">import torch
+from transformers import AutoTokenizer, AutoModelForCausalLM
+
+tokenizer = AutoTokenizer.from_pretrained("meta-llama/Llama-2-7b-chat-hf")
+model = AutoModelForCausalLM.from_pretrained("meta-llama/Llama-2-7b-chat-hf", dtype=torch.float16, device_map="auto")
+inputs = tokenizer("I like rock music because", return_tensors="pt").to(model.device)
+
+out = model.generate(
+    **inputs,
+    do_sample=False,
+    max_new_tokens=20,
+    cache_implementation="quantized",
+    cache_config={
+        "nbits": 4,
+        "backend": "quanto",
+        "axis_key": 0,
+        "axis_value": 0
+    }
+)
+print(tokenizer.batch_decode(out, skip_special_tokens=True)[0])
+I like rock music because it's loud and energetic. It's a great way to express myself and rel
+</code></pre>
+<p>The <code>fp8</code> backend does not take any additional parameter, and raises if it is given one of the group-wise ones.</p>
+<pre><code class="language-py">import torch
+from transformers import AutoTokenizer, AutoModelForCausalLM
+
+tokenizer = AutoTokenizer.from_pretrained("Qwen/Qwen3-4B-Instruct-2507")
+model = AutoModelForCausalLM.from_pretrained("Qwen/Qwen3-4B-Instruct-2507", dtype=torch.float16, device_map="auto")
+inputs = tokenizer("I like rock music because", return_tensors="pt").to(model.device)
+
+out = model.generate(**inputs, do_sample=False, max_new_tokens=20, cache_implementation="quantized", cache_config={"backend": "fp8"})
+print(tokenizer.batch_decode(out, skip_special_tokens=True)[0])
+I like rock music because it is powerful and emotional. I also like classical music because it is elegant and sophisticated. I enjoy
+</code></pre>
+<h3 id="ref-47-model-specific-caches">Model-specific caches</h3>
+<p>Models with linear-attention or state-space layers, such as Mamba, Jamba, and Qwen3-Next, don't store kv pairs in those layers. They store a convolution state and a recurrent state instead. [<code>DynamicCache</code>] and [<code>StaticCache</code>] create the matching layer type for each layer from the model config, so these models work with the cache classes above.</p>
+<h2 id="ref-48-model-memory-anatomy">Model memory anatomy</h2>
+<p><a href="https://github.com/huggingface/transformers/blob/main/docs/source/en/model_memory_anatomy.md">Source · huggingface/transformers</a></p>
+<h3 id="ref-49-gpu-memory-usage">GPU memory usage</h3>
+<p>Training a 4B parameter model in mixed precision on a batch size of 16 requires roughly 85GB of GPU memory. Understanding what occupies GPU memory and the compute operations that occur during training help identify where you can reduce your memory usage.</p>
+<p>GPU memory holds two categories of things: stored tensors and the ops that process them.</p>
+<h3 id="ref-50-tensors">Tensors</h3>
+<p>Training requires and produces many tensor types that need to be stored.</p>
+<p>Model weights are stored on the GPU. In mixed precision training, two copies of the weights are required - one in fp16 for the forward/backward pass and one in fp32 as the "main copy" for stable weight updates. This equates to 6 bytes per parameter.</p>
+<p>Optimizer states such as Adam store two extra tensors per parameter, the momentum and variance, which are both in fp32. That's an additional 8 bytes per parameter.</p>
+<p>You could use a different optimizer like a quantized version of Adam from bitsandbytes to compress it to 2 bytes per parameter.</p>
+<p>Gradient tensors are computed for each parameter in the backward pass. This is kept in fp32 so that's 4 bytes per parameter.</p>
+<p>Forward activations are computed in the forward pass and cached for the backward pass to compute the gradients. These activations vary in size with batch size, sequence length, model depth, and hidden size. This is why batch size or sequence length can exhaust GPU memory even if the model itself fits.</p>
+<p>Temporary tensors are created by ops like softmax and matrix multiplications and released after each op. If the peak of a single op is very intensive, it can create a temporary spike that causes you to run out of memory.</p>
+<p>Some features add their own overhead. For example, beam search maintains multiple outputs, and embedding tables for large vocabularies can be very large.</p>
+<h3 id="ref-51-ops">Ops</h3>
+<p>There are three main types of training ops.</p>
+<p>Matrix multiplications (matmuls) are the main op type, covering linear layers, QKV projections, attention output projections, and FFN layers. The main memory hogs are the attention score matrices which grow with the square of the sequence length. This is why long sequences are so expensive and different attention backends exist to avoid materializing the full matrix in memory.</p>
+<p>Reduction ops, like softmax and layer norm, read a full tensor, compute a statistic across a dimension, and then read the tensor again to apply it. This requires accessing memory multiple times per operation.</p>
+<p>Element-wise ops, like activations and dropout, apply a function to each element independently and their memory usage is proportional to tensor size.</p>
+<h2 id="ref-52-peft">Peft</h2>
+<p><a href="https://github.com/huggingface/transformers/blob/main/docs/source/en/peft.md">Source · huggingface/transformers</a></p>
+<h3 id="ref-53-parameter-efficient-fine-tuning">Parameter-efficient fine-tuning</h3>
+<p>Parameter-efficient fine-tuning (PEFT) methods only fine-tune a small number of extra model parameters (adapters) on top of a pretrained model. Because only adapter parameters are updated, the optimizer tracks far fewer gradients and states, reducing memory usage significantly. Adapters are lightweight, making them convenient to share, store, and load.</p>
+<p>Transformers integrates directly with the PEFT library through [<code>integrations.PeftAdapterMixin</code>], added to all [<code>PreTrainedModel</code>] classes. You can load, add, train, switch, and delete adapters without wrapping your model in a separate [<code>peft.PeftModel</code>]. All non-prompt-learning PEFT methods are supported (LoRA, IA3, AdaLoRA). Prompt-based methods like prompt tuning and prefix tuning require using the PEFT library directly.</p>
+<p>Install PEFT to get started. The integration requires <code>peft &amp;gt;= 0.20.0</code>.</p>
+<pre><code class="language-shell">pip install -U peft
+</code></pre>
+<h3 id="ref-54-add-an-adapter">Add an adapter</h3>
+<p>Create a PEFT config, like [<code>peft.LoraConfig</code>] for example, and attach it to a model with [<code>integrations.PeftAdapterMixin.add_adapter</code>].</p>
+<pre><code class="language-py">from peft import LoraConfig, TaskType
+from transformers import AutoModelForCausalLM
+
+model = AutoModelForCausalLM.from_pretrained("google/gemma-2-2b")
+
+lora_config = LoraConfig(
+    task_type=TaskType.CAUSAL_LM,
+    inference_mode=False,
+    r=8,
+    lora_alpha=32,
+    lora_dropout=0.1,
+)
+
+model.add_adapter(lora_config, adapter_name="my_adapter")
+</code></pre>
+<h3 id="ref-55-fully-fine-tuning-specific-layers">Fully fine-tuning specific layers</h3>
+<p>To train additional modules alongside an adapter (for example, the language model head), specify them in <code>modules_to_save</code>. <code>modules_to_save</code> specifies layers that are fully fine-tuned alongside the adapter, so <em>all</em> of their parameters are updated. This is useful when certain layers need updates, for example the language model head (<code>lm_head</code>), when adapting a causal LM for sequence classification.</p>
+<h3 id="ref-56-choosing-which-layers-to-adapt">Choosing which layers to adapt</h3>
+<p>For common architectures (Llama, Gemma, Qwen, etc.), PEFT has predefined default targets (like <code>q_proj</code> and <code>v_proj</code>), so you don't need to specify <code>target_modules</code>. If you want to target different layers, or the model doesn't have predefined targets, pass <code>target_modules</code> explicitly as a list of module names or a regex pattern.</p>
+<h3 id="ref-57-training">Training</h3>
+<p>Pass the model with an attached adapter to [<code>Trainer</code>] and call [<code>Trainer.train</code>]. [<code>Trainer</code>] only updates the adapter parameters (those with <code>requires_grad=True</code>) because the base model is frozen.</p>
+<pre><code class="language-py">from transformers import Trainer, TrainingArguments
+
+training_args = TrainingArguments(
+    output_dir="./output",
+    num_train_epochs=3,
+    per_device_train_batch_size=4,
+)
+
+trainer = Trainer(
+    model=model,
+    args=training_args,
+    train_dataset=dataset,
+)
+
+trainer.train()
+</code></pre>
+<p>During training, [<code>Trainer</code>] checkpoints contain only the adapter weights (<code>adapter_model.safetensors</code>) and configuration (<code>adapter_config.json</code>), keeping checkpoints small. The base model isn't included.</p>
+<p>After training, save the final adapter with [<code>PreTrainedModel.save_pretrained</code>].</p>
+<pre><code class="language-py">model.save_pretrained("./my_adapter")
+</code></pre>
+<h3 id="ref-58-resuming-from-a-checkpoint">Resuming from a checkpoint</h3>
+<p>[<code>Trainer</code>] automatically detects adapter checkpoints when resuming. [<code>Trainer</code>] scans the checkpoint directory for subdirectories containing adapter weights and reloads each adapter with the correct trainable state.</p>
+<pre><code class="language-py">trainer.train(resume_from_checkpoint="./output/checkpoint-1000")
+</code></pre>
+<h3 id="ref-59-distributed-training">Distributed training</h3>
+<p>PEFT adapters work with distributed training out of the box.</p>
+<p>For ZeRO-3, [<code>Trainer</code>] passes <code>exclude_frozen_parameters=True</code> when saving checkpoints with a PEFT model. Frozen base model weights are skipped. Only the trainable adapter parameters are saved, reducing checkpoint size and save time.</p>
+<p>For FSDP, [<code>Trainer</code>] updates the FSDP auto-wrap policy to correctly handle LoRA layers. For QLoRA (quantized base model + LoRA), [<code>Trainer</code>] also adjusts the mixed precision policy to match the quantization storage dtype.</p>
+<p>You can load PEFT adapters onto a tensor parallel base model and let PEFT handle sharding the adapter weights. Loading an adapter requires <code>peft &amp;gt;= 0.21.1</code>. See Tensor parallelism for training with TP.</p>
+<h3 id="ref-60-loading-an-adapter">Loading an adapter</h3>
+<p>To load an adapter, the Hub repository or local directory must contain an <code>adapter_config.json</code> file and the adapter weights.</p>
+<p>[<code>PreTrainedModel.from_pretrained</code>] automatically detects adapters. When it finds an <code>adapter_config.json</code>, it reads the <code>base_model_name_or_path</code> field to load the correct base model, then loads the adapter on top.</p>
+<pre><code class="language-py">from transformers import AutoModelForCausalLM
+
+# Automatically loads the base model and attaches the adapter
+model = AutoModelForCausalLM.from_pretrained("klcsp/gemma7b-lora-alpaca-11-v1")
+</code></pre>
+<p>To load an adapter onto an existing model, use [<code>integrations.PeftAdapterMixin.load_adapter</code>].</p>
+<pre><code class="language-py">from transformers import AutoModelForCausalLM
+
+model = AutoModelForCausalLM.from_pretrained("google/gemma-7b")
+model.load_adapter("klcsp/gemma7b-lora-alpaca-11-v1")
+</code></pre>
+<p>For large models, load a quantized version in 8-bit or 4-bit precision with bitsandbytes to save memory. Add <code>device_map="auto"</code> to distribute the model across available hardware.</p>
+<pre><code class="language-py">from transformers import AutoModelForCausalLM, BitsAndBytesConfig
+
+model = AutoModelForCausalLM.from_pretrained(
+    "klcsp/gemma7b-lora-alpaca-11-v1",
+    quantization_config=BitsAndBytesConfig(load_in_8bit=True),
+    device_map="auto",
+)
+</code></pre>
+<h3 id="ref-61-managing-multiple-adapters">Managing multiple adapters</h3>
+<p>A model can hold multiple adapters at once. Add adapters with unique names, and switch between them as needed.</p>
+<p>Use [<code>integrations.PeftAdapterMixin.set_adapter</code>] to activate a specific adapter. The other adapters are disabled but remain in memory.</p>
+<p>Use [<code>integrations.PeftAdapterMixin.active_adapters</code>] to see which adapters are currently active.</p>
+<p>Remove adapters you no longer need with [<code>integrations.PeftAdapterMixin.delete_adapter</code>] to free memory.</p>
+<h3 id="ref-62-hotswapping-adapters">Hotswapping adapters</h3>
+<p>Loading a new adapter each time you serve a request allocates new memory. If the model is compiled with <code>torch.compile</code>, each new adapter triggers recompilation. Hotswapping replaces adapter weights in-place, avoiding both issues. Only LoRA adapters are supported.</p>
+<p>Pass <code>hotswap=True</code> when loading a LoRA adapter to swap its weights into an existing adapter slot. Set <code>adapter_name</code> to the name of the adapter to replace (<code>"default"</code> is the default adapter name).</p>
+<h3 id="ref-63-torch-compile">torch.compile</h3>
+<p>For compiled models, call [<code>integrations.peft.PeftAdapterMixin.enable_peft_hotswap</code>] <em>before</em> loading the first adapter and before compiling.</p>
+<p>The <code>target_rank</code> argument sets the maximum rank among all LoRA adapters you'll load. If you have adapters with rank 8 and rank 16, pass <code>target_rank=16</code>. The default is 128.</p>
+<p>After calling <code>enable_peft_hotswap</code>, all subsequent <code>load_adapter</code> calls hotswap by default. Pass <code>hotswap=False</code> explicitly to disable hotswapping.</p>
+<p>Recompilation may still occur if the hotswapped adapter targets more layers than the initial adapter. Load the adapter that targets the most layers first to avoid recompilation.</p>
+<p>Wrap your code in <code>with torch._dynamo.config.patch(error_on_recompile=True)</code> to detect unexpected recompilation. If you detect recompilation despite following the steps above, open an issue with PEFT with a reproducible example.</p>
+<p>The PEFT documentation covers the full range of PEFT methods and options.</p>
+<p>The PEFT hotswapping reference details limitations and edge cases.</p>
+<p>A blog post benchmarks how <code>torch.compile</code> with hotswapping improves runtime.</p>
+<h2 id="ref-64-pipeline-tutorial">Pipeline tutorial</h2>
+<p><a href="https://github.com/huggingface/transformers/blob/main/docs/source/en/pipeline_tutorial.md">Source · huggingface/transformers</a></p>
+<h3 id="ref-65-pipeline">Pipeline</h3>
+<p>The [<code>Pipeline</code>] is a simple but powerful inference API that is readily available for a variety of machine learning tasks with any model from the Hugging Face Hub.</p>
+<p>Tailor the [<code>Pipeline</code>] to your task with task specific parameters such as adding timestamps to an automatic speech recognition (ASR) pipeline for transcribing meeting notes. [<code>Pipeline</code>] supports GPUs, Apple Silicon, and half-precision weights to accelerate inference and save memory.</p>
+<p>Transformers has two pipeline classes, a generic [<code>Pipeline</code>] and many individual task-specific pipelines like [<code>TextGenerationPipeline</code>]. Load these individual pipelines by setting the task identifier in the <code>task</code> parameter in [<code>Pipeline</code>]. You can find the task identifier for each pipeline in their API documentation.</p>
+<p>Each task is configured to use a default pretrained model and preprocessor, but this can be overridden with the <code>model</code> parameter if you want to use a different model.</p>
+<p>For example, to use the [<code>TextGenerationPipeline</code>] with Gemma 2, set <code>task="text-generation"</code> and <code>model="google/gemma-2-2b"</code>.</p>
+<p>When you have more than one input, pass them as a list.</p>
+<p>This guide will introduce you to the [<code>Pipeline</code>], demonstrate its features, and show how to configure its various parameters.</p>
+<h3 id="ref-66-tasks">Tasks</h3>
+<p>Here are some examples of how to use [<code>Pipeline</code>] for different tasks and modalities.</p>
+<pre><code class="language-py">from transformers import pipeline
+
+pipeline = pipeline(task="automatic-speech-recognition", model="openai/whisper-large-v3")
+pipeline("https://huggingface.co/datasets/Narsil/asr_dummy/resolve/main/mlk.flac")
+{'text': ' I have a dream that one day this nation will rise up and live out the true meaning of its creed.'}
+</code></pre>
+<h3 id="ref-67-parameters">Parameters</h3>
+<p>At a minimum, [<code>Pipeline</code>] only requires a task identifier, model, and the appropriate input. But there are many parameters available to configure the pipeline with, from task-specific parameters to optimizing performance.</p>
+<p>This section introduces you to some of the more important parameters.</p>
+<h3 id="ref-68-device">Device</h3>
+<p>To run [<code>Pipeline</code>] on a GPU, set <code>device</code> to the associated CUDA device id. For example, <code>device=0</code> runs on the first GPU.</p>
+<p>You could also let Accelerate, a library for distributed training, automatically choose how to load and store the model weights on the appropriate device. This is especially useful if you have multiple devices. Accelerate loads and stores the model weights on the fastest device first, and then moves the weights to other devices (CPU, hard drive) as needed. Set <code>device_map="auto"</code> to let Accelerate choose the device.</p>
+<p>Make sure have Accelerate is installed. &gt; &gt; <code>py &amp;gt; !pip install -U accelerate &amp;gt; </code></p>
+<p>To run [<code>Pipeline</code>] on Apple silicon, set <code>device="mps"</code>.</p>
+<h3 id="ref-69-batch-inference">Batch inference</h3>
+<p>Another good use case for batch inference is for streaming data in [<code>Pipeline</code>].</p>
+<pre><code class="language-py">from transformers import pipeline
+from accelerate import Accelerator
+from transformers.pipelines.pt_utils import KeyDataset
+import datasets
+
+device = Accelerator().device
+
+# KeyDataset is a utility that returns the item in the dict returned by the dataset
+dataset = load_dataset("stanfordnlp/imdb", name="plain_text", split="unsupervised")
+pipeline = pipeline(task="text-classification", model="distilbert/distilbert-base-uncased-finetuned-sst-2-english", device=device)
+for out in pipeline(KeyDataset(dataset, "text"), batch_size=8, truncation="only_first"):
+    print(out)
+</code></pre>
+<p>Keep the following general rules of thumb in mind for determining whether batch inference can help improve performance.</p>
+<p>The only way to know for sure is to measure performance on your model, data, and hardware.</p>
+<p>Don't batch inference if you're constrained by latency (a live inference product for example).</p>
+<p>Don't batch inference if you're using a CPU.</p>
+<p>Don't batch inference if you don't know the <code>sequence_length</code> of your data. Measure performance, iteratively add to <code>sequence_length</code>, and include out-of-memory (OOM) checks to recover from failures.</p>
+<p>Do batch inference if your <code>sequence_length</code> is regular, and keep pushing it until you reach an OOM error. The larger the GPU, the more helpful batch inference is.</p>
+<p>Do make sure you can handle OOM errors if you decide to do batch inference.</p>
+<h3 id="ref-70-task-specific-parameters">Task-specific parameters</h3>
+<p>The examples below demonstrate some of the task-specific parameters available.</p>
+<p>Pass the <code>return_timestamps="word"</code> parameter to [<code>Pipeline</code>] to return when each word was spoken.</p>
+<p>Pass <code>return_full_text=False</code> to [<code>Pipeline</code>] to only return the generated text instead of the full text (prompt and generated text).</p>
+<h3 id="ref-71-chunk-batching">Chunk batching</h3>
+<p>There are some instances where you need to process data in chunks.</p>
+<p>for some data types, a single input (for example, a really long audio file) may need to be chunked into multiple parts before it can be processed</p>
+<p>for some tasks, like zero-shot classification or question answering, a single input may need multiple forward passes which can cause issues with the <code>batch_size</code> parameter</p>
+<p>The ChunkPipeline class is designed to handle these use cases. Both pipeline classes are used in the same way, but since ChunkPipeline can automatically handle batching, you don't need to worry about the number of forward passes your inputs trigger. Instead, you can optimize <code>batch_size</code> independently of the inputs.</p>
+<h3 id="ref-72-large-datasets">Large datasets</h3>
+<p>For inference with large datasets, you can iterate directly over the dataset itself. This avoids immediately allocating memory for the entire dataset, and you don't need to worry about creating batches yourself. Try Batch inference with the <code>batch_size</code> parameter to see if it improves performance.</p>
+<pre><code class="language-py">from transformers.pipelines.pt_utils import KeyDataset
+from transformers import pipeline
+from accelerate import Accelerator
+from datasets import load_dataset
+
+device = Accelerator().device
+
+dataset = load_dataset("stanfordnlp/imdb", name="plain_text", split="unsupervised")
+pipeline = pipeline(task="text-classification", model="distilbert/distilbert-base-uncased-finetuned-sst-2-english", device=device)
+for out in pipeline(KeyDataset(dataset, "text"), batch_size=8, truncation="only_first"):
+    print(out)
+</code></pre>
+<p>Other ways to run inference on large datasets with [<code>Pipeline</code>] include using an iterator or generator.</p>
+<pre><code class="language-py">def data():
+    for i in range(1000):
+        yield f"My example {i}"
+
+pipeline = pipeline(model="openai-community/gpt2", device=0)
+generated_characters = 0
+for out in pipeline(data()):
+    generated_characters += len(out[0]["generated_text"])
+</code></pre>
+<h3 id="ref-73-large-models">Large models</h3>
+<p>Accelerate enables a couple of optimizations for running large models with [<code>Pipeline</code>]. Make sure Accelerate is installed first.</p>
+<pre><code class="language-py">!pip install -U accelerate
+</code></pre>
+<p>The <code>device_map="auto"</code> setting is useful for automatically distributing the model across the fastest devices (GPUs) first before dispatching to other slower devices if available (CPU, hard drive).</p>
+<p>Inputs are internally converted to torch.float16 and it only works for models with a PyTorch backend.</p>
+<p>Lastly, [<code>Pipeline</code>] also accepts quantized models to reduce memory usage even further. Make sure you have the bitsandbytes library installed first, and then add <code>quantization_config</code> to <code>model_kwargs</code> in the pipeline.</p>
+<h2 id="ref-74-quicktour">Quicktour</h2>
+<p><a href="https://github.com/huggingface/transformers/blob/main/docs/source/en/quicktour.md">Source · huggingface/transformers</a></p>
+<h3 id="ref-75-quickstart">Quickstart</h3>
+<p>Transformers is designed to be fast and easy to use so that everyone can start learning or building with transformer models.</p>
+<p>load a pretrained model</p>
+<p>fine-tune a model with [<code>Trainer</code>]</p>
+<h3 id="ref-76-set-up">Set up</h3>
+<p>To start, we recommend creating a Hugging Face account. An account lets you host and access version controlled models, datasets, and Spaces on the Hugging Face Hub, a collaborative platform for discovery and building.</p>
+<p>Create a User Access Token and log in to your account.</p>
+<p>Then install an up-to-date version of Transformers and some additional libraries from the Hugging Face ecosystem for accessing datasets and vision models, evaluating training, and optimizing training for large models.</p>
+<pre><code class="language-bash"># remove ! if installing from the CLI
+!pip install -U transformers datasets evaluate accelerate timm
+</code></pre>
+<h3 id="ref-77-agent-skills">Agent skills</h3>
+<p>Hugging Face Skills teach your coding agent how to work with Transformers. Instead of writing a training script yourself, ask your agent to fine-tune a vision model and let the skill guide it.</p>
+<pre><code class="language-sh">/plugin marketplace add huggingface/skills
+/plugin install hf-cli@huggingface/skills
+</code></pre>
+<p>Then run <code>/plugins</code> in Codex and install a skill from the <code>huggingface/skills</code> repository.</p>
+<p>Once a skill is installed, include it in your instructions to your coding agent.</p>
+<pre><code class="language-md">Use the HF Trainer skill to fine-tune RT-DETRv2 on [Lekim89/sportsmot](https://huggingface.co/datasets/Lekim89/sportsmot) for basketball player tracking.
+</code></pre>
+<h3 id="ref-78-pretrained-models">Pretrained models</h3>
+<p>Each pretrained model inherits from three base classes.</p>
+<p>We recommend using the AutoClass API to load models and preprocessors because it automatically infers the appropriate architecture for each task and machine learning framework based on the name or path to the pretrained weights and configuration file.</p>
+<p>Use [<code>PreTrainedModel.from_pretrained</code>] to load the weights and configuration file from the Hub into the model and preprocessor class.</p>
+<p>When you load a model, configure the following parameters to ensure the model is optimally loaded.</p>
+<p><code>device_map="auto"</code> automatically allocates the model weights to your fastest device first.</p>
+<p><code>dtype="auto"</code> directly initializes the model weights in the data type they're stored in, which can help avoid loading the weights twice (PyTorch loads weights in <code>torch.float32</code> by default).</p>
+<pre><code class="language-py">from transformers import AutoModelForCausalLM, AutoTokenizer
+
+model = AutoModelForCausalLM.from_pretrained("meta-llama/Llama-2-7b-hf", dtype="auto", device_map="auto")
+tokenizer = AutoTokenizer.from_pretrained("meta-llama/Llama-2-7b-hf")
+</code></pre>
+<p>Tokenize the text and return PyTorch tensors with the tokenizer. Move the tokenized inputs to the same device as the model before running inference so the model can process them.</p>
+<p>The model is now ready for inference or training.</p>
+<p>For inference, pass the tokenized inputs to [<code>GenerationMixin.generate</code>] to generate text. Decode the token ids back into text with [<code>PreTrainedTokenizerBase.batch_decode</code>].</p>
+<p>Skip ahead to the Trainer section to learn how to fine-tune a model.</p>
+<h3 id="ref-79-pipeline">Pipeline</h3>
+<p>The [<code>Pipeline</code>] class is the most convenient way to run inference with a pretrained model. It supports many tasks such as text generation, image segmentation, automatic speech recognition, document question answering, and more.</p>
+<p>Refer to the Pipeline API reference for a complete list of available tasks.</p>
+<p>Create a [<code>Pipeline</code>] object and select a task. By default, [<code>Pipeline</code>] downloads and caches a default pretrained model for a given task. Pass the model name to the <code>model</code> parameter to choose a specific model.</p>
+<p>Use [<code>Accelerator</code>] to automatically detect an available accelerator for inference.</p>
+<pre><code class="language-py">from transformers import pipeline
+from accelerate import Accelerator
+
+device = Accelerator().device
+
+pipe = pipeline("text-generation", model="meta-llama/Llama-2-7b-hf", device=device)
+</code></pre>
+<p>Prompt [<code>Pipeline</code>] with some initial text to generate more text.</p>
+<p>Pass an image - a URL or local path to the image - to [<code>Pipeline</code>].</p>
+<pre><code class="language-py">segments = pipeline("https://huggingface.co/datasets/Narsil/image_dummy/raw/main/parrots.png")
+segments[0]["label"]
+'bird'
+segments[1]["label"]
+'bird'
+</code></pre>
+<p>Pass an audio file to [<code>Pipeline</code>].</p>
+<pre><code class="language-py">pipeline("https://huggingface.co/datasets/Narsil/asr_dummy/resolve/main/1.flac")
+{'text': ' He hoped there would be stew for dinner, turnips and carrots and bruised potatoes and fat mutton pieces to be ladled out in thick, peppered flour-fatten sauce.'}
+</code></pre>
+<h3 id="ref-80-trainer">Trainer</h3>
+<p>Use the [<code>TrainingArguments</code>] class to customize the training process. It provides many options for training, evaluation, and more. Experiment with training hyperparameters and features like batch size, learning rate, mixed precision, torch.compile, and more to meet your training needs. You could also use the default training parameters to quickly produce a baseline.</p>
+<p>Load a model, tokenizer, and dataset for training.</p>
+<pre><code class="language-py">from transformers import AutoModelForSequenceClassification, AutoTokenizer
+from datasets import load_dataset
+
+model = AutoModelForSequenceClassification.from_pretrained("distilbert/distilbert-base-uncased")
+tokenizer = AutoTokenizer.from_pretrained("distilbert/distilbert-base-uncased")
+dataset = load_dataset("cornell-movie-review-data/rotten_tomatoes")
+</code></pre>
+<p>Create a function to tokenize the text and convert it into PyTorch tensors. Apply this function to the whole dataset with the [<code>datasets.Dataset.map</code>] method.</p>
+<p>Load a data collator to create batches of data and pass the tokenizer to it.</p>
+<p>Next, set up [<code>TrainingArguments</code>] with the training features and hyperparameters.</p>
+<p>Finally, pass all these separate components to [<code>Trainer</code>] and call [<code>Trainer.train</code>] to start.</p>
+<p>Share your model and tokenizer to the Hub with [<code>Trainer.push_to_hub</code>].</p>
+<p>Congratulations, you just trained your first model with Transformers!</p>
+<p>Now that you have a better understanding of Transformers and what it offers, it's time to keep exploring and learning what interests you the most.</p>
+<p>Base classes: Learn more about the configuration, model and processor classes. This will help you understand how to create and customize models, preprocess different types of inputs (audio, images, multimodal), and how to share your model.</p>
+<p>Inference: Explore the [<code>Pipeline</code>] further, inference and chatting with LLMs, agents, and how to optimize inference with your machine learning framework and hardware.</p>
+<p>Training: Study the [<code>Trainer</code>] in more detail, as well as distributed training and optimizing training on specific hardware.</p>
+<p>Quantization: Reduce memory and storage requirements with quantization and speed up inference by representing weights with fewer bits.</p>
+<p>Resources: Looking for end-to-end recipes for how to train and inference with a model for a specific task? Check out the task recipes!</p>
+<h2 id="ref-81-tokenizer-summary">Tokenizer summary</h2>
+<p><a href="https://github.com/huggingface/transformers/blob/main/docs/source/en/tokenizer_summary.md">Source · huggingface/transformers</a></p>
+<h3 id="ref-82-tokenization-algorithms">Tokenization algorithms</h3>
+<p>Transformers support three subword tokenization algorithms: Byte pair encoding (BPE), Unigram, and WordPiece. They split text into units between words and characters, keeping the vocabulary compact while still capturing meaningful pieces. Common words stay intact as single tokens, and rare or unknown words decompose into subwords.</p>
+<p>For instance, <code>annoyingly</code> might be split into <code>["annoying", "ly"]</code> or <code>["annoy", "ing", "ly"]</code> depending on the vocabulary. Subword splitting lets the model represent unseen words from known subwords.</p>
+<p>Subword tokenization is especially useful for languages like Turkish, where you can form long, complex words by stringing subwords together.</p>
+<h3 id="ref-83-byte-pair-encoding-bpe">Byte pair encoding (BPE)</h3>
+<p>Byte pair encoding (BPE) is the most popular tokenization algorithm in Transformers, used by models like Llama, Gemma, Qwen2, and more.</p>
+<p>A pre-tokenizer splits text on whitespace or other rules, producing a set of unique words and their frequencies.</p>
+<pre><code class="language-text">("hug", 10), ("pug", 5), ("pun", 12), ("bun", 4), ("hugs", 5)
+</code></pre>
+<p>The BPE algorithm creates a base vocabulary, <code>["b", "g", "h", "n", "p", "s", "u"]</code>, from all the characters.</p>
+<pre><code class="language-text">("h" "u" "g", 10), ("p" "u" "g", 5), ("p" "u" "n", 12), ("b" "u" "n", 4), ("h" "u" "g" "s", 5)
+</code></pre>
+<p>BPE starts with individual characters and iteratively merges the most frequent adjacent pair. <code>"u"</code> and <code>"g"</code> appear together the most in <code>"hug"</code>, <code>"pug"</code>, and <code>"hugs"</code>, so BPE merges them into <code>"ug"</code> and adds it to the vocabulary.</p>
+<pre><code class="language-text">("h" "ug", 10), ("p" "ug", 5), ("p" "u" "n", 12), ("b" "u" "n", 4), ("h" "ug" "s", 5)
+</code></pre>
+<p>The next most common pair is <code>"u"</code> and <code>"n"</code>, which appear in <code>"pun"</code> and <code>"bun"</code>, so they merge into <code>"un"</code>.</p>
+<pre><code class="language-text">("h" "ug", 10), ("p" "ug", 5), ("p" "un", 12), ("b" "un", 4), ("h" "ug" "s", 5)
+</code></pre>
+<p>The vocabulary is now <code>["b", "g", "h", "n", "p", "s", "u", "ug", "un"]</code>. BPE continues learning merge rules until it reaches the target vocabulary size, which equals the base vocabulary size plus the number of merges. GPT uses BPE with a vocabulary size of 40,478 (478 base tokens + 40,000 merges).</p>
+<p>Any character not in the base vocabulary maps to an unknown token like <code>""</code>. In practice, the base vocabulary covers all characters seen during training, so unknown tokens are rare.</p>
+<h3 id="ref-84-byte-level-bpe">Byte-level BPE</h3>
+<p>Including all Unicode characters would make the base vocabulary enormous. Byte-level BPE uses 256 byte values as the base vocabulary instead, ensuring every word can be tokenized without the <code>""</code> token. GPT-2 uses byte-level BPE with a vocabulary size of 50,257 (256 byte tokens + 50,000 merges + special end-of-text token).</p>
+<h3 id="ref-85-unigram">Unigram</h3>
+<p>Unigram is the second most popular tokenization algorithm in Transformers, used by models like T5, BigBird, Pegasus, and more.</p>
+<p>Unigram starts with a large set of candidate subwords, and each candidate gets a probability score based on how often it appears.</p>
+<pre><code class="language-text">("hug", 10), ("pug", 5), ("pun", 12), ("bun", 4), ("hugs", 5)
+["b", "g", "h", "n", "p", "s", "u", "hu", "ug", "un", "pu", "bu", "gs", "hug", "pug", "pun", "bun", "ugs", "hugs"]
+</code></pre>
+<p>Unigram scores how well the current vocabulary tokenizes the training data at each step.</p>
+<p>For every token, Unigram measures how much removing the token would increase the overall loss. For example, removing <code>"pu"</code> barely affects the loss because <code>"pug"</code> and <code>"pun"</code> can still be tokenized as <code>["p", "ug"]</code> and <code>["p", "un"]</code>.</p>
+<p>But removing <code>"ug"</code> would significantly increase the loss because <code>"hug"</code>, <code>"pug"</code>, and <code>"hugs"</code> all rely on it.</p>
+<p>Unigram removes the tokens with the lowest loss increase, usually the bottom 10-20%. Base characters always remain so any word can be tokenized. Tokens like <code>"bu"</code>, <code>"pu"</code>, <code>"gs"</code>, <code>"pug"</code>, and <code>"bun"</code> are removed because they contributed least to the overall likelihood.</p>
+<pre><code class="language-text">["b", "g", "h", "n", "p", "s", "u", "hu", "ug", "un", "hug", "pun", "ugs", "hugs"]
+</code></pre>
+<p>Steps 2-4 repeat until the vocabulary reaches the target size.</p>
+<p>During inference, Unigram can tokenize a word in several ways. <code>"hugs"</code> could become <code>["hug", "s"]</code>, <code>["h", "ug", "s"]</code>, or <code>["h", "u", "g", "s"]</code>. Unigram picks the highest probability tokenization. Unlike BPE, which is deterministic and based on merge rules, Unigram is probabilistic and can sample different tokenizations during training.</p>
+<h3 id="ref-86-sentencepiece">SentencePiece</h3>
+<p>SentencePiece is a tokenization library that applies BPE or Unigram directly on raw text. Standard BPE and Unigram assume whitespace separates words, which doesn't work for languages like Chinese and Japanese that don't use spaces.</p>
+<p>SentencePiece treats the input text as a raw byte or character stream and includes the space character, represented as <code>"▁"</code>, in the vocabulary.</p>
+<p>SentencePiece then applies BPE or Unigram to the text.</p>
+<p>At decoding, SentencePiece concatenates all tokens and replaces <code>"▁"</code> with a space.</p>
+<h3 id="ref-87-wordpiece">WordPiece</h3>
+<p>WordPiece is the tokenization algorithm for BERT-family models like DistilBERT and Electra.</p>
+<p>It's similar to BPE and iteratively merges pairs from the bottom up, but differs in how it selects pairs.</p>
+<p>WordPiece merges pairs that maximize the likelihood of the training data.</p>
+<pre><code class="language-text">score("u", "g") = frequency("ug") / (frequency("u") × frequency("g"))
+</code></pre>
+<p>The score favors merging <code>"g"</code> and <code>"s"</code> where the combined token appears more often than expected from the individual token frequencies. BPE simply merges whichever pair appears the most. WordPiece measures how <em>informative</em> each merge is. Two tokens that appear together far more than chance predicts get merged first.</p>
+<h3 id="ref-88-word-level-tokenization">Word-level tokenization</h3>
+<p>Word-level tokenization splits text into tokens by space, punctuation, or language-specific rules.</p>
+<pre><code class="language-text">["Do", "n't", "you", "love", "🤗", "Transformers", "?", "We", "sure", "do", "."]
+</code></pre>
+<p>Vocabulary size becomes extremely large because every unique word requires its own token, including all variations (<code>"love"</code>, <code>"loving"</code>, <code>"loved"</code>, <code>"lovingly"</code>). The resulting embedding matrix is enormous, increasing memory and compute. Words not in the vocabulary map to an <code>""</code> token, so the model can't handle new words.</p>
+<h3 id="ref-89-character-level-tokenization">Character-level tokenization</h3>
+<p>Character-level tokenization splits text into individual characters.</p>
+<p>The vocabulary is small and every word can be represented, so there's no <code>""</code> problem. But sequences become much longer. A character like <code>"l"</code> carries far less meaning than <code>"love"</code>, so performance suffers.</p>
+<h3 id="ref-90-resources">Resources</h3>
+<p>Chapter 6 of the LLM course teaches you how to train a tokenizer from scratch and explains the differences between the BPE, Unigram, and WordPiece algorithms.</p>
+<h2 id="ref-91-trainer">Trainer</h2>
+<p><a href="https://github.com/huggingface/transformers/blob/main/docs/source/en/trainer.md">Source · huggingface/transformers</a></p>
+<p>Underneath, [<code>Trainer</code>] handles batching, shuffling, and padding your dataset into tensors. The training loop runs the forward pass, calculates loss, backpropagates gradients, and updates weights. Configure the training run with [<code>TrainingArguments</code>] to customize everything from batch size and training duration to distributed strategies, compilation, and more.</p>
+<p>Start with the fine-tuning tutorial for an introduction to training a large language model with [<code>Trainer</code>].</p>
+<p>Check the Subclassing Trainer methods guide for examples of how to subclass [<code>Trainer</code>] methods.</p>
+<h2 id="ref-92-trainer-callbacks">Trainer callbacks</h2>
+<p><a href="https://github.com/huggingface/transformers/blob/main/docs/source/en/trainer_callbacks.md">Source · huggingface/transformers</a></p>
+<h3 id="ref-93-callbacks">Callbacks</h3>
+<p>Callbacks can't modify the training loop itself, like the forward pass. To change what [<code>Trainer</code>] computes, subclass its methods instead.</p>
+<h3 id="ref-94-creating-a-callback">Creating a callback</h3>
+<p><code>on_epoch_begin</code> prints the current epoch from [<code>TrainerState</code>] (a live value) and the learning rate from [<code>TrainingArguments</code>] (a static value).</p>
+<p><code>on_step_end</code> reads the current learning rate from the lr_scheduler (passed via <code>kwargs</code>) and sets <code>should_evaluate</code> on [<code>TrainerControl</code>] (see [<code>TrainerControl</code>] for a complete list of control objects) to trigger an evaluation when it drops below the threshold.</p>
+<p><code>on_train_end</code> prints the best metric and the step where it occurred.</p>
+<pre><code class="language-python">from transformers import TrainerCallback
+
+class EpochLoggerCallback(TrainerCallback):
+    def __init__(self, lr_eval_threshold=1e-5):
+        self.lr_eval_threshold = lr_eval_threshold
+
+    def on_epoch_begin(self, args, state, control, **kwargs):
+        print(f"Starting epoch {int(state.epoch) + 1}/{state.num_train_epochs} "
+              f"(lr={args.learning_rate})")
+
+    def on_step_end(self, args, state, control, **kwargs):
+        lr_scheduler = kwargs.get("lr_scheduler")
+        if lr_scheduler is not None:
+            current_lr = lr_scheduler.get_last_lr()[0]
+            if current_lr &lt; self.lr_eval_threshold:
+                control.should_evaluate = True
+
+    def on_train_end(self, args, state, control, **kwargs):
+        print(f"Training complete! Best metric: {state.best_metric} at step {state.best_global_step}")
+</code></pre>
+<p>Register the callback with [<code>Trainer</code>] in the <code>callbacks</code> argument. You can also pass multiple callbacks as a list.</p>
+<pre><code class="language-python">trainer = Trainer(
+    callbacks=[EpochLoggerCallback(lr_eval_threshold=1e-5)],
+    ...,
+)
+</code></pre>
+<h3 id="ref-95-built-in-callbacks">Built-in callbacks</h3>
+<p>Transformers includes several built-in callbacks that are active by default. Additional integrated callbacks log to platforms like Trackio.</p>
+<h3 id="ref-96-defaultflowcallback">DefaultFlowCallback</h3>
+<p>Overriding this callback is the main way to customize <em>when</em> logging, evaluation, or saving happens.</p>
+<h3 id="ref-97-progresscallback-and-printercallback">ProgressCallback and PrinterCallback</h3>
+<p>You can also swap them manually with [<code>Trainer.remove_callback</code>] and [<code>Trainer.add_callback</code>].</p>
+<pre><code class="language-py">from transformers import PrinterCallback
+
+trainer = Trainer(...)
+trainer.remove_callback(ProgressCallback)
+trainer.add_callback(PrinterCallback)
+</code></pre>
+<h3 id="ref-98-earlystoppingcallback">EarlyStoppingCallback</h3>
+<p><code>metric_for_best_model</code>, the evaluation metric to monitor</p>
+<p><code>eval_strategy</code>, whether to evaluate on <code>"steps"</code> or <code>"epoch"</code></p>
+<pre><code class="language-py">from transformers import EarlyStoppingCallback
+
+trainer = Trainer(
+    ...,
+    callbacks=[EarlyStoppingCallback(early_stopping_patience=3, early_stopping_threshold=0.001)],
+)
+</code></pre>
+<p>The Subclassing Trainer methods guide covers overriding [<code>Trainer</code>] methods when you need to change what the training loop computes.</p>
+<h2 id="ref-99-training">Training</h2>
+<p><a href="https://github.com/huggingface/transformers/blob/main/docs/source/en/training.md">Source · huggingface/transformers</a></p>
+<h3 id="ref-100-fine-tuning">Fine-tuning</h3>
+<p>Fine-tuning continues training a large pretrained model on a smaller dataset specific to a task or domain. For example, fine-tuning on a dataset of coding examples helps the model get better at coding. Fine-tuning is identical to pretraining except you don't start with random weights. It also requires far less compute, data, and time.</p>
+<p>The tutorial below walks through fine-tuning a large language model with [<code>Trainer</code>].</p>
+<p>Help the user plan a fine-tuning run for their task. Before proposing a configuration, identify the task, pretrained model and revision, dataset fields, evaluation data, Transformers version, hardware, and available memory. Use this tutorial to check the data preparation, model loading, and <code>Trainer</code> setup that apply to their case. Do not assume the example dataset or model fits a different task. &gt; &gt; 1. Ask for missing details that could change the model, preprocessing, or training setup. State any assumptions. &gt; 2. Keep evaluation examples separate from training data. Select a model and tokenizer for the task, prepare the model's expected inputs and labels, and choose a data collator that matches those inputs. &gt; 3. Set <code>TrainingArguments</code> to fit the user's hardware and goals. Configure evaluation and checkpoint saving when the user needs them. Run a small test before a full training job, and check that the model receives the expected inputs, the loss is finite, and evaluation completes. &gt; 4. Do not start a full training run or upload artifacts unless the user asks. Report the proposed configuration, evidence from any test, expected resource tradeoffs, and anything you could not verify.</p>
+<p>Log in to your Hugging Face account with your user token to push your fine-tuned model to the Hub.</p>
+<pre><code class="language-py">from huggingface_hub import login
+
+login()
+</code></pre>
+<h3 id="ref-101-tokenization">Tokenization</h3>
+<p>Load a dataset and tokenize the text column the model trains on (<code>horoscope</code> in the dataset below).</p>
+<p>The tokenizer creates the model inputs, <code>input_ids</code> and <code>attention_mask</code>. The model's forward method only accepts <code>input_ids</code> and <code>attention_mask</code>, so set <code>remove_columns</code> to drop columns like <code>horoscope</code> after tokenization.</p>
+<p>Set <code>truncation=True</code> and a <code>max_length</code> to truncate longer sequences to a specified maximum length.</p>
+<p>Use the [<code>datasets.train_test_split</code>] method to create a test split for evaluating the model.</p>
+<pre><code class="language-py">from datasets import load_dataset
+from transformers import AutoTokenizer, DataCollatorForLanguageModeling
+
+model_name = "Qwen/Qwen3-0.6B"
+tokenizer = AutoTokenizer.from_pretrained(model_name)
+dataset = load_dataset("karthiksagarn/astro_horoscope", split="train")
+
+def tokenize(batch):
+    return tokenizer(
+        batch["horoscope"],
+        truncation=True,
+        max_length=512,
+    )
+
+dataset = dataset.map(tokenize, batched=True, remove_columns=dataset.column_names)
+dataset = dataset.train_test_split(test_size=0.1)
+</code></pre>
+<p>A data collator assembles dataset samples into batches for the model to process. [<code>DataCollatorForLanguageModeling</code>] <em>dynamically</em> pads each batch to the longest sequence in that batch rather than padding every sequence in the dataset to the same length. This saves compute and memory by avoiding computing unnecessary padding tokens.</p>
+<p>Set <code>mlm=False</code> to avoid randomly masking tokens.</p>
+<pre><code class="language-py">data_collator = DataCollatorForLanguageModeling(tokenizer, mlm=False)
+</code></pre>
+<h3 id="ref-102-loading-a-model">Loading a model</h3>
+<p>Set <code>dtype="auto"</code> to load the weights in their saved dtype. Without it, PyTorch loads weights in <code>torch.float32</code>, which doubles memory usage if the weights are originally <code>torch.bfloat16</code>.</p>
+<pre><code class="language-py">from transformers import AutoModelForCausalLM, TrainingArguments, Trainer
+
+model_name = "Qwen/Qwen3-0.6B"
+model = AutoModelForCausalLM.from_pretrained(model_name, dtype="auto")
+</code></pre>
+<h3 id="ref-103-training-configuration">Training configuration</h3>
+<p><code>num_train_epochs</code> and <code>per_device_train_batch_size</code> control training duration and batch size. <code>learning_rate</code> sets the initial learning rate for the optimizer.</p>
+<p>Set <code>bf16=True</code> for fast mixed precision training if your hardware supports it (Ampere+ GPUs). Otherwise, fall back to <code>fp16=True</code> on older hardware.</p>
+<p><code>gradient_accumulation_steps</code> simulates a larger effective batch size by accumulating gradients over multiple forward passes before updating weights.</p>
+<p><code>gradient_checkpointing</code> trades compute for memory by recomputing intermediate activations during the backward pass instead of storing them. For a compromise between memory and speed, see partial checkpointing.</p>
+<p>When <code>gradient_checkpointing=True</code>, set <code>gradient_checkpointing_kwargs={"offload": True}</code> to keep saved activations in pinned host memory and reduce GPU memory usage for long sequences. See offloading the saved activations for the trade-off.</p>
+<p>Set <code>train_sampling_strategy="group_by_length"</code> to batch examples with similar lengths and reduce padding. See group samples by length for processor-based multimodal datasets and precomputed lengths.</p>
+<p><code>eval_strategy</code> and <code>save_strategy</code> determine when to evaluate a model during training and when to save a checkpoint.</p>
+<p><code>load_best_model_at_end</code> loads the best checkpoint when training finishes. It requires <code>eval_strategy</code> to be set.</p>
+<p><code>logging_steps</code> controls how frequently to update and return loss during training.</p>
+<pre><code class="language-py">training_args = TrainingArguments(
+    output_dir="qwen3-finetuned",
+    num_train_epochs=3,
+    per_device_train_batch_size=2,
+    gradient_accumulation_steps=8,
+    gradient_checkpointing=True,
+    gradient_checkpointing_kwargs={"every_n_layers": 4},
+    bf16=True,
+    learning_rate=2e-5,
+    logging_steps=10,
+    eval_strategy="epoch",
+    save_strategy="epoch",
+    load_best_model_at_end=True,
+)
+</code></pre>
+<h3 id="ref-104-training">Training</h3>
+<p>Create a [<code>Trainer</code>] instance with all the necessary components, then call [<code>Trainer.train</code>] to begin.</p>
+<pre><code class="language-py">trainer = Trainer(
+    model=model,
+    args=training_args,
+    train_dataset=dataset["train"],
+    eval_dataset=dataset["test"],
+    processing_class=tokenizer,
+    data_collator=DataCollatorForLanguageModeling(tokenizer, mlm=False),
+)
+
+trainer.train()
+trainer.push_to_hub()
+</code></pre>
+<p>Run a training script on a rented GPU with Hugging Face Jobs.</p>
+<p>Browse notebooks or the Resources &gt; Task Recipes section for additional training examples on different text, audio, vision, and multimodal tasks.</p>
+<h2 id="ref-105-bert">Bert</h2>
+<p><a href="https://github.com/huggingface/transformers/blob/main/docs/source/en/model_doc/bert.md">Source · huggingface/transformers</a></p>
+<p>This model was published in HF papers on 2018-10-11 and contributed to Hugging Face Transformers on 2020-11-16.*</p>
+<p>BERT is a bidirectional transformer pretrained on unlabeled text to predict masked tokens in a sentence and to predict whether one sentence follows another. The main idea is that by randomly masking some tokens, the model can train on text to the left and right, giving it a more thorough understanding. BERT is also very versatile because its learned language representations can be adapted for other NLP tasks by fine-tuning an additional layer or head.</p>
+<p>You can find all the original BERT checkpoints under the BERT collection.</p>
+<h3 id="ref-106-notes">Notes</h3>
+<p>Inputs should be padded on the right because BERT uses absolute position embeddings.</p>
+<h2 id="ref-107-sources-and-reuse">Sources and reuse</h2>
+<p>The extended reference contains selected passages from the projects below. The excerpts have been reorganized, shortened and reformatted for CheatNotes. Their original authors retain copyright. Each adapted portion follows the license listed for its source. The starter examples and practice exercise are separate from those excerpts.</p>
+<ul>
+<li>huggingface/transformers contributors — Apache 2.0</li>
+</ul>
+<p><a href="SOURCES.txt">Source list</a> · <a href="reference-sources.zip">License notices and source materials</a></p>
+
+<!-- POST BODY END -->
+</div>
+<nav class="more-guides" aria-label="Related guides"><strong>More in AI Development</strong><div><a href="../scikit-learn/">scikit-learn ↗</a><a href="../opencv/">OpenCV ↗</a><a href="../langgraph/">LangGraph ↗</a><a href="../../#cat-10">View all 25</a></div></nav><div class="neighbors" role="navigation" aria-label="Adjacent cheat sheets"><a rel="prev" href="../gradio/"><small>← Previous</small><strong>Gradio</strong><span>AI Development</span></a><a rel="next" href="../keras/"><small>Next →</small><strong>Keras</strong><span>AI Development</span></a></div><a class="back" href="../../#library">← All cheat sheets</a></div>
+<aside id="outline"><b data-i="onThisPage">On this page</b><a href="#command-guide">Hugging Face Transformers commands</a><a href="#working-examples">Working examples</a><a href="#quick-reference">Quick reference</a><a href="#set-up-the-example">Set up the example</a><a href="#worked-example">Worked example</a><a href="#verify-the-result">Verify the result</a><a href="#practice-exercise">Practice exercise</a><a href="#troubleshooting">Troubleshooting</a><a href="#official-documentation">Official documentation</a><a href="#ref-1-practice-lab">Practice lab</a><a href="#ref-3-hugging-face-transformers-reference">Hugging Face Transformers reference</a><a href="#ref-4-fast-tokenizers">Fast tokenizers</a><a href="#ref-16-generation-features">Generation features</a><a href="#ref-19-generation-strategies">Generation strategies</a><a href="#ref-31-installation">Installation</a><a href="#ref-40-kv-cache">Kv cache</a><a href="#ref-48-model-memory-anatomy">Model memory anatomy</a><a href="#ref-52-peft">Peft</a><a href="#ref-64-pipeline-tutorial">Pipeline tutorial</a><a href="#ref-74-quicktour">Quicktour</a><a href="#ref-81-tokenizer-summary">Tokenizer summary</a><a href="#ref-91-trainer">Trainer</a><a href="#ref-92-trainer-callbacks">Trainer callbacks</a><a href="#ref-99-training">Training</a><a href="#ref-105-bert">Bert</a><a href="#ref-107-sources-and-reuse">Sources and reuse</a></aside></div>
+<div class="floats"><button class="settings" aria-label="Reading settings" title="Settings"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 7h5m4 0h11M2 17h11m4 0h5"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg></button><a href="#top" aria-label="Back to top">↑</a></div>
+<dialog id="prefs"><div class="cap"><strong data-i="settings">Settings</strong><button data-close aria-label="Close">✕</button></div><div id="options"></div></dialog>
+<dialog id="zoom"><button data-close aria-label="Close">✕</button><img alt="Expanded diagram"></dialog>
+</main>
+<footer><div class="wrap"><div class="columns"><div><a class="brand" href="../../"><img src="../../assets/mark.svg" width="36" height="36" alt="">CheatNotes</a><p>Open-source references for programming, databases, and security.</p><a href="mailto:awjunaid@proton.me">awjunaid@proton.me</a></div><div><h2>Explore</h2><a href="../../#library">Cheat sheets</a><a href="../../#bookmarks">Bookmarks</a><a href="../../about/">About us</a></div><div><h2>Community</h2><a href="../../contribution/">Contribute</a><a href="../../contact/">Contact</a><a href="https://github.com/cheatnotes/cheatnotes">GitHub ↗</a></div><div><h2>Policies</h2><a href="../../privacy-policy/">Privacy policy</a><a href="../../terms-and-conditions/">Terms and conditions</a><a href="https://github.com/cheatnotes/cheatnotes/blob/main/SECURITY.md">Security policy ↗</a></div></div><div class="bottom"><span>© <span id="year">2026</span> Cheat Notes For Dummies</span><div><button id="sharelink">Copy page link</button><a href="#top">Back to top ↑</a></div></div></div></footer><div role="status" id="toast"></div><script defer src="../../assets/common.js"></script>
+<script src="../../assets/vendor/purify.js"></script>
+<script src="../../assets/vendor/marked.js"></script>
+<script src="../../assets/markdown.js"></script>
+<script src="../../assets/reader.js"></script><script>if(location.protocol==='file:')for(const a of document.links){const h=a.getAttribute('href');if(h && /^\.\.?\/[^#]*\/(?:#.*)?$|^\.\.?\/?(?:#.*)?$/.test(h))a.href=h.replace(/\/(?=#|$)/,'/index.html')}</script><script src="../../assets/header.js"></script><script src="../../assets/commands.js"></script><a class="support-fallback" href="https://www.buymeacoffee.com/awjunaid" target="_blank" rel="noopener noreferrer">Buy me a coffee ↗</a>
+<script defer data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="awjunaid" data-description="Support me on Buy me a coffee!" data-message="Support my work and help me create more free cybersecurity, programming, and technical resources." data-color="#FF5F5F" data-position="Right" data-x_margin="18" data-y_margin="18"></script></body></html>

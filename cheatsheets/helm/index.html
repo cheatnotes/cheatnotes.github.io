@@ -1,0 +1,985 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="tR05lOekMlvyW2aQhkb6RSHb5uMJy-KS9ENMnnBA7nk" />
+<meta name="msvalidate.01" content="C478675322B3A175B29EBD6032D910E5" />
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TB678975"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Helm Cheat Sheet | CheatNotes</title>
+<meta name="description" content="Helm cheat sheet. Render a reusable chart, override values and inspect generated Kubernetes manifests offline.">
+<link rel="canonical" href="https://cheatnotes.github.io/cheatsheets/helm/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="theme-color" content="#f2fcf6">
+<meta name="application-name" content="CheatNotes">
+<meta name="author" content="CheatNotes">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="CheatNotes">
+<meta property="og:url" content="https://cheatnotes.github.io/cheatsheets/helm/">
+<meta property="og:title" content="Helm Cheat Sheet | CheatNotes">
+<meta property="og:description" content="Helm cheat sheet. Render a reusable chart, override values and inspect generated Kubernetes manifests offline.">
+<meta property="og:image" content="https://cheatnotes.github.io/social-images/helm.png">
+<meta property="og:image:secure_url" content="https://cheatnotes.github.io/social-images/helm.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Helm Cheat Sheet by CheatNotes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Helm Cheat Sheet | CheatNotes">
+<meta name="twitter:description" content="Helm cheat sheet. Render a reusable chart, override values and inspect generated Kubernetes manifests offline.">
+<meta name="twitter:image" content="https://cheatnotes.github.io/social-images/helm-twitter.png">
+<meta name="twitter:image:alt" content="Helm Cheat Sheet by CheatNotes">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Helm Cheat Sheet", "description": "Helm cheat sheet. Render a reusable chart, override values and inspect generated Kubernetes manifests offline.", "url": "https://cheatnotes.github.io/cheatsheets/helm/", "mainEntityOfPage": "https://cheatnotes.github.io/cheatsheets/helm/", "author": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/"}, "image": "https://cheatnotes.github.io/social-images/helm.png", "inLanguage": "en", "keywords": ["Helm Cheat Sheet", "DevOps Tools", "Helm examples", "Helm reference"], "articleSection": "DevOps Tools", "publisher": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/", "logo": "https://cheatnotes.github.io/assets/apple-touch-icon.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CheatNotes", "item": "https://cheatnotes.github.io/"}, {"@type": "ListItem", "position": 2, "name": "DevOps Tools", "item": "https://cheatnotes.github.io/#cat-8"}, {"@type": "ListItem", "position": 3, "name": "Helm Cheat Sheet", "item": "https://cheatnotes.github.io/cheatsheets/helm/"}]}]}</script>
+<link rel="stylesheet" href="../../assets/site.css"><meta name="keywords" content="Helm Cheat Sheet, DevOps Tools, Helm examples, Helm reference"><link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/markdown.css">
+<link rel="stylesheet" href="../../assets/header.css">
+<link rel="stylesheet" href="../../assets/commands.css"></head>
+<body id="top">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TB678975" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<header class="mast"><div class="wrap">
+<a class="brand" href="../../" aria-label="CheatNotes home"><img src="../../assets/mark.svg" width="36" height="36" alt=""><span>Cheat<b>Notes</b></span></a>
+<nav aria-label="Main" id="main-nav"><a id="browse" aria-current="true" href="../../#library"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m16 6 4 14" />
+  <path d="M12 6v14" />
+  <path d="M8 8v12" />
+  <path d="M4 4v16" />
+</svg>Cheat sheets</a><a id="saved" href="../../#bookmarks"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+</svg>Bookmarks<span id="count"></span></a><a  href="../../contribution/">Contribute</a><a id="about" href="../../about/">About</a><a class="reach" href="../../contact/">Contact</a></nav>
+<div class="head-tools"><a class="head-find" aria-label="Search cheat sheets" title="Search cheat sheets" href="../../#find-"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" />
+</svg></a>
+<a class="github" href="https://github.com/cheatnotes/cheatnotes.github.io" target="_blank" rel="noopener" aria-label="GitHub repository"><img src="../../assets/github.svg" width="19" height="19" alt=""><span>GitHub</span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg></a>
+<button class="menu-btn" aria-controls="main-nav" aria-expanded="false" aria-label="Open navigation"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <line x1="4" x2="20" y1="12" y2="12" />
+  <line x1="4" x2="20" y1="6" y2="6" />
+  <line x1="4" x2="20" y1="18" y2="18" />
+</svg></button></div>
+</div></header>
+<main id="reader" data-slug="helm">
+<div id="progressline"></div>
+<div class="strip"><div class="crumbs"><a href="../../">Home</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><a href="../../#cat-8">DevOps Tools</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><strong>Helm</strong></div>
+<div class="controls"><button id="sides" data-i="docsBtn">Docs</button><button id="tocToggle" data-i="onThisPage">On this page</button><button id="theme">Light</button><button class="settings" data-i="settings">Settings</button></div></div>
+<div class="columns3">
+<aside id="libraryside" aria-label="Cheat sheet navigation"><div class="libhead"><div class="tabbar"><button id="libtab" aria-pressed="true">Library · 182</button><button id="topictab" aria-pressed="false">Topics</button></div><label class="libsearch"><i class="glyph search-icon"></i><input type="search" id="filtertopic" autocomplete="off" aria-label="Search cheat sheets" placeholder="Search sheets…"></label></div><div id="directory"><details data-category="Programming"><summary>Programming<span>27</span></summary><a href="../assembly-language/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../c/"><img src="../../assets/c.svg" width="17" height="17" alt="">C</a><a href="../csharp/"><img src="../../assets/csharp.svg" width="17" height="17" alt="">C#</a><a href="../cpp/"><img src="../../assets/cplusplus.svg" width="17" height="17" alt="">C++</a><a href="../dart/"><img src="../../assets/dart.svg" width="17" height="17" alt="">Dart</a><a href="../erlang/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Erlang</a><a href="../fortran/"><img src="../../assets/icons/sigma.svg" width="17" height="17" alt="">Fortran</a><a href="../go/"><img src="../../assets/go.svg" width="17" height="17" alt="">Go</a><a href="../java/"><img src="../../assets/java.svg" width="17" height="17" alt="">Java</a><a href="../javascript/"><img src="../../assets/javascript.svg" width="17" height="17" alt="">JavaScript</a><a href="../json/"><img src="../../assets/icons/braces.svg" width="17" height="17" alt="">JSON</a><a href="../julia/"><img src="../../assets/icons/orbit.svg" width="17" height="17" alt="">Julia</a><a href="../kotlin/"><img src="../../assets/kotlin.svg" width="17" height="17" alt="">Kotlin</a><a href="../mastering-python/"><img src="../../assets/icons/book-marked.svg" width="17" height="17" alt="">Mastering Python</a><a href="../matlab/"><img src="../../assets/icons/chart-spline.svg" width="17" height="17" alt="">MATLAB</a><a href="../perl/"><img src="../../assets/perl.svg" width="17" height="17" alt="">Perl</a><a href="../php/"><img src="../../assets/php.svg" width="17" height="17" alt="">PHP</a><a href="../powershell-reference/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">PowerShell Essentials</a><a href="../python/"><img src="../../assets/python.svg" width="17" height="17" alt="">Python</a><a href="../r/"><img src="../../assets/icons/chart-scatter.svg" width="17" height="17" alt="">R</a><a href="../ruby/"><img src="../../assets/ruby.svg" width="17" height="17" alt="">Ruby</a><a href="../rust/"><img src="../../assets/rust.svg" width="17" height="17" alt="">Rust</a><a href="../secure-scripting/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">Secure Scripting</a><a href="../swift/"><img src="../../assets/swift.svg" width="17" height="17" alt="">Swift</a><a href="../typescript/"><img src="../../assets/typescript.svg" width="17" height="17" alt="">TypeScript</a><a href="../webassembly/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">WebAssembly</a><a href="../windows-batch/"><img src="../../assets/icons/file-code.svg" width="17" height="17" alt="">Windows Batch</a></details><details data-category="Databases"><summary>Databases<span>13</span></summary><a href="../database-controls/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Hardening</a><a href="../elasticsearch/"><img src="../../assets/elasticsearch.svg" width="17" height="17" alt="">Elasticsearch</a><a href="../mariadb/"><img src="../../assets/mariadb.svg" width="17" height="17" alt="">MariaDB</a><a href="../mongodb/"><img src="../../assets/mongodb.svg" width="17" height="17" alt="">MongoDB</a><a href="../mysql/"><img src="../../assets/mysql.svg" width="17" height="17" alt="">MySQL</a><a href="../nosql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">NoSQL</a><a href="../oracledb/"><img src="../../assets/oracle.svg" width="17" height="17" alt="">Oracle Database</a><a href="../postgresql/"><img src="../../assets/postgresql.svg" width="17" height="17" alt="">PostgreSQL</a><a href="../redis/"><img src="../../assets/redis.svg" width="17" height="17" alt="">Redis</a><a href="../query-design/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">Secure Query Design</a><a href="../sql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">SQL</a><a href="../mssql/"><img src="../../assets/microsoftsqlserver.svg" width="17" height="17" alt="">SQL Server</a><a href="../sqlite/"><img src="../../assets/sqlite.svg" width="17" height="17" alt="">SQLite</a></details><details data-category="Security"><summary>Security<span>25</span></summary><a href="../access-models/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Access Control Models</a><a href="../cryptography/"><img src="../../assets/icons/lock-keyhole.svg" width="17" height="17" alt="">Applied Cryptography</a><a href="../assessment-scope/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Assessment Scope</a><a href="../defensive-tools/"><img src="../../assets/icons/shield-plus.svg" width="17" height="17" alt="">Defensive Security Tools</a><a href="../dependency-audits/"><img src="../../assets/icons/package-check.svg" width="17" height="17" alt="">Dependency Audits</a><a href="../forensic-response/"><img src="../../assets/icons/fingerprint.svg" width="17" height="17" alt="">Forensic Response</a><a href="../framework-controls/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">Framework Security</a><a href="../hardware-controls/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Hardware Protection</a><a href="../js-sql-injection/"><img src="../../assets/icons/file-lock-2.svg" width="17" height="17" alt="">JavaScript SQL Safety</a><a href="../layer-2-security/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Layer 2 Security</a><a href="../layered-controls/"><img src="../../assets/icons/shield.svg" width="17" height="17" alt="">Layered Defenses</a><a href="../osint-ethics/"><img src="../../assets/icons/scale.svg" width="17" height="17" alt="">OSINT Ethics</a><a href="../owasp-checklist/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">OWASP Review Checklist</a><a href="../owasp-concepts/"><img src="../../assets/icons/book-open.svg" width="17" height="17" alt="">OWASP Risk Concepts</a><a href="../owasp-top-10/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">OWASP Top 10</a><a href="../privilege-review/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Privilege Review</a><a href="../responsible-reporting/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Responsible Disclosure</a><a href="../tool-governance/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Security Tool Controls</a><a href="../session-security/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Session Security</a><a href="../startup-audit/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">Startup Auditing</a><a href="../stored-sqli/"><img src="../../assets/icons/database-backup.svg" width="17" height="17" alt="">Stored SQL Injection Prevention</a><a href="../union-sql-injection-attack/"><img src="../../assets/icons/combine.svg" width="17" height="17" alt="">UNION SQL Injection Prevention</a><a href="../web-ctf/"><img src="../../assets/icons/flag.svg" width="17" height="17" alt="">Web CTF Defense</a><a href="../web-assessment/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Web Security Reviews</a><a href="../browser-security/"><img src="../../assets/icons/panels-top-left.svg" width="17" height="17" alt="">XSS Prevention</a></details><details data-category="Computer Science"><summary>Computer Science<span>11</span></summary><a href="../algorithms/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Algorithms &amp; Data Structures</a><a href="../assembly/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../binary-foundations/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Binary Foundations</a><a href="../computer-circuits/"><img src="../../assets/icons/circuit-board.svg" width="17" height="17" alt="">Computer Circuits</a><a href="../hardware/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Hardware</a><a href="../computer-organization/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Organization</a><a href="../computer-vision/"><img src="../../assets/icons/scan-eye.svg" width="17" height="17" alt="">Computer Vision</a><a href="../deep-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Deep Learning</a><a href="../large-language-models/"><img src="../../assets/icons/messages-square.svg" width="17" height="17" alt="">Large Language Models</a><a href="../local-mac/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Local MAC Addresses</a><a href="../machine-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Machine Learning</a></details><details data-category="Infrastructure"><summary>Infrastructure<span>13</span></summary><a href="../cisco-ios/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">Cisco IOS</a><a href="../cloud-systems/"><img src="../../assets/icons/cloud.svg" width="17" height="17" alt="">Cloud Systems</a><a href="../networking/"><img src="../../assets/icons/globe.svg" width="17" height="17" alt="">Computer Networking</a><a href="../container-controls/"><img src="../../assets/icons/container.svg" width="17" height="17" alt="">Container Security</a><a href="../devops/"><img src="../../assets/icons/infinity.svg" width="17" height="17" alt="">DevOps Engineering</a><a href="../industrial-security/"><img src="../../assets/icons/factory.svg" width="17" height="17" alt="">Industrial Security</a><a href="../ip-headers/"><img src="../../assets/icons/layers.svg" width="17" height="17" alt="">IP Packet Headers</a><a href="../network-boundaries/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Network Boundaries</a><a href="../service-ports/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Network Service Ports</a><a href="../tcp-ip/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">TCP/IP</a><a href="../tcpdump/"><img src="../../assets/icons/cable.svg" width="17" height="17" alt="">tcpdump</a><a href="../windows-cmd/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Windows CMD</a><a href="../wireshark/"><img src="../../assets/icons/activity.svg" width="17" height="17" alt="">Wireshark Filters</a></details><details data-category="Further Reading"><summary>Further Reading<span>8</span></summary><a href="../arp-defense/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">ARP Defense</a><a href="../database-systems/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Systems</a><a href="../kali-administration/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Kali Linux Administration</a><a href="../quantum-foundations/"><img src="../../assets/icons/atom.svg" width="17" height="17" alt="">Quantum Mechanics</a><a href="../search-operators/"><img src="../../assets/icons/search.svg" width="17" height="17" alt="">Search Operators</a><a href="../security-reporting/"><img src="../../assets/icons/file-check-2.svg" width="17" height="17" alt="">Security Assessment Reporting</a><a href="../social-engineering-defense/"><img src="../../assets/icons/users-round.svg" width="17" height="17" alt="">Social Engineering Defense</a><a href="../human-brain/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">The Human Brain</a></details><details data-category="Frameworks"><summary>Frameworks<span>20</span></summary><a href="../angular/"><img src="../../assets/icons/fw-angular.svg" width="17" height="17" alt="">Angular</a><a href="../aspnet-core/"><img src="../../assets/icons/fw-aspnet-core.svg" width="17" height="17" alt="">ASP.NET Core</a><a href="../astro/"><img src="../../assets/icons/fw-astro.svg" width="17" height="17" alt="">Astro</a><a href="../django/"><img src="../../assets/icons/fw-django.svg" width="17" height="17" alt="">Django</a><a href="../express/"><img src="../../assets/icons/fw-express.svg" width="17" height="17" alt="">Express.js</a><a href="../fastapi/"><img src="../../assets/icons/fw-fastapi.svg" width="17" height="17" alt="">FastAPI</a><a href="../fastify/"><img src="../../assets/icons/fw-fastify.svg" width="17" height="17" alt="">Fastify</a><a href="../flask/"><img src="../../assets/icons/fw-flask.svg" width="17" height="17" alt="">Flask</a><a href="../flutter/"><img src="../../assets/icons/fw-flutter.svg" width="17" height="17" alt="">Flutter</a><a href="../laravel/"><img src="../../assets/icons/fw-laravel.svg" width="17" height="17" alt="">Laravel</a><a href="../nestjs/"><img src="../../assets/icons/fw-nestjs.svg" width="17" height="17" alt="">NestJS</a><a href="../nextjs/"><img src="../../assets/icons/fw-nextjs.svg" width="17" height="17" alt="">Next.js</a><a href="../nuxt/"><img src="../../assets/icons/fw-nuxt.svg" width="17" height="17" alt="">Nuxt</a><a href="../react/"><img src="../../assets/icons/fw-react.svg" width="17" height="17" alt="">React</a><a href="../rails/"><img src="../../assets/icons/fw-rails.svg" width="17" height="17" alt="">Ruby on Rails</a><a href="../solidjs/"><img src="../../assets/icons/fw-solidjs.svg" width="17" height="17" alt="">SolidJS</a><a href="../spring-boot/"><img src="../../assets/icons/fw-spring-boot.svg" width="17" height="17" alt="">Spring Boot</a><a href="../svelte/"><img src="../../assets/icons/fw-svelte.svg" width="17" height="17" alt="">Svelte</a><a href="../sveltekit/"><img src="../../assets/icons/fw-sveltekit.svg" width="17" height="17" alt="">SvelteKit</a><a href="../vue/"><img src="../../assets/icons/fw-vue.svg" width="17" height="17" alt="">Vue.js</a></details><details data-category="DevOps Tools" open><summary>DevOps Tools<span>20</span></summary><a href="../ansible/"><img src="../../assets/icons/ops-ansible.svg" width="17" height="17" alt="">Ansible</a><a href="../argo-cd/"><img src="../../assets/icons/ops-argo-cd.svg" width="17" height="17" alt="">Argo CD</a><a href="../caddy/"><img src="../../assets/icons/ops-caddy.svg" width="17" height="17" alt="">Caddy</a><a href="../circleci/"><img src="../../assets/icons/ops-circleci.svg" width="17" height="17" alt="">CircleCI</a><a href="../docker/"><img src="../../assets/icons/ops-docker.svg" width="17" height="17" alt="">Docker</a><a href="../git/"><img src="../../assets/icons/ops-git.svg" width="17" height="17" alt="">Git</a><a href="../github-actions/"><img src="../../assets/icons/ops-github-actions.svg" width="17" height="17" alt="">GitHub Actions</a><a href="../gitlab-ci/"><img src="../../assets/icons/ops-gitlab-ci.svg" width="17" height="17" alt="">GitLab CI/CD</a><a href="../grafana/"><img src="../../assets/icons/ops-grafana.svg" width="17" height="17" alt="">Grafana</a><a href="../helm/" aria-current="page" class="current"><img src="../../assets/icons/ops-helm.svg" width="17" height="17" alt="">Helm</a><a href="../jenkins/"><img src="../../assets/icons/ops-jenkins.svg" width="17" height="17" alt="">Jenkins</a><a href="../kubernetes/"><img src="../../assets/icons/ops-kubernetes.svg" width="17" height="17" alt="">Kubernetes</a><a href="../nginx/"><img src="../../assets/icons/ops-nginx.svg" width="17" height="17" alt="">NGINX</a><a href="../opentelemetry/"><img src="../../assets/icons/ops-opentelemetry.svg" width="17" height="17" alt="">OpenTelemetry</a><a href="../opentofu/"><img src="../../assets/icons/ops-opentofu.svg" width="17" height="17" alt="">OpenTofu</a><a href="../podman/"><img src="../../assets/icons/ops-podman.svg" width="17" height="17" alt="">Podman</a><a href="../prometheus/"><img src="../../assets/icons/ops-prometheus.svg" width="17" height="17" alt="">Prometheus</a><a href="../pulumi/"><img src="../../assets/icons/ops-pulumi.svg" width="17" height="17" alt="">Pulumi</a><a href="../terraform/"><img src="../../assets/icons/ops-terraform.svg" width="17" height="17" alt="">Terraform</a><a href="../traefik/"><img src="../../assets/icons/ops-traefik.svg" width="17" height="17" alt="">Traefik</a></details><details data-category="Cloud"><summary>Cloud<span>20</span></summary><a href="../linode/"><img src="../../assets/icons/cl-linode.svg" width="17" height="17" alt="">Akamai Linode</a><a href="../alibaba-cloud/"><img src="../../assets/icons/cl-alibaba-cloud.svg" width="17" height="17" alt="">Alibaba Cloud</a><a href="../aws/"><img src="../../assets/icons/cl-aws.svg" width="17" height="17" alt="">AWS</a><a href="../backblaze/"><img src="../../assets/icons/cl-backblaze.svg" width="17" height="17" alt="">Backblaze B2</a><a href="../cloudflare/"><img src="../../assets/icons/cl-cloudflare.svg" width="17" height="17" alt="">Cloudflare Workers</a><a href="../digitalocean/"><img src="../../assets/icons/cl-digitalocean.svg" width="17" height="17" alt="">DigitalOcean</a><a href="../firebase/"><img src="../../assets/icons/cl-firebase.svg" width="17" height="17" alt="">Firebase Hosting</a><a href="../google-cloud/"><img src="../../assets/icons/cl-google-cloud.svg" width="17" height="17" alt="">Google Cloud</a><a href="../hetzner/"><img src="../../assets/icons/cl-hetzner.svg" width="17" height="17" alt="">Hetzner Cloud</a><a href="../ibm-cloud/"><img src="../../assets/icons/cl-ibm-cloud.svg" width="17" height="17" alt="">IBM Cloud</a><a href="../azure/"><img src="../../assets/icons/cl-azure.svg" width="17" height="17" alt="">Microsoft Azure</a><a href="../netlify/"><img src="../../assets/icons/cl-netlify.svg" width="17" height="17" alt="">Netlify</a><a href="../openstack/"><img src="../../assets/icons/cl-openstack.svg" width="17" height="17" alt="">OpenStack</a><a href="../oracle-cloud/"><img src="../../assets/icons/cl-oracle-cloud.svg" width="17" height="17" alt="">Oracle Cloud Infrastructure</a><a href="../railway/"><img src="../../assets/icons/cl-railway.svg" width="17" height="17" alt="">Railway</a><a href="../render/"><img src="../../assets/icons/cl-render.svg" width="17" height="17" alt="">Render</a><a href="../snowflake/"><img src="../../assets/icons/cl-snowflake.svg" width="17" height="17" alt="">Snowflake</a><a href="../supabase/"><img src="../../assets/icons/cl-supabase.svg" width="17" height="17" alt="">Supabase</a><a href="../vercel/"><img src="../../assets/icons/cl-vercel.svg" width="17" height="17" alt="">Vercel</a><a href="../vultr/"><img src="../../assets/icons/cl-vultr.svg" width="17" height="17" alt="">Vultr</a></details><details data-category="AI Development"><summary>AI Development<span>25</span></summary><a href="../ai-agents/"><img src="../../assets/icons/cl-ai-agents.svg" width="17" height="17" alt="">AI Agents</a><a href="../ai-coding/"><img src="../../assets/icons/cl-ai-coding.svg" width="17" height="17" alt="">AI-Assisted Coding</a><a href="../claude/"><img src="../../assets/icons/ai-claude.svg" width="17" height="17" alt="">Claude API</a><a href="../claude-code/"><img src="../../assets/icons/ai-claude-code.svg" width="17" height="17" alt="">Claude Code</a><a href="../cursor/"><img src="../../assets/icons/ai-cursor.svg" width="17" height="17" alt="">Cursor</a><a href="../gemini/"><img src="../../assets/icons/ai-gemini.svg" width="17" height="17" alt="">Google Gemini API</a><a href="../gradio/"><img src="../../assets/icons/ai-gradio.svg" width="17" height="17" alt="">Gradio</a><a href="../hugging-face/"><img src="../../assets/icons/ai-hugging-face.svg" width="17" height="17" alt="">Hugging Face Transformers</a><a href="../keras/"><img src="../../assets/icons/ai-keras.svg" width="17" height="17" alt="">Keras</a><a href="../langchain/"><img src="../../assets/icons/ai-langchain.svg" width="17" height="17" alt="">LangChain</a><a href="../langgraph/"><img src="../../assets/icons/ai-langgraph.svg" width="17" height="17" alt="">LangGraph</a><a href="../mlflow/"><img src="../../assets/icons/ai-mlflow.svg" width="17" height="17" alt="">MLflow</a><a href="../mcp/"><img src="../../assets/icons/cl-mcp.svg" width="17" height="17" alt="">Model Context Protocol</a><a href="../n8n/"><img src="../../assets/icons/ai-n8n.svg" width="17" height="17" alt="">n8n</a><a href="../ollama/"><img src="../../assets/icons/ai-ollama.svg" width="17" height="17" alt="">Ollama</a><a href="../onnx/"><img src="../../assets/icons/ai-onnx.svg" width="17" height="17" alt="">ONNX Runtime</a><a href="../openai/"><img src="../../assets/icons/ai-openai.svg" width="17" height="17" alt="">OpenAI Responses API</a><a href="../opencv/"><img src="../../assets/icons/ai-opencv.svg" width="17" height="17" alt="">OpenCV</a><a href="../pytorch/"><img src="../../assets/icons/ai-pytorch.svg" width="17" height="17" alt="">PyTorch</a><a href="../qdrant/"><img src="../../assets/icons/ai-qdrant.svg" width="17" height="17" alt="">Qdrant</a><a href="../rag/"><img src="../../assets/icons/cl-rag.svg" width="17" height="17" alt="">Retrieval-Augmented Generation</a><a href="../scikit-learn/"><img src="../../assets/icons/ai-scikit-learn.svg" width="17" height="17" alt="">scikit-learn</a><a href="../streamlit/"><img src="../../assets/icons/ai-streamlit.svg" width="17" height="17" alt="">Streamlit</a><a href="../tensorflow/"><img src="../../assets/icons/ai-tensorflow.svg" width="17" height="17" alt="">TensorFlow</a><a href="../token-efficiency/"><img src="../../assets/icons/cl-token-efficiency.svg" width="17" height="17" alt="">Token Efficiency</a></details></div><div id="topiclinks" hidden><a href="#command-guide">Helm commands</a><a href="#noteschartyaml">notes/Chart.yaml</a><a href="#notesvaluesyaml">notes/values.yaml</a><a href="#notestemplatesconfigyaml">notes/templates/config.yaml</a><a href="#ref-1-practice-lab">Practice lab</a><a href="#ref-3-helm-reference">Helm reference</a><a href="#ref-4-charts">Charts</a><a href="#ref-13-using-helm">Using helm</a><a href="#ref-17-chart-repository">Chart repository</a><a href="#ref-32-charts-tips-and-tricks">Charts tips and tricks</a><a href="#ref-37-variables">Variables</a><a href="#ref-38-values-files">Values files</a><a href="#ref-40-builtin-objects">Builtin objects</a><a href="#ref-41-getting-started">Getting started</a><a href="#ref-47-named-templates">Named templates</a><a href="#ref-52-yaml-techniques">YAML techniques</a><a href="#ref-61-control-structures">Control structures</a><a href="#ref-66-functions-and-pipelines">Functions and pipelines</a><a href="#ref-71-sources-and-reuse">Sources and reuse</a></div><small role="status" id="none" hidden data-i="noMatches">No matches.</small></aside>
+<div id="paper"><div class="banner">
+<a class="eyebrow" href="../../#cat-8"><img src="../../assets/icons/ops-helm.svg" alt="">DevOps Tools</a><h1>Helm Cheat Sheet<span>.</span></h1>
+<p>Render a reusable chart, override values and inspect generated Kubernetes manifests offline.</p>
+<div class="controls"><span class="filetag">HTML</span><a href="README.md"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M10 12.5 8 15l2 2.5" />
+  <path d="m14 12.5 2 2.5-2 2.5" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z" />
+</svg><span data-i="viewSource">View source</span></a><a href="helm-cheat-sheet.pdf" download><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <polyline points="7 10 12 15 17 10" />
+  <line x1="12" x2="12" y1="15" y2="3" />
+</svg>PDF</a><a download="helm-starter.zip" href="starter.zip">Starter ZIP</a><a href="reference-sources.zip" download>Sources</a><button id="share" data-i="copyLink">Copy link</button><button id="mark">Bookmark</button></div></div>
+
+<div id="docbody" class="markdown-body">
+<!-- POST BODY START -->
+<p>Render a reusable chart, override values and inspect generated Kubernetes manifests offline.</p>
+<section id="cli-reference"><h2 id="command-guide">Helm commands</h2><p>Use Helm with a lab kubeconfig and a chart directory named web. Release names are scoped to namespaces. Check local flags with helm help before switching major versions.</p><p>Choose individual Bash examples by task. These are independent recipes, not a script to run in order. Replace sample names and IDs before use. Check covers inspection and diagnostics. Change includes local writes, service actions and deployments. Remove marks cleanup that can delete data. Verify the target and backups first.</p><p><a href="https://helm.sh/docs/helm/">Official reference</a> · 33 commands</p><div class="cli-jump"><a href="#cli-group-0">Chart authoring</a><a href="#cli-group-1">Repositories and registries</a><a href="#cli-group-2">Releases</a></div><div class="cli-group"><h3 id="cli-group-0">Chart authoring</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Identify the client release.</p><pre><code class="language-bash">helm version</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Locate configuration and caches.</p><pre><code class="language-bash">helm env</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check installed extensions.</p><pre><code class="language-bash">helm plugin list</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Scaffold a chart in a fresh directory.</p><pre><code class="language-bash">helm create web</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Review chart metadata.</p><pre><code class="language-bash">helm show chart ./web</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Read available default settings.</p><pre><code class="language-bash">helm show values ./web</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Read chart usage notes.</p><pre><code class="language-bash">helm show readme ./web</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check dependency resolution.</p><pre><code class="language-bash">helm dependency list ./web</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Resolve dependency ranges and update the lock.</p><pre><code class="language-bash">helm dependency update ./web</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Reconstruct dependencies from a committed lock.</p><pre><code class="language-bash">helm dependency build ./web</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check chart structure with lab values.</p><pre><code class="language-bash">helm lint ./web -f lab.yaml</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Render locally. Avoid sharing rendered Secret manifests.</p><pre><code class="language-bash">helm template demo ./web -n lab -f lab.yaml</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Review just the Service template.</p><pre><code class="language-bash">helm template demo ./web --show-only templates/service.yaml</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Create a versioned chart archive.</p><pre><code class="language-bash">helm package ./web --destination .</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-1">Repositories and registries</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect configured repositories.</p><pre><code class="language-bash">helm repo list</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Register the community chart index.</p><pre><code class="language-bash">helm repo add prometheus-community https://prometheus-community.github.io/helm-charts</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Refresh cached indexes.</p><pre><code class="language-bash">helm repo update</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Compare published chart versions.</p><pre><code class="language-bash">helm search repo prometheus-community/prometheus --versions</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Download the chart for inspection.</p><pre><code class="language-bash">helm pull prometheus-community/prometheus</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Authenticate to a trusted OCI registry.</p><pre><code class="language-bash">helm registry login registry.example.com</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Upload an existing chart package.</p><pre><code class="language-bash">helm push web-0.1.0.tgz oci://registry.example.com/charts</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-2">Releases</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Find release names across namespaces.</p><pre><code class="language-bash">helm list -A</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Identify failed operations.</p><pre><code class="language-bash">helm list -n lab --failed</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Simulate installation with Secret manifests omitted on supported versions.</p><pre><code class="language-bash">helm install demo ./web -n lab --dry-run --hide-secret</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Install or update and wait for readiness.</p><pre><code class="language-bash">helm upgrade --install demo ./web -n lab --create-namespace -f lab.yaml --wait --timeout 5m</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect release state and notes.</p><pre><code class="language-bash">helm status demo -n lab</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Review computed values privately because they can include credentials.</p><pre><code class="language-bash">helm get values demo -n lab --all</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect stored rendered resources in a private terminal.</p><pre><code class="language-bash">helm get manifest demo -n lab</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check hooks associated with lifecycle events.</p><pre><code class="language-bash">helm get hooks demo -n lab</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Run the chart test hooks in the cluster.</p><pre><code class="language-bash">helm test demo -n lab --logs</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Identify the last successful revision.</p><pre><code class="language-bash">helm history demo -n lab</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Restore a reviewed revision and check readiness.</p><pre><code class="language-bash">helm rollback demo 2 -n lab --wait</code></pre></div>
+<div class="cli-item" data-effect="Remove"><p><strong>Remove</strong> Remove managed resources while retaining release history. Check persistent data first.</p><pre><code class="language-bash">helm uninstall demo -n lab --keep-history</code></pre></div>
+</div></section>
+<h2 id="quick-reference">Quick reference</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Chart.yaml</code></td>
+<td>Package metadata</td>
+</tr>
+<tr>
+<td><code>values.yaml</code></td>
+<td>Default inputs</td>
+</tr>
+<tr>
+<td><code>.Release.Name</code></td>
+<td>Name supplied at render time</td>
+</tr>
+<tr>
+<td><code>quote</code></td>
+<td>Emit a YAML string</td>
+</tr>
+</tbody></table>
+<h2 id="before-you-start">Before you start</h2>
+<p>Helm 3 or 4. Run from the parent of the notes directory. These commands render locally without a cluster.</p>
+<p>Extract the Starter ZIP or save the files below with the indicated paths. Shell examples use a POSIX terminal.</p>
+<h2 id="starter-files">Starter files</h2>
+<h3 id="noteschartyaml"><code>notes/Chart.yaml</code></h3>
+<pre><code class="language-yaml">apiVersion: v2
+name: notes
+version: 0.1.0
+type: application
+</code></pre>
+<h3 id="notesvaluesyaml"><code>notes/values.yaml</code></h3>
+<pre><code class="language-yaml">message: "Welcome"
+</code></pre>
+<h3 id="notestemplatesconfigyaml"><code>notes/templates/config.yaml</code></h3>
+<pre><code class="language-yaml">apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-settings
+data:
+  greeting: {{ required "Set message" .Values.message | quote }}
+</code></pre>
+<h2 id="lint-and-render">Lint and render</h2>
+<pre><code class="language-bash">helm lint ./notes
+helm template preview ./notes
+helm template preview ./notes --set-string message=42
+</code></pre>
+<p>The resource is named <code>preview-settings</code>. Quoting keeps the numeric-looking greeting compatible with ConfigMap string values.</p>
+<h2 id="compare-environments">Compare environments</h2>
+<pre><code class="language-bash">helm template staging ./notes &gt; default.yaml
+helm template staging ./notes --set-string message=Ready &gt; changed.yaml
+diff -u default.yaml changed.yaml
+helm package ./notes
+</code></pre>
+<p>Only the greeting should differ. A diff exit code of 1 indicates changed lines. The package name includes the chart version.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<p><strong>Missing input</strong> — Run <code>helm template demo ./notes --set-string message=</code> to exercise the required-value check.</p>
+<p><strong>Unexpected override</strong> — Inspect later values files and command-line overrides. The rightmost override wins for the same key.</p>
+<h2 id="further-reading">Further reading</h2>
+<p><a href="https://helm.sh/docs/chart_template_guide/">Helm documentation</a></p>
+
+<h2 id="ref-1-practice-lab">Practice lab</h2>
+<h3 id="ref-2-one-override-changes-a-value-type">One override changes a value type</h3>
+<p>Render a chart twice with an identifier such as 0012. Compare a numeric override with a string override. Confirm that identifiers stay quoted while replica counts remain numbers. Add a values schema to reject the wrong type before rendering.</p>
+<h2 id="ref-3-helm-reference">Helm reference</h2>
+<p>The following sections adapt project documentation. Examples are independent excerpts and may require the surrounding setup in their linked sources.</p>
+<h2 id="ref-4-charts">Charts</h2>
+<p><a href="https://github.com/helm/helm-www/blob/main/docs/topics/charts.mdx">Source · helm/helm-www</a></p>
+<p>Helm uses a packaging format called <em>charts</em>. A chart is a collection of files that describe a related set of Kubernetes resources. A single chart might be used to deploy something simple, like a memcached pod, or something complex, like a full web app stack with HTTP servers, databases, caches, and so on.</p>
+<p>Charts are created as files laid out in a particular directory tree. They can be packaged into versioned archives to be deployed.</p>
+<p>If you want to download and look at the files for a published chart, without installing it, you can do so with <code>helm pull chartrepo/chartname</code>.</p>
+<p>This document explains the chart format, and provides basic guidance for building charts with Helm.</p>
+<h3 id="ref-5-the-chart-file-structure">The Chart File Structure</h3>
+<p>A chart is organized as a collection of files inside of a directory. The directory name is the name of the chart (without versioning information). Thus, a chart describing WordPress would be stored in a <code>wordpress/</code> directory.</p>
+<p>Inside of this directory, Helm will expect a structure that matches this:</p>
+<pre><code class="language-text">wordpress/
+  Chart.yaml          # A YAML file containing information about the chart
+  LICENSE             # OPTIONAL: A plain text file containing the license for the chart
+  README.md           # OPTIONAL: A human-readable README file
+  values.yaml         # The default configuration values for this chart
+  values.schema.json  # OPTIONAL: A JSON Schema for imposing a structure on the values.yaml file
+  charts/             # A directory containing any charts upon which this chart depends.
+  crds/               # Custom Resource Definitions
+  templates/          # A directory of templates that, when combined with values,
+                      # will generate valid Kubernetes manifest files.
+  templates/NOTES.txt # OPTIONAL: A plain text file containing short usage notes
+</code></pre>
+<p>Helm reserves use of the <code>charts/</code>, <code>crds/</code>, and <code>templates/</code> directories, and of the listed file names. Other files will be left as they are.</p>
+<h3 id="ref-6-the-chart-yaml-file">The Chart.yaml File</h3>
+<p>As of v3.3.2, additional fields are not allowed. The recommended approach is to add custom metadata in <code>annotations</code>.</p>
+<h3 id="ref-7-charts-and-versioning">Charts and Versioning</h3>
+<p>Every chart must have a version number. A version should follow the SemVer 2 standard but it is not strictly enforced. Unlike Helm Classic, Helm v2 and later uses version numbers as release markers. Packages in repositories are identified by name plus version.</p>
+<p>For example, an <code>nginx</code> chart whose version field is set to <code>version: 1.2.3</code> will be named:</p>
+<pre><code class="language-text">nginx-1.2.3.tgz
+</code></pre>
+<p>More complex SemVer 2 names are also supported, such as <code>version: 1.2.3-alpha.1+ef365</code>. But non-SemVer names are explicitly disallowed by the system. Subject to exception are versions in format <code>x</code> or <code>x.y</code>. For example, if there is a leading v or a version listed without all 3 parts (e.g. v1.2) it will attempt to coerce it into a valid semantic version (e.g., v1.2.0).</p>
+<p>Whereas Helm Classic and Deployment Manager were both very GitHub oriented when it came to charts, Helm v2 and later does not rely upon or require GitHub or even Git. Consequently, it does not use Git SHAs for versioning at all.</p>
+<p>The <code>version</code> field inside of the <code>Chart.yaml</code> is used by many of the Helm tools, including the CLI. When generating a package, the <code>helm package</code> command will use the version that it finds in the <code>Chart.yaml</code> as a token in the package name. The system assumes that the version number in the chart package name matches the version number in the <code>Chart.yaml</code>. Failure to meet this assumption will cause an error.</p>
+<h3 id="ref-8-the-apiversion-field">The apiVersion Field</h3>
+<p>The <code>apiVersion</code> field should be <code>v2</code> for Helm charts that require at least Helm</p>
+<p>Charts supporting previous Helm versions have an <code>apiVersion</code> set to <code>v1</code> and are still installable by Helm 3.</p>
+<p>A <code>dependencies</code> field defining chart dependencies, which were located in a separate <code>requirements.yaml</code> file for <code>v1</code> charts (see Chart Dependencies).</p>
+<p>The <code>type</code> field, discriminating application and library charts (see Chart Types).</p>
+<h3 id="ref-9-the-appversion-field">The appVersion Field</h3>
+<p>Note that the <code>appVersion</code> field is not related to the <code>version</code> field. It is a way of specifying the version of the application. For example, the <code>drupal</code> chart may have an <code>appVersion: "8.2.1"</code>, indicating that the version of Drupal included in the chart (by default) is <code>8.2.1</code>. This field is informational, and has no impact on chart version calculations. Wrapping the version in quotes is highly recommended. It forces the YAML parser to treat the version number as a string. Leaving it unquoted can lead to parsing issues in some cases. For example, YAML interprets <code>1.0</code> as a floating point value, and a git commit SHA like <code>1234e10</code> as scientific notation.</p>
+<p>As of Helm v3.5.0, <code>helm create</code> wraps the default <code>appVersion</code> field in quotes.</p>
+<h3 id="ref-10-the-kubeversion-field">The kubeVersion Field</h3>
+<p>The optional <code>kubeVersion</code> field can define semver constraints on supported Kubernetes versions. Helm will validate the version constraints when installing the chart and fail if the cluster runs an unsupported Kubernetes version.</p>
+<p>In this example the version <code>1.14.0</code> is excluded, which can make sense if a bug in certain versions is known to prevent the chart from running properly.</p>
+<p>hyphen ranges for closed intervals, where <code>1.1 - 2.3.4</code> is equivalent to <code>&amp;gt;= 1.1 &amp;lt;= 2.3.4</code>.</p>
+<p>wildcards <code>x</code>, <code>X</code> and <code>*</code>, where <code>1.2.x</code> is equivalent to <code>&amp;gt;= 1.2.0 &amp;lt; 1.3.0</code>.</p>
+<p>tilde ranges (patch version changes allowed), where <code>1.2.3</code> is equivalent to <code>&amp;gt;= 1.2.3 &amp;lt; 1.3.0</code>.</p>
+<p>caret ranges (minor version changes allowed), where <code>^1.2.3</code> is equivalent to <code>&amp;gt;= 1.2.3 &amp;lt; 2.0.0</code>.</p>
+<p>For a detailed explanation of supported semver constraints see Masterminds/semver.</p>
+<h3 id="ref-11-deprecating-charts">Deprecating Charts</h3>
+<p>Update chart's <code>Chart.yaml</code> to mark the chart as deprecated, bumping the version</p>
+<p>Release the new chart version in the Chart Repository</p>
+<p>Remove the chart from the source repository (e.g. git)</p>
+<h3 id="ref-12-chart-types">Chart Types</h3>
+<p>The <code>type</code> field defines the type of chart. There are two types: <code>application</code> and <code>library</code>. Application is the default type and it is the standard chart which can be operated on fully. The library chart provides utilities or functions for the chart builder. A library chart differs from an application chart because it is not installable and usually doesn't contain any resource objects.</p>
+<p>An application chart can be used as a library chart. This is enabled by setting the type to <code>library</code>. The chart will then be rendered as a library chart where all utilities and functions can be leveraged. All resource objects of the chart will not be rendered.</p>
+<h2 id="ref-13-using-helm">Using helm</h2>
+<p><a href="https://github.com/helm/helm-www/blob/main/docs/intro/using_helm.mdx">Source · helm/helm-www</a></p>
+<p>This guide explains the basics of using Helm to manage packages on your Kubernetes cluster. It assumes that you have already installed the Helm client.</p>
+<p>If you are simply interested in running a few quick commands, you may wish to begin with the Quickstart Guide. This chapter covers the particulars of Helm commands, and explains how to use Helm.</p>
+<p>This guide assumes you are familiar with charts, repositories, and releases. For an introduction to these components, see Introduction to Helm.</p>
+<p><code>helm search hub</code> searches the Artifact Hub, which lists helm charts from dozens of different repositories.</p>
+<p><code>helm search repo</code> searches the repositories that you have added to your local helm client (with <code>helm repo add</code>). This search is done over local data, and no public network connection is needed.</p>
+<p>The above searches for all <code>wordpress</code> charts on Artifact Hub.</p>
+<p>With no filter, <code>helm search hub</code> shows you all of the available charts.</p>
+<p><code>helm search hub</code> exposes the URL to the location on artifacthub.io but not the actual Helm repo. <code>helm search hub --list-repo-url</code> exposes the actual Helm repo URL which comes in handy when you are looking to add a new repo: <code>helm repo add [NAME] [URL]</code>.</p>
+<p>Using <code>helm search repo</code>, you can find the names of the charts in repositories you have already added:</p>
+<pre><code class="language-console">$ helm repo add brigade https://brigadecore.github.io/charts
+"brigade" has been added to your repositories
+$ helm search repo brigade
+NAME                          CHART VERSION APP VERSION DESCRIPTION
+brigade/brigade               1.3.2         v1.2.1      Brigade provides event-driven scripting of Kube...
+brigade/brigade-github-app    0.4.1         v0.2.1      The Brigade GitHub App, an advanced gateway for...
+brigade/brigade-github-oauth  0.2.0         v0.20.0     The legacy OAuth GitHub Gateway for Brigade
+brigade/brigade-k8s-gateway   0.1.0                     A Helm chart for Kubernetes
+brigade/brigade-project       1.0.0         v1.0.0      Create a Brigade project
+brigade/kashti                0.4.0         v0.4.0      A Helm chart for Kubernetes
+</code></pre>
+<p>Helm search uses a fuzzy string matching algorithm, so you can type parts of words or phrases:</p>
+<pre><code class="language-console">$ helm search repo kash
+NAME            CHART VERSION APP VERSION DESCRIPTION
+brigade/kashti  0.4.0         v0.4.0      A Helm chart for Kubernetes
+</code></pre>
+<p>Search is a good way to find available packages. Once you have found a package you want to install, you can use <code>helm install</code> to install it.</p>
+<p>To install a new package, use the <code>helm install</code> command. At its simplest, it takes two arguments: A release name that you pick, and the name of the chart you want to install.</p>
+<p>Now the <code>wordpress</code> chart is installed. Note that installing a chart creates a new <em>release</em> object. The release above is named <code>happy-panda</code>. (If you want Helm to generate a name for you, leave off the release name and use <code>--generate-name</code>.)</p>
+<p>During installation, the <code>helm</code> client will print useful information about which resources were created, what the state of the release is, and also whether there are additional configuration steps you can or should take.</p>
+<p>Helm does not wait until all of the resources are running before it exits. Many charts require Docker images that are over 600MB in size, and may take a long time to install into the cluster.</p>
+<p>The above shows the current state of your release.</p>
+<h3 id="ref-14-customizing-the-chart-before-installing">Customizing the Chart Before Installing</h3>
+<p>Installing the way we have here will only use the default configuration options for this chart. Many times, you will want to customize the chart to use your preferred configuration.</p>
+<p>To see what options are configurable on a chart, use <code>helm show values</code>:</p>
+<pre><code class="language-console">$ helm show values bitnami/wordpress
+## Global Docker image parameters
+## Please, note that this will override the image parameters, including dependencies, configured to use the global value
+## Current available global Docker image parameters: imageRegistry and imagePullSecrets
+##
+# global:
+#   imageRegistry: myRegistryName
+#   imagePullSecrets:
+#     - myRegistryKeySecretName
+#   storageClass: myStorageClass
+
+## Bitnami WordPress image version
+## ref: https://hub.docker.com/r/bitnami/wordpress/tags/
+##
+image:
+  registry: docker.io
+  repository: bitnami/wordpress
+  tag: 5.6.0-debian-10-r35
+  [..]
+</code></pre>
+<p>You can then override any of these settings in a YAML formatted file, and then pass that file during installation.</p>
+<pre><code class="language-console">$ echo '{mariadb.auth.database: user0db, mariadb.auth.username: user0}' &gt; values.yaml
+$ helm install -f values.yaml bitnami/wordpress --generate-name
+</code></pre>
+<p>The above will create a default MariaDB user with the name <code>user0</code>, and grant this user access to a newly created <code>user0db</code> database, but will accept all the rest of the defaults for that chart.</p>
+<p><code>--values</code> (or <code>-f</code>): Specify a YAML file with overrides. This can be specified multiple times and the rightmost file will take precedence</p>
+<p><code>--set</code>: Specify overrides on the command line.</p>
+<p>If both are used, <code>--set</code> values are merged into <code>--values</code> with higher precedence. Overrides specified with <code>--set</code> are persisted in a Secret. Values that have been <code>--set</code> can be viewed for a given release with <code>helm get values </code>. Values that have been <code>--set</code> can be cleared by running <code>helm upgrade</code> with <code>--reset-values</code> specified.</p>
+<h3 id="ref-15-the-format-and-limitations-of-set">The Format and Limitations of --set</h3>
+<p>The <code>--set</code> option takes zero or more name/value pairs. At its simplest, it is used like this: <code>--set name=value</code>. The YAML equivalent of that is:</p>
+<pre><code class="language-yaml">name: value
+</code></pre>
+<p>Multiple values are separated by <code>,</code> characters. So <code>--set a=b,c=d</code> becomes:</p>
+<pre><code class="language-yaml">a: b
+c: d
+</code></pre>
+<p>More complex expressions are supported. For example, <code>--set outer.inner=value</code> is translated into this:</p>
+<pre><code class="language-yaml">outer:
+  inner: value
+</code></pre>
+<p>Certain name/key can be set to be <code>null</code> or to be an empty array <code>[]</code>. For example, <code>--set name=[],a=null</code> translates</p>
+<pre><code class="language-yaml">name:
+  - a
+  - b
+  - c
+a: b
+</code></pre>
+<h3 id="ref-16-more-installation-methods">More Installation Methods</h3>
+<p>A chart repository (as we've seen above)</p>
+<p>A local chart archive (<code>helm install foo foo-0.1.1.tgz</code>)</p>
+<p>An unpacked chart directory (<code>helm install foo path/to/foo</code>)</p>
+<p>When a new version of a chart is released, or when you want to change the configuration of your release, you can use the <code>helm upgrade</code> command.</p>
+<p>An upgrade takes an existing release and upgrades it according to the information you provide. Because Kubernetes charts can be large and complex, Helm tries to perform the least invasive upgrade. It will only update things that have changed since the last release.</p>
+<p>We can use <code>helm get values</code> to see whether that new setting took effect.</p>
+<p>Now, if something does not go as planned during a release, it is easy to roll back to a previous release using <code>helm rollback [RELEASE] [REVISION]</code>.</p>
+<p>The above rolls back our happy-panda to its very first release version. A release version is an incremental revision. Every time an install, upgrade, or rollback happens, the revision number is incremented by 1. The first revision number is always 1. And we can use <code>helm history [RELEASE]</code> to see revision numbers for a certain release.</p>
+<h2 id="ref-17-chart-repository">Chart repository</h2>
+<p><a href="https://github.com/helm/helm-www/blob/main/docs/topics/chart_repository.md">Source · helm/helm-www</a></p>
+<p>This section explains how to create and work with Helm chart repositories. At a high level, a chart repository is a location where packaged charts can be stored and shared.</p>
+<p>The distributed community Helm chart repository is located at Artifact Hub and welcomes participation. But Helm also makes it possible to create and run your own chart repository. This guide explains how to do so. If you are considering creating a chart repository, you may want to consider using an OCI registry instead.</p>
+<h3 id="ref-18-prerequisites">Prerequisites</h3>
+<p>Go through the Quickstart Guide</p>
+<p>Read through the Charts document</p>
+<h3 id="ref-19-create-a-chart-repository">Create a chart repository</h3>
+<p>A <em>chart repository</em> is an HTTP server that houses an <code>index.yaml</code> file and optionally some packaged charts. When you're ready to share your charts, the preferred way to do so is by uploading them to a chart repository.</p>
+<p>As of Helm 2.2.0, client-side SSL auth to a repository is supported. Other authentication protocols may be available as plugins.</p>
+<p>Because a chart repository can be any HTTP server that can serve YAML and tar files and can answer GET requests, you have a plethora of options when it comes down to hosting your own chart repository. For example, you can use a Google Cloud Storage (GCS) bucket, Amazon S3 bucket, GitHub Pages, or even create your own web server.</p>
+<h3 id="ref-20-the-chart-repository-structure">The chart repository structure</h3>
+<p>A chart repository consists of packaged charts and a special file called <code>index.yaml</code> which contains an index of all of the charts in the repository. Frequently, the charts that <code>index.yaml</code> describes are also hosted on the same server, as are the provenance files.</p>
+<p>For example, the layout of the repository  might look like this:</p>
+<pre><code>charts/
+  |
+  |- index.yaml
+  |
+  |- alpine-0.1.2.tgz
+  |
+  |- alpine-0.1.2.tgz.prov
+</code></pre>
+<p>In this case, the index file would contain information about one chart, the Alpine chart, and provide the download URL  for that chart.</p>
+<p>It is not required that a chart package be located on the same server as the <code>index.yaml</code> file. However, doing so is often the easiest.</p>
+<h3 id="ref-21-the-index-file">The index file</h3>
+<p>The index file is a yaml file called <code>index.yaml</code>. It contains some metadata about the package, including the contents of a chart's <code>Chart.yaml</code> file. A valid chart repository must have an index file. The index file contains information about each chart in the chart repository. The <code>helm repo index</code> command will generate an index file based on a given local directory that contains packaged charts.</p>
+<h3 id="ref-22-hosting-chart-repositories">Hosting Chart Repositories</h3>
+<p>This part shows several ways to serve a chart repository.</p>
+<h3 id="ref-23-google-cloud-storage">Google Cloud Storage</h3>
+<p>The first step is to create your GCS bucket. We'll call ours <code>fantastic-charts</code>.</p>
+<p>Next, make your bucket public by editing the bucket permissions.</p>
+<p>Congratulations, now you have an empty GCS bucket ready to serve charts!</p>
+<h3 id="ref-24-cloudsmith">Cloudsmith</h3>
+<p>You can also set up chart repositories using Cloudsmith.</p>
+<h3 id="ref-25-jfrog-artifactory">JFrog Artifactory</h3>
+<p>Similarly, you can also set up chart repositories using JFrog Artifactory.</p>
+<h3 id="ref-26-github-pages-example">GitHub Pages example</h3>
+<p>In a similar way you can create charts repository using GitHub Pages.</p>
+<p>By configuring a project to serve the contents of its <code>docs/</code> directory</p>
+<p>By configuring a project to serve a particular branch</p>
+<p>We'll take the second approach, though the first is just as easy.</p>
+<p>The first step will be to create your gh-pages branch. You can do that locally as.</p>
+<pre><code class="language-console">$ git checkout -b gh-pages
+</code></pre>
+<p>By default Source usually gets set to gh-pages branch. If this is not set by default, then select it.</p>
+<p>You can use a custom domain there if you wish so.</p>
+<p>And check that Enforce HTTPS is ticked, so the HTTPS will be used when charts are served.</p>
+<p>In such setup you can use your default branch to store your charts code, and gh-pages branch as charts repository, e.g.: <code>The demonstration TS Charts repository is accessible at</code></p>
+<p>If you have decided to use GitHub pages to host the chart repository, check out Chart Releaser Action. Chart Releaser Action is a GitHub Action workflow to turn a GitHub project into a self-hosted Helm chart repo, using helm/chart-releaser CLI tool.</p>
+<h3 id="ref-27-ordinary-web-servers">Ordinary web servers</h3>
+<p>Put your index and charts in a directory that the server can serve</p>
+<p>Make sure the <code>index.yaml</code> file can be accessed with no authentication requirement</p>
+<p>Make sure <code>yaml</code> files are served with the correct content type (<code>text/yaml</code> or <code>text/x-yaml</code>)</p>
+<p>For example, if you want to serve your charts out of <code>$WEBROOT/charts</code>, make sure there is a <code>charts/</code> directory in your web root, and put the index file and charts inside of that folder.</p>
+<h3 id="ref-28-chartmuseum-repository-server">ChartMuseum Repository Server</h3>
+<p>ChartMuseum is an open-source Helm Chart Repository server written in Go (Golang), with support for cloud storage backends, including Google Cloud Storage, Amazon S3, Microsoft Azure Blob Storage, Alibaba Cloud OSS Storage, Openstack Object Storage, Oracle Cloud Infrastructure Object Storage, Baidu Cloud BOS Storage, Tencent Cloud Object Storage, DigitalOcean Spaces, Minio, and etcd.</p>
+<p>You can also use the ChartMuseum server to host a chart repository from a local file system.</p>
+<h3 id="ref-29-gitlab-package-registry">GitLab Package Registry</h3>
+<p>With GitLab you can publish Helm charts in your project’s Package Registry.</p>
+<h3 id="ref-30-managing-chart-repositories">Managing Chart Repositories</h3>
+<p>Now that you have a chart repository, the last part of this guide explains how to maintain charts in that repository.</p>
+<h3 id="ref-31-store-charts-in-your-chart-repository">Store charts in your chart repository</h3>
+<p>Now that you have a chart repository, let's upload a chart and an index file to the repository. Charts in a chart repository must be packaged (<code>helm package chart-name/</code>) and versioned correctly (following SemVer 2 guidelines).</p>
+<h2 id="ref-32-charts-tips-and-tricks">Charts tips and tricks</h2>
+<p><a href="https://github.com/helm/helm-www/blob/main/docs/howto/charts_tips_and_tricks.md">Source · helm/helm-www</a></p>
+<h3 id="ref-33-know-your-template-functions">Know Your Template Functions</h3>
+<p>Helm uses Go templates for templating your resource files. While Go ships several built-in functions, we have added many others.</p>
+<p>First, we added all of the functions in the Sprig library, except <code>env</code> and <code>expandenv</code>, for security reasons.</p>
+<p>We also added two special template functions: <code>include</code> and <code>required</code>. The <code>include</code> function allows you to bring in another template, and then pass the results to other template functions. The <code>required</code> function allows you to declare a particular values entry as required for template rendering. If the value is empty, the template rendering will fail with a user submitted error message.</p>
+<p>Go provides a way of including one template in another using a built-in <code>template</code> directive. However, the built-in function cannot be used in Go template pipelines.</p>
+<p>The above includes a template called <code>toYaml</code>, passes it <code>$value</code>, and then passes the output of that template to the <code>nindent</code> function. Using the <code> </code> pattern makes it easier to read the <code>include</code> in context, because it chomps the whitespace to the left (including the previous newline), then the <code>nindent</code> re-adds the newline and indents the included content by the requested amount.</p>
+<p>Because YAML ascribes significance to indentation levels and whitespace, this is one great way to include snippets of code, but handle indentation in a relevant context.</p>
+<p>This template snippet includes a template called <code>mytpl</code>, then lowercases the result, then wraps that in double quotes.</p>
+<p>Go provides a <code>missingkey</code> template option to control behavior when a map is indexed with a key that's not present in the map. There may be situations where a chart developer wants to enforce this behavior for select values in the <code>values.yaml</code> file.</p>
+<p>The <code>required</code> function gives developers the ability to declare a value entry as required for template rendering. If the entry is empty in <code>values.yaml</code>, the template will not render and will return an error message supplied by the developer.</p>
+<p>The above will render the template when <code>.Values.foo</code> is defined, but will fail to render and exit when <code>.Values.foo</code> is undefined.</p>
+<p>But when working with integers <em>do not quote the values.</em> That can, in many cases, cause parsing errors inside of Kubernetes.</p>
+<p>This remark does not apply to env variables values which are expected to be string, even if they represent integers:</p>
+<pre><code class="language-yaml">env:
+  - name: HOST
+    value: "http://host"
+  - name: PORT
+    value: "1234"
+</code></pre>
+<p>The <code>tpl</code> function allows developers to evaluate strings as templates inside a template. This is useful to pass a template string as a value to a chart or render external configuration files. Syntax: <code> </code></p>
+<h3 id="ref-34-automatically-roll-deployments">Automatically Roll Deployments</h3>
+<p>Often times ConfigMaps or Secrets are injected as configuration files in containers or there are other external dependency changes that require rolling pods. Depending on the application a restart may be required should those be updated with a subsequent <code>helm upgrade</code>, but if the deployment spec itself didn't change the application keeps running with the old configuration resulting in an inconsistent deployment.</p>
+<p>If you're adding this to a library chart you won't be able to access your file in <code>$.Template.BasePath</code>. Instead you can reference your definition with <code> </code>.</p>
+<p>Each invocation of the template function will generate a unique random string. This means that if it's necessary to sync the random strings used by multiple resources, all relevant resources will need to be in the same template file.</p>
+<p>Both of these methods allow your Deployment to leverage the built in update strategy logic to avoid taking downtime.</p>
+<p>In the past we recommended using the <code>--recreate-pods</code> flag as another option. This flag has been marked as deprecated in Helm 3 in favor of the more declarative method above.</p>
+<h3 id="ref-35-tell-helm-not-to-uninstall-a-resource">Tell Helm Not To Uninstall a Resource</h3>
+<p>Sometimes there are resources that should not be uninstalled when Helm runs a <code>helm uninstall</code>. Chart developers can add an annotation to a resource to prevent it from being uninstalled.</p>
+<p>The annotation <code>helm.sh/resource-policy: keep</code> instructs Helm to skip deleting this resource when a helm operation (such as <code>helm uninstall</code>, <code>helm upgrade</code> or <code>helm rollback</code>) would result in its deletion. <em>However</em>, this resource becomes orphaned. Helm will no longer manage it in any way. This can lead to problems if using <code>helm install --replace</code> on a release that has already been uninstalled, but has kept resources.</p>
+<p>Sometimes you want to create some reusable parts in your chart, whether they're blocks or template partials. And often, it's cleaner to keep these in their own files.</p>
+<p>In the <code>templates/</code> directory, any file that begins with an underscore(<code>_</code>) is not expected to output a Kubernetes manifest file. So by convention, helper templates and partials are placed in a <code>_helpers.tpl</code> file.</p>
+<h3 id="ref-36-complex-charts-with-many-dependencies">Complex Charts with Many Dependencies</h3>
+<p>Many of the charts in the CNCF Artifact Hub are "building blocks" for creating more advanced applications. But charts may be used to create instances of large-scale applications. In such cases, a single umbrella chart may have multiple subcharts, each of which functions as a piece of the whole.</p>
+<h2 id="ref-37-variables">Variables</h2>
+<p><a href="https://github.com/helm/helm-www/blob/main/docs/chart_template_guide/variables.md">Source · helm/helm-www</a></p>
+<p>With functions, pipelines, objects, and control structures under our belts, we can turn to one of the more basic ideas in many programming languages: variables. In templates, they are less frequently used. But we will see how to use them to simplify code, and to make better use of <code>with</code> and <code>range</code>.</p>
+<p><code>Release.Name</code> is not inside of the scope that's restricted in the <code>with</code> block. One way to work around scoping issues is to assign objects to variables that can be accessed without respect to the present scope.</p>
+<p>In Helm templates, a variable is a named reference to another object. It follows the form <code>$name</code>. Variables are assigned with a special assignment operator: <code>:=</code>. We can rewrite the above to use a variable for <code>Release.Name</code>.</p>
+<p>Notice that before we start the <code>with</code> block, we assign <code>$relname :=.Release.Name</code>. Now inside of the <code>with</code> block, the <code>$relname</code> variable still points to the release name.</p>
+<p>Running that will produce this:</p>
+<pre><code class="language-yaml"># Source: mychart/templates/configmap.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: viable-badger-configmap
+data:
+  myvalue: "Hello World"
+  drink: "coffee"
+  food: "PIZZA"
+  release: viable-badger
+</code></pre>
+<p>Note that <code>range</code> comes first, then the variables, then the assignment operator, then the list. This will assign the integer index (starting from zero) to <code>$index</code> and the value to <code>$topping</code>. Running it will produce:</p>
+<pre><code class="language-yaml">  toppings: |-
+      0: mushrooms
+      1: cheese
+      2: peppers
+      3: onions
+</code></pre>
+<p>Now on the first iteration, <code>$key</code> will be <code>drink</code> and <code>$val</code> will be <code>coffee</code>, and on the second, <code>$key</code> will be <code>food</code> and <code>$val</code> will be <code>pizza</code>. Running the above will generate this:</p>
+<pre><code class="language-yaml"># Source: mychart/templates/configmap.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: eager-rabbit-configmap
+data:
+  myvalue: "Hello World"
+  drink: "coffee"
+  food: "pizza"
+</code></pre>
+<p>Variables are normally not "global". They are scoped to the block in which they are declared. Earlier, we assigned <code>$relname</code> in the top level of the template. That variable will be in scope for the entire template. But in our last example, <code>$key</code> and <code>$val</code> will only be in scope inside of the <code> </code> block.</p>
+<p>However, there is one variable that will always point to the root context: - <code>$</code> -. This can be very useful when you are looping in a range and you need to know the chart's release name.</p>
+<p>So far we have looked at just one template declared in just one file. But one of the powerful features of the Helm template language is its ability to declare multiple templates and use them together. We'll turn to that in the next section.</p>
+<h2 id="ref-38-values-files">Values files</h2>
+<p><a href="https://github.com/helm/helm-www/blob/main/docs/chart_template_guide/values_files.mdx">Source · helm/helm-www</a></p>
+<p>The <code>values.yaml</code> file in the chart</p>
+<p>If this is a subchart, the <code>values.yaml</code> file of a parent chart</p>
+<p>A values file is passed into <code>helm install</code> or <code>helm upgrade</code> with the <code>-f</code> flag (<code>helm install -f myvals.yaml./mychart</code>)</p>
+<p>Individual parameters are passed with <code>--set</code> (such as <code>helm install --set foo=bar./mychart</code>)</p>
+<p>The list above is in order of specificity: <code>values.yaml</code> is the default, which can be overridden by a parent chart's <code>values.yaml</code>, which can in turn be overridden by a user-supplied values file, which can in turn be overridden by <code>--set</code> parameters.</p>
+<p>Values files are plain YAML files. Let's edit <code>mychart/values.yaml</code> and then edit our ConfigMap template.</p>
+<p>Removing the defaults in <code>values.yaml</code>, we'll set just one parameter:</p>
+<pre><code class="language-yaml">favoriteDrink: coffee
+</code></pre>
+<p>Notice on the last line we access <code>favoriteDrink</code> as an attribute of <code>Values</code>: <code> </code>.</p>
+<p>Let's see how this renders.</p>
+<p>Since <code>--set</code> has a higher precedence than the default <code>values.yaml</code> file, our template generates <code>drink: slurm</code>.</p>
+<p>Values files can contain more structured content, too. For example, we could create a <code>favorite</code> section in our <code>values.yaml</code> file, and then add several keys there:</p>
+<pre><code class="language-yaml">favorite:
+  drink: coffee
+  food: pizza
+</code></pre>
+<p>While structuring data this way is possible, the recommendation is that you keep your values trees shallow, favoring flatness. When we look at assigning values to subcharts, we'll see how values are named using a tree structure.</p>
+<h3 id="ref-39-deleting-a-default-key">Deleting a default key</h3>
+<p>If you need to delete a key from the default values, you may override the value of the key to be <code>null</code>, in which case Helm will remove the key from the overridden values merge.</p>
+<p>For example, the stable Drupal chart allows configuring the liveness probe, in case you configure a custom image. Here are the default values:</p>
+<pre><code class="language-yaml">livenessProbe:
+  httpGet:
+    path: /user/login
+    port: http
+  initialDelaySeconds: 120
+</code></pre>
+<p>If you try to override the livenessProbe handler to <code>exec</code> instead of <code>httpGet</code> using <code>--set 'livenessProbe.exec.command={cat,docroot/CHANGELOG.txt}'</code>, Helm will coalesce the default and overridden keys together, resulting in the following YAML:</p>
+<pre><code class="language-yaml">livenessProbe:
+  httpGet:
+    path: /user/login
+    port: http
+  exec:
+    command:
+    - cat
+    - docroot/CHANGELOG.txt
+  initialDelaySeconds: 120
+</code></pre>
+<p>However, Kubernetes would then fail because you can not declare more than one livenessProbe handler. To overcome this, you may instruct Helm to delete the <code>livenessProbe.httpGet</code> by setting it to null:</p>
+<pre><code class="language-sh">helm install stable/drupal --set image=my-registry/drupal:0.1.0 --set 'livenessProbe.exec.command={cat,docroot/CHANGELOG.txt}' --set livenessProbe.httpGet=null
+</code></pre>
+<p>At this point, we've seen several built-in objects, and used them to inject information into a template. Now we will take a look at another aspect of the template engine: functions and pipelines.</p>
+<h2 id="ref-40-builtin-objects">Builtin objects</h2>
+<p><a href="https://github.com/helm/helm-www/blob/main/docs/chart_template_guide/builtin_objects.md">Source · helm/helm-www</a></p>
+<p>Objects are passed into a template from the template engine. And your code can pass objects around (we'll see examples when we look at the <code>with</code> and <code>range</code> statements). There are even a few ways to create new objects within your templates, like with the <code>tuple</code> function we'll see later.</p>
+<p>Objects can be simple, and have just one value. Or they can contain other objects or functions. For example, the <code>Release</code> object contains several objects (like <code>Release.Name</code>) and the <code>Files</code> object has a few functions.</p>
+<p><code>Release.Namespace</code>: The namespace to be released into (if the manifest doesn’t override)</p>
+<p><code>Release.Revision</code>: The revision number for this release. On install, this is 1, and it is incremented with each upgrade and rollback.</p>
+<p><code>Release.Service</code>: The service that is rendering the present template. On Helm, this is always <code>Helm</code>.</p>
+<p><code>Values</code>: Values passed into the template from the <code>values.yaml</code> file and from user-supplied files. By default, <code>Values</code> is empty.</p>
+<p><code>Chart</code>: The contents of the <code>Chart.yaml</code> file. Any data in <code>Chart.yaml</code> will be accessible here. For example <code>-</code> will print out the <code>mychart-0.1.0</code>.</p>
+<p>The available fields are listed in the Charts Guide</p>
+<p><code>Subcharts</code>: This provides access to the scope (.Values,.Charts,.Releases etc.) of subcharts to the parent. For example <code>.Subcharts.mySubChart.myValue</code> to access the <code>myValue</code> in the <code>mySubChart</code> chart.</p>
+<p><code>Files</code>: This provides access to all non-special files in a chart. While you cannot use it to access templates, you can use it to access other files in the chart. See the section Accessing Files for more.</p>
+<p><code>Files.Get</code> is a function for getting a file by name (<code>.Files.Get config.ini</code>)</p>
+<p><code>Files.GetBytes</code> is a function for getting the contents of a file as an array of bytes instead of as a string. This is useful for things like images.</p>
+<p><code>Files.MustGlob</code> is a function that returns a list of files whose names match the given shell glob pattern. Template rendering fails if the pattern is invalid. Available in Helm 4.4.0 and later.</p>
+<p><code>Files.Glob</code> is a deprecated function that works like <code>Files.MustGlob</code>, but matches every file in the chart when the pattern is invalid.</p>
+<p><code>Files.Lines</code> is a function that reads a file line-by-line. This is useful for iterating over each line in a file.</p>
+<p><code>Files.AsSecrets</code> is a function that returns the file bodies as Base 64 encoded strings.</p>
+<p><code>Files.AsConfig</code> is a function that returns file bodies as a YAML map.</p>
+<p><code>Capabilities</code>: This provides information about what capabilities the Kubernetes cluster supports.</p>
+<p><code>Capabilities.APIVersions</code> is a set of versions.</p>
+<p><code>Capabilities.APIVersions.Has $version</code> indicates whether a version (e.g., <code>batch/v1</code>) or resource (e.g., <code>apps/v1/Deployment</code>) is available on the cluster.</p>
+<p><code>Capabilities.KubeVersion</code> and <code>Capabilities.KubeVersion.Version</code> is the Kubernetes version.</p>
+<p><code>Capabilities.KubeVersion.Major</code> is the Kubernetes major version.</p>
+<p><code>Capabilities.KubeVersion.Minor</code> is the Kubernetes minor version.</p>
+<p><code>Capabilities.HelmVersion</code> is the object containing the Helm Version details, it is the same output of <code>helm version</code>.</p>
+<p><code>Capabilities.HelmVersion.Version</code> is the current Helm version in semver format.</p>
+<p><code>Capabilities.HelmVersion.GitCommit</code> is the Helm git sha1.</p>
+<p><code>Capabilities.HelmVersion.GitTreeState</code> is the state of the Helm git tree.</p>
+<p><code>Capabilities.HelmVersion.GoVersion</code> is the version of the Go compiler used.</p>
+<p><code>Template</code>: Contains information about the current template that is being executed</p>
+<p><code>Template.Name</code>: A namespaced file path to the current template (e.g. <code>mychart/templates/mytemplate.yaml</code>)</p>
+<p><code>Template.BasePath</code>: The namespaced path to the templates directory of the current chart (e.g. <code>mychart/templates</code>).</p>
+<p>The built-in values always begin with a capital letter. This is in keeping with Go's naming convention. When you create your own names, you are free to use a convention that suits your team. Some teams, like many whose charts you may see on Artifact Hub, choose to use only initial lower case letters in order to distinguish local names from those built-in. In this guide, we follow that convention.</p>
+<h2 id="ref-41-getting-started">Getting started</h2>
+<p><a href="https://github.com/helm/helm-www/blob/main/docs/chart_template_guide/getting_started.md">Source · helm/helm-www</a></p>
+<p>To get going, let's take a brief look at a Helm chart.</p>
+<h3 id="ref-42-charts">Charts</h3>
+<p>The <code>templates/</code> directory is for template files. When Helm evaluates a chart, it will send all of the files in the <code>templates/</code> directory through the template rendering engine. It then collects the results of those templates and sends them on to Kubernetes.</p>
+<p>The <code>values.yaml</code> file is also important to templates. This file contains the <em>default values</em> for a chart. These values may be overridden by users during <code>helm install</code> or <code>helm upgrade</code>.</p>
+<p>The <code>Chart.yaml</code> file contains a description of the chart. You can access it from within a template.</p>
+<p>The <code>charts/</code> directory <em>may</em> contain other charts (which we call <em>subcharts</em>). Later in this guide we will see how those work when it comes to template rendering.</p>
+<h3 id="ref-43-a-starter-chart">A Starter Chart</h3>
+<p>For this guide, we'll create a simple chart called <code>mychart</code>, and then we'll create some templates inside of the chart.</p>
+<pre><code class="language-console">$ helm create mychart
+Creating mychart
+</code></pre>
+<h3 id="ref-44-a-quick-glimpse-of-mychart-templates">A Quick Glimpse of mychart/templates/</h3>
+<p>If you take a look at the <code>mychart/templates/</code> directory, you'll notice a few files already there.</p>
+<p><code>NOTES.txt</code>: The "help text" for your chart. This will be displayed to your users when they run <code>helm install</code>.</p>
+<p><code>deployment.yaml</code>: A basic manifest for creating a Kubernetes deployment</p>
+<p><code>service.yaml</code>: A basic manifest for creating a service endpoint for your deployment</p>
+<p><code>_helpers.tpl</code>: A place to put template helpers that you can re-use throughout the chart</p>
+<p>And what we're going to do is... <em>remove them all!</em> That way we can work through our tutorial from scratch. We'll actually create our own <code>NOTES.txt</code> and <code>_helpers.tpl</code> as we go.</p>
+<p>When you're writing production grade charts, having basic versions of these charts can be really useful. So in your day-to-day chart authoring, you probably won't want to remove them.</p>
+<h3 id="ref-45-a-first-template">A First Template</h3>
+<p>The first template we are going to create will be a <code>ConfigMap</code>. In Kubernetes, a ConfigMap is simply an object for storing configuration data. Other things, like pods, can access the data in a ConfigMap.</p>
+<p>Because ConfigMaps are basic resources, they make a great starting point for us.</p>
+<p>Let's begin by creating a file called <code>mychart/templates/configmap.yaml</code>:</p>
+<pre><code class="language-yaml">apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mychart-configmap
+data:
+  myvalue: "Hello World"
+</code></pre>
+<p>Template names do not follow a rigid naming pattern. However, we recommend using the extension <code>.yaml</code> for YAML files and <code>.tpl</code> for helpers.</p>
+<p>It is just fine to put a plain YAML file like this in the <code>mychart/templates/</code> directory. When Helm reads this template, it will simply send it to Kubernetes as-is.</p>
+<p>With this simple template, we now have an installable chart. And we can install it like this:</p>
+<pre><code class="language-console">$ helm install full-coral ./mychart
+NAME: full-coral
+LAST DEPLOYED: Tue Nov  1 17:36:01 2016
+NAMESPACE: default
+STATUS: DEPLOYED
+REVISION: 1
+TEST SUITE: None
+</code></pre>
+<p>Using Helm, we can retrieve the release and see the actual template that was loaded.</p>
+<pre><code class="language-console">$ helm get manifest full-coral
+
+---
+# Source: mychart/templates/configmap.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mychart-configmap
+data:
+  myvalue: "Hello World"
+</code></pre>
+<p>The <code>helm get manifest</code> command takes a release name (<code>full-coral</code>) and prints out all of the Kubernetes resources that were uploaded to the server. Each file begins with <code>---</code> to indicate the start of a YAML document, and then is followed by an automatically generated comment line that tells us what template file generated this YAML document.</p>
+<p>From there on, we can see that the YAML data is exactly what we put in our <code>configmap.yaml</code> file.</p>
+<p>Now we can uninstall our release: <code>helm uninstall full-coral</code>.</p>
+<h3 id="ref-46-adding-a-simple-template-call">Adding a Simple Template Call</h3>
+<p>Hard-coding the <code>name:</code> into a resource is usually considered to be bad practice. Names should be unique to a release. So we might want to generate a name field by inserting the release name.</p>
+<p>The <code>name:</code> field is limited to 63 characters because of limitations to the DNS system. For that reason, release names are limited to 53 characters. Kubernetes 1.3 and earlier limited to only 24 characters (thus 14 character names).</p>
+<p>The big change comes in the value of the <code>name:</code> field, which is now <code> -configmap</code>.</p>
+<p>A template directive is enclosed in <code> </code> blocks.</p>
+<p>The template directive <code> </code> injects the release name into the template. The values that are passed into a template can be thought of as <em>namespaced objects</em>, where a dot (<code>.</code>) separates each namespaced element.</p>
+<p>The leading dot before <code>Release</code> indicates that we start with the top-most namespace for this scope (we'll talk about scope in a bit). So we could read <code>.Release.Name</code> as "start at the top namespace, find the <code>Release</code> object, then look inside of it for an object called <code>Name</code>".</p>
+<p>The <code>Release</code> object is one of the built-in objects for Helm, and we'll cover it in more depth later. But for now, it is sufficient to say that this will display the release name that the library assigns to our release.</p>
+<p>Now when we install our resource, we'll immediately see the result of using this template directive:</p>
+<pre><code class="language-console">$ helm install clunky-serval ./mychart
+NAME: clunky-serval
+LAST DEPLOYED: Tue Nov  1 17:45:37 2016
+NAMESPACE: default
+STATUS: DEPLOYED
+REVISION: 1
+TEST SUITE: None
+</code></pre>
+<p>You can run <code>helm get manifest clunky-serval</code> to see the entire generated YAML.</p>
+<p>Note that the ConfigMap inside Kubernetes name is <code>clunky-serval-configmap</code> instead of <code>mychart-configmap</code> previously.</p>
+<p>Using <code>--dry-run</code> will make it easier to test your code, but it won't ensure that Kubernetes itself will accept the templates you generate. It's best not to assume that your chart will install just because <code>--dry-run</code> works.</p>
+<p>In the Chart Template Guide, we take the basic chart we defined here and explore the Helm template language in detail. And we'll get started with built-in objects.</p>
+<h2 id="ref-47-named-templates">Named templates</h2>
+<p><a href="https://github.com/helm/helm-www/blob/main/docs/chart_template_guide/named_templates.md">Source · helm/helm-www</a></p>
+<p>It is time to move beyond one template, and begin to create others. In this section, we will see how to define <em>named templates</em> in one file, and then use them elsewhere. A <em>named template</em> (sometimes called a <em>partial</em> or a <em>subtemplate</em>) is simply a template defined inside of a file, and given a name. We'll see two ways to create them, and a few different ways to use them.</p>
+<p>In the Flow Control section we introduced three actions for declaring and managing templates: <code>define</code>, <code>template</code>, and <code>block</code>. In this section, we'll cover those three actions, and also introduce a special-purpose <code>include</code> function that works similarly to the <code>template</code> action.</p>
+<p>An important detail to keep in mind when naming templates: template names are global. If you declare two templates with the same name, whichever one is loaded last will be the one used. Because templates in subcharts are compiled together with top-level templates, you should be careful to name your templates with <em>chart-specific names</em>.</p>
+<p>One popular naming convention is to prefix each defined template with the name of the chart: <code> </code>. By using the specific chart name as a prefix we can avoid any conflicts that may arise due to two different charts that implement templates of the same name.</p>
+<p>This behavior also applies to different versions of a chart. If you have <code>mychart</code> version <code>1.0.0</code> that defines a template one way, and a <code>mychart</code> version <code>2.0.0</code> that modifies the existing named template, it will use the one that was loaded last. You can work around this issue by also adding a version in the name of the chart: <code> </code> and <code> </code>.</p>
+<h3 id="ref-48-partials-and-files">Partials and _ files</h3>
+<p>So far, we've used one file, and that one file has contained a single template. But Helm's template language allows you to create named embedded templates, that can be accessed by name elsewhere.</p>
+<p>Most files in <code>templates/</code> are treated as if they contain Kubernetes manifests</p>
+<p>The <code>NOTES.txt</code> is one exception</p>
+<p>But files whose name begins with an underscore (<code>_</code>) are assumed to <em>not</em> have a manifest inside. These files are not rendered to Kubernetes object definitions, but are available everywhere within other chart templates for use.</p>
+<p>These files are used to store partials and helpers. In fact, when we first created <code>mychart</code>, we saw a file called <code>_helpers.tpl</code>. That file is the default location for template partials.</p>
+<h3 id="ref-49-declaring-and-using-templates-with-define-and-template">Declaring and using templates with define and template</h3>
+<p>When the template engine reads this file, it will store away the reference to <code>mychart.labels</code> until <code>template "mychart.labels"</code> is called. Then it will render that template inline. So the result will look like this:</p>
+<pre><code class="language-yaml"># Source: mychart/templates/configmap.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: running-panda-configmap
+  labels:
+    generator: helm
+    date: 2016-11-02
+data:
+  myvalue: "Hello World"
+  drink: "coffee"
+  food: "pizza"
+</code></pre>
+<p>a <code>define</code> does not produce output unless it is called with a template, as in this example.</p>
+<p>As mentioned above, template names are global. As a result of this, if two templates are declared with the same name the last occurrence will be the one that is used. Since templates in subcharts are compiled together with top-level templates, it is best to name your templates with <em>chart specific names</em>. A popular naming convention is to prefix each defined template with the name of the chart: <code> </code>.</p>
+<h3 id="ref-50-setting-the-scope-of-a-template">Setting the scope of a template</h3>
+<p>If we render this, we will get an error like this:</p>
+<pre><code class="language-console">$ helm install --dry-run moldy-jaguar ./mychart
+Error: unable to build kubernetes objects from release manifest: error validating "": error validating data: [unknown object type "nil" in ConfigMap.metadata.labels.chart, unknown object type "nil" in ConfigMap.metadata.labels.version]
+</code></pre>
+<p>To see what rendered, re-run with <code>--disable-openapi-validation</code>: <code>helm install --dry-run --disable-openapi-validation moldy-jaguar./mychart</code>. The result will not be what we expect:</p>
+<pre><code class="language-yaml"># Source: mychart/templates/configmap.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: moldy-jaguar-configmap
+  labels:
+    generator: helm
+    date: 2021-03-06
+    chart:
+    version:
+</code></pre>
+<p>Note that we pass <code>.</code> at the end of the <code>template</code> call. We could just as easily pass <code>.Values</code> or <code>.Values.favorite</code> or whatever scope we want. But what we want is the top-level scope. In the context of the named template, <code>$</code> will refer to the scope you passed in and not some global scope.</p>
+<p>Now when we execute this template with <code>helm install --dry-run --debug plinking-anaco./mychart</code>, we get this:</p>
+<pre><code class="language-yaml"># Source: mychart/templates/configmap.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: plinking-anaco-configmap
+  labels:
+    generator: helm
+    date: 2021-03-06
+    chart: mychart
+    version: 0.1.0
+</code></pre>
+<p>Now <code> </code> resolves to <code>mychart</code>, and <code> </code> resolves to <code>0.1.0</code>.</p>
+<h3 id="ref-51-the-include-function">The include function</h3>
+<p>Now say I want to insert this both into the <code>labels:</code> section of my template, and also the <code>data:</code> section:</p>
+<pre><code class="language-console">$ helm install --dry-run measly-whippet ./mychart
+Error: unable to build kubernetes objects from release manifest: error validating "": error validating data: [ValidationError(ConfigMap): unknown field "app_name" in io.k8s.api.core.v1.ConfigMap, ValidationError(ConfigMap): unknown field "app_version" in io.k8s.api.core.v1.ConfigMap]
+</code></pre>
+<p>To see what rendered, re-run with <code>--disable-openapi-validation</code>: <code>helm install --dry-run --disable-openapi-validation measly-whippet./mychart</code>. The output will not be what we expect:</p>
+<pre><code class="language-yaml"># Source: mychart/templates/configmap.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: measly-whippet-configmap
+  labels:
+    app_name: mychart
+app_version: "0.1.0"
+data:
+  myvalue: "Hello World"
+  drink: "coffee"
+  food: "pizza"
+app_name: mychart
+app_version: "0.1.0"
+</code></pre>
+<p>Note that the indentation on <code>app_version</code> is wrong in both places. Why? Because the template that is substituted in has the text aligned to the left. Because <code>template</code> is an action, and not a function, there is no way to pass the output of a <code>template</code> call to other functions; the data is simply inserted inline.</p>
+<p>To work around this case, Helm provides an alternative to <code>template</code> that will import the contents of a template into the present pipeline where it can be passed along to other functions in the pipeline.</p>
+<h2 id="ref-52-yaml-techniques">YAML techniques</h2>
+<p><a href="https://github.com/helm/helm-www/blob/main/docs/chart_template_guide/yaml_techniques.md">Source · helm/helm-www</a></p>
+<p>Most of this guide has been focused on writing the template language. Here, we'll look at the YAML format. YAML has some useful features that we, as template authors, can use to make our templates less error prone and easier to read.</p>
+<p>When you insert chart values into manifests, also read Prevent YAML injection when inserting Helm values so user-supplied strings cannot reshape the document.</p>
+<h3 id="ref-53-scalars-and-collections">Scalars and Collections</h3>
+<p>According to the YAML spec, there are two types of collections, and many scalar types.</p>
+<p>The two types of collections are maps and sequences:</p>
+<pre><code class="language-yaml">map:
+  one: 1
+  two: 2
+  three: 3
+
+sequence:
+  - one
+  - two
+  - three
+</code></pre>
+<p>Scalar values are individual values (as opposed to collections)</p>
+<h3 id="ref-54-scalar-types-in-yaml">Scalar Types in YAML</h3>
+<p>In Helm's dialect of YAML, the scalar data type of a value is determined by a complex set of rules, including the Kubernetes schema for resource definitions. But when inferring types, the following rules tend to hold true.</p>
+<p>If an integer or float is an unquoted bare word, it is typically treated as a numeric type:</p>
+<pre><code class="language-yaml">count: 1
+size: 2.34
+</code></pre>
+<p>But if they are quoted, they are treated as strings:</p>
+<pre><code class="language-yaml">count: "1" # &lt;-- string, not int
+size: '2.34' # &lt;-- string, not float
+</code></pre>
+<p>The same is true of booleans:</p>
+<pre><code class="language-yaml">isGood: true   # bool
+answer: "true" # string
+</code></pre>
+<p>The word for an empty value is <code>null</code> (not <code>nil</code>).</p>
+<p>Note that <code>port: "80"</code> is valid YAML, and will pass through both the template engine and the YAML parser, but will fail if Kubernetes expects <code>port</code> to be an integer.</p>
+<p>In some cases, you can force a particular type inference using YAML node tags:</p>
+<pre><code class="language-yaml">coffee: "yes, please"
+age: !!str 21
+port: !!int "80"
+</code></pre>
+<p>In the above, <code>!!str</code> tells the parser that <code>age</code> is a string, even if it looks like an int. And <code>port</code> is treated as an int, even though it is quoted.</p>
+<h3 id="ref-55-strings-in-yaml">Strings in YAML</h3>
+<p>Much of the data that we place in YAML documents are strings. YAML has more than one way to represent a string. This section explains the ways and demonstrates how to use some of them.</p>
+<p>There are three "inline" ways of declaring a string:</p>
+<pre><code class="language-yaml">way1: bare words
+way2: "double-quoted strings"
+way3: 'single-quoted strings'
+</code></pre>
+<p>All inline styles must be on one line.</p>
+<p>Bare words are unquoted, and are not escaped. For this reason, you have to be careful what characters you use.</p>
+<p>Single-quoted strings are "literal" strings, and do not use the <code>\</code> to escape characters. The only escape sequence is <code>''</code>, which is decoded as a single <code>'</code>.</p>
+<p>In addition to the one-line strings, you can declare multi-line strings:</p>
+<pre><code class="language-yaml">coffee: |
+  Latte
+  Cappuccino
+  Espresso
+</code></pre>
+<p>Because <code>Latte</code> is incorrectly indented, we'd get an error like this:</p>
+<pre><code>Error parsing file: error converting YAML to JSON: yaml: line 7: did not find expected key
+</code></pre>
+<p>Note that whatever that first line is, it will be preserved in the output of the string. So if you are, for example, using this technique to inject a file's contents into a ConfigMap, the comment should be of the type expected by whatever is reading that entry.</p>
+<h3 id="ref-56-indenting-and-templates">Indenting and Templates</h3>
+<p>Use <code> </code> to get the contents of a file in the chart.</p>
+<p>Use <code> </code> to render a template and then place its contents into the chart.</p>
+<h3 id="ref-57-folded-multi-line-strings">Folded Multi-line Strings</h3>
+<p>The value of <code>coffee</code> above will be <code>Latte Cappuccino Espresso\n</code>. Note that all but the last line feed will be converted to spaces. You can combine the whitespace controls with the folded text marker, so <code>&amp;gt;-</code> will replace or trim all newlines.</p>
+<p>Note that in the folded syntax, indenting text will cause lines to be preserved.</p>
+<h3 id="ref-58-embedding-multiple-documents-in-one-file">Embedding Multiple Documents in One File</h3>
+<p>It is possible to place more than one YAML document into a single file. This is done by prefixing a new document with <code>---</code> and ending the document with <code>...</code></p>
+<p>In many cases, either the <code>---</code> or the <code>...</code> may be omitted.</p>
+<p>Some files in Helm cannot contain more than one doc. If, for example, more than one document is provided inside of a <code>values.yaml</code> file, only the first will be used.</p>
+<p>Template files, however, may have more than one document. When this happens, the file (and all of its documents) is treated as one object during template rendering. But then the resulting YAML is split into multiple documents before it is fed to Kubernetes.</p>
+<p>We recommend only using multiple documents per file when it is absolutely necessary. Having multiple documents in a file can be difficult to debug.</p>
+<h3 id="ref-59-yaml-is-a-superset-of-json">YAML is a Superset of JSON</h3>
+<p>Because YAML is a superset of JSON, any valid JSON document <em>should</em> be valid YAML.</p>
+<p>All three of these should parse into the same internal representation.</p>
+<p>While this means that files such as <code>values.yaml</code> may contain JSON data, Helm does not treat the file extension <code>.json</code> as a valid suffix.</p>
+<h3 id="ref-60-yaml-anchors">YAML Anchors</h3>
+<p>In the above, <code>&amp;favoriteCoffee</code> sets a reference to <code>Cappuccino</code>. Later, that reference is used as <code>*favoriteCoffee</code>. So <code>coffees</code> becomes <code>Latte, Cappuccino, Espresso</code>.</p>
+<p>While there are a few cases where anchors are useful, there is one aspect of them that can cause subtle bugs: The first time the YAML is consumed, the reference is expanded and then discarded.</p>
+<h2 id="ref-61-control-structures">Control structures</h2>
+<p><a href="https://github.com/helm/helm-www/blob/main/docs/chart_template_guide/control_structures.md">Source · helm/helm-www</a></p>
+<p><code>if</code>/<code>else</code> for creating conditional blocks</p>
+<p><code>with</code> to specify a scope</p>
+<p><code>range</code>, which provides a "for each"-style loop</p>
+<p><code>define</code> declares a new named template inside of your template</p>
+<p><code>template</code> imports a named template</p>
+<p><code>block</code> declares a special kind of fillable template area</p>
+<h3 id="ref-62-if-else">If/Else</h3>
+<p>The first control structure we'll look at is for conditionally including blocks of text in a template. This is the <code>if</code>/<code>else</code> block.</p>
+<p>Notice that we're now talking about <em>pipelines</em> instead of values. The reason for this is to make it clear that control structures can execute an entire pipeline, not just evaluate a value.</p>
+<p>a <code>nil</code> (empty or null)</p>
+<p>Under all other conditions, the condition is true.</p>
+<p>Since we commented out <code>drink: coffee</code> in our last example, the output should not include a <code>mug: "true"</code> flag. But if we add that line back into our <code>values.yaml</code> file, the output should look like this:</p>
+<pre><code class="language-yaml"># Source: mychart/templates/configmap.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: eyewitness-elk-configmap
+data:
+  myvalue: "Hello World"
+  drink: "coffee"
+  food: "PIZZA"
+  mug: "true"
+</code></pre>
+<h3 id="ref-63-controlling-whitespace">Controlling Whitespace</h3>
+<p>Initially, this looks good. But if we run it through the template engine, we'll get an unfortunate result:</p>
+<pre><code class="language-console">$ helm install --dry-run --debug ./mychart
+SERVER: "localhost:44134"
+CHART PATH: /Users/mattbutcher/Code/Go/src/helm.sh/helm/_scratch/mychart
+Error: YAML parse error on mychart/templates/configmap.yaml: error converting YAML to JSON: yaml: line 9: did not find expected key
+</code></pre>
+<p>What happened? We generated incorrect YAML because of the whitespacing above.</p>
+<p>When we sent that, we'll get YAML that is valid, but still looks a little funny:</p>
+<pre><code class="language-yaml"># Source: mychart/templates/configmap.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: telling-chimp-configmap
+data:
+  myvalue: "Hello World"
+  drink: "coffee"
+  food: "PIZZA"
+
+  mug: "true"
+</code></pre>
+<p>Notice that we received a few empty lines in our YAML. Why? When the template engine runs, it <em>removes</em> the contents inside of <code> </code>, but it leaves the remaining whitespace exactly as is.</p>
+<p>YAML ascribes meaning to whitespace, so managing the whitespace becomes pretty important. Fortunately, Helm templates have a few tools to help.</p>
+<p>First, the curly brace syntax of template declarations can be modified with special characters to tell the template engine to chomp whitespace. <code> </code> means whitespace to the right should be consumed. <em>Be careful! Newlines are whitespace!</em></p>
+<p>Make sure there is a space between the <code>-</code> and the rest of your directive. &gt; <code> </code> means "trim left whitespace and print 3" while <code> </code> means &gt; "print -3".</p>
+<p>Just for the sake of making this point clear, let's adjust the above, and substitute an <code>*</code> for each whitespace that will be deleted following this rule. An <code>*</code> at the end of the line indicates a newline character that would be removed</p>
+<p>Keeping that in mind, we can run our template through Helm and see the result:</p>
+<pre><code class="language-yaml"># Source: mychart/templates/configmap.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: clunky-cat-configmap
+data:
+  myvalue: "Hello World"
+  drink: "coffee"
+  food: "PIZZA"
+  mug: "true"
+</code></pre>
+<p>That will produce <code>food: "PIZZA"mug: "true"</code> because it consumed newlines on both sides.</p>
+<p>For the details on whitespace control in templates, see the Official Go &gt; template documentation</p>
+<p>Finally, sometimes it's easier to tell the template system how to indent for you instead of trying to master the spacing of template directives. For that reason, you may sometimes find it useful to use the <code>indent</code> function (<code> </code>).</p>
+<h3 id="ref-64-modifying-scope-using-with">Modifying scope using with</h3>
+<p>The next control structure to look at is the <code>with</code> action. This controls variable scoping. Recall that <code>.</code> is a reference to <em>the current scope</em>. So <code>.Values</code> tells the template to find the <code>Values</code> object in the current scope.</p>
+<p>Note that this example omits the <code>mug</code> output from the previous exercise to focus on <code>with</code> scoping. The <code>with</code> block only executes if <code>.Values.favorite</code> is not empty, so a separate outer <code>if</code> guard is not needed.</p>
+<p>Notice that now we can reference <code>.drink</code> and <code>.food</code> without qualifying them. That is because the <code>with</code> statement sets <code>.</code> to point to <code>.Values.favorite</code>. The <code>.</code> is reset to its previous scope after <code> </code>.</p>
+<p>It will produce an error because <code>Release.Name</code> is not inside of the restricted scope for <code>.</code>. However, if we swap the last two lines, all will work as expected because the scope is reset after <code> </code>.</p>
+<p>After looking at <code>range</code>, we will take a look at template variables, which offer one solution to the scoping issue above.</p>
+<h3 id="ref-65-looping-with-the-range-action">Looping with the range action</h3>
+<p>Many programming languages have support for looping using <code>for</code> loops, <code>foreach</code> loops, or similar functional mechanisms. In Helm's template language, the way to iterate through a collection is to use the <code>range</code> operator.</p>
+<p>To start, let's add a list of pizza toppings to our <code>values.yaml</code> file:</p>
+<pre><code class="language-yaml">favorite:
+  drink: coffee
+  food: pizza
+pizzaToppings:
+  - mushrooms
+  - cheese
+  - peppers
+  - onions
+  - pineapple
+</code></pre>
+<h2 id="ref-66-functions-and-pipelines">Functions and pipelines</h2>
+<p><a href="https://github.com/helm/helm-www/blob/main/docs/chart_template_guide/functions_and_pipelines.mdx">Source · helm/helm-www</a></p>
+<p>So far, we've seen how to place information into a template. But that information is placed into the template unmodified. Sometimes we want to transform the supplied data in a way that makes it more usable to us.</p>
+<p>Template functions follow the syntax <code>functionName arg1 arg2...</code>. In the snippet above, <code>quote.Values.favorite.drink</code> calls the <code>quote</code> function and passes it a single argument.</p>
+<p>Helm has over 60 available functions. Some of them are defined by the Go template language itself. Most of the others are part of the Sprig template library. We'll see many of them as we progress through the examples.</p>
+<p>While we talk about the "Helm template language" as if it is Helm-specific, it &gt; is actually a combination of the Go template language, some extra functions, &gt; and a variety of wrappers to expose certain objects to the templates. Many &gt; resources on Go templates may be helpful as you learn about templating.</p>
+<h3 id="ref-67-pipelines">Pipelines</h3>
+<p>Inverting the order is a common practice in templates. You will see <code>.val | &amp;gt; quote</code> more often than <code>quote.val</code>. Either practice is fine.</p>
+<p>When evaluated, that template will produce this:</p>
+<pre><code class="language-yaml"># Source: mychart/templates/configmap.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: trendsetting-p-configmap
+data:
+  myvalue: "Hello World"
+  drink: "coffee"
+  food: "PIZZA"
+</code></pre>
+<p>Note that our original <code>pizza</code> has now been transformed to <code>"PIZZA"</code>.</p>
+<p>The <code>repeat</code> function will echo the given string the given number of times, so we will get this for output:</p>
+<pre><code class="language-yaml"># Source: mychart/templates/configmap.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: melting-porcup-configmap
+data:
+  myvalue: "Hello World"
+  drink: "coffeecoffeecoffeecoffeecoffee"
+  food: "PIZZA"
+</code></pre>
+<p>Pipelines are also useful when working with lists. For example, the <code>join</code> function can combine a list of strings into a single string with a separator:</p>
+<pre><code class="language-yaml">favorite:
+  drinks:
+    - coffee
+    - tea
+    - water
+</code></pre>
+<h3 id="ref-68-using-the-default-function">Using the default function</h3>
+<p>If we run this as normal, we'll get our <code>coffee</code>:</p>
+<pre><code class="language-yaml"># Source: mychart/templates/configmap.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: virtuous-mink-configmap
+data:
+  myvalue: "Hello World"
+  drink: "coffee"
+  food: "PIZZA"
+</code></pre>
+<p>Now re-running <code>helm install --dry-run --debug fair-worm./mychart</code> will produce this YAML:</p>
+<pre><code class="language-yaml"># Source: mychart/templates/configmap.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: fair-worm-configmap
+data:
+  myvalue: "Hello World"
+  drink: "tea"
+  food: "PIZZA"
+</code></pre>
+<p>In some places, an <code>if</code> conditional guard may be better suited than <code>default</code>. We'll see those in the next section.</p>
+<p>Template functions and pipelines are a powerful way to transform information and then insert it into your YAML. But sometimes it's necessary to add some template logic that is a little more sophisticated than just inserting a string. In the next section we will look at the control structures provided by the template language.</p>
+<h3 id="ref-69-using-the-lookup-function">Using the lookup function</h3>
+<p>The <code>lookup</code> function can be used to <em>look up</em> resources in a running cluster. The synopsis of the lookup function is <code>lookup apiVersion, kind, namespace, name -&amp;gt; resource or resource list</code>.</p>
+<p>Both <code>name</code> and <code>namespace</code> are optional and can be passed as an empty string (<code>""</code>). However, if you're working with a namespace-scoped resource, both <code>name</code> and <code>namespace</code> must be specified.</p>
+<p>When <code>lookup</code> returns an object, it will return a dictionary. This dictionary can be further navigated to extract specific values.</p>
+<p>When no object is found, an empty value is returned. This can be used to check for the existence of an object.</p>
+<p>The <code>lookup</code> function uses Helm's existing Kubernetes connection configuration to query Kubernetes. If any error is returned when interacting with calling the API server (for example due to lack of permission to access a resource), Helm's template processing will fail.</p>
+<h3 id="ref-70-operators-are-functions">Operators are functions</h3>
+<p>For templates, the operators (<code>eq</code>, <code>ne</code>, <code>lt</code>, <code>gt</code>, <code>and</code>, <code>or</code> and so on) are all implemented as functions. In pipelines, operations can be grouped with parentheses (<code>(</code>, and <code>)</code>).</p>
+<p>Now we can turn from functions and pipelines to flow control with conditions, loops, and scope modifiers.</p>
+<h2 id="ref-71-sources-and-reuse">Sources and reuse</h2>
+<p>The extended reference contains selected passages from the projects below. The excerpts have been reorganized, shortened and reformatted for CheatNotes. Their original authors retain copyright. Each adapted portion follows the license listed for its source. The starter examples and practice exercise are separate from those excerpts.</p>
+<ul>
+<li>helm/helm-www contributors — MIT</li>
+</ul>
+<p><a href="SOURCES.txt">Source list</a> · <a href="reference-sources.zip">License notices and source materials</a></p>
+
+<!-- POST BODY END -->
+</div>
+<nav class="more-guides" aria-label="Related guides"><strong>More in DevOps Tools</strong><div><a href="../github-actions/">GitHub Actions ↗</a><a href="../gitlab-ci/">GitLab CI/CD ↗</a><a href="../jenkins/">Jenkins ↗</a><a href="../../#cat-8">View all 20</a></div></nav><div class="neighbors" role="navigation" aria-label="Adjacent cheat sheets"><a rel="prev" href="../grafana/"><small>← Previous</small><strong>Grafana</strong><span>DevOps Tools</span></a><a rel="next" href="../jenkins/"><small>Next →</small><strong>Jenkins</strong><span>DevOps Tools</span></a></div><a class="back" href="../../#library">← All cheat sheets</a></div>
+<aside id="outline"><b data-i="onThisPage">On this page</b><a href="#command-guide">Helm commands</a><a href="#quick-reference">Quick reference</a><a href="#before-you-start">Before you start</a><a href="#starter-files">Starter files</a><a href="#lint-and-render">Lint and render</a><a href="#compare-environments">Compare environments</a><a href="#troubleshooting">Troubleshooting</a><a href="#further-reading">Further reading</a><a href="#ref-1-practice-lab">Practice lab</a><a href="#ref-3-helm-reference">Helm reference</a><a href="#ref-4-charts">Charts</a><a href="#ref-13-using-helm">Using helm</a><a href="#ref-17-chart-repository">Chart repository</a><a href="#ref-32-charts-tips-and-tricks">Charts tips and tricks</a><a href="#ref-37-variables">Variables</a><a href="#ref-38-values-files">Values files</a><a href="#ref-40-builtin-objects">Builtin objects</a><a href="#ref-41-getting-started">Getting started</a><a href="#ref-47-named-templates">Named templates</a><a href="#ref-52-yaml-techniques">YAML techniques</a><a href="#ref-61-control-structures">Control structures</a><a href="#ref-66-functions-and-pipelines">Functions and pipelines</a><a href="#ref-71-sources-and-reuse">Sources and reuse</a></aside></div>
+<div class="floats"><button class="settings" aria-label="Reading settings" title="Settings"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 7h5m4 0h11M2 17h11m4 0h5"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg></button><a href="#top" aria-label="Back to top">↑</a></div>
+<dialog id="prefs"><div class="cap"><strong data-i="settings">Settings</strong><button data-close aria-label="Close">✕</button></div><div id="options"></div></dialog>
+<dialog id="zoom"><button data-close aria-label="Close">✕</button><img alt="Expanded diagram"></dialog>
+</main>
+<footer><div class="wrap"><div class="columns"><div><a class="brand" href="../../"><img src="../../assets/mark.svg" width="36" height="36" alt="">CheatNotes</a><p>Open-source references for programming, databases, and security.</p><a href="mailto:awjunaid@proton.me">awjunaid@proton.me</a></div><div><h2>Explore</h2><a href="../../#library">Cheat sheets</a><a href="../../#bookmarks">Bookmarks</a><a href="../../about/">About us</a></div><div><h2>Community</h2><a href="../../contribution/">Contribute</a><a href="../../contact/">Contact</a><a href="https://github.com/cheatnotes/cheatnotes">GitHub ↗</a></div><div><h2>Policies</h2><a href="../../privacy-policy/">Privacy policy</a><a href="../../terms-and-conditions/">Terms and conditions</a><a href="https://github.com/cheatnotes/cheatnotes/blob/main/SECURITY.md">Security policy ↗</a></div></div><div class="bottom"><span>© <span id="year">2026</span> Cheat Notes For Dummies</span><div><button id="sharelink">Copy page link</button><a href="#top">Back to top ↑</a></div></div></div></footer><div role="status" id="toast"></div><script defer src="../../assets/common.js"></script>
+<script src="../../assets/vendor/purify.js"></script>
+<script src="../../assets/vendor/marked.js"></script>
+<script src="../../assets/markdown.js"></script>
+<script src="../../assets/reader.js"></script><script>if(location.protocol==='file:')for(const a of document.links){const h=a.getAttribute('href');if(h && /^\.\.?\/[^#]*\/(?:#.*)?$|^\.\.?\/?(?:#.*)?$/.test(h))a.href=h.replace(/\/(?=#|$)/,'/index.html')}</script><script src="../../assets/header.js"></script><script src="../../assets/commands.js"></script><a class="support-fallback" href="https://www.buymeacoffee.com/awjunaid" target="_blank" rel="noopener noreferrer">Buy me a coffee ↗</a>
+<script defer data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="awjunaid" data-description="Support me on Buy me a coffee!" data-message="Support my work and help me create more free cybersecurity, programming, and technical resources." data-color="#FF5F5F" data-position="Right" data-x_margin="18" data-y_margin="18"></script></body></html>
