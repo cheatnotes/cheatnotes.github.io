@@ -1,0 +1,1158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="tR05lOekMlvyW2aQhkb6RSHb5uMJy-KS9ENMnnBA7nk" />
+<meta name="msvalidate.01" content="C478675322B3A175B29EBD6032D910E5" />
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TB678975"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NGINX Cheat Sheet | CheatNotes</title>
+<meta name="description" content="NGINX cheat sheet. Serve a local health endpoint, route API paths and inspect upstream responses. Browse the guide or download the PDF.">
+<link rel="canonical" href="https://cheatnotes.github.io/cheatsheets/nginx/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="theme-color" content="#f2fcf6">
+<meta name="application-name" content="CheatNotes">
+<meta name="author" content="CheatNotes">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="CheatNotes">
+<meta property="og:url" content="https://cheatnotes.github.io/cheatsheets/nginx/">
+<meta property="og:title" content="NGINX Cheat Sheet | CheatNotes">
+<meta property="og:description" content="NGINX cheat sheet. Serve a local health endpoint, route API paths and inspect upstream responses. Browse the guide or download the PDF.">
+<meta property="og:image" content="https://cheatnotes.github.io/social-images/nginx.png">
+<meta property="og:image:secure_url" content="https://cheatnotes.github.io/social-images/nginx.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="NGINX Cheat Sheet by CheatNotes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NGINX Cheat Sheet | CheatNotes">
+<meta name="twitter:description" content="NGINX cheat sheet. Serve a local health endpoint, route API paths and inspect upstream responses. Browse the guide or download the PDF.">
+<meta name="twitter:image" content="https://cheatnotes.github.io/social-images/nginx-twitter.png">
+<meta name="twitter:image:alt" content="NGINX Cheat Sheet by CheatNotes">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "NGINX Cheat Sheet", "description": "NGINX cheat sheet. Serve a local health endpoint, route API paths and inspect upstream responses. Browse the guide or download the PDF.", "url": "https://cheatnotes.github.io/cheatsheets/nginx/", "mainEntityOfPage": "https://cheatnotes.github.io/cheatsheets/nginx/", "author": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/"}, "image": "https://cheatnotes.github.io/social-images/nginx.png", "inLanguage": "en", "keywords": ["NGINX Cheat Sheet", "DevOps Tools", "NGINX examples", "NGINX reference"], "articleSection": "DevOps Tools", "publisher": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/", "logo": "https://cheatnotes.github.io/assets/apple-touch-icon.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CheatNotes", "item": "https://cheatnotes.github.io/"}, {"@type": "ListItem", "position": 2, "name": "DevOps Tools", "item": "https://cheatnotes.github.io/#cat-8"}, {"@type": "ListItem", "position": 3, "name": "NGINX Cheat Sheet", "item": "https://cheatnotes.github.io/cheatsheets/nginx/"}]}]}</script>
+<link rel="stylesheet" href="../../assets/site.css"><meta name="keywords" content="NGINX Cheat Sheet, DevOps Tools, NGINX examples, NGINX reference"><link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/markdown.css">
+<link rel="stylesheet" href="../../assets/header.css">
+<link rel="stylesheet" href="../../assets/commands.css"></head>
+<body id="top">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TB678975" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<header class="mast"><div class="wrap">
+<a class="brand" href="../../" aria-label="CheatNotes home"><img src="../../assets/mark.svg" width="36" height="36" alt=""><span>Cheat<b>Notes</b></span></a>
+<nav aria-label="Main" id="main-nav"><a id="browse" aria-current="true" href="../../#library"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m16 6 4 14" />
+  <path d="M12 6v14" />
+  <path d="M8 8v12" />
+  <path d="M4 4v16" />
+</svg>Cheat sheets</a><a id="saved" href="../../#bookmarks"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+</svg>Bookmarks<span id="count"></span></a><a  href="../../contribution/">Contribute</a><a id="about" href="../../about/">About</a><a class="reach" href="../../contact/">Contact</a></nav>
+<div class="head-tools"><a class="head-find" aria-label="Search cheat sheets" title="Search cheat sheets" href="../../#find-"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" />
+</svg></a>
+<a class="github" href="https://github.com/cheatnotes/cheatnotes.github.io" target="_blank" rel="noopener" aria-label="GitHub repository"><img src="../../assets/github.svg" width="19" height="19" alt=""><span>GitHub</span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg></a>
+<button class="menu-btn" aria-controls="main-nav" aria-expanded="false" aria-label="Open navigation"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <line x1="4" x2="20" y1="12" y2="12" />
+  <line x1="4" x2="20" y1="6" y2="6" />
+  <line x1="4" x2="20" y1="18" y2="18" />
+</svg></button></div>
+</div></header>
+<main id="reader" data-slug="nginx">
+<div id="progressline"></div>
+<div class="strip"><div class="crumbs"><a href="../../">Home</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><a href="../../#cat-8">DevOps Tools</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><strong>NGINX</strong></div>
+<div class="controls"><button id="sides" data-i="docsBtn">Docs</button><button id="tocToggle" data-i="onThisPage">On this page</button><button id="theme">Light</button><button class="settings" data-i="settings">Settings</button></div></div>
+<div class="columns3">
+<aside id="libraryside" aria-label="Cheat sheet navigation"><div class="libhead"><div class="tabbar"><button id="libtab" aria-pressed="true">Library · 182</button><button id="topictab" aria-pressed="false">Topics</button></div><label class="libsearch"><i class="glyph search-icon"></i><input type="search" id="filtertopic" autocomplete="off" aria-label="Search cheat sheets" placeholder="Search sheets…"></label></div><div id="directory"><details data-category="Programming"><summary>Programming<span>27</span></summary><a href="../assembly-language/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../c/"><img src="../../assets/c.svg" width="17" height="17" alt="">C</a><a href="../csharp/"><img src="../../assets/csharp.svg" width="17" height="17" alt="">C#</a><a href="../cpp/"><img src="../../assets/cplusplus.svg" width="17" height="17" alt="">C++</a><a href="../dart/"><img src="../../assets/dart.svg" width="17" height="17" alt="">Dart</a><a href="../erlang/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Erlang</a><a href="../fortran/"><img src="../../assets/icons/sigma.svg" width="17" height="17" alt="">Fortran</a><a href="../go/"><img src="../../assets/go.svg" width="17" height="17" alt="">Go</a><a href="../java/"><img src="../../assets/java.svg" width="17" height="17" alt="">Java</a><a href="../javascript/"><img src="../../assets/javascript.svg" width="17" height="17" alt="">JavaScript</a><a href="../json/"><img src="../../assets/icons/braces.svg" width="17" height="17" alt="">JSON</a><a href="../julia/"><img src="../../assets/icons/orbit.svg" width="17" height="17" alt="">Julia</a><a href="../kotlin/"><img src="../../assets/kotlin.svg" width="17" height="17" alt="">Kotlin</a><a href="../mastering-python/"><img src="../../assets/icons/book-marked.svg" width="17" height="17" alt="">Mastering Python</a><a href="../matlab/"><img src="../../assets/icons/chart-spline.svg" width="17" height="17" alt="">MATLAB</a><a href="../perl/"><img src="../../assets/perl.svg" width="17" height="17" alt="">Perl</a><a href="../php/"><img src="../../assets/php.svg" width="17" height="17" alt="">PHP</a><a href="../powershell-reference/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">PowerShell Essentials</a><a href="../python/"><img src="../../assets/python.svg" width="17" height="17" alt="">Python</a><a href="../r/"><img src="../../assets/icons/chart-scatter.svg" width="17" height="17" alt="">R</a><a href="../ruby/"><img src="../../assets/ruby.svg" width="17" height="17" alt="">Ruby</a><a href="../rust/"><img src="../../assets/rust.svg" width="17" height="17" alt="">Rust</a><a href="../secure-scripting/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">Secure Scripting</a><a href="../swift/"><img src="../../assets/swift.svg" width="17" height="17" alt="">Swift</a><a href="../typescript/"><img src="../../assets/typescript.svg" width="17" height="17" alt="">TypeScript</a><a href="../webassembly/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">WebAssembly</a><a href="../windows-batch/"><img src="../../assets/icons/file-code.svg" width="17" height="17" alt="">Windows Batch</a></details><details data-category="Databases"><summary>Databases<span>13</span></summary><a href="../database-controls/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Hardening</a><a href="../elasticsearch/"><img src="../../assets/elasticsearch.svg" width="17" height="17" alt="">Elasticsearch</a><a href="../mariadb/"><img src="../../assets/mariadb.svg" width="17" height="17" alt="">MariaDB</a><a href="../mongodb/"><img src="../../assets/mongodb.svg" width="17" height="17" alt="">MongoDB</a><a href="../mysql/"><img src="../../assets/mysql.svg" width="17" height="17" alt="">MySQL</a><a href="../nosql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">NoSQL</a><a href="../oracledb/"><img src="../../assets/oracle.svg" width="17" height="17" alt="">Oracle Database</a><a href="../postgresql/"><img src="../../assets/postgresql.svg" width="17" height="17" alt="">PostgreSQL</a><a href="../redis/"><img src="../../assets/redis.svg" width="17" height="17" alt="">Redis</a><a href="../query-design/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">Secure Query Design</a><a href="../sql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">SQL</a><a href="../mssql/"><img src="../../assets/microsoftsqlserver.svg" width="17" height="17" alt="">SQL Server</a><a href="../sqlite/"><img src="../../assets/sqlite.svg" width="17" height="17" alt="">SQLite</a></details><details data-category="Security"><summary>Security<span>25</span></summary><a href="../access-models/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Access Control Models</a><a href="../cryptography/"><img src="../../assets/icons/lock-keyhole.svg" width="17" height="17" alt="">Applied Cryptography</a><a href="../assessment-scope/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Assessment Scope</a><a href="../defensive-tools/"><img src="../../assets/icons/shield-plus.svg" width="17" height="17" alt="">Defensive Security Tools</a><a href="../dependency-audits/"><img src="../../assets/icons/package-check.svg" width="17" height="17" alt="">Dependency Audits</a><a href="../forensic-response/"><img src="../../assets/icons/fingerprint.svg" width="17" height="17" alt="">Forensic Response</a><a href="../framework-controls/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">Framework Security</a><a href="../hardware-controls/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Hardware Protection</a><a href="../js-sql-injection/"><img src="../../assets/icons/file-lock-2.svg" width="17" height="17" alt="">JavaScript SQL Safety</a><a href="../layer-2-security/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Layer 2 Security</a><a href="../layered-controls/"><img src="../../assets/icons/shield.svg" width="17" height="17" alt="">Layered Defenses</a><a href="../osint-ethics/"><img src="../../assets/icons/scale.svg" width="17" height="17" alt="">OSINT Ethics</a><a href="../owasp-checklist/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">OWASP Review Checklist</a><a href="../owasp-concepts/"><img src="../../assets/icons/book-open.svg" width="17" height="17" alt="">OWASP Risk Concepts</a><a href="../owasp-top-10/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">OWASP Top 10</a><a href="../privilege-review/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Privilege Review</a><a href="../responsible-reporting/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Responsible Disclosure</a><a href="../tool-governance/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Security Tool Controls</a><a href="../session-security/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Session Security</a><a href="../startup-audit/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">Startup Auditing</a><a href="../stored-sqli/"><img src="../../assets/icons/database-backup.svg" width="17" height="17" alt="">Stored SQL Injection Prevention</a><a href="../union-sql-injection-attack/"><img src="../../assets/icons/combine.svg" width="17" height="17" alt="">UNION SQL Injection Prevention</a><a href="../web-ctf/"><img src="../../assets/icons/flag.svg" width="17" height="17" alt="">Web CTF Defense</a><a href="../web-assessment/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Web Security Reviews</a><a href="../browser-security/"><img src="../../assets/icons/panels-top-left.svg" width="17" height="17" alt="">XSS Prevention</a></details><details data-category="Computer Science"><summary>Computer Science<span>11</span></summary><a href="../algorithms/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Algorithms &amp; Data Structures</a><a href="../assembly/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../binary-foundations/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Binary Foundations</a><a href="../computer-circuits/"><img src="../../assets/icons/circuit-board.svg" width="17" height="17" alt="">Computer Circuits</a><a href="../hardware/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Hardware</a><a href="../computer-organization/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Organization</a><a href="../computer-vision/"><img src="../../assets/icons/scan-eye.svg" width="17" height="17" alt="">Computer Vision</a><a href="../deep-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Deep Learning</a><a href="../large-language-models/"><img src="../../assets/icons/messages-square.svg" width="17" height="17" alt="">Large Language Models</a><a href="../local-mac/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Local MAC Addresses</a><a href="../machine-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Machine Learning</a></details><details data-category="Infrastructure"><summary>Infrastructure<span>13</span></summary><a href="../cisco-ios/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">Cisco IOS</a><a href="../cloud-systems/"><img src="../../assets/icons/cloud.svg" width="17" height="17" alt="">Cloud Systems</a><a href="../networking/"><img src="../../assets/icons/globe.svg" width="17" height="17" alt="">Computer Networking</a><a href="../container-controls/"><img src="../../assets/icons/container.svg" width="17" height="17" alt="">Container Security</a><a href="../devops/"><img src="../../assets/icons/infinity.svg" width="17" height="17" alt="">DevOps Engineering</a><a href="../industrial-security/"><img src="../../assets/icons/factory.svg" width="17" height="17" alt="">Industrial Security</a><a href="../ip-headers/"><img src="../../assets/icons/layers.svg" width="17" height="17" alt="">IP Packet Headers</a><a href="../network-boundaries/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Network Boundaries</a><a href="../service-ports/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Network Service Ports</a><a href="../tcp-ip/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">TCP/IP</a><a href="../tcpdump/"><img src="../../assets/icons/cable.svg" width="17" height="17" alt="">tcpdump</a><a href="../windows-cmd/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Windows CMD</a><a href="../wireshark/"><img src="../../assets/icons/activity.svg" width="17" height="17" alt="">Wireshark Filters</a></details><details data-category="Further Reading"><summary>Further Reading<span>8</span></summary><a href="../arp-defense/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">ARP Defense</a><a href="../database-systems/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Systems</a><a href="../kali-administration/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Kali Linux Administration</a><a href="../quantum-foundations/"><img src="../../assets/icons/atom.svg" width="17" height="17" alt="">Quantum Mechanics</a><a href="../search-operators/"><img src="../../assets/icons/search.svg" width="17" height="17" alt="">Search Operators</a><a href="../security-reporting/"><img src="../../assets/icons/file-check-2.svg" width="17" height="17" alt="">Security Assessment Reporting</a><a href="../social-engineering-defense/"><img src="../../assets/icons/users-round.svg" width="17" height="17" alt="">Social Engineering Defense</a><a href="../human-brain/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">The Human Brain</a></details><details data-category="Frameworks"><summary>Frameworks<span>20</span></summary><a href="../angular/"><img src="../../assets/icons/fw-angular.svg" width="17" height="17" alt="">Angular</a><a href="../aspnet-core/"><img src="../../assets/icons/fw-aspnet-core.svg" width="17" height="17" alt="">ASP.NET Core</a><a href="../astro/"><img src="../../assets/icons/fw-astro.svg" width="17" height="17" alt="">Astro</a><a href="../django/"><img src="../../assets/icons/fw-django.svg" width="17" height="17" alt="">Django</a><a href="../express/"><img src="../../assets/icons/fw-express.svg" width="17" height="17" alt="">Express.js</a><a href="../fastapi/"><img src="../../assets/icons/fw-fastapi.svg" width="17" height="17" alt="">FastAPI</a><a href="../fastify/"><img src="../../assets/icons/fw-fastify.svg" width="17" height="17" alt="">Fastify</a><a href="../flask/"><img src="../../assets/icons/fw-flask.svg" width="17" height="17" alt="">Flask</a><a href="../flutter/"><img src="../../assets/icons/fw-flutter.svg" width="17" height="17" alt="">Flutter</a><a href="../laravel/"><img src="../../assets/icons/fw-laravel.svg" width="17" height="17" alt="">Laravel</a><a href="../nestjs/"><img src="../../assets/icons/fw-nestjs.svg" width="17" height="17" alt="">NestJS</a><a href="../nextjs/"><img src="../../assets/icons/fw-nextjs.svg" width="17" height="17" alt="">Next.js</a><a href="../nuxt/"><img src="../../assets/icons/fw-nuxt.svg" width="17" height="17" alt="">Nuxt</a><a href="../react/"><img src="../../assets/icons/fw-react.svg" width="17" height="17" alt="">React</a><a href="../rails/"><img src="../../assets/icons/fw-rails.svg" width="17" height="17" alt="">Ruby on Rails</a><a href="../solidjs/"><img src="../../assets/icons/fw-solidjs.svg" width="17" height="17" alt="">SolidJS</a><a href="../spring-boot/"><img src="../../assets/icons/fw-spring-boot.svg" width="17" height="17" alt="">Spring Boot</a><a href="../svelte/"><img src="../../assets/icons/fw-svelte.svg" width="17" height="17" alt="">Svelte</a><a href="../sveltekit/"><img src="../../assets/icons/fw-sveltekit.svg" width="17" height="17" alt="">SvelteKit</a><a href="../vue/"><img src="../../assets/icons/fw-vue.svg" width="17" height="17" alt="">Vue.js</a></details><details data-category="DevOps Tools" open><summary>DevOps Tools<span>20</span></summary><a href="../ansible/"><img src="../../assets/icons/ops-ansible.svg" width="17" height="17" alt="">Ansible</a><a href="../argo-cd/"><img src="../../assets/icons/ops-argo-cd.svg" width="17" height="17" alt="">Argo CD</a><a href="../caddy/"><img src="../../assets/icons/ops-caddy.svg" width="17" height="17" alt="">Caddy</a><a href="../circleci/"><img src="../../assets/icons/ops-circleci.svg" width="17" height="17" alt="">CircleCI</a><a href="../docker/"><img src="../../assets/icons/ops-docker.svg" width="17" height="17" alt="">Docker</a><a href="../git/"><img src="../../assets/icons/ops-git.svg" width="17" height="17" alt="">Git</a><a href="../github-actions/"><img src="../../assets/icons/ops-github-actions.svg" width="17" height="17" alt="">GitHub Actions</a><a href="../gitlab-ci/"><img src="../../assets/icons/ops-gitlab-ci.svg" width="17" height="17" alt="">GitLab CI/CD</a><a href="../grafana/"><img src="../../assets/icons/ops-grafana.svg" width="17" height="17" alt="">Grafana</a><a href="../helm/"><img src="../../assets/icons/ops-helm.svg" width="17" height="17" alt="">Helm</a><a href="../jenkins/"><img src="../../assets/icons/ops-jenkins.svg" width="17" height="17" alt="">Jenkins</a><a href="../kubernetes/"><img src="../../assets/icons/ops-kubernetes.svg" width="17" height="17" alt="">Kubernetes</a><a href="../nginx/" aria-current="page" class="current"><img src="../../assets/icons/ops-nginx.svg" width="17" height="17" alt="">NGINX</a><a href="../opentelemetry/"><img src="../../assets/icons/ops-opentelemetry.svg" width="17" height="17" alt="">OpenTelemetry</a><a href="../opentofu/"><img src="../../assets/icons/ops-opentofu.svg" width="17" height="17" alt="">OpenTofu</a><a href="../podman/"><img src="../../assets/icons/ops-podman.svg" width="17" height="17" alt="">Podman</a><a href="../prometheus/"><img src="../../assets/icons/ops-prometheus.svg" width="17" height="17" alt="">Prometheus</a><a href="../pulumi/"><img src="../../assets/icons/ops-pulumi.svg" width="17" height="17" alt="">Pulumi</a><a href="../terraform/"><img src="../../assets/icons/ops-terraform.svg" width="17" height="17" alt="">Terraform</a><a href="../traefik/"><img src="../../assets/icons/ops-traefik.svg" width="17" height="17" alt="">Traefik</a></details><details data-category="Cloud"><summary>Cloud<span>20</span></summary><a href="../linode/"><img src="../../assets/icons/cl-linode.svg" width="17" height="17" alt="">Akamai Linode</a><a href="../alibaba-cloud/"><img src="../../assets/icons/cl-alibaba-cloud.svg" width="17" height="17" alt="">Alibaba Cloud</a><a href="../aws/"><img src="../../assets/icons/cl-aws.svg" width="17" height="17" alt="">AWS</a><a href="../backblaze/"><img src="../../assets/icons/cl-backblaze.svg" width="17" height="17" alt="">Backblaze B2</a><a href="../cloudflare/"><img src="../../assets/icons/cl-cloudflare.svg" width="17" height="17" alt="">Cloudflare Workers</a><a href="../digitalocean/"><img src="../../assets/icons/cl-digitalocean.svg" width="17" height="17" alt="">DigitalOcean</a><a href="../firebase/"><img src="../../assets/icons/cl-firebase.svg" width="17" height="17" alt="">Firebase Hosting</a><a href="../google-cloud/"><img src="../../assets/icons/cl-google-cloud.svg" width="17" height="17" alt="">Google Cloud</a><a href="../hetzner/"><img src="../../assets/icons/cl-hetzner.svg" width="17" height="17" alt="">Hetzner Cloud</a><a href="../ibm-cloud/"><img src="../../assets/icons/cl-ibm-cloud.svg" width="17" height="17" alt="">IBM Cloud</a><a href="../azure/"><img src="../../assets/icons/cl-azure.svg" width="17" height="17" alt="">Microsoft Azure</a><a href="../netlify/"><img src="../../assets/icons/cl-netlify.svg" width="17" height="17" alt="">Netlify</a><a href="../openstack/"><img src="../../assets/icons/cl-openstack.svg" width="17" height="17" alt="">OpenStack</a><a href="../oracle-cloud/"><img src="../../assets/icons/cl-oracle-cloud.svg" width="17" height="17" alt="">Oracle Cloud Infrastructure</a><a href="../railway/"><img src="../../assets/icons/cl-railway.svg" width="17" height="17" alt="">Railway</a><a href="../render/"><img src="../../assets/icons/cl-render.svg" width="17" height="17" alt="">Render</a><a href="../snowflake/"><img src="../../assets/icons/cl-snowflake.svg" width="17" height="17" alt="">Snowflake</a><a href="../supabase/"><img src="../../assets/icons/cl-supabase.svg" width="17" height="17" alt="">Supabase</a><a href="../vercel/"><img src="../../assets/icons/cl-vercel.svg" width="17" height="17" alt="">Vercel</a><a href="../vultr/"><img src="../../assets/icons/cl-vultr.svg" width="17" height="17" alt="">Vultr</a></details><details data-category="AI Development"><summary>AI Development<span>25</span></summary><a href="../ai-agents/"><img src="../../assets/icons/cl-ai-agents.svg" width="17" height="17" alt="">AI Agents</a><a href="../ai-coding/"><img src="../../assets/icons/cl-ai-coding.svg" width="17" height="17" alt="">AI-Assisted Coding</a><a href="../claude/"><img src="../../assets/icons/ai-claude.svg" width="17" height="17" alt="">Claude API</a><a href="../claude-code/"><img src="../../assets/icons/ai-claude-code.svg" width="17" height="17" alt="">Claude Code</a><a href="../cursor/"><img src="../../assets/icons/ai-cursor.svg" width="17" height="17" alt="">Cursor</a><a href="../gemini/"><img src="../../assets/icons/ai-gemini.svg" width="17" height="17" alt="">Google Gemini API</a><a href="../gradio/"><img src="../../assets/icons/ai-gradio.svg" width="17" height="17" alt="">Gradio</a><a href="../hugging-face/"><img src="../../assets/icons/ai-hugging-face.svg" width="17" height="17" alt="">Hugging Face Transformers</a><a href="../keras/"><img src="../../assets/icons/ai-keras.svg" width="17" height="17" alt="">Keras</a><a href="../langchain/"><img src="../../assets/icons/ai-langchain.svg" width="17" height="17" alt="">LangChain</a><a href="../langgraph/"><img src="../../assets/icons/ai-langgraph.svg" width="17" height="17" alt="">LangGraph</a><a href="../mlflow/"><img src="../../assets/icons/ai-mlflow.svg" width="17" height="17" alt="">MLflow</a><a href="../mcp/"><img src="../../assets/icons/cl-mcp.svg" width="17" height="17" alt="">Model Context Protocol</a><a href="../n8n/"><img src="../../assets/icons/ai-n8n.svg" width="17" height="17" alt="">n8n</a><a href="../ollama/"><img src="../../assets/icons/ai-ollama.svg" width="17" height="17" alt="">Ollama</a><a href="../onnx/"><img src="../../assets/icons/ai-onnx.svg" width="17" height="17" alt="">ONNX Runtime</a><a href="../openai/"><img src="../../assets/icons/ai-openai.svg" width="17" height="17" alt="">OpenAI Responses API</a><a href="../opencv/"><img src="../../assets/icons/ai-opencv.svg" width="17" height="17" alt="">OpenCV</a><a href="../pytorch/"><img src="../../assets/icons/ai-pytorch.svg" width="17" height="17" alt="">PyTorch</a><a href="../qdrant/"><img src="../../assets/icons/ai-qdrant.svg" width="17" height="17" alt="">Qdrant</a><a href="../rag/"><img src="../../assets/icons/cl-rag.svg" width="17" height="17" alt="">Retrieval-Augmented Generation</a><a href="../scikit-learn/"><img src="../../assets/icons/ai-scikit-learn.svg" width="17" height="17" alt="">scikit-learn</a><a href="../streamlit/"><img src="../../assets/icons/ai-streamlit.svg" width="17" height="17" alt="">Streamlit</a><a href="../tensorflow/"><img src="../../assets/icons/ai-tensorflow.svg" width="17" height="17" alt="">TensorFlow</a><a href="../token-efficiency/"><img src="../../assets/icons/cl-token-efficiency.svg" width="17" height="17" alt="">Token Efficiency</a></details></div><div id="topiclinks" hidden><a href="#command-guide">NGINX commands</a><a href="#publicstatustxt">public/status.txt</a><a href="#nginxconf">nginx.conf</a><a href="#ref-1-practice-lab">Practice lab</a><a href="#ref-3-nginx-server-administration">NGINX server administration</a><a href="#ref-4-logging-debugging-web-server">Logging · Debugging · Web server</a><a href="#ref-22-reverse-proxy-new-relic-plugin-content-caching">Reverse proxy · New relic plugin · Content caching</a><a href="#ref-37-http-connect-proxy-tcp-health-check-udp-health-check">HTTP connect proxy · TCP health check · UDP health check</a><a href="#ref-58-http-health-check-http-load-balancer-serving-static-content">HTTP health check · HTTP load balancer · Serving static content</a><a href="#ref-74-tcp-udp-load-balancer-live-activity-monitoring-app-gateway-u">TCP UDP load balancer · Live activity monitoring · App gateway uwsgi django</a><a href="#ref-89-installing-nginx-plus-terminating-ssl-http-installing-nginx-">Installing nginx plus · Terminating SSL HTTP · Installing nginx docker</a><a href="#ref-111-sources-and-reuse">Sources and reuse</a></div><small role="status" id="none" hidden data-i="noMatches">No matches.</small></aside>
+<div id="paper"><div class="banner">
+<a class="eyebrow" href="../../#cat-8"><img src="../../assets/icons/ops-nginx.svg" alt="">DevOps Tools</a><h1>NGINX Cheat Sheet<span>.</span></h1>
+<p>Serve a local health endpoint, route API paths and inspect upstream responses.</p>
+<div class="controls"><span class="filetag">HTML</span><a href="README.md"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M10 12.5 8 15l2 2.5" />
+  <path d="m14 12.5 2 2.5-2 2.5" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z" />
+</svg><span data-i="viewSource">View source</span></a><a href="nginx-cheat-sheet.pdf" download><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <polyline points="7 10 12 15 17 10" />
+  <line x1="12" x2="12" y1="15" y2="3" />
+</svg>PDF</a><a download="nginx-starter.zip" href="starter.zip">Starter ZIP</a><a href="reference-sources.zip" download>Sources</a><button id="share" data-i="copyLink">Copy link</button><button id="mark">Bookmark</button></div></div>
+
+<div id="docbody" class="markdown-body">
+<!-- POST BODY START -->
+<p>Serve a local health endpoint, route API paths and inspect upstream responses.</p>
+<section id="cli-reference"><h2 id="command-guide">NGINX commands</h2><p>The service examples assume a systemd Linux package. Match the running binary, prefix and configuration path. Use either service-manager commands or direct signals as appropriate. The test virtual host is app.example.test.</p><p>Choose individual Bash examples by task. These are independent recipes, not a script to run in order. Replace sample names and IDs before use. Check covers inspection and diagnostics. Change includes local writes, service actions and deployments. Remove marks cleanup that can delete data. Verify the target and backups first.</p><p><a href="https://nginx.org/en/docs/switches.html">Official reference</a> · 30 commands</p><div class="cli-jump"><a href="#cli-group-0">Binary and configuration</a><a href="#cli-group-1">Service lifecycle</a><a href="#cli-group-2">Routing and performance</a></div><div class="cli-group"><h3 id="cli-group-0">Binary and configuration</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Print the version on standard error.</p><pre><code class="language-bash">nginx -v</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect compiled modules and paths.</p><pre><code class="language-bash">nginx -V 2&gt;&amp;1</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Review supported switches.</p><pre><code class="language-bash">nginx -h</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check syntax and referenced files with service privileges.</p><pre><code class="language-bash">sudo nginx -t</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Suppress success text for automation.</p><pre><code class="language-bash">sudo nginx -t -q</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Validate an explicit configuration path.</p><pre><code class="language-bash">sudo nginx -t -c /etc/nginx/nginx.conf</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Test a lab configuration with a custom prefix.</p><pre><code class="language-bash">nginx -p &quot;$PWD/&quot; -c conf/nginx.conf -t</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Find virtual host declarations. Treat the full configuration as sensitive.</p><pre><code class="language-bash">sudo nginx -T 2&gt;&amp;1 | grep -E &#x27;server_name|listen &#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Confirm the unit binary and reload action.</p><pre><code class="language-bash">systemctl cat nginx</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check whether startup is enabled.</p><pre><code class="language-bash">systemctl is-enabled nginx</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-1">Service lifecycle</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect the service and recent log lines.</p><pre><code class="language-bash">systemctl status nginx --no-pager</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Start the configured server.</p><pre><code class="language-bash">sudo systemctl start nginx</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Enable automatic startup.</p><pre><code class="language-bash">sudo systemctl enable nginx</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Reload only if validation succeeds.</p><pre><code class="language-bash">sudo nginx -t &amp;&amp; sudo systemctl reload nginx</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Request a graceful configuration reload directly.</p><pre><code class="language-bash">sudo nginx -s reload</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Reopen log files after rotation.</p><pre><code class="language-bash">sudo nginx -s reopen</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Gracefully stop a directly managed instance.</p><pre><code class="language-bash">sudo nginx -s quit</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Restart managed workers during a maintenance window.</p><pre><code class="language-bash">sudo systemctl restart nginx</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Review recent startup and reload events.</p><pre><code class="language-bash">journalctl -u nginx --since &#x27;15 minutes ago&#x27; --no-pager</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-2">Routing and performance</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Confirm a listener on TCP 443.</p><pre><code class="language-bash">ss -ltn &#x27;sport = :443&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Test HTTP virtual host selection.</p><pre><code class="language-bash">curl -sSI -H &#x27;Host: app.example.test&#x27; http://127.0.0.1/</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Test HTTPS with the correct SNI and trusted certificate.</p><pre><code class="language-bash">curl -sSI --resolve app.example.test:443:127.0.0.1 https://app.example.test/</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Measure response status and timing.</p><pre><code class="language-bash">curl -sS -o /dev/null -w &#x27;%{http_code} %{time_starttransfer} %{time_total}\n&#x27; http://127.0.0.1/</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check an HTTP upstream directly when diagnosing a 502.</p><pre><code class="language-bash">curl -fsS http://127.0.0.1:9000/health</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect negotiated compression and caching.</p><pre><code class="language-bash">curl -sSI --compressed http://127.0.0.1/assets/app.js</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Find upstream, permission and syntax errors.</p><pre><code class="language-bash">tail -n 80 /var/log/nginx/error.log</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Follow a log across rotations.</p><pre><code class="language-bash">tail -F /var/log/nginx/access.log</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Count response codes in the standard combined log format.</p><pre><code class="language-bash">awk &#x27;{print $9}&#x27; /var/log/nginx/access.log | sort | uniq -c | sort -rn | head</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Rank failing paths privately in combined logs.</p><pre><code class="language-bash">awk &#x27;$9 ~ /^5/ {print $7}&#x27; /var/log/nginx/access.log | sort | uniq -c | sort -rn | head</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Read a locally restricted stub_status endpoint if configured.</p><pre><code class="language-bash">curl -fsS http://127.0.0.1/nginx_status</code></pre></div>
+</div></section>
+<h2 id="quick-reference">Quick reference</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>server</code></td>
+<td>Virtual host</td>
+</tr>
+<tr>
+<td><code>location</code></td>
+<td>Path match</td>
+</tr>
+<tr>
+<td><code>proxy_pass</code></td>
+<td>Upstream URL</td>
+</tr>
+<tr>
+<td><code>return</code></td>
+<td>Immediate response</td>
+</tr>
+</tbody></table>
+<h2 id="before-you-start">Before you start</h2>
+<p>NGINX, Python 3 and curl. Run from the extracted directory with ports 8083 and 9001 free. The sample upstream serves only the public folder.</p>
+<p>Extract the Starter ZIP or save the files below with the indicated paths. Shell examples use a POSIX terminal.</p>
+<h2 id="starter-files">Starter files</h2>
+<h3 id="publicstatustxt"><code>public/status.txt</code></h3>
+<pre><code class="language-text">upstream ready
+</code></pre>
+<h3 id="nginxconf"><code>nginx.conf</code></h3>
+<pre><code class="language-nginx">worker_processes 1;
+pid logs/notes.pid;
+error_log logs/error.log;
+events { worker_connections 128; }
+http {
+  access_log logs/access.log;
+  server {
+    listen 127.0.0.1:8083;
+    location = /health { return 200 "ok\n"; }
+    location /api/ {
+      proxy_set_header Host $host;
+      proxy_pass http://127.0.0.1:9001/;
+    }
+  }
+}
+</code></pre>
+<h2 id="start-the-test-server">Start the test server</h2>
+<pre><code class="language-bash">mkdir -p logs
+nginx -p "$PWD/" -c nginx.conf -t
+nginx -p "$PWD/" -c nginx.conf
+python3 -m http.server 9001 --bind 127.0.0.1 --directory public
+</code></pre>
+<p>Keep Python running. The trailing slash on the proxy URL replaces the matching /api/ prefix with / before forwarding.</p>
+<h2 id="compare-responses-and-stop">Compare responses and stop</h2>
+<pre><code class="language-bash">curl -fsS http://127.0.0.1:8083/health
+curl -fsS http://127.0.0.1:8083/api/status.txt
+tail -n 2 logs/access.log
+nginx -p "$PWD/" -c nginx.conf -s quit
+</code></pre>
+<p>Expect ok followed by upstream ready. The two requests exercise different code paths. Stop the Python server with Ctrl+C.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<p><strong>502 response</strong> — Try the upstream directly on port 9001 and inspect logs/error.log.</p>
+<p><strong>404 response</strong> — Check the path received by Python. Omitting the final slash on proxy_pass can preserve the /api/ prefix.</p>
+<h2 id="further-reading">Further reading</h2>
+<p><a href="https://nginx.org/en/docs/http/ngx_http_proxy_module.html">NGINX documentation</a></p>
+
+<h2 id="ref-1-practice-lab">Practice lab</h2>
+<h3 id="ref-2-a-proxy-strips-the-wrong-prefix">A proxy strips the wrong prefix</h3>
+<p>Send the same path directly to the test upstream and through the proxy. Compare the upstream request lines with and without a trailing slash on proxy_pass. Include a query string and a nested path. Verify configuration syntax before reloading.</p>
+<h2 id="ref-3-nginx-server-administration">NGINX server administration</h2>
+<p>The following sections adapt project documentation. Examples are independent excerpts and may require the surrounding setup in their linked sources.</p>
+<h2 id="ref-4-logging-debugging-web-server">Logging · Debugging · Web server</h2>
+<h3 id="ref-5-logging">Logging</h3>
+<p><a href="https://github.com/nginx/documentation/blob/main/content/nginx/admin-guide/monitoring/logging.md">Source · nginx/documentation</a></p>
+<p>Logging is essential for troubleshooting and understanding how traffic flows through your infrastructure. This article explains how to configure error and access logs in NGINX and NGINX Plus, customize access log formats, reduce noise with conditional logging, and forward logs to syslog for centralized collection.</p>
+<h4 id="ref-6-set-up-the-error-log">Set up the error log</h4>
+<p>NGINX writes an error log that records issues of different severity levels. The <code>error_log</code> directive sets up the log location and severity level. The log location can be a particular file, <code>stderr</code>, or <code>syslog</code>.</p>
+<h4 id="ref-7-default-path">Default path</h4>
+<p>By default, the error log is located at logs/error.log, but the absolute path depends on the operating system and installation method. You can find the path to error log by running <code>nginx -V</code> command and extracting the value of <code>--error-log-path=</code>:</p>
+<pre><code class="language-shell">nginx -V 2&gt;&amp;1|sed -n 's/.*--error-log-path=\([^ ]*\).*/\1/p'
+</code></pre>
+<p>The output depends on the operating system.</p>
+<p>For RHEL-based, Debian, Ubuntu:</p>
+<pre><code class="language-shell">/var/log/nginx/error.log
+</code></pre>
+<p>For docker images, it is sent to container logs (stderr) via symlinks <code>/var/log/nginx/error.log -&amp;gt; /dev/stderr</code>.</p>
+<h4 id="ref-8-severity-level">Severity level</h4>
+<p>The error severity level follows the <code>syslog</code> classification system. The log includes messages from all severity levels above the specified level.</p>
+<p>With this setting, messages above the <code>warn</code> level are logged. That includes <code>warn</code>, <code>error</code>, <code>crit</code>, <code>alert</code>, and <code>emerg</code> levels.</p>
+<p>For debug logging, see Debugging NGINX.</p>
+<h4 id="ref-9-error-log-formats">Error log formats</h4>
+<p>The <code>error_log</code> directive writes error messages in the standard NGINX text error-log format. In NGINX Plus, error log also supports structured JSON output via a <code>json</code> parameter:</p>
+<pre><code class="language-nginx">error_log /var/log/nginx/error.json error json;
+</code></pre>
+<p>Example of JSON-formatted error entry:</p>
+<pre><code class="language-json">{
+  "level": "error",
+  "timestamp": "2026-05-04T10:30:15.042+00:00",
+  "pid": 12345,  "tid": 12345,  "cnum": 3,
+  "msg": "connect() failed",
+  "client": "192.168.1.10",  "server": "example.com",
+  "request": "GET /api HTTP/1.1",
+  "upstream": "http://127.0.0.1:8080/api",
+  "errno": 111,
+  "errtext": "Connection refused"
+}
+</code></pre>
+<h4 id="ref-10-error-log-inheritance">Error log inheritance</h4>
+<p>The default setting of the error log works globally. To override it, place the <code>error_log</code> directive in the <code>main</code> (top-level) configuration context. Settings in the <code>main</code> context are always inherited by other configuration levels (<code>http</code>, <code>server</code>, <code>location</code>). The <code>error_log</code> directive can also be specified on the <code>http</code>, <code>stream</code>, <code>server</code> and <code>location</code> levels. Settings at lower levels override the settings inherited from the higher levels. Each error message is written only once to the error log closest to the level where the error has occurred. However, if several <code>error_log</code> directives are specified on the same level, the message is written to all specified logs.</p>
+<h4 id="ref-11-set-up-the-access-log">Set up the access log</h4>
+<p>NGINX records client requests in the access log right after the request is processed. The <code>access_log</code> directive specifies the location of the log and its format. By default, the access log is located at logs/access.log. The format of logged messages is the predefined combined format. To change the format of logged messages, use the log_format directive. The log format is defined using variables.</p>
+<p><code>$upstream_connect_time</code> – The time spent on establishing a connection with an upstream server</p>
+<p><code>$upstream_header_time</code> – The time between establishing a connection and receiving the first byte of the response header from the upstream server</p>
+<p><code>$upstream_response_time</code> – The time between establishing a connection and receiving the last byte of the response body from the upstream server</p>
+<p><code>$request_time</code> – The total time spent processing a request</p>
+<p>All time values are measured in seconds with millisecond resolution.</p>
+<p>When a request is processed through several servers, the variable contains several values separated by commas</p>
+<p>When there is an internal redirect from one upstream group to another, the values are separated by semicolons</p>
+<h3 id="ref-12-debugging">Debugging</h3>
+<p><a href="https://github.com/nginx/documentation/blob/main/content/nginx/admin-guide/monitoring/debugging.md">Source · nginx/documentation</a></p>
+<h4 id="ref-13-introduction">Introduction</h4>
+<p>Debugging helps to identify a bug in the program code if something goes wrong. It is generally used in developing or testing third-party or experimental modules.</p>
+<p>NGINX debugging features include the debugging log and creation of a core dump file with its further backtrace.</p>
+<h4 id="ref-14-configuring-nginx-binary-for-debugging">Configuring NGINX Binary For Debugging</h4>
+<p>First, you will need to enable debugging in NGINX binary. NGINX Plus already provides you with <em>nginx-debug</em> binary while NGINX Open Source requires recompilation.</p>
+<h4 id="ref-15-configuring-f5-nginx-plus-binary">Configuring F5 NGINX Plus Binary</h4>
+<p>Starting from Release 8, NGINX Plus ships the <em>nginx-debug</em> binary together with the standard binary. To enable debugging in NGINX Plus, you will need to switch from <em>nginx</em> to <em>nginx-debug</em> binary. Open terminal and run the command:</p>
+<pre><code class="language-shell">service nginx stop &amp;&amp; service nginx-debug start
+</code></pre>
+<p>When finished, enable the debugging log in the configuration file.</p>
+<h4 id="ref-16-compiling-nginx-open-source-binary">Compiling NGINX Open Source Binary</h4>
+<p>To enable debugging in NGINX Open Source, you will need to recompile it with the <code>--with-debug</code> flag specified in the configure script.</p>
+<p>Download and unpack NGINX source files, go to the directory with the source files. See Downloading the Sources.</p>
+<p>Get the list of NGINX configure arguments. Run the command:</p>
+<pre><code class="language-shell">    nginx -V 2&gt;&amp;1 | grep arguments
+</code></pre>
+<p>Add the <code>--with-debug</code> option to the list of configure commands and run the configure script:</p>
+<pre><code class="language-shell">    ./configure --with-debug &lt;OTHER_CONFIGURE_ARGUMENTS&gt;
+</code></pre>
+<p>Replace  with any additional configure arguments you use.</p>
+<h4 id="ref-17-nginx-and-debugging-symbols">NGINX and Debugging Symbols</h4>
+<p>Debug symbols helps obtain additional information for debugging, such as functions, variables, data structures, source file and line number information.</p>
+<p>NGINX by default is compiled with the “<em>-g</em>” flag that includes debug symbols.</p>
+<p>However, if you get the “No symbol table info available” error when you run a backtrace, then debugging symbols are missing and you will need to recompile NGINX with support of debugging symbols.</p>
+<p>include debugging symbols with the “<em>-g</em>” flag</p>
+<h4 id="ref-18-enabling-debug-logging-in-nginx-configuration">Enabling Debug Logging in NGINX Configuration</h4>
+<p>The debugging log records errors and any debugging-related information and is disabled by default. To enable it, make sure NGINX is compiled to support debugging (see Configuring NGINX Binary For Debugging) and then enable it in NGINX configuration file with the <code>debug</code> parameter of the error_log directive. The debugging log may be written to a file, an allocated <em>buffer</em> in memory, <em>stderr</em> output, or to <em>syslog</em>.</p>
+<p>It is recommended enabling the debugging log on the ”<em>main</em>“ level of NGINX configuration to get the full picture of what’s going on.</p>
+<h4 id="ref-19-writing-the-debugging-log-to-a-file">Writing the Debugging Log to a File</h4>
+<p>Writing the debugging log to a file may slow down performance under high load. Also note that the file can grow very large and quickly eat up disk space. To reduce the negative impact, you can configure the debugging log to be written into a memory buffer, or set the debugging log for particular IP addresses. See Writing the Debugging Log to Memory and Debug Log for Selected IPs for details.</p>
+<p>Make sure your NGINX is configured with the <code>--with-debug</code> configuration option. Run the command and check if the output contains the <code>--with-debug</code> line:</p>
+<pre><code class="language-shell">    nginx -V 2&gt;&amp;1 | grep -- '--with-debug'
+</code></pre>
+<p>Find the error_log directive which is by default located in the <code>main</code> context, and change the logging level to <code>debug</code>. If necessary, change the path to the log file:</p>
+<pre><code class="language-shell">    error_log  /var/log/nginx/error.log debug;
+</code></pre>
+<h3 id="ref-20-web-server">Web server</h3>
+<p><a href="https://github.com/nginx/documentation/blob/main/content/nginx/admin-guide/web-server/web-server.md">Source · nginx/documentation</a></p>
+<p>The information in this article applies to both NGINX Open Source and NGINX Plus. For ease of reading, the remainder of the article refers to NGINX Plus only.</p>
+<p>At a high level, configuring NGINX Plus as a web server is a matter of defining which URLs it handles and how it processes HTTP requests for resources at those URLs. At a lower level, the configuration defines a set of <em>virtual servers</em> that control the processing of requests for particular domains or IP addresses.</p>
+<p>Each virtual server for HTTP traffic defines special configuration instances called <em>locations</em> that control processing of specific sets of URIs. Each location defines its own scenario of what happens to requests that are mapped to this location. NGINX Plus provides full control over this process. Each location can proxy the request or return a file. In addition, the URI can be modified, so that the request is redirected to another location or virtual server. Also, a specific error code can be returned and you can configure a specific page to correspond to each error code.</p>
+<h4 id="ref-21-set-up-virtual-servers">Set Up Virtual Servers</h4>
+<p>The NGINX Plus configuration file must include at least one server directive to define a virtual server. When NGINX Plus processes a request, it first selects the virtual server that will serve the request.</p>
+<p>A virtual server is defined by a <code>server</code> directive in the <code>http</code> context, for example:</p>
+<pre><code class="language-nginx">http {
+    server {
+        # Server configuration
+    }
+}
+</code></pre>
+<p>It is possible to add multiple <code>server</code> directives into the <code>http</code> context to define multiple virtual servers.</p>
+<p>The <code>server</code> configuration block usually includes a listen directive to specify the IP address and port (or Unix domain socket and path) on which the server listens for requests. Both IPv4 and IPv6 addresses are accepted; enclose IPv6 addresses in square brackets.</p>
+<p>If a port is omitted, the standard port is used. Likewise, if an address is omitted, the server listens on all addresses. If the <code>listen</code> directive is not included at all, the “standard” port is <code>80/tcp</code> and the “default” port is <code>8000/tcp</code>, depending on superuser privileges.</p>
+<p>If there are several servers that match the IP address and port of the request, NGINX Plus tests the request’s <code>Host</code> header field against the server_name directives in the <code>server</code> blocks. The parameter to <code>server_name</code> can be a full (exact) name, a wildcard, or a regular expression. A wildcard is a character string that includes the asterisk (<code>*</code>) at its beginning, end, or both; the asterisk matches any sequence of characters. NGINX Plus uses the Perl syntax for regular expressions; precede them with the tilde (``). This example illustrates an exact name.</p>
+<pre><code class="language-nginx">server {
+    listen      80;
+    server_name example.org www.example.org;
+    #...
+}
+</code></pre>
+<p>Longest wildcard starting with an asterisk, such as <code>*.example.org</code></p>
+<p>Longest wildcard ending with an asterisk, such as <code>mail.*</code></p>
+<p>First matching regular expression (in order of appearance in the configuration file)</p>
+<p>If the <code>Host</code> header field does not match a server name, NGINX Plus routes the request to the default server for the port on which the request arrived. The default server is the first one listed in the nginx.conf file, unless you include the <code>default_server</code> parameter to the <code>listen</code> directive to explicitly designate a server as the default.</p>
+<pre><code class="language-nginx">server {
+    listen 80 default_server;
+    #...
+}
+</code></pre>
+<h2 id="ref-22-reverse-proxy-new-relic-plugin-content-caching">Reverse proxy · New relic plugin · Content caching</h2>
+<h3 id="ref-23-reverse-proxy">Reverse proxy</h3>
+<p><a href="https://github.com/nginx/documentation/blob/main/content/nginx/admin-guide/web-server/reverse-proxy.md">Source · nginx/documentation</a></p>
+<h4 id="ref-24-introduction">Introduction</h4>
+<p>Proxying is typically used to distribute the load among several servers, seamlessly show content from different websites, or pass requests for processing to application servers over protocols other than HTTP.</p>
+<h4 id="ref-25-passing-a-request-to-a-proxied-server">Passing a Request to a Proxied Server</h4>
+<p>Sends the request to a specified proxy server</p>
+<p>Sends the response back to the client.</p>
+<p>It is possible to proxy requests to an HTTP server (another NGINX server or any other server) or a non-HTTP server (which can run an application developed with a specific framework, such as PHP or Python) using a specified protocol. Supported protocols include FastCGI, uwsgi, SCGI, and memcached.</p>
+<p>To pass a request to an HTTP proxied server, the proxy_pass directive is specified inside a location. For example:</p>
+<pre><code class="language-nginx">location /some/path/ {
+    proxy_pass http://www.example.com/link/;
+}
+</code></pre>
+<p>This example configuration results in passing all requests processed in this location to the proxied server at the specified address. This address can be specified as a domain name or an IP address. The address may also include a port:</p>
+<pre><code class="language-nginx">location ~ \.php {
+    proxy_pass http://127.0.0.1:8000;
+}
+</code></pre>
+<p>Note that in the first example above, the address of the proxied server is followed by a URI, <code>/link/</code>. If the URI is specified along with the address, it replaces the part of the request URI that matches the location parameter.</p>
+<p>For example, the request with the /some/path/page.html URI will be proxied to  However, if the address is specified without a URI, or it is not possible to determine the part of URI to be replaced, the full request URI is passed (possibly, modified).</p>
+<p>fastcgi_pass passes a request to a FastCGI server</p>
+<p>uwsgi_pass passes a request to a uwsgi server</p>
+<p>scgi_pass passes a request to an SCGI server</p>
+<p>memcached_pass passes a request to a memcached server</p>
+<p>Note that in these cases, the rules for specifying addresses may be different. You may also need to pass additional parameters to the server (see the reference documentation for more detail).</p>
+<p>The proxy_pass directive can also be used to pass requests to a named group of servers. In this case, requests are distributed among the servers in the group according to the specified method.</p>
+<h4 id="ref-26-passing-request-headers">Passing Request Headers</h4>
+<p>By default, NGINX modifies two header fields in proxied requests, “Host” and “Connection”, and eliminates the header fields whose values are empty strings. “Host” is set to the value of the <code>$proxy_host</code> variable, and “Connection” is set to <code>close</code>.</p>
+<p>To change these settings, as well as modify other header fields, use the proxy_set_header directive. This directive can be specified in a location or higher. It can also be specified in a particular server context or in the http block. For example:</p>
+<pre><code class="language-nginx">location /some/path/ {
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_pass http://localhost:8000;
+}
+</code></pre>
+<p>In this configuration the “Host” field is set to the $host variable.</p>
+<p>To prevent a header field from being passed to the proxied server, set it to an empty string as follows:</p>
+<pre><code class="language-nginx">location /some/path/ {
+    proxy_set_header Accept-Encoding "";
+    proxy_pass http://localhost:8000;
+}
+</code></pre>
+<h4 id="ref-27-configuring-buffers">Configuring Buffers</h4>
+<p>By default NGINX buffers responses from proxied servers. A response is stored in the internal buffers and is not sent to the client until the whole response is received. Buffering helps to optimize performance with slow clients, which can waste proxied server time if the response is passed from NGINX to the client synchronously. However, when buffering is enabled NGINX allows the proxied server to process responses quickly, while NGINX stores the responses for as much time as the clients need to download them.</p>
+<h3 id="ref-28-new-relic-plugin">New relic plugin</h3>
+<p><a href="https://github.com/nginx/documentation/blob/main/content/nginx/admin-guide/monitoring/new-relic-plugin.md">Source · nginx/documentation</a></p>
+<p>In March, 2013 we released the first version of the “nginx web server” plug‑in for New Relic monitoring of the NGINX Open Source software and F5 NGINX Plus. Since then, we’ve received lots of interest from users – we greatly appreciate it! The plug‑in continues to be one of the most popular New Relic plug‑ins, in spite of the few things that (we believe!) could be improved. If you don’t already have a New Relic account, sign up.</p>
+<p>We selected Ruby as the base language for the original plug‑in, because the New Relic platform itself is written in Ruby, the API was not yet published, and many things were changing quickly.</p>
+<p>Later, after the launch of the New Relic platform, we continued to work on adding a number of improvements based on users’ feedback and our own vision of how to improve the overall usability of the NGINX monitoring plug‑in, and realized the need for further changes.</p>
+<p>The plug‑in is rewritten in Python. You no longer need to install Ruby.</p>
+<p>The plug‑in is finally packaged. There are prebuilt packages for RHEL/CentOS‑based and Debian/Ubuntu‑based systems. An included init script enables you to easily set up autostart of the plug‑in.</p>
+<p>Servers – Additional summary counters for virtual servers whose <code>server</code> configuration block includes the status_zone directive</p>
+<p>Cache – Cumulative stats for all configured caches</p>
+<p>Verbose logging is enabled by default.</p>
+<h4 id="ref-29-installation">Installation</h4>
+<p>Download the plug‑in and installation instructions.</p>
+<p>Your New Relic license key in the <code>newrelic_license_key</code> statement in the <code>global</code> section.</p>
+<p><code>name</code> – NGINX instance name in the New Relic UI.</p>
+<p><code>url</code> – Full URL to the corresponding instance. The plug‑in accepts source data in the format generated when the stub_status directive is included in the configuration of NGINX or NGINX Plus. It also supports the JSON‑formatted output generated when the api directive is included in an NGINX Plus configuration.</p>
+<p>You can include the optional <code>http_user</code> and <code>http_pass</code> statements to set HTTP basic authentication credentials in cases where the corresponding location is protected by the NGINX auth_basic directive.</p>
+<p>The default log file is /var/log/nginx-nr-agent.log.</p>
+<p>You can manage the plug‑in with an init script. Run the <code>service</code> <code>nginx-nr-agent</code> command with the <code>start</code>, <code>stop</code>, or <code>status</code> argument to start, stop, or display the status of the plug‑in, respectively.</p>
+<p>When started from an init script, the plug‑in daemon runs as the <code>nobody</code> user.</p>
+<p><code>-c</code>, <code>--config</code> – Path to configuration file</p>
+<p><code>-p</code>, <code>--pidfile</code>&gt; – Path to PID file</p>
+<p><code>-f</code>, <code>--foreground</code> – Do not detach from terminal (useful for debugging)</p>
+<h3 id="ref-30-content-caching">Content caching</h3>
+<p><a href="https://github.com/nginx/documentation/blob/main/content/nginx/admin-guide/content-cache/content-caching.md">Source · nginx/documentation</a></p>
+<h4 id="ref-31-overview">Overview</h4>
+<p>When caching is enabled, F5 NGINX Plus saves responses in a disk cache and uses them to respond to clients without having to proxy requests for the same content every time.</p>
+<h4 id="ref-32-enable-the-caching-of-responses">Enable the Caching of Responses</h4>
+<p>Note that the size defined by the <code>keys_zone</code> parameter does not limit the total amount of cached response data. Cached responses themselves are stored with a copy of the metadata in specific files on the filesystem. To limit the amount of cached response data, include the <code>max_size</code> parameter to the <code>proxy_cache_path</code> directive. (But note that the amount of cached data can temporarily exceed this limit, as described in the following section.)</p>
+<h4 id="ref-33-nginx-processes-involved-in-caching">NGINX Processes Involved in Caching</h4>
+<p>The cache manager is activated periodically to check the state of the cache. If the cache size exceeds the limit set by the <code>max_size</code> parameter to the <code>proxy_cache_path</code> directive, the cache manager removes the data that was accessed least recently. As previously mentioned, the amount of cached data can temporarily exceed the limit during the time between cache manager activations.</p>
+<p><code>loader_threshold</code> – Duration of an iteration, in milliseconds (by default, <code>200</code>)</p>
+<p><code>loader_files</code> – Maximum number of items loaded during one iteration (by default, <code>100</code>)</p>
+<p><code>loader_sleep</code> – Delay between iterations, in milliseconds (by default, <code>50</code>)</p>
+<pre><code class="language-nginx">proxy_cache_path /data/nginx/cache keys_zone=mycache:10m loader_threshold=300 loader_files=200;
+</code></pre>
+<h4 id="ref-34-specify-which-requests-to-cache">Specify Which Requests to Cache</h4>
+<p>To change the request characteristics used in calculating the key, include the <code>proxy_cache_key</code> directive:</p>
+<pre><code class="language-nginx">proxy_cache_key "$host$request_uri$cookie_user";
+</code></pre>
+<p>To define the minimum number of times that a request with the same key must be made before the response is cached, include the <code>proxy_cache_min_uses</code> directive:</p>
+<pre><code class="language-nginx">proxy_cache_min_uses 5;
+</code></pre>
+<p>To cache responses to requests with methods other than <code>GET</code> and <code>HEAD</code>, list them along with <code>GET</code> and <code>HEAD</code> as parameters to the <code>proxy_cache_methods</code> directive:</p>
+<pre><code class="language-nginx">proxy_cache_methods GET HEAD POST;
+</code></pre>
+<h4 id="ref-35-limit-or-disable-caching">Limit or Disable Caching</h4>
+<p>To limit how long cached responses with specific status codes are considered valid, include the <code>proxy_cache_valid</code> directive:</p>
+<pre><code class="language-nginx">proxy_cache_valid 200 302 10m;
+proxy_cache_valid 404      1m;
+</code></pre>
+<p>In this example, responses with the code <code>200</code> or <code>302</code> are considered valid for 10 minutes, and responses with code <code>404</code> are valid for 1 minute. To define the validity time for responses with all status codes, specify <code>any</code> as the first parameter:</p>
+<pre><code class="language-nginx">proxy_cache_valid any 5m;
+</code></pre>
+<p>To define conditions under which NGINX Plus does not send cached responses to clients, include the <code>proxy_cache_bypass</code> directive. Each parameter defines a condition and consists of a number of variables. If at least one parameter is not empty and does not equal “<code>0</code>” (zero), NGINX Plus does not look up the response in the cache, but instead forwards the request to the backend server immediately.</p>
+<pre><code class="language-nginx">proxy_cache_bypass $cookie_nocache $arg_nocache$arg_comment;
+</code></pre>
+<p>To define conditions under which NGINX Plus does not cache a response at all, include the <code>proxy_no_cache</code> directive, defining parameters in the same way as for the <code>proxy_cache_bypass</code> directive.</p>
+<pre><code class="language-nginx">proxy_no_cache $http_pragma $http_authorization;
+</code></pre>
+<h4 id="ref-36-purge-content-from-the-cache">Purge Content From The Cache</h4>
+<p>NGINX makes it possible to remove outdated cached files from the cache. This is necessary for removing outdated cached content to prevent serving old and new versions of web pages at the same time. The cache is purged upon receiving a special “purge” request that contains either a custom HTTP header, or the HTTP <code>PURGE</code> method.</p>
+<h2 id="ref-37-http-connect-proxy-tcp-health-check-udp-health-check">HTTP connect proxy · TCP health check · UDP health check</h2>
+<h3 id="ref-38-http-connect-proxy">HTTP connect proxy</h3>
+<p><a href="https://github.com/nginx/documentation/blob/main/content/nginx/admin-guide/web-server/http-connect-proxy.md">Source · nginx/documentation</a></p>
+<p>In corporate networks, NGINX Plus R36 and later can be configured as a forward proxy server, facilitating client access to external resources. A forward proxy operates between internal clients and the global network, enabling centralized traffic control.</p>
+<p>Unlike a reverse proxy that protects servers, upstreams, or services, forward proxy serves client requests and regulates their access to the external resources. To enable this functionality, the HTTP <code>CONNECT</code> method is used to establish a secure tunnel between the client and the proxy server (NGINX Plus). This tunnel permits the transmission of HTTPS traffic and other protocols, such as SSH or FTP, through the proxy.</p>
+<h4 id="ref-39-enable-http-connect-proxy">Enable HTTP CONNECT proxy</h4>
+<p>To enable the HTTP <code>CONNECT</code> forward proxy, add the <code>tunnel_pass</code> directive that turns on the forward proxy functionality within the <code>server</code> or <code>location</code> blocks.</p>
+<p>The <code>tunnel_pass</code> directive can be used without any parameters. The default value is <code>$host</code>:<code>$request_port</code> variables: all requests are automatically forwarded to external resources based on the host and the port which we are trying to access.</p>
+<p>The <code>tunnel_pass</code> directive is a content handling directive (similar to <code>proxy_pass</code>), and if specified for the <code>server</code> block, will not be inherited by corresponding <code>location</code> blocks. If you have a location that implements any other NGINX Plus capabilities within the forward proxy, you will need to enable the <code>tunnel_pass</code> for this <code>location</code> as well. See Disable other HTTP methods.</p>
+<pre><code class="language-nginx">server {
+    listen 10.10.1.11:3128;
+
+    tunnel_pass;
+}
+</code></pre>
+<p>In this basic configuration, the client establishes a tunnel with NGINX Plus, sends the HTTP <code>CONNECT</code> method to the specified port <code>3128</code> which is standard for forward proxying, and if successful, responds with <code>200 OK</code>. The tunnel is established and the client can perform the TLS handshake and get the response.</p>
+<h4 id="ref-40-disable-other-http-methods">Disable other HTTP methods</h4>
+<p>As soon as the <code>CONNECT</code> method is enabled, all other methods such as <code>GET</code>, <code>POST</code> are not applicable in this mode. Rejecting them ensures that only tunnel requests are allowed thus improving security.</p>
+<p>You can create a rule with the <code>if</code> directive to deny all HTTP methods except <code>CONNECT</code>, If a client uses any other method, NGINX Plus returns the <code>403</code> error code:</p>
+<pre><code class="language-nginx">server {
+    listen 10.10.1.11:3128;
+
+    # Handle other methods
+    location / {
+        if ($request_method != CONNECT) {
+            return 403 "Forbidden: allows only CONNECT method";
+        }
+
+    # allow CONNECT requests
+    tunnel_pass;
+    }
+}
+</code></pre>
+<p>Note that in the example the <code>tunnel_pass</code> directive is specified inside the <code>location</code> block. Since <code>tunnel_pass</code> is a content handling directive, when it is specified for the <code>server</code> block, it is not inherited by nested locations.</p>
+<h4 id="ref-41-enable-logging">Enable logging</h4>
+<p>For testing, debugging and monitoring purposes you can configure error and access logs.</p>
+<p>On the <code>http</code> level, specify the <code>log_format</code> directive, give the log a name (for example, <code>http_connect</code>), and include the metrics:</p>
+<pre><code class="language-nginx">   log_format http_connect  '$remote_addr [$time_local] '
+                            '$request_method $host:$request_port $status '
+                            '$upstream_addr $bytes_sent $upstream_connect_time '
+                            '$request_time "$http_user_agent"';
+</code></pre>
+<p>Specify the <code>error_log</code> and <code>access_log</code> directives on the same configuration level where the <code>tunnel_pass</code> directive is defined:</p>
+<pre><code class="language-nginx">   access_log logs/connect_access.log http_connect;
+   error_log  logs/connect_error.log;
+</code></pre>
+<h4 id="ref-42-test-the-configuration">Test the configuration</h4>
+<p>This example sums up the steps above: it enables logging for the <code>location</code> block which denies all HTTP methods except <code>CONNECT</code> and where the <code>tunnel_pass</code> directive is specified:</p>
+<pre><code class="language-nginx">   log_format http_connect  '$remote_addr [$time_local] '
+                            '$request_method $host:$request_port $status '
+                            '$upstream_addr $bytes_sent $upstream_connect_time '
+                            '$request_time "$http_user_agent"';
+   server {
+       listen 10.10.1.11:3128;
+
+       location / {
+           if ($request_method != CONNECT) {
+               return 403 "Forbidden: allows only CONNECT method";
+           }
+
+       tunnel_pass;
+
+       access_log logs/connect_access.log http_connect;
+       error_log  logs/connect_error.log;
+       }
+   }
+</code></pre>
+<p>Test NGINX configuration for syntax validity and apply the changes:</p>
+<pre><code class="language-nginx">   nginx -t &amp;&amp; nginx -s reload
+</code></pre>
+<p>Send a test request with the <code>curl</code> command:</p>
+<pre><code class="language-shell">   curl -v -x 10.10.1.11:3128 https://example.com
+</code></pre>
+<p>Check the access log to see the result of the command:</p>
+<pre><code class="language-shell">   tail -n 100 /logs/connect_access.log
+</code></pre>
+<p>The result shows that the client (<code>10.10.1.240</code>) successfully established a connection (<code>200</code>) to the destination server (<code>example.com:443</code> resolved to <code>127.456.789.0:443</code>).</p>
+<h4 id="ref-43-access-control">Access control</h4>
+<p>by ports and port ranges with the <code>num_map</code> module (NGINX Plus R36)</p>
+<p>by IP addresses with the <code>geo</code> module</p>
+<p>by hostnames with the <code>map</code> module</p>
+<h3 id="ref-44-tcp-health-check">TCP health check</h3>
+<p><a href="https://github.com/nginx/documentation/blob/main/content/nginx/admin-guide/load-balancer/tcp-health-check.md">Source · nginx/documentation</a></p>
+<h4 id="ref-45-introduction">Introduction</h4>
+<p>NGINX and F5 NGINX Plus can continually test your TCP upstream servers, avoid the servers that have failed, and gracefully add the recovered servers into the load‑balanced group.</p>
+<h4 id="ref-46-prerequisites">Prerequisites</h4>
+<p>You have configured an upstream group of TCP servers in the <code>stream</code> context, for example:</p>
+<pre><code class="language-nginx">    stream {
+        #...
+        upstream stream_backend {
+            server backend1.example.com:12345;
+            server backend2.example.com:12345;
+            server backend3.example.com:12345;
+       }
+        #...
+    }
+</code></pre>
+<p>You have configured a server that passes TCP connections to the server group:</p>
+<pre><code class="language-nginx">    stream {
+        #...
+        server {
+            listen     12345;
+            proxy_pass stream_backend;
+        }
+        #...
+    }
+</code></pre>
+<h4 id="ref-47-passive-tcp-health-checks">Passive TCP Health Checks</h4>
+<p>If an attempt to connect to an upstream server times out or results in an error, NGINX Open Source or NGINX Plus can mark the server as unavailable and stop sending requests to it for a defined amount of time. To define the conditions under which NGINX considers an upstream server unavailable, include the following parameters to the <code>server</code> directive</p>
+<p><code>fail_timeout</code> – The amount of time within which a specified number of connection attempts must fail for the server to be considered unavailable. Also, the amount of time that NGINX considers the server unavailable after marking it so.</p>
+<p><code>max_fails</code> – The number of failed attempts that happen during the specified time for NGINX to consider the server unavailable.</p>
+<p>The default values are <code>10</code> seconds and <code>1</code> attempt. So if a connection attempt times out or fails at least once in a 10‑second period, NGINX marks the server as unavailable for 10 seconds. The example shows how to set these parameters to 2 failures within 30 seconds:</p>
+<pre><code class="language-nginx">upstream stream_backend {
+    server backend1.example.com:12345 weight=5;
+    server backend2.example.com:12345 max_fails=2 fail_timeout=30s;
+    server backend3.example.com:12346 max_conns=3;
+}
+</code></pre>
+<h4 id="ref-48-server-slow-start">Server Slow Start</h4>
+<p>A recently recovered upstream server can be easily overwhelmed by connections, which may cause the server to be marked as unavailable again. Slow start allows an upstream server to gradually recover its weight from zero to its nominal value after it has been recovered or became available. This can be done with the <code>slow_start</code> parameter of the upstream <code>server</code> directive:</p>
+<pre><code class="language-nginx">upstream backend {
+    server backend1.example.com:12345 slow_start=30s;
+    server backend2.example.com;
+    server 192.0.0.1 backup;
+}
+</code></pre>
+<p>Note that if there is only a single server in a group, the <code>slow_start</code> parameter is ignored and the server is never marked unavailable. Slow start is exclusive to NGINX Plus.</p>
+<h4 id="ref-49-active-tcp-health-checks">Active TCP Health Checks</h4>
+<p>Health checks can be configured to test a wide range of failure types. For example, NGINX Plus can continually test upstream servers for responsiveness and avoid servers that have failed.</p>
+<p>NGINX Plus sends special health check requests to each upstream server and checks for a response that satisfies certain conditions. If a connection to the server cannot be established, the health check fails, and the server is considered unhealthy. NGINX Plus does not proxy client connections to unhealthy servers. If several health checks are configured for an upstream group, the failure of any check is enough to consider the corresponding server unhealthy.</p>
+<p>Specify a <em>shared memory zone</em> – a special area where the NGINX Plus worker processes share state information about counters and connections. Add the <code>zone</code> directive to the upstream server group and specify the zone name (here, stream_backend) and the amount of memory (64 KB):</p>
+<pre><code class="language-nginx">    stream {
+        #...
+        upstream stream_backend {
+            zone   stream_backend 64k;
+            server backend1.example.com:12345;
+            server backend2.example.com:12345;
+            server backend3.example.com:12345;
+        }
+        #...
+    }
+</code></pre>
+<p>Enable active health checks for the upstream group with the <code>health_check</code> directive:</p>
+<pre><code class="language-nginx">    stream {
+        #...
+        server {
+            listen        12345;
+            proxy_pass    stream_backend;
+            health_check;
+            #...
+        }
+    }
+</code></pre>
+<p>If necessary, reduce a timeout between two consecutive health checks with the <code>health_check_timeout</code> directive. This directive overrides the <code>proxy_timeout</code> value for health checks, as for health checks this timeout needs to be significantly shorter:</p>
+<pre><code class="language-nginx">    stream {
+        #...
+        server {
+            listen               12345;
+            proxy_pass           stream_backend;
+            health_check;
+            health_check_timeout 5s;
+        }
+    }
+</code></pre>
+<p>By default, NGINX Plus sends health check messages to the port specified by the <code>server</code> directive in the <code>upstream</code> block. You can specify another port for health checks, which is particularly helpful when monitoring the health of many services on the same host. To override the port, specify the <code>port</code> parameter of the <code>health_check</code> directive:</p>
+<pre><code class="language-nginx">    stream {
+        #...
+        server {
+            listen               12345;
+            proxy_pass           stream_backend;
+            health_check         port=12346;
+            health_check_timeout 5s;
+        }
+    }
+</code></pre>
+<h3 id="ref-50-udp-health-check">UDP health check</h3>
+<p><a href="https://github.com/nginx/documentation/blob/main/content/nginx/admin-guide/load-balancer/udp-health-check.md">Source · nginx/documentation</a></p>
+<p>NGINX Plus can continually test your upstream servers that handle UDP network traffic (DNS, RADIUS, syslog), avoid the servers that have failed, and gracefully add the recovered servers into the load‑balanced group.</p>
+<h4 id="ref-51-prerequisites">Prerequisites</h4>
+<p>You have configured a server that passes UDP datagrams to the upstream server group:</p>
+<pre><code class="language-nginx">    stream {
+        #...
+        server {
+            listen          53 udp;
+            proxy_pass      dns_upstream;
+            proxy_timeout   1s;
+            proxy_responses 1;
+            error_log       logs/dns.log;
+        }
+        #...
+    }
+</code></pre>
+<h4 id="ref-52-passive-udp-health-checks">Passive UDP health checks</h4>
+<p>NGINX Open Source or F5 NGINX Plus can mark the server as unavailable and stop sending UDP datagrams to it for some time if the server replies with an error or times out.</p>
+<p>The number of consecutive failed connection attempts within a certain time period is set with the <code>max_fails</code> parameter for an <code>upstream server</code> (default value is <code>1</code>).</p>
+<p>The time period is set with the <code>fail_timeout</code> parameter (default value is <code>10</code> seconds). The parameter also sets the amount of time that NGINX considers the server unavailable after marking it so.</p>
+<p>So if a connection attempt times out or fails at least once in a 10‑second period, NGINX marks the server as unavailable for 10 seconds. The example shows how to set these parameters to 2 failures within 60 seconds:</p>
+<pre><code class="language-nginx">upstream dns_upstream {
+    server 192.168.136.130:53 fail_timeout=60s;
+    server 192.168.136.131:53 fail_timeout=60s;
+}
+</code></pre>
+<h4 id="ref-53-active-udp-health-checks">Active UDP health checks</h4>
+<p>Active Health Checks allow testing a wider range of failure types and are available only for NGINX Plus. For example, instead of waiting for an actual TCP request from a DNS client to fail before marking the DNS server as down (as in passive health checks), NGINX Plus will send special health check requests to each upstream server and check for a response that satisfies certain conditions. If a connection to the server cannot be established, the health check fails, and the server is considered unhealthy. NGINX Plus does not proxy client connections to unhealthy servers. If more than one health check is defined, the failure of any check is enough to consider the corresponding upstream server unhealthy.</p>
+<p>In the upstream group, specify a <em>shared memory zone</em> with the <code>zone</code> directive – a special area where the NGINX Plus worker processes share state information about counters and connections. In the <code>zone</code> directive, specify the zone <em>name</em> (<code>dns_zone</code> in the example) and the zone <em>size</em> (<code>64k</code> in the example):</p>
+<pre><code class="language-nginx">    stream {
+        #...
+        upstream dns_upstream {
+            zone   dns_zone 64k;
+            server 192.168.136.130:53;
+            server 192.168.136.131:53;
+            server 192.168.136.132:53;
+        }
+        #...
+    }
+</code></pre>
+<p>In the <code>server</code> block that forwards traffic to the upstream group (via <code>proxy_pass</code>), specify the <code>udp</code> parameter to the <code>health_check</code> directive:</p>
+<pre><code class="language-nginx">    stream {
+        #...
+        server {
+             listen       53 udp;
+             proxy_pass   dns_upstream;
+             health_check udp;
+        }
+        #...
+    }
+</code></pre>
+<h4 id="ref-54-fine-tuning-udp-health-checks">Fine-Tuning UDP Health Checks</h4>
+<p>You can fine‑tune the health check by specifying the following parameters to the <code>health_check</code> directive:</p>
+<pre><code class="language-nginx">server {
+    listen       53 udp;
+    proxy_pass   dns_upstream;
+    health_check interval=20 passes=2 fails=2 udp;
+}
+</code></pre>
+<h4 id="ref-55-ntp-health-checks">NTP health checks</h4>
+<p>To fine‑tune health checks for NTP, you should specify both <code>send</code> and <code>expect</code> parameters with the following text strings:</p>
+<pre><code class="language-nginx">match ntp {
+    send \xe3\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00;
+    expect ~* \x24;
+}
+</code></pre>
+<h4 id="ref-56-dns-health-checks">DNS health checks</h4>
+<p>DNS health checks can be enhanced to perform real DNS lookup queries. You can craft a valid DNS query packet, send it to the upstream server, and inspect the response to determine health.</p>
+<p>Creating a CNAME test record on your DNS server.</p>
+<p>Crafting a raw DNS query packet to be sent by NGINX Plus.</p>
+<p>Validating the expected response using the <code>match</code> block, where the <code>send</code> parameter represents a raw DNS query packet, and <code>expect</code> represents the value of the CNAME record.</p>
+<h4 id="ref-57-create-a-cname-record">Create a CNAME record</h4>
+<p>First, create a CNAME record on your DNS server for a health check that points to the target website.</p>
+<h2 id="ref-58-http-health-check-http-load-balancer-serving-static-content">HTTP health check · HTTP load balancer · Serving static content</h2>
+<h3 id="ref-59-http-health-check">HTTP health check</h3>
+<p><a href="https://github.com/nginx/documentation/blob/main/content/nginx/admin-guide/load-balancer/http-health-check.md">Source · nginx/documentation</a></p>
+<h4 id="ref-60-introduction">Introduction</h4>
+<p>NGINX and F5 NGINX Plus can continually test your upstream servers, avoid the servers that have failed, and gracefully add the recovered servers into the load‑balanced group.</p>
+<h4 id="ref-61-prerequisites">Prerequisites</h4>
+<p>For passive health checks, NGINX Open Source or NGINX Plus</p>
+<p>For active health checks and the live activity monitoring dashboard, NGINX Plus</p>
+<p>A load‑balanced group of HTTP upstream servers</p>
+<h4 id="ref-62-passive-health-checks">Passive Health Checks</h4>
+<p>For passive health checks, NGINX and NGINX Plus monitor transactions as they happen, and try to resume failed connections. If the transaction still cannot be resumed, NGINX Open Source and NGINX Plus mark the server as unavailable and temporarily stop sending requests to it until it is marked active again.</p>
+<p><code>fail_timeout</code> – Sets the time during which a number of failed attempts must happen for the server to be marked unavailable, and also the time for which the server is marked unavailable (default is 10 seconds).</p>
+<p><code>max_fails</code> – Sets the number of failed attempts that must occur during the <code>fail_timeout</code> period for the server to be marked unavailable (default is 1 attempt).</p>
+<pre><code class="language-nginx">upstream backend {
+    server backend1.example.com;
+    server backend2.example.com max_fails=3 fail_timeout=30s;
+}
+</code></pre>
+<p>Note that if there is only a single server in a group, the <code>fail_timeout</code> and <code>max_fails</code> parameters are ignored and the server is never marked unavailable.</p>
+<h4 id="ref-63-server-slow-start">Server Slow Start</h4>
+<p>A recently recovered server can be easily overwhelmed by connections, which may cause the server to be marked as unavailable again. Slow start allows an upstream server to gradually recover its weight from zero to its nominal value after it has been recovered or became available. This can be done with the <code>slow_start</code> parameter of the upstream <code>server</code> directive:</p>
+<pre><code class="language-nginx">upstream backend {
+    server backend1.example.com slow_start=30s;
+    server backend2.example.com;
+    server 192.0.0.1 backup;
+}
+</code></pre>
+<h4 id="ref-64-active-health-checks">Active Health Checks</h4>
+<p>NGINX Plus can periodically check the health of upstream servers by sending special health‑check requests to each server and verifying the correct response.</p>
+<p>In the <code>location</code> that passes requests (<code>proxy_pass</code>) to an upstream group, include the <code>health_check</code> directive:</p>
+<pre><code class="language-nginx">   server {
+       location / {
+           proxy_pass http://backend;
+           health_check;
+       }
+   }
+</code></pre>
+<p>This snippet defines a server that passes all requests (<code>location /</code>) to the upstream group called <code>backend</code>. It also enables advanced health monitoring with the <code>health_check</code> directive: by default, every five seconds NGINX Plus sends a request for "/" to each server in the <code>backend</code> group. If any communication error or timeout occurs (the server responds with a status code outside the range from <code>200</code> through <code>399</code>) the health check fails. The server is marked as unhealthy, and NGINX Plus does not send client requests to it until it once again passes a health check.</p>
+<p>Optionally you can specify another port for health checks, for example, for monitoring health of many services on the same host. Specify a new port with the <code>port</code> parameter of the <code>health_check</code> directive:</p>
+<pre><code class="language-nginx">   server {
+       location / {
+           proxy_pass   http://backend;
+           health_check port=8080;
+       }
+   }
+</code></pre>
+<p>In the upstream server group, define a shared memory zone with the <code>zone</code> directive:</p>
+<pre><code class="language-nginx">   http {
+       upstream backend {
+           zone backend 64k;
+           server backend1.example.com;
+           server backend2.example.com;
+           server backend3.example.com;
+           server backend4.example.com;
+       }
+   }
+</code></pre>
+<p>The zone is shared among all worker processes and stores the configuration of the upstream group. This enables the worker processes to use the same set of counters to keep track of responses from the servers in the group.</p>
+<p>The defaults for active health checks can be overridden with parameters to the <code>health_check</code> directive:</p>
+<pre><code class="language-nginx">   location / {
+       proxy_pass   http://backend;
+       health_check interval=10 fails=3 passes=2;
+   }
+</code></pre>
+<p>Here, the <code>interval</code> parameter increases the delay between health checks from the default 5 seconds to 10 seconds. The <code>fails</code> parameter requires the server to fail three health checks to be marked as unhealthy (up from the default one). Finally, the <code>passes</code> parameter means the server must pass two consecutive checks to be marked as healthy again instead of the default one.</p>
+<h3 id="ref-65-http-load-balancer">HTTP load balancer</h3>
+<p><a href="https://github.com/nginx/documentation/blob/main/content/nginx/admin-guide/load-balancer/http-load-balancer.md">Source · nginx/documentation</a></p>
+<h4 id="ref-66-overview">Overview</h4>
+<p>Load balancing across multiple application instances is a common technique for optimizing resource utilization, maximizing throughput, reducing latency, and improving fault‑tolerance.</p>
+<p>NGINX and NGINX Plus provide Layer 7 (application layer) load balancing for HTTP and HTTPS traffic. You can choose from multiple load-balancing algorithms, ranging from basic Round Robin to more advanced methods such as Least Connections, Least Time, and hashing-based methods. NGINX Plus adds more capabilities such as slow-start, which gracefully reintroduces recovered servers, and session persistence (“sticky” sessions) which routes a client’s requests to the same upstream server.</p>
+<p>For Layer 4 or transport-layer load balancing, see TCP and UDP Load Balancing.</p>
+<h4 id="ref-67-proxy-http-traffic-to-a-group-of-servers">Proxy HTTP traffic to a group of servers</h4>
+<p>Use NGINX or NGINX Plus to load balance across a group of servers. First, define the group of servers with the <code>upstream</code> directive. Place the directive in the <code>http</code> context.</p>
+<p>Servers in the group are configured using the <code>server</code> directive (not to be confused with the <code>server</code> block that defines a virtual server running on NGINX). For example, the following configuration defines a group named backend and consists of three server configurations. This may resolve to more than three actual servers:</p>
+<pre><code class="language-nginx">http {
+    upstream backend {
+        server backend1.example.com weight=5;
+        server backend2.example.com;
+        server 192.0.0.1 backup;
+    }
+}
+</code></pre>
+<p>To pass requests to a server group, the name of the group is specified in the <code>proxy_pass</code> directive. If using an alternate protocol such as fastcgi, use that protocol's pass directive instead. The list of alternate pass directives is: <code>fastcgi_pass</code>, <code>memcached_pass</code>, <code>scgi_pass</code>, <code>uwsgi_pass</code>.</p>
+<p>In the next example, a virtual server running on NGINX passes all requests to the backend upstream group defined in the previous example:</p>
+<pre><code class="language-nginx">server {
+    location / {
+        proxy_pass http://backend;
+    }
+}
+</code></pre>
+<h4 id="ref-68-choose-a-load-balancing-method">Choose a load balancing method</h4>
+<p>NGINX Open Source supports five load balancing methods: Round Robin, Least Connections, Least Time, IP Hash, and Generic Hash. NGINX Plus supports six load balancing methods: all of the above, plus Random.</p>
+<p>Round Robin – Requests are distributed evenly across the servers, with server weights taken into consideration. This method is used by default; there is no directive for enabling it.</p>
+<pre><code class="language-nginx">    upstream backend {
+       # no load balancing method is specified for Round Robin
+       server backend1.example.com;
+       server backend2.example.com;
+    }
+</code></pre>
+<p>Least Connections – A request is sent to the server with the least number of active connections. This method also takes server weights into consideration.</p>
+<pre><code class="language-nginx">    upstream backend {
+        least_conn;
+        server backend1.example.com;
+        server backend2.example.com;
+    }
+</code></pre>
+<p>IP Hash – The server to which a request is sent is determined from the client IP address. In this case, either the first three octets of the IPv4 address or the whole IPv6 address is used to calculate the hash value. The method guarantees that requests from the same address get to the same server unless it is not available.</p>
+<pre><code class="language-nginx">    upstream backend {
+        ip_hash;
+        server backend1.example.com;
+        server backend2.example.com;
+    }
+</code></pre>
+<p>If one of the servers needs to be temporarily removed from the load‑balancing rotation, it can be marked with the down parameter. This preserves the current hashing of client IP addresses. Requests that were to be processed by this server are automatically sent to the next server in the group.</p>
+<pre><code class="language-nginx">    upstream backend {
+        server backend1.example.com;
+        server backend2.example.com;
+        server backend3.example.com down;
+    }
+</code></pre>
+<p>Generic Hash – The server to which a request is sent is determined from a user‑defined key. This key can be a text string, a variable, or a combination. For example, the key may be a paired source IP address and port. This example uses a URI:</p>
+<pre><code class="language-nginx">    upstream backend {
+        hash $request_uri consistent;
+        server backend1.example.com;
+        server backend2.example.com;
+    }
+</code></pre>
+<p>The optional consistent parameter to the <code>hash</code> directive enables ketama consistent‑hash load balancing. Requests are evenly distributed across all upstream servers based on the user‑defined hashed key value. If an upstream server is added to or removed from an upstream group, only a few keys are remapped, which minimizes cache misses. This is useful for load balancing cache servers or other applications that accumulate state.</p>
+<h3 id="ref-69-serving-static-content">Serving static content</h3>
+<p><a href="https://github.com/nginx/documentation/blob/main/content/nginx/admin-guide/web-server/serving-static-content.md">Source · nginx/documentation</a></p>
+<p>This section describes how to configure NGINX and F5 NGINX Plus to serve static content, how to define which paths are searched to find requested files, how to set up index files, and how to tune NGINX and NGINX Plus, as well as the kernel, for optimal performance.</p>
+<h4 id="ref-70-root-directory-and-index-files">Root Directory and Index Files</h4>
+<p>Here, NGINX searches for a URI that starts with <code>/images/</code> in the <code>/www/data/images/</code> directory in the file system. But if the URI ends with the <code>.mp3</code> or <code>.mp4</code> extension, NGINX instead searches for the file in the <code>/www/media/</code> directory because it is defined in the matching <code>location</code> block.</p>
+<p>If a request ends with a slash, NGINX treats it as a request for a directory and tries to find an index file in the directory. The index directive defines the index file’s name (the default value is <code>index.html</code>). To continue with the example, if the request URI is <code>/images/some/path/</code>, NGINX delivers the file <code>/www/data/images/some/path/index.html</code> if it exists. If it does not, NGINX returns HTTP code <code>404 (Not Found)</code> by default. To configure NGINX to return an automatically generated directory listing instead, include the <code>on</code> parameter to the autoindex directive:</p>
+<pre><code class="language-nginx">location /images/ {
+    autoindex on;
+}
+</code></pre>
+<p>You can list more than one filename in the <code>index</code> directive. NGINX searches for files in the specified order and returns the first one it finds.</p>
+<pre><code class="language-nginx">location / {
+    index index.$geo.html index.htm index.html;
+}
+</code></pre>
+<p>The <code>$geo</code> variable used here is a custom variable set through the geo directive. The value of the variable depends on the client’s IP address.</p>
+<pre><code class="language-nginx">location / {
+    root /data;
+    index index.html index.php;
+}
+
+location ~ \.php {
+    fastcgi_pass localhost:8000;
+    #...
+}
+</code></pre>
+<p>Here, if the URI in a request is <code>/path/</code>, and <code>/data/path/index.html</code> does not exist but <code>/data/path/index.php</code> does, the internal redirect to <code>/path/index.php</code> is mapped to the second location. As a result, the request is proxied.</p>
+<h4 id="ref-71-trying-several-options">Trying Several Options</h4>
+<p>The try_files directive can be used to check whether the specified file or directory exists; NGINX makes an internal redirect if it does, or returns a specified status code if it doesn’t. For example, to check the existence of a file corresponding to the request URI, use the <code>try_files</code> directive and the <code>$uri</code> variable as follows:</p>
+<pre><code class="language-nginx">server {
+    root /www/data;
+
+    location /images/ {
+        try_files $uri /images/default.gif;
+    }
+}
+</code></pre>
+<p>The file is specified in the form of the URI, which is processed using the <code>root</code> or <code>alias</code> directives set in the context of the current location or virtual server. In this case, if the file corresponding to the original URI doesn’t exist, NGINX makes an internal redirect to the URI specified by the last parameter, returning <code>/www/data/images/default.gif</code>.</p>
+<p>The last parameter can also be a status code (directly preceded by the equals sign) or the name of a location. In the following example, a <code>404</code> error is returned if none of the parameters to the <code>try_files</code> directive resolve to an existing file or directory.</p>
+<pre><code class="language-nginx">location / {
+    try_files $uri $uri/ $uri.html =404;
+}
+</code></pre>
+<p>In the next example, if neither the original URI nor the URI with the appended trailing slash resolve into an existing file or directory, the request is redirected to the named location which passes it to a proxied server.</p>
+<pre><code class="language-nginx">location / {
+    try_files $uri $uri/ @backend;
+}
+
+location @backend {
+    proxy_pass http://backend.example.com;
+}
+</code></pre>
+<h4 id="ref-72-optimize-performance-for-serving-content">Optimize Performance for Serving Content</h4>
+<p>Loading speed is a crucial factor of serving any content. Making minor optimizations to your NGINX configuration may boost the productivity and help reach optimal performance.</p>
+<h4 id="ref-73-enable-sendfile">Enable sendfile</h4>
+<p>By default, NGINX handles file transmission itself and copies the file into the buffer before sending it. Enabling the sendfile directive eliminates the step of copying the data into the buffer and enables direct copying data from one file descriptor to another. Alternatively, to prevent one fast connection from entirely occupying the worker process, you can use the sendfile_max_chunk directive to limit the amount of data transferred in a single <code>sendfile()</code> call (in this example, to <code>1</code> MB):</p>
+<pre><code class="language-nginx">location /mp3 {
+    sendfile           on;
+    sendfile_max_chunk 1m;
+    #...
+}
+</code></pre>
+<h2 id="ref-74-tcp-udp-load-balancer-live-activity-monitoring-app-gateway-u">TCP UDP load balancer · Live activity monitoring · App gateway uwsgi django</h2>
+<h3 id="ref-75-tcp-udp-load-balancer">TCP UDP load balancer</h3>
+<p><a href="https://github.com/nginx/documentation/blob/main/content/nginx/admin-guide/load-balancer/tcp-udp-load-balancer.md">Source · nginx/documentation</a></p>
+<h4 id="ref-76-introduction">Introduction</h4>
+<p>Load balancing is a traffic management technique that efficiently distributes network traffic across multiple backend servers.</p>
+<p>NGINX Plus and NGINX Open Source provide Layer 4 (transport layer) proxying and load balancing for both Transmission Control Protocol (TCP) and User Datagram Protocol (UDP) traffic. TCP is a connection-oriented protocol used by services such as LDAP, MySQL, and RTMP. UDP is commonly used by non-transactional, latency-sensitive services such as DNS, syslog, and RADIUS.</p>
+<p>For Layer 7, or application-layer HTTP load balancing, see HTTP Load Balancing.</p>
+<h4 id="ref-77-prerequisites">Prerequisites</h4>
+<p>NGINX Plus (no extra build steps required) or NGINX Open Source (either built with the <code>--with-stream</code> configuration flag or loaded as a dynamic module).</p>
+<p>An application, database, or service that communicates over TCP or UDP</p>
+<p>Upstream servers, each running the same instance of the application, database, or service</p>
+<h4 id="ref-78-configuring-reverse-proxy">Configuring reverse proxy</h4>
+<p>First, you will need to configure <em>reverse proxy</em> so that NGINX Plus or NGINX Open Source can forward TCP connections or UDP datagrams from clients to an upstream group or a proxied server.</p>
+<p>If the proxy server has several network interfaces, you can optionally configure NGINX to use a particular source IP address when connecting to an upstream server. This may be useful if a proxied server behind NGINX is configured to accept connections from particular IP networks or IP address ranges.</p>
+<h4 id="ref-79-configuring-tcp-or-udp-load-balancing">Configuring TCP or UDP load balancing</h4>
+<p>Make sure that the name of the upstream group is referenced by a <code>proxy_pass</code> directive, like those configured above for reverse proxy.</p>
+<p>Least Connections – NGINX selects the server with the smaller number of current active connections.</p>
+<p><code>connect</code> – Time to connect to the upstream server</p>
+<p><code>first_byte</code> – Time to receive the first byte of data</p>
+<pre><code class="language-nginx">      upstream stream_backend {
+          least_time first_byte;
+          server backend1.example.com:12345;
+          server backend2.example.com:12345;
+          server backend3.example.com:12346;
+      }
+</code></pre>
+<p>Hash – NGINX selects the server based on a user‑defined key, for example, the source IP address (<code>$remote_addr</code>):</p>
+<pre><code class="language-nginx">     upstream stream_backend {
+         hash $remote_addr;
+         server backend1.example.com:12345;
+         server backend2.example.com:12345;
+         server backend3.example.com:12346;
+     }
+</code></pre>
+<p>The <code>Hash</code> load‑balancing method is also used to configure <em>session persistence</em>. As the hash function is based on client IP address, connections from a given client are always passed to the same server unless the server is down or otherwise unavailable. Specify an optional <code>consistent</code> parameter to apply the ketama consistent hashing method:</p>
+<pre><code class="language-nginx">     hash $remote_addr consistent;
+</code></pre>
+<h3 id="ref-80-live-activity-monitoring">Live activity monitoring</h3>
+<p><a href="https://github.com/nginx/documentation/blob/main/content/nginx/admin-guide/monitoring/live-activity-monitoring.md">Source · nginx/documentation</a></p>
+<h4 id="ref-81-about-live-activity-monitoring">About Live Activity Monitoring</h4>
+<p>The interactive Dashboard page: a real-time live activity monitoring interface that shows key load and performance metrics of your server infrastructure.</p>
+<p>The NGINX Plus REST API: an interface that can obtain extended status information, reset statistics, manage upstream servers on-the-fly, and manage the key-value store. With the API, you can connect NGINX Plus status information to third-party tools that support the JSON interface, such as New Relic, or to your own dashboard.</p>
+<h4 id="ref-82-prerequisites">Prerequisites</h4>
+<p>A supported release of NGINX Plus, for the NGINX Plus REST API and the Dashboard</p>
+<p>Data for statistics (see Gathering Data to Appear in Statistics)</p>
+<h4 id="ref-83-gathering-data-to-appear-in-statistics">Gathering Data to Appear in Statistics</h4>
+<p>In order to collect data from virtual servers, upstream server groups, or cache zones, you will need to <em>enable shared memory zones</em> for the objects you want to collect data for. A shared memory zone stores configuration and runtime state information referenced by NGINX worker processes.</p>
+<p>To make an upstream server group to appear in statistics, specify the <code>zone</code> directive per each <code>upstream</code> block:</p>
+<pre><code class="language-nginx">    upstream backend {
+        zone   backend 64k;
+        server backend1.example.com;
+        server backend2.example.com;
+    }
+</code></pre>
+<p>To make health checks appear in statistics, make sure that health checks are enabled with the <code>health_check</code> directive and the server group resides in the shared memory. See HTTP Health Checks and TCP Health Checks for more information.</p>
+<p>To make cluster information appear in the Dashboard, make sure that F5 NGINX Plus instances are organized in the cluster and zone synchronization is enabled on each instance. See Runtime State Sharing in a Cluster for details.</p>
+<p>Make sure the shared memory zone has sufficient capacity. When new metrics are added to the API, you may need to review and increase the sizes of existing shared memory zones.</p>
+<p>When finished, save and exit configuration file.</p>
+<h4 id="ref-84-configuring-the-api">Configuring the API</h4>
+<p>In the <code>http</code> context, specify a <code>server</code> block that will be responsible for the API:</p>
+<pre><code class="language-nginx">    http {
+        server {
+            # your api configuration will be here
+        }
+    }
+</code></pre>
+<h3 id="ref-85-app-gateway-uwsgi-django">App gateway uwsgi django</h3>
+<p><a href="https://github.com/nginx/documentation/blob/main/content/nginx/admin-guide/web-server/app-gateway-uwsgi-django.md">Source · nginx/documentation</a></p>
+<h4 id="ref-86-introduction">Introduction</h4>
+<p>NGINX is a high‑performance, scalable, secure, and reliable web server and a reverse proxy. NGINX uses web acceleration techniques to manage HTTP connections and traffic. Features like load balancing, SSL termination, connection and request policing, static content offload, and content caching help users build reliable websites.</p>
+<p>NGINX acts as a secure application gateway, passing traffic from users to applications. In this regard, not only can NGINX proxy HTTP and HTTPS traffic to an HTTP‑enabled application container, it can also connect to most of the popular application servers and web frameworks via optimized app‑gateway interfaces implemented in modules like FastCGI, Memcached, scgi, and uwsgi.</p>
+<p>Many application containers have embedded external HTTP interfaces with some routing capabilities. NGINX offers an all‑in‑one solution. It handles HTTP connection management, load balancing, content caching, and traffic security. The application backend sits behind NGINX for better scalability and performance. You can group app instances behind NGINX to ensure high availability.</p>
+<h4 id="ref-87-about-uwsgi-and-django">About uWSGI and Django</h4>
+<p>A few words about "specialized interfaces." As useful as it is, HTTP has never been designed for modern, lightweight application‑deployment scenarios. Over time, standardized interfaces have evolved for use with various application frameworks and application containers. One of these interfaces is the Web Server Gateway Interface (WSGI), an interface between a web server/proxy and Python‑based applications.</p>
+<p>One common application server is the uWSGI application server container. It offers uwsgi - its own implementation of the WSGI protocol.</p>
+<p>Other than that, the uWSGI application server supports HTTP, FastCGI, and SCGI – with the uwsgi protocol recommended as the fastest way to talk to applications.</p>
+<h4 id="ref-88-configure-nginx-and-nginx-plus-for-use-with-uwsgi-and-django">Configure NGINX and NGINX Plus for Use with uWSGI and Django</h4>
+<p>This document provides an example of how to configure NGINX and NGINX Plus for use with a uWSGI server and a Python development environment.</p>
+<p>NGINX 0.8.40 and later (and all releases of NGINX Plus) includes native support for passing traffic from users to Python applications via the uwsgi protocol. If you downloaded NGINX Open Source binaries or source from our official repositories, or NGINX Plus from the customer portal, no action is needed to enable support for the uwsgi protocol – NGINX and NGINX Plus support uswgi by default.</p>
+<p>Configuring the uWSGI application container itself is outside the scope of this document; refer to the excellent Quickstart for Python/WSGI applications for more information.</p>
+<p>Django is a common Python web framework. For simplicity the example uses a Django‑based setup for the Python app. The Django documentation provides extensive information on how to configure a Django environment.</p>
+<p>This example is illustrative only, and one way you might invoke your uWSGI server with Django:</p>
+<pre><code class="language-shell">uwsgi \
+    --chdir=/var/django/projects/myapp \
+    --module=myapp.wsgi:application \
+    --env DJANGO_SETTINGS_MODULE=myapp.settings \
+    --master --pidfile=/usr/local/var/run/uwsgi/project-master.pid \
+    --socket=127.0.0.1:29000 \
+    --processes=5 \
+    --uid=505 --gid=505 \
+    --harakiri=20 \
+    --max-requests=5000 \
+    --vacuum \
+    --daemonize=/usr/local/var/log/uwsgi/myapp.log
+</code></pre>
+<p>This configuration defines an upstream named <code>django</code>. The port number <code>29000</code> specified for the server in this upstream matches the port that the uWSGI server binds to, as specified by the <code>--socket=</code> argument in the sample <code>uwsgi</code> command.</p>
+<p>Serving static content is offloaded to NGINX or NGINX Plus, which serves it directly from <code>/var/django/projects/myapp/static</code>. Application traffic to the <code>/main</code> location is proxied and bridged from HTTP to the uwsgi protocol, and then passed to the Django app that runs within the uWSGI application container.</p>
+<h2 id="ref-89-installing-nginx-plus-terminating-ssl-http-installing-nginx-">Installing nginx plus · Terminating SSL HTTP · Installing nginx docker</h2>
+<h3 id="ref-90-installing-nginx-plus">Installing nginx plus</h3>
+<p><a href="https://github.com/nginx/documentation/blob/main/content/nginx/admin-guide/installing-nginx/installing-nginx-plus.md">Source · nginx/documentation</a></p>
+<p>This guide provides step-by-step instructions for installing NGINX Plus from an official repository on different operating systems. It also covers installing and enabling dynamic modules, as well as enabling NGINX Plus in rootless or offline environments.</p>
+<h4 id="ref-91-release-types-and-versioning">Release types and versioning</h4>
+<p>Long-Term Support (LTS) — stability and security-focused</p>
+<p>Continuous Release (CR) — feature and performance-focused</p>
+<h4 id="ref-92-long-term-support-lts">Long-Term Support (LTS)</h4>
+<p>The NGINX Plus LTS release model is intended for mission-critical production environments. During an LTS lifecycle, F5 delivers security fixes and CVE mitigations without introducing new features. New features are delivered in Continuous Releases (CR) during the same annual cycle.</p>
+<p>Cadence: annual (one LTS per year)</p>
+<p>Patching model: security/CVE fixes only (no feature changes within the LTS line)</p>
+<p>Support window: up to 3 years</p>
+<p>Concurrency: up to 3 LTS versions supported at the same time</p>
+<p>Version format: an LTS release has <code>0</code> as the second numeric component, for example: <code>PLS.37.0.0.1</code>. LTS updates increment the third component, for example: <code>PLS.37.0.1.1</code>.</p>
+<p>To use the LTS release, update your repository configuration to point to the LTS package URL, replacing the default URL. See Installing NGINX Plus LTS.</p>
+<h4 id="ref-93-continuous-release-cr">Continuous Release (CR)</h4>
+<p>NGINX Plus Continuous Releases (CR) are published several times within an annual LTS cycle. Each CR contains the latest features and performance improvements. The CR cycle ends when a new LTS is released.</p>
+<p>Patching model: CRs are never patched; fixes, including CVEs, are delivered as the next CR</p>
+<p>Support window: latest CR only; when a new CR is released, the previous CR immediately reaches End of Support</p>
+<p>Version format: CRs increment the second numeric component, for example: <code>PLS.37.1.0.0</code>, <code>PLS.37.2.0.0</code></p>
+<h4 id="ref-94-repository-configuration-options">Repository configuration options</h4>
+<p>By default, NGINX Plus repositories are configured to receive Continuous Releases. To use LTS, update your repository configuration to point to the LTS package URL, replacing the default URL. See Installing NGINX Plus LTS.</p>
+<p>Default: receive Continuous Releases within the current LTS release, upgrade to each new LTS when it is released annually and then receive its CRs. Follow the steps for your operating system in this guide.</p>
+<p>Pin to current LTS only: receive only security updates for this LTS, no CRs, no upgrade to next LTS; supported up to three years. See Installing NGINX Plus LTS.</p>
+<p>Pin to LTS track: upgrade to the newest LTS when it is released annually, no CRs. See Installing NGINX Plus LTS.</p>
+<h4 id="ref-95-prerequisites">Prerequisites</h4>
+<p>MyF5 Customer Portal access, credentials are provided in the email from F5, Inc.</p>
+<p>An active paid or trial NGINX Plus subscription. Details can be verified on the MyF5 Customer Portal.</p>
+<p>A supported operating system and architecture.</p>
+<p>Administrative privileges: <code>root</code> access or <code>sudo</code>, or see Unprivileged installation.</p>
+<p>Internet access, or see Offline installation.</p>
+<h4 id="ref-96-rhel-based-8-1-cr-packages">RHEL-based 8.1+ CR packages</h4>
+<p>Supported RHEL-based systems include RHEL 8.1+, Oracle Linux 8.1+, AlmaLinux 8, and Rocky Linux 8.</p>
+<h4 id="ref-97-rhel-based-9-0-cr-packages">RHEL-based 9.0+ CR packages</h4>
+<p>Supported RHEL-based systems include RHEL 9.0+, Oracle Linux 9, AlmaLinux 9, Rocky Linux 9.</p>
+<h4 id="ref-98-rhel-based-10-0-cr-packages">RHEL-based 10.0+ CR packages</h4>
+<p>Supported RHEL-based systems include RHEL 10.0+, Oracle Linux 10.0+, AlmaLinux 10.0+, Rocky Linux 10.0+.</p>
+<h3 id="ref-99-terminating-ssl-http">Terminating SSL HTTP</h3>
+<p><a href="https://github.com/nginx/documentation/blob/main/content/nginx/admin-guide/security-controls/terminating-ssl-http.md">Source · nginx/documentation</a></p>
+<p>This section describes how to configure an HTTPS server on NGINX and F5 NGINX Plus.</p>
+<h4 id="ref-100-setting-up-an-https-server">Setting up an HTTPS Server</h4>
+<p>To set up an HTTPS server, in your nginx.conf file include the <code>ssl</code> parameter to the <code>listen</code> directive in the <code>server</code> block, then specify the locations of the server certificate and private key files:</p>
+<pre><code class="language-nginx">server {
+    listen              443 ssl;
+    server_name         www.example.com;
+    ssl_certificate     www.example.com.crt;
+    ssl_certificate_key www.example.com.key;
+    ssl_protocols       TLSv1.2 TLSv1.3;
+    ssl_ciphers         HIGH:!aNULL:!MD5;
+    #...
+}
+</code></pre>
+<p>The server certificate is a public entity. It is sent to every client that connects to the NGINX or NGINX Plus server. The private key is a secure entity and should be stored in a file with restricted access. However, the NGINX master process must be able to read this file. Alternatively, the private key can be stored in the same file as the certificate:</p>
+<pre><code class="language-nginx">ssl_certificate     www.example.com.cert;
+ssl_certificate_key www.example.com.cert;
+</code></pre>
+<p>In this case it is important to restrict access to the file. Note that although the certificate and the key are stored in one file in this case, only the certificate is sent to clients.</p>
+<p>The <code>ssl_protocols</code> and <code>ssl_ciphers</code> directives can be used to require that clients use only the strong versions and ciphers of SSL/TLS when establishing connections.</p>
+<p>Since version 1.23.4, NGINX uses these defaults:</p>
+<pre><code class="language-nginx">ssl_protocols TLSv1.2 TLSv1.3;
+ssl_ciphers   HIGH:!aNULL:!MD5;
+</code></pre>
+<p>Vulnerabilities are sometimes found in the design of older ciphers, and we recommend disabling them in a modern NGINX configuration (unfortunately, the default configuration cannot easily be changed because of backward compatibility for existing NGINX deployments). Please note that CBC-mode ciphers might be vulnerable to a number of attacks (the BEAST attack in particular as described in CVE-2011-3389), and we recommend not using SSLv3 due to the POODLE attack, unless you need to support legacy clients.</p>
+<h4 id="ref-101-ocsp-validation-of-client-certificates">OCSP Validation of Client Certificates</h4>
+<p><code>Good</code> - the certificate is not revoked</p>
+<p><code>Revoked</code> - the certificate is revoked</p>
+<p><code>Unknown</code> - no information is available about the client certificate</p>
+<p>To enable OCSP validation of SSL client certificates, specify the <code>ssl_ocsp</code> directive along with the <code>ssl_verify_client</code> directive, which enables certificate verification:</p>
+<pre><code class="language-nginx">server {
+    listen 443 ssl;
+
+    ssl_certificate     /etc/ssl/foo.example.com.crt;
+    ssl_certificate_key /etc/ssl/foo.example.com.key;
+
+    ssl_verify_client       on;
+    ssl_trusted_certificate /etc/ssl/cachain.pem;
+    ssl_ocsp                on; # Enable OCSP validation
+
+    #...
+}
+</code></pre>
+<p>NGINX sends the OCSP request to the OCSP URI embedded in the client certificate unless a different URI is defined with the ssl_ocsp_responder directive. Only  OCSP responders are supported:</p>
+<pre><code class="language-nginx">#...
+ssl_ocsp_responder http://ocsp.example.com/;
+#...
+</code></pre>
+<p>To cache OCSP responses in a single memory zone shared by all worker processes, specify the <code>ssl_ocsp_cache</code> directive to define the name and size of the zone. Responses are cached for <code>1</code> hour unless the <code>nextUpdate</code>value in the OCSP response specifies a different value:</p>
+<pre><code class="language-nginx">#...
+ssl_ocsp_cache shared:one:10m;
+#...
+</code></pre>
+<p>The result of the client certificate validation is available in the <code>$ssl_client_verify</code> variable, including the reason for OCSP failure.</p>
+<h4 id="ref-102-https-server-optimization">HTTPS Server Optimization</h4>
+<p>Enabling keepalive connections to send several requests via one connection</p>
+<p>Reusing SSL session parameters to avoid SSL handshakes for parallel and subsequent connections</p>
+<p>Sessions are stored in the SSL session cache shared between worker processes and configured by the <code>ssl_session_cache</code> directive. One megabyte of cache contains about 4000 sessions. The default cache timeout is <code>5</code> minutes. This timeout can be increased using the <code>ssl_session_timeout</code> directive. Below is a sample configuration optimized for a multi-core system with 10 megabyte shared session cache:</p>
+<pre><code class="language-nginx">worker_processes auto;
+
+http {
+    ssl_session_cache   shared:SSL:10m;
+    ssl_session_timeout 10m;
+
+    server {
+        listen              443 ssl;
+        server_name         www.example.com;
+        keepalive_timeout   70;
+
+        ssl_certificate     www.example.com.crt;
+        ssl_certificate_key www.example.com.key;
+        ssl_protocols       TLSv1.2 TLSv1.3;
+        ssl_ciphers         HIGH:!aNULL:!MD5;
+        #...
+    }
+}
+</code></pre>
+<h3 id="ref-103-installing-nginx-docker">Installing nginx docker</h3>
+<p><a href="https://github.com/nginx/documentation/blob/main/content/nginx/admin-guide/installing-nginx/installing-nginx-docker.md">Source · nginx/documentation</a></p>
+<p>F5 NGINX Plus, the high‑performance application delivery platform, load balancer, and web server, is available as the Docker container.</p>
+<h4 id="ref-104-prerequisites">Prerequisites</h4>
+<p>The Docker Engine command-line tool</p>
+<p>the JSON Web Token (JWT) from MyF5 customer portal</p>
+<p>the <em>nginx-repo.crt</em> and <em>nginx-repo.key</em> files from MyF5 customer portal</p>
+<p>your private Docker registry is configured and running</p>
+<p>for NGINX Open Source: Docker Hub account</p>
+<h4 id="ref-105-use-official-nginx-plus-docker-images">Use official NGINX Plus Docker images</h4>
+<p>You can get an NGINX Plus image from the official NGINX Plus Docker registry and upload it to your private registry.</p>
+<p>The images can be targeted for a particular operating system and NGINX Plus release using tags.</p>
+<h4 id="ref-106-tags-for-nginx-plus-versions">Tags for NGINX Plus versions</h4>
+<p>The NGINX Plus registry contains images for the two most recent versions of NGINX Plus. The basic operating system tag returns the latest version of NGINX Plus built for the latest version of this operating system.</p>
+<p>The image may contain a particular version of NGINX Plus or contain a bundle of NGINX Plus and NGINX Agent, and can be targeted for a specific architecture.</p>
+<h4 id="ref-107-list-all-tags">List all tags</h4>
+<p><code>base</code> is NGINX Plus only</p>
+<p><code>rootless-base</code> is NGINX Plus run from <code>nginx</code> user</p>
+<p><code>agent</code> is NGINX Plus along with NGINX Agent in a single image</p>
+<p><code>rootless-agent</code> is NGINX Plus with NGINX Agent both run from <code>nginx</code> user</p>
+<p><code>modules</code> is NGINX Plus dynamic modules</p>
+<p>the  is a local path to your client key from MyF5, for example, /etc/ssl/nginx/nginx-repo-x12345.key</p>
+<p>the  is a local path to your client certificate from MyF5, for example,/etc/ssl/nginx/nginx-repo-x12345.crt</p>
+<p>the <code>jq</code> command is used to format the JSON output for easier reading and requires the jq JSON processor to be installed.</p>
+<h4 id="ref-108-pull-the-image">Pull the image</h4>
+<p>Next, pull the image you need from <code>private-registry.nginx.com</code>.</p>
+<p>To pull an image, replace  with the specific NGINX Plus version or the NGINX Plus version and OS version you need.</p>
+<p>For NGINX Plus, run:</p>
+<pre><code class="language-shell">docker pull private-registry.nginx.com/nginx-plus/base:&lt;VERSION_TAG&gt;
+</code></pre>
+<p>For NGINX Plus with NGINX Agent version 2, run:</p>
+<pre><code class="language-shell">docker pull private-registry.nginx.com/nginx-plus/agent:&lt;VERSION_TAG&gt;
+</code></pre>
+<p>For NGINX Plus with NGINX Agent version 3, run:</p>
+<pre><code class="language-shell">docker pull private-registry.nginx.com/nginx-plus/agentv3:&lt;VERSION_TAG&gt;
+</code></pre>
+<p>For NGINX Plus installed from <code>nginx</code> user (rootless installation), run:</p>
+<pre><code class="language-shell">docker pull private-registry.nginx.com/nginx-plus/rootless-base:&lt;VERSION_TAG&gt;
+</code></pre>
+<p>For NGINX Plus with NGINX Agent version 2 installed from <code>nginx</code> user (rootless installation), run:</p>
+<pre><code class="language-shell">docker pull private-registry.nginx.com/nginx-plus/rootless-agent:&lt;VERSION_TAG&gt;
+</code></pre>
+<p>For NGINX Plus with NGINX Agent version 3 installed from <code>nginx</code> user (rootless installation), run:</p>
+<pre><code class="language-shell">docker pull private-registry.nginx.com/nginx-plus/rootless-agentv3:&lt;VERSION_TAG&gt;
+</code></pre>
+<p>To run the unprivileged images on Kubernetes or OpenShift, see Deploy unprivileged NGINX Plus on Kubernetes and OpenShift.</p>
+<p>For NGINX modules, run:</p>
+<pre><code class="language-shell">docker pull private-registry.nginx.com/nginx-plus/modules:&lt;VERSION_TAG&gt;
+</code></pre>
+<h4 id="ref-109-push-the-image-to-your-private-registry">Push the image to your private registry</h4>
+<p>After pulling the image, tag it and upload it to your private registry.</p>
+<p>Never upload your NGINX Plus images to a public repository such as Docker Hub. Doing so violates your license agreement.</p>
+<p>Log in to your private registry:</p>
+<pre><code class="language-shell">docker login &lt;MY_DOCKER_REGISTRY&gt;
+</code></pre>
+<h4 id="ref-110-run-the-nginx-plus-container">Run the NGINX Plus container</h4>
+<p>Starting from NGINX Plus Release 33, the JWT file is required for each NGINX Plus instance.</p>
+<p>To start the Docker container with NGINX Plus, you will need to pass your JWT license file named <code>license.jwt</code> as the <code>NGINX_LICENSE_JWT</code> environment variable. If the license file needs to be located in a non-default directory, specify its full path using the <code>NGINX_LICENSE_PATH</code> variable (default path: <code>/etc/nginx/license.jwt</code>).</p>
+<h2 id="ref-111-sources-and-reuse">Sources and reuse</h2>
+<p>The extended reference contains selected passages from the projects below. The excerpts have been reorganized, shortened and reformatted for CheatNotes. Their original authors retain copyright. Each adapted portion follows the license listed for its source. The starter examples and practice exercise are separate from those excerpts.</p>
+<ul>
+<li>nginx/documentation contributors — BSD</li>
+</ul>
+<p><a href="SOURCES.txt">Source list</a> · <a href="reference-sources.zip">License notices and source materials</a></p>
+
+<!-- POST BODY END -->
+</div>
+<nav class="more-guides" aria-label="Related guides"><strong>More in DevOps Tools</strong><div><a href="../opentelemetry/">OpenTelemetry ↗</a><a href="../traefik/">Traefik ↗</a><a href="../git/">Git ↗</a><a href="../../#cat-8">View all 20</a></div></nav><div class="neighbors" role="navigation" aria-label="Adjacent cheat sheets"><a rel="prev" href="../kubernetes/"><small>← Previous</small><strong>Kubernetes</strong><span>DevOps Tools</span></a><a rel="next" href="../opentelemetry/"><small>Next →</small><strong>OpenTelemetry</strong><span>DevOps Tools</span></a></div><a class="back" href="../../#library">← All cheat sheets</a></div>
+<aside id="outline"><b data-i="onThisPage">On this page</b><a href="#command-guide">NGINX commands</a><a href="#quick-reference">Quick reference</a><a href="#before-you-start">Before you start</a><a href="#starter-files">Starter files</a><a href="#start-the-test-server">Start the test server</a><a href="#compare-responses-and-stop">Compare responses and stop</a><a href="#troubleshooting">Troubleshooting</a><a href="#further-reading">Further reading</a><a href="#ref-1-practice-lab">Practice lab</a><a href="#ref-3-nginx-server-administration">NGINX server administration</a><a href="#ref-4-logging-debugging-web-server">Logging · Debugging · Web server</a><a href="#ref-22-reverse-proxy-new-relic-plugin-content-caching">Reverse proxy · New relic plugin · Content caching</a><a href="#ref-37-http-connect-proxy-tcp-health-check-udp-health-check">HTTP connect proxy · TCP health check · UDP health check</a><a href="#ref-58-http-health-check-http-load-balancer-serving-static-content">HTTP health check · HTTP load balancer · Serving static content</a><a href="#ref-74-tcp-udp-load-balancer-live-activity-monitoring-app-gateway-u">TCP UDP load balancer · Live activity monitoring · App gateway uwsgi django</a><a href="#ref-89-installing-nginx-plus-terminating-ssl-http-installing-nginx-">Installing nginx plus · Terminating SSL HTTP · Installing nginx docker</a><a href="#ref-111-sources-and-reuse">Sources and reuse</a></aside></div>
+<div class="floats"><button class="settings" aria-label="Reading settings" title="Settings"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 7h5m4 0h11M2 17h11m4 0h5"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg></button><a href="#top" aria-label="Back to top">↑</a></div>
+<dialog id="prefs"><div class="cap"><strong data-i="settings">Settings</strong><button data-close aria-label="Close">✕</button></div><div id="options"></div></dialog>
+<dialog id="zoom"><button data-close aria-label="Close">✕</button><img alt="Expanded diagram"></dialog>
+</main>
+<footer><div class="wrap"><div class="columns"><div><a class="brand" href="../../"><img src="../../assets/mark.svg" width="36" height="36" alt="">CheatNotes</a><p>Open-source references for programming, databases, and security.</p><a href="mailto:awjunaid@proton.me">awjunaid@proton.me</a></div><div><h2>Explore</h2><a href="../../#library">Cheat sheets</a><a href="../../#bookmarks">Bookmarks</a><a href="../../about/">About us</a></div><div><h2>Community</h2><a href="../../contribution/">Contribute</a><a href="../../contact/">Contact</a><a href="https://github.com/cheatnotes/cheatnotes">GitHub ↗</a></div><div><h2>Policies</h2><a href="../../privacy-policy/">Privacy policy</a><a href="../../terms-and-conditions/">Terms and conditions</a><a href="https://github.com/cheatnotes/cheatnotes/blob/main/SECURITY.md">Security policy ↗</a></div></div><div class="bottom"><span>© <span id="year">2026</span> Cheat Notes For Dummies</span><div><button id="sharelink">Copy page link</button><a href="#top">Back to top ↑</a></div></div></div></footer><div role="status" id="toast"></div><script defer src="../../assets/common.js"></script>
+<script src="../../assets/vendor/purify.js"></script>
+<script src="../../assets/vendor/marked.js"></script>
+<script src="../../assets/markdown.js"></script>
+<script src="../../assets/reader.js"></script><script>if(location.protocol==='file:')for(const a of document.links){const h=a.getAttribute('href');if(h && /^\.\.?\/[^#]*\/(?:#.*)?$|^\.\.?\/?(?:#.*)?$/.test(h))a.href=h.replace(/\/(?=#|$)/,'/index.html')}</script><script src="../../assets/header.js"></script><script src="../../assets/commands.js"></script><a class="support-fallback" href="https://www.buymeacoffee.com/awjunaid" target="_blank" rel="noopener noreferrer">Buy me a coffee ↗</a>
+<script defer data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="awjunaid" data-description="Support me on Buy me a coffee!" data-message="Support my work and help me create more free cybersecurity, programming, and technical resources." data-color="#FF5F5F" data-position="Right" data-x_margin="18" data-y_margin="18"></script></body></html>

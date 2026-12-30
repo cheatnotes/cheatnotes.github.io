@@ -1,0 +1,765 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="tR05lOekMlvyW2aQhkb6RSHb5uMJy-KS9ENMnnBA7nk" />
+<meta name="msvalidate.01" content="C478675322B3A175B29EBD6032D910E5" />
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TB678975"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ONNX Runtime Cheat Sheet | CheatNotes</title>
+<meta name="description" content="ONNX Runtime cheat sheet. Construct a portable ONNX graph, validate tensor shapes and compare CPU inference with NumPy.">
+<link rel="canonical" href="https://cheatnotes.github.io/cheatsheets/onnx/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="theme-color" content="#f2fcf6">
+<meta name="application-name" content="CheatNotes">
+<meta name="author" content="CheatNotes">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="CheatNotes">
+<meta property="og:url" content="https://cheatnotes.github.io/cheatsheets/onnx/">
+<meta property="og:title" content="ONNX Runtime Cheat Sheet | CheatNotes">
+<meta property="og:description" content="ONNX Runtime cheat sheet. Construct a portable ONNX graph, validate tensor shapes and compare CPU inference with NumPy.">
+<meta property="og:image" content="https://cheatnotes.github.io/social-images/onnx.png">
+<meta property="og:image:secure_url" content="https://cheatnotes.github.io/social-images/onnx.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ONNX Runtime Cheat Sheet by CheatNotes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ONNX Runtime Cheat Sheet | CheatNotes">
+<meta name="twitter:description" content="ONNX Runtime cheat sheet. Construct a portable ONNX graph, validate tensor shapes and compare CPU inference with NumPy.">
+<meta name="twitter:image" content="https://cheatnotes.github.io/social-images/onnx-twitter.png">
+<meta name="twitter:image:alt" content="ONNX Runtime Cheat Sheet by CheatNotes">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "ONNX Runtime Cheat Sheet", "description": "ONNX Runtime cheat sheet. Construct a portable ONNX graph, validate tensor shapes and compare CPU inference with NumPy.", "url": "https://cheatnotes.github.io/cheatsheets/onnx/", "mainEntityOfPage": "https://cheatnotes.github.io/cheatsheets/onnx/", "author": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/"}, "image": "https://cheatnotes.github.io/social-images/onnx.png", "inLanguage": "en", "keywords": ["ONNX Runtime Cheat Sheet", "AI Development", "ONNX Runtime examples", "ONNX Runtime reference"], "articleSection": "AI Development", "publisher": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/", "logo": "https://cheatnotes.github.io/assets/apple-touch-icon.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CheatNotes", "item": "https://cheatnotes.github.io/"}, {"@type": "ListItem", "position": 2, "name": "AI Development", "item": "https://cheatnotes.github.io/#cat-10"}, {"@type": "ListItem", "position": 3, "name": "ONNX Runtime Cheat Sheet", "item": "https://cheatnotes.github.io/cheatsheets/onnx/"}]}]}</script>
+<link rel="stylesheet" href="../../assets/site.css"><meta name="keywords" content="ONNX Runtime Cheat Sheet, AI Development, ONNX Runtime examples, ONNX Runtime reference"><link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/markdown.css">
+<link rel="stylesheet" href="../../assets/header.css">
+<link rel="stylesheet" href="../../assets/commands.css"></head>
+<body id="top">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TB678975" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<header class="mast"><div class="wrap">
+<a class="brand" href="../../" aria-label="CheatNotes home"><img src="../../assets/mark.svg" width="36" height="36" alt=""><span>Cheat<b>Notes</b></span></a>
+<nav aria-label="Main" id="main-nav"><a id="browse" aria-current="true" href="../../#library"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m16 6 4 14" />
+  <path d="M12 6v14" />
+  <path d="M8 8v12" />
+  <path d="M4 4v16" />
+</svg>Cheat sheets</a><a id="saved" href="../../#bookmarks"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+</svg>Bookmarks<span id="count"></span></a><a  href="../../contribution/">Contribute</a><a id="about" href="../../about/">About</a><a class="reach" href="../../contact/">Contact</a></nav>
+<div class="head-tools"><a class="head-find" aria-label="Search cheat sheets" title="Search cheat sheets" href="../../#find-"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" />
+</svg></a>
+<a class="github" href="https://github.com/cheatnotes/cheatnotes.github.io" target="_blank" rel="noopener" aria-label="GitHub repository"><img src="../../assets/github.svg" width="19" height="19" alt=""><span>GitHub</span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg></a>
+<button class="menu-btn" aria-controls="main-nav" aria-expanded="false" aria-label="Open navigation"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <line x1="4" x2="20" y1="12" y2="12" />
+  <line x1="4" x2="20" y1="6" y2="6" />
+  <line x1="4" x2="20" y1="18" y2="18" />
+</svg></button></div>
+</div></header>
+<main id="reader" data-slug="onnx">
+<div id="progressline"></div>
+<div class="strip"><div class="crumbs"><a href="../../">Home</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><a href="../../#cat-10">AI Development</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><strong>ONNX Runtime</strong></div>
+<div class="controls"><button id="sides" data-i="docsBtn">Docs</button><button id="tocToggle" data-i="onThisPage">On this page</button><button id="theme">Light</button><button class="settings" data-i="settings">Settings</button></div></div>
+<div class="columns3">
+<aside id="libraryside" aria-label="Cheat sheet navigation"><div class="libhead"><div class="tabbar"><button id="libtab" aria-pressed="true">Library · 182</button><button id="topictab" aria-pressed="false">Topics</button></div><label class="libsearch"><i class="glyph search-icon"></i><input type="search" id="filtertopic" autocomplete="off" aria-label="Search cheat sheets" placeholder="Search sheets…"></label></div><div id="directory"><details data-category="Programming"><summary>Programming<span>27</span></summary><a href="../assembly-language/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../c/"><img src="../../assets/c.svg" width="17" height="17" alt="">C</a><a href="../csharp/"><img src="../../assets/csharp.svg" width="17" height="17" alt="">C#</a><a href="../cpp/"><img src="../../assets/cplusplus.svg" width="17" height="17" alt="">C++</a><a href="../dart/"><img src="../../assets/dart.svg" width="17" height="17" alt="">Dart</a><a href="../erlang/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Erlang</a><a href="../fortran/"><img src="../../assets/icons/sigma.svg" width="17" height="17" alt="">Fortran</a><a href="../go/"><img src="../../assets/go.svg" width="17" height="17" alt="">Go</a><a href="../java/"><img src="../../assets/java.svg" width="17" height="17" alt="">Java</a><a href="../javascript/"><img src="../../assets/javascript.svg" width="17" height="17" alt="">JavaScript</a><a href="../json/"><img src="../../assets/icons/braces.svg" width="17" height="17" alt="">JSON</a><a href="../julia/"><img src="../../assets/icons/orbit.svg" width="17" height="17" alt="">Julia</a><a href="../kotlin/"><img src="../../assets/kotlin.svg" width="17" height="17" alt="">Kotlin</a><a href="../mastering-python/"><img src="../../assets/icons/book-marked.svg" width="17" height="17" alt="">Mastering Python</a><a href="../matlab/"><img src="../../assets/icons/chart-spline.svg" width="17" height="17" alt="">MATLAB</a><a href="../perl/"><img src="../../assets/perl.svg" width="17" height="17" alt="">Perl</a><a href="../php/"><img src="../../assets/php.svg" width="17" height="17" alt="">PHP</a><a href="../powershell-reference/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">PowerShell Essentials</a><a href="../python/"><img src="../../assets/python.svg" width="17" height="17" alt="">Python</a><a href="../r/"><img src="../../assets/icons/chart-scatter.svg" width="17" height="17" alt="">R</a><a href="../ruby/"><img src="../../assets/ruby.svg" width="17" height="17" alt="">Ruby</a><a href="../rust/"><img src="../../assets/rust.svg" width="17" height="17" alt="">Rust</a><a href="../secure-scripting/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">Secure Scripting</a><a href="../swift/"><img src="../../assets/swift.svg" width="17" height="17" alt="">Swift</a><a href="../typescript/"><img src="../../assets/typescript.svg" width="17" height="17" alt="">TypeScript</a><a href="../webassembly/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">WebAssembly</a><a href="../windows-batch/"><img src="../../assets/icons/file-code.svg" width="17" height="17" alt="">Windows Batch</a></details><details data-category="Databases"><summary>Databases<span>13</span></summary><a href="../database-controls/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Hardening</a><a href="../elasticsearch/"><img src="../../assets/elasticsearch.svg" width="17" height="17" alt="">Elasticsearch</a><a href="../mariadb/"><img src="../../assets/mariadb.svg" width="17" height="17" alt="">MariaDB</a><a href="../mongodb/"><img src="../../assets/mongodb.svg" width="17" height="17" alt="">MongoDB</a><a href="../mysql/"><img src="../../assets/mysql.svg" width="17" height="17" alt="">MySQL</a><a href="../nosql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">NoSQL</a><a href="../oracledb/"><img src="../../assets/oracle.svg" width="17" height="17" alt="">Oracle Database</a><a href="../postgresql/"><img src="../../assets/postgresql.svg" width="17" height="17" alt="">PostgreSQL</a><a href="../redis/"><img src="../../assets/redis.svg" width="17" height="17" alt="">Redis</a><a href="../query-design/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">Secure Query Design</a><a href="../sql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">SQL</a><a href="../mssql/"><img src="../../assets/microsoftsqlserver.svg" width="17" height="17" alt="">SQL Server</a><a href="../sqlite/"><img src="../../assets/sqlite.svg" width="17" height="17" alt="">SQLite</a></details><details data-category="Security"><summary>Security<span>25</span></summary><a href="../access-models/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Access Control Models</a><a href="../cryptography/"><img src="../../assets/icons/lock-keyhole.svg" width="17" height="17" alt="">Applied Cryptography</a><a href="../assessment-scope/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Assessment Scope</a><a href="../defensive-tools/"><img src="../../assets/icons/shield-plus.svg" width="17" height="17" alt="">Defensive Security Tools</a><a href="../dependency-audits/"><img src="../../assets/icons/package-check.svg" width="17" height="17" alt="">Dependency Audits</a><a href="../forensic-response/"><img src="../../assets/icons/fingerprint.svg" width="17" height="17" alt="">Forensic Response</a><a href="../framework-controls/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">Framework Security</a><a href="../hardware-controls/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Hardware Protection</a><a href="../js-sql-injection/"><img src="../../assets/icons/file-lock-2.svg" width="17" height="17" alt="">JavaScript SQL Safety</a><a href="../layer-2-security/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Layer 2 Security</a><a href="../layered-controls/"><img src="../../assets/icons/shield.svg" width="17" height="17" alt="">Layered Defenses</a><a href="../osint-ethics/"><img src="../../assets/icons/scale.svg" width="17" height="17" alt="">OSINT Ethics</a><a href="../owasp-checklist/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">OWASP Review Checklist</a><a href="../owasp-concepts/"><img src="../../assets/icons/book-open.svg" width="17" height="17" alt="">OWASP Risk Concepts</a><a href="../owasp-top-10/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">OWASP Top 10</a><a href="../privilege-review/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Privilege Review</a><a href="../responsible-reporting/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Responsible Disclosure</a><a href="../tool-governance/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Security Tool Controls</a><a href="../session-security/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Session Security</a><a href="../startup-audit/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">Startup Auditing</a><a href="../stored-sqli/"><img src="../../assets/icons/database-backup.svg" width="17" height="17" alt="">Stored SQL Injection Prevention</a><a href="../union-sql-injection-attack/"><img src="../../assets/icons/combine.svg" width="17" height="17" alt="">UNION SQL Injection Prevention</a><a href="../web-ctf/"><img src="../../assets/icons/flag.svg" width="17" height="17" alt="">Web CTF Defense</a><a href="../web-assessment/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Web Security Reviews</a><a href="../browser-security/"><img src="../../assets/icons/panels-top-left.svg" width="17" height="17" alt="">XSS Prevention</a></details><details data-category="Computer Science"><summary>Computer Science<span>11</span></summary><a href="../algorithms/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Algorithms &amp; Data Structures</a><a href="../assembly/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../binary-foundations/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Binary Foundations</a><a href="../computer-circuits/"><img src="../../assets/icons/circuit-board.svg" width="17" height="17" alt="">Computer Circuits</a><a href="../hardware/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Hardware</a><a href="../computer-organization/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Organization</a><a href="../computer-vision/"><img src="../../assets/icons/scan-eye.svg" width="17" height="17" alt="">Computer Vision</a><a href="../deep-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Deep Learning</a><a href="../large-language-models/"><img src="../../assets/icons/messages-square.svg" width="17" height="17" alt="">Large Language Models</a><a href="../local-mac/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Local MAC Addresses</a><a href="../machine-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Machine Learning</a></details><details data-category="Infrastructure"><summary>Infrastructure<span>13</span></summary><a href="../cisco-ios/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">Cisco IOS</a><a href="../cloud-systems/"><img src="../../assets/icons/cloud.svg" width="17" height="17" alt="">Cloud Systems</a><a href="../networking/"><img src="../../assets/icons/globe.svg" width="17" height="17" alt="">Computer Networking</a><a href="../container-controls/"><img src="../../assets/icons/container.svg" width="17" height="17" alt="">Container Security</a><a href="../devops/"><img src="../../assets/icons/infinity.svg" width="17" height="17" alt="">DevOps Engineering</a><a href="../industrial-security/"><img src="../../assets/icons/factory.svg" width="17" height="17" alt="">Industrial Security</a><a href="../ip-headers/"><img src="../../assets/icons/layers.svg" width="17" height="17" alt="">IP Packet Headers</a><a href="../network-boundaries/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Network Boundaries</a><a href="../service-ports/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Network Service Ports</a><a href="../tcp-ip/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">TCP/IP</a><a href="../tcpdump/"><img src="../../assets/icons/cable.svg" width="17" height="17" alt="">tcpdump</a><a href="../windows-cmd/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Windows CMD</a><a href="../wireshark/"><img src="../../assets/icons/activity.svg" width="17" height="17" alt="">Wireshark Filters</a></details><details data-category="Further Reading"><summary>Further Reading<span>8</span></summary><a href="../arp-defense/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">ARP Defense</a><a href="../database-systems/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Systems</a><a href="../kali-administration/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Kali Linux Administration</a><a href="../quantum-foundations/"><img src="../../assets/icons/atom.svg" width="17" height="17" alt="">Quantum Mechanics</a><a href="../search-operators/"><img src="../../assets/icons/search.svg" width="17" height="17" alt="">Search Operators</a><a href="../security-reporting/"><img src="../../assets/icons/file-check-2.svg" width="17" height="17" alt="">Security Assessment Reporting</a><a href="../social-engineering-defense/"><img src="../../assets/icons/users-round.svg" width="17" height="17" alt="">Social Engineering Defense</a><a href="../human-brain/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">The Human Brain</a></details><details data-category="Frameworks"><summary>Frameworks<span>20</span></summary><a href="../angular/"><img src="../../assets/icons/fw-angular.svg" width="17" height="17" alt="">Angular</a><a href="../aspnet-core/"><img src="../../assets/icons/fw-aspnet-core.svg" width="17" height="17" alt="">ASP.NET Core</a><a href="../astro/"><img src="../../assets/icons/fw-astro.svg" width="17" height="17" alt="">Astro</a><a href="../django/"><img src="../../assets/icons/fw-django.svg" width="17" height="17" alt="">Django</a><a href="../express/"><img src="../../assets/icons/fw-express.svg" width="17" height="17" alt="">Express.js</a><a href="../fastapi/"><img src="../../assets/icons/fw-fastapi.svg" width="17" height="17" alt="">FastAPI</a><a href="../fastify/"><img src="../../assets/icons/fw-fastify.svg" width="17" height="17" alt="">Fastify</a><a href="../flask/"><img src="../../assets/icons/fw-flask.svg" width="17" height="17" alt="">Flask</a><a href="../flutter/"><img src="../../assets/icons/fw-flutter.svg" width="17" height="17" alt="">Flutter</a><a href="../laravel/"><img src="../../assets/icons/fw-laravel.svg" width="17" height="17" alt="">Laravel</a><a href="../nestjs/"><img src="../../assets/icons/fw-nestjs.svg" width="17" height="17" alt="">NestJS</a><a href="../nextjs/"><img src="../../assets/icons/fw-nextjs.svg" width="17" height="17" alt="">Next.js</a><a href="../nuxt/"><img src="../../assets/icons/fw-nuxt.svg" width="17" height="17" alt="">Nuxt</a><a href="../react/"><img src="../../assets/icons/fw-react.svg" width="17" height="17" alt="">React</a><a href="../rails/"><img src="../../assets/icons/fw-rails.svg" width="17" height="17" alt="">Ruby on Rails</a><a href="../solidjs/"><img src="../../assets/icons/fw-solidjs.svg" width="17" height="17" alt="">SolidJS</a><a href="../spring-boot/"><img src="../../assets/icons/fw-spring-boot.svg" width="17" height="17" alt="">Spring Boot</a><a href="../svelte/"><img src="../../assets/icons/fw-svelte.svg" width="17" height="17" alt="">Svelte</a><a href="../sveltekit/"><img src="../../assets/icons/fw-sveltekit.svg" width="17" height="17" alt="">SvelteKit</a><a href="../vue/"><img src="../../assets/icons/fw-vue.svg" width="17" height="17" alt="">Vue.js</a></details><details data-category="DevOps Tools"><summary>DevOps Tools<span>20</span></summary><a href="../ansible/"><img src="../../assets/icons/ops-ansible.svg" width="17" height="17" alt="">Ansible</a><a href="../argo-cd/"><img src="../../assets/icons/ops-argo-cd.svg" width="17" height="17" alt="">Argo CD</a><a href="../caddy/"><img src="../../assets/icons/ops-caddy.svg" width="17" height="17" alt="">Caddy</a><a href="../circleci/"><img src="../../assets/icons/ops-circleci.svg" width="17" height="17" alt="">CircleCI</a><a href="../docker/"><img src="../../assets/icons/ops-docker.svg" width="17" height="17" alt="">Docker</a><a href="../git/"><img src="../../assets/icons/ops-git.svg" width="17" height="17" alt="">Git</a><a href="../github-actions/"><img src="../../assets/icons/ops-github-actions.svg" width="17" height="17" alt="">GitHub Actions</a><a href="../gitlab-ci/"><img src="../../assets/icons/ops-gitlab-ci.svg" width="17" height="17" alt="">GitLab CI/CD</a><a href="../grafana/"><img src="../../assets/icons/ops-grafana.svg" width="17" height="17" alt="">Grafana</a><a href="../helm/"><img src="../../assets/icons/ops-helm.svg" width="17" height="17" alt="">Helm</a><a href="../jenkins/"><img src="../../assets/icons/ops-jenkins.svg" width="17" height="17" alt="">Jenkins</a><a href="../kubernetes/"><img src="../../assets/icons/ops-kubernetes.svg" width="17" height="17" alt="">Kubernetes</a><a href="../nginx/"><img src="../../assets/icons/ops-nginx.svg" width="17" height="17" alt="">NGINX</a><a href="../opentelemetry/"><img src="../../assets/icons/ops-opentelemetry.svg" width="17" height="17" alt="">OpenTelemetry</a><a href="../opentofu/"><img src="../../assets/icons/ops-opentofu.svg" width="17" height="17" alt="">OpenTofu</a><a href="../podman/"><img src="../../assets/icons/ops-podman.svg" width="17" height="17" alt="">Podman</a><a href="../prometheus/"><img src="../../assets/icons/ops-prometheus.svg" width="17" height="17" alt="">Prometheus</a><a href="../pulumi/"><img src="../../assets/icons/ops-pulumi.svg" width="17" height="17" alt="">Pulumi</a><a href="../terraform/"><img src="../../assets/icons/ops-terraform.svg" width="17" height="17" alt="">Terraform</a><a href="../traefik/"><img src="../../assets/icons/ops-traefik.svg" width="17" height="17" alt="">Traefik</a></details><details data-category="Cloud"><summary>Cloud<span>20</span></summary><a href="../linode/"><img src="../../assets/icons/cl-linode.svg" width="17" height="17" alt="">Akamai Linode</a><a href="../alibaba-cloud/"><img src="../../assets/icons/cl-alibaba-cloud.svg" width="17" height="17" alt="">Alibaba Cloud</a><a href="../aws/"><img src="../../assets/icons/cl-aws.svg" width="17" height="17" alt="">AWS</a><a href="../backblaze/"><img src="../../assets/icons/cl-backblaze.svg" width="17" height="17" alt="">Backblaze B2</a><a href="../cloudflare/"><img src="../../assets/icons/cl-cloudflare.svg" width="17" height="17" alt="">Cloudflare Workers</a><a href="../digitalocean/"><img src="../../assets/icons/cl-digitalocean.svg" width="17" height="17" alt="">DigitalOcean</a><a href="../firebase/"><img src="../../assets/icons/cl-firebase.svg" width="17" height="17" alt="">Firebase Hosting</a><a href="../google-cloud/"><img src="../../assets/icons/cl-google-cloud.svg" width="17" height="17" alt="">Google Cloud</a><a href="../hetzner/"><img src="../../assets/icons/cl-hetzner.svg" width="17" height="17" alt="">Hetzner Cloud</a><a href="../ibm-cloud/"><img src="../../assets/icons/cl-ibm-cloud.svg" width="17" height="17" alt="">IBM Cloud</a><a href="../azure/"><img src="../../assets/icons/cl-azure.svg" width="17" height="17" alt="">Microsoft Azure</a><a href="../netlify/"><img src="../../assets/icons/cl-netlify.svg" width="17" height="17" alt="">Netlify</a><a href="../openstack/"><img src="../../assets/icons/cl-openstack.svg" width="17" height="17" alt="">OpenStack</a><a href="../oracle-cloud/"><img src="../../assets/icons/cl-oracle-cloud.svg" width="17" height="17" alt="">Oracle Cloud Infrastructure</a><a href="../railway/"><img src="../../assets/icons/cl-railway.svg" width="17" height="17" alt="">Railway</a><a href="../render/"><img src="../../assets/icons/cl-render.svg" width="17" height="17" alt="">Render</a><a href="../snowflake/"><img src="../../assets/icons/cl-snowflake.svg" width="17" height="17" alt="">Snowflake</a><a href="../supabase/"><img src="../../assets/icons/cl-supabase.svg" width="17" height="17" alt="">Supabase</a><a href="../vercel/"><img src="../../assets/icons/cl-vercel.svg" width="17" height="17" alt="">Vercel</a><a href="../vultr/"><img src="../../assets/icons/cl-vultr.svg" width="17" height="17" alt="">Vultr</a></details><details data-category="AI Development" open><summary>AI Development<span>25</span></summary><a href="../ai-agents/"><img src="../../assets/icons/cl-ai-agents.svg" width="17" height="17" alt="">AI Agents</a><a href="../ai-coding/"><img src="../../assets/icons/cl-ai-coding.svg" width="17" height="17" alt="">AI-Assisted Coding</a><a href="../claude/"><img src="../../assets/icons/ai-claude.svg" width="17" height="17" alt="">Claude API</a><a href="../claude-code/"><img src="../../assets/icons/ai-claude-code.svg" width="17" height="17" alt="">Claude Code</a><a href="../cursor/"><img src="../../assets/icons/ai-cursor.svg" width="17" height="17" alt="">Cursor</a><a href="../gemini/"><img src="../../assets/icons/ai-gemini.svg" width="17" height="17" alt="">Google Gemini API</a><a href="../gradio/"><img src="../../assets/icons/ai-gradio.svg" width="17" height="17" alt="">Gradio</a><a href="../hugging-face/"><img src="../../assets/icons/ai-hugging-face.svg" width="17" height="17" alt="">Hugging Face Transformers</a><a href="../keras/"><img src="../../assets/icons/ai-keras.svg" width="17" height="17" alt="">Keras</a><a href="../langchain/"><img src="../../assets/icons/ai-langchain.svg" width="17" height="17" alt="">LangChain</a><a href="../langgraph/"><img src="../../assets/icons/ai-langgraph.svg" width="17" height="17" alt="">LangGraph</a><a href="../mlflow/"><img src="../../assets/icons/ai-mlflow.svg" width="17" height="17" alt="">MLflow</a><a href="../mcp/"><img src="../../assets/icons/cl-mcp.svg" width="17" height="17" alt="">Model Context Protocol</a><a href="../n8n/"><img src="../../assets/icons/ai-n8n.svg" width="17" height="17" alt="">n8n</a><a href="../ollama/"><img src="../../assets/icons/ai-ollama.svg" width="17" height="17" alt="">Ollama</a><a href="../onnx/" aria-current="page" class="current"><img src="../../assets/icons/ai-onnx.svg" width="17" height="17" alt="">ONNX Runtime</a><a href="../openai/"><img src="../../assets/icons/ai-openai.svg" width="17" height="17" alt="">OpenAI Responses API</a><a href="../opencv/"><img src="../../assets/icons/ai-opencv.svg" width="17" height="17" alt="">OpenCV</a><a href="../pytorch/"><img src="../../assets/icons/ai-pytorch.svg" width="17" height="17" alt="">PyTorch</a><a href="../qdrant/"><img src="../../assets/icons/ai-qdrant.svg" width="17" height="17" alt="">Qdrant</a><a href="../rag/"><img src="../../assets/icons/cl-rag.svg" width="17" height="17" alt="">Retrieval-Augmented Generation</a><a href="../scikit-learn/"><img src="../../assets/icons/ai-scikit-learn.svg" width="17" height="17" alt="">scikit-learn</a><a href="../streamlit/"><img src="../../assets/icons/ai-streamlit.svg" width="17" height="17" alt="">Streamlit</a><a href="../tensorflow/"><img src="../../assets/icons/ai-tensorflow.svg" width="17" height="17" alt="">TensorFlow</a><a href="../token-efficiency/"><img src="../../assets/icons/cl-token-efficiency.svg" width="17" height="17" alt="">Token Efficiency</a></details></div><div id="topiclinks" hidden><a href="#command-guide">ONNX Runtime commands</a><a href="#working-examples">Working examples</a><a href="#requirementstxt">requirements.txt</a><a href="#buildpy">build.py</a><a href="#checkpy">check.py</a><a href="#ref-1-practice-lab">Practice lab</a><a href="#ref-3-onnx-runtime-reference">ONNX Runtime reference</a><a href="#ref-4-broadcasting">Broadcasting</a><a href="#ref-7-externaldata">Externaldata</a><a href="#ref-13-ir">Ir</a><a href="#ref-36-metadataprops">Metadataprops</a><a href="#ref-41-onnxtypes">Onnxtypes</a><a href="#ref-47-docs-docs">Docs · Docs</a><a href="#ref-49-pythonapioverview">Pythonapioverview</a><a href="#ref-57-shapeinference">Shapeinference</a><a href="#ref-65-syntax">Syntax</a><a href="#ref-69-versionconverter">Versionconverter</a><a href="#ref-73-versioning">Versioning</a><a href="#ref-86-sources-and-reuse">Sources and reuse</a></div><small role="status" id="none" hidden data-i="noMatches">No matches.</small></aside>
+<div id="paper"><div class="banner">
+<a class="eyebrow" href="../../#cat-10"><img src="../../assets/icons/ai-onnx.svg" alt="">AI Development</a><h1>ONNX Runtime Cheat Sheet<span>.</span></h1>
+<p>Construct a portable ONNX graph, validate tensor shapes and compare CPU inference with NumPy.</p>
+<div class="controls"><span class="filetag">HTML</span><a href="README.md"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M10 12.5 8 15l2 2.5" />
+  <path d="m14 12.5 2 2.5-2 2.5" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z" />
+</svg><span data-i="viewSource">View source</span></a><a href="onnx-cheat-sheet.pdf" download><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <polyline points="7 10 12 15 17 10" />
+  <line x1="12" x2="12" y1="15" y2="3" />
+</svg>PDF</a><a download="onnx-starter.zip" href="starter.zip">Starter ZIP</a><a href="reference-sources.zip" download>Sources</a><button id="share" data-i="copyLink">Copy link</button><button id="mark">Bookmark</button></div></div>
+
+<div id="docbody" class="markdown-body">
+<!-- POST BODY START -->
+<p>Construct a portable ONNX graph, validate tensor shapes and compare CPU inference with NumPy.</p>
+<p>Represent the linear transform y = 2x + 1 as two graph nodes. Keep the first dimension symbolic so the same model accepts different batch sizes. No model download or GPU is needed.</p>
+<section id="cli-reference"><h2 id="command-guide">ONNX Runtime commands</h2><p>The lab targets CPU inference. Run model.py first for commands that load double.onnx. Use a fresh folder for each export. Only load trusted models. Install one compatible runtime variant per environment.</p><p>Start in the examples folder from Starter ZIP. Follow the setup steps once, then choose individual Bash commands by task. Check covers diagnostics. Change includes local writes, service actions and inference requests. Remove marks cleanup. Review file paths, permissions and usage costs before running a command.</p><p><a href="https://onnxruntime.ai/docs/api/python/api_summary.html">Official reference</a> · 30 commands</p><div class="cli-jump"><a href="#working-examples">3 code examples ↓</a><a href="#cli-group-0">Prepare the workspace</a><a href="#cli-group-1">Run the three included examples</a><a href="#cli-group-2">Graph checks</a><a href="#cli-group-3">Runtime inspection</a></div><div class="cli-group"><h3 id="cli-group-0">Prepare the workspace</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Use Python 3.12 for the included fixtures. Confirm the interpreter before installing dependencies.</p><pre><code class="language-bash">python --version</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Create a clean environment in the extracted examples folder to avoid dependency conflicts.</p><pre><code class="language-bash">python -m venv .venv</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Select the environment in Bash. Run the remaining Python commands in this shell.</p><pre><code class="language-bash">source .venv/bin/activate</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Verify that the shell resolves Python to the intended virtual environment.</p><pre><code class="language-bash">python -c &#x27;import sys; print(sys.executable)&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Install the direct dependency versions supplied with the examples. Resolve any platform-specific wheel differences before continuing.</p><pre><code class="language-bash">python -m pip install -r requirements.txt</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect the main distribution version, installation path and dependencies.</p><pre><code class="language-bash">python -m pip show onnx</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Detect inconsistent installed package requirements before importing the library.</p><pre><code class="language-bash">python -m pip check</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Smoke-test the import without making an inference request.</p><pre><code class="language-bash">python -c &#x27;import onnxruntime as ort, onnx; print(&quot;Import OK&quot;)&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Record the full resolved environment in a new file. Review private package URLs before sharing.</p><pre><code class="language-bash">python -m pip freeze &gt; lab-lock.txt</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Compare installed packages with the environment used to reproduce an issue.</p><pre><code class="language-bash">python -m pip list --format=columns</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-1">Run the three included examples</h3><div class="cli-item" data-effect="Change"><p><strong>Change</strong> Check syntax before running the model.py example. This does not execute application logic.</p><pre><code class="language-bash">python -m py_compile model.py</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Build a portable ONNX graph. The script writes double.onnx. The only node adds the input to itself.</p><pre><code class="language-bash">python model.py</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Check syntax before running the inference.py example. This does not execute application logic.</p><pre><code class="language-bash">python -m py_compile inference.py</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Run an in-memory model. Negative values become zero and positive values survive.</p><pre><code class="language-bash">python inference.py</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Check syntax before running the options.py example. This does not execute application logic.</p><pre><code class="language-bash">python -m py_compile options.py</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Prepare deterministic session options. The runtime lists available providers and reports one intra-op thread.</p><pre><code class="language-bash">python options.py</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-2">Graph checks</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Read the latest intermediate representation version known to the installed ONNX package.</p><pre><code class="language-bash">python -c &#x27;import onnxruntime as ort, onnx; print(onnx.IR_VERSION)&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Find the operator set supported by the graph construction package.</p><pre><code class="language-bash">python -c &#x27;import onnxruntime as ort, onnx; print(onnx.defs.onnx_opset_version())&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check which Add schema is selected for opset 17.</p><pre><code class="language-bash">python -c &#x27;import onnxruntime as ort, onnx; print(onnx.defs.get_schema(&quot;Add&quot;,17).since_version)&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Read the generated graph identifier.</p><pre><code class="language-bash">python -c &#x27;import onnxruntime as ort, onnx; print(onnx.load(&quot;double.onnx&quot;).graph.name)&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inventory operations before selecting a runtime provider.</p><pre><code class="language-bash">python -c &#x27;import onnxruntime as ort, onnx; print([n.op_type for n in onnx.load(&quot;double.onnx&quot;).graph.node])&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Reject an invalid graph before attempting inference.</p><pre><code class="language-bash">python -c &#x27;import onnxruntime as ort, onnx; onnx.checker.check_model(&quot;double.onnx&quot;); print(&quot;Valid&quot;)&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect dimensions inferred for the first output.</p><pre><code class="language-bash">python -c &#x27;import onnxruntime as ort, onnx; print(onnx.shape_inference.infer_shapes(onnx.load(&quot;double.onnx&quot;)).graph.output[0].type)&#x27;</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-3">Runtime inspection</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check the runtime build&#x27;s default device category.</p><pre><code class="language-bash">python -c &#x27;import onnxruntime as ort, onnx; print(ort.get_device())&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> List execution providers compiled into the installed runtime.</p><pre><code class="language-bash">python -c &#x27;import onnxruntime as ort, onnx; print(ort.get_available_providers())&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Collect build metadata for a compatibility report.</p><pre><code class="language-bash">python -c &#x27;import onnxruntime as ort, onnx; print(ort.get_build_info())&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Read the input batch and width contract.</p><pre><code class="language-bash">python -c &#x27;import onnxruntime as ort, onnx; s=ort.InferenceSession(&quot;double.onnx&quot;,providers=[&quot;CPUExecutionProvider&quot;]); print(s.get_inputs()[0].shape)&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Locate the output key for a requested fetch.</p><pre><code class="language-bash">python -c &#x27;import onnxruntime as ort, onnx; s=ort.InferenceSession(&quot;double.onnx&quot;,providers=[&quot;CPUExecutionProvider&quot;]); print(s.get_outputs()[0].name)&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Feed one correctly typed row. Both returned values should be two.</p><pre><code class="language-bash">python -c &#x27;import onnxruntime as ort, onnx; import numpy as np; s=ort.InferenceSession(&quot;double.onnx&quot;,providers=[&quot;CPUExecutionProvider&quot;]); print(s.run(None,{&quot;x&quot;:np.ones((1,2),np.float32)}))&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect the memory-pattern setting before testing dynamic shape performance.</p><pre><code class="language-bash">python -c &#x27;import onnxruntime as ort, onnx; print(ort.SessionOptions().enable_mem_pattern)&#x27;</code></pre></div>
+</div></section>
+<section class="workshop"><h2 id="working-examples">Working examples</h2><p>Extract Starter ZIP and open the examples directory in a terminal. Each file runs independently with the dependencies described here. Use a fresh folder for scripts that write files. Leave RUN_LIVE and RUN_UI unset for the local tests.</p><p><strong>Install in an isolated Python 3.12 environment</strong></p><pre><code class="language-bash">python -m pip install onnx==1.24.0 onnxruntime==1.32.0 numpy==2.2.6</code></pre><h3 id="recipe-1">1. Build a portable ONNX graph</h3><p>Declare a symbolic batch dimension and a fixed width. Pin the operator set and IR version for compatibility. The checker validates graph structure before saving to a new local file.</p><p>Save as <code>model.py</code> and run <code>python model.py</code>.</p><pre><code class="language-python">import onnx
+from onnx import helper as h, TensorProto
+
+x = h.make_tensor_value_info(&quot;x&quot;, TensorProto.FLOAT, [&quot;batch&quot;, 2])
+y = h.make_tensor_value_info(&quot;y&quot;, TensorProto.FLOAT, [&quot;batch&quot;, 2])
+graph = h.make_graph([h.make_node(&quot;Add&quot;, [&quot;x&quot;, &quot;x&quot;], [&quot;y&quot;])], &quot;double&quot;, [x], [y])
+model = h.make_model(graph, opset_imports=[h.make_opsetid(&quot;&quot;, 17)], ir_version=9)
+onnx.checker.check_model(model)
+with open(&quot;double.onnx&quot;, &quot;xb&quot;) as f:
+    f.write(model.SerializeToString())
+print(&quot;double.onnx&quot;)</code></pre><blockquote><p><strong>Expected result</strong> · The script writes double.onnx. The only node adds the input to itself.</p></blockquote><h3 id="recipe-2">2. Run an in-memory model</h3><p>Build a small ReLU graph and feed a float32 tensor through the CPU provider. Compare its result with NumPy to detect shape or dtype errors without downloading any model.</p><p>Save as <code>inference.py</code> and run <code>python inference.py</code>.</p><pre><code class="language-python">import numpy as np
+import onnxruntime as ort
+from onnx import helper as h, TensorProto
+
+def value(name):
+    return h.make_tensor_value_info(name, TensorProto.FLOAT, [None, 2])
+
+graph = h.make_graph([h.make_node(&quot;Relu&quot;, [&quot;x&quot;], [&quot;y&quot;])],
+                     &quot;clip&quot;, [value(&quot;x&quot;)], [value(&quot;y&quot;)])
+model = h.make_model(graph, opset_imports=[h.make_opsetid(&quot;&quot;, 17)], ir_version=9)
+sess = ort.InferenceSession(model.SerializeToString(), providers=[&quot;CPUExecutionProvider&quot;])
+x = np.array([[-2, 3], [1, -1]], dtype=np.float32)
+y = sess.run([&quot;y&quot;], {&quot;x&quot;: x})[0]
+np.testing.assert_allclose(y, np.maximum(x, 0))
+print(y)</code></pre><blockquote><p><strong>Expected result</strong> · Negative values become zero and positive values survive.</p></blockquote><h3 id="recipe-3">3. Prepare deterministic session options</h3><p>Set the intra-op thread count explicitly when benchmarking on shared CPUs. These options affect sessions created with sess_options=options. An available provider still needs compatible hardware and drivers.</p><p>Save as <code>options.py</code> and run <code>python options.py</code>.</p><pre><code class="language-python">import onnxruntime as ort
+
+options = ort.SessionOptions()
+options.intra_op_num_threads = 1
+options.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_EXTENDED
+print(ort.get_available_providers())
+print(options.intra_op_num_threads)</code></pre><blockquote><p><strong>Expected result</strong> · The runtime lists available providers and reports one intra-op thread.</p></blockquote></section>
+<h2 id="quick-reference">Quick reference</h2>
+<table>
+<thead>
+<tr>
+<th>API or concept</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>TensorProto</code></td>
+<td>Tensor element types</td>
+</tr>
+<tr>
+<td><code>initializer</code></td>
+<td>Constant graph input</td>
+</tr>
+<tr>
+<td><code>opset</code></td>
+<td>Operator semantics version</td>
+</tr>
+<tr>
+<td><code>checker</code></td>
+<td>Validate graph structure</td>
+</tr>
+<tr>
+<td><code>InferenceSession</code></td>
+<td>Execute a model</td>
+</tr>
+</tbody></table>
+<h2 id="set-up-the-example">Set up the example</h2>
+<p>Extract the Starter ZIP into a new folder. It contains the files shown below and GUIDE.md. Use Python 3.12 and a separate virtual environment. The activation command below uses a POSIX shell. On Windows PowerShell use <code>.\.venv\Scripts\Activate.ps1</code>.</p>
+<pre><code class="language-bash">python -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+</code></pre>
+<h3 id="requirementstxt">requirements.txt</h3>
+<pre><code class="language-text">onnx&gt;=1.17,&lt;2
+onnxruntime&gt;=1.20,&lt;2
+numpy&gt;=1.26,&lt;2.3
+</code></pre>
+<h2 id="worked-example">Worked example</h2>
+<h3 id="buildpy"><code>build.py</code></h3>
+<pre><code class="language-python">import onnx
+from onnx import helper as h, TensorProto as T
+
+x = h.make_tensor_value_info("x", T.FLOAT, ["batch", 1])
+y = h.make_tensor_value_info("y", T.FLOAT, ["batch", 1])
+scale = h.make_tensor("scale", T.FLOAT, [1], [2.0])
+bias = h.make_tensor("bias", T.FLOAT, [1], [1.0])
+nodes = [
+    h.make_node("Mul", ["x", "scale"], ["scaled"]),
+    h.make_node("Add", ["scaled", "bias"], ["y"])
+]
+graph = h.make_graph(nodes, "affine", [x], [y], [scale, bias])
+model = h.make_model(graph, opset_imports=[h.make_opsetid("", 17)])
+model.ir_version = 9
+onnx.checker.check_model(model)
+onnx.save(model, "affine.onnx")
+print([node.op_type for node in graph.node])
+</code></pre>
+<pre><code class="language-bash">python build.py
+</code></pre>
+<p>Expect Mul followed by Add. The intermediate name scaled connects the two operators. The checker validates graph structure. The next step checks numerical behavior.</p>
+<h2 id="verify-the-result">Verify the result</h2>
+<h3 id="checkpy"><code>check.py</code></h3>
+<pre><code class="language-python">import numpy as np
+import onnxruntime as ort
+
+session = ort.InferenceSession("affine.onnx", providers=["CPUExecutionProvider"])
+print(session.get_inputs()[0].shape)
+for values in [[3], [-1, 0, 2]]:
+    x = np.array(values, dtype=np.float32).reshape(-1, 1)
+    y, = session.run(["y"], {"x": x})
+    np.testing.assert_allclose(y, 2 * x + 1)
+    print(y.ravel().tolist())
+</code></pre>
+<pre><code class="language-bash">python check.py
+</code></pre>
+<p>Run build.py first. The single-row result is [7.0]. The three-row batch gives [−1.0, 1.0, 5.0]. Both use the same inference session.</p>
+<h2 id="practice-exercise">Practice exercise</h2>
+<p>Change the scale to −0.5, rebuild the model and update the independently computed NumPy reference. Confirm the old test fails before updating it.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<p><strong>Input type error</strong> — NumPy defaults can produce float64 or integers. Explicitly create float32 inputs for this graph.</p>
+<p><strong>Invalid rank</strong> — Reshape a flat list into a batch with one column. The symbolic batch dimension does not remove the feature axis.</p>
+<h2 id="official-documentation">Official documentation</h2>
+<p><a href="https://onnx.ai/onnx/intro/python.html">ONNX Runtime reference</a></p>
+
+<h2 id="ref-1-practice-lab">Practice lab</h2>
+<h3 id="ref-2-an-exported-graph-accepts-one-row-but-rejects-a-batch">An exported graph accepts one row but rejects a batch</h3>
+<p>Inspect the declared input rank and symbolic dimensions. Run the same numerical comparison for a single row and a larger batch. Check dtype and operator set before adjusting the runtime provider. Record both absolute and relative error.</p>
+<h2 id="ref-3-onnx-runtime-reference">ONNX Runtime reference</h2>
+<p>The following sections adapt project documentation. Examples are independent excerpts and may require the surrounding setup in their linked sources.</p>
+<h2 id="ref-4-broadcasting">Broadcasting</h2>
+<p><a href="https://github.com/onnx/onnx/blob/main/docs/Broadcasting.md">Source · onnx/onnx</a></p>
+<h3 id="ref-5-multidirectional-broadcasting">Multidirectional Broadcasting</h3>
+<p>The tensors all have exactly the same shape.</p>
+<p>The tensors all have the same number of dimensions and the length of each dimensions is either a common length or 1.</p>
+<p>The tensors that have too few dimensions can have their shapes prepended with a dimension of length 1 to satisfy property 2.</p>
+<p>Multidirectional broadcasting is the same as Numpy's broadcasting.</p>
+<h3 id="ref-6-unidirectional-broadcasting">Unidirectional Broadcasting</h3>
+<p>Tensor A and B both have exactly the same shape.</p>
+<p>Tensor A and B all have the same number of dimensions and the length of each dimensions is either a common length or B's length is 1.</p>
+<p>Tensor B has too few dimensions, and B can have its shapes prepended with a dimension of length 1 to satisfy property 2.</p>
+<p>When unidirectional broadcasting happens, the output's shape is the same as the shape of A (i.e., the larger shape of two input tensors).</p>
+<h2 id="ref-7-externaldata">Externaldata</h2>
+<p><a href="https://github.com/onnx/onnx/blob/main/docs/ExternalData.md">Source · onnx/onnx</a></p>
+<h3 id="ref-8-loading-an-onnx-model-with-external-data">Loading an ONNX Model with External Data</h3>
+<p>[Default] If the external data is under the same directory of the model, simply use <code>onnx.load()</code></p>
+<pre><code class="language-python">import onnx
+
+onnx_model = onnx.load("path/to/the/model.onnx")
+</code></pre>
+<p>If the external data is under another directory, use <code>load_external_data_for_model()</code> to specify the directory path and load after using <code>onnx.load()</code></p>
+<pre><code class="language-python">import onnx
+from onnx.external_data_helper import load_external_data_for_model
+
+onnx_model = onnx.load("path/to/the/model.onnx", load_external_data=False)
+load_external_data_for_model(onnx_model, "data/directory/path/")
+# Then the onnx_model has loaded the external data from the specific directory
+</code></pre>
+<h3 id="ref-9-onnx-checker-for-models-with-external-data">onnx.checker for Models with External Data</h3>
+<p>For what the checker verifies about external data, and how to check a model whose external data files are not available, see Checking models with external data.</p>
+<p>Current checker supports checking models with external data. Specify either loaded onnx model or model path to the checker.</p>
+<p>However, for those models larger than 2GB, please use the model path for onnx.checker and the external data needs to be under the same directory.</p>
+<pre><code class="language-python">import onnx
+
+onnx.checker.check_model("path/to/the/model.onnx")
+# onnx.checker.check_model(loaded_onnx_model) will fail if given &gt;2GB model
+</code></pre>
+<p>There are two fields related to the external data in TensorProto message type.</p>
+<h3 id="ref-10-data-location-field">data_location field</h3>
+<p><code>DEFAULT</code> - data stored inside the protobuf message. Data is stored in raw_data (if set) otherwise in type-specific field.</p>
+<p><code>EXTERNAL</code> - data stored in an external location as described by external_data field.</p>
+<p>If not set, behaves as if the value was <code>DEFAULT</code>.</p>
+<h3 id="ref-11-external-data-field">external_data field</h3>
+<p><code>external_data</code> field stores key-value pairs of strings describing data location</p>
+<p><code>"location"</code> (required) - file path relative to the filesystem directory where the ONNX protobuf model was stored. Up-directory path components such as.. are disallowed and should be stripped when parsing.</p>
+<p><code>"offset"</code> (optional) - position of byte at which stored data begins. Integer stored as string. Offset values SHOULD be multiples of the page size (usually 4kb) to enable mmap support. On Windows, offset values SHOULD be multiples of the VirtualAlloc allocation granularity (usually 64kb) to enable memory mapping.</p>
+<p><code>"length"</code> (optional) - number of bytes containing data. Integer stored as string.</p>
+<p><code>"checksum"</code> (optional) - SHA1 digest of file specified in under 'location' key.</p>
+<p>After an ONNX file is loaded, all <code>external_data</code> fields may be updated with an additional key <code>("basepath")</code>, which stores the path to the directory from which he ONNX model file was loaded.</p>
+<h3 id="ref-12-external-data-files">External data files</h3>
+<p>Data stored in external data files will be in the same binary bytes string format as is used by the <code>raw_data</code> field in current ONNX implementations. Like <code>raw_data</code>, external data cannot hold <code>STRING</code> tensors.</p>
+<h2 id="ref-13-ir">Ir</h2>
+<p><a href="https://github.com/onnx/onnx/blob/main/docs/IR.md">Source · onnx/onnx</a></p>
+<p>This document contains the normative specification of the semantics of ONNX.</p>
+<p>The <code>.proto</code> and <code>.proto3</code> files found under the onnx folder form the normative specification of its syntax authored in the Protocol Buffers definition language. Commentary found in the <code>.proto</code> and <code>.proto3</code> files are intended to improve readability of those files, but are not normative if they conflict with this document. Such conflicts should be reported as documentation bugs.</p>
+<p>A tool is available to perform general validation of models against this specification. It is implemented in C++ with a Python command-line wrapper.</p>
+<p>The use of SHOULD, MUST, MAY and so on in this document is consistent with RFC 2119.</p>
+<p>The use of 'list' shall denote an ordered collection of items, 'set' shall denote an unordered collection of unique elements, and 'bag' an unordered collection of possibly non-unique elements.</p>
+<h3 id="ref-14-components">Components</h3>
+<p>A definition of an extensible computation graph model.</p>
+<p>Definitions of standard data types.</p>
+<p>Definitions of built-in operators.</p>
+<p>There are two official ONNX variants; the main distinction between the two is found in the default operator sets. ONNX-ML extends the ONNX operator set with ML algorithms that are not based on neural networks.</p>
+<p>Up to IR version 6, the ONNX specification and model format addressed only inference (also known as scoring). Starting from IR version 7, the ONNX specification and model format also support training. An ONNX training model is an extension of the inference-model. An inference-only runtime can consume a training model ignoring the training-related extensions. However, an inference-only model may enable a representation that is more optimal for inference purposes than a training model.</p>
+<h3 id="ref-15-runtime-agnostic">Runtime Agnostic</h3>
+<p>ONNX does not pre-suppose or imply any particular method of runtime implementation.</p>
+<p>For example, an implementation may consist of a rich runtime which interprets the model; it may be a code generator that translates the model in its entirety to executable code for some target programming language; it may be a hardware implementation; it may be a combination of two or three of those.</p>
+<p>Nothing in this specification should be construed as advocating one implementation approach over any other; any comments on the inner workings of concrete implementations are to be interpreted as examples.</p>
+<h3 id="ref-16-onnx-versioning">ONNX Versioning</h3>
+<p>Version numbers can be used as a simple number, or used to encode semantic versions(AKA SemVer). If using semantic versions, the convention is to use the two most significant bytes for the major number, the next two bytes for the minor number, and the least significant four bytes for the patch/build/bugfix number. When using semantic versioning, at least one of the major/minor numbers MUST be non-zero.</p>
+<p>The IR specification uses simple monotonically increasing numbers for its versions. The valid IR versions are defined by the <code>onnx.Version</code> enumeration in onnx.proto.</p>
+<p>Operator sets use a simple version number. Each operator set version represents a snapshot of the set of operators, and their semantics at a particular point in time.</p>
+<p>This specification does not provide guidance on what versioning scheme model producers should be using.</p>
+<p>More details on conventions and best practices for versioning of IR, operator sets, and models can be found in Versioning.</p>
+<h3 id="ref-17-extensible-computation-graph-model">Extensible computation graph model</h3>
+<p>ONNX specifies the portable, serialized format of a computation graph. It does not have to be the form a framework chooses to use internally. For example, an implementation may represent the model differently in memory if it is more efficient to manipulate during optimization passes.</p>
+<p>An implementation MAY extend ONNX by adding operators expressing semantics beyond the standard set of operators that all implementations MUST support. The mechanism for this is adding operator sets to the <code>opset_import</code> property in a model that depends on the extension operators.</p>
+<h3 id="ref-18-models">Models</h3>
+<p>The top-level ONNX construct is a ‘Model.’, and is represented in protocol buffers as the type <code>onnx.ModelProto</code></p>
+<p>The main purpose of the model structure is to associate metadata with a graph which contains all the executable elements. The metadata is used when first reading the model file, giving an implementation the information it needs in order to determine whether it will be able to execute the model, generate logging messages, error reports, etc. Further, the metadata is useful to tools, such as IDEs and model galleries, which need it for informing humans about a given model’s purpose and characteristics.</p>
+<p>Models SHOULD specify a domain and use reverse domain names based on the responsible organization's identity, the same convention that is used for naming Java packages.</p>
+<p>You can use the <code>protoc</code> tool that is part of the Protocol Buffers distribution to examine the contents of an ONNX file, you do so like this:</p>
+<pre><code class="language-bash">protoc --decode=onnx.ModelProto onnx.proto &lt; yourfile.onnx
+</code></pre>
+<p>Where onnx.proto is the file that is part of this repository.</p>
+<p>Alternatively, you can use a tool like Netron to explore the ONNX file.</p>
+<h3 id="ref-19-model-semantics">Model Semantics</h3>
+<p>The semantics of an inference-model is a <em>stateless function</em> (except possibly for the state used for random-number generation). Thus, whenever an inference-model (without random-generator operations) is used to perform inference on the same input, it is expected to produce the same output.</p>
+<p>The semantics of a training model is that of a <em>stateful object</em>, with the state consisting of the current values of trained-weights (and any other auxiliary state required, such as momentum, for example, used by the learning algorithm). Specifically, its semantics is captured via three methods: an initialization method (which is used to initialize or reset the values of state variables), a training step method (to train using a batch of input-output pairs), and an inference method to perform inference using the current values of the learned weights. The first two methods update the state of the object, while the third method is side-effect-free.</p>
+<h3 id="ref-20-optional-metadata">Optional Metadata</h3>
+<p>The 'metadata_props' field in the model is available for any kind of optional metadata that a tool or model developer chooses to place there. The following are the defined “standard” optional metadata properties of a model.</p>
+<h3 id="ref-21-operator-set-identifiers">Operator Set Identifiers</h3>
+<p>Each operator set is uniquely identified by a (domain, version) pair.</p>
+<p>The operator set version is a simple integer value that is monotonically increased as new versions of the operator set are published.</p>
+<p>Operator sets other than the default operator set MUST specify a domain and SHOULD use reverse domain names based on the responsible organization's identity, the same convention that is used for naming Java packages.</p>
+<h3 id="ref-22-operator-sets">Operator Sets</h3>
+<p>Each model MUST explicitly name the operator sets that it relies on for its functionality. Operator sets define the available operators and their version. Each model defines the imported operator sets by their domains. All models implicitly import the default ONNX operator set.</p>
+<p>Each operator set SHALL be defined in a separate document, also using protobuf as the serialization format. How operator set documents are found at runtime is implementation-dependent.</p>
+<p>Note: As of the publication of this document, no ONNX implementation is known to process operator set documents.</p>
+<h3 id="ref-23-operators">Operators</h3>
+<p>Each operator used within a graph MUST be explicitly declared by one of the operator sets imported by the model.</p>
+<p>The version value MUST be the same value as the operator set version when the operator was first published. Subsequent versions of the operator set MUST NOT alter the signature or semantics of the operator once published as STABLE.</p>
+<p>The ‘status’ property indicates whether the syntax, semantics, or presence of the operator is in an experimental or stable stage. Once an operator is published as STABLE, it’s syntax and semantics MUST NOT change in subsequent versions of the operator set.</p>
+<p>There are two distinct ways to pass information to operators – inputs and attributes. Inputs represent graph inputs or values computed elsewhere in the graph, while attributes are used for values that are constants in the graph. This distinction may be highly relevant to achieving good performance for some implementations, while completely irrelevant to others.</p>
+<h3 id="ref-24-functions">Functions</h3>
+<p>A <em>function</em> may be thought of as an operator combined with an implementation of the operator using other, more primitive, ops, referred to as the <em>function body</em>. The function body consists of a topologically sorted list of nodes that form a graph. Thus, a function combines aspects of both an operator as well a graph (described below).</p>
+<p>Each function contained in a Model (also referred to as a model-local function) serves as a default or fallback implementation of the corresponding operator. A runtime, however, may choose to use an alternative implementation of the operator (usually as an optimized kernel). As such, the unique name of a function is significant as it is implicitly associated with a semantic specification.</p>
+<p>The name and domain serve to identify the operator uniquely in IR versions upto 9. IR version 10 adds the field overload, and the triple (name, domain, overload) acts as a unique-id across functions stored in a model. This is intended to support cases where distinct function-bodies are required for distinct calls to the function within the model. An opset version is not explicitly identified in a FunctionProto, but it is implicitly determined by the opset version of the domain included in the model.</p>
+<p>The input, output, attribute, and attribute_proto (added in IR version 9) constitute the signature part of the operator. No type information is explicitly included in the signature. The attribute_proto field describes attribute parameters of the function along with their default-value (when not specified by an call-site node), while the attribute field lists attribute parameters without a default-value. The names in these two lists must be distinct. When an attribute-parameter of the function is used in a node within the function, it is replaced by the actual parameter value specified for the attribute at a call-site node (of the function) when such a attribute is specified, and it is replaced by the default-value if the attribute has a default-value specified, and it is omitted otherwise.</p>
+<p>The opset_import and node fields describe the implementation of the function.</p>
+<p>The value_info field (added in IR version 10) allows a model to store type and shape information about the values used in a function, including its inputs and outputs. Note that this is optional, and ONNX allows functions to be polymorphic.</p>
+<h3 id="ref-25-graphs">Graphs</h3>
+<p>A graph is used to describe a side-effect-free computation (function). A serialized graph is comprised of a set of metadata fields, a list of model parameters, and a list of computation nodes.</p>
+<p>Each computation dataflow graph is structured as a topologically sorted list of nodes that form a graph, which MUST be free of cycles. Each node represents a call to an operator or a model local function. Each node has zero or more inputs and one or more outputs.</p>
+<p>Each main (top-level) graph MUST define the names, types and shapes of its inputs and outputs, which are specified as ‘value info’ structures. The main graph inputs and outputs are required to have a shape, indicating the rank, even though the exact dimensions need not be specified.</p>
+<p>Nested subgraphs (specified as attribute values) MUST define the names of its inputs and outputs and MAY define the types of its inputs and outputs.</p>
+<p>Each graph MUST specify a name.</p>
+<p>The graph MUST adhere to single static assignment (SSA) for all node outputs; this means that all node output names MUST be unique within a graph.</p>
+<p>Graphs SHOULD be populated with documentation strings, which MAY be interpreted using GitHub-style markdown syntax. HTML and other text-markup languages MAY NOT be used in documentation strings.</p>
+<h3 id="ref-26-names-within-a-graph">Names Within a Graph</h3>
+<p>All names SHOULD adhere to C90 identifier syntax rules.</p>
+<h3 id="ref-27-nodes">Nodes</h3>
+<p>Computation nodes are comprised of a name, the name of an operator that it invokes, a list of named inputs, a list of named outputs, and a list of attributes.</p>
+<p>Input and outputs are positionally associated with operator inputs and outputs. Attributes are associated with operator attributes by name.</p>
+<p>A name belonging to the Value namespace may appear in multiple places, namely as a graph input, a graph initializer, a graph output, a node input, or a node output. The occurrence of a name as a graph input, a graph initializer, or as a node output is said to be a definition and the occurrence of a name as a node input or as a graph output is said to be a use.</p>
+<p>A value name used in a graph must have a unique definition, with the exception that the same name MAY appear in both the graph input list and graph initializer list. (Further exceptions apply in the presence of nested subgraphs, as described later.)</p>
+<p>When a name appears in both the initializer list and the graph input list, a runtime MAY allow a caller to specify a value for this (input) name overriding the value specified in the initializer and a runtime MAY allow users to omit specifying a value for this (input) name, choosing the value specified in the initializer. Names of constants that are not meant to be overridden by the caller should appear only in the initializer list and not in the graph input list. In models with IR version &gt;= 4, in nested subgraphs used as attribute values, users MUST NOT use the same name as both a subgraph initializer and subgraph input unless the corresponding op's specification explicitly allows it. In models with IR version &lt;= 3, users MAY use the same name as both a subgraph initializer and subgraph input, but this is restricted to support constants via initializers that are not intended to correspond to any actual inputs passed from the node into the subgraph. In particular, the control-flow operator semantics determines the set of inputs supplied to the execution of the subgraph, and these input names MUST NOT appear as subgraph initializers. Subgraph initializer names must appear in the graph input list <em>after</em> the actual inputs. This allows the actual inputs and formal inputs to be matched positionally.</p>
+<p>Edges in the computation graph are established by outputs of one node being referenced by name in the inputs of a subsequent node.</p>
+<p>The outputs of a given node introduce new names into the graph. The values of node outputs are computed by the node's operator. Node inputs MAY refer to node outputs, graph inputs, and graph initializers. When the name of a node output coincides with the name of a graph output, the graph output's value is the corresponding output value computed by that node. A node input in a nested subgraph MAY refer to names introduced in outer graphs (as node outputs, graph inputs, or graph initializers).</p>
+<p>The graph MUST use single static assignment for all node outputs, which means that all node output names MUST be unique within a graph. In the case of a nested subgraph, a node output name and names of inputs and initializers of the subgraph MUST be distinct from the names from the outer scopes that are visible in the nested subgraph. That is, variable shadowing is not allowed.</p>
+<p>Node dependencies MUST NOT create cycles in the computation graph.</p>
+<p>The number of inputs and outputs in a node, their types, the set of attributes specified in a node and their types MUST satisfy the constraints imposed by the signature of the node’s operator.</p>
+<p>The list of nodes defining the top-level computation graph MUST be ordered topologically; that is, if node K follows node N in the graph, none of the data inputs of N may refer to outputs of K.</p>
+<p>Node attributes are used to pass literal (static) values to operators.</p>
+<h3 id="ref-28-input-and-output-values">Input and Output Values</h3>
+<p>The representation distinguishes between two kinds of values: attribute values, which are statically known, and input/output values. The types of values permitted in the two cases are different.</p>
+<p>Input and output values are found as graph inputs, outputs, and initializers, and as node inputs and outputs. Their values are determined at runtime, either by the code that initiates model execution, or by operators computing output values.</p>
+<h3 id="ref-29-attributes">Attributes</h3>
+<p>Attribute values are only found in nodes, passed to operators by name association. Attribute values are runtime constants, in that their values are determined when a model graph is constructed and therefore not computed at runtime. A common use for attributes is to represent coefficients established during model training.</p>
+<p>The properties ‘name’ and ‘type’ are required on all attributes, and ‘doc_string’ SHOULD be used on all attributes. An attribute MUST have only one of the value-carrying properties.</p>
+<p>In case ‘ref_attr_name’ is set, this attribute does not contain data, and instead it's a reference to the parent function's attribute of the given name. Can only be used within the function body.</p>
+<h3 id="ref-30-variadic-inputs-and-outputs">Variadic Inputs and Outputs</h3>
+<p>The last input or output of an operator MAY be marked as variadic. For example, the operator 'Max()' can be used to compute the maximum of a varying number of input values. A variadic operator has a minimum arity, which specifies the minimum number of operands that must be specified.</p>
+<p>For each variadic operator input, N or more node inputs must be specified where N is the minimum arity of the operator. For each variadic operator output, N or more node outputs must be specified where N is the minimum arity of the operator.</p>
+<h3 id="ref-31-static-optional">Static Optional</h3>
+<p>Some operators have inputs that are marked as optional, which means that a referring node MAY forgo providing values for such inputs.</p>
+<p>Some operators have outputs that are optional. When an actual output parameter of an operator is not specified, the operator implementation MAY forgo computing values for such outputs.</p>
+<p>There are two ways to leave an optional input or output unspecified: the first, available only for trailing inputs and outputs, is to simply not provide that input or output; the second method is to use an empty string in place of an input or output name.</p>
+<p>Each node referring to an operator with optional outputs MUST provide a name for each output that is computed and MUST NOT provide names for outputs that are not computed.</p>
+<p>Optional inputs and outputs of the above kind are referred to as <em>static-optional</em>.</p>
+<h3 id="ref-32-dynamic-optional-since-ir-8">Dynamic Optional (since IR-8)</h3>
+<p>IR-8 Version introduced a new type-constructor to represent <em>dynamic-optional</em> inputs and outputs, in addition to the earlier static-optional version described above. A dynamic-optional INT64 tensor is a distinct type from an INT64 tensor type. In contrast, a static-optional INT64 tensor does not have a distinct type, it has the same type as a INT64 tensor. The operators <code>Optional</code> and <code>OptionalGetElement</code> MUST be explicitly used to convert between the dynamic-optional type and the underlying non-optional type. The dynamic-optional allows for more expressiveness than static-optional.</p>
+<h3 id="ref-33-external-tensor-data">External Tensor Data</h3>
+<p>The raw data for large constant tensors, such as initializers, MAY be serialized in a separate file. In such a case, the tensor MUST provide the filename relative to the model file and MUST NOT use the value fields. It MAY provide a byte offset and length within that file. It MAY also specify a SHA1 digest of the file. One file MAY contain the data for multiple tensors.</p>
+<p>More details can be found in External Data.</p>
+<h3 id="ref-34-standard-data-types">Standard data types</h3>
+<p>There are two official ONNX variants; the main distinction between the two is found in the supported types and the supported operators.</p>
+<p>With respect to supported types, both ONNX and ONNX-ML definition recognize tensors, sparse tensors, sequences, maps, and optionals as input and output types. Sequences and maps were supported from the IR version 6 (ONNX 1.6.0 release). Optional type was supported from IR version 8 (ONNX 1.10.0 release).</p>
+<p>The following data types are supported by ONNX for inputs and outputs of graphs and nodes as well as the initializers of a graph.</p>
+<p>Primitive numeric, string, and Boolean types MUST be used as elements of tensors.</p>
+<h3 id="ref-35-tensor-definition">Tensor Definition</h3>
+<p>Tensors are a generalization of vectors and matrices; whereas vectors have one dimension, and matrices two, tensors can have any number of dimensions, including zero. A zero-dimensional tensor is logically equivalent to a scalar value.</p>
+<p>Mathematically, a tensor can be defined as a pair of sequences/lists (V, S) where S is the shape of the tensor (a list of non-negative integers) and V is a list of values with length equal to the product of the dimensions in S. Two tensors (V, S) and (V', S') are equal if and only if V = V' and S = S'. The length of S is referred to as the rank.</p>
+<h2 id="ref-36-metadataprops">Metadataprops</h2>
+<p><a href="https://github.com/onnx/onnx/blob/main/docs/MetadataProps.md">Source · onnx/onnx</a></p>
+<h3 id="ref-37-metadata">Metadata</h3>
+<p>In addition to the core metadata recommendations listed in the extensibility documentation there is additional experimental metadata to help provide information for model inputs and outputs.</p>
+<p>This metadata applies to all input and output tensors of a given category. The first such category we define is: <code>Image</code>.</p>
+<h3 id="ref-38-motivation">Motivation</h3>
+<p>The motivation of such a mechanism is to allow model authors to convey to model consumers enough information for them to consume the model.</p>
+<p>In the case of images there are many option for providing valid image data. However a model which consumes images was trained with a particular set of these options which must be used during inferencing.</p>
+<p>The goal is this proposal is to provide enough metadata that the model consumer can perform their own featurization prior to running the model and provide a compatible input or retrieve an output and know what its format is.</p>
+<h3 id="ref-39-image-category-definition">Image Category Definition</h3>
+<p>For every tensor in this model that uses Type Denotation to declare itself an <code>IMAGE</code>, you SHOULD provide metadata to assist the model consumer. Note that any metadata provided using this mechanism is global to ALL types with the accompanying denotation.</p>
+<p>Keys and values are case insensitive.</p>
+<h3 id="ref-40-model-lineage">Model lineage</h3>
+<p>A model file often passes through several tools: an exporter, then for example a quantizer, an optimizer and a compiler. <code>producer_name</code> and <code>producer_version</code> hold only one of them. The <code>onnx.lineage</code> property is a convention for recording all of them, so that runtimes, model hubs, SBOM generators and auditors can tell how a file was made. It is optional, and tools that do not use it are unaffected.</p>
+<p>The value of <code>onnx.lineage</code> in <code>ModelProto.metadata_props</code> is a JSON array of objects, one per tool, oldest first. A tool that writes a model should append its own entry and keep the existing ones, without rewriting or removing earlier entries.</p>
+<pre><code class="language-json">[
+  {"tool": "example-exporter", "version": "2.1.0", "action": "export"},
+  {"tool": "example-quantizer", "version": "1.4.0", "action": "quantize", "details": {"format": "QDQ", "bits": 4}},
+  {"tool": "onnx.version_converter", "version": "1.24.0", "action": "convert", "details": {"target_opset": 21}}
+]
+</code></pre>
+<p>Consumers should ignore fields they do not know. The value should be strict JSON: <code>NaN</code> and <code>Infinity</code> are not JSON.</p>
+<p><code>producer_name</code> and <code>producer_version</code> name the tool that wrote the file, which is normally the tool of the last lineage entry. Tools should set them to themselves rather than clear them; earlier tools remain in the lineage.</p>
+<p>Entries should not contain local file paths, user names, host names or other personal data.</p>
+<p><code>onnx.checker</code> does not validate this property, and a consumer that cannot parse the value should ignore it: the lineage is informational and does not affect how a model is loaded or run.</p>
+<p>In Python, use <code>onnx.helper.append_model_lineage</code> to add an entry and <code>onnx.helper.get_model_lineage</code> to read the lineage. Both raise <code>ValueError</code> if the existing value does not follow this format.</p>
+<h2 id="ref-41-onnxtypes">Onnxtypes</h2>
+<p><a href="https://github.com/onnx/onnx/blob/main/docs/ONNXTypes.md">Source · onnx/onnx</a></p>
+<h3 id="ref-42-opaque-type">Opaque Type</h3>
+<p>An Opaque type (<code>TypeProto.Opaque</code>) enables the definition of user-defined types, beyond the built-in kinds (tensors, sequences, maps, optionals, and sparse tensors) that ONNX defines directly in its proto schema. It is identified by a <code>(domain, name)</code> pair, analogous to how a custom op is identified by a <code>(domain, op_type)</code> pair: the meaning of an Opaque type is defined by, and only needs to be understood by, the producer/consumer of the custom-domain ops that use it. As with all ONNX types (including Tensor), the ONNX spec does not define how a value of an Opaque type is represented internally by a backend -- that is entirely up to the implementation. ONNX itself just treats an Opaque-typed value as an opaque piece of data (identified solely by its <code>domain</code> and <code>name</code>) that gets passed between nodes.</p>
+<p>The <code>name</code> is required (an Opaque type must be named). The <code>domain</code> follows the same convention used for operator domains: it is optional, and an empty/unspecified <code>domain</code> is treated as equivalent to the standard <code>"ai.onnx"</code> domain.</p>
+<h3 id="ref-43-use-cases">Use-cases</h3>
+<p>Opaque types let a custom domain introduce new kinds of values -- along with custom ops that produce/consume them -- that are only meaningful to the ops of that domain, without requiring any change to the ONNX spec itself. This is useful, for example, to represent a stateful <em>handle</em> (e.g., a file handle, a database connection, or a random-number generator) that is created by one custom op and consumed by others. More generally, the Opaque type also gives the ONNX standard itself a way to introduce new built-in types in the future without needing to change the <code>TypeProto</code> schema.</p>
+<p><code>CreateRNG(seed) -&amp;gt; rng</code> creates a new RNG (of Opaque type <code>test.rng.RNG</code>) from an integer seed.</p>
+<p><code>RandomTensor(rng) -&amp;gt; Y, rng_out</code> uses the given RNG to generate a tensor <code>Y</code> of a requested shape (with values drawn, say, from a standard normal distribution), and also returns an updated RNG <code>rng_out</code>.</p>
+<p>Note that since ONNX ops are (side-effect free) functions, <code>RandomTensor</code> cannot simply mutate its input RNG in place to reflect the fact that generating a random value conceptually advances the RNG's internal state. Instead, that state update is made explicit: the op returns a new/updated RNG as an additional output, alongside the generated tensor. A caller that wants to draw a sequence of random tensors would thread the RNG through a sequence of calls to <code>RandomTensor</code>, using the <code>rng_out</code> from one call as the <code>rng</code> input to the next.</p>
+<p>This example is deliberately simple: it does not implement an actual RNG algorithm, nor does it pin down all the details (such as the precise semantics of the state update) that a real-world stateful-RNG design would need to address. Its purpose is just to illustrate how an Opaque type can be declared, produced, consumed, and type/shape-inferred.</p>
+<p>An Opaque type can be written explicitly in ONNX's text format (see Syntax.md) using the syntax <code>opaque(domain, name)</code> (or <code>opaque(name)</code> when no domain is needed, or plain <code>opaque()</code> when neither is specified). A model using the <code>CreateRNG</code> and <code>RandomTensor</code> ops above, expressed using ONNX's text format, looks like this:</p>
+<pre><code>&lt;
+    ir_version: 10,
+    opset_import: ["": 21, "test.rng": 1]
+&gt;
+agraph (int64 seed) =&gt; (float[2,3] Y, opaque(test.rng, RNG) rng2)
+{
+    rng = test.rng.CreateRNG (seed)
+    Y, rng2 = test.rng.RandomTensor &lt;shape = [2, 3]&gt; (rng)
+}
+</code></pre>
+<p>Here, <code>rng2</code> (the second graph output, produced by <code>RandomTensor</code>) is explicitly declared with the Opaque type <code>test.rng.RNG</code> using the <code>opaque(test.rng, RNG)</code> syntax. The intermediate value <code>rng</code> (produced by <code>CreateRNG</code>) is left untyped in the source text above; running shape inference on the parsed model determines (and fills in) its type, based on the type/shape-inference function registered for the <code>CreateRNG</code> op schema -- intermediate and output values may always be left untyped in this way and have their types filled in by shape inference. See <code>tests/python/opaque_type_test.py</code> for a complete, runnable version of this example (including the schema and type/shape-inference-function definitions for <code>CreateRNG</code> and <code>RandomTensor</code>), which also checks that the resulting model passes both <code>onnx.checker.check_model</code> and <code>onnx.shape_inference.infer_shapes</code>.</p>
+<h3 id="ref-44-optional-type">Optional Type</h3>
+<p>An optional type represents a reference to either an element (could be Tensor, Sequence, Map, or Sparse Tensor) or a null value. The optional type appears in model inputs, outputs, as well as intermediate values.</p>
+<h3 id="ref-45-use-cases">Use-cases</h3>
+<p>Optional type enables users to represent more dynamic typing scenarios in ONNX. Similar to Optional[X] type hint in Python typing which is equivalent to Union[None, X], Optional types in ONNX may reference a single element, or null.</p>
+<h3 id="ref-46-examples-in-pytorch">Examples in PyTorch</h3>
+<p>Optional type only appears in TorchScript graphs generated by jit script compiler. Scripting a model captures dynamic types where an optional value can be assigned either None or a value.</p>
+<p>Graph( %src_tokens.1 : Float(3, 2, 4,), %return_all_hiddens.1 : Bool(1) ): %3 : None = prim::Constant() %encoder_states : Tensor? = prim::If(%return_all_hiddens.1) block0(): -&gt; (%src_tokens.1) block1(): -&gt; (%3) return (%src_tokens.1, %encoder_states)</p>
+<p>Graph( %src_tokens.1 : Float(3, 2, 4), %return_all_hiddens.1 : Bool(1) ): %2 : Float(3, 2, 4) = onnx::Optionaltype=tensor(float) %3 : Float(3, 2, 4) = onnx::If(%return_all_hiddens.1) block0(): -&gt; (%src_tokens.1) block1(): -&gt; (%2) return (%3)</p>
+<h2 id="ref-47-docs-docs">Docs · Docs</h2>
+<p><a href="https://github.com/onnx/onnx/blob/main/docs/Overview.md">Source · onnx/onnx</a></p>
+<h3 id="ref-48-overview">Overview</h3>
+<p>Deep learning with neural networks is accomplished through computation over dataflow graphs. Some frameworks (such as CNTK, Caffe2, Theano, and TensorFlow) make use of static graphs, while others (such as PyTorch and Chainer) use dynamic graphs. However, they all provide interfaces that make it simple for developers to construct computation graphs and runtimes that process the graphs in an optimized way. The graph serves as an Intermediate Representation (IR) that captures the specific intent of the developer's source code, and is conducive for optimization and translation to run on specific devices (CPU, GPU, FPGA, etc.).</p>
+<p>Today, each framework has its own proprietary representation of the graph, though they all provide similar capabilities – meaning each framework is a siloed stack of API, graph, and runtime. Furthermore, frameworks are typically optimized for some characteristic, such as fast training, supporting complicated network architectures, inference on mobile devices, etc. It's up to the developer to select a framework that is optimized for one of these characteristics. Additionally, these optimizations may be better suited for particular stages of development. This leads to significant delays between research and production due to the necessity of conversion.</p>
+<p>With the goal of democratizing AI, we envision empowering developers to select the framework that works best for their project, at any stage of development or deployment. The Open Neural Network Exchange (ONNX) format is a common IR to help establish this powerful ecosystem.</p>
+<p>By providing a common representation of the computation graph, ONNX helps developers choose the right framework for their task, allows authors to focus on innovative enhancements, and enables hardware vendors to streamline optimizations for their platforms.</p>
+<p>ONNX is designed to be an open format. We welcome contributions from the community and encourage everyone to adopt ONNX in their ecosystem.</p>
+<p>The base definition of ONNX includes the necessary support for machine learning algorithms based on neural network technologies. ONNX-ML includes additional types and standard operators commonly used in classical machine learning algorithms. The two variants were created in order to explicitly recognize the desire for some frameworks to go beyond neural network algorithms in a standardized fashion, while allowing other frameworks to support only neural networks.</p>
+<h2 id="ref-49-pythonapioverview">Pythonapioverview</h2>
+<p><a href="https://github.com/onnx/onnx/blob/main/docs/PythonAPIOverview.md">Source · onnx/onnx</a></p>
+<h3 id="ref-50-python-api-overview">Python API Overview</h3>
+<p>The full API is described at API Reference.</p>
+<h3 id="ref-51-loading-an-onnx-model-with-external-data">Loading an ONNX Model with External Data</h3>
+<p>If the external data is under the same directory of the model, simply use <code>onnx.load()</code></p>
+<h3 id="ref-52-checking-an-onnx-model">Checking an ONNX Model</h3>
+<p>Current checker supports checking models with external data, but for those models larger than 2GB, please use the model path for onnx.checker and the external data needs to be under the same directory.</p>
+<h3 id="ref-53-running-shape-inference-on-an-onnx-model">Running Shape Inference on an ONNX Model</h3>
+<p>Current shape_inference supports models with external data, but for those models larger than 2GB, please use the model path for onnx.shape_inference.infer_shapes_path and the external data needs to be under the same directory. You can specify the output path for saving the inferred model; otherwise, the default output path is same as the original model path.</p>
+<pre><code class="language-python">import onnx
+
+# output the inferred model to the original model path
+onnx.shape_inference.infer_shapes_path("path/to/the/model.onnx")
+
+# output the inferred model to the specified model path
+onnx.shape_inference.infer_shapes_path("path/to/the/model.onnx", "output/inferred/model.onnx")
+
+# inferred_model = onnx.shape_inference.infer_shapes(loaded_onnx_model) will fail if given &gt;2GB model
+</code></pre>
+<h3 id="ref-54-extracting-sub-model-with-inputs-outputs-tensor-names">Extracting Sub-model with Inputs Outputs Tensor Names</h3>
+<p>Function <code>extract_model()</code> extracts sub-model from an ONNX model. The sub-model is defined by the names of the input and output tensors <em>exactly</em>.</p>
+<pre><code class="language-python">import onnx
+
+input_path = "path/to/the/original/model.onnx"
+output_path = "path/to/save/the/extracted/model.onnx"
+input_names = ["input_0", "input_1", "input_2"]
+output_names = ["output_0", "output_1"]
+
+onnx.utils.extract_model(input_path, output_path, input_names, output_names)
+</code></pre>
+<p>For control-flow operators, e.g. If and Loop, the <em>boundary of sub-model</em>, which is defined by the input and output tensors, should not <em>cut through</em> the subgraph that is connected to the <em>main graph</em> as attributes of these operators.</p>
+<h3 id="ref-55-onnx-compose">ONNX Compose</h3>
+<p><code>onnx.compose</code> module provides tools to create combined models.</p>
+<p><code>onnx.compose.merge_models</code> can be used to merge two models, by connecting some of the outputs from the first model with inputs from the second model. By default, inputs/outputs not present in the <code>io_map</code> argument will remain as inputs/outputs of the combined model.</p>
+<p>In this example we merge two models by connecting each output of the first model to an input in the second. The resulting model will have the same inputs as the first model and the same outputs as the second:</p>
+<pre><code class="language-python">import onnx
+
+model1 = onnx.load("path/to/model1.onnx")
+# agraph (float[N] A, float[N] B) =&gt; (float[N] C, float[N] D)
+#   {
+#      C = Add(A, B)
+#      D = Sub(A, B)
+#   }
+
+model2 = onnx.load("path/to/model2.onnx")
+#   agraph (float[N] X, float[N] Y) =&gt; (float[N] Z)
+#   {
+#      Z = Mul(X, Y)
+#   }
+
+combined_model = onnx.compose.merge_models(
+    model1, model2,
+    io_map=[("C", "X"), ("D", "Y")]
+)
+</code></pre>
+<p>Additionally, a user can specify a list of <code>inputs</code>/<code>outputs</code> to be included in the combined model, effectively dropping the part of the graph that does't contribute to the combined model outputs. In the following example, we are connecting only one of the two outputs in the first model to both inputs in the second. By specifying the outputs of the combined model explicitly, we are dropping the output not consumed from the first model, and the relevant part of the graph:</p>
+<p><code>onnx.compose.add_prefix</code> allows you to add a prefix to names in the model, to avoid a name collision when merging them. By default, it renames all names in the graph: inputs, outputs, edges, nodes, initializers, sparse initializers and value infos.</p>
+<pre><code class="language-python">import onnx
+
+model = onnx.load("path/to/the/model.onnx")
+# model - outputs: ["out0", "out1"], inputs: ["in0", "in1"]
+
+new_model = onnx.compose.add_prefix(model, prefix="m1/")
+# new_model - outputs: ["m1/out0", "m1/out1"], inputs: ["m1/in0", "m1/in1"]
+
+# Can also be run in-place
+onnx.compose.add_prefix(model, prefix="m1/", inplace=True)
+</code></pre>
+<p><code>onnx.compose.expand_out_dim</code> can be used to connect models that expect a different number of dimensions by inserting dimensions with extent one. This can be useful, when combining a model producing samples with a model that works with batches of samples.</p>
+<pre><code class="language-python">import onnx
+
+# outputs: "out0", shape=[200, 200, 3]
+model1 = onnx.load("path/to/the/model1.onnx")
+
+# inputs: "in0", shape=[N, 200, 200, 3]
+model2 = onnx.load("path/to/the/model2.onnx")
+
+# outputs: "out0", shape=[1, 200, 200, 3]
+new_model1 = onnx.compose.expand_out_dim(model1, dim_idx=0)
+
+# Models can now be merged
+combined_model = onnx.compose.merge_models(
+    new_model1, model2, io_map=[("out0", "in0")]
+)
+
+# Can also be run in-place
+onnx.compose.expand_out_dim(model1, dim_idx=0, inplace=True)
+</code></pre>
+<p>Function <code>update_inputs_outputs_dims</code> updates the dimension of the inputs and outputs of the model, to the provided values in the parameter. You could provide both static and dynamic dimension size, by using dim_param.</p>
+<p>The function runs model checker after the input/output sizes are updated.</p>
+<pre><code class="language-python">import onnx
+from onnx.tools import update_model_dims
+
+model = onnx.load("path/to/the/model.onnx")
+# Here both "seq", "batch" and -1 are dynamic using dim_param.
+variable_length_model = update_model_dims.update_inputs_outputs_dims(model, {"input_name": ["seq", "batch", 3, -1]}, {"output_name": ["seq", "batch", 1, -1]})
+</code></pre>
+<h3 id="ref-56-onnx-inliner">ONNX Inliner</h3>
+<p>Functions <code>onnx.inliner.inline_local_functions</code> and <code>inline_selected_functions</code> can be used to inline model-local functions in an ONNX model. In particular, <code>inline_local_functions</code> can be used to produce a function-free model (suitable for backends that do not handle or support functions). On the other hand, <code>inline_selected_functions</code> can be used to inline selected functions. There is no support yet for inlining ONNX standard ops that are functions (also known as schema-defined functions).</p>
+<pre><code class="language-python">import onnx
+import onnx.inliner
+
+model = onnx.load("path/to/the/model.onnx")
+inlined = onnx.inliner.inline_local_functions(model)
+onnx.save(inlined, "path/to/the/inlinedmodel.onnx")
+</code></pre>
+<h2 id="ref-57-shapeinference">Shapeinference</h2>
+<p><a href="https://github.com/onnx/onnx/blob/main/docs/ShapeInference.md">Source · onnx/onnx</a></p>
+<h3 id="ref-58-onnx-shape-inference">ONNX Shape Inference</h3>
+<p>ONNX provides an optional implementation of shape inference on ONNX graphs. This implementation covers each of the core operators, as well as provides an interface for extensibility. Therefore, you may choose to invoke the existing shape inference functionality on your graphs, or to define shape inference implementations to go along with your custom operators (or both!). Shape inference functions are stored as a member of the OpSchema objects.</p>
+<p>In ONNX 1.10 release, symbol generation and propagation along with shape data propagation was added to ONNX graph level shape inference. Detailed proposal is here</p>
+<h3 id="ref-59-background">Background</h3>
+<p>Please see this section of IR.md for a review of static tensor shapes. In particular, a static tensor shape (represented by a <code>TensorShapeProto</code>) is distinct from a runtime tensor shape. This feature is commonly used when the exact runtime tensor shape is not known statically (that is, at compile time).</p>
+<p>A <code>Tensor</code> with an undefined <code>shape</code> field is used to represent a tensor of unknown rank.</p>
+<p>A <code>Tensor</code> with a defined <code>shape</code> represents a tensor of known rank.</p>
+<p>Each <code>Dimension</code> of a <code>TensorShapeProto</code> can have a known integer value (represented by the <code>dim_value</code> field) or it can have an unknown value represented by a symbolic identified (the <code>dim_param</code> field) or it may have neither field defined (in which case it represents an anonymous unknown value).</p>
+<h3 id="ref-60-invoking-shape-inference">Invoking Shape Inference</h3>
+<p>Shape inference can be invoked either via C++ or Python. The Python API is described, with example, here.</p>
+<p>The C++ API consists of a single function</p>
+<pre><code class="language-cpp">shape_inference::InferShapes(
+    ModelProto&amp; m,
+    const ISchemaRegistry* schema_registry);
+</code></pre>
+<p>The first argument is a <code>ModelProto</code> to perform shape inference on, which is annotated in-place with shape information. The second argument is optional.</p>
+<h3 id="ref-61-limitations">Limitations</h3>
+<p>Shape inference is not guaranteed to be complete. In particular, some dynamic behaviors block the flow of shape inference, for example a Reshape to a dynamically-provide shape. Also, all operators are not required to have a shape inference implementation.</p>
+<p>Shape inference works only with constants and simple variables. It does not support arithmetic expressions containing variables. For example, <code>Concat</code> on tensors of shapes <code>(5, 2)</code> and <code>(7, 2)</code> can be inferred to produce a result of shape <code>(12, 2)</code>, but <code>Concat</code> on tensors of shapes <code>(5, 2)</code> and <code>(N, 2)</code> will simply produce <code>(M, 2)</code>, rather than containing a representation of <code>N+5</code>. Note that differing unknown symbolic values will be propagated, so the <code>M</code> here represents an unknown quantity that is the same as other occurrences of <code>M</code>.</p>
+<p>These limitations are a property of the current implementation, not fundamental constraints - if you are in need of something more advanced, do let us know!</p>
+<h3 id="ref-62-type-inference-vs-shape-inference">Type Inference vs. Shape Inference</h3>
+<p>Type inference (determining the element type of outputs) is typically handled automatically by the schema's type constraints. When a type constraint variable (e.g., <code>"T"</code>) is shared between an input and an output in the schema definition, the framework propagates the element type from the input to the output without any explicit inference code.</p>
+<p>However, many existing ops still explicitly call <code>propagateElemTypeFromInputToOutput</code> as a best practice for robustness. This is harmless when type constraints already cover the case, and ensures correct behavior regardless of how shape inference is invoked.</p>
+<p>The output type is determined by an attribute rather than an input type (e.g., <code>Cast</code>, where the <code>to</code> attribute specifies the output element type)</p>
+<p>The output type differs from all input types in a way that cannot be expressed via shared type constraint variables</p>
+<h3 id="ref-63-homogeneous-vs-heterogeneous-variadic-inputs-outputs">Homogeneous vs. Heterogeneous variadic inputs/outputs</h3>
+<p>Homogeneous (the default): All repeated arguments must have the same type. The type constraint variable constrains them to be identical, and the framework enforces and propagates this automatically.</p>
+<p>Heterogeneous: Each repeated argument may have a distinct type. The type constraint variable only describes the set of <em>allowed</em> types — it does not constrain different arguments to have the same type. This is used by operators like <code>Loop</code> and <code>Scan</code>, whose carried state variables can have mixed types.</p>
+<p>When using heterogeneous variadic arguments, the operator's <code>TypeAndShapeInferenceFunction</code> must explicitly propagate types for each individual argument, since the framework cannot do it automatically.</p>
+<p>Shape inference, on the other hand, almost always requires explicit logic, since output shapes typically depend on input shapes, attributes, or both.</p>
+<h3 id="ref-64-implementing-shape-inference-for-operators">Implementing Shape Inference For Operators</h3>
+<p>You can add a shape inference function to your operator's Schema with</p>
+<pre><code class="language-cpp">OpSchema&amp; Opschema::TypeAndShapeInferenceFunction(InferenceFunction inferenceFunction);
+</code></pre>
+<p><code>InferenceFunction</code> is defined in shape_inference.h, along with the core interface struct <code>InferenceContext</code> and an assortment of helper methods. <code>InferenceContext</code> is the core struct which is provided to your inference function. It allows accessing information about the operator's inputs, and also allows writing out inferred information.</p>
+<p>To see numerous examples, search for occurrences of <code>TypeAndShapeInferenceFunction</code> in the codebase. One that is relatively involved is the implementation for <code>Concat</code>, in onnx/defs/tensor/defs.cc.</p>
+<p>Before accessing the <code>shape</code> of any input, the code must check that the shape is available. If unavailable, it should be treated as a dynamic tensor whose rank is unknown and handled appropriately. Usually, the shape-inference logic is guarded by a call to <code>hasInputShape</code> or <code>hasNInputShapes</code>.</p>
+<p>Before accessing the <code>dim_value</code> or <code>dim_param</code> of any dimension, the code must check if these fields have a value. In particular, the code must handle the possibility that the dimension may not have a statically known value.</p>
+<p>There are several utility functions in shape_inference.h to handle various common situations.</p>
+<p>Use <code>checkInputRank</code> for inputs that must have a fixed rank. (See the inference for <code>RoiAlign</code> as an example.)</p>
+<p><code>unifyInputDim</code> and <code>unifyDim</code> and <code>updateOutputShape</code> can be used when multiple input dims are expected to be the same, and when input dimensions are propagated to specific output dimensions. (See the inference for <code>RoiAlign</code> for an example.)</p>
+<p><code>unifyInputShape</code> and <code>unifyInputShapePrefix</code> are higher-level utilities built on <code>unifyInputDim</code>. They unify all dimensions (or a prefix of dimensions) of an input in one call, enabling a more declarative style. <code>unifyInputDim</code> remains useful for more complex scenarios where individual dimensions are accessed selectively.</p>
+<p>Overloaded operators <code>*</code> and <code>/</code> can be used on symbolic dimensions when output dimensions are computed from input dimensions using arithmetic. (See the inference for <code>SpaceToDepth</code> for an example.)</p>
+<p>These utilities handle missing shapes and dimensions safely.</p>
+<p><em>Example</em>: Consider a simple matrix-multiplication op that expects inputs of shape <code>[M,K]</code> and <code>[K,N]</code> and returns an output of shape <code>[M,N]</code>. This can be coded up as below:</p>
+<p>The same example can be written more concisely using <code>unifyInputShape</code>, which checks rank and unifies all dimensions in one call:</p>
+<pre><code class="language-cpp">   Dim M, K, N;
+   unifyInputShape(ctx, 0, {M, K});
+   unifyInputShape(ctx, 1, {K, N});
+   updateOutputShape(ctx, 0, {M, N});
+</code></pre>
+<h2 id="ref-65-syntax">Syntax</h2>
+<p><a href="https://github.com/onnx/onnx/blob/main/docs/Syntax.md">Source · onnx/onnx</a></p>
+<h3 id="ref-66-overview">Overview</h3>
+<p>This document describes a textual syntax for ONNX models, which is currently an experimental feature. The syntax enables a compact and readable representation of ONNX models. It is motivated by a couple of use-cases. One is to enable compact description of test-cases and its use in CI (both in the ONNX repo as well as in other dependent repos such as ONNX-MLIR). The second is to help simplify the definition of ONNX functions. Several of the existing function-definitions are verbose, and the use of this syntax will lead to more compact, readable, and easier-to-maintain function definitions. Efficient representation and efficient parsing of very large tensor-constants is <em>not</em> a goal. Alternative methods should be used for that.</p>
+<h3 id="ref-67-the-api">The API</h3>
+<p>The key parser methods are the <code>OnnxParser::Parse</code> methods, used as below.</p>
+<pre><code class="language-cpp">  const char* code = R"ONNX(
+&lt;
+  ir_version: 7,
+  opset_import: [ "" : 10 ]
+&gt;
+agraph (float[N, 128] X, float[128, 10] W, float[10] B) =&gt; (float[N, 10] C)
+{
+    T = MatMul(X, W)
+    S = Add(T, B)
+    C = Softmax(S)
+}
+)ONNX";
+
+  ModelProto model;
+  OnnxParser::Parse(model, code);
+
+  checker::check_model(model);
+</code></pre>
+<h3 id="ref-68-the-syntax">The Syntax</h3>
+<p>An <code>opaque</code> type is written as <code>opaque()</code>, <code>opaque(name)</code>, or <code>opaque(domain, name)</code>, identifying a <code>TypeProto.Opaque</code> value by its <code>(domain, name)</code> pair (see ONNXTypes.md). The single-argument form <code>opaque(name)</code> (where <code>name</code> may itself be a dotted <code>qualified-id</code>, e.g. <code>opaque(test.rng.RNG)</code>) is parsed as <code>name</code> only, with <code>domain</code> left empty -- matching the existing convention used for type-constraint strings in operator schemas. The grammar itself allows <code>opaque()</code> with neither <code>domain</code> nor <code>name</code>, but <code>onnx.checker</code> requires a non-empty <code>name</code> for any Opaque type that is checked; an empty/unspecified <code>domain</code> is treated as equivalent to the standard <code>"ai.onnx"</code> domain, matching the convention used for operator domains.</p>
+<h2 id="ref-69-versionconverter">Versionconverter</h2>
+<p><a href="https://github.com/onnx/onnx/blob/main/docs/VersionConverter.md">Source · onnx/onnx</a></p>
+<h3 id="ref-70-onnx-version-converter">ONNX Version Converter</h3>
+<p>ONNX provides a library for converting ONNX models between different opset versions. The primary motivation is to improve backwards compatibility of ONNX models without having to strengthen the spec for ONNX backends. This allows backend developers to offer support for a particular opset version and for users to write or export models to a particular opset version but run in an environment with a different opset version. Implementation wise, the library leverages the in-memory representation that is much more convenient to manipulate than the raw protobuf structs, and converters to and from the protobuf format which were developed for the ONNX Optimizer.</p>
+<p>You may be interested in invoking the provided op-specific adapters, or in implementing new ones (or both). Default adapters only work in the default domain, but can be generalized to work cross-domain or utilizing new conversion methods, dependent on the nature of relevant breaking changes.</p>
+<h3 id="ref-71-invoking-the-version-converter">Invoking The Version Converter</h3>
+<p>The version converter may be invoked either via C++ or Python.</p>
+<p>The Python API is described, with example, here.</p>
+<pre><code class="language-cpp">ModelProto ConvertVersion(const ModelProto&amp; mp_in, int target_version);
+</code></pre>
+<p>which accepts an input <code>ModelProto</code> and the target opset version, and which returns a new <code>ModelProto</code> which is the result of applying all relevant adapters between the model's initial opset version and <code>target_version</code>. The initial version is read from the first <code>opset_import</code> entry of <code>mp_in</code> whose domain is <code>""</code> or <code>"ai.onnx"</code>. For a list of available passes, see convert.h.</p>
+<h3 id="ref-72-implementing-adapters">Implementing Adapters</h3>
+<p>You can implement a new adapter by subclassing <code>Adapter</code>, and registering your new adapter with <code>VersionConverter::registerAdapter()</code>. Adapters operate on an in-memory graph representation defined in ir.h. There are a number of examples in the adapters directory. Please ensure that all adapters convert from opset version i to i + 1 or i - 1, i.e. from Version 6 to Version 5 or vice versa, even if the 2 versions being converted between are Version 1 and Version 6.</p>
+<p>If your adapter applies in the default domain, please consider adding it to the core ONNX repository</p>
+<h2 id="ref-73-versioning">Versioning</h2>
+<p><a href="https://github.com/onnx/onnx/blob/main/docs/Versioning.md">Source · onnx/onnx</a></p>
+<h3 id="ref-74-onnx-versioning">ONNX Versioning</h3>
+<p>This document describes the rules for versioning ONNX. MUST, SHOULD et al are used consistent with RFC2119.</p>
+<h3 id="ref-75-versioning-principles">Versioning Principles</h3>
+<p>The intermediate representation (IR) specification, which is the abstract model for graphs and operators and the concrete format that represents them. These are always versioned atomically and are referred to as the <em>IR version</em>.</p>
+<p>Operator specifications that may be referenced by a given ONNX graph. We refer to this as the <em>operator version</em>.</p>
+<p>A defined/trained model that defines a specific graph in terms of specific operators. We refer to this as the <em>model version</em>.</p>
+<p>The versioning of all three of these entity types is distinct and largely independent. The IR specification evolves at a different (generally slower) rate than the operator specifications. Model versions are entirely independent of the other two versions.</p>
+<p>Specific policies for version management are mandated only for IR version and operator version. For model versioning, they are merely recommendations. For model versioning, ONNX users and systems MAY follow whichever local customs make sense; however, to facilitate easily managing shared collections of ONNX models, they SHOULD adhere to the policies described under model versioning.</p>
+<p>New IR and operator versions are released as part of ONNX <em>releases</em>, which have their own versioning scheme. The release versioning scheme is not described as part of the standard itself. It is discussed in the ONNX release management document.</p>
+<p>The ONNX versioning system allows for simple monotonically increasing numbers or semantic versioning (SemVer). For IR and operator sets, versioning is based on simple numbers. For models, ONNX does not require any scheme, but recommends a set of shared conventions.</p>
+<p>Which versioning scheme is in use by a model is made clear by inspecting the most significant four bytes, which MUST be non-zero when using semantic versioning and MUST be zero when using simple numbers. In other words, when using SemVer, at least one of the MAJOR or MINOR numbers must be non-zero.</p>
+<h3 id="ref-76-semver-files-and-consumers">SemVer, Files and Consumers</h3>
+<p>For model and release versioning, ONNX builds on the principles and syntax defined by SemVer 2.0.0. Throughout this document, we use the terms <em>breaking change</em>, <em>non-breaking change</em>, and <em>patch</em> consistent with SemVer 2.0.0.</p>
+<p>Because ONNX models are serialized files (not APIs), it's worth making clear the relationship between a serialized model and a piece of software that consumes that model. As a rough approximation, the serialized model plays the role of an API's <em>callee</em>, while the consumer of the serialized model plays the role of the API's <em>caller</em>.</p>
+<p>The ONNX versioning principles are based on the robustness principle: "be conservative in what you do, be liberal in what you accept from others".</p>
+<p>A producer of a given ONNX model (and the ONNX specification itself) MUST strictly adhere to the rules for breaking vs. non-breaking changes defined in this specification.</p>
+<p>A consumer of a given ONNX model SHOULD consume an updated ONNX file, provided there are no breaking changes in the new ONNX file's IR version, referenced operator versions, or model version (meaning the MAJOR version numbers have not changed between the two ONNX files).</p>
+<p>A consumer of a given ONNX model MAY consume an updated ONNX file, provided there are one or more breaking changes in the new ONNX file's IR version, referenced operator versions, or model version.</p>
+<h3 id="ref-77-serializing-semver-version-numbers-in-protobuf">Serializing SemVer version numbers in protobuf</h3>
+<p>For efficiency, ONNX serializes the MAJOR, MINOR, and PATCH values as a bit-packed 64-bit integer; the two most significant bytes are the MAJOR component, the next two most significant bytes are the MINOR component, and the least significant four bytes are the PATCH component.</p>
+<p>For example, <em>1.2.345</em> is represented as <em>0x0001000200000159</em>.</p>
+<p>Pre-release and build metadata are not stored in the model.</p>
+<h3 id="ref-78-ir-versioning">IR versioning</h3>
+<p>The IR format is versioned using simple numbers, which MUST be monotonically increasing. Breaking changes to the format or semantics of the ONNX specification require an increment of the version. Non-breaking changes to the IR format do not require changing the version number.</p>
+<p>breaking changes include those that do not alter the serialized binary format, but still break software using libraries that write or read it. For example, changing the spelling of a message property will cause code accessing the property break.</p>
+<p>The IR format adheres to the versioning guidelines defined in the Updating a Message Type section of the proto3 specification.</p>
+<p>For example, the <code>ModelProto.ir_version</code> property MUST be present in every model. The ONNX checker (<code>onnx/checker.py</code>) will enforce these rules.</p>
+<p>Because the protocol buffer message definitions (.proto /.proto3 files) are expected to be consumed by multiple independent developers, changes to those definitions SHOULD NOT break code that depends on generated language bindings (e.g., changing the type of an existing field).</p>
+<h3 id="ref-79-operator-versioning">Operator versioning</h3>
+<p>The IR can evolve independently from the set of operators. Operators represent both the signature and semantics of a given operation. Operators are abstract interfaces in that they do not imply a specific implementation; rather, they are simply the contract between a model author and the implementations that model may execute on.</p>
+<p>Adding/removing/renaming an attribute. This even includes the case of adding a new optional attribute, where omitting the attribute would imply a default value yielding semantics identical to the previous operator version.</p>
+<p>Adding/removing/reordering inputs or outputs.</p>
+<p>Adding/removing types supported by inputs and outputs, and changing types used by attributes.</p>
+<p>Supporting new behavior even when the existing parameter signature is otherwise identical (e.g. implicitly supporting tensor broadcasting in the Mean operator).</p>
+<p>Clarifications of specification ambiguities to match prevailing implementation practice.</p>
+<p>Changes to the semantics of an operator or function MUST be introduced in a new operator, which MUST be introduced in a new operator set.</p>
+<p>In practice, this means that BC-breaking changes in the ONNX &gt; repository require contributors to follow these steps: &gt; &gt; 1. Increment the maximum version in <code>DomainToVersionRange</code>. &gt; 2. Copy the old operator schema to an <code>old.cc</code> file. &gt; 3. Update the <code>SinceVersion</code> signifier to the new max version from &gt; step (1). &gt; 4. Register the new operator in the corresponding <code>operator_sets</code> &gt; header file. &gt; 5. Add a version adapter to <code>convert.h</code> so that the version &gt; converter can upgrade the old version of the operator to the new &gt; one. This can be a <code>CompatibleAdapter</code> in case operators following &gt; the old schema are still valid under the new one (which is usually &gt; true). &gt; 6. A version adapter to downgrade the new operator to the older version &gt; can also be added to <code>convert.h</code> but it's not mandatory.</p>
+<p>How nodes bind to operator declarations is strictly defined, and are designed to increase model compatibility across ONNX implementations, in the spirit of the conservative clause of the robustness principle.</p>
+<p>How ONNX implementations bind an operator declaration to a specific implementation is outside the scope of this specification. Implementations of ONNX MAY elect to introduce more sophisticated operator declaration/implementation binding modes, in the spirit of the liberal clause of the robustness principle.</p>
+<h3 id="ref-80-operator-sets">Operator sets</h3>
+<p>ONNX uses operator sets to group together immutable operator specifications. An operator set represents a specific version of a domain, indicated by a pair (domain, version). This represents the set of all operators belonging to the specified domain with the specified version (referred to as the <code>opset_version</code>). When the inventory of a given operator set changes either by addition, removal, or a change in semantics of a contained operator, its version MUST increase.</p>
+<p>Models declare which operator sets they require as a list of <code>(domain, opset_version)</code> pairs in <code>ModelProto.opset_import</code>. The empty string ("") domain indicates the operators defined as part of the ONNX specification; other domains correspond to operator sets of other vendors (meaning they can be used to provide vendor-specific extensions to ONNX). The union of the operator sets specified by a given model MUST have a compatible operator declaration for each node in the model's graph.</p>
+<h3 id="ref-81-example">Example</h3>
+<p>This section is not normative and informational only.</p>
+<p>Values that are new or updated from a previous OpSet version are in bold.</p>
+<h3 id="ref-82-model-versioning">Model versioning</h3>
+<p>This section of the specification is not normative. It simply outlines a set of recommended practices.</p>
+<h3 id="ref-83-signature-changes">Signature Changes</h3>
+<p>Breaking changes to the semantics of an input or output (e.g., changing the required contents of an input tensor from a color image to a black and white image).</p>
+<p>Changing the declared type of an input or output to an incompatible type (e.g., <code>tensor(int)-&amp;gt;tensor(string)</code>).</p>
+<p>Adding a new input for which there is no meaningful or specified default value. Recall that default values for inputs are specified in the initializer list.</p>
+<p>Removing an existing output for which there is no meaningful or specified default value.</p>
+<p>Changing the declared type of an input or output to a compatible/widening type (e.g., <code>tensor(int32)-&amp;gt;tensor(int64)</code>, <code>tensor(float16)-&amp;gt;tensor(float32)</code>).</p>
+<p>Adding a new input for which there is a meaningful or specified default value.</p>
+<p>Adding new behavior that is only triggered in the presence of inputs that were not possible in prior versions of the graph (typically by the presence of a new input or allowing a previously invalid input value).</p>
+<h3 id="ref-84-accuracy-or-performance-changes">Accuracy or performance changes</h3>
+<p>Changes that impact accuracy or performance significantly but do not change the model's inputs or outputs SHOULD increment the PATCH version of <code>ModelProto.model_version</code>.</p>
+<h3 id="ref-85-released-versions">Released Versions</h3>
+<p>The version number is centrally defined in VERSION_NUMBER. Programmatically accessible version information is available from onnx/helper.py, <code>onnx/common/version.h</code> (auto-generated) and onnx/defs/schema.h.</p>
+<h2 id="ref-86-sources-and-reuse">Sources and reuse</h2>
+<p>The extended reference contains selected passages from the projects below. The excerpts have been reorganized, shortened and reformatted for CheatNotes. Their original authors retain copyright. Each adapted portion follows the license listed for its source. The starter examples and practice exercise are separate from those excerpts.</p>
+<ul>
+<li>onnx/onnx contributors — Apache 2.0</li>
+</ul>
+<p><a href="SOURCES.txt">Source list</a> · <a href="reference-sources.zip">License notices and source materials</a></p>
+
+<!-- POST BODY END -->
+</div>
+<nav class="more-guides" aria-label="Related guides"><strong>More in AI Development</strong><div><a href="../token-efficiency/">Token Efficiency ↗</a><a href="../ai-coding/">AI-Assisted Coding ↗</a><a href="../ai-agents/">AI Agents ↗</a><a href="../../#cat-10">View all 25</a></div></nav><div class="neighbors" role="navigation" aria-label="Adjacent cheat sheets"><a rel="prev" href="../ollama/"><small>← Previous</small><strong>Ollama</strong><span>AI Development</span></a><a rel="next" href="../openai/"><small>Next →</small><strong>OpenAI Responses API</strong><span>AI Development</span></a></div><a class="back" href="../../#library">← All cheat sheets</a></div>
+<aside id="outline"><b data-i="onThisPage">On this page</b><a href="#command-guide">ONNX Runtime commands</a><a href="#working-examples">Working examples</a><a href="#quick-reference">Quick reference</a><a href="#set-up-the-example">Set up the example</a><a href="#worked-example">Worked example</a><a href="#verify-the-result">Verify the result</a><a href="#practice-exercise">Practice exercise</a><a href="#troubleshooting">Troubleshooting</a><a href="#official-documentation">Official documentation</a><a href="#ref-1-practice-lab">Practice lab</a><a href="#ref-3-onnx-runtime-reference">ONNX Runtime reference</a><a href="#ref-4-broadcasting">Broadcasting</a><a href="#ref-7-externaldata">Externaldata</a><a href="#ref-13-ir">Ir</a><a href="#ref-36-metadataprops">Metadataprops</a><a href="#ref-41-onnxtypes">Onnxtypes</a><a href="#ref-47-docs-docs">Docs · Docs</a><a href="#ref-49-pythonapioverview">Pythonapioverview</a><a href="#ref-57-shapeinference">Shapeinference</a><a href="#ref-65-syntax">Syntax</a><a href="#ref-69-versionconverter">Versionconverter</a><a href="#ref-73-versioning">Versioning</a><a href="#ref-86-sources-and-reuse">Sources and reuse</a></aside></div>
+<div class="floats"><button class="settings" aria-label="Reading settings" title="Settings"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 7h5m4 0h11M2 17h11m4 0h5"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg></button><a href="#top" aria-label="Back to top">↑</a></div>
+<dialog id="prefs"><div class="cap"><strong data-i="settings">Settings</strong><button data-close aria-label="Close">✕</button></div><div id="options"></div></dialog>
+<dialog id="zoom"><button data-close aria-label="Close">✕</button><img alt="Expanded diagram"></dialog>
+</main>
+<footer><div class="wrap"><div class="columns"><div><a class="brand" href="../../"><img src="../../assets/mark.svg" width="36" height="36" alt="">CheatNotes</a><p>Open-source references for programming, databases, and security.</p><a href="mailto:awjunaid@proton.me">awjunaid@proton.me</a></div><div><h2>Explore</h2><a href="../../#library">Cheat sheets</a><a href="../../#bookmarks">Bookmarks</a><a href="../../about/">About us</a></div><div><h2>Community</h2><a href="../../contribution/">Contribute</a><a href="../../contact/">Contact</a><a href="https://github.com/cheatnotes/cheatnotes">GitHub ↗</a></div><div><h2>Policies</h2><a href="../../privacy-policy/">Privacy policy</a><a href="../../terms-and-conditions/">Terms and conditions</a><a href="https://github.com/cheatnotes/cheatnotes/blob/main/SECURITY.md">Security policy ↗</a></div></div><div class="bottom"><span>© <span id="year">2026</span> Cheat Notes For Dummies</span><div><button id="sharelink">Copy page link</button><a href="#top">Back to top ↑</a></div></div></div></footer><div role="status" id="toast"></div><script defer src="../../assets/common.js"></script>
+<script src="../../assets/vendor/purify.js"></script>
+<script src="../../assets/vendor/marked.js"></script>
+<script src="../../assets/markdown.js"></script>
+<script src="../../assets/reader.js"></script><script>if(location.protocol==='file:')for(const a of document.links){const h=a.getAttribute('href');if(h && /^\.\.?\/[^#]*\/(?:#.*)?$|^\.\.?\/?(?:#.*)?$/.test(h))a.href=h.replace(/\/(?=#|$)/,'/index.html')}</script><script src="../../assets/header.js"></script><script src="../../assets/commands.js"></script><a class="support-fallback" href="https://www.buymeacoffee.com/awjunaid" target="_blank" rel="noopener noreferrer">Buy me a coffee ↗</a>
+<script defer data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="awjunaid" data-description="Support me on Buy me a coffee!" data-message="Support my work and help me create more free cybersecurity, programming, and technical resources." data-color="#FF5F5F" data-position="Right" data-x_margin="18" data-y_margin="18"></script></body></html>

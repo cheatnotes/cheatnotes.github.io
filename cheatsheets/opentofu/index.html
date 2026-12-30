@@ -1,0 +1,898 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="tR05lOekMlvyW2aQhkb6RSHb5uMJy-KS9ENMnnBA7nk" />
+<meta name="msvalidate.01" content="C478675322B3A175B29EBD6032D910E5" />
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TB678975"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenTofu Cheat Sheet | CheatNotes</title>
+<meta name="description" content="OpenTofu cheat sheet. Model service ports, produce JSON outputs and compare environments using local state.">
+<link rel="canonical" href="https://cheatnotes.github.io/cheatsheets/opentofu/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="theme-color" content="#f2fcf6">
+<meta name="application-name" content="CheatNotes">
+<meta name="author" content="CheatNotes">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="CheatNotes">
+<meta property="og:url" content="https://cheatnotes.github.io/cheatsheets/opentofu/">
+<meta property="og:title" content="OpenTofu Cheat Sheet | CheatNotes">
+<meta property="og:description" content="OpenTofu cheat sheet. Model service ports, produce JSON outputs and compare environments using local state.">
+<meta property="og:image" content="https://cheatnotes.github.io/social-images/opentofu.png">
+<meta property="og:image:secure_url" content="https://cheatnotes.github.io/social-images/opentofu.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OpenTofu Cheat Sheet by CheatNotes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="OpenTofu Cheat Sheet | CheatNotes">
+<meta name="twitter:description" content="OpenTofu cheat sheet. Model service ports, produce JSON outputs and compare environments using local state.">
+<meta name="twitter:image" content="https://cheatnotes.github.io/social-images/opentofu-twitter.png">
+<meta name="twitter:image:alt" content="OpenTofu Cheat Sheet by CheatNotes">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "OpenTofu Cheat Sheet", "description": "OpenTofu cheat sheet. Model service ports, produce JSON outputs and compare environments using local state.", "url": "https://cheatnotes.github.io/cheatsheets/opentofu/", "mainEntityOfPage": "https://cheatnotes.github.io/cheatsheets/opentofu/", "author": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/"}, "image": "https://cheatnotes.github.io/social-images/opentofu.png", "inLanguage": "en", "keywords": ["OpenTofu Cheat Sheet", "DevOps Tools", "OpenTofu examples", "OpenTofu reference"], "articleSection": "DevOps Tools", "publisher": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/", "logo": "https://cheatnotes.github.io/assets/apple-touch-icon.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CheatNotes", "item": "https://cheatnotes.github.io/"}, {"@type": "ListItem", "position": 2, "name": "DevOps Tools", "item": "https://cheatnotes.github.io/#cat-8"}, {"@type": "ListItem", "position": 3, "name": "OpenTofu Cheat Sheet", "item": "https://cheatnotes.github.io/cheatsheets/opentofu/"}]}]}</script>
+<link rel="stylesheet" href="../../assets/site.css"><meta name="keywords" content="OpenTofu Cheat Sheet, DevOps Tools, OpenTofu examples, OpenTofu reference"><link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/markdown.css">
+<link rel="stylesheet" href="../../assets/header.css">
+<link rel="stylesheet" href="../../assets/commands.css"></head>
+<body id="top">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TB678975" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<header class="mast"><div class="wrap">
+<a class="brand" href="../../" aria-label="CheatNotes home"><img src="../../assets/mark.svg" width="36" height="36" alt=""><span>Cheat<b>Notes</b></span></a>
+<nav aria-label="Main" id="main-nav"><a id="browse" aria-current="true" href="../../#library"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m16 6 4 14" />
+  <path d="M12 6v14" />
+  <path d="M8 8v12" />
+  <path d="M4 4v16" />
+</svg>Cheat sheets</a><a id="saved" href="../../#bookmarks"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+</svg>Bookmarks<span id="count"></span></a><a  href="../../contribution/">Contribute</a><a id="about" href="../../about/">About</a><a class="reach" href="../../contact/">Contact</a></nav>
+<div class="head-tools"><a class="head-find" aria-label="Search cheat sheets" title="Search cheat sheets" href="../../#find-"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" />
+</svg></a>
+<a class="github" href="https://github.com/cheatnotes/cheatnotes.github.io" target="_blank" rel="noopener" aria-label="GitHub repository"><img src="../../assets/github.svg" width="19" height="19" alt=""><span>GitHub</span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg></a>
+<button class="menu-btn" aria-controls="main-nav" aria-expanded="false" aria-label="Open navigation"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <line x1="4" x2="20" y1="12" y2="12" />
+  <line x1="4" x2="20" y1="6" y2="6" />
+  <line x1="4" x2="20" y1="18" y2="18" />
+</svg></button></div>
+</div></header>
+<main id="reader" data-slug="opentofu">
+<div id="progressline"></div>
+<div class="strip"><div class="crumbs"><a href="../../">Home</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><a href="../../#cat-8">DevOps Tools</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><strong>OpenTofu</strong></div>
+<div class="controls"><button id="sides" data-i="docsBtn">Docs</button><button id="tocToggle" data-i="onThisPage">On this page</button><button id="theme">Light</button><button class="settings" data-i="settings">Settings</button></div></div>
+<div class="columns3">
+<aside id="libraryside" aria-label="Cheat sheet navigation"><div class="libhead"><div class="tabbar"><button id="libtab" aria-pressed="true">Library · 182</button><button id="topictab" aria-pressed="false">Topics</button></div><label class="libsearch"><i class="glyph search-icon"></i><input type="search" id="filtertopic" autocomplete="off" aria-label="Search cheat sheets" placeholder="Search sheets…"></label></div><div id="directory"><details data-category="Programming"><summary>Programming<span>27</span></summary><a href="../assembly-language/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../c/"><img src="../../assets/c.svg" width="17" height="17" alt="">C</a><a href="../csharp/"><img src="../../assets/csharp.svg" width="17" height="17" alt="">C#</a><a href="../cpp/"><img src="../../assets/cplusplus.svg" width="17" height="17" alt="">C++</a><a href="../dart/"><img src="../../assets/dart.svg" width="17" height="17" alt="">Dart</a><a href="../erlang/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Erlang</a><a href="../fortran/"><img src="../../assets/icons/sigma.svg" width="17" height="17" alt="">Fortran</a><a href="../go/"><img src="../../assets/go.svg" width="17" height="17" alt="">Go</a><a href="../java/"><img src="../../assets/java.svg" width="17" height="17" alt="">Java</a><a href="../javascript/"><img src="../../assets/javascript.svg" width="17" height="17" alt="">JavaScript</a><a href="../json/"><img src="../../assets/icons/braces.svg" width="17" height="17" alt="">JSON</a><a href="../julia/"><img src="../../assets/icons/orbit.svg" width="17" height="17" alt="">Julia</a><a href="../kotlin/"><img src="../../assets/kotlin.svg" width="17" height="17" alt="">Kotlin</a><a href="../mastering-python/"><img src="../../assets/icons/book-marked.svg" width="17" height="17" alt="">Mastering Python</a><a href="../matlab/"><img src="../../assets/icons/chart-spline.svg" width="17" height="17" alt="">MATLAB</a><a href="../perl/"><img src="../../assets/perl.svg" width="17" height="17" alt="">Perl</a><a href="../php/"><img src="../../assets/php.svg" width="17" height="17" alt="">PHP</a><a href="../powershell-reference/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">PowerShell Essentials</a><a href="../python/"><img src="../../assets/python.svg" width="17" height="17" alt="">Python</a><a href="../r/"><img src="../../assets/icons/chart-scatter.svg" width="17" height="17" alt="">R</a><a href="../ruby/"><img src="../../assets/ruby.svg" width="17" height="17" alt="">Ruby</a><a href="../rust/"><img src="../../assets/rust.svg" width="17" height="17" alt="">Rust</a><a href="../secure-scripting/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">Secure Scripting</a><a href="../swift/"><img src="../../assets/swift.svg" width="17" height="17" alt="">Swift</a><a href="../typescript/"><img src="../../assets/typescript.svg" width="17" height="17" alt="">TypeScript</a><a href="../webassembly/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">WebAssembly</a><a href="../windows-batch/"><img src="../../assets/icons/file-code.svg" width="17" height="17" alt="">Windows Batch</a></details><details data-category="Databases"><summary>Databases<span>13</span></summary><a href="../database-controls/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Hardening</a><a href="../elasticsearch/"><img src="../../assets/elasticsearch.svg" width="17" height="17" alt="">Elasticsearch</a><a href="../mariadb/"><img src="../../assets/mariadb.svg" width="17" height="17" alt="">MariaDB</a><a href="../mongodb/"><img src="../../assets/mongodb.svg" width="17" height="17" alt="">MongoDB</a><a href="../mysql/"><img src="../../assets/mysql.svg" width="17" height="17" alt="">MySQL</a><a href="../nosql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">NoSQL</a><a href="../oracledb/"><img src="../../assets/oracle.svg" width="17" height="17" alt="">Oracle Database</a><a href="../postgresql/"><img src="../../assets/postgresql.svg" width="17" height="17" alt="">PostgreSQL</a><a href="../redis/"><img src="../../assets/redis.svg" width="17" height="17" alt="">Redis</a><a href="../query-design/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">Secure Query Design</a><a href="../sql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">SQL</a><a href="../mssql/"><img src="../../assets/microsoftsqlserver.svg" width="17" height="17" alt="">SQL Server</a><a href="../sqlite/"><img src="../../assets/sqlite.svg" width="17" height="17" alt="">SQLite</a></details><details data-category="Security"><summary>Security<span>25</span></summary><a href="../access-models/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Access Control Models</a><a href="../cryptography/"><img src="../../assets/icons/lock-keyhole.svg" width="17" height="17" alt="">Applied Cryptography</a><a href="../assessment-scope/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Assessment Scope</a><a href="../defensive-tools/"><img src="../../assets/icons/shield-plus.svg" width="17" height="17" alt="">Defensive Security Tools</a><a href="../dependency-audits/"><img src="../../assets/icons/package-check.svg" width="17" height="17" alt="">Dependency Audits</a><a href="../forensic-response/"><img src="../../assets/icons/fingerprint.svg" width="17" height="17" alt="">Forensic Response</a><a href="../framework-controls/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">Framework Security</a><a href="../hardware-controls/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Hardware Protection</a><a href="../js-sql-injection/"><img src="../../assets/icons/file-lock-2.svg" width="17" height="17" alt="">JavaScript SQL Safety</a><a href="../layer-2-security/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Layer 2 Security</a><a href="../layered-controls/"><img src="../../assets/icons/shield.svg" width="17" height="17" alt="">Layered Defenses</a><a href="../osint-ethics/"><img src="../../assets/icons/scale.svg" width="17" height="17" alt="">OSINT Ethics</a><a href="../owasp-checklist/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">OWASP Review Checklist</a><a href="../owasp-concepts/"><img src="../../assets/icons/book-open.svg" width="17" height="17" alt="">OWASP Risk Concepts</a><a href="../owasp-top-10/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">OWASP Top 10</a><a href="../privilege-review/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Privilege Review</a><a href="../responsible-reporting/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Responsible Disclosure</a><a href="../tool-governance/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Security Tool Controls</a><a href="../session-security/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Session Security</a><a href="../startup-audit/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">Startup Auditing</a><a href="../stored-sqli/"><img src="../../assets/icons/database-backup.svg" width="17" height="17" alt="">Stored SQL Injection Prevention</a><a href="../union-sql-injection-attack/"><img src="../../assets/icons/combine.svg" width="17" height="17" alt="">UNION SQL Injection Prevention</a><a href="../web-ctf/"><img src="../../assets/icons/flag.svg" width="17" height="17" alt="">Web CTF Defense</a><a href="../web-assessment/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Web Security Reviews</a><a href="../browser-security/"><img src="../../assets/icons/panels-top-left.svg" width="17" height="17" alt="">XSS Prevention</a></details><details data-category="Computer Science"><summary>Computer Science<span>11</span></summary><a href="../algorithms/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Algorithms &amp; Data Structures</a><a href="../assembly/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../binary-foundations/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Binary Foundations</a><a href="../computer-circuits/"><img src="../../assets/icons/circuit-board.svg" width="17" height="17" alt="">Computer Circuits</a><a href="../hardware/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Hardware</a><a href="../computer-organization/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Organization</a><a href="../computer-vision/"><img src="../../assets/icons/scan-eye.svg" width="17" height="17" alt="">Computer Vision</a><a href="../deep-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Deep Learning</a><a href="../large-language-models/"><img src="../../assets/icons/messages-square.svg" width="17" height="17" alt="">Large Language Models</a><a href="../local-mac/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Local MAC Addresses</a><a href="../machine-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Machine Learning</a></details><details data-category="Infrastructure"><summary>Infrastructure<span>13</span></summary><a href="../cisco-ios/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">Cisco IOS</a><a href="../cloud-systems/"><img src="../../assets/icons/cloud.svg" width="17" height="17" alt="">Cloud Systems</a><a href="../networking/"><img src="../../assets/icons/globe.svg" width="17" height="17" alt="">Computer Networking</a><a href="../container-controls/"><img src="../../assets/icons/container.svg" width="17" height="17" alt="">Container Security</a><a href="../devops/"><img src="../../assets/icons/infinity.svg" width="17" height="17" alt="">DevOps Engineering</a><a href="../industrial-security/"><img src="../../assets/icons/factory.svg" width="17" height="17" alt="">Industrial Security</a><a href="../ip-headers/"><img src="../../assets/icons/layers.svg" width="17" height="17" alt="">IP Packet Headers</a><a href="../network-boundaries/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Network Boundaries</a><a href="../service-ports/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Network Service Ports</a><a href="../tcp-ip/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">TCP/IP</a><a href="../tcpdump/"><img src="../../assets/icons/cable.svg" width="17" height="17" alt="">tcpdump</a><a href="../windows-cmd/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Windows CMD</a><a href="../wireshark/"><img src="../../assets/icons/activity.svg" width="17" height="17" alt="">Wireshark Filters</a></details><details data-category="Further Reading"><summary>Further Reading<span>8</span></summary><a href="../arp-defense/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">ARP Defense</a><a href="../database-systems/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Systems</a><a href="../kali-administration/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Kali Linux Administration</a><a href="../quantum-foundations/"><img src="../../assets/icons/atom.svg" width="17" height="17" alt="">Quantum Mechanics</a><a href="../search-operators/"><img src="../../assets/icons/search.svg" width="17" height="17" alt="">Search Operators</a><a href="../security-reporting/"><img src="../../assets/icons/file-check-2.svg" width="17" height="17" alt="">Security Assessment Reporting</a><a href="../social-engineering-defense/"><img src="../../assets/icons/users-round.svg" width="17" height="17" alt="">Social Engineering Defense</a><a href="../human-brain/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">The Human Brain</a></details><details data-category="Frameworks"><summary>Frameworks<span>20</span></summary><a href="../angular/"><img src="../../assets/icons/fw-angular.svg" width="17" height="17" alt="">Angular</a><a href="../aspnet-core/"><img src="../../assets/icons/fw-aspnet-core.svg" width="17" height="17" alt="">ASP.NET Core</a><a href="../astro/"><img src="../../assets/icons/fw-astro.svg" width="17" height="17" alt="">Astro</a><a href="../django/"><img src="../../assets/icons/fw-django.svg" width="17" height="17" alt="">Django</a><a href="../express/"><img src="../../assets/icons/fw-express.svg" width="17" height="17" alt="">Express.js</a><a href="../fastapi/"><img src="../../assets/icons/fw-fastapi.svg" width="17" height="17" alt="">FastAPI</a><a href="../fastify/"><img src="../../assets/icons/fw-fastify.svg" width="17" height="17" alt="">Fastify</a><a href="../flask/"><img src="../../assets/icons/fw-flask.svg" width="17" height="17" alt="">Flask</a><a href="../flutter/"><img src="../../assets/icons/fw-flutter.svg" width="17" height="17" alt="">Flutter</a><a href="../laravel/"><img src="../../assets/icons/fw-laravel.svg" width="17" height="17" alt="">Laravel</a><a href="../nestjs/"><img src="../../assets/icons/fw-nestjs.svg" width="17" height="17" alt="">NestJS</a><a href="../nextjs/"><img src="../../assets/icons/fw-nextjs.svg" width="17" height="17" alt="">Next.js</a><a href="../nuxt/"><img src="../../assets/icons/fw-nuxt.svg" width="17" height="17" alt="">Nuxt</a><a href="../react/"><img src="../../assets/icons/fw-react.svg" width="17" height="17" alt="">React</a><a href="../rails/"><img src="../../assets/icons/fw-rails.svg" width="17" height="17" alt="">Ruby on Rails</a><a href="../solidjs/"><img src="../../assets/icons/fw-solidjs.svg" width="17" height="17" alt="">SolidJS</a><a href="../spring-boot/"><img src="../../assets/icons/fw-spring-boot.svg" width="17" height="17" alt="">Spring Boot</a><a href="../svelte/"><img src="../../assets/icons/fw-svelte.svg" width="17" height="17" alt="">Svelte</a><a href="../sveltekit/"><img src="../../assets/icons/fw-sveltekit.svg" width="17" height="17" alt="">SvelteKit</a><a href="../vue/"><img src="../../assets/icons/fw-vue.svg" width="17" height="17" alt="">Vue.js</a></details><details data-category="DevOps Tools" open><summary>DevOps Tools<span>20</span></summary><a href="../ansible/"><img src="../../assets/icons/ops-ansible.svg" width="17" height="17" alt="">Ansible</a><a href="../argo-cd/"><img src="../../assets/icons/ops-argo-cd.svg" width="17" height="17" alt="">Argo CD</a><a href="../caddy/"><img src="../../assets/icons/ops-caddy.svg" width="17" height="17" alt="">Caddy</a><a href="../circleci/"><img src="../../assets/icons/ops-circleci.svg" width="17" height="17" alt="">CircleCI</a><a href="../docker/"><img src="../../assets/icons/ops-docker.svg" width="17" height="17" alt="">Docker</a><a href="../git/"><img src="../../assets/icons/ops-git.svg" width="17" height="17" alt="">Git</a><a href="../github-actions/"><img src="../../assets/icons/ops-github-actions.svg" width="17" height="17" alt="">GitHub Actions</a><a href="../gitlab-ci/"><img src="../../assets/icons/ops-gitlab-ci.svg" width="17" height="17" alt="">GitLab CI/CD</a><a href="../grafana/"><img src="../../assets/icons/ops-grafana.svg" width="17" height="17" alt="">Grafana</a><a href="../helm/"><img src="../../assets/icons/ops-helm.svg" width="17" height="17" alt="">Helm</a><a href="../jenkins/"><img src="../../assets/icons/ops-jenkins.svg" width="17" height="17" alt="">Jenkins</a><a href="../kubernetes/"><img src="../../assets/icons/ops-kubernetes.svg" width="17" height="17" alt="">Kubernetes</a><a href="../nginx/"><img src="../../assets/icons/ops-nginx.svg" width="17" height="17" alt="">NGINX</a><a href="../opentelemetry/"><img src="../../assets/icons/ops-opentelemetry.svg" width="17" height="17" alt="">OpenTelemetry</a><a href="../opentofu/" aria-current="page" class="current"><img src="../../assets/icons/ops-opentofu.svg" width="17" height="17" alt="">OpenTofu</a><a href="../podman/"><img src="../../assets/icons/ops-podman.svg" width="17" height="17" alt="">Podman</a><a href="../prometheus/"><img src="../../assets/icons/ops-prometheus.svg" width="17" height="17" alt="">Prometheus</a><a href="../pulumi/"><img src="../../assets/icons/ops-pulumi.svg" width="17" height="17" alt="">Pulumi</a><a href="../terraform/"><img src="../../assets/icons/ops-terraform.svg" width="17" height="17" alt="">Terraform</a><a href="../traefik/"><img src="../../assets/icons/ops-traefik.svg" width="17" height="17" alt="">Traefik</a></details><details data-category="Cloud"><summary>Cloud<span>20</span></summary><a href="../linode/"><img src="../../assets/icons/cl-linode.svg" width="17" height="17" alt="">Akamai Linode</a><a href="../alibaba-cloud/"><img src="../../assets/icons/cl-alibaba-cloud.svg" width="17" height="17" alt="">Alibaba Cloud</a><a href="../aws/"><img src="../../assets/icons/cl-aws.svg" width="17" height="17" alt="">AWS</a><a href="../backblaze/"><img src="../../assets/icons/cl-backblaze.svg" width="17" height="17" alt="">Backblaze B2</a><a href="../cloudflare/"><img src="../../assets/icons/cl-cloudflare.svg" width="17" height="17" alt="">Cloudflare Workers</a><a href="../digitalocean/"><img src="../../assets/icons/cl-digitalocean.svg" width="17" height="17" alt="">DigitalOcean</a><a href="../firebase/"><img src="../../assets/icons/cl-firebase.svg" width="17" height="17" alt="">Firebase Hosting</a><a href="../google-cloud/"><img src="../../assets/icons/cl-google-cloud.svg" width="17" height="17" alt="">Google Cloud</a><a href="../hetzner/"><img src="../../assets/icons/cl-hetzner.svg" width="17" height="17" alt="">Hetzner Cloud</a><a href="../ibm-cloud/"><img src="../../assets/icons/cl-ibm-cloud.svg" width="17" height="17" alt="">IBM Cloud</a><a href="../azure/"><img src="../../assets/icons/cl-azure.svg" width="17" height="17" alt="">Microsoft Azure</a><a href="../netlify/"><img src="../../assets/icons/cl-netlify.svg" width="17" height="17" alt="">Netlify</a><a href="../openstack/"><img src="../../assets/icons/cl-openstack.svg" width="17" height="17" alt="">OpenStack</a><a href="../oracle-cloud/"><img src="../../assets/icons/cl-oracle-cloud.svg" width="17" height="17" alt="">Oracle Cloud Infrastructure</a><a href="../railway/"><img src="../../assets/icons/cl-railway.svg" width="17" height="17" alt="">Railway</a><a href="../render/"><img src="../../assets/icons/cl-render.svg" width="17" height="17" alt="">Render</a><a href="../snowflake/"><img src="../../assets/icons/cl-snowflake.svg" width="17" height="17" alt="">Snowflake</a><a href="../supabase/"><img src="../../assets/icons/cl-supabase.svg" width="17" height="17" alt="">Supabase</a><a href="../vercel/"><img src="../../assets/icons/cl-vercel.svg" width="17" height="17" alt="">Vercel</a><a href="../vultr/"><img src="../../assets/icons/cl-vultr.svg" width="17" height="17" alt="">Vultr</a></details><details data-category="AI Development"><summary>AI Development<span>25</span></summary><a href="../ai-agents/"><img src="../../assets/icons/cl-ai-agents.svg" width="17" height="17" alt="">AI Agents</a><a href="../ai-coding/"><img src="../../assets/icons/cl-ai-coding.svg" width="17" height="17" alt="">AI-Assisted Coding</a><a href="../claude/"><img src="../../assets/icons/ai-claude.svg" width="17" height="17" alt="">Claude API</a><a href="../claude-code/"><img src="../../assets/icons/ai-claude-code.svg" width="17" height="17" alt="">Claude Code</a><a href="../cursor/"><img src="../../assets/icons/ai-cursor.svg" width="17" height="17" alt="">Cursor</a><a href="../gemini/"><img src="../../assets/icons/ai-gemini.svg" width="17" height="17" alt="">Google Gemini API</a><a href="../gradio/"><img src="../../assets/icons/ai-gradio.svg" width="17" height="17" alt="">Gradio</a><a href="../hugging-face/"><img src="../../assets/icons/ai-hugging-face.svg" width="17" height="17" alt="">Hugging Face Transformers</a><a href="../keras/"><img src="../../assets/icons/ai-keras.svg" width="17" height="17" alt="">Keras</a><a href="../langchain/"><img src="../../assets/icons/ai-langchain.svg" width="17" height="17" alt="">LangChain</a><a href="../langgraph/"><img src="../../assets/icons/ai-langgraph.svg" width="17" height="17" alt="">LangGraph</a><a href="../mlflow/"><img src="../../assets/icons/ai-mlflow.svg" width="17" height="17" alt="">MLflow</a><a href="../mcp/"><img src="../../assets/icons/cl-mcp.svg" width="17" height="17" alt="">Model Context Protocol</a><a href="../n8n/"><img src="../../assets/icons/ai-n8n.svg" width="17" height="17" alt="">n8n</a><a href="../ollama/"><img src="../../assets/icons/ai-ollama.svg" width="17" height="17" alt="">Ollama</a><a href="../onnx/"><img src="../../assets/icons/ai-onnx.svg" width="17" height="17" alt="">ONNX Runtime</a><a href="../openai/"><img src="../../assets/icons/ai-openai.svg" width="17" height="17" alt="">OpenAI Responses API</a><a href="../opencv/"><img src="../../assets/icons/ai-opencv.svg" width="17" height="17" alt="">OpenCV</a><a href="../pytorch/"><img src="../../assets/icons/ai-pytorch.svg" width="17" height="17" alt="">PyTorch</a><a href="../qdrant/"><img src="../../assets/icons/ai-qdrant.svg" width="17" height="17" alt="">Qdrant</a><a href="../rag/"><img src="../../assets/icons/cl-rag.svg" width="17" height="17" alt="">Retrieval-Augmented Generation</a><a href="../scikit-learn/"><img src="../../assets/icons/ai-scikit-learn.svg" width="17" height="17" alt="">scikit-learn</a><a href="../streamlit/"><img src="../../assets/icons/ai-streamlit.svg" width="17" height="17" alt="">Streamlit</a><a href="../tensorflow/"><img src="../../assets/icons/ai-tensorflow.svg" width="17" height="17" alt="">TensorFlow</a><a href="../token-efficiency/"><img src="../../assets/icons/cl-token-efficiency.svg" width="17" height="17" alt="">Token Efficiency</a></details></div><div id="topiclinks" hidden><a href="#command-guide">OpenTofu commands</a><a href="#maintf">main.tf</a><a href="#ref-1-practice-lab">Practice lab</a><a href="#ref-3-opentofu-reference">OpenTofu reference</a><a href="#ref-4-commands-init-plan-apply">Commands · Init · Plan · Apply</a><a href="#ref-18-purpose-locals-syntax">Purpose · Locals · Syntax</a><a href="#ref-34-values-outputs-for-syntax">Values · Outputs · For · Syntax</a><a href="#ref-54-encryption-variables-expressions-types">Encryption · Variables · Expressions · Types</a><a href="#ref-78-behavior-strings-references">Behavior · Strings · References</a><a href="#ref-100-requirements-providers-configuration-conditionals">Requirements · Providers · Configuration · Conditionals</a><a href="#ref-115-type-constraints-backends-configuration">Type constraints · Backends · Configuration</a><a href="#ref-129-sources-and-reuse">Sources and reuse</a></div><small role="status" id="none" hidden data-i="noMatches">No matches.</small></aside>
+<div id="paper"><div class="banner">
+<a class="eyebrow" href="../../#cat-8"><img src="../../assets/icons/ops-opentofu.svg" alt="">DevOps Tools</a><h1>OpenTofu Cheat Sheet<span>.</span></h1>
+<p>Model service ports, produce JSON outputs and compare environments using local state.</p>
+<div class="controls"><span class="filetag">HTML</span><a href="README.md"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M10 12.5 8 15l2 2.5" />
+  <path d="m14 12.5 2 2.5-2 2.5" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z" />
+</svg><span data-i="viewSource">View source</span></a><a href="opentofu-cheat-sheet.pdf" download><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <polyline points="7 10 12 15 17 10" />
+  <line x1="12" x2="12" y1="15" y2="3" />
+</svg>PDF</a><a download="opentofu-starter.zip" href="starter.zip">Starter ZIP</a><a href="reference-sources.zip" download>Sources</a><button id="share" data-i="copyLink">Copy link</button><button id="mark">Bookmark</button></div></div>
+
+<div id="docbody" class="markdown-body">
+<!-- POST BODY START -->
+<p>Model service ports, produce JSON outputs and compare environments using local state.</p>
+<section id="cli-reference"><h2 id="command-guide">OpenTofu commands</h2><p>Use tofu in an isolated OpenTofu project. Verify backend access, encryption keys and provider constraints before migration. Never let two engines write the same state concurrently. Keep plan and state files private.</p><p>Choose individual Bash examples by task. These are independent recipes, not a script to run in order. Replace sample names and IDs before use. Check covers inspection and diagnostics. Change includes local writes, service actions and deployments. Remove marks cleanup that can delete data. Verify the target and backups first.</p><p><a href="https://opentofu.org/docs/cli/commands/">Official reference</a> · 34 commands</p><div class="cli-jump"><a href="#cli-group-0">Project and migration checks</a><a href="#cli-group-1">Preview and apply</a><a href="#cli-group-2">State operations</a></div><div class="cli-group"><h3 id="cli-group-0">Project and migration checks</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Identify the selected OpenTofu binary.</p><pre><code class="language-bash">tofu version</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect commands available in your release.</p><pre><code class="language-bash">tofu -help</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check supported backend initialization options.</p><pre><code class="language-bash">tofu init -help</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Install dependencies in a clean validation checkout without a remote backend.</p><pre><code class="language-bash">tofu init -backend=false</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Initialize the configured backend with lab credentials.</p><pre><code class="language-bash">tofu init</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Reuse dependency pins and reject lock changes in CI.</p><pre><code class="language-bash">tofu init -lockfile=readonly</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Re-evaluate allowed provider versions in a review branch.</p><pre><code class="language-bash">tofu init -upgrade</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Compare configured and state provider sources.</p><pre><code class="language-bash">tofu providers</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect installed resource and attribute schemas.</p><pre><code class="language-bash">tofu providers schema -json</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Populate a provider installation mirror in a new directory.</p><pre><code class="language-bash">tofu providers mirror ./mirror</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Verify canonical formatting without edits.</p><pre><code class="language-bash">tofu fmt -recursive -check</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Format the module tree.</p><pre><code class="language-bash">tofu fmt -recursive</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Emit diagnostics for automation.</p><pre><code class="language-bash">tofu validate -json</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect dependency ordering in DOT format.</p><pre><code class="language-bash">tofu graph</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-1">Preview and apply</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> List backend workspaces.</p><pre><code class="language-bash">tofu workspace list</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Start a fresh isolated state if supported by your backend.</p><pre><code class="language-bash">tofu workspace new sandbox</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Select the test workspace.</p><pre><code class="language-bash">tofu workspace select sandbox</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Confirm selection before planning.</p><pre><code class="language-bash">tofu workspace show</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check inputs without interactive prompts.</p><pre><code class="language-bash">tofu plan -input=false -var-file=sandbox.tfvars</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect out-of-band changes after migration.</p><pre><code class="language-bash">tofu plan -refresh-only</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Return two when a valid plan has changes.</p><pre><code class="language-bash">tofu plan -detailed-exitcode</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Save an execution plan under restricted file permissions.</p><pre><code class="language-bash">tofu plan -out=sandbox.plan -lock-timeout=2m</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check additions, replacements and deletions.</p><pre><code class="language-bash">tofu show sandbox.plan</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Execute the approved plan immediately without another confirmation.</p><pre><code class="language-bash">tofu apply sandbox.plan</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Extract a nonsecret application URL.</p><pre><code class="language-bash">tofu output -raw url</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Preview the removal set before decommissioning.</p><pre><code class="language-bash">tofu plan -destroy</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-2">State operations</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Enumerate tracked addresses.</p><pre><code class="language-bash">tofu state list</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Restrict inspection to a module.</p><pre><code class="language-bash">tofu state list module.network</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Review a tracked bucket binding.</p><pre><code class="language-bash">tofu state show aws_s3_bucket.assets</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Store a private recovery snapshot.</p><pre><code class="language-bash">tofu state pull &gt; before-move.json</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Bind a real lab bucket after adding the resource definition.</p><pre><code class="language-bash">tofu import aws_s3_bucket.assets my-existing-lab-bucket</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Coordinate a state rename with a configuration change.</p><pre><code class="language-bash">tofu state mv aws_s3_bucket.assets aws_s3_bucket.static</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Preview detaching a resource without deleting it.</p><pre><code class="language-bash">tofu state rm -dry-run aws_s3_bucket.static</code></pre></div>
+<div class="cli-item" data-effect="Remove"><p><strong>Remove</strong> Delete an empty inactive test workspace.</p><pre><code class="language-bash">tofu workspace delete sandbox</code></pre></div>
+</div></section>
+<h2 id="quick-reference">Quick reference</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>map(number)</code></td>
+<td>Named numeric settings</td>
+</tr>
+<tr>
+<td><code>for</code></td>
+<td>Transform a collection</td>
+</tr>
+<tr>
+<td><code>plan</code></td>
+<td>Preview changes</td>
+</tr>
+<tr>
+<td><code>output -json</code></td>
+<td>Machine-readable values</td>
+</tr>
+</tbody></table>
+<h2 id="before-you-start">Before you start</h2>
+<p>OpenTofu CLI and Python 3. Use an isolated working directory. No remote provider or credentials are needed.</p>
+<p>Extract the Starter ZIP or save the files below with the indicated paths. Shell examples use a POSIX terminal.</p>
+<h2 id="starter-files">Starter files</h2>
+<h3 id="maintf"><code>main.tf</code></h3>
+<pre><code class="language-hcl">variable "ports" {
+  type    = map(number)
+  default = { api = 8080, metrics = 9090 }
+  validation {
+    condition     = alltrue([for p in values(var.ports) : p &gt;= 1 &amp;&amp; p &lt;= 65535 &amp;&amp; p == floor(p)])
+    error_message = "Use integer ports between 1 and 65535."
+  }
+}
+
+output "endpoints" {
+  value = { for name, port in var.ports : name =&gt; "http://localhost:${port}" }
+}
+</code></pre>
+<h2 id="generate-local-outputs">Generate local outputs</h2>
+<pre><code class="language-bash">tofu init
+tofu validate
+tofu plan -out=local.plan
+tofu show local.plan
+tofu apply local.plan
+</code></pre>
+<p>The output map contains two URLs. It describes desired endpoints and starts no processes. Apply only the reviewed local plan.</p>
+<h2 id="consume-the-result">Consume the result</h2>
+<pre><code class="language-bash">tofu output -json endpoints &gt; endpoints.json
+python3 -m json.tool endpoints.json
+tofu plan -var='ports={api=8081,metrics=9090}'
+</code></pre>
+<p>The second plan should change only the API URL. Supplying a map replaces the entire input, so retain metrics explicitly.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<p><strong>Unexpected deletion</strong> — Inspect the complete replacement map and any automatic variable files.</p>
+<p><strong>Validation error</strong> — Check for zero, fractional values and ports above 65535. Use <code>tofu console</code> to explore expressions.</p>
+<h2 id="further-reading">Further reading</h2>
+<p><a href="https://opentofu.org/docs/language/values/outputs/">OpenTofu documentation</a></p>
+
+<h2 id="ref-1-practice-lab">Practice lab</h2>
+<h3 id="ref-2-a-map-override-drops-an-endpoint">A map override drops an endpoint</h3>
+<p>Save two named entries in an input map and plan an override with just one entry. Inspect the resulting output. Decide whether callers provide a complete map or a partial overlay, then make merge behavior explicit and test both cases.</p>
+<h2 id="ref-3-opentofu-reference">OpenTofu reference</h2>
+<p>The following sections adapt project documentation. Examples are independent excerpts and may require the surrounding setup in their linked sources.</p>
+<h2 id="ref-4-commands-init-plan-apply">Commands · Init · Plan · Apply</h2>
+<h3 id="ref-5-commands-init">Commands · Init</h3>
+<p><a href="https://github.com/opentofu/opentofu/blob/main/website/docs/cli/commands/init.mdx">Source · opentofu/opentofu</a></p>
+<p>The <code>tofu init</code> command initializes a working directory containing OpenTofu configuration files. This is the first command that should be run after writing a new OpenTofu configuration or cloning an existing one from version control. It is safe to run this command multiple times.</p>
+<h4 id="ref-6-usage">Usage</h4>
+<p>This command performs several different initialization steps in order to prepare the current working directory for use with OpenTofu. More details on these are in the sections below, but in most cases it is not necessary to worry about these individual steps.</p>
+<p>This command is always safe to run multiple times, to bring the working directory up to date with changes in the configuration. Though subsequent runs may give errors, this command will never delete your existing configuration or state.</p>
+<p>This command requires value assignment for variables used in module sources and backend configuration blocks. Refer to Assigning Values to Root Module Variables for more information.</p>
+<h4 id="ref-7-general-options">General Options</h4>
+<p><code>-input=true</code> Ask for input if necessary. If false, will error if input was required.</p>
+<p><code>-lock=false</code> Disable locking of state files during state-related operations.</p>
+<p><code>-lock-timeout=</code> Override the time OpenTofu will wait to acquire a state lock. The default is <code>0s</code> (zero seconds), which causes immediate failure if the lock is already held by another process.</p>
+<p><code>-no-color</code> Disable color codes in the command output.</p>
+<p><code>-upgrade</code> Opt to upgrade modules and plugins as part of their respective installation steps. See the sections below for more details.</p>
+<p><code>-json</code> Produce output in a machine-readable JSON format, suitable for use in text editor integrations and other automated systems. Always disables color.</p>
+<p><code>-json-into=out.json</code> - Produces the same output as -json, but redirected to a file. This allows for simultaneous capture of both human readable and machine readable logs.</p>
+<p><code>-var 'NAME=VALUE'</code> - Sets a value for a single input variable declared in the root module of the configuration. Use this option multiple times to set more than one variable. Refer to Input Variables on the Command Line for more information.</p>
+<p><code>-var-file=FILENAME</code> - Sets values for potentially many input variables declared in the root module of the configuration, using definitions from a "tfvars" file. Use this option multiple times to include values from more than one file.</p>
+<p><code>-json</code> - Enables the machine readable JSON UI output. This implies <code>-input=false</code>, so the configuration must have no unassigned variable values to continue.</p>
+<p>There are several other ways to set values for input variables in the root module, aside from the <code>-var</code> and <code>-var-file</code> options. Refer to Assigning Values to Root Module Variables for more information.</p>
+<h4 id="ref-8-copy-a-source-module">Copy a Source Module</h4>
+<p>By default, <code>tofu init</code> assumes that the working directory already contains a configuration and will attempt to initialize that configuration.</p>
+<p>Optionally, init can be run against an empty directory with the <code>-from-module=MODULE-SOURCE</code> option, in which case the given module will be copied into the target directory before any other initialization steps are run.</p>
+<p>Given a version control source, it can serve as a shorthand for checking out a configuration from version control and then initializing the working directory for it.</p>
+<p>If the source refers to an <em>example</em> configuration, it can be copied into a local directory to be used as a basis for a new configuration.</p>
+<h3 id="ref-9-plan">Plan</h3>
+<p><a href="https://github.com/opentofu/opentofu/blob/main/website/docs/cli/commands/plan.mdx">Source · opentofu/opentofu</a></p>
+<p>Reads the current state of any already-existing remote objects to make sure that the OpenTofu state is up-to-date.</p>
+<p>Compares the current configuration to the prior state and noting any differences.</p>
+<p>Proposes a set of change actions that should, if applied, make the remote objects match the configuration.</p>
+<p>The <code>plan</code> command alone does not actually carry out the proposed changes You can use this command to check whether the proposed changes match what you expected before you apply the changes or share your changes with your team for broader review.</p>
+<p>If OpenTofu detects that no changes are needed to resource instances or to root module output values, <code>tofu plan</code> will report that no actions need to be taken.</p>
+<p>If you are using OpenTofu directly in an interactive terminal and you expect to apply the changes OpenTofu proposes, you can alternatively run <code>tofu apply</code> directly. By default, the "apply" command automatically generates a new plan and prompts for you to approve it.</p>
+<p>You can use the optional <code>-out=FILE</code> option to save the generated plan to a file on disk, which you can later execute by passing the file to <code>tofu apply</code> as an extra argument. This two-step workflow is primarily intended for when running OpenTofu in automation.</p>
+<p>If you run <code>tofu plan</code> without the <code>-out=FILE</code> option then it will create a <em>speculative plan</em>, which is a description of the effect of the plan but without any intent to actually apply it.</p>
+<p>In teams that use a version control and code review workflow for making changes to real infrastructure, developers can use speculative plans to verify the effect of their changes before submitting them for code review. However, it's important to consider that other changes made to the target system in the meantime might cause the final effect of a configuration change to be different than what an earlier speculative plan indicated, so you should always re-check the final non-speculative plan before applying to make sure that it still matches your intent.</p>
+<h4 id="ref-10-usage">Usage</h4>
+<p>The <code>plan</code> subcommand looks in the current working directory for the root module configuration.</p>
+<p>Planning Modes: There are some special alternative planning modes that you can use for some special situations where your goal is not just to change the remote system to match your configuration.</p>
+<p>Planning Options: Alongside the special planning modes, there are also some options you can set in order to customize the planning process for unusual needs.</p>
+<p>Resource Targeting is one particular special planning option that has some important caveats associated with it.</p>
+<p>Other Options: These change the behavior of the planning command itself, rather than customizing the content of the generated plan.</p>
+<h4 id="ref-11-planning-modes">Planning Modes</h4>
+<p>Destroy mode: creates a plan whose goal is to destroy all remote objects that currently exist, leaving an empty OpenTofu state. It is the same as running <code>tofu destroy</code>. Destroy mode can be useful for situations like transient development environments, where the managed objects cease to be useful once the development task is complete.</p>
+<h3 id="ref-12-apply">Apply</h3>
+<p><a href="https://github.com/opentofu/opentofu/blob/main/website/docs/cli/commands/apply.mdx">Source · opentofu/opentofu</a></p>
+<p>The <code>tofu apply</code> command executes the actions proposed in a OpenTofu plan.</p>
+<h4 id="ref-13-automatic-plan-mode">Automatic Plan Mode</h4>
+<p>When you run <code>tofu apply</code> without passing a saved plan file, OpenTofu automatically creates a new execution plan as if you had run <code>tofu plan</code>, prompts you to approve that plan, and takes the indicated actions. You can use all of the planning modes and planning options to customize how OpenTofu will create the plan.</p>
+<p>You can pass the <code>-auto-approve</code> option to instruct OpenTofu to apply the plan without asking for confirmation.</p>
+<p>If you use <code>-auto-approve</code>, we recommend making sure that no one can change your infrastructure outside of your OpenTofu workflow. This minimizes the risk of unpredictable changes and configuration drift.</p>
+<h4 id="ref-14-saved-plan-mode">Saved Plan Mode</h4>
+<p>When you pass a saved plan file to <code>tofu apply</code>, OpenTofu takes the actions in the saved plan without prompting you for confirmation. You may want to use this two-step workflow when running OpenTofu in automation.</p>
+<p>Use <code>tofu show</code> to inspect a saved plan file before applying it.</p>
+<p>When using a saved plan, you cannot specify any additional planning modes or options. These options only affect OpenTofu's decisions about which actions to take, and the plan file contains the final results of those decisions.</p>
+<h4 id="ref-15-ephemeral-variables">Ephemeral variables</h4>
+<p>Since ephemeral variables can't be stored in a planfile, any ephemeral variables set during the generation of a planfile from <code>tofu plan</code> must also be set when running tofu apply.</p>
+<p>For example, if <code>-var</code> has been used to provide an ephemeral variable <code>token</code> to create the planfile (<code>tofu plan -var "token=$MY_TOKEN"</code>), the same argument <em>must</em> be set for the apply command (<code>tofu apply -var "token=$MY_TOKEN" planfile</code>). If required ephemeral variables are not provided to the apply command, OpenTofu will exit with a clear message of additional variables that must be specified.</p>
+<h4 id="ref-16-plan-options">Plan Options</h4>
+<p>Without a saved plan file, <code>tofu apply</code> supports all planning modes and planning options available for <code>tofu plan</code>.</p>
+<p>Planning Modes: These include <code>-destroy</code>, which creates a plan to destroy all remote objects, and <code>-refresh-only</code>, which creates a plan to update OpenTofu state and root module output values.</p>
+<p>Planning Options: These include specifying which resource instances OpenTofu should replace, setting OpenTofu input variables, etc.</p>
+<h4 id="ref-17-apply-options">Apply Options</h4>
+<p>The following options change how the apply command executes and reports on the apply operation.</p>
+<p><code>-auto-approve</code> - Skips interactive approval of plan before applying. This option is ignored when you pass a previously-saved plan file, because OpenTofu considers you passing the plan file as the approval and so will never prompt in that case.</p>
+<p><code>-input=false</code> - Disables all of OpenTofu's interactive prompts. Note that this also prevents OpenTofu from prompting for interactive approval of a plan, so OpenTofu will conservatively assume that you do not wish to apply the plan, causing the operation to fail.</p>
+<p><code>-json</code> - Enables the machine readable JSON UI output. This implies <code>-input=false</code>, so the configuration must have no unassigned variable values to continue. To enable this flag, you must also either enable the <code>-auto-approve</code> flag or specify a previously-saved plan.</p>
+<p><code>-parallelism=n</code> - Limit the number of concurrent operation as OpenTofu walks the graph. Defaults to 10.</p>
+<p><code>-var 'foo=bar'</code> - Set a variable in the OpenTofu configuration. This flag can be set multiple times.</p>
+<p><code>-var-file=foo</code> - Set variables in the OpenTofu configuration from a file. If "terraform.tfvars" or any ".auto.tfvars" files are present, they will be automatically loaded.</p>
+<p>All planning modes and planning options for <code>tofu plan</code> - Customize how OpenTofu will create the plan. Only available when you run <code>tofu apply</code> without a saved plan file.</p>
+<h2 id="ref-18-purpose-locals-syntax">Purpose · Locals · Syntax</h2>
+<h3 id="ref-19-purpose">Purpose</h3>
+<p><a href="https://github.com/opentofu/opentofu/blob/main/website/docs/language/state/purpose.mdx">Source · opentofu/opentofu</a></p>
+<h4 id="ref-20-purpose-of-opentofu-state">Purpose of OpenTofu State</h4>
+<p>State is a necessary requirement for OpenTofu to function. It is often asked if it is possible for OpenTofu to work without state, or for OpenTofu to not use state and just inspect real world resources on every run. This page will help explain why OpenTofu state is required.</p>
+<p>As you'll see from the reasons below, state is required. And in the scenarios where OpenTofu may be able to get away without state, doing so would require shifting massive amounts of complexity from one place (state) to another place (the replacement concept).</p>
+<h4 id="ref-21-mapping-to-the-real-world">Mapping to the Real World</h4>
+<p>OpenTofu requires some sort of database to map OpenTofu config to the real world. For example, when you have a resource <code>resource "aws_instance" "foo"</code> in your configuration, OpenTofu uses this mapping to know that the resource <code>resource "aws_instance" "foo"</code> represents a real world object with the instance ID <code>i-abcd1234</code> on a remote system.</p>
+<p>For some providers like AWS, OpenTofu could theoretically use something like AWS tags. Early prototypes of OpenTofu actually had no state files and used this method. However, we quickly ran into problems. The first major issue was a simple one: not all resources support tags, and not all cloud providers support tags.</p>
+<p>Therefore, for mapping configuration to resources in the real world, OpenTofu uses its own state structure.</p>
+<p>OpenTofu expects that each remote object is bound to only one resource instance in the configuration. If a remote object is bound to multiple resource instances, the mapping from configuration to the remote object in the state becomes ambiguous, and OpenTofu may behave unexpectedly. OpenTofu can guarantee a one-to-one mapping when it creates objects and records their identities in the state. When importing objects created outside of OpenTofu, you must make sure that each distinct object is imported to only one resource instance.</p>
+<h4 id="ref-22-metadata">Metadata</h4>
+<p>Alongside the mappings between resources and remote objects, OpenTofu must also track metadata such as resource dependencies.</p>
+<p>OpenTofu typically uses the configuration to determine dependency order. However, when you delete a resource from an OpenTofu configuration, OpenTofu must know how to delete that resource from the remote system. OpenTofu can see that a mapping exists in the state file for a resource not in your configuration and plan to destroy. However, since the configuration no longer exists, the order cannot be determined from the configuration alone.</p>
+<p>To ensure correct operation, OpenTofu retains a copy of the most recent set of dependencies within the state. Now OpenTofu can still determine the correct order for destruction from the state when you delete one or more items from the configuration.</p>
+<p>One way to avoid this would be for OpenTofu to know a required ordering between resource types. For example, OpenTofu could know that servers must be deleted before the subnets they are a part of. The complexity for this approach quickly explodes, however: in addition to OpenTofu having to understand the ordering semantics of every resource for every <em>provider</em>, OpenTofu must also understand the ordering <em>across providers</em>.</p>
+<p>OpenTofu also stores other metadata for similar reasons, such as a pointer to the provider configuration that was most recently used with the resource in situations where multiple aliased providers are present.</p>
+<h3 id="ref-23-locals">Locals</h3>
+<p><a href="https://github.com/opentofu/opentofu/blob/main/website/docs/language/values/locals.mdx">Source · opentofu/opentofu</a></p>
+<h4 id="ref-24-local-values">Local Values</h4>
+<p>A local value assigns a name to an expression, so you can use the name multiple times within a module instead of repeating the expression.</p>
+<p>Input variables are like function arguments.</p>
+<p>Output values are like function return values.</p>
+<p>Local values are like a function's temporary local variables.</p>
+<p>For brevity, local values are often referred to as just "locals" when the meaning is clear from context.</p>
+<h4 id="ref-25-declaring-a-local-value">Declaring a Local Value</h4>
+<p>A set of related local values can be declared together in a single <code>locals</code> block:</p>
+<pre><code class="language-hcl">locals {
+  service_name = "forum"
+  owner        = "Community Team"
+}
+</code></pre>
+<p>The expressions in local values are not limited to literal constants; they can also reference other values in the module in order to transform or combine them, including variables, resource attributes, or other local values:</p>
+<pre><code class="language-hcl">locals {
+  # Ids for multiple sets of EC2 instances, merged together
+  instance_ids = concat(aws_instance.blue.*.id, aws_instance.green.*.id)
+}
+
+locals {
+  # Common tags to be assigned to all resources
+  common_tags = {
+    Service = local.service_name
+    Owner   = local.owner
+  }
+}
+</code></pre>
+<h4 id="ref-26-using-local-values">Using Local Values</h4>
+<p>Once a local value is declared, you can reference it in expressions as <code>local.</code>.</p>
+<p>Local values are <em>created</em> by a <code>locals</code> block (plural), but you <em>reference</em> them as attributes on an object named <code>local</code> (singular). Make sure to leave off the "s" when referencing a local value!</p>
+<p>A local value can only be accessed in expressions within the module where it was declared.</p>
+<h4 id="ref-27-when-to-use-local-values">When To Use Local Values</h4>
+<p>Local values can be helpful to avoid repeating the same values or expressions multiple times in a configuration, but if overused they can also make a configuration hard to read by future maintainers by hiding the actual values used.</p>
+<p>Use local values only in moderation, in situations where a single value or result is used in many places <em>and</em> that value is likely to be changed in future. The ability to easily change the value in a central place is the key advantage of local values.</p>
+<h4 id="ref-28-ephemerality">Ephemerality</h4>
+<p>Any inclusion of an ephemeral value in an expression will make the local value ephemeral. Some examples:</p>
+<pre><code>variable "var1" {
+  type = string
+}
+
+variable "var2" {
+  type      = string
+  ephemeral = true
+}
+
+locals {
+  l1 = var.var1 == "" ? "" : var.var1 // =&gt; not ephemeral
+  l2 = var.var2 // =&gt; ephemeral
+  l3 = var.var2 == "" ? "" : var.var1 // =&gt; ephemeral
+}
+</code></pre>
+<p>For an in-depth example on how to use ephemeral locals, please refer to this example.</p>
+<h3 id="ref-29-syntax">Syntax</h3>
+<p><a href="https://github.com/opentofu/opentofu/blob/main/website/docs/language/modules/syntax.mdx">Source · opentofu/opentofu</a></p>
+<h4 id="ref-30-module-blocks">Module Blocks</h4>
+<p>A <em>module</em> is a container for multiple resources that are used together.</p>
+<p>Every OpenTofu configuration has at least one module, known as its <em>root module</em>, which consists of the resources defined in the <code>.tf</code> and <code>.tofu</code> files in the main working directory.</p>
+<p>A module can call other modules, which lets you include the child module's resources into the configuration in a concise way. Modules can also be called multiple times, either within the same configuration or in separate configurations, allowing resource configurations to be packaged and re-used.</p>
+<h4 id="ref-31-calling-a-child-module">Calling a Child Module</h4>
+<p>To <em>call</em> a module means to include the contents of that module into the configuration with specific values for its input variables. Modules are called from within other modules using <code>module</code> blocks:</p>
+<pre><code class="language-hcl">module "servers" {
+  source = "./app-cluster"
+
+  servers = 5
+}
+</code></pre>
+<p>A module that includes a <code>module</code> block like this is the <em>calling module</em> of the child module.</p>
+<p>The label immediately after the <code>module</code> keyword is a local name, which the calling module can use to refer to this instance of the module.</p>
+<p>The <code>source</code> argument is mandatory for all modules.</p>
+<p>The <code>version</code> argument is recommended for modules from a registry.</p>
+<p>Most other arguments correspond to input variables defined by the module. (The <code>servers</code> argument in the example above is one of these.)</p>
+<p>OpenTofu defines a few other meta-arguments that can be used with all modules, including <code>for_each</code> and <code>depends_on</code>.</p>
+<h4 id="ref-32-source">Source</h4>
+<p>All modules require a <code>source</code> argument, which is a meta-argument defined by OpenTofu. Its value is either the path to a local directory containing the module's configuration files, or a remote module source that OpenTofu should download and use.</p>
+<p>The same source address can be specified in multiple <code>module</code> blocks to create multiple copies of the resources defined within, possibly with different variable values.</p>
+<p>After adding, removing, or modifying <code>module</code> blocks, you must re-run <code>tofu init</code> to allow OpenTofu the opportunity to adjust the installed modules. By default this command will not upgrade an already-installed module; use the <code>-upgrade</code> option to instead upgrade to the newest available version.</p>
+<h4 id="ref-33-version">Version</h4>
+<p>When using modules installed from a module registry, we recommend explicitly constraining the acceptable version numbers to avoid unexpected or unwanted changes.</p>
+<p>Use the <code>version</code> argument in the <code>module</code> block to specify versions:</p>
+<pre><code class="language-shell">module "consul" {
+  source  = "hashicorp/consul/aws"
+  version = "0.0.5"
+
+  servers = 3
+}
+</code></pre>
+<p>The <code>version</code> argument accepts a version constraint string. OpenTofu will use the newest installed version of the module that meets the constraint; if no acceptable versions are installed, it will download the newest version that meets the constraint.</p>
+<p>Version constraints are supported only for modules installed from a module registry, such as the Public OpenTofu Registry or any TACOS (TF Automation and Collaboration Software) private modules registry. Other module sources can provide their own versioning mechanisms within the source string itself, or might not support versions at all. In particular, modules sourced from local file paths do not support <code>version</code>; since they're loaded from the same source repository, they always share the same version as their caller.</p>
+<h2 id="ref-34-values-outputs-for-syntax">Values · Outputs · For · Syntax</h2>
+<h3 id="ref-35-values-outputs">Values · Outputs</h3>
+<p><a href="https://github.com/opentofu/opentofu/blob/main/website/docs/language/values/outputs.mdx">Source · opentofu/opentofu</a></p>
+<h4 id="ref-36-output-values">Output Values</h4>
+<p>Output values make information about your infrastructure available on the command line, and can expose information for other OpenTofu configurations to use. Output values are similar to return values in programming languages.</p>
+<p>A child module can use outputs to expose a subset of its resource attributes to a parent module.</p>
+<p>A root module can use outputs to print certain values in the CLI output after running <code>tofu apply</code>.</p>
+<p>When using remote state, root module outputs can be accessed by other configurations via a <code>terraform_remote_state</code> data source.</p>
+<p>Resource instances managed by OpenTofu each export attributes whose values can be used elsewhere in configuration. Output values are a way to expose some of that information to the user of your module.</p>
+<p>For brevity, output values are often referred to as just "outputs" when the meaning is clear from context.</p>
+<h4 id="ref-37-declaring-an-output-value">Declaring an Output Value</h4>
+<p>Each output value exported by a module must be declared using an <code>output</code> block:</p>
+<pre><code class="language-hcl">output "instance_ip_addr" {
+  value = aws_instance.server.private_ip
+}
+</code></pre>
+<p>The label immediately after the <code>output</code> keyword is the name, which must be a valid identifier. In a root module, this name is displayed to the user; in a child module, it can be used to access the output's value.</p>
+<p>The <code>value</code> argument takes an expression whose result is to be returned to the user. In this example, the expression refers to the <code>private_ip</code> attribute exposed by an <code>aws_instance</code> resource defined elsewhere in this module (not shown). Any valid expression is allowed as an output value.</p>
+<p>Outputs are only rendered when OpenTofu applies your plan. Running <code>tofu plan</code> will not render outputs.</p>
+<h4 id="ref-38-accessing-child-module-outputs">Accessing Child Module Outputs</h4>
+<p>In a parent module, outputs of child modules are available in expressions as <code>module..</code>. For example, if a child module named <code>web_server</code> declared an output named <code>instance_ip_addr</code>, you could access that value as <code>module.web_server.instance_ip_addr</code>.</p>
+<h4 id="ref-39-custom-condition-checks">Custom Condition Checks</h4>
+<p>You can use <code>precondition</code> blocks to specify guarantees about output data. The following examples creates a precondition that checks whether the EC2 instance has an encrypted root volume.</p>
+<pre><code class="language-hcl">output "api_base_url" {
+  value = "https://${aws_instance.example.private_dns}:8433/"
+
+  # The EC2 instance must have an encrypted root volume.
+  precondition {
+    condition     = data.aws_ebs_volume.example.encrypted
+    error_message = "The server's root volume is not encrypted."
+  }
+}
+</code></pre>
+<p>Custom conditions can help capture assumptions, helping future maintainers understand the configuration design and intent. They also return useful information about errors earlier and in context, helping consumers more easily diagnose issues in their configurations.</p>
+<p>Refer to Custom Condition Checks for more details.</p>
+<p>Because the output values of a module are part of its user interface, you can briefly describe the purpose of each value using the optional <code>description</code> argument:</p>
+<pre><code class="language-hcl">output "instance_ip_addr" {
+  value       = aws_instance.server.private_ip
+  description = "The private IP address of the main server instance."
+}
+</code></pre>
+<p>The description should concisely explain the purpose of the output and what kind of value is expected. This description string might be included in documentation about the module, and so it should be written from the perspective of the user of the module rather than its maintainer. For commentary for module maintainers, use comments.</p>
+<p>OpenTofu will hide values marked as sensitive in the messages from <code>tofu plan</code> and <code>tofu apply</code>. In the following scenario, our root module has an output declared as sensitive and a module call with a sensitive output, which we then use in a resource attribute.</p>
+<p>OpenTofu will still record sensitive values in the state, and so anyone who can access the state data will have access to the sensitive values in cleartext.</p>
+<h3 id="ref-40-for">For</h3>
+<p><a href="https://github.com/opentofu/opentofu/blob/main/website/docs/language/expressions/for.mdx">Source · opentofu/opentofu</a></p>
+<h4 id="ref-41-for-expressions">for Expressions</h4>
+<p>A <em><code>for</code> expression</em> creates a complex type value by transforming another complex type value. Each element in the input value can correspond to either one or zero values in the result, and an arbitrary expression can be used to transform each input element into an output element.</p>
+<p>For example, if <code>var.list</code> were a list of strings, then the following expression would produce a tuple of strings with all-uppercase letters:</p>
+<pre><code class="language-hcl">[for s in var.list : upper(s)]
+</code></pre>
+<p>This <code>for</code> expression iterates over each element of <code>var.list</code>, and then evaluates the expression <code>upper(s)</code> with <code>s</code> set to each respective element. It then builds a new tuple value with all of the results of executing that expression in the same order.</p>
+<h4 id="ref-42-input-types">Input Types</h4>
+<p>A <code>for</code> expression's input (given after the <code>in</code> keyword) can be a list, a set, a tuple, a map, or an object.</p>
+<p>For a map or object type, like above, the <code>k</code> symbol refers to the key or attribute name of the current element. You can also use the two-symbol form with lists and tuples, in which case the additional symbol is the index of each element starting from zero, which conventionally has the symbol name <code>i</code> or <code>idx</code> unless it's helpful to choose a more specific name:</p>
+<pre><code class="language-hcl">[for i, v in var.list : "${i} is ${v}"]
+</code></pre>
+<p>The index or key symbol is always optional. If you specify only a single symbol after the <code>for</code> keyword then that symbol will always represent the <em>value</em> of each element of the input collection.</p>
+<h4 id="ref-43-result-types">Result Types</h4>
+<p>The type of brackets around the <code>for</code> expression decide what type of result it produces.</p>
+<p>This expression produces an object whose attributes are the original elements from <code>var.list</code> and their corresponding values are the uppercase versions. For example, the resulting value might be as follows:</p>
+<pre><code class="language-hcl">{
+  foo = "FOO"
+  bar = "BAR"
+  baz = "BAZ"
+}
+</code></pre>
+<p>A <code>for</code> expression alone can only produce either an object value or a tuple value, but OpenTofu's automatic type conversion rules mean that you can typically use the results in locations where lists, maps, and sets are expected.</p>
+<h4 id="ref-44-filtering-elements">Filtering Elements</h4>
+<p>A <code>for</code> expression can also include an optional <code>if</code> clause to filter elements from the source collection, producing a value with fewer elements than the source value:</p>
+<pre><code>[for s in var.list : upper(s) if s != ""]
+</code></pre>
+<p>One common reason for filtering collections in <code>for</code> expressions is to split a single source collection into two separate collections based on some criteria. For example, if the input <code>var.users</code> is a map of objects where the objects each have an attribute <code>is_admin</code> then you may wish to produce separate maps with admin vs non-admin objects:</p>
+<pre><code class="language-hcl">variable "users" {
+  type = map(object({
+    is_admin = bool
+  }))
+}
+
+locals {
+  admin_users = {
+    for name, user in var.users : name =&gt; user
+    if user.is_admin
+  }
+  regular_users = {
+    for name, user in var.users : name =&gt; user
+    if !user.is_admin
+  }
+}
+</code></pre>
+<h4 id="ref-45-element-ordering">Element Ordering</h4>
+<p>Because <code>for</code> expressions can convert from unordered types (maps, objects, sets) to ordered types (lists, tuples), OpenTofu must choose an implied ordering for the elements of an unordered collection.</p>
+<p>For maps and objects, OpenTofu sorts the elements by key or attribute name, using lexical sorting.</p>
+<p>For sets of strings, OpenTofu sorts the elements by their value, using lexical sorting.</p>
+<p>For sets of other types, OpenTofu uses an arbitrary ordering that may change in future versions. We recommend converting the expression result into a set to make it clear elsewhere in the configuration that the result is unordered. You can use the <code>toset</code> function to concisely convert a <code>for</code> expression result to be of a set type.</p>
+<pre><code class="language-hcl">toset([for e in var.set : e.example])
+</code></pre>
+<h4 id="ref-46-grouping-results">Grouping Results</h4>
+<p>If the result type is an object (using <code>{</code> and <code>}</code> delimiters) then normally the given key expression must be unique across all elements in the result, or OpenTofu will return an error.</p>
+<h3 id="ref-47-syntax-language">Syntax · Language</h3>
+<p><a href="https://github.com/opentofu/opentofu/blob/main/website/docs/language/resources/syntax.mdx">Source · opentofu/opentofu</a></p>
+<h4 id="ref-48-resource-blocks">Resource Blocks</h4>
+<p><em>Resources</em> are the most important element in the OpenTofu language. Each resource block describes one or more infrastructure objects, such as virtual networks, compute instances, or higher-level components such as DNS records.</p>
+<h4 id="ref-49-resource-syntax">Resource Syntax</h4>
+<p>Resource declarations can include a number of advanced features, but only a small subset are required for initial use. More advanced syntax features, such as single resource declarations that produce multiple similar remote objects, are described later in this page.</p>
+<pre><code class="language-hcl">resource "aws_instance" "web" {
+  ami           = "ami-a1b2c3d4"
+  instance_type = "t2.micro"
+}
+</code></pre>
+<p>A <code>resource</code> block declares a resource of a given type ("aws_instance") with a given local name ("web"). The name is used to refer to this resource from elsewhere in the same module, but has no significance outside that module's scope.</p>
+<p>The resource type and name together serve as an identifier for a given resource and so must be unique within a module.</p>
+<p>Within the block body (between <code>{</code> and <code>}</code>) are the configuration arguments for the resource itself. Most arguments in this section depend on the resource type, and indeed in this example both <code>ami</code> and <code>instance_type</code> are arguments defined specifically for the <code>aws_instance</code> resource type.</p>
+<p>Resource names must start with a letter or underscore, and may contain only letters, digits, underscores, and dashes.</p>
+<h4 id="ref-50-resource-types">Resource Types</h4>
+<p>Each resource is associated with a single <em>resource type</em>, which determines the kind of infrastructure object it manages and what arguments and other attributes the resource supports.</p>
+<h4 id="ref-51-providers">Providers</h4>
+<p>Each resource type is implemented by a provider, which is a plugin for OpenTofu that offers a collection of resource types. A provider usually provides resources to manage a single cloud or on-premises infrastructure platform. Providers are distributed separately from OpenTofu itself, but OpenTofu can automatically install most providers when initializing a working directory.</p>
+<p>In order to manage resources, a module must specify which providers it requires. Additionally, most providers need some configuration in order to access their remote APIs, and the root module must provide that configuration.</p>
+<p>Provider Requirements, for declaring which providers a module uses.</p>
+<p>Provider Configuration, for configuring provider settings.</p>
+<p>OpenTofu usually automatically determines which provider to use based on a resource type's name. (By convention, resource type names start with their provider's preferred local name.) When using multiple configurations of a provider (or non-preferred local provider names), you must use the <code>provider</code> meta-argument to manually choose an alternate provider configuration. See the <code>provider</code> meta-argument for more details.</p>
+<h4 id="ref-52-resource-arguments">Resource Arguments</h4>
+<p>Most of the arguments within the body of a <code>resource</code> block are specific to the selected resource type. The resource type's documentation lists which arguments are available and how their values should be formatted.</p>
+<p>The values for resource arguments can make full use of expressions and other dynamic OpenTofu language features.</p>
+<p>There are also some <em>meta-arguments</em> that are defined by OpenTofu itself and apply across all resource types. (See Meta-Arguments below.)</p>
+<h4 id="ref-53-documentation-for-resource-types">Documentation for Resource Types</h4>
+<p>Every provider has its own documentation, describing its resource types and their arguments.</p>
+<p>Most publicly available providers are distributed on the Public Terraform Registry, which also hosts their documentation. When viewing a provider's page on the OpenTofu Registry, you can click the "Documentation" link in the header to browse its documentation. Provider documentation on the registry is versioned, and you can use the dropdown version menu in the header to switch which version's documentation you are viewing.</p>
+<h2 id="ref-54-encryption-variables-expressions-types">Encryption · Variables · Expressions · Types</h2>
+<h3 id="ref-55-encryption">Encryption</h3>
+<p><a href="https://github.com/opentofu/opentofu/blob/main/website/docs/language/state/encryption.mdx">Source · opentofu/opentofu</a></p>
+<h4 id="ref-56-state-and-plan-encryption">State and Plan Encryption</h4>
+<p>OpenTofu supports encrypting state and plan files at rest, both for local storage and when using a backend. In addition, you can also use encryption with the <code>terraform_remote_state</code> data source. This page explains how to set up encryption and what encryption method is suitable for which use case.</p>
+<h4 id="ref-57-general-guidance-and-pitfalls-please-read">General guidance and pitfalls (please read)</h4>
+<p>When you enable encryption, your state and plan files become unrecoverable without the appropriate encryption key. Please make sure you read this section carefully before enabling encryption.</p>
+<p>When you enable encryption, OpenTofu will encrypt state data <em>at rest</em>. If an attacker were to gain access to your state file, they should not be able to read it and use the sensitive values (e.g. access keys) contained in the state file.</p>
+<p>However, encryption does not protect against data loss (your state file getting damaged) and it also does not protect against replay attack (an attacker using an older state or plan file and tricking you into running it). Additionally, OpenTofu does not and cannot protect the sensitive values in the state file from the person running the <code>tofu</code> command.</p>
+<p>When you enable encryption, consider who needs access to your state file directly. If you have more than a very small number of people with access needs, you may want to consider running your production <code>plan</code> and <code>apply</code> runs from a continuous integration system to protect both the encryption key and the sensitive values in your state.</p>
+<p>You will also need to decide what kind of key you would like to use based on your security requirements. You can either opt for a static passphrase or you can choose a key management system. If you opt for a key management system, it is imperative to configure automatic key rotation for some encryption methods. This is particularly crucial if the encryption algorithm you choose has the potential to reach a point of 'key saturation', where the maximum safe usage limit of the key is approached, such as AES-GCM. You can find more information about this in the encryption methods section below.</p>
+<p>If you use a key management system (AWS KMS, GCP Cloud KMS, Azure Key Vault, or OpenBao), use a separate key for each state file rather than sharing one key across many states. See Key providers for the reasoning.</p>
+<p>Finally, before enabling encryption, please exercise your disaster recovery plan and make a temporary backup of your unencrypted state file. Also, make sure you have backups of your keys. Once you enable encryption, OpenTofu cannot read your state file without the correct key.</p>
+<h4 id="ref-58-migrating-from-an-unencrypted-state-plan">Migrating from an unencrypted state/plan</h4>
+<p>If you have a pre-existing state file and want to enable encryption, simply enabling encryption is not enough as OpenTofu will refuse to read plain text data. This is a protection mechanism to prevent OpenTofu from reading manipulated, unencrypted data. Please see the initial setup section below for detailed migration instructions.</p>
+<h4 id="ref-59-compatibility-guarantee">Compatibility guarantee</h4>
+<p>Research in cryptography can change the state of the art quickly. We will support all key providers and methods as documented for +1 minor version, but may introduce new versions of the same key providers and methods (e.g. <code>aes_gcm_v2</code>), or new key providers and methods in any minor version. If we deprecate a key provider or method, you will receive a warning on the console when running <code>tofu plan</code> or <code>tofu apply</code>. If you receive such a warning, please switch before upgrading to the next version.</p>
+<h3 id="ref-60-variables">Variables</h3>
+<p><a href="https://github.com/opentofu/opentofu/blob/main/website/docs/language/values/variables.mdx">Source · opentofu/opentofu</a></p>
+<h4 id="ref-61-input-variables">Input Variables</h4>
+<p>Input variables let you customize aspects of modules without altering the module's own source code. This functionality allows you to share modules across different OpenTofu configurations, making your module composable and reusable.</p>
+<p>When you declare variables in the root module of your configuration, you can set their values using CLI options and environment variables. When you declare them in child modules, the calling module should pass values in the <code>module</code> block.</p>
+<p>For brevity, input variables are often referred to as just "variables" or "OpenTofu variables" when it is clear from context what sort of variable is being discussed. Other kinds of variables in OpenTofu include <em>environment variables</em> (set by the shell where OpenTofu runs) and <em>expression variables</em> (used to indirectly represent a value in an expression).</p>
+<h4 id="ref-62-declaring-an-input-variable">Declaring an Input Variable</h4>
+<p>The label after the <code>variable</code> keyword is a name for the variable, which must be unique among all variables in the same module. This name is used to assign a value to the variable from outside and to reference the variable's value from within the module.</p>
+<p>The name of a variable can be any valid identifier <em>except</em> the following: <code>source</code>, <code>version</code>, <code>providers</code>, <code>count</code>, <code>for_each</code>, <code>lifecycle</code>, <code>depends_on</code>, <code>locals</code>.</p>
+<p>These names are reserved for meta-arguments in module configuration blocks, and cannot be declared as variable names.</p>
+<h4 id="ref-63-arguments">Arguments</h4>
+<p><code>default</code> - A default value which then makes the variable optional.</p>
+<p><code>type</code> - This argument specifies what value types are accepted for the variable.</p>
+<p><code>description</code> - This specifies the input variable's documentation.</p>
+<p><code>validation</code> - A block to define validation rules, usually in addition to type constraints.</p>
+<p><code>sensitive</code> - Limits OpenTofu UI output when the variable is used in configuration.</p>
+<p><code>ephemeral</code> - Limits the usage of the variable to ephemeral contexts.</p>
+<p><code>nullable</code> - Specify if the variable can be <code>null</code> within the module.</p>
+<p><code>deprecated</code> - Mark the variable as deprecated to warn callers about migration.</p>
+<p><code>const</code> - Value must be constant (evaluated without state).</p>
+<h4 id="ref-64-default-values">Default values</h4>
+<p>The variable declaration can also include a <code>default</code> argument. If present, the variable is considered to be <em>optional</em> and the default value will be used if no value is set when calling the module or running OpenTofu. The <code>default</code> argument requires a literal value and cannot reference other objects in the configuration.</p>
+<h4 id="ref-65-type-constraints">Type Constraints</h4>
+<p>The <code>type</code> argument in a <code>variable</code> block allows you to restrict the type of value that will be accepted as the value for a variable. If no type constraint is set then a value of any type is accepted.</p>
+<p>While type constraints are optional, we recommend specifying them; they can serve as helpful reminders for users of the module, and they allow OpenTofu to return a helpful error message if the wrong type is used.</p>
+<p>If both the <code>type</code> and <code>default</code> arguments are specified, the given default value must be convertible to the specified type.</p>
+<h4 id="ref-66-input-variable-documentation">Input Variable Documentation</h4>
+<p>Because the input variables of a module are part of its user interface, you can briefly describe the purpose of each variable using the optional <code>description</code> argument:</p>
+<pre><code class="language-hcl">variable "image_id" {
+  type        = string
+  description = "The id of the machine image (AMI) to use for the server."
+}
+</code></pre>
+<p>The description should concisely explain the purpose of the variable and what kind of value is expected. This description string might be included in documentation about the module, and so it should be written from the perspective of the user of the module rather than its maintainer. For commentary for module maintainers, use comments.</p>
+<h3 id="ref-67-expressions-types">Expressions · Types</h3>
+<p><a href="https://github.com/opentofu/opentofu/blob/main/website/docs/language/expressions/types.mdx">Source · opentofu/opentofu</a></p>
+<h4 id="ref-68-types-and-values">Types and Values</h4>
+<p>The result of an expression is a <em>value</em>. All values have a <em>type</em>, which dictates where that value can be used and what transformations can be applied to it.</p>
+<h4 id="ref-69-types">Types</h4>
+<p><code>string</code>: a sequence of Unicode characters representing some text, like <code>"hello"</code>.</p>
+<p><code>number</code>: a numeric value. The <code>number</code> type can represent both whole numbers like <code>15</code> and fractional values like <code>6.283185</code>.</p>
+<p><code>bool</code>: a boolean value, either <code>true</code> or <code>false</code>. <code>bool</code> values can be used in conditional logic.</p>
+<p><code>list</code>: a sequence of values, like <code>["us-west-1a", "us-west-1c"]</code>. Elements in a list are identified by consecutive whole numbers, starting with zero.</p>
+<p><code>set</code>: a collection of unique values that do not have any secondary identifiers or ordering.</p>
+<p><code>map</code>: a group of values identified by named labels, like <code>{name = "Mabel", age = 52}</code>.</p>
+<p>Strings, numbers, and bools are sometimes called <em>primitive types.</em> Lists and sets are forms of tuples. Maps are a form of objects. Tuples and maps are sometimes called <em>complex types,</em> <em>structural types,</em> or <em>collection types.</em> See Type Constraints for a more detailed description of complex types.</p>
+<p><code>null</code>: a value that represents <em>absence</em> or <em>omission.</em> If you set an argument of a resource to <code>null</code>, OpenTofu behaves as though you had completely omitted it — it will use the argument's default value if it has one, or raise an error if the argument is mandatory. <code>null</code> is most useful in conditional expressions, so you can dynamically omit an argument if a condition isn't met.</p>
+<h4 id="ref-70-literal-expressions">Literal Expressions</h4>
+<p>A <em>literal expression</em> is an expression that directly represents a particular constant value. OpenTofu has a literal expression syntax for each of the value types described above.</p>
+<h4 id="ref-71-strings">Strings</h4>
+<p>Strings are usually represented by a double-quoted sequence of Unicode characters, <code>"like this"</code>. There is also a "heredoc" syntax for more complex strings.</p>
+<p>String literals are the most complex kind of literal expression in OpenTofu, and have their own page of documentation. See Strings for information about escape sequences, the heredoc syntax, interpolation, and template directives.</p>
+<h4 id="ref-72-numbers">Numbers</h4>
+<p>Numbers are represented by unquoted sequences of digits with or without a decimal point, like <code>15</code> or <code>6.283185</code>.</p>
+<h4 id="ref-73-bools">Bools</h4>
+<p>Bools are represented by the unquoted symbols <code>true</code> and <code>false</code>.</p>
+<h4 id="ref-74-null">Null</h4>
+<p>The null value is represented by the unquoted symbol <code>null</code>.</p>
+<h4 id="ref-75-lists-tuples">Lists/Tuples</h4>
+<p>Lists/tuples are represented by a pair of square brackets containing a comma-separated sequence of values, like <code>["a", 15, true]</code>.</p>
+<p>List literals can be split into multiple lines for readability, but always require a comma between values. A comma after the final value is allowed, but not required. Values in a list can be arbitrary expressions.</p>
+<h4 id="ref-76-maps-objects">Maps/Objects</h4>
+<p>Maps/objects are represented by a pair of curly braces containing a series of <code>=</code> pairs:</p>
+<pre><code class="language-hcl">{
+  name = "John"
+  age  = 52
+}
+</code></pre>
+<p>Key/value pairs can be separated by either a comma or a line break.</p>
+<p>The values in a map can be arbitrary expressions.</p>
+<p>The keys in a map must be strings; they can be left unquoted if they are a valid identifier, but must be quoted otherwise. You can use a non-literal string expression as a key by wrapping it in parentheses, like <code>(var.business_unit_tag_name) = "SRE"</code>.</p>
+<h4 id="ref-77-indices-and-attributes">Indices and Attributes</h4>
+<p>Elements of list/tuple and map/object values can be accessed using the square-bracket index notation, like <code>local.list[3]</code>. The expression within the brackets must be a whole number for list and tuple values or a string for map and object values.</p>
+<h2 id="ref-78-behavior-strings-references">Behavior · Strings · References</h2>
+<h3 id="ref-79-behavior">Behavior</h3>
+<p><a href="https://github.com/opentofu/opentofu/blob/main/website/docs/language/resources/behavior.mdx">Source · opentofu/opentofu</a></p>
+<h4 id="ref-80-resource-behavior">Resource Behavior</h4>
+<p>A <code>resource</code> block declares that you want a particular infrastructure object to exist with the given settings. If you are writing a new configuration for the first time, the resources it defines will exist <em>only</em> in the configuration, and will not yet represent real infrastructure objects in the target platform.</p>
+<p><em>Applying</em> an OpenTofu configuration is the process of creating, updating, and destroying real infrastructure objects in order to make their settings match the configuration.</p>
+<h4 id="ref-81-how-opentofu-applies-a-configuration">How OpenTofu Applies a Configuration</h4>
+<p>When OpenTofu creates a new infrastructure object represented by a <code>resource</code> block, the identifier for that real object is saved in OpenTofu's state, allowing it to be updated and destroyed in response to future changes. For resource blocks that already have an associated infrastructure object in the state, OpenTofu compares the actual configuration of the object with the arguments given in the configuration and, if necessary, updates the object to match the configuration.</p>
+<p><em>Create</em> resources that exist in the configuration but are not associated with a real infrastructure object in the state.</p>
+<p><em>Destroy</em> resources that exist in the state but no longer exist in the configuration.</p>
+<p><em>Forget</em> resources that exist in the state but no longer in the configuration and are referenced in a <code>removed</code> block within the configuration.</p>
+<p><em>Update in-place</em> resources whose arguments have changed.</p>
+<p><em>Destroy and re-create</em> resources whose arguments have changed but which cannot be updated in-place due to remote API limitations.</p>
+<p>This general behavior applies for all resources, regardless of type. The details of what it means to create, update, or destroy a resource are different for each resource type, but this standard set of verbs is common across them all.</p>
+<p>The meta-arguments within <code>resource</code> blocks, documented in the sections below, allow some details of this standard resource behavior to be customized on a per-resource basis.</p>
+<h4 id="ref-82-accessing-resource-attributes">Accessing Resource Attributes</h4>
+<p>Expressions within an OpenTofu module can access information about resources in the same module, and you can use that information to help configure other resources. Use the <code>..</code> syntax to reference a resource attribute in an expression.</p>
+<p>In addition to arguments specified in the configuration, resources often provide read-only attributes with information obtained from the remote API; this often includes things that can't be known until the resource is created, like the resource's unique random ID.</p>
+<p>Many providers also include data sources, which are a special type of resource used only for looking up information.</p>
+<p>For a list of the attributes a resource or data source type provides, consult its documentation; these are generally included in a second list below its list of configurable arguments.</p>
+<h4 id="ref-83-resource-dependencies">Resource Dependencies</h4>
+<p>Most resources in a configuration don't have any particular relationship, and OpenTofu can make changes to several unrelated resources in parallel.</p>
+<p>However, some resources must be processed after other specific resources; sometimes this is because of how the resource works, and sometimes the resource's configuration just requires information generated by another resource.</p>
+<p>Most resource dependencies are handled automatically. OpenTofu analyses any expressions within a <code>resource</code> block to find references to other objects, and treats those references as implicit ordering requirements when creating, updating, or destroying resources. Since most resources with behavioral dependencies on other resources also refer to those resources' data, it's usually not necessary to manually specify dependencies between resources.</p>
+<h3 id="ref-84-strings">Strings</h3>
+<p><a href="https://github.com/opentofu/opentofu/blob/main/website/docs/language/expressions/strings.mdx">Source · opentofu/opentofu</a></p>
+<h4 id="ref-85-strings-and-templates">Strings and Templates</h4>
+<p>String literals are the most complex kind of literal expression in OpenTofu, and also the most commonly used.</p>
+<p>OpenTofu supports both a quoted syntax and a "heredoc" syntax for strings. Both of these syntaxes support template sequences for interpolating values and manipulating text.</p>
+<h4 id="ref-86-quoted-strings">Quoted Strings</h4>
+<p>A quoted string is a series of characters delimited by straight double-quote characters (<code>"</code>).</p>
+<pre><code>"hello"
+</code></pre>
+<h4 id="ref-87-heredoc-strings">Heredoc Strings</h4>
+<p>OpenTofu also supports a "heredoc" style of string literal inspired by Unix shell languages, which allows multi-line strings to be expressed more clearly.</p>
+<pre><code class="language-hcl">&lt;&lt;EOT
+hello
+world
+EOT
+</code></pre>
+<p>A heredoc marker (<code>&amp;lt;&amp;lt;</code> or <code>&amp;lt;&amp;lt;-</code> — two less-than signs, with an optional hyphen for indented heredocs)</p>
+<p>A delimiter word of your own choosing</p>
+<p>The contents of the string, which can span any number of lines</p>
+<p>The delimiter word you chose, alone on its own line (with indentation allowed for indented heredocs)</p>
+<p>The <code>&amp;lt;&amp;lt;</code> marker followed by any identifier at the end of a line introduces the sequence. OpenTofu then processes the following lines until it finds one that consists entirely of the identifier given in the introducer.</p>
+<h4 id="ref-88-generating-json-or-yaml">Generating JSON or YAML</h4>
+<p>Don't use "heredoc" strings to generate JSON or YAML. Instead, use the <code>jsonencode</code> function or the <code>yamlencode</code> function so that OpenTofu can be responsible for guaranteeing valid JSON or YAML syntax.</p>
+<pre><code class="language-hcl">  example = jsonencode({
+    a = 1
+    b = "hello"
+  })
+</code></pre>
+<h4 id="ref-89-indented-heredocs">Indented Heredocs</h4>
+<p>The standard heredoc form (shown above) treats all space characters as literal spaces. If you don't want each line to begin with spaces, then each line must be flush with the left margin, which can be awkward for expressions in an indented block:</p>
+<pre><code class="language-hcl">block {
+  value = &lt;&lt;EOT
+hello
+world
+EOT
+}
+</code></pre>
+<p>In this case, OpenTofu analyses the lines in the sequence to find the one with the smallest number of leading spaces, and then trims that many spaces from the beginning of all of the lines, leading to the following result:</p>
+<pre><code>hello
+  world
+</code></pre>
+<h4 id="ref-90-escape-sequences">Escape Sequences</h4>
+<p>Backslash sequences are not interpreted as escapes in a heredoc string expression. Instead, the backslash character is interpreted literally.</p>
+<h4 id="ref-91-interpolation">Interpolation</h4>
+<p>A <code>${... }</code> sequence is an <em>interpolation,</em> which evaluates the expression given between the markers, converts the result to a string if necessary, and then inserts it into the final string:</p>
+<pre><code class="language-hcl">"Hello, ${var.name}!"
+</code></pre>
+<h4 id="ref-92-directives">Directives</h4>
+<p>A <code>%{... }</code> sequence is a <em>directive</em>, which allows for conditional results and iteration over collections, similar to conditional and <code>for</code> expressions.</p>
+<p>The following directives are supported:</p>
+<pre><code class="language-hcl">  "Hello, %{ if var.name != "" }${var.name}%{ else }unnamed%{ endif }!"
+</code></pre>
+<p>The <code>else</code> portion may be omitted, in which case the result is an empty string if the condition expression returns <code>false</code>.</p>
+<pre><code class="language-hcl">  &lt;&lt;EOT
+  %{ for ip in aws_instance.example[*].private_ip }
+  server ${ip}
+  %{ endfor }
+  EOT
+</code></pre>
+<p>The name given immediately after the <code>for</code> keyword is used as a temporary variable name which can then be referenced from the nested template.</p>
+<h3 id="ref-93-references">References</h3>
+<p><a href="https://github.com/opentofu/opentofu/blob/main/website/docs/language/expressions/references.mdx">Source · opentofu/opentofu</a></p>
+<h4 id="ref-94-references-to-named-values">References to Named Values</h4>
+<p>OpenTofu makes several kinds of named values available. Each of these names is an expression that references the associated value. You can use them as standalone expressions, or combine them with other expressions to compute new values.</p>
+<h4 id="ref-95-types-of-named-values">Types of Named Values</h4>
+<p>Filesystem and workspace info</p>
+<p>The sections below explain each kind of named value in detail.</p>
+<p>Although many of these names use dot-separated paths that resemble attribute notation for elements of object values, they are not implemented as real objects. This means you must use them exactly as written: you cannot use square-bracket notation to replace the dot-separated paths, and you cannot iterate over the "parent object" of a named entity; for example, you cannot use <code>aws_instance</code> in a <code>for</code> expression to iterate over every AWS instance resource.</p>
+<h4 id="ref-96-resources">Resources</h4>
+<p><code>.</code> represents a managed resource of the given type and name.</p>
+<p>If the resource doesn't use <code>count</code> or <code>for_each</code>, the reference's value is an object. The resource's attributes are elements of the object, and you can access them using dot or square bracket notation.</p>
+<p>If the resource has the <code>count</code> argument set, the reference's value is a <em>list</em> of objects representing its instances.</p>
+<p>If the resource has the <code>for_each</code> argument set, the reference's value is a <em>map</em> of objects representing its instances.</p>
+<p>Any named value that does not match another pattern listed below will be interpreted by OpenTofu as a reference to a managed resource.</p>
+<h4 id="ref-97-input-variables">Input Variables</h4>
+<p><code>var.</code> is the value of the input variable of the given name.</p>
+<p>If the variable has a type constraint (<code>type</code> argument) as part of its declaration, OpenTofu will automatically convert the caller's given value to conform to the type constraint.</p>
+<p>For that reason, you can safely assume that a reference using <code>var.</code> will always produce a value that conforms to the type constraint, even if the caller provided a value of a different type that was automatically converted.</p>
+<p>In particular, note that if you define a variable as being of an object type with particular attributes then only <em>those specific attributes</em> will be available in expressions elsewhere in the module, even if the caller actually passed in a value with additional attributes. You must define in the type constraint all of the attributes you intend to use elsewhere in your module.</p>
+<h4 id="ref-98-local-values">Local Values</h4>
+<p><code>local.</code> is the value of the local value of the given name.</p>
+<p>Local values can refer to other local values, even within the same <code>locals</code> block, as long as you don't introduce circular dependencies.</p>
+<h4 id="ref-99-child-module-outputs">Child Module Outputs</h4>
+<p><code>module.</code> is an value representing the results of a <code>module</code> block.</p>
+<p>If the corresponding <code>module</code> block does not have either <code>count</code> nor <code>for_each</code> set then the value will be an object with one attribute for each output value defined in the child module. To access one of the module's output values, use <code>module..</code>.</p>
+<p>If the corresponding <code>module</code> uses <code>for_each</code> then the value will be a map of objects whose keys correspond with the keys in the <code>for_each</code> expression, and whose values are each objects with one attribute for each output value defined in the child module, each representing one module instance.</p>
+<h2 id="ref-100-requirements-providers-configuration-conditionals">Requirements · Providers · Configuration · Conditionals</h2>
+<h3 id="ref-101-requirements">Requirements</h3>
+<p><a href="https://github.com/opentofu/opentofu/blob/main/website/docs/language/providers/requirements.mdx">Source · opentofu/opentofu</a></p>
+<h4 id="ref-102-provider-requirements">Provider Requirements</h4>
+<p>OpenTofu relies on plugins called "providers" to interact with remote systems. OpenTofu configurations must declare which providers they require, so that OpenTofu can install and use them. This page documents how to declare providers so OpenTofu can install them.</p>
+<p>Additionally, some providers require configuration (like endpoint URLs or cloud regions) before they can be used. The Provider Configuration page documents how to configure settings for providers.</p>
+<h4 id="ref-103-requiring-providers">Requiring Providers</h4>
+<p>Each module must declare which providers it requires, so that OpenTofu can install and use them. Provider requirements are declared in a <code>required_providers</code> block.</p>
+<p>A provider requirement consists of a local name, a source location, and a version constraint:</p>
+<pre><code class="language-hcl">terraform {
+  required_providers {
+    mycloud = {
+      source  = "mycorp/mycloud"
+      version = "~&gt; 1.0"
+    }
+  }
+}
+</code></pre>
+<p>The <code>required_providers</code> block must be nested inside the top-level <code>terraform</code> block (which can also contain other settings).</p>
+<p><code>source</code> - the global source address for the provider you intend to use, such as <code>hashicorp/aws</code>.</p>
+<p><code>version</code> - a version constraint specifying which subset of available provider versions the module is compatible with.</p>
+<h4 id="ref-104-names-and-addresses">Names and Addresses</h4>
+<p>A unique <em>source address,</em> which is only used when requiring a provider.</p>
+<p>A <em>local name,</em> which is used everywhere else in a module.</p>
+<h4 id="ref-105-local-names">Local Names</h4>
+<p>Local names are module-specific, and are assigned when requiring a provider. Local names must be unique per-module.</p>
+<p>Users of a provider can choose any local name for it. However, nearly every provider has a <em>preferred local name,</em> which it uses as a prefix for all of its resource types. (For example, resources from <code>hashicorp/aws</code> all begin with <code>aws</code>, like <code>aws_instance</code> or <code>aws_security_group</code>.)</p>
+<p>Whenever possible, you should use a provider's preferred local name. This makes your configurations easier to understand, and lets you omit the <code>provider</code> meta-argument from most of your resources. (If a resource doesn't specify which provider configuration to use, OpenTofu interprets the first word of the resource type as a local provider name.)</p>
+<h4 id="ref-106-source-addresses">Source Addresses</h4>
+<p>A provider's source address is its global identifier. It also specifies the primary location where OpenTofu can download it.</p>
+<p>Hostname (optional): The hostname of the registry that distributes the provider. If omitted, this defaults to <code>registry.opentofu.org</code>.</p>
+<p>Namespace: An organizational namespace within the specified registry. In most cases this represents the organization that publishes the provider. This field may have other meanings for other registry hosts.</p>
+<p>Type: A short name for the platform or system the provider manages. Must be unique within a particular namespace on a particular registry host.</p>
+<p>The type is usually the provider's preferred local name. (There are exceptions; for example, <code>hashicorp/google-beta</code> is an alternate release channel for <code>hashicorp/google</code>, so its preferred local name is <code>google</code>. If in doubt, check the provider's documentation.)</p>
+<p>For example, the official HTTP provider belongs to the <code>hashicorp</code> namespace on <code>registry.opentofu.org</code>, so its source address is <code>registry.opentofu.org/hashicorp/http</code> or, more commonly, just <code>hashicorp/http</code>.</p>
+<p>The source address with all three components given explicitly is called the provider's <em>fully-qualified address</em>. You will see fully-qualified address in various outputs, like error messages, but in most cases a simplified display version is used. This display version omits the source host when it is the public registry, so you may see the shortened version <code>"hashicorp/random"</code> instead of <code>"registry.opentofu.org/hashicorp/random"</code>.</p>
+<h3 id="ref-107-providers-configuration">Providers · Configuration</h3>
+<p><a href="https://github.com/opentofu/opentofu/blob/main/website/docs/language/providers/configuration.mdx">Source · opentofu/opentofu</a></p>
+<h4 id="ref-108-provider-configuration">Provider Configuration</h4>
+<p>Providers allow OpenTofu to interact with cloud providers, SaaS providers, and other APIs.</p>
+<p>Some providers require you to configure them with endpoint URLs, cloud regions, or other settings before OpenTofu can use them. This page documents how to configure settings for providers.</p>
+<p>Additionally, all OpenTofu configurations must declare which providers they require so that OpenTofu can install and use them. The Provider Requirements page documents how to declare providers so OpenTofu can install them.</p>
+<p>A provider configuration is defined using a <code>provider</code> block:</p>
+<pre><code class="language-hcl">provider "google" {
+  project = "acme-app"
+  region  = "us-central1"
+}
+</code></pre>
+<p>The name given in the block header (<code>"google"</code> in this example) is the local name of the provider to configure. Each module has its own namespace of provider local names, defined in its <code>required_providers</code> block.</p>
+<p>The body of the block (between <code>{</code> and <code>}</code>) contains configuration arguments for the provider. Most arguments in this section are defined by the provider itself; in this example both <code>project</code> and <code>region</code> are specific to the <code>google</code> provider.</p>
+<p>You can use expressions in the values of these configuration arguments, but can only refer to values that are known before the configuration is applied. This means you can safely reference input variables, but not attributes exported by resources unless they are defined directly in the configuration or documented as being available during the planning phase.</p>
+<p>You can use ephemeral values to configure a provider. These can come from multiple places, such as variables, outputs or ephemeral resources. A provider configuration example is included in the ephemeral documentation.</p>
+<p>A provider's documentation should list which configuration arguments it expects. For providers distributed on the Public OpenTofu Registry, versioned documentation is available on each provider's page, via the "Documentation" link in the provider's header.</p>
+<p>Some providers can use shell environment variables (or other alternate sources, like VM instance profiles) as values for some of their arguments; when available, we recommend using this as a way to keep credentials out of your version-controlled OpenTofu code.</p>
+<p><code>alias</code>, for defining additional configurations for the same provider</p>
+<p><code>for_each</code>, for defining multiple dynamic instances of a provider configuration</p>
+<p><code>version</code>, which we no longer recommend (use provider requirements instead)</p>
+<p>Unlike many other objects in the OpenTofu language, a <code>provider</code> block may be omitted if its contents would otherwise be empty. OpenTofu assumes an empty default configuration for any provider that is not explicitly configured.</p>
+<p>You can optionally define multiple configurations for the same provider, and select which one to use on a per-resource or per-module basis. The primary reason for this is to support multiple regions for a cloud platform; other examples include targeting multiple Docker hosts, multiple Consul hosts, etc.</p>
+<p>To create multiple configurations for a given provider, include multiple <code>provider</code> blocks with the same provider name. For each additional non-default configuration, use the <code>alias</code> meta-argument to provide an extra name segment. A provider configuration with an alias is called an <em>alternate provider configuration</em>. For example:</p>
+<pre><code class="language-hcl"># The default provider configuration; resources that begin with `aws_` will use
+# it as the default, and it can be referenced as `aws`.
+provider "aws" {
+  region = "us-east-1"
+}
+
+# Alternate provider configuration for west coast region; resources can
+# reference this as `aws.west`.
+provider "aws" {
+  alias  = "west"
+  region = "us-west-2"
+}
+</code></pre>
+<p>To declare a configuration alias within a module in order to receive an alternate provider configuration from the parent module, add the <code>configuration_aliases</code> argument to that provider's <code>required_providers</code> entry. The following example declares both the <code>mycloud</code> and <code>mycloud.alternate</code> provider configuration names within the containing module:</p>
+<pre><code class="language-hcl">terraform {
+  required_providers {
+    mycloud = {
+      source  = "mycorp/mycloud"
+      version = "~&gt; 1.0"
+      configuration_aliases = [ mycloud.alternate ]
+    }
+  }
+}
+</code></pre>
+<h3 id="ref-109-conditionals">Conditionals</h3>
+<p><a href="https://github.com/opentofu/opentofu/blob/main/website/docs/language/expressions/conditionals.mdx">Source · opentofu/opentofu</a></p>
+<h4 id="ref-110-conditional-expressions">Conditional Expressions</h4>
+<p>A <em>conditional expression</em> uses the value of a boolean expression to select one of two values.</p>
+<h4 id="ref-111-syntax">Syntax</h4>
+<p>The syntax of a conditional expression is as follows:</p>
+<pre><code class="language-hcl">condition ? true_val : false_val
+</code></pre>
+<p>If <code>condition</code> is <code>true</code> then the result is <code>true_val</code>. If <code>condition</code> is <code>false</code> then the result is <code>false_val</code>.</p>
+<p>A common use of conditional expressions is to define defaults to replace invalid values:</p>
+<pre><code>var.a != "" ? var.a : "default-a"
+</code></pre>
+<p>If <code>var.a</code> is an empty string then the result is <code>"default-a"</code>, but otherwise it is the actual value of <code>var.a</code>.</p>
+<h4 id="ref-112-conditions">Conditions</h4>
+<p>The condition can be any expression that resolves to a boolean value. This will usually be an expression that uses the equality, comparison, or logical operators.</p>
+<h4 id="ref-113-custom-condition-checks">Custom Condition Checks</h4>
+<p>You can create conditions that produce custom error messages for several types of objects in a configuration. For example, you can add a condition to an input variable that checks whether incoming image IDs are formatted properly.</p>
+<p>Refer to Custom Condition Checks for details.</p>
+<h4 id="ref-114-result-types">Result Types</h4>
+<p>The two result values may be of any type, but they must both be of the <em>same</em> type so that OpenTofu can determine what type the whole conditional expression will return without knowing the condition value.</p>
+<p>If the two result expressions don't produce the same type then OpenTofu will attempt to find a type that they can both convert to, and make those conversions automatically if so.</p>
+<p>Relying on this automatic conversion behavior can be confusing for those who are not familiar with OpenTofu's conversion rules though, so we recommend being explicit using type conversion functions in any situation where there may be some uncertainty about the expected result type.</p>
+<h2 id="ref-115-type-constraints-backends-configuration">Type constraints · Backends · Configuration</h2>
+<h3 id="ref-116-type-constraints">Type constraints</h3>
+<p><a href="https://github.com/opentofu/opentofu/blob/main/website/docs/language/expressions/type-constraints.mdx">Source · opentofu/opentofu</a></p>
+<p>OpenTofu module authors and provider developers can use detailed type constraints to validate user-provided values for their input variables and resource arguments. This requires some additional knowledge about OpenTofu's type system, but allows you to build a more resilient user interface for your modules and resources.</p>
+<h4 id="ref-117-type-keywords-and-constructors">Type Keywords and Constructors</h4>
+<p>Type constraints are expressed using a mixture of <em>type keywords</em> and function-like constructs called <em>type constructors.</em></p>
+<p>Type keywords are unquoted symbols that represent a static type.</p>
+<p>Type constructors are unquoted symbols followed by a pair of parentheses, which contain an argument that specifies more information about the type. Without its argument, a type constructor does not fully represent a type; instead, it represents a <em>kind</em> of similar types.</p>
+<p>Type constraints look like other kinds of OpenTofu expressions, but are a special syntax. Within the OpenTofu language, they are only valid in the <code>type</code> argument of an input variable.</p>
+<h4 id="ref-118-primitive-types">Primitive Types</h4>
+<p><code>string</code>: a sequence of Unicode characters representing some text, such as <code>"hello"</code>.</p>
+<p><code>number</code>: a numeric value. The <code>number</code> type can represent both whole numbers like <code>15</code> and fractional values such as <code>6.283185</code>.</p>
+<p><code>bool</code>: either <code>true</code> or <code>false</code>. <code>bool</code> values can be used in conditional logic.</p>
+<h4 id="ref-119-conversion-of-primitive-types">Conversion of Primitive Types</h4>
+<p>The OpenTofu language will automatically convert <code>number</code> and <code>bool</code> values to <code>string</code> values when needed, and vice-versa as long as the string contains a valid representation of a number or boolean value.</p>
+<h4 id="ref-120-complex-types">Complex Types</h4>
+<p>A <em>complex</em> type is a type that groups multiple values into a single value. Complex types are represented by type constructors, but several of them also have shorthand keyword versions.</p>
+<p>There are two categories of complex types: collection types (for grouping similar values), and structural types (for grouping potentially dissimilar values).</p>
+<h4 id="ref-121-collection-types">Collection Types</h4>
+<p>A <em>collection</em> type allows multiple values of <em>one</em> other type to be grouped together as a single value. The type of value <em>within</em> a collection is called its <em>element type.</em> All collection types must have an element type, which is provided as the argument to their constructor.</p>
+<p>For example, the type <code>list(string)</code> means "list of strings", which is a different type than <code>list(number)</code>, a list of numbers. All elements of a collection must always be of the same type.</p>
+<p><code>list(...)</code>: a sequence of values identified by consecutive whole numbers starting with zero.</p>
+<p>The keyword <code>list</code> is a shorthand for <code>list(any)</code>, which accepts any element type as long as every element is the same type. This is for compatibility with older configurations; for new code, we recommend using the full form.</p>
+<p><code>map(...)</code>: a collection of values where each is identified by a string label.</p>
+<p>The keyword <code>map</code> is a shorthand for <code>map(any)</code>, which accepts any element type as long as every element is the same type. This is for compatibility with older configurations; for new code, we recommend using the full form.</p>
+<p>Although colons are valid delimiters between keys and values, <code>tofu fmt</code> ignores them. In contrast, <code>tofu fmt</code> attempts to vertically align equals signs.</p>
+<h4 id="ref-122-structural-types">Structural Types</h4>
+<p>A <em>structural</em> type allows multiple values of <em>several distinct types</em> to be grouped together as a single value. Structural types require a <em>schema</em> as an argument, to specify which types are allowed for which elements.</p>
+<h3 id="ref-123-backends-configuration">Backends · Configuration</h3>
+<p><a href="https://github.com/opentofu/opentofu/blob/main/website/docs/language/settings/backends/configuration.mdx">Source · opentofu/opentofu</a></p>
+<h4 id="ref-124-backend-configuration">Backend Configuration</h4>
+<p>A backend defines where OpenTofu stores its state data files.</p>
+<p>OpenTofu uses persisted state data to keep track of the resources it manages. Most non-trivial OpenTofu configurations either integrate with TACOS (TF Automation and Collaboration Software) or use a backend to store state remotely. This lets multiple people access the state data and work together on that collection of infrastructure resources.</p>
+<h4 id="ref-125-available-backends">Available Backends</h4>
+<p>By default, OpenTofu uses a backend called <code>local</code>, which stores state as a local file on disk. You can also configure one of the built-in backends included in this documentation.</p>
+<p>Some of these backends act like plain remote disks for state files, while others support locking the state while operations are being performed. This helps prevent conflicts and inconsistencies. The built-in backends listed are the only backends. You cannot load additional backends as plugins.</p>
+<h4 id="ref-126-using-a-backend-block">Using a Backend Block</h4>
+<p>You do not need to configure a backend when using TACOS (TF Automation and Collaboration Software) because it automatically manages state in the workspaces associated with your configuration. If your configuration includes a <code>cloud</code> block, it cannot include a <code>backend</code> block.</p>
+<p>To configure a backend, add a nested <code>backend</code> block within the top-level <code>terraform</code> block. The following example configures the <code>remote</code> backend.</p>
+<pre><code class="language-hcl">terraform {
+  backend "remote" {
+    organization = "example_corp"
+
+    workspaces {
+      name = "my-app-prod"
+    }
+  }
+}
+</code></pre>
+<p>A configuration can only provide one backend block.</p>
+<p>A backend block cannot refer to values in the state or locals derived from the state (data source attributes).</p>
+<h4 id="ref-127-credentials-and-sensitive-data">Credentials and Sensitive Data</h4>
+<p>Backends store state in a remote service, which allows multiple people to access it. Accessing remote state generally requires access credentials, since state data contains extremely sensitive information.</p>
+<p>We recommend using environment variables to supply credentials and other sensitive data. If you use <code>-backend-config</code> or hardcode these values directly in your configuration, OpenTofu will include these values in both the <code>.terraform</code> subdirectory and in plan files. This can leak sensitive credentials.</p>
+<p>OpenTofu writes the backend configuration in plain text in two separate files.</p>
+<p>The <code>.terraform/terraform.tfstate</code> file contains the backend configuration for the current working directory.</p>
+<p>All plan files capture the information in <code>.terraform/terraform.tfstate</code> at the time the plan was created. This helps ensure OpenTofu is applying the plan to correct set of infrastructure.</p>
+<p>When applying a plan that you previously saved to a file, OpenTofu uses the backend configuration stored in that file instead of the current backend settings. If that configuration contains time-limited credentials, they may expire before you finish applying the plan. Use environment variables to pass credentials when you need to use different values between the plan and apply steps.</p>
+<h4 id="ref-128-backend-types">Backend Types</h4>
+<p>The block label of the backend block (<code>"remote"</code>, in the example above) indicates which backend type to use. OpenTofu has a built-in selection of backends, and the configured backend must be available in the version of OpenTofu you are using.</p>
+<p>The arguments used in the block's body are specific to the chosen backend type; they configure where and how the backend will store the configuration's state, and in some cases configure other behavior.</p>
+<p>Some backends allow providing access credentials directly as part of the configuration for use in unusual situations, for pragmatic reasons. However, in normal use, we <em>do not</em> recommend including access credentials as part of the backend configuration. Instead, leave those arguments completely unset and provide credentials using the credentials files or environment variables that are conventional for the target system, as described in the documentation for each backend.</p>
+<h2 id="ref-129-sources-and-reuse">Sources and reuse</h2>
+<p>The extended reference contains selected passages from the projects below. The excerpts have been reorganized, shortened and reformatted for CheatNotes. Their original authors retain copyright. Each adapted portion follows the license listed for its source. The starter examples and practice exercise are separate from those excerpts.</p>
+<ul>
+<li>opentofu/opentofu contributors — MPL 2.0</li>
+</ul>
+<p><a href="SOURCES.txt">Source list</a> · <a href="reference-sources.zip">License notices and source materials</a></p>
+
+<!-- POST BODY END -->
+</div>
+<nav class="more-guides" aria-label="Related guides"><strong>More in DevOps Tools</strong><div><a href="../pulumi/">Pulumi ↗</a><a href="../prometheus/">Prometheus ↗</a><a href="../grafana/">Grafana ↗</a><a href="../../#cat-8">View all 20</a></div></nav><div class="neighbors" role="navigation" aria-label="Adjacent cheat sheets"><a rel="prev" href="../opentelemetry/"><small>← Previous</small><strong>OpenTelemetry</strong><span>DevOps Tools</span></a><a rel="next" href="../podman/"><small>Next →</small><strong>Podman</strong><span>DevOps Tools</span></a></div><a class="back" href="../../#library">← All cheat sheets</a></div>
+<aside id="outline"><b data-i="onThisPage">On this page</b><a href="#command-guide">OpenTofu commands</a><a href="#quick-reference">Quick reference</a><a href="#before-you-start">Before you start</a><a href="#starter-files">Starter files</a><a href="#generate-local-outputs">Generate local outputs</a><a href="#consume-the-result">Consume the result</a><a href="#troubleshooting">Troubleshooting</a><a href="#further-reading">Further reading</a><a href="#ref-1-practice-lab">Practice lab</a><a href="#ref-3-opentofu-reference">OpenTofu reference</a><a href="#ref-4-commands-init-plan-apply">Commands · Init · Plan · Apply</a><a href="#ref-18-purpose-locals-syntax">Purpose · Locals · Syntax</a><a href="#ref-34-values-outputs-for-syntax">Values · Outputs · For · Syntax</a><a href="#ref-54-encryption-variables-expressions-types">Encryption · Variables · Expressions · Types</a><a href="#ref-78-behavior-strings-references">Behavior · Strings · References</a><a href="#ref-100-requirements-providers-configuration-conditionals">Requirements · Providers · Configuration · Conditionals</a><a href="#ref-115-type-constraints-backends-configuration">Type constraints · Backends · Configuration</a><a href="#ref-129-sources-and-reuse">Sources and reuse</a></aside></div>
+<div class="floats"><button class="settings" aria-label="Reading settings" title="Settings"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 7h5m4 0h11M2 17h11m4 0h5"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg></button><a href="#top" aria-label="Back to top">↑</a></div>
+<dialog id="prefs"><div class="cap"><strong data-i="settings">Settings</strong><button data-close aria-label="Close">✕</button></div><div id="options"></div></dialog>
+<dialog id="zoom"><button data-close aria-label="Close">✕</button><img alt="Expanded diagram"></dialog>
+</main>
+<footer><div class="wrap"><div class="columns"><div><a class="brand" href="../../"><img src="../../assets/mark.svg" width="36" height="36" alt="">CheatNotes</a><p>Open-source references for programming, databases, and security.</p><a href="mailto:awjunaid@proton.me">awjunaid@proton.me</a></div><div><h2>Explore</h2><a href="../../#library">Cheat sheets</a><a href="../../#bookmarks">Bookmarks</a><a href="../../about/">About us</a></div><div><h2>Community</h2><a href="../../contribution/">Contribute</a><a href="../../contact/">Contact</a><a href="https://github.com/cheatnotes/cheatnotes">GitHub ↗</a></div><div><h2>Policies</h2><a href="../../privacy-policy/">Privacy policy</a><a href="../../terms-and-conditions/">Terms and conditions</a><a href="https://github.com/cheatnotes/cheatnotes/blob/main/SECURITY.md">Security policy ↗</a></div></div><div class="bottom"><span>© <span id="year">2026</span> Cheat Notes For Dummies</span><div><button id="sharelink">Copy page link</button><a href="#top">Back to top ↑</a></div></div></div></footer><div role="status" id="toast"></div><script defer src="../../assets/common.js"></script>
+<script src="../../assets/vendor/purify.js"></script>
+<script src="../../assets/vendor/marked.js"></script>
+<script src="../../assets/markdown.js"></script>
+<script src="../../assets/reader.js"></script><script>if(location.protocol==='file:')for(const a of document.links){const h=a.getAttribute('href');if(h && /^\.\.?\/[^#]*\/(?:#.*)?$|^\.\.?\/?(?:#.*)?$/.test(h))a.href=h.replace(/\/(?=#|$)/,'/index.html')}</script><script src="../../assets/header.js"></script><script src="../../assets/commands.js"></script><a class="support-fallback" href="https://www.buymeacoffee.com/awjunaid" target="_blank" rel="noopener noreferrer">Buy me a coffee ↗</a>
+<script defer data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="awjunaid" data-description="Support me on Buy me a coffee!" data-message="Support my work and help me create more free cybersecurity, programming, and technical resources." data-color="#FF5F5F" data-position="Right" data-x_margin="18" data-y_margin="18"></script></body></html>

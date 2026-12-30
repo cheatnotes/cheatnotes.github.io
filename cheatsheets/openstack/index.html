@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="tR05lOekMlvyW2aQhkb6RSHb5uMJy-KS9ENMnnBA7nk" />
+<meta name="msvalidate.01" content="C478675322B3A175B29EBD6032D910E5" />
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TB678975"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenStack Cheat Sheet | CheatNotes</title>
+<meta name="description" content="OpenStack cheat sheet. Export server inventory with OpenStackClient and flag machines outside the ACTIVE state.">
+<link rel="canonical" href="https://cheatnotes.github.io/cheatsheets/openstack/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="theme-color" content="#f2fcf6">
+<meta name="application-name" content="CheatNotes">
+<meta name="author" content="CheatNotes">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="CheatNotes">
+<meta property="og:url" content="https://cheatnotes.github.io/cheatsheets/openstack/">
+<meta property="og:title" content="OpenStack Cheat Sheet | CheatNotes">
+<meta property="og:description" content="OpenStack cheat sheet. Export server inventory with OpenStackClient and flag machines outside the ACTIVE state.">
+<meta property="og:image" content="https://cheatnotes.github.io/social-images/openstack.png">
+<meta property="og:image:secure_url" content="https://cheatnotes.github.io/social-images/openstack.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OpenStack Cheat Sheet by CheatNotes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="OpenStack Cheat Sheet | CheatNotes">
+<meta name="twitter:description" content="OpenStack cheat sheet. Export server inventory with OpenStackClient and flag machines outside the ACTIVE state.">
+<meta name="twitter:image" content="https://cheatnotes.github.io/social-images/openstack-twitter.png">
+<meta name="twitter:image:alt" content="OpenStack Cheat Sheet by CheatNotes">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "OpenStack Cheat Sheet", "description": "OpenStack cheat sheet. Export server inventory with OpenStackClient and flag machines outside the ACTIVE state.", "url": "https://cheatnotes.github.io/cheatsheets/openstack/", "mainEntityOfPage": "https://cheatnotes.github.io/cheatsheets/openstack/", "author": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/"}, "image": "https://cheatnotes.github.io/social-images/openstack.png", "inLanguage": "en", "keywords": ["OpenStack Cheat Sheet", "Cloud", "OpenStack examples", "OpenStack reference"], "articleSection": "Cloud", "publisher": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/", "logo": "https://cheatnotes.github.io/assets/apple-touch-icon.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CheatNotes", "item": "https://cheatnotes.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Cloud", "item": "https://cheatnotes.github.io/#cat-9"}, {"@type": "ListItem", "position": 3, "name": "OpenStack Cheat Sheet", "item": "https://cheatnotes.github.io/cheatsheets/openstack/"}]}]}</script>
+<link rel="stylesheet" href="../../assets/site.css"><meta name="keywords" content="OpenStack Cheat Sheet, Cloud, OpenStack examples, OpenStack reference"><link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/markdown.css">
+<link rel="stylesheet" href="../../assets/header.css">
+<link rel="stylesheet" href="../../assets/commands.css"></head>
+<body id="top">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TB678975" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<header class="mast"><div class="wrap">
+<a class="brand" href="../../" aria-label="CheatNotes home"><img src="../../assets/mark.svg" width="36" height="36" alt=""><span>Cheat<b>Notes</b></span></a>
+<nav aria-label="Main" id="main-nav"><a id="browse" aria-current="true" href="../../#library"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m16 6 4 14" />
+  <path d="M12 6v14" />
+  <path d="M8 8v12" />
+  <path d="M4 4v16" />
+</svg>Cheat sheets</a><a id="saved" href="../../#bookmarks"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+</svg>Bookmarks<span id="count"></span></a><a  href="../../contribution/">Contribute</a><a id="about" href="../../about/">About</a><a class="reach" href="../../contact/">Contact</a></nav>
+<div class="head-tools"><a class="head-find" aria-label="Search cheat sheets" title="Search cheat sheets" href="../../#find-"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" />
+</svg></a>
+<a class="github" href="https://github.com/cheatnotes/cheatnotes.github.io" target="_blank" rel="noopener" aria-label="GitHub repository"><img src="../../assets/github.svg" width="19" height="19" alt=""><span>GitHub</span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg></a>
+<button class="menu-btn" aria-controls="main-nav" aria-expanded="false" aria-label="Open navigation"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <line x1="4" x2="20" y1="12" y2="12" />
+  <line x1="4" x2="20" y1="6" y2="6" />
+  <line x1="4" x2="20" y1="18" y2="18" />
+</svg></button></div>
+</div></header>
+<main id="reader" data-slug="openstack">
+<div id="progressline"></div>
+<div class="strip"><div class="crumbs"><a href="../../">Home</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><a href="../../#cat-9">Cloud</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><strong>OpenStack</strong></div>
+<div class="controls"><button id="sides" data-i="docsBtn">Docs</button><button id="tocToggle" data-i="onThisPage">On this page</button><button id="theme">Light</button><button class="settings" data-i="settings">Settings</button></div></div>
+<div class="columns3">
+<aside id="libraryside" aria-label="Cheat sheet navigation"><div class="libhead"><div class="tabbar"><button id="libtab" aria-pressed="true">Library · 182</button><button id="topictab" aria-pressed="false">Topics</button></div><label class="libsearch"><i class="glyph search-icon"></i><input type="search" id="filtertopic" autocomplete="off" aria-label="Search cheat sheets" placeholder="Search sheets…"></label></div><div id="directory"><details data-category="Programming"><summary>Programming<span>27</span></summary><a href="../assembly-language/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../c/"><img src="../../assets/c.svg" width="17" height="17" alt="">C</a><a href="../csharp/"><img src="../../assets/csharp.svg" width="17" height="17" alt="">C#</a><a href="../cpp/"><img src="../../assets/cplusplus.svg" width="17" height="17" alt="">C++</a><a href="../dart/"><img src="../../assets/dart.svg" width="17" height="17" alt="">Dart</a><a href="../erlang/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Erlang</a><a href="../fortran/"><img src="../../assets/icons/sigma.svg" width="17" height="17" alt="">Fortran</a><a href="../go/"><img src="../../assets/go.svg" width="17" height="17" alt="">Go</a><a href="../java/"><img src="../../assets/java.svg" width="17" height="17" alt="">Java</a><a href="../javascript/"><img src="../../assets/javascript.svg" width="17" height="17" alt="">JavaScript</a><a href="../json/"><img src="../../assets/icons/braces.svg" width="17" height="17" alt="">JSON</a><a href="../julia/"><img src="../../assets/icons/orbit.svg" width="17" height="17" alt="">Julia</a><a href="../kotlin/"><img src="../../assets/kotlin.svg" width="17" height="17" alt="">Kotlin</a><a href="../mastering-python/"><img src="../../assets/icons/book-marked.svg" width="17" height="17" alt="">Mastering Python</a><a href="../matlab/"><img src="../../assets/icons/chart-spline.svg" width="17" height="17" alt="">MATLAB</a><a href="../perl/"><img src="../../assets/perl.svg" width="17" height="17" alt="">Perl</a><a href="../php/"><img src="../../assets/php.svg" width="17" height="17" alt="">PHP</a><a href="../powershell-reference/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">PowerShell Essentials</a><a href="../python/"><img src="../../assets/python.svg" width="17" height="17" alt="">Python</a><a href="../r/"><img src="../../assets/icons/chart-scatter.svg" width="17" height="17" alt="">R</a><a href="../ruby/"><img src="../../assets/ruby.svg" width="17" height="17" alt="">Ruby</a><a href="../rust/"><img src="../../assets/rust.svg" width="17" height="17" alt="">Rust</a><a href="../secure-scripting/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">Secure Scripting</a><a href="../swift/"><img src="../../assets/swift.svg" width="17" height="17" alt="">Swift</a><a href="../typescript/"><img src="../../assets/typescript.svg" width="17" height="17" alt="">TypeScript</a><a href="../webassembly/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">WebAssembly</a><a href="../windows-batch/"><img src="../../assets/icons/file-code.svg" width="17" height="17" alt="">Windows Batch</a></details><details data-category="Databases"><summary>Databases<span>13</span></summary><a href="../database-controls/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Hardening</a><a href="../elasticsearch/"><img src="../../assets/elasticsearch.svg" width="17" height="17" alt="">Elasticsearch</a><a href="../mariadb/"><img src="../../assets/mariadb.svg" width="17" height="17" alt="">MariaDB</a><a href="../mongodb/"><img src="../../assets/mongodb.svg" width="17" height="17" alt="">MongoDB</a><a href="../mysql/"><img src="../../assets/mysql.svg" width="17" height="17" alt="">MySQL</a><a href="../nosql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">NoSQL</a><a href="../oracledb/"><img src="../../assets/oracle.svg" width="17" height="17" alt="">Oracle Database</a><a href="../postgresql/"><img src="../../assets/postgresql.svg" width="17" height="17" alt="">PostgreSQL</a><a href="../redis/"><img src="../../assets/redis.svg" width="17" height="17" alt="">Redis</a><a href="../query-design/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">Secure Query Design</a><a href="../sql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">SQL</a><a href="../mssql/"><img src="../../assets/microsoftsqlserver.svg" width="17" height="17" alt="">SQL Server</a><a href="../sqlite/"><img src="../../assets/sqlite.svg" width="17" height="17" alt="">SQLite</a></details><details data-category="Security"><summary>Security<span>25</span></summary><a href="../access-models/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Access Control Models</a><a href="../cryptography/"><img src="../../assets/icons/lock-keyhole.svg" width="17" height="17" alt="">Applied Cryptography</a><a href="../assessment-scope/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Assessment Scope</a><a href="../defensive-tools/"><img src="../../assets/icons/shield-plus.svg" width="17" height="17" alt="">Defensive Security Tools</a><a href="../dependency-audits/"><img src="../../assets/icons/package-check.svg" width="17" height="17" alt="">Dependency Audits</a><a href="../forensic-response/"><img src="../../assets/icons/fingerprint.svg" width="17" height="17" alt="">Forensic Response</a><a href="../framework-controls/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">Framework Security</a><a href="../hardware-controls/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Hardware Protection</a><a href="../js-sql-injection/"><img src="../../assets/icons/file-lock-2.svg" width="17" height="17" alt="">JavaScript SQL Safety</a><a href="../layer-2-security/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Layer 2 Security</a><a href="../layered-controls/"><img src="../../assets/icons/shield.svg" width="17" height="17" alt="">Layered Defenses</a><a href="../osint-ethics/"><img src="../../assets/icons/scale.svg" width="17" height="17" alt="">OSINT Ethics</a><a href="../owasp-checklist/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">OWASP Review Checklist</a><a href="../owasp-concepts/"><img src="../../assets/icons/book-open.svg" width="17" height="17" alt="">OWASP Risk Concepts</a><a href="../owasp-top-10/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">OWASP Top 10</a><a href="../privilege-review/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Privilege Review</a><a href="../responsible-reporting/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Responsible Disclosure</a><a href="../tool-governance/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Security Tool Controls</a><a href="../session-security/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Session Security</a><a href="../startup-audit/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">Startup Auditing</a><a href="../stored-sqli/"><img src="../../assets/icons/database-backup.svg" width="17" height="17" alt="">Stored SQL Injection Prevention</a><a href="../union-sql-injection-attack/"><img src="../../assets/icons/combine.svg" width="17" height="17" alt="">UNION SQL Injection Prevention</a><a href="../web-ctf/"><img src="../../assets/icons/flag.svg" width="17" height="17" alt="">Web CTF Defense</a><a href="../web-assessment/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Web Security Reviews</a><a href="../browser-security/"><img src="../../assets/icons/panels-top-left.svg" width="17" height="17" alt="">XSS Prevention</a></details><details data-category="Computer Science"><summary>Computer Science<span>11</span></summary><a href="../algorithms/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Algorithms &amp; Data Structures</a><a href="../assembly/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../binary-foundations/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Binary Foundations</a><a href="../computer-circuits/"><img src="../../assets/icons/circuit-board.svg" width="17" height="17" alt="">Computer Circuits</a><a href="../hardware/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Hardware</a><a href="../computer-organization/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Organization</a><a href="../computer-vision/"><img src="../../assets/icons/scan-eye.svg" width="17" height="17" alt="">Computer Vision</a><a href="../deep-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Deep Learning</a><a href="../large-language-models/"><img src="../../assets/icons/messages-square.svg" width="17" height="17" alt="">Large Language Models</a><a href="../local-mac/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Local MAC Addresses</a><a href="../machine-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Machine Learning</a></details><details data-category="Infrastructure"><summary>Infrastructure<span>13</span></summary><a href="../cisco-ios/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">Cisco IOS</a><a href="../cloud-systems/"><img src="../../assets/icons/cloud.svg" width="17" height="17" alt="">Cloud Systems</a><a href="../networking/"><img src="../../assets/icons/globe.svg" width="17" height="17" alt="">Computer Networking</a><a href="../container-controls/"><img src="../../assets/icons/container.svg" width="17" height="17" alt="">Container Security</a><a href="../devops/"><img src="../../assets/icons/infinity.svg" width="17" height="17" alt="">DevOps Engineering</a><a href="../industrial-security/"><img src="../../assets/icons/factory.svg" width="17" height="17" alt="">Industrial Security</a><a href="../ip-headers/"><img src="../../assets/icons/layers.svg" width="17" height="17" alt="">IP Packet Headers</a><a href="../network-boundaries/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Network Boundaries</a><a href="../service-ports/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Network Service Ports</a><a href="../tcp-ip/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">TCP/IP</a><a href="../tcpdump/"><img src="../../assets/icons/cable.svg" width="17" height="17" alt="">tcpdump</a><a href="../windows-cmd/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Windows CMD</a><a href="../wireshark/"><img src="../../assets/icons/activity.svg" width="17" height="17" alt="">Wireshark Filters</a></details><details data-category="Further Reading"><summary>Further Reading<span>8</span></summary><a href="../arp-defense/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">ARP Defense</a><a href="../database-systems/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Systems</a><a href="../kali-administration/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Kali Linux Administration</a><a href="../quantum-foundations/"><img src="../../assets/icons/atom.svg" width="17" height="17" alt="">Quantum Mechanics</a><a href="../search-operators/"><img src="../../assets/icons/search.svg" width="17" height="17" alt="">Search Operators</a><a href="../security-reporting/"><img src="../../assets/icons/file-check-2.svg" width="17" height="17" alt="">Security Assessment Reporting</a><a href="../social-engineering-defense/"><img src="../../assets/icons/users-round.svg" width="17" height="17" alt="">Social Engineering Defense</a><a href="../human-brain/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">The Human Brain</a></details><details data-category="Frameworks"><summary>Frameworks<span>20</span></summary><a href="../angular/"><img src="../../assets/icons/fw-angular.svg" width="17" height="17" alt="">Angular</a><a href="../aspnet-core/"><img src="../../assets/icons/fw-aspnet-core.svg" width="17" height="17" alt="">ASP.NET Core</a><a href="../astro/"><img src="../../assets/icons/fw-astro.svg" width="17" height="17" alt="">Astro</a><a href="../django/"><img src="../../assets/icons/fw-django.svg" width="17" height="17" alt="">Django</a><a href="../express/"><img src="../../assets/icons/fw-express.svg" width="17" height="17" alt="">Express.js</a><a href="../fastapi/"><img src="../../assets/icons/fw-fastapi.svg" width="17" height="17" alt="">FastAPI</a><a href="../fastify/"><img src="../../assets/icons/fw-fastify.svg" width="17" height="17" alt="">Fastify</a><a href="../flask/"><img src="../../assets/icons/fw-flask.svg" width="17" height="17" alt="">Flask</a><a href="../flutter/"><img src="../../assets/icons/fw-flutter.svg" width="17" height="17" alt="">Flutter</a><a href="../laravel/"><img src="../../assets/icons/fw-laravel.svg" width="17" height="17" alt="">Laravel</a><a href="../nestjs/"><img src="../../assets/icons/fw-nestjs.svg" width="17" height="17" alt="">NestJS</a><a href="../nextjs/"><img src="../../assets/icons/fw-nextjs.svg" width="17" height="17" alt="">Next.js</a><a href="../nuxt/"><img src="../../assets/icons/fw-nuxt.svg" width="17" height="17" alt="">Nuxt</a><a href="../react/"><img src="../../assets/icons/fw-react.svg" width="17" height="17" alt="">React</a><a href="../rails/"><img src="../../assets/icons/fw-rails.svg" width="17" height="17" alt="">Ruby on Rails</a><a href="../solidjs/"><img src="../../assets/icons/fw-solidjs.svg" width="17" height="17" alt="">SolidJS</a><a href="../spring-boot/"><img src="../../assets/icons/fw-spring-boot.svg" width="17" height="17" alt="">Spring Boot</a><a href="../svelte/"><img src="../../assets/icons/fw-svelte.svg" width="17" height="17" alt="">Svelte</a><a href="../sveltekit/"><img src="../../assets/icons/fw-sveltekit.svg" width="17" height="17" alt="">SvelteKit</a><a href="../vue/"><img src="../../assets/icons/fw-vue.svg" width="17" height="17" alt="">Vue.js</a></details><details data-category="DevOps Tools"><summary>DevOps Tools<span>20</span></summary><a href="../ansible/"><img src="../../assets/icons/ops-ansible.svg" width="17" height="17" alt="">Ansible</a><a href="../argo-cd/"><img src="../../assets/icons/ops-argo-cd.svg" width="17" height="17" alt="">Argo CD</a><a href="../caddy/"><img src="../../assets/icons/ops-caddy.svg" width="17" height="17" alt="">Caddy</a><a href="../circleci/"><img src="../../assets/icons/ops-circleci.svg" width="17" height="17" alt="">CircleCI</a><a href="../docker/"><img src="../../assets/icons/ops-docker.svg" width="17" height="17" alt="">Docker</a><a href="../git/"><img src="../../assets/icons/ops-git.svg" width="17" height="17" alt="">Git</a><a href="../github-actions/"><img src="../../assets/icons/ops-github-actions.svg" width="17" height="17" alt="">GitHub Actions</a><a href="../gitlab-ci/"><img src="../../assets/icons/ops-gitlab-ci.svg" width="17" height="17" alt="">GitLab CI/CD</a><a href="../grafana/"><img src="../../assets/icons/ops-grafana.svg" width="17" height="17" alt="">Grafana</a><a href="../helm/"><img src="../../assets/icons/ops-helm.svg" width="17" height="17" alt="">Helm</a><a href="../jenkins/"><img src="../../assets/icons/ops-jenkins.svg" width="17" height="17" alt="">Jenkins</a><a href="../kubernetes/"><img src="../../assets/icons/ops-kubernetes.svg" width="17" height="17" alt="">Kubernetes</a><a href="../nginx/"><img src="../../assets/icons/ops-nginx.svg" width="17" height="17" alt="">NGINX</a><a href="../opentelemetry/"><img src="../../assets/icons/ops-opentelemetry.svg" width="17" height="17" alt="">OpenTelemetry</a><a href="../opentofu/"><img src="../../assets/icons/ops-opentofu.svg" width="17" height="17" alt="">OpenTofu</a><a href="../podman/"><img src="../../assets/icons/ops-podman.svg" width="17" height="17" alt="">Podman</a><a href="../prometheus/"><img src="../../assets/icons/ops-prometheus.svg" width="17" height="17" alt="">Prometheus</a><a href="../pulumi/"><img src="../../assets/icons/ops-pulumi.svg" width="17" height="17" alt="">Pulumi</a><a href="../terraform/"><img src="../../assets/icons/ops-terraform.svg" width="17" height="17" alt="">Terraform</a><a href="../traefik/"><img src="../../assets/icons/ops-traefik.svg" width="17" height="17" alt="">Traefik</a></details><details data-category="Cloud" open><summary>Cloud<span>20</span></summary><a href="../linode/"><img src="../../assets/icons/cl-linode.svg" width="17" height="17" alt="">Akamai Linode</a><a href="../alibaba-cloud/"><img src="../../assets/icons/cl-alibaba-cloud.svg" width="17" height="17" alt="">Alibaba Cloud</a><a href="../aws/"><img src="../../assets/icons/cl-aws.svg" width="17" height="17" alt="">AWS</a><a href="../backblaze/"><img src="../../assets/icons/cl-backblaze.svg" width="17" height="17" alt="">Backblaze B2</a><a href="../cloudflare/"><img src="../../assets/icons/cl-cloudflare.svg" width="17" height="17" alt="">Cloudflare Workers</a><a href="../digitalocean/"><img src="../../assets/icons/cl-digitalocean.svg" width="17" height="17" alt="">DigitalOcean</a><a href="../firebase/"><img src="../../assets/icons/cl-firebase.svg" width="17" height="17" alt="">Firebase Hosting</a><a href="../google-cloud/"><img src="../../assets/icons/cl-google-cloud.svg" width="17" height="17" alt="">Google Cloud</a><a href="../hetzner/"><img src="../../assets/icons/cl-hetzner.svg" width="17" height="17" alt="">Hetzner Cloud</a><a href="../ibm-cloud/"><img src="../../assets/icons/cl-ibm-cloud.svg" width="17" height="17" alt="">IBM Cloud</a><a href="../azure/"><img src="../../assets/icons/cl-azure.svg" width="17" height="17" alt="">Microsoft Azure</a><a href="../netlify/"><img src="../../assets/icons/cl-netlify.svg" width="17" height="17" alt="">Netlify</a><a href="../openstack/" aria-current="page" class="current"><img src="../../assets/icons/cl-openstack.svg" width="17" height="17" alt="">OpenStack</a><a href="../oracle-cloud/"><img src="../../assets/icons/cl-oracle-cloud.svg" width="17" height="17" alt="">Oracle Cloud Infrastructure</a><a href="../railway/"><img src="../../assets/icons/cl-railway.svg" width="17" height="17" alt="">Railway</a><a href="../render/"><img src="../../assets/icons/cl-render.svg" width="17" height="17" alt="">Render</a><a href="../snowflake/"><img src="../../assets/icons/cl-snowflake.svg" width="17" height="17" alt="">Snowflake</a><a href="../supabase/"><img src="../../assets/icons/cl-supabase.svg" width="17" height="17" alt="">Supabase</a><a href="../vercel/"><img src="../../assets/icons/cl-vercel.svg" width="17" height="17" alt="">Vercel</a><a href="../vultr/"><img src="../../assets/icons/cl-vultr.svg" width="17" height="17" alt="">Vultr</a></details><details data-category="AI Development"><summary>AI Development<span>25</span></summary><a href="../ai-agents/"><img src="../../assets/icons/cl-ai-agents.svg" width="17" height="17" alt="">AI Agents</a><a href="../ai-coding/"><img src="../../assets/icons/cl-ai-coding.svg" width="17" height="17" alt="">AI-Assisted Coding</a><a href="../claude/"><img src="../../assets/icons/ai-claude.svg" width="17" height="17" alt="">Claude API</a><a href="../claude-code/"><img src="../../assets/icons/ai-claude-code.svg" width="17" height="17" alt="">Claude Code</a><a href="../cursor/"><img src="../../assets/icons/ai-cursor.svg" width="17" height="17" alt="">Cursor</a><a href="../gemini/"><img src="../../assets/icons/ai-gemini.svg" width="17" height="17" alt="">Google Gemini API</a><a href="../gradio/"><img src="../../assets/icons/ai-gradio.svg" width="17" height="17" alt="">Gradio</a><a href="../hugging-face/"><img src="../../assets/icons/ai-hugging-face.svg" width="17" height="17" alt="">Hugging Face Transformers</a><a href="../keras/"><img src="../../assets/icons/ai-keras.svg" width="17" height="17" alt="">Keras</a><a href="../langchain/"><img src="../../assets/icons/ai-langchain.svg" width="17" height="17" alt="">LangChain</a><a href="../langgraph/"><img src="../../assets/icons/ai-langgraph.svg" width="17" height="17" alt="">LangGraph</a><a href="../mlflow/"><img src="../../assets/icons/ai-mlflow.svg" width="17" height="17" alt="">MLflow</a><a href="../mcp/"><img src="../../assets/icons/cl-mcp.svg" width="17" height="17" alt="">Model Context Protocol</a><a href="../n8n/"><img src="../../assets/icons/ai-n8n.svg" width="17" height="17" alt="">n8n</a><a href="../ollama/"><img src="../../assets/icons/ai-ollama.svg" width="17" height="17" alt="">Ollama</a><a href="../onnx/"><img src="../../assets/icons/ai-onnx.svg" width="17" height="17" alt="">ONNX Runtime</a><a href="../openai/"><img src="../../assets/icons/ai-openai.svg" width="17" height="17" alt="">OpenAI Responses API</a><a href="../opencv/"><img src="../../assets/icons/ai-opencv.svg" width="17" height="17" alt="">OpenCV</a><a href="../pytorch/"><img src="../../assets/icons/ai-pytorch.svg" width="17" height="17" alt="">PyTorch</a><a href="../qdrant/"><img src="../../assets/icons/ai-qdrant.svg" width="17" height="17" alt="">Qdrant</a><a href="../rag/"><img src="../../assets/icons/cl-rag.svg" width="17" height="17" alt="">Retrieval-Augmented Generation</a><a href="../scikit-learn/"><img src="../../assets/icons/ai-scikit-learn.svg" width="17" height="17" alt="">scikit-learn</a><a href="../streamlit/"><img src="../../assets/icons/ai-streamlit.svg" width="17" height="17" alt="">Streamlit</a><a href="../tensorflow/"><img src="../../assets/icons/ai-tensorflow.svg" width="17" height="17" alt="">TensorFlow</a><a href="../token-efficiency/"><img src="../../assets/icons/cl-token-efficiency.svg" width="17" height="17" alt="">Token Efficiency</a></details></div><div id="topiclinks" hidden><a href="#command-guide">OpenStack commands</a><a href="#samplejson">sample.json</a><a href="#reviewpy">review.py</a><a href="#ref-1-practice-lab">Practice lab</a><a href="#ref-3-pulumi-python-resources-for-openstack">Pulumi Python resources for OpenStack</a><a href="#ref-4-instance">Instance</a><a href="#ref-5-keypair">Keypair</a><a href="#ref-6-network">Network</a><a href="#ref-7-subnet">Subnet</a><a href="#ref-8-port">Port</a><a href="#ref-9-router">Router</a><a href="#ref-10-floating-ip">Floating IP</a><a href="#ref-11-volume">Volume</a><a href="#ref-12-volume-attach">Volume attach</a><a href="#ref-13-container">Container</a><a href="#ref-14-load-balancer">Load balancer</a><a href="#ref-15-pool">Pool</a><a href="#ref-16-listener">Listener</a><a href="#ref-17-image">Image</a><a href="#ref-18-sources-and-reuse">Sources and reuse</a></div><small role="status" id="none" hidden data-i="noMatches">No matches.</small></aside>
+<div id="paper"><div class="banner">
+<a class="eyebrow" href="../../#cat-9"><img src="../../assets/icons/cl-openstack.svg" alt="">Cloud</a><h1>OpenStack Cheat Sheet<span>.</span></h1>
+<p>Export server inventory with OpenStackClient and flag machines outside the ACTIVE state.</p>
+<div class="controls"><span class="filetag">HTML</span><a href="README.md"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M10 12.5 8 15l2 2.5" />
+  <path d="m14 12.5 2 2.5-2 2.5" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z" />
+</svg><span data-i="viewSource">View source</span></a><a href="openstack-cheat-sheet.pdf" download><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <polyline points="7 10 12 15 17 10" />
+  <line x1="12" x2="12" y1="15" y2="3" />
+</svg>PDF</a><a download="openstack-starter.zip" href="starter.zip">Starter ZIP</a><a href="reference-sources.zip" download>Sources</a><button id="share" data-i="copyLink">Copy link</button><button id="mark">Bookmark</button></div></div>
+
+<div id="docbody" class="markdown-body">
+<!-- POST BODY START -->
+<p>Export server inventory with OpenStackClient and flag machines outside the ACTIVE state.</p>
+<section id="cli-reference"><h2 id="command-guide">OpenStack commands</h2><p>Use python-openstackclient with a protected clouds.yaml lab profile. Services and available operations vary by deployment. Replace web-lab, private, test-image, lab-key and m1.small after checking the catalog. Keep tenant details private.</p><p>Choose individual Bash examples by task. These are independent recipes, not a script to run in order. Replace sample names and IDs before use. Check covers inspection and diagnostics. Change includes local writes, service actions and deployments. Remove marks cleanup that can delete data. Verify the target and backups first. Replace sample values and set all referenced shell variables before use. Check permissions and pricing even for read operations.</p><p><a href="https://docs.openstack.org/python-openstackclient/latest/cli/command-list.html">Official reference</a> · 32 commands</p><div class="cli-jump"><a href="#cli-group-0">Identity and placement</a><a href="#cli-group-1">Server lifecycle</a><a href="#cli-group-2">Networking and volumes</a></div><div class="cli-group"><h3 id="cli-group-0">Identity and placement</h3><div class="cli-item" data-effect="Change"><p><strong>Change</strong> Select the isolated profile for this terminal without copying credentials.</p><pre><code class="language-bash">export OS_CLOUD=lab</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Identify the client and check compatibility with installed plugins.</p><pre><code class="language-bash">openstack --version</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check authentication while displaying the scoped project ID only.</p><pre><code class="language-bash">openstack token issue -f value -c project_id</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Confirm that compute, networking and storage APIs are advertised.</p><pre><code class="language-bash">openstack catalog list</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check valid region names where permitted by policy.</p><pre><code class="language-bash">openstack region list</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Review scheduling zones exposed by Nova.</p><pre><code class="language-bash">openstack availability zone list --compute</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Compare project quotas before requesting capacity.</p><pre><code class="language-bash">openstack quota show</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Select a machine size by CPU, RAM and disk requirements.</p><pre><code class="language-bash">openstack flavor list</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Locate images ready for boot.</p><pre><code class="language-bash">openstack image list --status active</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Confirm the SSH key pair belongs to the scoped user.</p><pre><code class="language-bash">openstack keypair list</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-1">Server lifecycle</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Review state, images and network assignments across project servers.</p><pre><code class="language-bash">openstack server list --long</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Narrow investigation to hosts that failed provisioning.</p><pre><code class="language-bash">openstack server list --status ERROR</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Launch a lab instance against approved resources. This consumes project capacity.</p><pre><code class="language-bash">openstack server create --flavor m1.small --image test-image --network private --key-name lab-key --wait web-lab</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect the selected server ID and any reported fault details.</p><pre><code class="language-bash">openstack server show web-lab</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Read recent boot output privately when guest connectivity is unavailable.</p><pre><code class="language-bash">openstack console log show --lines 60 web-lab</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Map network interfaces to Neutron port IDs and fixed addresses.</p><pre><code class="language-bash">openstack port list --server web-lab</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Power off the lab server without releasing its allocation.</p><pre><code class="language-bash">openstack server stop web-lab</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Capture an image after quiescing writes. Check separate volume backup requirements.</p><pre><code class="language-bash">openstack server image create --name lab-checkpoint --wait web-lab</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Resume the guest and verify service health.</p><pre><code class="language-bash">openstack server start web-lab</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Request a graceful reboot during a maintenance window.</p><pre><code class="language-bash">openstack server reboot --soft web-lab</code></pre></div>
+<div class="cli-item" data-effect="Remove"><p><strong>Remove</strong> Remove the chosen server after checking volume deletion settings and backups.</p><pre><code class="language-bash">openstack server delete --wait web-lab</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-2">Networking and volumes</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Compare private and shared networks.</p><pre><code class="language-bash">openstack network list</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect subnet ranges attached to the intended network.</p><pre><code class="language-bash">openstack subnet list --network private</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Identify routing resources connecting tenant networks.</p><pre><code class="language-bash">openstack router list</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Find unused addresses and check existing port associations.</p><pre><code class="language-bash">openstack floating ip list</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Review ingress and egress behavior for the default group.</p><pre><code class="language-bash">openstack security group rule list default</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check block storage status, sizes and attachments.</p><pre><code class="language-bash">openstack volume list</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Allocate a ten GiB Cinder volume within project quota.</p><pre><code class="language-bash">openstack volume create --size 10 lab-data</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Wait for available status before attaching the new volume.</p><pre><code class="language-bash">openstack volume show lab-data</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Attach storage to a live instance. Check guest device mapping afterward.</p><pre><code class="language-bash">openstack server add volume web-lab lab-data</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Detach after unmounting the guest filesystem and confirming writes have stopped.</p><pre><code class="language-bash">openstack server remove volume web-lab lab-data</code></pre></div>
+<div class="cli-item" data-effect="Remove"><p><strong>Remove</strong> Permanently delete an unattached test volume after checking its contents.</p><pre><code class="language-bash">openstack volume delete lab-data</code></pre></div>
+</div></section>
+<h2 id="quick-reference">Quick reference</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Nova</code></td>
+<td>Compute service</td>
+</tr>
+<tr>
+<td><code>Neutron</code></td>
+<td>Networking service</td>
+</tr>
+<tr>
+<td><code>Cinder</code></td>
+<td>Block storage</td>
+</tr>
+<tr>
+<td><code>Status</code></td>
+<td>State field used in this report</td>
+</tr>
+</tbody></table>
+<h2 id="before-you-start">Before you start</h2>
+<p>Use Python 3 locally. For the optional live report configure OpenStackClient for a test project with read access. Keep exported inventory private.</p>
+<p>Extract the Starter ZIP or save the files below with the indicated paths. Shell examples use a POSIX terminal.</p>
+<h2 id="starter-files">Starter files</h2>
+<h3 id="samplejson"><code>sample.json</code></h3>
+<pre><code class="language-json">[
+  {
+    "Name": "api",
+    "Status": "ACTIVE"
+  },
+  {
+    "Name": "worker",
+    "Status": "SHUTOFF"
+  }
+]
+</code></pre>
+<h3 id="reviewpy"><code>review.py</code></h3>
+<pre><code class="language-python">import json, sys
+with open(sys.argv[1]) as f:
+    rows = json.load(f)
+if isinstance(rows, dict):
+    rows = rows["instances"]
+for row in rows:
+    if row.get("Status") != "ACTIVE":
+        print(row["Name"], row.get("Status", "unknown"))
+print("Rows checked:", len(rows))
+</code></pre>
+<h2 id="test-the-state-filter">Test the state filter</h2>
+<pre><code class="language-bash">python3 review.py sample.json
+</code></pre>
+<p>Expect <code>worker SHUTOFF</code> followed by a count of two. Edit the sample to give both machines the expected state and rerun. Only the count should remain.</p>
+<h2 id="compare-the-live-inventory">Compare the live inventory</h2>
+<pre><code class="language-bash">openstack region list
+openstack server list -f json -c Name -c Status &gt; inventory.json
+python3 review.py inventory.json
+openstack server list --status ACTIVE
+</code></pre>
+<p>The second command applies a status filter in the current project. Compare it with the local list of exceptions. A server in BUILD may simply be starting.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<p><strong>Empty report</strong> — Verify the selected project and credentials. Check the returned row count before treating a blank exception list as success.</p>
+<p><strong>Unexpected fields</strong> — Inspect a single record with <code>python3 -m json.tool inventory.json</code>. The field names are case-sensitive. Check pagination before using the report as a fleet total.</p>
+<h2 id="further-reading">Further reading</h2>
+<p><a href="https://docs.openstack.org/python-openstackclient/latest/cli/command-objects/server.html">OpenStack documentation</a></p>
+
+<h2 id="ref-1-practice-lab">Practice lab</h2>
+<h3 id="ref-2-a-vm-is-active-but-unreachable">A VM is active but unreachable</h3>
+<p>Follow the instance to its Neutron port, subnet and router. Compare fixed and floating addresses and verify the expected network attachment. Check the guest listener and route before assuming the compute service failed. Keep project and region constant across queries.</p>
+<h2 id="ref-3-pulumi-python-resources-for-openstack">Pulumi Python resources for OpenStack</h2>
+<p>The API notes below are grouped by resource or module. The source links identify the library and version behind each excerpt. Check that version against the dependencies in your project.</p>
+<p>The following sections adapt project documentation. Examples are independent excerpts and may require the surrounding setup in their linked sources.</p>
+<h2 id="ref-4-instance">Instance</h2>
+<p><a href="https://pypi.org/project/pulumi-openstack/5.7.0/">Source · pulumi-openstack 5.7.0</a></p>
+<p>Module file · <code>pulumi_openstack/compute/instance.py</code></p>
+<p><strong><code>InstanceArgs</code></strong></p>
+<p><code>admin_pass</code> — The administrative password to assign to the server. Changing this changes the root password on the existing server.</p>
+<p><code>availability_zone</code> — The availability zone in which to create the server. Conflicts with <code>availability_zone_hints</code>. Changing this creates a new server.</p>
+<p><code>availability_zone_hints</code> — The availability zone in which to create the server. This argument is preferred to <code>availability_zone</code>, when scheduling the server on a particular host or node. Conflicts with <code>availability_zone</code>. Changing this creates a new server.</p>
+<p><code>config_drive</code> — Whether to attach a config drive to the instance. A config drive is a small read-only disk that Nova attaches at boot to deliver instance metadata. Defaults to <code>false</code>, in which case the guest fetches metadata from the network metadata service at <code>169.254.169.254</code>. Changing this creates a new server.</p>
+<p><code>flavor_id</code> — The flavor ID of the desired flavor for the server. Changing this resizes the existing server.</p>
+<p><code>flavor_name</code> — The name of the desired flavor for the server. Changing this resizes the existing server.</p>
+<p><code>force_delete</code> — Whether to force the OpenStack instance to be forcefully deleted. This is useful for environments that have reclaim / soft deletion enabled.</p>
+<p><code>hypervisor_hostname</code> — Specifies the exact hypervisor hostname on which to create the instance. When provided, this parameter is included in the request to Nova, directing the scheduler to launch the instance on the specified host. Note: This option requires administrative privileges and a Nova microversion of 2.74 or later. Conflicts with <code>personality</code>. Changing this value forces a new instance to be created.</p>
+<p><code>image_id</code> — (Optional; Required if <code>image_name</code> is empty and not booting from a volume. Do not specify if booting from a volume.) The image ID of the desired image for the server. Changing this rebuilds the existing server.</p>
+<p><code>image_name</code> — (Optional; Required if <code>image_id</code> is empty and not booting from a volume. Do not specify if booting from a volume.) The name of the desired image for the server. Changing this rebuilds the existing server.</p>
+<p><code>key_pair</code> — The name of a key pair to put on the server. The key pair must already be created and associated with the tenant's account. Changing this creates a new server.</p>
+<p><code>metadata</code> — Metadata key/value pairs to make available from within the instance. Changing this updates the existing server metadata.</p>
+<p><code>name</code> — A unique name for the resource.</p>
+<p><code>networks</code> — An array of one or more networks to attach to the instance. The network object structure is documented below. Changing this creates a new server.</p>
+<p><code>personalities</code> — Customize the personality of an instance by defining one or more files and their contents. The personality structure is described below. Conflicts with <code>hypervisor_hostname</code>. Changing this rebuilds the existing server.</p>
+<p><code>power_state</code> — Provide the VM state. Only 'active', 'shutoff', 'paused' and 'shelved_offloaded' are supported values. <em>Note</em>: If the initial power_state is the shutoff or paused the VM will be stopped immediately after build and the provisioners like remote-exec or files are not supported.</p>
+<p><code>region</code> — The region in which to create the server instance. If omitted, the <code>region</code> argument of the provider is used. Changing this creates a new server.</p>
+<p><code>scheduler_hints</code> — Provide the Nova scheduler with hints on how the instance should be launched. The available hints are described below.</p>
+<p><code>security_groups</code> — An array of one or more security group names to associate with the server. Changing this results in adding/removing security groups from the existing server. <em>Note</em>: When attaching the instance to networks using Ports, place the security groups on the Port and not the instance. <em>Note</em>: Names should be used and not ids, as ids trigger unnecessary updates.</p>
+<p><code>stop_before_destroy</code> — Whether to try stop instance gracefully before destroying it, thus giving chance for guest OS daemons to stop correctly. If instance doesn't stop within timeout, it will be destroyed anyway.</p>
+<p><code>tags</code> — A set of string tags for the instance. Changing this updates the existing instance tags.</p>
+<p><code>user_data</code> — The user data to provide when launching the instance. Changing this creates a new server.</p>
+<p><code>vendor_options</code> — Map of additional vendor-specific options. Supported options are described below.</p>
+<p><strong><code>Instance</code></strong></p>
+<p>Manages a V2 VM instance resource within OpenStack.</p>
+<p>All arguments including the instance admin password will be stored in the raw state as plain-text.</p>
+<p><code>user_data</code> can come from a variety of sources: inline, read in from the <code>file</code> function, or the <code>template_cloudinit_config</code> resource.</p>
+<p>It's possible to specify multiple <code>block_device</code> entries to create an instance with multiple ephemeral (local) disks. In order to create multiple ephemeral disks, the sum of the total amount of ephemeral space must be less than or equal to what the chosen flavor supports.</p>
+<p>When referencing a security group resource in an instance resource, always use the <em>name</em> of the security group. If you specify the ID of the security group, Terraform will remove and reapply the security group upon each call. This is because the OpenStack Compute API returns the names of the associated security groups and not their IDs.</p>
+<p>Importing instances can be tricky, since the nova api does not offer all information provided at creation time for later retrieval. Network interface attachment order, and number and sizes of ephemeral disks are examples of this.</p>
+<p>Assume you want to import an instance with one ephemeral root disk, and one network interface.</p>
+<p>The importer cannot read the emphemeral disk configuration of an instance, so just specify image_id as in the configuration of the basic instance example.</p>
+<p>Nova returns the network interfaces grouped by network, thus not in creation order. That means that if you have multiple network interfaces you must take care of the order of networks in your configuration.</p>
+<p>As example we want to import an instance with one ephemeral root disk, and 3 network interfaces.</p>
+<p>In the above configuration the networks are out of order compared to what nova and thus the import code returns, which means the plan will not be empty after import.</p>
+<p>So either with care check the plan and modify configuration, or read the network order in the state file after import and modify your configuration accordingly.</p>
+<p>We have an instance with two block storage volumes, one bootable and one non-bootable. Note that we only configure the bootable device as block_device. The other volumes can be specified as <code>blockstorage.Volume</code></p>
+<p><code>resource_name</code> — The name of the resource.</p>
+<p><code>opts</code> — Options for the resource.</p>
+<p><code>args</code> — The arguments to use to populate this resource's properties.</p>
+<h2 id="ref-5-keypair">Keypair</h2>
+<p><a href="https://pypi.org/project/pulumi-openstack/5.7.0/">Source · pulumi-openstack 5.7.0</a></p>
+<p>Module file · <code>pulumi_openstack/compute/keypair.py</code></p>
+<p><strong><code>KeypairArgs</code></strong></p>
+<p><code>name</code> — A unique name for the keypair. Changing this creates a new keypair.</p>
+<p><code>public_key</code> — A pregenerated OpenSSH-formatted public key. Changing this creates a new keypair. If a public key is not specified, then a public/private key pair will be automatically generated. If a pair is created, then destroying this resource means you will lose access to that keypair forever.</p>
+<p><code>region</code> — The region in which to obtain the V2 Compute client. Keypairs are associated with accounts, but a Compute client is needed to create one. If omitted, the <code>region</code> argument of the provider is used. Changing this creates a new keypair.</p>
+<p><code>user_id</code> — This allows administrative users to operate key-pairs of specified user ID. For this feature your need to have openstack microversion 2.10 (Liberty) or later.</p>
+<p><code>value_specs</code> — Map of additional options.</p>
+<p><strong><code>Keypair</code></strong></p>
+<p>Manages a V2 keypair resource within OpenStack.</p>
+<p>Important Security Notice The private key generated by this resource will be stored <em>unencrypted</em> in your Terraform state file. Use of this resource for production deployments is <em>not</em> recommended. Instead, generate a private key file outside of Terraform and distribute it securely to the system where Terraform will be run.</p>
+<p>Keypairs can be imported using the <code>name</code>, e.g.</p>
+<h2 id="ref-6-network">Network</h2>
+<p><a href="https://pypi.org/project/pulumi-openstack/5.7.0/">Source · pulumi-openstack 5.7.0</a></p>
+<p>Module file · <code>pulumi_openstack/networking/network.py</code></p>
+<p><strong><code>NetworkArgs</code></strong></p>
+<p><code>admin_state_up</code> — The administrative state of the network. Acceptable values are "true" and "false". Changing this value updates the state of the existing network.</p>
+<p><code>availability_zone_hints</code> — An availability zone is used to make network resources highly available. Used for resources with high availability so that they are scheduled on different availability zones. Changing this creates a new network.</p>
+<p><code>description</code> — Human-readable description of the network. Changing this updates the name of the existing network.</p>
+<p><code>dns_domain</code> — The network DNS domain. Available, when Neutron DNS extension is enabled. The <code>dns_domain</code> of a network in conjunction with the <code>dns_name</code> attribute of its ports will be published in an external DNS service when Neutron is configured to integrate with such a service.</p>
+<p><code>external</code> — Specifies whether the network resource has the external routing facility. Valid values are true and false. If not set, the value reported by Neutron is used (false for new networks). Changing this updates the external attribute of the existing network. Don't set this when sharing the network as external with specific projects using an <code>access_as_external</code> <code>networking.RbacPolicyV2</code>, see the note there.</p>
+<p><code>mtu</code> — The network MTU. Available for read-only, when Neutron <code>net-mtu</code> extension is enabled. Available for the modification, when Neutron <code>net-mtu-writable</code> extension is enabled.</p>
+<p><code>name</code> — The name of the network. Changing this updates the name of the existing network.</p>
+<p><code>port_security_enabled</code> — Whether to explicitly enable or disable port security on the network. Port Security is usually enabled by default, so omitting this argument will usually result in a value of "true". Setting this explicitly to <code>false</code> will disable port security. Valid values are <code>true</code> and <code>false</code>.</p>
+<p><code>qos_policy_id</code> — Reference to the associated QoS policy.</p>
+<p><code>region</code> — The region in which to obtain the V2 Networking client. A Networking client is needed to create a Neutron network. If omitted, the <code>region</code> argument of the provider is used. Changing this creates a new network.</p>
+<p><code>segments</code> — An array of one or more provider segment objects.</p>
+<p><code>Note</code> — most Networking plug-ins (e.g. ML2 Plugin) and drivers do not support updating any provider related segments attributes. Check your plug-in whether it supports updating.</p>
+<p><code>shared</code> — Specifies whether the network resource can be accessed by any tenant or not. Changing this updates the sharing capabilities of the existing network.</p>
+<p><code>tags</code> — A set of string tags for the network.</p>
+<p><code>tenant_id</code> — The owner of the network. Required if admin wants to create a network for another tenant. Changing this creates a new network.</p>
+<p><code>transparent_vlan</code> — Specifies whether the network resource has the VLAN transparent attribute set. Valid values are true and false. Defaults to false. Changing this updates the <code>transparent_vlan</code> attribute of the existing network.</p>
+<p><strong><code>Network</code></strong></p>
+<p>Manages a V2 Neutron network resource within OpenStack.</p>
+<p>Networks can be imported using the <code>id</code>, e.g.</p>
+<h2 id="ref-7-subnet">Subnet</h2>
+<p><a href="https://pypi.org/project/pulumi-openstack/5.7.0/">Source · pulumi-openstack 5.7.0</a></p>
+<p>Module file · <code>pulumi_openstack/networking/subnet.py</code></p>
+<p><strong><code>SubnetArgs</code></strong></p>
+<p><code>network_id</code> — The UUID of the parent network. Changing this creates a new subnet.</p>
+<p><code>allocation_pools</code> — A block declaring the start and end range of the IP addresses available for use with DHCP in this subnet. Multiple <code>allocation_pool</code> blocks can be declared, providing the subnet with more than one range of IP addresses to use with DHCP. However, each IP range must be from the same CIDR that the subnet is part of. The <code>allocation_pool</code> block is documented below.</p>
+<p><code>cidr</code> — CIDR representing IP range for this subnet, based on IP version. You can omit this option if you are creating a subnet from a subnet pool.</p>
+<p><code>description</code> — Human-readable description of the subnet. Changing this updates the name of the existing subnet.</p>
+<p><code>dns_nameservers</code> — An array of DNS name server names used by hosts in this subnet. Changing this updates the DNS name servers for the existing subnet.</p>
+<p><code>dns_publish_fixed_ip</code> — Whether to publish DNS records for IPs from this subnet. Defaults is false.</p>
+<p><code>enable_dhcp</code> — The administrative state of the network. Acceptable values are "true" and "false". Changing this value enables or disables the DHCP capabilities of the existing subnet. Defaults to true.</p>
+<p><code>gateway_ip</code> — Default gateway used by devices in this subnet. Leaving this blank and not setting <code>no_gateway</code> will cause a default gateway of <code>.1</code> to be used. Changing this updates the gateway IP of the existing subnet.</p>
+<p><code>ip_version</code> — IP version, either 4 (default) or 6. Changing this creates a new subnet.</p>
+<p><code>ipv6_address_mode</code> — The IPv6 address mode. Valid values are <code>dhcpv6-stateful</code>, <code>dhcpv6-stateless</code>, or <code>slaac</code>.</p>
+<p><code>ipv6_ra_mode</code> — The IPv6 Router Advertisement mode. Valid values are <code>dhcpv6-stateful</code>, <code>dhcpv6-stateless</code>, or <code>slaac</code>.</p>
+<p><code>name</code> — The name of the subnet. Changing this updates the name of the existing subnet.</p>
+<p><code>no_gateway</code> — Do not set a gateway IP on this subnet. Changing this removes or adds a default gateway IP of the existing subnet.</p>
+<p><code>prefix_length</code> — The prefix length to use when creating a subnet from a subnet pool. The default subnet pool prefix length that was defined when creating the subnet pool will be used if not provided. Changing this creates a new subnet.</p>
+<p><code>region</code> — The region in which to obtain the V2 Networking client. A Networking client is needed to create a Neutron subnet. If omitted, the <code>region</code> argument of the provider is used. Changing this creates a new subnet.</p>
+<p><code>segment_id</code> — The segment ID of the subnet. This is used to specify which segment the subnet belongs to when using Neutron's routed provider networks. Available when neutron segment extension is enabled.</p>
+<p><code>service_types</code> — An array of service types used by the subnet. Changing this updates the service types for the existing subnet.</p>
+<p><code>subnetpool_id</code> — The ID of the subnetpool associated with the subnet.</p>
+<p><code>tags</code> — A set of string tags for the subnet.</p>
+<p><code>tenant_id</code> — The owner of the subnet. Required if admin wants to create a subnet for another tenant. Changing this creates a new subnet.</p>
+<p><strong><code>Subnet</code></strong></p>
+<p>Manages a V2 Neutron subnet resource within OpenStack.</p>
+<p>Subnets can be imported using the <code>id</code>, e.g.</p>
+<h2 id="ref-8-port">Port</h2>
+<p><a href="https://pypi.org/project/pulumi-openstack/5.7.0/">Source · pulumi-openstack 5.7.0</a></p>
+<p>Module file · <code>pulumi_openstack/networking/port.py</code></p>
+<p><strong><code>PortArgs</code></strong></p>
+<p><code>network_id</code> — The ID of the network to attach the port to. Changing this creates a new port.</p>
+<p><code>admin_state_up</code> — Administrative up/down status for the port (must be <code>true</code> or <code>false</code> if provided). Changing this updates the <code>admin_state_up</code> of an existing port.</p>
+<p><code>allowed_address_pairs</code> — An IP/MAC Address pair of additional IP addresses that can be active on this port. The structure is described below.</p>
+<p><code>binding</code> — The port binding allows to specify binding information for the port. The structure is described below.</p>
+<p><code>description</code> — Human-readable description of the port. Changing this updates the <code>description</code> of an existing port.</p>
+<p><code>device_id</code> — The ID of the device attached to the port. Changing this creates a new port.</p>
+<p><code>device_owner</code> — The device owner of the port. Changing this creates a new port.</p>
+<p><code>dns_name</code> — The port DNS name. Available, when Neutron DNS extension is enabled.</p>
+<p><code>extra_dhcp_options</code> — An extra DHCP option that needs to be configured on the port. The structure is described below. Can be specified multiple times.</p>
+<p><code>fixed_ips</code> — An array of desired IPs for this port. The structure is described below.</p>
+<p><code>mac_address</code> — Specify a specific MAC address for the port. Changing this creates a new port. Neutron rejects MAC changes on a bound port (<code>PortBound</code>), and the default policy limits <code>update_port:mac_address</code> to the admin and network-owner manager roles. Use <code>compute.InterfaceAttach</code> to replace the port without recreating the instance.</p>
+<p><code>name</code> — A unique name for the port. Changing this updates the <code>name</code> of an existing port.</p>
+<p><code>no_fixed_ip</code> — Create a port with no fixed IP address. This will also remove any fixed IPs previously set on a port. <code>true</code> is the only valid value for this argument.</p>
+<p><code>no_security_groups</code> — If set to <code>true</code>, then no security groups are applied to the port. If set to <code>false</code> and no <code>security_group_ids</code> are specified, then the port will yield to the default behavior of the Networking service, which is to usually apply the "default" security group.</p>
+<p><code>port_security_enabled</code> — Whether to explicitly enable or disable port security on the port. Port Security is usually enabled by default, so omitting argument will usually result in a value of <code>true</code>. Setting this explicitly to <code>false</code> will disable port security. In order to disable port security, the port must not have any security groups. Valid values are <code>true</code> and <code>false</code>.</p>
+<p><code>region</code> — The region in which to obtain the V2 Networking client. A Networking client is needed to create a port. If omitted, the <code>region</code> argument of the provider is used. Changing this creates a new port.</p>
+<p><code>security_group_ids</code> — A list of security group IDs to apply to the port. The security groups must be specified by ID and not name (as opposed to how they are configured with the Compute Instance).</p>
+<p><code>tags</code> — A set of string tags for the port.</p>
+<p><code>tenant_id</code> — The owner of the port. Required if admin wants to create a port for another tenant. Changing this creates a new port.</p>
+<p><strong><code>Port</code></strong></p>
+<p>Manages a V2 port resource within OpenStack.</p>
+<p>Ports do not get an IP if the network they are attached to does not have a subnet. If you create the subnet resource in the same run as the port, make sure to use <code>fixed_ip.subnet_id</code> or <code>depends_on</code> to enforce the subnet resource creation before the port creation is triggered.</p>
+<p>There are some notes to consider when connecting Instances to networks using Ports. Please see the <code>compute.Instance</code> documentation for further documentation.</p>
+<p>Ports can be imported using the <code>id</code>, e.g.</p>
+<h2 id="ref-9-router">Router</h2>
+<p><a href="https://pypi.org/project/pulumi-openstack/5.7.0/">Source · pulumi-openstack 5.7.0</a></p>
+<p>Module file · <code>pulumi_openstack/networking/router.py</code></p>
+<p><strong><code>RouterArgs</code></strong></p>
+<p><code>admin_state_up</code> — Administrative up/down status for the router (must be "true" or "false" if provided). Changing this updates the <code>admin_state_up</code> of an existing router.</p>
+<p><code>availability_zone_hints</code> — An availability zone is used to make network resources highly available. Used for resources with high availability so that they are scheduled on different availability zones. Changing this creates a new router.</p>
+<p><code>description</code> — Human-readable description for the router.</p>
+<p><code>distributed</code> — Indicates whether or not to create a distributed router. The default policy setting in Neutron restricts usage of this property to administrative users only.</p>
+<p><code>enable_snat</code> — Enable Source NAT for the router. Valid values are "true" or "false". An <code>external_network_id</code> has to be set in order to set this property. Changing this updates the <code>enable_snat</code> of the router. Setting this value requires an ext-gw-mode extension to be enabled in OpenStack Neutron.</p>
+<p><code>external_fixed_ips</code> — An external fixed IP for the router. This can be repeated. The structure is described below. An <code>external_network_id</code> has to be set in order to set this property. Changing this updates the external fixed IPs of the router.</p>
+<p><code>external_network_id</code> — The network UUID of an external gateway for the router. A router with an external gateway is required if any compute instances or load balancers will be using floating IPs. Changing this updates the external gateway of the router.</p>
+<p><code>external_qos_policy_id</code> — The QoS policy UUID that will be applied on the external gateway for the router. Changing this updates the external gateway of the router.</p>
+<p><code>external_subnet_ids</code> — A list of external subnet IDs to try over each to obtain a fixed IP for the router. If a subnet ID in a list has exhausted floating IP pool, the next subnet ID will be tried. This argument is used only during the router creation and allows to set only one external fixed IP. Conflicts with an <code>external_fixed_ip</code> argument.</p>
+<p><code>flavor_id</code> — The flavor ID to use for the router. Changing this creates a new router.</p>
+<p><code>name</code> — A unique name for the router. Changing this updates the <code>name</code> of an existing router.</p>
+<p><code>region</code> — The region in which to obtain the V2 networking client. A networking client is needed to create a router. If omitted, the <code>region</code> argument of the provider is used. Changing this creates a new router.</p>
+<p><code>tags</code> — A set of string tags for the router.</p>
+<p><code>tenant_id</code> — The owner of the router. Required if admin wants to create a router for another tenant. Changing this creates a new router.</p>
+<p><code>value_specs</code> — Map of additional driver-specific options.</p>
+<p><strong><code>Router</code></strong></p>
+<p>Manages a V2 router resource within OpenStack.</p>
+<p>Routers can be imported using the <code>id</code>, e.g.</p>
+<h2 id="ref-10-floating-ip">Floating IP</h2>
+<p><a href="https://pypi.org/project/pulumi-openstack/5.7.0/">Source · pulumi-openstack 5.7.0</a></p>
+<p>Module file · <code>pulumi_openstack/networking/floating_ip.py</code></p>
+<p><strong><code>FloatingIpArgs</code></strong></p>
+<p><code>address</code> — The actual/specific floating IP to obtain. By default, non-admin users are not able to specify a floating IP, so you must either be an admin user or have had a custom policy or role applied to your OpenStack user or project.</p>
+<p><code>description</code> — Human-readable description for the floating IP.</p>
+<p><code>dns_domain</code> — The floating IP DNS domain. Available, when Neutron DNS extension is enabled. The data in this attribute will be published in an external DNS service when Neutron is configured to integrate with such a service. Changing this creates a new floating IP.</p>
+<p><code>dns_name</code> — The floating IP DNS name. Available, when Neutron DNS extension is enabled. The data in this attribute will be published in an external DNS service when Neutron is configured to integrate with such a service. Changing this creates a new floating IP.</p>
+<p><code>fixed_ip</code> — Fixed IP of the port to associate with this floating IP. Required if the port has multiple fixed IPs.</p>
+<p><code>pool</code> — The name of the pool from which to obtain the floating IP. Changing this creates a new floating IP.</p>
+<p><code>port_id</code> — ID of an existing port with at least one IP address to associate with this floating IP.</p>
+<p><code>region</code> — The region in which to obtain the V2 Networking client. A Networking client is needed to create a floating IP that can be used with another networking resource, such as a load balancer. If omitted, the <code>region</code> argument of the provider is used. Changing this creates a new floating IP (which may or may not have a different address).</p>
+<p><code>subnet_id</code> — The subnet ID of the floating IP pool. Specify this if the floating IP network has multiple subnets.</p>
+<p><code>subnet_ids</code> — A list of external subnet IDs to try over each to allocate a floating IP address. If a subnet ID in a list has exhausted floating IP pool, the next subnet ID will be tried. This argument is used only during the resource creation. Conflicts with a <code>subnet_id</code> argument.</p>
+<p><code>tags</code> — A set of string tags for the floating IP.</p>
+<p><code>tenant_id</code> — The target tenant ID in which to allocate the floating IP, if you specify this together with a port_id, make sure the target port belongs to the same tenant. Changing this creates a new floating IP (which may or may not have a different address)</p>
+<p><strong><code>FloatingIp</code></strong></p>
+<p>Manages a V2 floating IP resource within OpenStack Neutron (networking) that can be used for load balancers. These are similar to Nova (compute) floating IP resources, but only compute floating IPs can be used with compute instances.</p>
+<p>If one of the subnets in a list has an exhausted pool, terraform will try the next subnet ID from the list.</p>
+<p>Floating IPs can be imported using the <code>id</code>, e.g.</p>
+<h2 id="ref-11-volume">Volume</h2>
+<p><a href="https://pypi.org/project/pulumi-openstack/5.7.0/">Source · pulumi-openstack 5.7.0</a></p>
+<p>Module file · <code>pulumi_openstack/blockstorage/volume.py</code></p>
+<p><strong><code>VolumeArgs</code></strong></p>
+<p><code>size</code> — The size of the volume to create (in gigabytes).</p>
+<p><code>availability_zone</code> — The availability zone for the volume. Changing this creates a new volume.</p>
+<p><code>backup_id</code> — The backup ID from which to create the volume. Conflicts with <code>snapshot_id</code>, <code>source_vol_id</code>, <code>image_id</code>. Changing this creates a new volume. Requires microversion &gt;= 3.47.</p>
+<p><code>description</code> — A description of the volume. Changing this updates the volume's description.</p>
+<p><code>enable_online_resize</code> — When this option is set it allows extending attached volumes. Note: updating size of an attached volume requires Cinder support for version 3.42 and a compatible storage driver.</p>
+<p><code>image_id</code> — The image ID from which to create the volume. Conflicts with <code>snapshot_id</code>, <code>source_vol_id</code>, <code>backup_id</code>. Changing this creates a new volume.</p>
+<p><code>metadata</code> — Metadata key/value pairs to associate with the volume. Changing this updates the existing volume metadata.</p>
+<p><code>name</code> — A unique name for the volume. Changing this updates the volume's name.</p>
+<p><code>region</code> — The region in which to create the volume. If omitted, the <code>region</code> argument of the provider is used. Changing this creates a new volume.</p>
+<p><code>scheduler_hints</code> — Provide the Cinder scheduler with hints on where to instantiate a volume in the OpenStack cloud. The available hints are described below.</p>
+<p><code>snapshot_id</code> — The snapshot ID from which to create the volume. Conflicts with <code>source_vol_id</code>, <code>image_id</code>, <code>backup_id</code>. Changing this creates a new volume.</p>
+<p><code>source_replica</code> — The volume ID to replicate with.</p>
+<p><code>source_vol_id</code> — The volume ID from which to create the volume. Conflicts with <code>snapshot_id</code>, <code>image_id</code>, <code>backup_id</code>. Changing this creates a new volume.</p>
+<p><code>volume_retype_policy</code> — Migration policy when changing <code>volume_type</code>. <code>"never"</code> <em>(default)</em> prevents migration to another storage backend, while <code>"on-demand"</code> allows migration if needed. Applicable only when updating <code>volume_type</code>.</p>
+<p><code>volume_type</code> — The type of volume to create or update. Changing this will attempt an in-place retype operation; migration depends on <code>volume_retype_policy</code>.</p>
+<p><strong><code>Volume</code></strong></p>
+<p>Manages a V3 volume resource within OpenStack.</p>
+<p>Volumes can be imported using the <code>id</code>, e.g.</p>
+<h2 id="ref-12-volume-attach">Volume attach</h2>
+<p><a href="https://pypi.org/project/pulumi-openstack/5.7.0/">Source · pulumi-openstack 5.7.0</a></p>
+<p>Module file · <code>pulumi_openstack/compute/volume_attach.py</code></p>
+<p><strong><code>VolumeAttachArgs</code></strong></p>
+<p><code>volume_id</code> — The ID of the Volume to attach to an Instance.</p>
+<p><code>device</code> — The device of the volume attachment (ex: <code>/dev/vdc</code>). <em>NOTE</em>: Being able to specify a device is dependent upon the hypervisor in use. There is a chance that the device specified in Terraform will not be the same device the hypervisor chose. If this happens, Terraform will wish to update the device upon subsequent applying which will cause the volume to be detached and reattached indefinitely. Please use with caution.</p>
+<p><code>multiattach</code> — Enable attachment of multiattach-capable volumes.</p>
+<p><code>region</code> — The region in which to obtain the V2 Compute client. A Compute client is needed to create a volume attachment. If omitted, the <code>region</code> argument of the provider is used. Changing this creates a new volume attachment.</p>
+<p><code>tag</code> — Add a device role tag that is applied to the volume when attaching it to the VM. Changing this creates a new volume attachment with the new tag. Requires microversion &gt;= 2.49.</p>
+<p><strong><code>VolumeAttach</code></strong></p>
+<p>Attaches a Block Storage Volume to an Instance using the OpenStack Compute (Nova) v2 API.</p>
+<p>Multiattach Volumes are dependent upon your OpenStack cloud and not all clouds support multiattach. Multiattach volumes require a volume_type that has multiattach enabled.</p>
+<p>It is recommended to use <code>depends_on</code> for the attach resources to enforce the volume attachments to happen one at a time.</p>
+<p>Volume Attachments can be imported using the Instance ID and Volume ID separated by a slash, e.g.</p>
+<h2 id="ref-13-container">Container</h2>
+<p><a href="https://pypi.org/project/pulumi-openstack/5.7.0/">Source · pulumi-openstack 5.7.0</a></p>
+<p>Module file · <code>pulumi_openstack/objectstorage/container.py</code></p>
+<p><strong><code>ContainerArgs</code></strong></p>
+<p><code>container_read</code> — Sets an access control list (ACL) that grants read access. This header can contain a comma-delimited list of users that can read the container (allows the GET method for all objects in the container). Changing this updates the access control list read access.</p>
+<p><code>container_sync_key</code> — The secret key for container synchronization. Changing this updates container synchronization.</p>
+<p><code>container_sync_to</code> — The destination for container synchronization. Changing this updates container synchronization.</p>
+<p><code>container_write</code> — Sets an ACL that grants write access. Changing this updates the access control list write access.</p>
+<p><code>content_type</code> — The MIME type for the container. Changing this updates the MIME type.</p>
+<p><code>force_destroy</code> — A boolean that indicates all objects should be deleted from the container so that the container can be destroyed without error. These objects are not recoverable.</p>
+<p><code>metadata</code> — Custom key/value pairs to associate with the container. Changing this updates the existing container metadata.</p>
+<p><code>name</code> — A unique name for the container. Changing this creates a new container.</p>
+<p><code>region</code> — The region in which to create the container. If omitted, the <code>region</code> argument of the provider is used. Changing this creates a new container.</p>
+<p><code>storage_class</code> — The storage class to be used for the container. Changing this creates a new container. This option is only available in Ceph RGW Swift API implementation.</p>
+<p><code>storage_policy</code> — The storage policy to be used for the container. Changing this creates a new container.</p>
+<p><code>versioning</code> — A boolean that can enable or disable object versioning. The default value is <code>false</code>. To use this feature, your Swift version must be 2.24 or higher (as described in the OpenStack Swift Ussuri release notes), and a cloud administrator must have set the <code>allow_object_versioning = true</code> configuration option in Swift. If you cannot set this versioning type, you may want to consider using <code>versioning_legacy</code> instead.</p>
+<p><code>versioning_legacy</code> — Enable legacy object versioning. The structure is described below.</p>
+<p><strong><code>Container</code></strong></p>
+<p>Manages a V1 container resource within OpenStack.</p>
+<p>So you'll have to <code>pulumi preview</code> and <code>pulumi up</code> after the import to fix those missing attributes.</p>
+<h2 id="ref-14-load-balancer">Load balancer</h2>
+<p><a href="https://pypi.org/project/pulumi-openstack/5.7.0/">Source · pulumi-openstack 5.7.0</a></p>
+<p>Module file · <code>pulumi_openstack/loadbalancer/load_balancer.py</code></p>
+<p><strong><code>LoadBalancerArgs</code></strong></p>
+<p><code>admin_state_up</code> — The administrative state of the Loadbalancer. A valid value is true (UP) or false (DOWN).</p>
+<p><code>availability_zone</code> — The availability zone of the Loadbalancer. Changing this creates a new loadbalancer. Available only for Octavia minor version 2.14 or later.</p>
+<p><code>description</code> — Human-readable description for the Loadbalancer.</p>
+<p><code>flavor_id</code> — The UUID of a flavor. Changing this creates a new loadbalancer.</p>
+<p><code>loadbalancer_provider</code> — The name of the provider. Changing this creates a new loadbalancer.</p>
+<p><code>name</code> — Human-readable name for the Loadbalancer. Does not have to be unique.</p>
+<p><code>region</code> — The region in which to obtain the V2 Networking client. A Networking client is needed to create an LB member. If omitted, the <code>region</code> argument of the provider is used. Changing this creates a new LB member.</p>
+<p><code>security_group_ids</code> — A list of security group IDs to apply to the loadbalancer. The security groups must be specified by ID and not name (as opposed to how they are configured with the Compute Instance).</p>
+<p><code>security_group_ids</code> modifies the Neutron VIP port directly. With the <code>amphora</code> provider the VIP port is unbound and traffic reaches the amphora through its VRRP port, so these security groups may not filter traffic. Use <code>vip_sg_ids</code> instead.</p>
+<p><code>tags</code> — A list of simple strings assigned to the loadbalancer. Available only for Octavia minor version 2.5 or later.</p>
+<p><code>tenant_id</code> — Required for admins. The UUID of the tenant who owns the Loadbalancer. Only administrative users can specify a tenant UUID other than their own. Changing this creates a new loadbalancer.</p>
+<p><code>vip_address</code> — The ip address of the load balancer. Changing this creates a new loadbalancer.</p>
+<p><code>vip_network_id</code> — The network on which to allocate the Loadbalancer's address. A tenant can only create Loadbalancers on networks authorized by policy (e.g. networks that belong to them or networks that are shared). Changing this creates a new loadbalancer. Exactly one of <code>vip_subnet_id</code>, <code>vip_network_id</code> or <code>vip_port_id</code> has to be defined.</p>
+<p><code>vip_port_id</code> — The port UUID that the loadbalancer will use. Changing this creates a new loadbalancer. Exactly one of <code>vip_subnet_id</code>, <code>vip_network_id</code> or <code>vip_port_id</code> has to be defined.</p>
+<p><code>vip_qos_policy_id</code> — The ID of the QoS Policy which will be applied to the Virtual IP (VIP).</p>
+<p><code>vip_sg_ids</code> — A list of security group IDs that Octavia applies to the load balancer's VIP. Setting an empty list removes the custom security groups. Available only for Octavia minor version 2.29 or later.</p>
+<p>The security groups must explicitly allow traffic to the listener ports. According to Octavia, <code>vip_sg_ids</code> is incompatible with the <code>allowed_cidrs</code> argument of <code>loadbalancer.Listener</code>, and is not supported with SR-IOV VIPs or by some provider drivers.</p>
+<p><code>vip_subnet_id</code> — The subnet on which to allocate the Loadbalancer's address. A tenant can only create Loadbalancers on networks authorized by policy (e.g. networks that belong to them or networks that are shared). Changing this creates a new loadbalancer. Exactly one of <code>vip_subnet_id</code>, <code>vip_network_id</code> or <code>vip_port_id</code> has to be defined.</p>
+<p><strong><code>LoadBalancer</code></strong></p>
+<p>Manages a V2 loadbalancer resource within OpenStack.</p>
+<p>This resource has attributes that depend on octavia minor versions. Please ensure your Openstack cloud supports the required minor version.</p>
+<h2 id="ref-15-pool">Pool</h2>
+<p><a href="https://pypi.org/project/pulumi-openstack/5.7.0/">Source · pulumi-openstack 5.7.0</a></p>
+<p>Module file · <code>pulumi_openstack/loadbalancer/pool.py</code></p>
+<p><strong><code>PoolArgs</code></strong></p>
+<p><code>lb_method</code> — The load balancing algorithm to distribute traffic to the pool's members. Must be one of ROUND_ROBIN, LEAST_CONNECTIONS, SOURCE_IP, or SOURCE_IP_PORT.</p>
+<p><code>protocol</code> — The protocol - can either be TCP, HTTP, HTTPS, PROXY, UDP, PROXYV2 (Octavia minor version &gt;= 2.22) or SCTP (Octavia minor version &gt;= 2.23). Changing this creates a new pool.</p>
+<p><code>admin_state_up</code> — The administrative state of the pool. A valid value is true (UP) or false (DOWN).</p>
+<p><code>alpn_protocols</code> — A list of ALPN protocols. Available protocols: <code>http/1.0</code>, <code>http/1.1</code>, <code>h2</code>. Supported only in Octavia minor version &gt;= 2.24.</p>
+<p><code>ca_tls_container_ref</code> — The reference of the key manager service secret containing a PEM format CA certificate bundle for <code>tls_enabled</code> pools. Supported only in Octavia minor version &gt;= 2.8.</p>
+<p><code>crl_container_ref</code> — The reference of the key manager service secret containing a PEM format CA revocation list file for <code>tls_enabled</code> pools. Supported only in Octavia minor version &gt;= 2.8.</p>
+<p><code>description</code> — Human-readable description for the pool.</p>
+<p><code>listener_id</code> — The Listener on which the members of the pool will be associated with. Changing this creates a new pool. Note: One of LoadbalancerID or ListenerID must be provided.</p>
+<p><code>loadbalancer_id</code> — The load balancer on which to provision this pool. Changing this creates a new pool. Note: One of LoadbalancerID or ListenerID must be provided.</p>
+<p><code>name</code> — Human-readable name for the pool.</p>
+<p><code>persistence</code> — Omit this field to prevent session persistence. Indicates whether connections in the same session will be processed by the same Pool member or not. Changing this creates a new pool.</p>
+<p><code>region</code> — The region in which to obtain the V2 Networking client. A Networking client is needed to create a pool. If omitted, the <code>region</code> argument of the provider is used. Changing this creates a new pool.</p>
+<p><code>tenant_id</code> — Required for admins. The UUID of the tenant who owns the pool. Only administrative users can specify a tenant UUID other than their own. Changing this creates a new pool.</p>
+<p><code>tls_ciphers</code> — List of ciphers in OpenSSL format (colon-separated). See &lt; for more information. Supported only in Octavia minor version &gt;= 2.15.</p>
+<p><code>tls_container_ref</code> — The reference to the key manager service secret containing a PKCS12 format certificate/key bundle for <code>tls_enabled</code> pools for TLS client authentication to the member servers. Supported only in Octavia minor version &gt;= 2.8.</p>
+<p><code>tls_enabled</code> — When true connections to backend member servers will use TLS encryption. Default is false. Supported only in Octavia minor version &gt;= 2.8.</p>
+<p><code>tls_versions</code> — A list of TLS protocol versions. Available</p>
+<p><code>versions</code> — <code>TLSv1</code>, <code>TLSv1.1</code>, <code>TLSv1.2</code>, <code>TLSv1.3</code>. Supported only in Octavia minor version &gt;= 2.17.</p>
+<p><strong><code>Pool</code></strong></p>
+<p>Manages a V2 pool resource within OpenStack.</p>
+<h2 id="ref-16-listener">Listener</h2>
+<p><a href="https://pypi.org/project/pulumi-openstack/5.7.0/">Source · pulumi-openstack 5.7.0</a></p>
+<p>Module file · <code>pulumi_openstack/loadbalancer/listener.py</code></p>
+<p><strong><code>ListenerArgs</code></strong></p>
+<p><code>loadbalancer_id</code> — The load balancer on which to provision this Listener. Changing this creates a new Listener.</p>
+<p><code>protocol</code> — The protocol can be either <code>TCP</code>, <code>HTTP</code>, <code>HTTPS</code>, <code>TERMINATED_HTTPS</code>, <code>UDP</code>, <code>SCTP</code> (supported only in Octavia minor version &amp;gt;= 2.23), or <code>PROMETHEUS</code> (supported only in Octavia minor version &gt;= 2.25). Changing this creates a new Listener.</p>
+<p><code>protocol_port</code> — The port on which to listen for client traffic. * Changing this creates a new Listener.</p>
+<p><code>admin_state_up</code> — The administrative state of the Listener. A valid value is true (UP) or false (DOWN).</p>
+<p><code>allowed_cidrs</code> — A list of CIDR blocks that are permitted to connect to this listener, denying all other source addresses. If not present, defaults to allow all.</p>
+<p><code>alpn_protocols</code> — A list of ALPN protocols. Available protocols: <code>http/1.0</code>, <code>http/1.1</code>, <code>h2</code>. Supported only in Octavia minor version &gt;= 2.20.</p>
+<p><code>client_authentication</code> — The TLS client authentication mode. Available options: <code>NONE</code>, <code>OPTIONAL</code> or <code>MANDATORY</code>. Requires <code>TERMINATED_HTTPS</code> listener protocol and the <code>client_ca_tls_container_ref</code>. Supported only in Octavia minor version &gt;= 2.8.</p>
+<p><code>client_ca_tls_container_ref</code> — The ref of the key manager service secret containing a PEM format client CA certificate bundle for <code>TERMINATED_HTTPS</code> listeners. Required if <code>client_authentication</code> is <code>OPTIONAL</code> or <code>MANDATORY</code>. Supported only in Octavia minor version &gt;= 2.8.</p>
+<p><code>client_crl_container_ref</code> — The URI of the key manager service secret containing a PEM format CA revocation list file for <code>TERMINATED_HTTPS</code> listeners. Supported only in Octavia minor version &gt;= 2.8.</p>
+<p><code>connection_limit</code> — The maximum number of connections allowed for the Listener.</p>
+<p><code>default_pool_id</code> — The ID of the default pool with which the Listener is associated.</p>
+<p><code>default_tls_container_ref</code> — A reference to a Barbican Secrets container that stores TLS information. This is required when the protocol is <code>TERMINATED_HTTPS</code>.</p>
+<p><code>description</code> — Human-readable description for the Listener.</p>
+<p><code>hsts_include_subdomains</code> — Defines whether the includeSubDomains directive should be added to the Strict-Transport-Security HTTP response header. This requires setting the <code>hsts_max_age</code> option as well in order to become effective. Requires <code>TERMINATED_HTTPS</code> listener protocol. Supported only in Octavia minor version &gt;= 2.27.</p>
+<p><code>hsts_max_age</code> — The value of the max_age directive for the Strict-Transport-Security HTTP response header. Setting this enables HTTP Strict Transport Security (HSTS) for the TLS-terminated listener. Requires <code>TERMINATED_HTTPS</code> listener protocol. Supported only in Octavia minor version &gt;= 2.27.</p>
+<p><code>hsts_preload</code> — Defines whether the preload directive should be added to the Strict-Transport-Security HTTP response header. This requires setting the <code>hsts_max_age</code> option as well in order to become effective. Requires <code>TERMINATED_HTTPS</code> listener protocol. Supported only in Octavia minor version &gt;= 2.27.</p>
+<p><code>insert_headers</code> — The list of key value pairs representing headers to insert into the request before it is sent to the backend members. Changing this updates the headers of the existing listener.</p>
+<p><code>name</code> — Human-readable name for the Listener. Does not have to be unique.</p>
+<p><code>region</code> — The region in which to obtain the V2 Networking client. A Networking client is needed to create a listener. If omitted, the <code>region</code> argument of the provider is used. Changing this creates a new Listener.</p>
+<p><code>sni_container_refs</code> — A list of references to Barbican Secrets containers that store SNI information.</p>
+<p><code>tags</code> — A list of simple strings assigned to the pool. Available for Octavia minor version 2.5 or later.</p>
+<p><code>tenant_id</code> — Required for admins. The UUID of the tenant who owns the Listener. Only administrative users can specify a tenant UUID other than their own. Changing this creates a new Listener.</p>
+<p><code>timeout_client_data</code> — The client inactivity timeout in milliseconds.</p>
+<p><code>timeout_member_connect</code> — The member connection timeout in milliseconds.</p>
+<p><code>timeout_member_data</code> — The member inactivity timeout in milliseconds.</p>
+<p><code>timeout_tcp_inspect</code> — The time in milliseconds, to wait for additional TCP packets for content inspection.</p>
+<p><strong><code>Listener</code></strong></p>
+<p>Manages a V2 listener resource within OpenStack.</p>
+<h2 id="ref-17-image">Image</h2>
+<p><a href="https://pypi.org/project/pulumi-openstack/5.7.0/">Source · pulumi-openstack 5.7.0</a></p>
+<p>Module file · <code>pulumi_openstack/images/image.py</code></p>
+<p><strong><code>ImageArgs</code></strong></p>
+<p><code>container_format</code> — The container format. Must be one of "bare", "ovf", "aki", "ari", "ami", "ova", "docker", "compressed".</p>
+<p><code>disk_format</code> — The disk format. Must be one of "raw", "vhd", "vhdx", "vmdk", "vdi", "iso", "ploop", "qcow2", "aki", "ari", "ami"</p>
+<p><code>decompress</code> — If true, this provider will decompress downloaded image before uploading it to OpenStack. Decompression algorithm is chosen by checking "Content-Type" or <code>Content-Disposition</code> header to detect the filename extension. Supported algorithms are: gzip, bzip2, xz and zst. Defaults to false. Changing this creates a new Image.</p>
+<p><code>hidden</code> — If true, image will be hidden from public list. Defaults to false.</p>
+<p><code>image_cache_path</code> — This is the directory where the images will be downloaded. Images will be stored with a filename corresponding to the url's md5 hash. Defaults to "$HOME/.terraform/image_cache"</p>
+<p><code>image_id</code> — Unique ID (valid UUID) of image to create. Changing this creates a new image.</p>
+<p><code>image_source_password</code> — The password of basic auth to download <code>image_source_url</code>.</p>
+<p><code>image_source_url</code> — This is the url of the raw image. If <code>web_download</code> is not used, then the image will be downloaded in the <code>image_cache_path</code> before being uploaded to Glance. Conflicts with <code>local_file_path</code>.</p>
+<p><code>image_source_username</code> — The username of basic auth to download <code>image_source_url</code>.</p>
+<p><code>local_file_path</code> — This is the filepath of the raw image file that will be uploaded to Glance. Conflicts with <code>image_source_url</code> and <code>web_download</code>.</p>
+<p><code>min_disk_gb</code> — Amount of disk space (in GB) required to boot image. Defaults to 0.</p>
+<p><code>min_ram_mb</code> — Amount of ram (in MB) required to boot image. Defauts to 0.</p>
+<p><code>name</code> — The name of the image.</p>
+<p><code>properties</code> — A map of key/value pairs to set freeform information about an image. See the "Notes" section for further information about properties.</p>
+<p><code>protected</code> — If true, image will not be deletable. Defaults to false.</p>
+<p><code>region</code> — The region in which to obtain the V2 Glance client. A Glance client is needed to create an Image that can be used with a compute instance. If omitted, the <code>region</code> argument of the provider is used. Changing this creates a new Image.</p>
+<p><code>tags</code> — The tags of the image. It must be a list of strings. At this time, it is not possible to delete all tags of an image.</p>
+<p><code>verify_checksum</code> — If false, the checksum will not be verified once the image is finished uploading. Conflicts with <code>web_download</code>. Defaults to true when not using <code>web_download</code>.</p>
+<p><code>visibility</code> — The visibility of the image. Must be one of "public", "private", "community", or "shared". The ability to set the visibility depends upon the configuration of the OpenStack cloud.</p>
+<p><strong><code>Image</code></strong></p>
+<p>Manages a V2 Image resource within OpenStack Glance.</p>
+<p>All arguments including the source image URL password will be stored in the raw state as plain-text.</p>
+<p>This resource supports the ability to add properties to a resource during creation as well as add, update, and delete properties during an update of this resource.</p>
+<p>Newer versions of OpenStack are adding some read-only properties to each image. These properties start with the prefix <code>os_</code>. If these properties are detected, this resource will automatically reconcile these with the user-provided properties.</p>
+<p>In addition, the <code>direct_url</code> and <code>stores</code> properties are also automatically reconciled if the Image Service set it.</p>
+<p>Images can be imported using the <code>id</code>, e.g.</p>
+<h2 id="ref-18-sources-and-reuse">Sources and reuse</h2>
+<p>The extended reference contains selected passages from the projects below. The excerpts have been reorganized, shortened and reformatted for CheatNotes. Their original authors retain copyright. Each adapted portion follows the license listed for its source. The starter examples and practice exercise are separate from those excerpts.</p>
+<ul>
+<li>pulumi-openstack 5.7.0 contributors — Apache 2.0</li>
+</ul>
+<p><a href="SOURCES.txt">Source list</a> · <a href="reference-sources.zip">License notices and source materials</a></p>
+
+<!-- POST BODY END -->
+</div>
+<nav class="more-guides" aria-label="Related guides"><strong>More in Cloud</strong><div><a href="../vercel/">Vercel ↗</a><a href="../netlify/">Netlify ↗</a><a href="../render/">Render ↗</a><a href="../../#cat-9">View all 20</a></div></nav><div class="neighbors" role="navigation" aria-label="Adjacent cheat sheets"><a rel="prev" href="../netlify/"><small>← Previous</small><strong>Netlify</strong><span>Cloud</span></a><a rel="next" href="../oracle-cloud/"><small>Next →</small><strong>Oracle Cloud Infrastructure</strong><span>Cloud</span></a></div><a class="back" href="../../#library">← All cheat sheets</a></div>
+<aside id="outline"><b data-i="onThisPage">On this page</b><a href="#command-guide">OpenStack commands</a><a href="#quick-reference">Quick reference</a><a href="#before-you-start">Before you start</a><a href="#starter-files">Starter files</a><a href="#test-the-state-filter">Test the state filter</a><a href="#compare-the-live-inventory">Compare the live inventory</a><a href="#troubleshooting">Troubleshooting</a><a href="#further-reading">Further reading</a><a href="#ref-1-practice-lab">Practice lab</a><a href="#ref-3-pulumi-python-resources-for-openstack">Pulumi Python resources for OpenStack</a><a href="#ref-4-instance">Instance</a><a href="#ref-5-keypair">Keypair</a><a href="#ref-6-network">Network</a><a href="#ref-7-subnet">Subnet</a><a href="#ref-8-port">Port</a><a href="#ref-9-router">Router</a><a href="#ref-10-floating-ip">Floating IP</a><a href="#ref-11-volume">Volume</a><a href="#ref-12-volume-attach">Volume attach</a><a href="#ref-13-container">Container</a><a href="#ref-14-load-balancer">Load balancer</a><a href="#ref-15-pool">Pool</a><a href="#ref-16-listener">Listener</a><a href="#ref-17-image">Image</a><a href="#ref-18-sources-and-reuse">Sources and reuse</a></aside></div>
+<div class="floats"><button class="settings" aria-label="Reading settings" title="Settings"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 7h5m4 0h11M2 17h11m4 0h5"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg></button><a href="#top" aria-label="Back to top">↑</a></div>
+<dialog id="prefs"><div class="cap"><strong data-i="settings">Settings</strong><button data-close aria-label="Close">✕</button></div><div id="options"></div></dialog>
+<dialog id="zoom"><button data-close aria-label="Close">✕</button><img alt="Expanded diagram"></dialog>
+</main>
+<footer><div class="wrap"><div class="columns"><div><a class="brand" href="../../"><img src="../../assets/mark.svg" width="36" height="36" alt="">CheatNotes</a><p>Open-source references for programming, databases, and security.</p><a href="mailto:awjunaid@proton.me">awjunaid@proton.me</a></div><div><h2>Explore</h2><a href="../../#library">Cheat sheets</a><a href="../../#bookmarks">Bookmarks</a><a href="../../about/">About us</a></div><div><h2>Community</h2><a href="../../contribution/">Contribute</a><a href="../../contact/">Contact</a><a href="https://github.com/cheatnotes/cheatnotes">GitHub ↗</a></div><div><h2>Policies</h2><a href="../../privacy-policy/">Privacy policy</a><a href="../../terms-and-conditions/">Terms and conditions</a><a href="https://github.com/cheatnotes/cheatnotes/blob/main/SECURITY.md">Security policy ↗</a></div></div><div class="bottom"><span>© <span id="year">2026</span> Cheat Notes For Dummies</span><div><button id="sharelink">Copy page link</button><a href="#top">Back to top ↑</a></div></div></div></footer><div role="status" id="toast"></div><script defer src="../../assets/common.js"></script>
+<script src="../../assets/vendor/purify.js"></script>
+<script src="../../assets/vendor/marked.js"></script>
+<script src="../../assets/markdown.js"></script>
+<script src="../../assets/reader.js"></script><script>if(location.protocol==='file:')for(const a of document.links){const h=a.getAttribute('href');if(h && /^\.\.?\/[^#]*\/(?:#.*)?$|^\.\.?\/?(?:#.*)?$/.test(h))a.href=h.replace(/\/(?=#|$)/,'/index.html')}</script><script src="../../assets/header.js"></script><script src="../../assets/commands.js"></script><a class="support-fallback" href="https://www.buymeacoffee.com/awjunaid" target="_blank" rel="noopener noreferrer">Buy me a coffee ↗</a>
+<script defer data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="awjunaid" data-description="Support me on Buy me a coffee!" data-message="Support my work and help me create more free cybersecurity, programming, and technical resources." data-color="#FF5F5F" data-position="Right" data-x_margin="18" data-y_margin="18"></script></body></html>

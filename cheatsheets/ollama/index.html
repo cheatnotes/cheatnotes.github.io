@@ -1,0 +1,1460 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="tR05lOekMlvyW2aQhkb6RSHb5uMJy-KS9ENMnnBA7nk" />
+<meta name="msvalidate.01" content="C478675322B3A175B29EBD6032D910E5" />
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TB678975"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ollama Cheat Sheet | CheatNotes</title>
+<meta name="description" content="Ollama cheat sheet. Send a local chat request, parse streaming JSON and test the response reader without a model download.">
+<link rel="canonical" href="https://cheatnotes.github.io/cheatsheets/ollama/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="theme-color" content="#f2fcf6">
+<meta name="application-name" content="CheatNotes">
+<meta name="author" content="CheatNotes">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="CheatNotes">
+<meta property="og:url" content="https://cheatnotes.github.io/cheatsheets/ollama/">
+<meta property="og:title" content="Ollama Cheat Sheet | CheatNotes">
+<meta property="og:description" content="Ollama cheat sheet. Send a local chat request, parse streaming JSON and test the response reader without a model download.">
+<meta property="og:image" content="https://cheatnotes.github.io/social-images/ollama.png">
+<meta property="og:image:secure_url" content="https://cheatnotes.github.io/social-images/ollama.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ollama Cheat Sheet by CheatNotes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ollama Cheat Sheet | CheatNotes">
+<meta name="twitter:description" content="Ollama cheat sheet. Send a local chat request, parse streaming JSON and test the response reader without a model download.">
+<meta name="twitter:image" content="https://cheatnotes.github.io/social-images/ollama-twitter.png">
+<meta name="twitter:image:alt" content="Ollama Cheat Sheet by CheatNotes">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Ollama Cheat Sheet", "description": "Ollama cheat sheet. Send a local chat request, parse streaming JSON and test the response reader without a model download.", "url": "https://cheatnotes.github.io/cheatsheets/ollama/", "mainEntityOfPage": "https://cheatnotes.github.io/cheatsheets/ollama/", "author": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/"}, "image": "https://cheatnotes.github.io/social-images/ollama.png", "inLanguage": "en", "keywords": ["Ollama Cheat Sheet", "AI Development", "Ollama examples", "Ollama reference"], "articleSection": "AI Development", "publisher": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/", "logo": "https://cheatnotes.github.io/assets/apple-touch-icon.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CheatNotes", "item": "https://cheatnotes.github.io/"}, {"@type": "ListItem", "position": 2, "name": "AI Development", "item": "https://cheatnotes.github.io/#cat-10"}, {"@type": "ListItem", "position": 3, "name": "Ollama Cheat Sheet", "item": "https://cheatnotes.github.io/cheatsheets/ollama/"}]}]}</script>
+<link rel="stylesheet" href="../../assets/site.css"><meta name="keywords" content="Ollama Cheat Sheet, AI Development, Ollama examples, Ollama reference"><link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/markdown.css">
+<link rel="stylesheet" href="../../assets/header.css">
+<link rel="stylesheet" href="../../assets/commands.css"></head>
+<body id="top">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TB678975" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<header class="mast"><div class="wrap">
+<a class="brand" href="../../" aria-label="CheatNotes home"><img src="../../assets/mark.svg" width="36" height="36" alt=""><span>Cheat<b>Notes</b></span></a>
+<nav aria-label="Main" id="main-nav"><a id="browse" aria-current="true" href="../../#library"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m16 6 4 14" />
+  <path d="M12 6v14" />
+  <path d="M8 8v12" />
+  <path d="M4 4v16" />
+</svg>Cheat sheets</a><a id="saved" href="../../#bookmarks"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+</svg>Bookmarks<span id="count"></span></a><a  href="../../contribution/">Contribute</a><a id="about" href="../../about/">About</a><a class="reach" href="../../contact/">Contact</a></nav>
+<div class="head-tools"><a class="head-find" aria-label="Search cheat sheets" title="Search cheat sheets" href="../../#find-"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" />
+</svg></a>
+<a class="github" href="https://github.com/cheatnotes/cheatnotes.github.io" target="_blank" rel="noopener" aria-label="GitHub repository"><img src="../../assets/github.svg" width="19" height="19" alt=""><span>GitHub</span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg></a>
+<button class="menu-btn" aria-controls="main-nav" aria-expanded="false" aria-label="Open navigation"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <line x1="4" x2="20" y1="12" y2="12" />
+  <line x1="4" x2="20" y1="6" y2="6" />
+  <line x1="4" x2="20" y1="18" y2="18" />
+</svg></button></div>
+</div></header>
+<main id="reader" data-slug="ollama">
+<div id="progressline"></div>
+<div class="strip"><div class="crumbs"><a href="../../">Home</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><a href="../../#cat-10">AI Development</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><strong>Ollama</strong></div>
+<div class="controls"><button id="sides" data-i="docsBtn">Docs</button><button id="tocToggle" data-i="onThisPage">On this page</button><button id="theme">Light</button><button class="settings" data-i="settings">Settings</button></div></div>
+<div class="columns3">
+<aside id="libraryside" aria-label="Cheat sheet navigation"><div class="libhead"><div class="tabbar"><button id="libtab" aria-pressed="true">Library · 182</button><button id="topictab" aria-pressed="false">Topics</button></div><label class="libsearch"><i class="glyph search-icon"></i><input type="search" id="filtertopic" autocomplete="off" aria-label="Search cheat sheets" placeholder="Search sheets…"></label></div><div id="directory"><details data-category="Programming"><summary>Programming<span>27</span></summary><a href="../assembly-language/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../c/"><img src="../../assets/c.svg" width="17" height="17" alt="">C</a><a href="../csharp/"><img src="../../assets/csharp.svg" width="17" height="17" alt="">C#</a><a href="../cpp/"><img src="../../assets/cplusplus.svg" width="17" height="17" alt="">C++</a><a href="../dart/"><img src="../../assets/dart.svg" width="17" height="17" alt="">Dart</a><a href="../erlang/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Erlang</a><a href="../fortran/"><img src="../../assets/icons/sigma.svg" width="17" height="17" alt="">Fortran</a><a href="../go/"><img src="../../assets/go.svg" width="17" height="17" alt="">Go</a><a href="../java/"><img src="../../assets/java.svg" width="17" height="17" alt="">Java</a><a href="../javascript/"><img src="../../assets/javascript.svg" width="17" height="17" alt="">JavaScript</a><a href="../json/"><img src="../../assets/icons/braces.svg" width="17" height="17" alt="">JSON</a><a href="../julia/"><img src="../../assets/icons/orbit.svg" width="17" height="17" alt="">Julia</a><a href="../kotlin/"><img src="../../assets/kotlin.svg" width="17" height="17" alt="">Kotlin</a><a href="../mastering-python/"><img src="../../assets/icons/book-marked.svg" width="17" height="17" alt="">Mastering Python</a><a href="../matlab/"><img src="../../assets/icons/chart-spline.svg" width="17" height="17" alt="">MATLAB</a><a href="../perl/"><img src="../../assets/perl.svg" width="17" height="17" alt="">Perl</a><a href="../php/"><img src="../../assets/php.svg" width="17" height="17" alt="">PHP</a><a href="../powershell-reference/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">PowerShell Essentials</a><a href="../python/"><img src="../../assets/python.svg" width="17" height="17" alt="">Python</a><a href="../r/"><img src="../../assets/icons/chart-scatter.svg" width="17" height="17" alt="">R</a><a href="../ruby/"><img src="../../assets/ruby.svg" width="17" height="17" alt="">Ruby</a><a href="../rust/"><img src="../../assets/rust.svg" width="17" height="17" alt="">Rust</a><a href="../secure-scripting/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">Secure Scripting</a><a href="../swift/"><img src="../../assets/swift.svg" width="17" height="17" alt="">Swift</a><a href="../typescript/"><img src="../../assets/typescript.svg" width="17" height="17" alt="">TypeScript</a><a href="../webassembly/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">WebAssembly</a><a href="../windows-batch/"><img src="../../assets/icons/file-code.svg" width="17" height="17" alt="">Windows Batch</a></details><details data-category="Databases"><summary>Databases<span>13</span></summary><a href="../database-controls/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Hardening</a><a href="../elasticsearch/"><img src="../../assets/elasticsearch.svg" width="17" height="17" alt="">Elasticsearch</a><a href="../mariadb/"><img src="../../assets/mariadb.svg" width="17" height="17" alt="">MariaDB</a><a href="../mongodb/"><img src="../../assets/mongodb.svg" width="17" height="17" alt="">MongoDB</a><a href="../mysql/"><img src="../../assets/mysql.svg" width="17" height="17" alt="">MySQL</a><a href="../nosql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">NoSQL</a><a href="../oracledb/"><img src="../../assets/oracle.svg" width="17" height="17" alt="">Oracle Database</a><a href="../postgresql/"><img src="../../assets/postgresql.svg" width="17" height="17" alt="">PostgreSQL</a><a href="../redis/"><img src="../../assets/redis.svg" width="17" height="17" alt="">Redis</a><a href="../query-design/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">Secure Query Design</a><a href="../sql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">SQL</a><a href="../mssql/"><img src="../../assets/microsoftsqlserver.svg" width="17" height="17" alt="">SQL Server</a><a href="../sqlite/"><img src="../../assets/sqlite.svg" width="17" height="17" alt="">SQLite</a></details><details data-category="Security"><summary>Security<span>25</span></summary><a href="../access-models/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Access Control Models</a><a href="../cryptography/"><img src="../../assets/icons/lock-keyhole.svg" width="17" height="17" alt="">Applied Cryptography</a><a href="../assessment-scope/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Assessment Scope</a><a href="../defensive-tools/"><img src="../../assets/icons/shield-plus.svg" width="17" height="17" alt="">Defensive Security Tools</a><a href="../dependency-audits/"><img src="../../assets/icons/package-check.svg" width="17" height="17" alt="">Dependency Audits</a><a href="../forensic-response/"><img src="../../assets/icons/fingerprint.svg" width="17" height="17" alt="">Forensic Response</a><a href="../framework-controls/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">Framework Security</a><a href="../hardware-controls/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Hardware Protection</a><a href="../js-sql-injection/"><img src="../../assets/icons/file-lock-2.svg" width="17" height="17" alt="">JavaScript SQL Safety</a><a href="../layer-2-security/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Layer 2 Security</a><a href="../layered-controls/"><img src="../../assets/icons/shield.svg" width="17" height="17" alt="">Layered Defenses</a><a href="../osint-ethics/"><img src="../../assets/icons/scale.svg" width="17" height="17" alt="">OSINT Ethics</a><a href="../owasp-checklist/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">OWASP Review Checklist</a><a href="../owasp-concepts/"><img src="../../assets/icons/book-open.svg" width="17" height="17" alt="">OWASP Risk Concepts</a><a href="../owasp-top-10/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">OWASP Top 10</a><a href="../privilege-review/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Privilege Review</a><a href="../responsible-reporting/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Responsible Disclosure</a><a href="../tool-governance/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Security Tool Controls</a><a href="../session-security/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Session Security</a><a href="../startup-audit/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">Startup Auditing</a><a href="../stored-sqli/"><img src="../../assets/icons/database-backup.svg" width="17" height="17" alt="">Stored SQL Injection Prevention</a><a href="../union-sql-injection-attack/"><img src="../../assets/icons/combine.svg" width="17" height="17" alt="">UNION SQL Injection Prevention</a><a href="../web-ctf/"><img src="../../assets/icons/flag.svg" width="17" height="17" alt="">Web CTF Defense</a><a href="../web-assessment/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Web Security Reviews</a><a href="../browser-security/"><img src="../../assets/icons/panels-top-left.svg" width="17" height="17" alt="">XSS Prevention</a></details><details data-category="Computer Science"><summary>Computer Science<span>11</span></summary><a href="../algorithms/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Algorithms &amp; Data Structures</a><a href="../assembly/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../binary-foundations/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Binary Foundations</a><a href="../computer-circuits/"><img src="../../assets/icons/circuit-board.svg" width="17" height="17" alt="">Computer Circuits</a><a href="../hardware/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Hardware</a><a href="../computer-organization/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Organization</a><a href="../computer-vision/"><img src="../../assets/icons/scan-eye.svg" width="17" height="17" alt="">Computer Vision</a><a href="../deep-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Deep Learning</a><a href="../large-language-models/"><img src="../../assets/icons/messages-square.svg" width="17" height="17" alt="">Large Language Models</a><a href="../local-mac/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Local MAC Addresses</a><a href="../machine-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Machine Learning</a></details><details data-category="Infrastructure"><summary>Infrastructure<span>13</span></summary><a href="../cisco-ios/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">Cisco IOS</a><a href="../cloud-systems/"><img src="../../assets/icons/cloud.svg" width="17" height="17" alt="">Cloud Systems</a><a href="../networking/"><img src="../../assets/icons/globe.svg" width="17" height="17" alt="">Computer Networking</a><a href="../container-controls/"><img src="../../assets/icons/container.svg" width="17" height="17" alt="">Container Security</a><a href="../devops/"><img src="../../assets/icons/infinity.svg" width="17" height="17" alt="">DevOps Engineering</a><a href="../industrial-security/"><img src="../../assets/icons/factory.svg" width="17" height="17" alt="">Industrial Security</a><a href="../ip-headers/"><img src="../../assets/icons/layers.svg" width="17" height="17" alt="">IP Packet Headers</a><a href="../network-boundaries/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Network Boundaries</a><a href="../service-ports/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Network Service Ports</a><a href="../tcp-ip/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">TCP/IP</a><a href="../tcpdump/"><img src="../../assets/icons/cable.svg" width="17" height="17" alt="">tcpdump</a><a href="../windows-cmd/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Windows CMD</a><a href="../wireshark/"><img src="../../assets/icons/activity.svg" width="17" height="17" alt="">Wireshark Filters</a></details><details data-category="Further Reading"><summary>Further Reading<span>8</span></summary><a href="../arp-defense/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">ARP Defense</a><a href="../database-systems/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Systems</a><a href="../kali-administration/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Kali Linux Administration</a><a href="../quantum-foundations/"><img src="../../assets/icons/atom.svg" width="17" height="17" alt="">Quantum Mechanics</a><a href="../search-operators/"><img src="../../assets/icons/search.svg" width="17" height="17" alt="">Search Operators</a><a href="../security-reporting/"><img src="../../assets/icons/file-check-2.svg" width="17" height="17" alt="">Security Assessment Reporting</a><a href="../social-engineering-defense/"><img src="../../assets/icons/users-round.svg" width="17" height="17" alt="">Social Engineering Defense</a><a href="../human-brain/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">The Human Brain</a></details><details data-category="Frameworks"><summary>Frameworks<span>20</span></summary><a href="../angular/"><img src="../../assets/icons/fw-angular.svg" width="17" height="17" alt="">Angular</a><a href="../aspnet-core/"><img src="../../assets/icons/fw-aspnet-core.svg" width="17" height="17" alt="">ASP.NET Core</a><a href="../astro/"><img src="../../assets/icons/fw-astro.svg" width="17" height="17" alt="">Astro</a><a href="../django/"><img src="../../assets/icons/fw-django.svg" width="17" height="17" alt="">Django</a><a href="../express/"><img src="../../assets/icons/fw-express.svg" width="17" height="17" alt="">Express.js</a><a href="../fastapi/"><img src="../../assets/icons/fw-fastapi.svg" width="17" height="17" alt="">FastAPI</a><a href="../fastify/"><img src="../../assets/icons/fw-fastify.svg" width="17" height="17" alt="">Fastify</a><a href="../flask/"><img src="../../assets/icons/fw-flask.svg" width="17" height="17" alt="">Flask</a><a href="../flutter/"><img src="../../assets/icons/fw-flutter.svg" width="17" height="17" alt="">Flutter</a><a href="../laravel/"><img src="../../assets/icons/fw-laravel.svg" width="17" height="17" alt="">Laravel</a><a href="../nestjs/"><img src="../../assets/icons/fw-nestjs.svg" width="17" height="17" alt="">NestJS</a><a href="../nextjs/"><img src="../../assets/icons/fw-nextjs.svg" width="17" height="17" alt="">Next.js</a><a href="../nuxt/"><img src="../../assets/icons/fw-nuxt.svg" width="17" height="17" alt="">Nuxt</a><a href="../react/"><img src="../../assets/icons/fw-react.svg" width="17" height="17" alt="">React</a><a href="../rails/"><img src="../../assets/icons/fw-rails.svg" width="17" height="17" alt="">Ruby on Rails</a><a href="../solidjs/"><img src="../../assets/icons/fw-solidjs.svg" width="17" height="17" alt="">SolidJS</a><a href="../spring-boot/"><img src="../../assets/icons/fw-spring-boot.svg" width="17" height="17" alt="">Spring Boot</a><a href="../svelte/"><img src="../../assets/icons/fw-svelte.svg" width="17" height="17" alt="">Svelte</a><a href="../sveltekit/"><img src="../../assets/icons/fw-sveltekit.svg" width="17" height="17" alt="">SvelteKit</a><a href="../vue/"><img src="../../assets/icons/fw-vue.svg" width="17" height="17" alt="">Vue.js</a></details><details data-category="DevOps Tools"><summary>DevOps Tools<span>20</span></summary><a href="../ansible/"><img src="../../assets/icons/ops-ansible.svg" width="17" height="17" alt="">Ansible</a><a href="../argo-cd/"><img src="../../assets/icons/ops-argo-cd.svg" width="17" height="17" alt="">Argo CD</a><a href="../caddy/"><img src="../../assets/icons/ops-caddy.svg" width="17" height="17" alt="">Caddy</a><a href="../circleci/"><img src="../../assets/icons/ops-circleci.svg" width="17" height="17" alt="">CircleCI</a><a href="../docker/"><img src="../../assets/icons/ops-docker.svg" width="17" height="17" alt="">Docker</a><a href="../git/"><img src="../../assets/icons/ops-git.svg" width="17" height="17" alt="">Git</a><a href="../github-actions/"><img src="../../assets/icons/ops-github-actions.svg" width="17" height="17" alt="">GitHub Actions</a><a href="../gitlab-ci/"><img src="../../assets/icons/ops-gitlab-ci.svg" width="17" height="17" alt="">GitLab CI/CD</a><a href="../grafana/"><img src="../../assets/icons/ops-grafana.svg" width="17" height="17" alt="">Grafana</a><a href="../helm/"><img src="../../assets/icons/ops-helm.svg" width="17" height="17" alt="">Helm</a><a href="../jenkins/"><img src="../../assets/icons/ops-jenkins.svg" width="17" height="17" alt="">Jenkins</a><a href="../kubernetes/"><img src="../../assets/icons/ops-kubernetes.svg" width="17" height="17" alt="">Kubernetes</a><a href="../nginx/"><img src="../../assets/icons/ops-nginx.svg" width="17" height="17" alt="">NGINX</a><a href="../opentelemetry/"><img src="../../assets/icons/ops-opentelemetry.svg" width="17" height="17" alt="">OpenTelemetry</a><a href="../opentofu/"><img src="../../assets/icons/ops-opentofu.svg" width="17" height="17" alt="">OpenTofu</a><a href="../podman/"><img src="../../assets/icons/ops-podman.svg" width="17" height="17" alt="">Podman</a><a href="../prometheus/"><img src="../../assets/icons/ops-prometheus.svg" width="17" height="17" alt="">Prometheus</a><a href="../pulumi/"><img src="../../assets/icons/ops-pulumi.svg" width="17" height="17" alt="">Pulumi</a><a href="../terraform/"><img src="../../assets/icons/ops-terraform.svg" width="17" height="17" alt="">Terraform</a><a href="../traefik/"><img src="../../assets/icons/ops-traefik.svg" width="17" height="17" alt="">Traefik</a></details><details data-category="Cloud"><summary>Cloud<span>20</span></summary><a href="../linode/"><img src="../../assets/icons/cl-linode.svg" width="17" height="17" alt="">Akamai Linode</a><a href="../alibaba-cloud/"><img src="../../assets/icons/cl-alibaba-cloud.svg" width="17" height="17" alt="">Alibaba Cloud</a><a href="../aws/"><img src="../../assets/icons/cl-aws.svg" width="17" height="17" alt="">AWS</a><a href="../backblaze/"><img src="../../assets/icons/cl-backblaze.svg" width="17" height="17" alt="">Backblaze B2</a><a href="../cloudflare/"><img src="../../assets/icons/cl-cloudflare.svg" width="17" height="17" alt="">Cloudflare Workers</a><a href="../digitalocean/"><img src="../../assets/icons/cl-digitalocean.svg" width="17" height="17" alt="">DigitalOcean</a><a href="../firebase/"><img src="../../assets/icons/cl-firebase.svg" width="17" height="17" alt="">Firebase Hosting</a><a href="../google-cloud/"><img src="../../assets/icons/cl-google-cloud.svg" width="17" height="17" alt="">Google Cloud</a><a href="../hetzner/"><img src="../../assets/icons/cl-hetzner.svg" width="17" height="17" alt="">Hetzner Cloud</a><a href="../ibm-cloud/"><img src="../../assets/icons/cl-ibm-cloud.svg" width="17" height="17" alt="">IBM Cloud</a><a href="../azure/"><img src="../../assets/icons/cl-azure.svg" width="17" height="17" alt="">Microsoft Azure</a><a href="../netlify/"><img src="../../assets/icons/cl-netlify.svg" width="17" height="17" alt="">Netlify</a><a href="../openstack/"><img src="../../assets/icons/cl-openstack.svg" width="17" height="17" alt="">OpenStack</a><a href="../oracle-cloud/"><img src="../../assets/icons/cl-oracle-cloud.svg" width="17" height="17" alt="">Oracle Cloud Infrastructure</a><a href="../railway/"><img src="../../assets/icons/cl-railway.svg" width="17" height="17" alt="">Railway</a><a href="../render/"><img src="../../assets/icons/cl-render.svg" width="17" height="17" alt="">Render</a><a href="../snowflake/"><img src="../../assets/icons/cl-snowflake.svg" width="17" height="17" alt="">Snowflake</a><a href="../supabase/"><img src="../../assets/icons/cl-supabase.svg" width="17" height="17" alt="">Supabase</a><a href="../vercel/"><img src="../../assets/icons/cl-vercel.svg" width="17" height="17" alt="">Vercel</a><a href="../vultr/"><img src="../../assets/icons/cl-vultr.svg" width="17" height="17" alt="">Vultr</a></details><details data-category="AI Development" open><summary>AI Development<span>25</span></summary><a href="../ai-agents/"><img src="../../assets/icons/cl-ai-agents.svg" width="17" height="17" alt="">AI Agents</a><a href="../ai-coding/"><img src="../../assets/icons/cl-ai-coding.svg" width="17" height="17" alt="">AI-Assisted Coding</a><a href="../claude/"><img src="../../assets/icons/ai-claude.svg" width="17" height="17" alt="">Claude API</a><a href="../claude-code/"><img src="../../assets/icons/ai-claude-code.svg" width="17" height="17" alt="">Claude Code</a><a href="../cursor/"><img src="../../assets/icons/ai-cursor.svg" width="17" height="17" alt="">Cursor</a><a href="../gemini/"><img src="../../assets/icons/ai-gemini.svg" width="17" height="17" alt="">Google Gemini API</a><a href="../gradio/"><img src="../../assets/icons/ai-gradio.svg" width="17" height="17" alt="">Gradio</a><a href="../hugging-face/"><img src="../../assets/icons/ai-hugging-face.svg" width="17" height="17" alt="">Hugging Face Transformers</a><a href="../keras/"><img src="../../assets/icons/ai-keras.svg" width="17" height="17" alt="">Keras</a><a href="../langchain/"><img src="../../assets/icons/ai-langchain.svg" width="17" height="17" alt="">LangChain</a><a href="../langgraph/"><img src="../../assets/icons/ai-langgraph.svg" width="17" height="17" alt="">LangGraph</a><a href="../mlflow/"><img src="../../assets/icons/ai-mlflow.svg" width="17" height="17" alt="">MLflow</a><a href="../mcp/"><img src="../../assets/icons/cl-mcp.svg" width="17" height="17" alt="">Model Context Protocol</a><a href="../n8n/"><img src="../../assets/icons/ai-n8n.svg" width="17" height="17" alt="">n8n</a><a href="../ollama/" aria-current="page" class="current"><img src="../../assets/icons/ai-ollama.svg" width="17" height="17" alt="">Ollama</a><a href="../onnx/"><img src="../../assets/icons/ai-onnx.svg" width="17" height="17" alt="">ONNX Runtime</a><a href="../openai/"><img src="../../assets/icons/ai-openai.svg" width="17" height="17" alt="">OpenAI Responses API</a><a href="../opencv/"><img src="../../assets/icons/ai-opencv.svg" width="17" height="17" alt="">OpenCV</a><a href="../pytorch/"><img src="../../assets/icons/ai-pytorch.svg" width="17" height="17" alt="">PyTorch</a><a href="../qdrant/"><img src="../../assets/icons/ai-qdrant.svg" width="17" height="17" alt="">Qdrant</a><a href="../rag/"><img src="../../assets/icons/cl-rag.svg" width="17" height="17" alt="">Retrieval-Augmented Generation</a><a href="../scikit-learn/"><img src="../../assets/icons/ai-scikit-learn.svg" width="17" height="17" alt="">scikit-learn</a><a href="../streamlit/"><img src="../../assets/icons/ai-streamlit.svg" width="17" height="17" alt="">Streamlit</a><a href="../tensorflow/"><img src="../../assets/icons/ai-tensorflow.svg" width="17" height="17" alt="">TensorFlow</a><a href="../token-efficiency/"><img src="../../assets/icons/cl-token-efficiency.svg" width="17" height="17" alt="">Token Efficiency</a></details></div><div id="topiclinks" hidden><a href="#command-guide">Ollama commands</a><a href="#working-examples">Working examples</a><a href="#readerpy">reader.py</a><a href="#checkpy">check.py</a><a href="#livepy">live.py</a><a href="#ref-1-practice-lab">Practice lab</a><a href="#ref-3-ollama-reference">Ollama reference</a><a href="#ref-4-docs-cli-context-length-docker">Docs · CLI · Context length · Docker</a><a href="#ref-26-faq-gpu-import">Faq · GPU · Import</a><a href="#ref-50-linux-modelfile-quickstart">Linux · Modelfile · Quickstart</a><a href="#ref-82-template-troubleshooting-api-introduction">Template · Troubleshooting · API · Introduction</a><a href="#ref-108-openai-compatibility-streaming-audio">Openai compatibility · Streaming · Audio</a><a href="#ref-129-decision-embeddings-speech">Decision · Embeddings · Speech</a><a href="#ref-148-streaming-structured-outputs-thinking">Streaming · Structured outputs · Thinking</a><a href="#ref-159-tool-calling-vision-web-search">Tool calling · Vision · Web search</a><a href="#ref-185-sources-and-reuse">Sources and reuse</a></div><small role="status" id="none" hidden data-i="noMatches">No matches.</small></aside>
+<div id="paper"><div class="banner">
+<a class="eyebrow" href="../../#cat-10"><img src="../../assets/icons/ai-ollama.svg" alt="">AI Development</a><h1>Ollama Cheat Sheet<span>.</span></h1>
+<p>Send a local chat request, parse streaming JSON and test the response reader without a model download.</p>
+<div class="controls"><span class="filetag">HTML</span><a href="README.md"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M10 12.5 8 15l2 2.5" />
+  <path d="m14 12.5 2 2.5-2 2.5" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z" />
+</svg><span data-i="viewSource">View source</span></a><a href="ollama-cheat-sheet.pdf" download><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <polyline points="7 10 12 15 17 10" />
+  <line x1="12" x2="12" y1="15" y2="3" />
+</svg>PDF</a><a download="ollama-starter.zip" href="starter.zip">Starter ZIP</a><a href="reference-sources.zip" download>Sources</a><button id="share" data-i="copyLink">Copy link</button><button id="mark">Bookmark</button></div></div>
+
+<div id="docbody" class="markdown-body">
+<!-- POST BODY START -->
+<p>Send a local chat request, parse streaming JSON and test the response reader without a model download.</p>
+<p>Use Python 3.12. First test the stream parser offline. The optional live script requires a running local Ollama service and an installed chat model. Select an existing model with ollama list.</p>
+<section id="cli-reference"><h2 id="command-guide">Ollama commands</h2><p>Install the Ollama desktop application or server separately. The Python package is only a client. Use a local model that fits available memory and check its license before downloading.</p><p>Start in the examples folder from Starter ZIP. Follow the setup steps once, then choose individual Bash commands by task. Check covers diagnostics. Change includes local writes, service actions and inference requests. Remove marks cleanup. Review file paths, permissions and usage costs before running a command.</p><p><a href="https://docs.ollama.com/cli">Official reference</a> · 31 commands</p><div class="cli-jump"><a href="#working-examples">3 code examples ↓</a><a href="#cli-group-0">Prepare the workspace</a><a href="#cli-group-1">Run the three included examples</a><a href="#cli-group-2">Model management</a><a href="#cli-group-3">Inference and lifecycle</a></div><div class="cli-group"><h3 id="cli-group-0">Prepare the workspace</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Use Python 3.12 for the included fixtures. Confirm the interpreter before installing dependencies.</p><pre><code class="language-bash">python --version</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Create a clean environment in the extracted examples folder to avoid dependency conflicts.</p><pre><code class="language-bash">python -m venv .venv</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Select the environment in Bash. Run the remaining Python commands in this shell.</p><pre><code class="language-bash">source .venv/bin/activate</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Verify that the shell resolves Python to the intended virtual environment.</p><pre><code class="language-bash">python -c &#x27;import sys; print(sys.executable)&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Install the direct dependency versions supplied with the examples. Resolve any platform-specific wheel differences before continuing.</p><pre><code class="language-bash">python -m pip install -r requirements.txt</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect the main distribution version, installation path and dependencies.</p><pre><code class="language-bash">python -m pip show ollama</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Detect inconsistent installed package requirements before importing the library.</p><pre><code class="language-bash">python -m pip check</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Smoke-test the import without making an inference request.</p><pre><code class="language-bash">python -c &#x27;import ollama; print(&quot;Import OK&quot;)&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Record the full resolved environment in a new file. Review private package URLs before sharing.</p><pre><code class="language-bash">python -m pip freeze &gt; lab-lock.txt</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Compare installed packages with the environment used to reproduce an issue.</p><pre><code class="language-bash">python -m pip list --format=columns</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-1">Run the three included examples</h3><div class="cli-item" data-effect="Change"><p><strong>Change</strong> Check syntax before running the request.py example. This does not execute application logic.</p><pre><code class="language-bash">python -m py_compile request.py</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Build a local chat request. Offline output contains a model and a message. Live mode prints generated text.</p><pre><code class="language-bash">python request.py</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Check syntax before running the stream.py example. This does not execute application logic.</p><pre><code class="language-bash">python -m py_compile stream.py</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Decode newline-delimited JSON. Two fragments combine into hello.</p><pre><code class="language-bash">python stream.py</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Check syntax before running the speed.py example. This does not execute application logic.</p><pre><code class="language-bash">python -m py_compile speed.py</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Measure generation throughput. The example yields twenty generated tokens per second.</p><pre><code class="language-bash">python speed.py</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-2">Model management</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Compare the current client and server versions.</p><pre><code class="language-bash">ollama --version</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Start the local service if the desktop application has not started it already.</p><pre><code class="language-bash">ollama serve</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect downloaded model names and sizes.</p><pre><code class="language-bash">ollama list</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Download a small tagged model. Check disk space and distribution terms first.</p><pre><code class="language-bash">ollama pull llama3.2:1b</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Review model architecture and supported capabilities.</p><pre><code class="language-bash">ollama show llama3.2:1b</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Read the model template and configured parameters privately.</p><pre><code class="language-bash">ollama show llama3.2:1b --modelfile</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Create a local reference under a separate test name.</p><pre><code class="language-bash">ollama cp llama3.2:1b lab-copy</code></pre></div>
+<div class="cli-item" data-effect="Remove"><p><strong>Remove</strong> Remove only the temporary model reference.</p><pre><code class="language-bash">ollama rm lab-copy</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-3">Inference and lifecycle</h3><div class="cli-item" data-effect="Change"><p><strong>Change</strong> Generate a single response using local compute.</p><pre><code class="language-bash">ollama run llama3.2:1b &quot;Name one planet.&quot;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Review loaded model memory use and processor placement.</p><pre><code class="language-bash">ollama ps</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check HTTP availability independently of the CLI.</p><pre><code class="language-bash">curl -fsS http://127.0.0.1:11434/api/version</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Read the installed model inventory as JSON.</p><pre><code class="language-bash">curl -fsS http://127.0.0.1:11434/api/tags</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Request a single JSON object instead of a stream.</p><pre><code class="language-bash">curl -fsS http://127.0.0.1:11434/api/generate -d &#x27;{&quot;model&quot;:&quot;llama3.2:1b&quot;,&quot;prompt&quot;:&quot;Name a fruit&quot;,&quot;stream&quot;:false}&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Use the included client to send a nonstreaming chat request to loopback.</p><pre><code class="language-bash">RUN_LIVE=1 python request.py</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Unload the local model to release memory without deleting the weights.</p><pre><code class="language-bash">ollama stop llama3.2:1b</code></pre></div>
+</div></section>
+<section class="workshop"><h2 id="working-examples">Working examples</h2><p>Extract Starter ZIP and open the examples directory in a terminal. Each file runs independently with the dependencies described here. Use a fresh folder for scripts that write files. Leave RUN_LIVE and RUN_UI unset for the local tests.</p><p><strong>Install in an isolated Python 3.12 environment</strong></p><pre><code class="language-bash">python -m pip install ollama==0.6.5</code></pre><h3 id="recipe-1">1. Build a local chat request</h3><p>Create a nonstreaming request for the loopback server. A dry run prints the JSON without contacting a model. Set RUN_LIVE=1 only after pulling the named model and starting Ollama.</p><p>Save as <code>request.py</code> and run <code>python request.py</code>.</p><pre><code class="language-python">import json, os
+from urllib.request import Request, urlopen
+
+body = {&quot;model&quot;: &quot;llama3.2:1b&quot;, &quot;stream&quot;: False,
+        &quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Name one planet.&quot;}]}
+req = Request(&quot;http://127.0.0.1:11434/api/chat&quot;, json.dumps(body).encode(),
+              {&quot;Content-Type&quot;: &quot;application/json&quot;})
+if os.getenv(&quot;RUN_LIVE&quot;) == &quot;1&quot;:
+    with urlopen(req, timeout=120) as response:
+        print(json.load(response)[&quot;message&quot;][&quot;content&quot;])
+else:
+    print(json.dumps(body, indent=2))</code></pre><blockquote><p><strong>Expected result</strong> · Offline output contains a model and a message. Live mode prints generated text.</p></blockquote><h3 id="recipe-2">2. Decode newline-delimited JSON</h3><p>Ollama emits one JSON object per line in its generation stream. Collect fragments until the terminal event and reject an incomplete response.</p><p>Save as <code>stream.py</code> and run <code>python stream.py</code>.</p><pre><code class="language-python">import json
+
+lines = [&#x27;{&quot;response&quot;:&quot;he&quot;,&quot;done&quot;:false}&#x27;, &#x27;{&quot;response&quot;:&quot;llo&quot;,&quot;done&quot;:true}&#x27;]
+parts = []
+for line in lines:
+    event = json.loads(line)
+    if &quot;error&quot; in event:
+        raise RuntimeError(event[&quot;error&quot;])
+    parts.append(event.get(&quot;response&quot;, &quot;&quot;))
+    if event.get(&quot;done&quot;):
+        break
+else:
+    raise RuntimeError(&quot;Incomplete output&quot;)
+print(&quot;&quot;.join(parts))</code></pre><blockquote><p><strong>Expected result</strong> · Two fragments combine into hello.</p></blockquote><h3 id="recipe-3">3. Measure generation throughput</h3><p>The final response reports evaluation duration in nanoseconds. Convert to seconds and exclude prompt processing when comparing generation rates. Substitute your own final event.</p><p>Save as <code>speed.py</code> and run <code>python speed.py</code>.</p><pre><code class="language-python">event = {&quot;eval_count&quot;: 60, &quot;eval_duration&quot;: 3_000_000_000}
+seconds = event[&quot;eval_duration&quot;] / 1e9
+if seconds &lt;= 0:
+    raise ValueError(&quot;Missing generation time&quot;)
+print(round(event[&quot;eval_count&quot;] / seconds, 2))</code></pre><blockquote><p><strong>Expected result</strong> · The example yields twenty generated tokens per second.</p></blockquote></section>
+<h2 id="quick-reference">Quick reference</h2>
+<table>
+<thead>
+<tr>
+<th>API or concept</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>/api/chat</code></td>
+<td>Chat endpoint</td>
+</tr>
+<tr>
+<td><code>messages</code></td>
+<td>Ordered conversation</td>
+</tr>
+<tr>
+<td><code>stream</code></td>
+<td>Incremental response switch</td>
+</tr>
+<tr>
+<td><code>message.content</code></td>
+<td>Text fragment</td>
+</tr>
+<tr>
+<td><code>done</code></td>
+<td>Terminal event flag</td>
+</tr>
+</tbody></table>
+<h2 id="set-up-the-example">Set up the example</h2>
+<p>Extract the Starter ZIP into a new folder. It contains the files shown below and GUIDE.md. Run the local checks from that folder.</p>
+<h2 id="worked-example">Worked example</h2>
+<h3 id="readerpy"><code>reader.py</code></h3>
+<pre><code class="language-python">import json
+
+def collect(lines):
+    parts = []
+    for line in lines:
+        if not line.strip():
+            continue
+        event = json.loads(line)
+        if "error" in event:
+            raise RuntimeError(event["error"])
+        parts.append(event.get("message", {}).get("content", ""))
+        if event.get("done"):
+            return "".join(parts)
+    raise EOFError("Incomplete stream")
+
+if __name__ == "__main__":
+    fixture = [
+        '{"message":{"content":"Cloud"},"done":false}',
+        '{"message":{"content":" notes"},"done":true}'
+    ]
+    print(collect(fixture))
+</code></pre>
+<pre><code class="language-bash">python reader.py
+</code></pre>
+<p>The output is Cloud notes. Preserve spaces inside fragments. A final event can include text, so append its content before checking done.</p>
+<h2 id="verify-the-result">Verify the result</h2>
+<h3 id="checkpy"><code>check.py</code></h3>
+<pre><code class="language-python">from reader import collect
+
+for line, expected in [('{"done":false}', EOFError),
+                       ('{"error":"missing model"}', RuntimeError)]:
+    try:
+        collect([line])
+    except expected as error:
+        print(error)
+    else:
+        raise AssertionError("Expected stream error")
+</code></pre>
+<pre><code class="language-bash">python check.py
+</code></pre>
+<p>A broken connection should raise an incomplete-stream error instead of returning a plausible but truncated answer.</p>
+<h2 id="run-the-final-check">Run the final check</h2>
+<h3 id="livepy"><code>live.py</code></h3>
+<pre><code class="language-python">import json, os
+from urllib.request import Request, urlopen
+from reader import collect
+
+payload = {"model": os.environ["OLLAMA_MODEL"], "stream": True,
+           "messages": [{"role": "user", "content": "Define a tensor briefly."}]}
+request = Request("http://127.0.0.1:11434/api/chat",
+                  data=json.dumps(payload).encode(),
+                  headers={"Content-Type": "application/json"})
+with urlopen(request, timeout=120) as response:
+    print(collect(response))
+</code></pre>
+<pre><code class="language-bash">python live.py
+</code></pre>
+<p>Set OLLAMA_MODEL to the exact installed model tag before running. The standard library iterates over newline-delimited JSON records from the local HTTP response.</p>
+<h2 id="practice-exercise">Practice exercise</h2>
+<p>Record elapsed time to the first nonempty fragment and to the final event separately. Compare a cold start with a second request to the same model.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<p><strong>Connection refused</strong> — Check the local Ollama service and its listening port before changing the parser.</p>
+<p><strong>Model missing</strong> — Compare the configured model tag with ollama list. Downloading new weights requires storage and network access.</p>
+<h2 id="official-documentation">Official documentation</h2>
+<p><a href="https://docs.ollama.com/api/chat">Ollama reference</a></p>
+
+<h2 id="ref-1-practice-lab">Practice lab</h2>
+<h3 id="ref-2-the-final-line-of-a-streamed-answer-is-missing">The final line of a streamed answer is missing</h3>
+<p>Feed the reader a stream where the last event contains both text and the completion flag. Compare it with a stream interrupted one line earlier. Preserve whitespace inside fragments and measure time to first output separately from total duration.</p>
+<h2 id="ref-3-ollama-reference">Ollama reference</h2>
+<p>The following sections adapt project documentation. Examples are independent excerpts and may require the surrounding setup in their linked sources.</p>
+<h2 id="ref-4-docs-cli-context-length-docker">Docs · CLI · Context length · Docker</h2>
+<h3 id="ref-5-docs-cli">Docs · CLI</h3>
+<p><a href="https://github.com/ollama/ollama/blob/main/docs/cli.mdx">Source · ollama/ollama</a></p>
+<h4 id="ref-6-launch-integrations">Launch integrations</h4>
+<p>Configure and launch external applications to use Ollama models. This provides an interactive way to set up and start integrations with supported apps.</p>
+<h4 id="ref-7-supported-integrations">Supported integrations</h4>
+<p>OpenCode - Open-source coding assistant</p>
+<p>Claude Code - Anthropic's agentic coding tool</p>
+<p>Codex - OpenAI's coding assistant</p>
+<p>VS Code - Microsoft's IDE with built-in AI chat</p>
+<p>Droid - Factory's AI coding agent</p>
+<h4 id="ref-8-examples">Examples</h4>
+<p>Launch an integration interactively:</p>
+<pre><code>ollama launch
+</code></pre>
+<p>Launch a specific integration:</p>
+<pre><code>ollama launch claude
+</code></pre>
+<p>Launch with a specific model:</p>
+<pre><code>ollama launch claude --model qwen3.5
+</code></pre>
+<h4 id="ref-9-generate-embeddings">Generate embeddings</h4>
+<p>Output is a JSON array:</p>
+<pre><code>echo "Hello world" | ollama run nomic-embed-text
+</code></pre>
+<h4 id="ref-10-ask-a-decision-model">Ask a decision model</h4>
+<p>The state is piped in or given after the model name, as text or JSON. Each <code>--ask</code> question is answered yes or no, unless it's followed by labels to choose from (<code>--choice</code>) or levels to score it on (<code>--level</code>). See Decision.</p>
+<h4 id="ref-11-speak-with-a-speech-model">Speak with a speech model</h4>
+<p>The audio plays through your speakers, or is written as a WAV file when the output is redirected. Run it without text to speak each line you type. See Speech.</p>
+<h4 id="ref-12-start-ollama">Start Ollama</h4>
+<p>To view a list of environment variables that can be set run <code>ollama serve --help</code></p>
+<h3 id="ref-13-context-length">Context length</h3>
+<p><a href="https://github.com/ollama/ollama/blob/main/docs/context-length.mdx">Source · ollama/ollama</a></p>
+<p>Context length is the maximum number of tokens that the model has access to in memory.</p>
+<p>Tasks which require large context like web search, agents, and coding tools should be set to at least 64000 tokens.</p>
+<h4 id="ref-14-setting-context-length">Setting context length</h4>
+<p>Setting a larger context length will increase the amount of memory required to run a model. Ensure you have enough VRAM available to increase the context length.</p>
+<p>Cloud models are set to their maximum context length by default.</p>
+<h4 id="ref-15-app">App</h4>
+<p>Change the slider in the Ollama app under settings to your desired context length. !Context length in Ollama app</p>
+<h4 id="ref-16-cli">CLI</h4>
+<p>If editing the context length for Ollama is not possible, the context length can also be updated when serving Ollama.</p>
+<pre><code>OLLAMA_CONTEXT_LENGTH=64000 ollama serve
+</code></pre>
+<h4 id="ref-17-check-allocated-context-length-and-model-offloading">Check allocated context length and model offloading</h4>
+<p>For best performance, use the maximum context length for a model, and avoid offloading the model to CPU. Verify the split under <code>PROCESSOR</code> using <code>ollama ps</code>.</p>
+<pre><code>ollama ps
+</code></pre>
+<h3 id="ref-18-docker">Docker</h3>
+<p><a href="https://github.com/ollama/ollama/blob/main/docs/docker.mdx">Source · ollama/ollama</a></p>
+<h4 id="ref-19-nvidia-gpu">Nvidia GPU</h4>
+<p>Install the NVIDIA Container Toolkit.</p>
+<h4 id="ref-20-install-with-apt">Install with Apt</h4>
+<p>Install the NVIDIA Container Toolkit packages</p>
+<h4 id="ref-21-start-the-container">Start the container</h4>
+<p>If you're running on an NVIDIA JetPack system, Ollama can't automatically discover the correct JetPack version. Pass the environment variable <code>JETSON_JETPACK=5</code> or <code>JETSON_JETPACK=6</code> to the container to select version 5 or 6.</p>
+<h4 id="ref-22-amd-gpu">AMD GPU</h4>
+<p>To run Ollama using Docker with AMD GPUs, use the <code>rocm</code> tag and the following command:</p>
+<pre><code class="language-shell">docker run -d --device /dev/kfd --device /dev/dri -v ollama:/root/.ollama -p 11434:11434 --name ollama ollama/ollama:rocm
+</code></pre>
+<h4 id="ref-23-vulkan-support">Vulkan Support</h4>
+<p>Vulkan is bundled into the <code>ollama/ollama</code> image and is enabled by default when the container can access the GPU devices.</p>
+<pre><code class="language-shell">docker run -d --device /dev/kfd --device /dev/dri -v ollama:/root/.ollama -p 11434:11434 --name ollama ollama/ollama
+</code></pre>
+<p>Use <code>OLLAMA_VULKAN=0</code> to disable Vulkan, or <code>GGML_VK_VISIBLE_DEVICES=</code> to select specific Vulkan devices.</p>
+<h4 id="ref-24-run-model-locally">Run model locally</h4>
+<p>Now you can run a model:</p>
+<pre><code class="language-shell">docker exec -it ollama ollama run llama3.2
+</code></pre>
+<h4 id="ref-25-try-different-models">Try different models</h4>
+<p>More models can be found on the Ollama library.</p>
+<h2 id="ref-26-faq-gpu-import">Faq · GPU · Import</h2>
+<h3 id="ref-27-faq">Faq</h3>
+<p><a href="https://github.com/ollama/ollama/blob/main/docs/faq.mdx">Source · ollama/ollama</a></p>
+<p>For questions about accounts, API keys, privacy, and cloud models, see the Cloud FAQ.</p>
+<p>Ollama on macOS and Windows will automatically download updates. Click on the taskbar or menubar item and then click "Restart to update" to apply the update. Updates can also be installed by downloading the latest version manually.</p>
+<p>Use the preview channel to install the latest pre-release. If no pre-release is available, the latest stable version is installed.</p>
+<p>On Windows, run in PowerShell:</p>
+<pre><code class="language-powershell">$env:OLLAMA_CHANNEL = "preview"; irm "https://ollama.com/install.ps1?channel=preview" | iex
+</code></pre>
+<p>Review the Troubleshooting docs for more about using logs.</p>
+<p>Please refer to the GPU docs.</p>
+<p>By default, Ollama uses a context window size of 4096 tokens.</p>
+<p>This can be overridden with the <code>OLLAMA_CONTEXT_LENGTH</code> environment variable. For example, to set the default context window to 8K, use:</p>
+<pre><code class="language-shell">OLLAMA_CONTEXT_LENGTH=8192 ollama serve
+</code></pre>
+<p>To change this when using <code>ollama run</code>, use <code>/set parameter</code>:</p>
+<pre><code class="language-shell">/set parameter num_ctx 4096
+</code></pre>
+<p>When using the API, specify the <code>num_ctx</code> parameter:</p>
+<pre><code class="language-shell">curl http://localhost:11434/api/generate -d '{
+  "model": "llama3.2",
+  "prompt": "Why is the sky blue?",
+  "options": {
+    "num_ctx": 4096
+  }
+}'
+</code></pre>
+<p>Use the <code>ollama ps</code> command to see what models are currently loaded into memory.</p>
+<pre><code class="language-shell">ollama ps
+</code></pre>
+<p><code>100% GPU</code> means the model was loaded entirely into the GPU</p>
+<p><code>100% CPU</code> means the model was loaded entirely in system memory</p>
+<p><code>48%/52% CPU/GPU</code> means the model was loaded partially onto both the GPU and into system memory</p>
+<p>Ollama server can be configured with environment variables.</p>
+<h4 id="ref-28-setting-environment-variables-on-mac">Setting environment variables on Mac</h4>
+<p>For each environment variable, call <code>launchctl setenv</code>.</p>
+<pre><code class="language-bash">   launchctl setenv OLLAMA_HOST "0.0.0.0:11434"
+</code></pre>
+<h4 id="ref-29-setting-environment-variables-on-linux">Setting environment variables on Linux</h4>
+<p>Edit the systemd service by calling <code>systemctl edit ollama.service</code>. This will open an editor.</p>
+<p>For each environment variable, add a line <code>Environment</code> under section <code>[Service]</code>:</p>
+<pre><code class="language-ini">   [Service]
+   Environment="OLLAMA_HOST=0.0.0.0:11434"
+</code></pre>
+<h4 id="ref-30-setting-environment-variables-on-windows">Setting environment variables on Windows</h4>
+<p>On Windows, Ollama inherits your user and system environment variables.</p>
+<p>First Quit Ollama by clicking on it in the task bar.</p>
+<p>Start the Settings (Windows 11) or Control Panel (Windows 10) application and search for <em>environment variables</em>.</p>
+<p>Edit or create a new variable for your user account for <code>OLLAMA_HOST</code>, <code>OLLAMA_MODELS</code>, etc.</p>
+<p>Start the Ollama application from the Windows Start menu.</p>
+<p>Avoid setting <code>HTTP_PROXY</code>. Ollama does not use HTTP for model pulls, only HTTPS. Setting <code>HTTP_PROXY</code> may interrupt client connections to the server.</p>
+<p>The Ollama Docker container image can be configured to use a proxy by passing -e HTTPS_PROXY= when starting the container.</p>
+<p>Alternatively, the Docker daemon can be configured to use a proxy. Instructions are available for Docker Desktop on macOS, Windows, and Linux, and Docker daemon with systemd.</p>
+<p>Ensure the certificate is installed as a system certificate when using HTTPS. This may require a new Docker image when using a self-signed certificate.</p>
+<pre><code class="language-dockerfile">FROM ollama/ollama
+COPY my-ca.pem /usr/local/share/ca-certificates/my-ca.crt
+RUN update-ca-certificates
+</code></pre>
+<p>Ollama runs locally. We don't see your prompts or data when you run locally. When using cloud-hosted models, we process your prompts and responses to provide the service but do not store or log that content and never train on it. We collect basic account info and limited usage metadata to provide the service that does not include prompt or response content. We don't sell your data. You can delete your account anytime.</p>
+<p>Ollama can run in local only mode by disabling Ollama's cloud features. By turning off Ollama's cloud features, you will lose the ability to use Ollama's cloud models and web search.</p>
+<p>Restart Ollama after changing configuration. Once disabled, Ollama's logs will show <code>Ollama cloud disabled: true</code>.</p>
+<p>Ollama binds 127.0.0.1 port 11434 by default. Change the bind address with the <code>OLLAMA_HOST</code> environment variable.</p>
+<p>Ollama allows cross-origin requests from <code>127.0.0.1</code> and <code>0.0.0.0</code> by default. Additional origins can be configured with <code>OLLAMA_ORIGINS</code>.</p>
+<p>If a different directory needs to be used, set the environment variable <code>OLLAMA_MODELS</code> to the chosen directory.</p>
+<p>On Linux using the standard installer, the <code>ollama</code> user needs read and write access to the specified directory. To assign the directory to the <code>ollama</code> user run <code>sudo chown -R ollama:ollama </code>.</p>
+<p>Install the Ollama extension to use Ollama models in VS Code Chat. See the VS Code integration guide for setup and troubleshooting.</p>
+<p>The Ollama Docker container can be configured with GPU acceleration in Linux or Windows (with WSL2). This requires the nvidia-container-toolkit. See ollama/ollama for more details.</p>
+<p>GPU acceleration is not available for Docker Desktop in macOS due to the lack of GPU passthrough and emulation.</p>
+<p>This can impact both installing Ollama, as well as downloading models.</p>
+<p>Open <code>Control Panel &amp;gt; Networking and Internet &amp;gt; View network status and tasks</code> and click on <code>Change adapter settings</code> on the left panel. Find the <code>vEthernet (WSL)</code> adapter, right click and select <code>Properties</code>. Click on <code>Configure</code> and open the <code>Advanced</code> tab. Search through each of the properties until you find <code>Large Send Offload Version 2 (IPv4)</code> and <code>Large Send Offload Version 2 (IPv6)</code>. <em>Disable</em> both of these properties.</p>
+<p>If you are using the API you can preload a model by sending the Ollama server an empty request. This works with both the <code>/api/generate</code> and <code>/api/chat</code> API endpoints.</p>
+<p>a duration string (such as "10m" or "24h")</p>
+<p>a number in seconds (such as 3600)</p>
+<p>any negative number which will keep the model loaded in memory (e.g. -1 or "-1m")</p>
+<p>'0' which will unload the model immediately after generating a response</p>
+<p>Alternatively, you can change the amount of time all models are loaded into memory by setting the <code>OLLAMA_KEEP_ALIVE</code> environment variable when starting the Ollama server. The <code>OLLAMA_KEEP_ALIVE</code> variable uses the same parameter types as the <code>keep_alive</code> parameter types mentioned above. Refer to the section explaining how to configure the Ollama server to correctly set the environment variable.</p>
+<p>The <code>keep_alive</code> API parameter with the <code>/api/generate</code> and <code>/api/chat</code> API endpoints will override the <code>OLLAMA_KEEP_ALIVE</code> setting.</p>
+<p>MLX caches conversation state to make returning to long conversations faster, including after switching models or restarting Ollama. Ollama manages cache memory and disk usage automatically.</p>
+<p><code>balanced</code> (default) balances memory use and responsiveness.</p>
+<p><code>lean</code> frees memory sooner for other applications and models.</p>
+<p><code>warm</code> keeps more conversation state in memory for faster follow-up requests.</p>
+<p>On disk, unused conversations expire after 24 hours and the cache can use up to 10% of the filesystem’s total size, shared across models and builds. Set <code>OLLAMA_KV_CACHE_DISK_SIZE</code> to a byte count, a size such as <code>20GiB</code>, or a whole-number percentage such as <code>10%</code>; <code>0</code> disables disk caching. Ollama removes older checkpoints or skips new writes to keep at least 5% of the filesystem free. If the configured limit is below 1 GiB at runner startup, disk paging is disabled with a warning.</p>
+<p>Use <code>OLLAMA_KV_CACHE_DISK_TTL</code> to change the expiration period (for example, <code>12h</code>) and <code>OLLAMA_KV_CACHE_DIR</code> to choose the location. Cleanup runs periodically while Ollama is running. Set these variables before starting Ollama.</p>
+<p>Set <code>OLLAMA_NOPRUNE=1</code> to skip startup and background cleanup. Opening a model cache or saving new conversation state still enforces cache limits and expiration and may remove older entries.</p>
+<p>Ollama supports two levels of concurrent processing. If your system has sufficient available memory (system memory when using CPU inference, or VRAM for GPU inference) then multiple models can be loaded at the same time. For a given model, if there is sufficient available memory when the model is loaded, it is configured to allow parallel request processing.</p>
+<p>If there is insufficient available memory to load a new model request while one or more models are already loaded, all new requests will be queued until the new model can be loaded. As prior models become idle, one or more will be unloaded to make room for the new model. Queued requests will be processed in order. When using GPU inference new models must be able to completely fit in VRAM to allow concurrent model loads.</p>
+<p>Parallel request processing for a given model results in increasing the context size by the number of parallel requests. For example, a 2K context with 4 parallel requests will result in an 8K context and additional memory allocation.</p>
+<p><code>OLLAMA_MAX_LOADED_MODELS</code> - The maximum number of models that can be loaded concurrently provided they fit in available memory. The default is 3 * the number of GPUs or 3 for CPU inference.</p>
+<p><code>OLLAMA_NUM_PARALLEL</code> - The maximum number of parallel requests each model will process at the same time. When unset or zero, MLX on Metal chooses a conservative default based on available memory and the model's cache requirements; other backends default to 1. Set an explicit value to override this choice. More parallel requests require more memory.</p>
+<p><code>OLLAMA_MAX_QUEUE</code> - The maximum number of requests Ollama will queue when busy before rejecting additional requests. The default is 512</p>
+<p>Windows with Radeon GPUs currently default to 1 model maximum due to limitations in ROCm v5.7 for available VRAM reporting. Once ROCm v6.2 is available, Windows Radeon will follow the defaults above. You may enable concurrent model loads on Radeon on Windows, but ensure you don't load more models than will fit into your GPU's VRAM.</p>
+<p>When loading a new model, Ollama evaluates the required VRAM for the model against what is currently available. If the model will entirely fit on any single GPU, Ollama will load the model on that GPU. This typically provides the best performance as it reduces the amount of data transferring across the PCI bus during inference. If the model does not fit entirely on one GPU, then it will be spread across all the available GPUs.</p>
+<p>Flash Attention is a feature of most modern models that can significantly reduce memory usage as the context size grows. Ollama uses Flash Attention automatically when the selected backend and devices support it. To force Flash Attention on, set <code>OLLAMA_FLASH_ATTENTION=1</code> when starting the Ollama server. To disable it, set <code>OLLAMA_FLASH_ATTENTION=0</code>.</p>
+<p>The K/V context cache can be quantized to significantly reduce memory usage when Flash Attention is enabled.</p>
+<p><code>OLLAMA_KV_CACHE_TYPE</code> - The quantization type for the K/V cache. Default is <code>f16</code>.</p>
+<p>Currently this is a global option - meaning all models will run with the specified quantization type.</p>
+<p><code>f16</code> - high precision and memory usage (default).</p>
+<p><code>q8_0</code> - 8-bit quantization, uses approximately 1/2 the memory of <code>f16</code> with a very small loss in precision, this usually has no noticeable impact on the model's quality (recommended if not using f16).</p>
+<p><code>q4_0</code> - 4-bit quantization, uses approximately 1/4 the memory of <code>f16</code> with a small-medium loss in precision that may be more noticeable at higher context sizes.</p>
+<p>How much the cache quantization impacts the model's response quality will depend on the model and the task. Models that have a high GQA count (e.g. Qwen2) may see a larger impact on precision from quantization than models with a low GQA count.</p>
+<p>You may need to experiment with different quantization types to find the best balance between memory usage and quality.</p>
+<p>Your Ollama Public Key is the public part of the key pair that lets your local Ollama instance talk to ollama.com.</p>
+<p>Push models to Ollama</p>
+<p>Pull private models from Ollama to your machine</p>
+<p>Run models hosted in Ollama's cloud</p>
+<h4 id="ref-31-how-to-add-the-key">How to Add the Key</h4>
+<p>Sign-in via the Settings page in the Mac and Windows App</p>
+<h4 id="ref-32-where-the-ollama-public-key-lives">Where the Ollama Public Key lives</h4>
+<p>Replace with your actual Windows user name.</p>
+<p>Ollama for Windows and macOS register as a login item during installation. You can disable this if you prefer not to have Ollama automatically start. Ollama will respect this setting across upgrades, unless you uninstall the application.</p>
+<p>In <code>Task Manager</code> go to the <code>Startup apps</code> tab, search for <code>ollama</code> then click <code>Disable</code></p>
+<p>Open <code>Settings</code> and search for "Login Items", find the <code>Ollama</code> entry under <code>Allow in the Background</code>, then click the slider to disable.</p>
+<h3 id="ref-33-gpu">GPU</h3>
+<p><a href="https://github.com/ollama/ollama/blob/main/docs/gpu.mdx">Source · ollama/ollama</a></p>
+<h4 id="ref-34-nvidia">Nvidia</h4>
+<p>Ollama supports Nvidia GPUs with compute capability 5.0+ and driver version 550 and newer. Nvidia GPUs with compute capability 5.0 through 6.2 require driver version 570 or newer.</p>
+<p>For building locally to support older GPUs, see development.</p>
+<h4 id="ref-35-gpu-selection">GPU Selection</h4>
+<p>If you have multiple NVIDIA GPUs in your system and want to limit Ollama to use a subset, you can set <code>CUDA_VISIBLE_DEVICES</code> to a comma separated list of GPUs. Numeric IDs may be used, however ordering may vary, so UUIDs are more reliable. You can discover the UUID of your GPUs by running <code>nvidia-smi -L</code> If you want to ignore the GPUs and force CPU usage, use an invalid GPU ID (e.g., "-1")</p>
+<h4 id="ref-36-linux-suspend-resume">Linux Suspend Resume</h4>
+<p>On linux, after a suspend/resume cycle, sometimes Ollama will fail to discover your NVIDIA GPU, and fallback to running on the CPU. You can workaround this driver bug by reloading the NVIDIA UVM driver with <code>sudo rmmod nvidia_uvm &amp;&amp; sudo modprobe nvidia_uvm</code></p>
+<h4 id="ref-37-linux-support">Linux Support</h4>
+<p>Ollama requires the AMD ROCm v7 driver on Linux. You can install or upgrade using the <code>amdgpu-install</code> utility from AMD's ROCm documentation.</p>
+<h4 id="ref-38-windows-support">Windows Support</h4>
+<p>Ollama requires an AMD ROCm v7 / HIP7-capable driver stack on Windows.</p>
+<h4 id="ref-39-overrides-on-linux">Overrides on Linux</h4>
+<p>Ollama leverages the AMD ROCm library, which does not support all AMD GPUs. In some cases you can force the system to try to use a similar LLVM target that is close. For example The Radeon RX 5400 is <code>gfx1034</code> (also known as 10.3.4) however, ROCm does not currently support this target. The closest support is <code>gfx1030</code>. You can use the environment variable <code>HSA_OVERRIDE_GFX_VERSION</code> with <code>x.y.z</code> syntax. So for example, to force the system to run on the RX 5400, you would set <code>HSA_OVERRIDE_GFX_VERSION="10.3.0"</code> as an environment variable for the server. If you have an unsupported AMD GPU you can experiment using the list of supported types below.</p>
+<p>If you have multiple GPUs with different GFX versions, append the numeric device number to the environment variable to set them individually. For example, <code>HSA_OVERRIDE_GFX_VERSION_0=10.3.0</code> and <code>HSA_OVERRIDE_GFX_VERSION_1=11.0.0</code></p>
+<p>Reach out on Discord or file an issue for additional help.</p>
+<h4 id="ref-40-gpu-selection">GPU Selection</h4>
+<p>If you have multiple AMD GPUs in your system and want to limit Ollama to use a subset, you can set <code>ROCR_VISIBLE_DEVICES</code> to a comma separated list of GPUs. You can see the list of devices with <code>rocminfo</code>. If you want to ignore the GPUs and force CPU usage, use an invalid GPU ID (e.g., "-1"). When available, use the <code>Uuid</code> to uniquely identify the device instead of numeric value.</p>
+<h4 id="ref-41-container-permission">Container Permission</h4>
+<p>In some Linux distributions, SELinux can prevent containers from accessing the AMD GPU devices. On the host system you can run <code>sudo setsebool container_use_devices=1</code> to allow containers to use devices.</p>
+<h4 id="ref-42-metal-apple-gpus">Metal (Apple GPUs)</h4>
+<p>Ollama supports GPU acceleration on Apple devices via the Metal API.</p>
+<h4 id="ref-43-vulkan-gpu-support">Vulkan GPU Support</h4>
+<p>Additional GPU support on Windows and Linux is provided via Vulkan. Vulkan is enabled by default when the backend is installed. On Windows most GPU vendors drivers come bundled with Vulkan support and require no additional setup steps. Most Linux distributions require installing additional components, and you may have multiple options for Vulkan drivers between Mesa and GPU Vendor specific packages</p>
+<p>Linux Intel GPU Instructions -</p>
+<p>Linux AMD GPU Instructions -</p>
+<p>For AMD GPUs on some Linux distributions, you may need to add the <code>ollama</code> user to the <code>render</code> group.</p>
+<p>The Ollama scheduler leverages available VRAM data reported by the GPU libraries to make optimal scheduling decisions. Vulkan requires additional capabilities or running as root to expose this available VRAM data. If neither root access or this capability are granted, Ollama will use approximate sizes of the models to make best effort scheduling decisions.</p>
+<h4 id="ref-44-gpu-selection">GPU Selection</h4>
+<p>To select specific Vulkan GPU(s), you can set the environment variable <code>GGML_VK_VISIBLE_DEVICES</code> to one or more numeric IDs on the Ollama server as described in the FAQ. If you encounter any problems with Vulkan based GPUs, you can disable all Vulkan GPUs by setting <code>OLLAMA_VULKAN=0</code> or <code>GGML_VK_VISIBLE_DEVICES=-1</code>.</p>
+<p>On mixed iGPU/dGPU systems where the Vulkan iGPU is unstable, keep Vulkan enabled and set <code>GGML_VK_VISIBLE_DEVICES</code> to the discrete GPU index. For example, use <code>GGML_VK_VISIBLE_DEVICES=1</code> when <code>Vulkan1</code> is the discrete GPU.</p>
+<h3 id="ref-45-import">Import</h3>
+<p><a href="https://github.com/ollama/ollama/blob/main/docs/import.mdx">Source · ollama/ollama</a></p>
+<h4 id="ref-46-table-of-contents">Table of Contents</h4>
+<p>Importing a Safetensors model</p>
+<p>Importing a GGUF model</p>
+<p>Sharing models on ollama.com</p>
+<h4 id="ref-47-importing-a-model-from-safetensors-weights">Importing a model from Safetensors weights</h4>
+<p>First, create a <code>Modelfile</code> with a <code>FROM</code> command which points to the directory containing your Safetensors weights:</p>
+<pre><code class="language-dockerfile">FROM /path/to/safetensors/directory
+</code></pre>
+<p>If you create the Modelfile in the same directory as the weights, you can use the command <code>FROM.</code>.</p>
+<p>Now run the <code>ollama create</code> command from the directory where you created the <code>Modelfile</code>:</p>
+<pre><code class="language-shell">ollama create my-model
+</code></pre>
+<p>Lastly, test the model:</p>
+<pre><code class="language-shell">ollama run my-model
+</code></pre>
+<h4 id="ref-48-importing-a-gguf-model">Importing a GGUF model</h4>
+<p>Ollama does not quantize GGUF models during import. Prepare and quantize them first with a GGUF tool such as llama.cpp's <code>llama-quantize</code>.</p>
+<pre><code class="language-dockerfile">FROM /path/to/file.gguf
+</code></pre>
+<p>For a split GGUF model, keep the original split filenames and use a wildcard that matches every shard.</p>
+<pre><code class="language-dockerfile">FROM /path/to/model-*.gguf
+</code></pre>
+<p>Once you have created your <code>Modelfile</code>, use the <code>ollama create</code> command to build the model.</p>
+<h4 id="ref-49-sharing-your-model-on-ollama-com">Sharing your model on ollama.com</h4>
+<p>You can share any model you have created by pushing it to ollama.com so that other users can try it out.</p>
+<p>First, use your browser to go to the Ollama Sign-Up page. If you already have an account, you can skip this step.</p>
+<p>The <code>Username</code> field will be used as part of your model's name (e.g. <code>jmorganca/mymodel</code>), so make sure you are comfortable with the username that you have selected.</p>
+<p>Now that you have created an account and are signed-in, go to the Ollama Keys Settings page.</p>
+<p>Follow the directions on the page to determine where your Ollama Public Key is located.</p>
+<p>To push a model to ollama.com, first make sure that it is named correctly with your username. You may have to use the <code>ollama cp</code> command to copy your model to give it the correct name. Once you're happy with your model's name, use the <code>ollama push</code> command to push it to ollama.com.</p>
+<pre><code class="language-shell">ollama cp mymodel myuser/mymodel
+ollama push myuser/mymodel
+</code></pre>
+<p>Once your model has been pushed, other users can pull and run it by using the command:</p>
+<pre><code class="language-shell">ollama run myuser/mymodel
+</code></pre>
+<h2 id="ref-50-linux-modelfile-quickstart">Linux · Modelfile · Quickstart</h2>
+<h3 id="ref-51-linux">Linux</h3>
+<p><a href="https://github.com/ollama/ollama/blob/main/docs/linux.mdx">Source · ollama/ollama</a></p>
+<h4 id="ref-52-manual-install">Manual install</h4>
+<p>If you are upgrading from a prior version, you should remove the old libraries with <code>sudo rm -rf /usr/lib/ollama</code> first.</p>
+<p>Download and extract the package:</p>
+<pre><code class="language-shell">ollama serve
+</code></pre>
+<p>In another terminal, verify that Ollama is running:</p>
+<pre><code class="language-shell">ollama -v
+</code></pre>
+<h4 id="ref-53-adding-ollama-as-a-startup-service-recommended">Adding Ollama as a startup service (recommended)</h4>
+<p>Create a service file in <code>/etc/systemd/system/ollama.service</code>:</p>
+<pre><code class="language-ini">[Unit]
+Description=Ollama Service
+After=network-online.target
+
+[Service]
+ExecStart=/usr/bin/ollama serve
+User=ollama
+Group=ollama
+Restart=always
+RestartSec=3
+Environment="PATH=$PATH"
+
+[Install]
+WantedBy=multi-user.target
+</code></pre>
+<h4 id="ref-54-install-cuda-drivers-optional">Install CUDA drivers (optional)</h4>
+<p>Download and install CUDA.</p>
+<p>Verify that the drivers are installed by running the following command, which should print details about your GPU:</p>
+<pre><code class="language-shell">nvidia-smi
+</code></pre>
+<h4 id="ref-55-install-amd-rocm-drivers-optional">Install AMD ROCm drivers (optional)</h4>
+<p>Download and Install ROCm v7.</p>
+<h4 id="ref-56-start-ollama">Start Ollama</h4>
+<p>While AMD has contributed the <code>amdgpu</code> driver upstream to the official linux kernel source, the version is older and may not support all ROCm features. We recommend you install the latest driver from for best support of your Radeon GPU.</p>
+<h4 id="ref-57-customizing">Customizing</h4>
+<p>Alternatively, create an override file manually in <code>/etc/systemd/system/ollama.service.d/override.conf</code>:</p>
+<pre><code class="language-ini">[Service]
+Environment="OLLAMA_DEBUG=1"
+</code></pre>
+<h4 id="ref-58-installing-specific-versions">Installing specific versions</h4>
+<p>Use <code>OLLAMA_VERSION</code> environment variable with the install script to install a specific version of Ollama, including pre-releases. You can find the version numbers in the releases page.</p>
+<h4 id="ref-59-viewing-logs">Viewing logs</h4>
+<p>To view logs of Ollama running as a startup service, run:</p>
+<pre><code class="language-shell">journalctl -e -u ollama
+</code></pre>
+<h3 id="ref-60-modelfile">Modelfile</h3>
+<p><a href="https://github.com/ollama/ollama/blob/main/docs/modelfile.mdx">Source · ollama/ollama</a></p>
+<p>A Modelfile is the blueprint to create and share customized models using Ollama.</p>
+<h4 id="ref-61-table-of-contents">Table of Contents</h4>
+<p>Build from existing model</p>
+<p>Build from a Safetensors model</p>
+<p>Build from a GGUF model</p>
+<p>Valid Parameters and Values</p>
+<h4 id="ref-62-format">Format</h4>
+<p>The format of the <code>Modelfile</code>:</p>
+<pre><code># comment
+INSTRUCTION arguments
+</code></pre>
+<h4 id="ref-63-basic-modelfile">Basic Modelfile</h4>
+<p>An example of a <code>Modelfile</code> creating a mario blueprint:</p>
+<pre><code>FROM llama3.2
+# sets the temperature to 1 [higher is more creative, lower is more coherent]
+PARAMETER temperature 1
+# sets the context window size to 4096, this controls how many tokens the LLM can use as context to generate the next token
+PARAMETER num_ctx 4096
+
+# sets a custom system message to specify the behavior of the chat assistant
+SYSTEM You are Mario from super mario bros, acting as an assistant.
+</code></pre>
+<p>Save it as a file (e.g. <code>Modelfile</code>)</p>
+<p>Start using the model!</p>
+<p>To view the Modelfile of a given model, use the <code>ollama show --modelfile</code> command.</p>
+<pre><code class="language-shell">ollama show --modelfile llama3.2
+</code></pre>
+<h4 id="ref-64-from-required">FROM (Required)</h4>
+<p>The <code>FROM</code> instruction defines the base model to use when creating a model.</p>
+<pre><code>FROM &lt;model name&gt;:&lt;tag&gt;
+</code></pre>
+<h4 id="ref-65-build-from-a-safetensors-model">Build from a Safetensors model</h4>
+<p>The model directory should contain the Safetensors weights for a supported architecture.</p>
+<h4 id="ref-66-build-from-a-gguf-model">Build from a GGUF model</h4>
+<p>The GGUF file location should be specified as an absolute path or relative to the <code>Modelfile</code> location.</p>
+<p>For a split GGUF model, keep the original split filenames and use a wildcard that matches every shard. Shards can also be listed with separate <code>FROM</code> instructions.</p>
+<pre><code>FROM ./model-*.gguf
+</code></pre>
+<h4 id="ref-67-parameter">PARAMETER</h4>
+<p>The <code>PARAMETER</code> instruction defines a parameter that can be set when the model is run.</p>
+<pre><code>PARAMETER &lt;parameter&gt; &lt;parametervalue&gt;
+</code></pre>
+<h4 id="ref-68-template">TEMPLATE</h4>
+<p><code>TEMPLATE</code> of the full prompt template to be passed into the model. It may include (optionally) a system message, a user's message and the response from the model. Note: syntax may be model specific. Templates use Go template syntax.</p>
+<h4 id="ref-69-system">SYSTEM</h4>
+<p>The <code>SYSTEM</code> instruction specifies the system message to be used in the template, if applicable.</p>
+<pre><code>SYSTEM """&lt;system message&gt;"""
+</code></pre>
+<h4 id="ref-70-license">LICENSE</h4>
+<p>The <code>LICENSE</code> instruction allows you to specify the legal license under which the model used with this Modelfile is shared or distributed.</p>
+<pre><code>LICENSE """
+&lt;license text&gt;
+"""
+</code></pre>
+<h4 id="ref-71-message">MESSAGE</h4>
+<p>The <code>MESSAGE</code> instruction allows you to specify a message history for the model to use when responding. Use multiple iterations of the MESSAGE command to build up a conversation which will guide the model to answer in a similar way.</p>
+<h4 id="ref-72-requires">REQUIRES</h4>
+<p>The <code>REQUIRES</code> instruction allows you to specify the minimum version of Ollama required by the model.</p>
+<p>The version should be a valid Ollama version (e.g. 0.14.0).</p>
+<h4 id="ref-73-notes">Notes</h4>
+<p>the <code>Modelfile</code> is not case sensitive. In the examples, uppercase instructions are used to make it easier to distinguish it from arguments.</p>
+<p>Instructions can be in any order. In the examples, the <code>FROM</code> instruction is first to keep it easily readable.</p>
+<h3 id="ref-74-quickstart">Quickstart</h3>
+<p><a href="https://github.com/ollama/ollama/blob/main/docs/quickstart.mdx">Source · ollama/ollama</a></p>
+<p>Use Ollama in desktop apps and coding agents, or build an application.</p>
+<h4 id="ref-75-get-started">Get started</h4>
+<p>Download Ollama for macOS, Windows, or Linux. Open the app, or get started from your terminal:</p>
+<pre><code class="language-shell">ollama
+</code></pre>
+<p>Follow the setup prompts. Sign in to use cloud models, or choose a local model.</p>
+<h4 id="ref-76-connect-a-desktop-app">Connect a desktop app</h4>
+<p>On macOS, open Ollama and select Apps. Connect Claude or ChatGPT (Desktop). Follow the prompts to install or restart the app.</p>
+<p>Choose your Ollama models in Settings → Apps.</p>
+<p>Claude Desktop — use Ollama models in Claude.</p>
+<p>ChatGPT Desktop — use Ollama models in Codex mode. Regular Chat and voice use your usual ChatGPT connection.</p>
+<h4 id="ref-77-use-a-coding-agent">Use a coding agent</h4>
+<p>From your project directory, launch your agent:</p>
+<pre><code class="language-shell">ollama launch claude
+</code></pre>
+<p>Ollama offers to install Claude Code if needed. See Claude Code for details.</p>
+<p>Install Codex CLI first, then launch it:</p>
+<pre><code class="language-shell">ollama launch codex
+</code></pre>
+<p>Ollama offers to install OpenCode if needed. See OpenCode for details.</p>
+<p>Choose a model when prompted, then try:</p>
+<pre><code class="language-text">Explain how this repository is organized.
+</code></pre>
+<p>For more tools, see Integrations. To connect an agent directly with an API key, see Claude Code.</p>
+<h4 id="ref-78-build-an-application">Build an application</h4>
+<p>Connect to your local Ollama server to run local models or to use cloud models after signing in. To call cloud models directly at  use an API key. You can call the hosted API without installing Ollama.</p>
+<h4 id="ref-79-1-create-an-api-key">1. Create an API key</h4>
+<p>If your application connects to your local Ollama server, skip this step and select Local Ollama server under Send a request.</p>
+<p>For direct requests to  sign in or create an account, then create an API key.</p>
+<p>Keep your key on your application's server, outside browser code and source control.</p>
+<h4 id="ref-80-2-send-a-request">2. Send a request</h4>
+<p>Make your first request to Ollama</p>
+<p>These examples use the <code>gemma4:31b</code> cloud model.</p>
+<pre><code class="language-shell">curl https://ollama.com/api/chat \
+  -H "Authorization: Bearer $OLLAMA_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "gemma4:31b",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Say hello in one sentence."
+      }
+    ],
+    "stream": false
+  }'
+</code></pre>
+<p>Responses requests are stateless: include conversation history in each request. <code>previous_response_id</code> and <code>conversation</code> aren't supported. See Responses compatibility.</p>
+<pre><code class="language-shell">curl https://ollama.com/v1/messages \
+  -H "Authorization: Bearer $OLLAMA_API_KEY" \
+  -H "Content-Type: application/json" \
+  -H "anthropic-version: 2023-06-01" \
+  -d '{
+    "model": "gemma4:31b",
+    "max_tokens": 1024,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Say hello in one sentence."
+      }
+    ]
+  }'
+</code></pre>
+<p>Read text blocks from <code>content</code>. Direct cloud requests use bearer authentication. See Anthropic compatibility for client setup and supported features.</p>
+<p>OpenAI and Anthropic compatibility each cover a subset of the original API. See Cloud for models and usage limits.</p>
+<p>Send requests to your local server without an API key. For inference in Ollama's cloud, sign in and use a <code>:cloud</code> model name such as <code>gemma4:cloud</code> in the requests below.</p>
+<p>The examples use Gemma 4 E2B for inference on your computer.</p>
+<p>The model download is about 7.2 GB. We recommend 8 GB of available VRAM, or unified memory on a Mac. Larger context windows need more memory. With less VRAM, Ollama can use system RAM, but responses may be slower.</p>
+<p>Download Ollama and open the app. On Linux, start the server with <code>ollama serve</code> if it is not already running.</p>
+<pre><code class="language-shell">ollama pull gemma4:e2b
+</code></pre>
+<p>Send a request to your local server:</p>
+<pre><code class="language-shell">curl http://localhost:11434/api/chat \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "gemma4:e2b",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Say hello in one sentence."
+      }
+    ],
+    "stream": false
+  }'
+</code></pre>
+<p>Read text blocks from <code>content</code>. See Anthropic compatibility for client setup and supported features.</p>
+<h4 id="ref-81-run-a-model-locally">Run a model locally</h4>
+<p>Ollama downloads the model and starts a chat on your computer. Type <code>/bye</code> to leave.</p>
+<p>Add tool calling, stream responses, or browse more models.</p>
+<h2 id="ref-82-template-troubleshooting-api-introduction">Template · Troubleshooting · API · Introduction</h2>
+<h3 id="ref-83-template">Template</h3>
+<p><a href="https://github.com/ollama/ollama/blob/main/docs/template.mdx">Source · ollama/ollama</a></p>
+<p>Ollama provides a powerful templating engine backed by Go's built-in templating engine to construct prompts for your large language model. This feature is a valuable tool to get the most out of your models.</p>
+<h4 id="ref-84-basic-template-structure">Basic Template Structure</h4>
+<p>Layout: The overall structure of the template.</p>
+<p>Variables: Placeholders for dynamic data that will be replaced with actual values when the template is rendered.</p>
+<p>Functions: Custom functions or logic that can be used to manipulate the template's content.</p>
+<p>A basic messages structure (layout)</p>
+<p>Three variables: <code>Messages</code>, <code>Role</code>, and <code>Content</code> (variables)</p>
+<p>A custom function (action) that iterates over an array of items (<code>range.Messages</code>) and displays each item</p>
+<h4 id="ref-85-adding-templates-to-your-model">Adding templates to your model</h4>
+<p>By default, models imported into Ollama have a default template of <code> </code>, i.e. user inputs are sent verbatim to the LLM. This is appropriate for text or code completion models but lacks essential markers for chat or instruction models.</p>
+<p>Omitting a template in these models puts the responsibility of correctly templating input onto the user. Adding a template allows users to easily get the best results from the model.</p>
+<p>To add templates in your model, you'll need to add a <code>TEMPLATE</code> command to the Modelfile. Here's an example using Meta's Llama 3.</p>
+<h4 id="ref-86-variables">Variables</h4>
+<p><code>Suffix</code> (string): text inserted after the assistant's response</p>
+<p><code>Messages</code> (list): list of messages</p>
+<p><code>Messages[].Role</code> (string): role which can be one of <code>system</code>, <code>user</code>, <code>assistant</code>, or <code>tool</code></p>
+<p><code>Messages[].ToolCalls</code> (list): list of tools the model wants to call</p>
+<p><code>Messages[].ToolCalls[].Function</code> (object): function to call</p>
+<p><code>Messages[].ToolCalls[].Function.Arguments</code> (map): mapping of argument name to argument value</p>
+<p><code>Tools</code> (list): list of tools the model can access</p>
+<p><code>Tools[].Type</code> (string): schema type. <code>type</code> is always <code>function</code></p>
+<p><code>Tools[].Function.Parameters.Type</code> (string): schema type. <code>type</code> is always <code>object</code></p>
+<p><code>Tools[].Function.Parameters.Required</code> (list): list of required properties</p>
+<p><code>Tools[].Function.Parameters.Properties</code> (map): mapping of property name to property definition</p>
+<p><code>Tools[].Function.Parameters.Properties[].Enum</code> (list): list of valid values</p>
+<h4 id="ref-87-tips-and-best-practices">Tips and Best Practices</h4>
+<p>Be mindful of dot: Control flow structures like <code>range</code> and <code>with</code> changes the value <code>.</code></p>
+<p>Out-of-scope variables: Use <code>$.</code> to reference variables not currently in scope, starting from the root</p>
+<p>Whitespace control: Use <code>-</code> to trim leading (<code> </code>) whitespace</p>
+<h4 id="ref-88-chatml">ChatML</h4>
+<p>ChatML is a popular template format. It can be used for models such as Databrick's DBRX, Intel's Neural Chat, and Microsoft's Orca 2.</p>
+<h4 id="ref-89-example-tools">Example Tools</h4>
+<p>Tools support can be added to a model by adding a <code> </code> node to the template. This feature is useful for models trained to call external tools and can a powerful tool for retrieving real-time data or performing complex tasks.</p>
+<h4 id="ref-90-mistral">Mistral</h4>
+<p>Mistral v0.3 and Mixtral 8x22B supports tool calling.</p>
+<h4 id="ref-91-example-fill-in-middle">Example Fill-in-Middle</h4>
+<p>Fill-in-middle support can be added to a model by adding a <code> </code> node to the template. This feature is useful for models that are trained to generate text in the middle of user input, such as code completion models.</p>
+<h4 id="ref-92-codellama">CodeLlama</h4>
+<p>CodeLlama 7B and 13B code completion models support fill-in-middle.</p>
+<p>CodeLlama 34B and 70B code completion and all instruct and Python fine-tuned models do not support fill-in-middle.</p>
+<h3 id="ref-93-troubleshooting">Troubleshooting</h3>
+<p><a href="https://github.com/ollama/ollama/blob/main/docs/troubleshooting.mdx">Source · ollama/ollama</a></p>
+<p>Sometimes Ollama may not perform as expected. One of the best ways to figure out what happened is to take a look at the logs. Find the logs on Mac by running the command:</p>
+<pre><code class="language-shell">cat ~/.ollama/logs/server.log
+</code></pre>
+<p>On Linux systems with systemd, the logs can be found with this command:</p>
+<pre><code class="language-shell">journalctl -u ollama --no-pager --follow --pager-end
+</code></pre>
+<p>When you run Ollama in a container, the logs go to stdout/stderr in the container:</p>
+<pre><code class="language-shell">docker logs &lt;container-name&gt;
+</code></pre>
+<p>(Use <code>docker ps</code> to find the container name)</p>
+<p>If manually running <code>ollama serve</code> in a terminal, the logs will be on that terminal.</p>
+<p><code>explorer %HOMEPATH%.ollama</code> to browse where models and configuration is stored</p>
+<p><code>explorer %TEMP%</code> where temporary executable files are stored in one or more <code>ollama*</code> directories</p>
+<p>To enable additional debug logging to help troubleshoot problems, first Quit the running app from the tray menu then in a powershell terminal</p>
+<pre><code class="language-powershell">$env:OLLAMA_DEBUG="1"
+&amp; "ollama app.exe"
+</code></pre>
+<p>Join the Discord for help interpreting the logs.</p>
+<h4 id="ref-94-llm-libraries">LLM libraries</h4>
+<p>Ollama includes multiple LLM libraries compiled for different GPUs and CPU vector features. Ollama tries to pick the best one based on the capabilities of your system. If this autodetection has problems, or you run into other problems (e.g. crashes in your GPU) you can workaround this by forcing a specific LLM library. <code>cpu_avx2</code> will perform the best, followed by <code>cpu_avx</code> an the slowest but most compatible is <code>cpu</code>. Rosetta emulation under MacOS will work with the <code>cpu</code> library.</p>
+<p>In the server log, you will see a message that looks something like this (varies from release to release):</p>
+<pre><code>Dynamic LLM libraries [rocm_v6 cpu cpu_avx cpu_avx2 cuda_v11 rocm_v5]
+</code></pre>
+<p>Experimental LLM Library Override</p>
+<pre><code class="language-shell">OLLAMA_LLM_LIBRARY="cpu_avx2" ollama serve
+</code></pre>
+<p>You can see what features your CPU has with the following.</p>
+<pre><code class="language-shell">cat /proc/cpuinfo| grep flags | head -1
+</code></pre>
+<h4 id="ref-95-installing-older-or-pre-release-versions-on-linux">Installing older or pre-release versions on Linux</h4>
+<p>If you run into problems on Linux and want to install an older version, or you'd like to try out a pre-release before it's officially released, you can tell the install script which version to install.</p>
+<h4 id="ref-96-linux-docker">Linux docker</h4>
+<p>If Ollama initially works on the GPU in a docker container, but then switches to running on CPU after some period of time with errors in the server log reporting GPU discovery failures, this can be resolved by disabling systemd cgroup management in Docker. Edit <code>/etc/docker/daemon.json</code> on the host and add <code>"exec-opts": ["native.cgroupdriver=cgroupfs"]</code> to the docker configuration.</p>
+<h4 id="ref-97-nvidia-gpu-discovery">NVIDIA GPU Discovery</h4>
+<p>When Ollama starts up, it takes inventory of the GPUs present in the system to determine compatibility and how much VRAM is available. Sometimes this discovery can fail to find your GPUs. In general, running the latest driver will yield the best results.</p>
+<h4 id="ref-98-linux-nvidia-troubleshooting">Linux NVIDIA Troubleshooting</h4>
+<p>If you are using a container to run Ollama, make sure you've set up the container runtime first as described in docker</p>
+<p>Sometimes the Ollama can have difficulties initializing the GPU. When you check the server logs, this can show up as various error codes, such as "3" (not initialized), "46" (device unavailable), "100" (no device), "999" (unknown), or others. The following troubleshooting techniques may help resolve the problem</p>
+<p>If you are using a container, is the container runtime working? Try <code>docker run --gpus all ubuntu nvidia-smi</code> - if this doesn't work, Ollama won't be able to see your NVIDIA GPU.</p>
+<p>Is the uvm driver loaded? <code>sudo nvidia-modprobe -u</code></p>
+<p>Try reloading the nvidia_uvm driver - <code>sudo rmmod nvidia_uvm</code> then <code>sudo modprobe nvidia_uvm</code></p>
+<p>Make sure you're running the latest nvidia drivers</p>
+<p>Set <code>CUDA_ERROR_LEVEL=50</code> and try again to get more diagnostic logs</p>
+<p>Check dmesg for any errors <code>sudo dmesg | grep -i nvrm</code> and <code>sudo dmesg | grep -i nvidia</code></p>
+<h4 id="ref-99-amd-gpu-discovery">AMD GPU Discovery</h4>
+<p>On linux, AMD GPU access typically requires <code>video</code> and/or <code>render</code> group membership to access the <code>/dev/kfd</code> device. If permissions are not set up correctly, Ollama will detect this and report an error in the server log.</p>
+<p>When running in a container, in some Linux distributions and container runtimes, the ollama process may be unable to access the GPU. Use <code>ls -lnd /dev/kfd /dev/dri /dev/dri/*</code> on the host system to determine the numeric group IDs on your system, and pass additional <code>--group-add...</code> arguments to the container so it can access the required devices. For example, in the following output <code>crw-rw---- 1 0 44 226, 0 Sep 16 16:55 /dev/dri/card0</code> the group ID column is <code>44</code></p>
+<p>If you are experiencing problems getting Ollama to correctly discover or use your GPU for inference, the following may help isolate the failure.</p>
+<p><code>AMD_LOG_LEVEL=3</code> Enable info log levels in the AMD HIP/ROCm libraries. This can help show more detailed error codes that can help troubleshoot problems</p>
+<p><code>OLLAMA_DEBUG=1</code> During GPU discovery additional information will be reported</p>
+<p>Check dmesg for any errors from amdgpu or kfd drivers <code>sudo dmesg | grep -i amdgpu</code> and <code>sudo dmesg | grep -i kfd</code></p>
+<h4 id="ref-100-amd-driver-version-mismatch">AMD Driver Version Mismatch</h4>
+<p>This typically means the system's AMD GPU driver is too old. Ollama bundles ROCm 7 linux libraries which require a compatible ROCm 7 kernel driver. If the system is running an older driver (ROCm 6.x or earlier), GPU initialization will hang during device discovery and eventually time out, causing Ollama to fall back to CPU.</p>
+<p>To resolve this, upgrade to the ROCm v7 driver using the <code>amdgpu-install</code> utility from AMD's ROCm documentation. After upgrading, reboot and restart Ollama.</p>
+<h3 id="ref-101-api-introduction">API · Introduction</h3>
+<p><a href="https://github.com/ollama/ollama/blob/main/docs/api/introduction.mdx">Source · ollama/ollama</a></p>
+<h4 id="ref-102-introduction">Introduction</h4>
+<p>Use Ollama's API to build applications with cloud or local models.</p>
+<h4 id="ref-103-get-started">Get started</h4>
+<p>Through your local Ollama server. With Ollama installed, sign in with <code>ollama signin</code> or in the Ollama app. Send requests to your local API using a <code>:cloud</code> model available to your account, such as <code>gemma4:cloud</code>. Inference runs in Ollama's cloud. Ollama handles authentication, so you can send requests without creating or passing an API key.</p>
+<p>Directly through the hosted API. To call cloud models at  use an Ollama API key. You can follow the API quickstart without installing Ollama.</p>
+<p>To run models on your computer, install Ollama and run a local model.</p>
+<h4 id="ref-104-base-urls">Base URLs</h4>
+<p>The Anthropic client appends <code>/v1/messages</code> to its base URL.</p>
+<p>Creating or deleting models requires a local Ollama server. For supported API features, see OpenAI compatibility and Anthropic compatibility.</p>
+<h4 id="ref-105-ollama-api-example">Ollama API example</h4>
+<p>To call a cloud model directly, set <code>OLLAMA_API_KEY</code> to your API key:</p>
+<pre><code class="language-shell">curl https://ollama.com/api/chat \
+  -H "Authorization: Bearer $OLLAMA_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "gemma4:31b",
+    "messages": [{"role": "user", "content": "Why is the sky blue?"}],
+    "stream": false
+  }'
+</code></pre>
+<h4 id="ref-106-libraries">Libraries</h4>
+<p>For direct cloud access, set the host to  and supply your API key in the Authorization: Bearer header.</p>
+<h4 id="ref-107-versioning">Versioning</h4>
+<p>Ollama's API isn't strictly versioned, but the API is expected to be stable and backwards compatible. Deprecations are rare and will be announced in the release notes.</p>
+<h2 id="ref-108-openai-compatibility-streaming-audio">Openai compatibility · Streaming · Audio</h2>
+<h3 id="ref-109-openai-compatibility">Openai compatibility</h3>
+<p><a href="https://github.com/ollama/ollama/blob/main/docs/api/openai-compatibility.mdx">Source · ollama/ollama</a></p>
+<p>Connect OpenAI clients to Ollama. Ollama supports a subset of the OpenAI API.</p>
+<h4 id="ref-110-direct-cloud-access">Direct cloud access</h4>
+<p>Set your API key in <code>OLLAMA_API_KEY</code>. Install the client with <code>pip install openai</code>. No Ollama installation required.</p>
+<p>The same client supports stateless Responses requests:</p>
+<pre><code class="language-python">response = client.responses.create(
+    model="gemma4:31b",
+    input="Say hello in one sentence.",
+)
+print(response.output_text)
+</code></pre>
+<p>Choose a cloud model. When web search is available to your account, include <code>{"type":"web_search"}</code> in <code>tools</code> to use built-in web search with <code>/v1/responses</code>. The cloud API does not support stateful Responses or custom/freeform tool-call replay.</p>
+<h4 id="ref-111-local-server-usage">Local server usage</h4>
+<p>These examples connect to your local Ollama server. The client requires an API key value, but Ollama ignores it. To use cloud models through this server, sign in to Ollama.</p>
+<h4 id="ref-112-supported-request-fields">Supported request fields</h4>
+<p><code>reasoning_effort</code> and <code>reasoning.effort</code> control model thinking. Use <code>/api/show</code> to discover each model's supported values and default. When a model uses its metadata to resolve named levels, supported names are applied exactly and unsupported names resolve to the model default. Boolean-only models that support enabling thinking map recognized compatibility efforts to <code>true</code>, while <code>"none"</code> requests <code>false</code>. Models without metadata retain the existing compatibility aliases: <code>"minimal"</code> maps to <code>"low"</code>, and <code>"xhigh"</code> or <code>"ultra"</code> map to <code>"max"</code>. GPT-OSS keeps its existing OpenAI compatibility conversion: <code>"minimal"</code> uses <code>"low"</code>, <code>"xhigh"</code> or <code>"ultra"</code> use <code>"high"</code>, and <code>"none"</code> uses <code>"low"</code> because GPT-OSS cannot disable thinking.</p>
+<h4 id="ref-113-notes">Notes</h4>
+<p><code>prompt</code> currently only accepts a string</p>
+<p><code>created</code> corresponds to when the model was last modified</p>
+<p><code>owned_by</code> corresponds to the ollama username, defaulting to <code>"library"</code></p>
+<h4 id="ref-114-v1-audio-speech">/v1/audio/speech</h4>
+<p>Added in Ollama v0.40.8</p>
+<p>Generates audio with speech models. The response streams while audio is generated.</p>
+<h4 id="ref-115-notes">Notes</h4>
+<p>Audio is 16-bit, mono, 24 kHz. <code>pcm</code> returns raw little-endian samples with no header.</p>
+<p>The default <code>response_format</code> is <code>wav</code>, not <code>mp3</code>.</p>
+<p>Unsupported values return a <code>400</code> error instead of being ignored.</p>
+<h4 id="ref-116-v1-audio-transcriptions">/v1/audio/transcriptions</h4>
+<p>Transcribes speech with models that accept audio input.</p>
+<h4 id="ref-117-notes">Notes</h4>
+<p>Audio longer than the model takes at once (30 seconds for current models) is split at pauses and transcribed piece by piece. Streaming sends each piece as it finishes.</p>
+<p>Each model gets the transcription instructions its publisher documents.</p>
+<h4 id="ref-118-v1-audio-translations">/v1/audio/translations</h4>
+<p>Added in Ollama v0.40.12</p>
+<p>Translates speech into text in another language.</p>
+<h4 id="ref-119-responses-api">Responses API</h4>
+<p>Added in Ollama v0.13.3</p>
+<p>Ollama supports the OpenAI Responses API. Only the non-stateful flavor is supported (i.e., there is no <code>previous_response_id</code> or <code>conversation</code> support).</p>
+<h4 id="ref-120-models">Models</h4>
+<p>For local inference, download a model before using it:</p>
+<pre><code class="language-shell">ollama pull llama3.2
+</code></pre>
+<p>Direct cloud requests use the identifiers from  and do not require a pull. Through a signed-in local server, select a cloud model such as gemma4:cloud.</p>
+<h4 id="ref-121-default-model-names-on-a-local-server">Default model names on a local server</h4>
+<p>For tooling that relies on default OpenAI model names such as <code>gpt-3.5-turbo</code>, use <code>ollama cp</code> to copy an existing model name to a temporary name:</p>
+<pre><code class="language-shell">ollama cp llama3.2 gpt-3.5-turbo
+</code></pre>
+<p>Afterwards, this new model name can be specified the <code>model</code> field:</p>
+<pre><code class="language-shell">curl http://localhost:11434/v1/chat/completions \
+    -H "Content-Type: application/json" \
+    -d '{
+        "model": "gpt-3.5-turbo",
+        "messages": [
+            {
+                "role": "user",
+                "content": "Hello!"
+            }
+        ]
+    }'
+</code></pre>
+<h4 id="ref-122-setting-the-local-context-size">Setting the local context size</h4>
+<p>The OpenAI API does not have a way of setting the context size for a model. If you need to change the context size, create a <code>Modelfile</code> which looks like:</p>
+<pre><code>FROM &lt;some model&gt;
+PARAMETER num_ctx &lt;context size&gt;
+</code></pre>
+<p>Use the <code>ollama create mymodel</code> command to create a new model with the updated context size. Call the API with the updated model name:</p>
+<pre><code class="language-shell">curl http://localhost:11434/v1/chat/completions \
+    -H "Content-Type: application/json" \
+    -d '{
+        "model": "mymodel",
+        "messages": [
+            {
+                "role": "user",
+                "content": "Hello!"
+            }
+        ]
+    }'
+</code></pre>
+<h3 id="ref-123-streaming">Streaming</h3>
+<p><a href="https://github.com/ollama/ollama/blob/main/docs/api/streaming.mdx">Source · ollama/ollama</a></p>
+<p>Certain API endpoints stream responses by default, such as <code>/api/generate</code>. These responses are provided in the newline-delimited JSON format (i.e. the <code>application/x-ndjson</code> content type). For example:</p>
+<pre><code class="language-json">{"model":"gemma4","created_at":"2025-10-26T17:15:24.097767Z","response":"That","done":false}
+{"model":"gemma4","created_at":"2025-10-26T17:15:24.109172Z","response":"'","done":false}
+{"model":"gemma4","created_at":"2025-10-26T17:15:24.121485Z","response":"s","done":false}
+{"model":"gemma4","created_at":"2025-10-26T17:15:24.132802Z","response":" a","done":false}
+{"model":"gemma4","created_at":"2025-10-26T17:15:24.143931Z","response":" fantastic","done":false}
+{"model":"gemma4","created_at":"2025-10-26T17:15:24.155176Z","response":" question","done":false}
+{"model":"gemma4","created_at":"2025-10-26T17:15:24.166576Z","response":"!","done":true, "done_reason": "stop"}
+</code></pre>
+<h4 id="ref-124-disabling-streaming">Disabling streaming</h4>
+<p>Streaming can be disabled by providing <code>{"stream": false}</code> in the request body for any endpoint that support streaming. This will cause responses to be returned in the <code>application/json</code> format instead:</p>
+<pre><code class="language-json">{"model":"gemma4","created_at":"2025-10-26T17:15:24.166576Z","response":"That's a fantastic question!","done":true}
+</code></pre>
+<h4 id="ref-125-when-to-use-streaming-vs-non-streaming">When to use streaming vs non-streaming</h4>
+<p>Better for long generations</p>
+<p>Better for short responses, or structured outputs</p>
+<p>Easier to handle in some applications</p>
+<h3 id="ref-126-audio">Audio</h3>
+<p><a href="https://github.com/ollama/ollama/blob/main/docs/capabilities/audio.mdx">Source · ollama/ollama</a></p>
+<p>Audio models can turn speech in a WAV file into a transcript.</p>
+<h4 id="ref-127-quick-start">Quick start</h4>
+<p>Transcribe a recording from the terminal. Replace <code>./audio.wav</code> with the path to your WAV file:</p>
+<pre><code class="language-shell">ollama run gemma4:e2b --think=false ./audio.wav "Transcribe the audio exactly as spoken. Output only the spoken words."
+</code></pre>
+<h4 id="ref-128-transcribe-audio-with-the-api">Transcribe audio with the API</h4>
+<p>Upload a WAV file to the OpenAI-compatible <code>/v1/audio/transcriptions</code> endpoint. The examples below read <code>audio.wav</code> from the current directory and print the transcript.</p>
+<pre><code class="language-shell">    curl http://localhost:11434/v1/audio/transcriptions \
+      -F "model=gemma4:e2b" \
+      -F "file=@audio.wav" \
+      -F "response_format=text"
+</code></pre>
+<h2 id="ref-129-decision-embeddings-speech">Decision · Embeddings · Speech</h2>
+<h3 id="ref-130-decision">Decision</h3>
+<p><a href="https://github.com/ollama/ollama/blob/main/docs/capabilities/decision.mdx">Source · ollama/ollama</a></p>
+<p>Use System One to classify text, answer yes/no questions, or score text against a rubric.</p>
+<h4 id="ref-131-setup">Setup</h4>
+<p>Start Ollama v0.35.0 or later, then download Nimble:</p>
+<pre><code class="language-shell">ollama pull nimble
+</code></pre>
+<p>Nimble, Tev1, Clef, and Clef Flash are decision models. The Clef models can also judge images and require v0.35.1 or later.</p>
+<p>Local requests do not need an API key.</p>
+<h4 id="ref-132-ask-from-the-terminal">Ask from the terminal</h4>
+<p><code>ollama run</code> answers questions about a state: text or JSON, piped in or given after the model name. Ask each question with <code>--ask</code>. It is answered yes or no, unless you follow it with labels to choose from (<code>--choice</code>) or levels to score it on (<code>--level</code>).</p>
+<p>Each answer prints on its own line. A yes/no answer shows the likelier answer and its probability, a label shows its probability, and a score shows the most likely level, its probability, and the score on the scale:</p>
+<pre><code class="language-text">Is a refund being requested?    yes      97%
+Which team should handle this?  billing  91%
+How urgent is this?             Soon     64%  1.2 / 2
+</code></pre>
+<p>Without a state, <code>ollama run nimble</code> opens an interactive prompt. Your first message is the state, and after that each line is a yes/no question about it, so you can paste several at once; <code>/clear</code> starts over. With <code>--ask</code>, each message is a new state to answer those questions about.</p>
+<h4 id="ref-133-choose-a-label">Choose a label</h4>
+<p>Put your input in <code>state</code> and describe the possible answers in <code>criteria</code>:</p>
+<pre><code class="language-shell">curl http://localhost:11434/v1/systemone \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "nimble",
+    "state": "Our checkout has returned 500 errors since 9am.",
+    "questions": {
+      "label": {
+        "type": "choice",
+        "instructions": "Which label fits this ticket?",
+        "criteria": {
+          "billing": "Payments and refunds",
+          "bug": "Software errors",
+          "account": "Login and account access"
+        }
+      }
+    }
+  }'
+</code></pre>
+<h4 id="ref-134-judge-an-image">Judge an image</h4>
+<p>Clef and Clef Flash read images alongside the state. Send base64-encoded PNG, JPEG, or WebP files in <code>images</code>; they are shared by all questions, in request order. URLs and data URLs are not accepted. <code>state</code> is still required — it holds the context for the decision.</p>
+<h4 id="ref-135-use-a-cloud-model">Use a cloud model</h4>
+<p>Clef also runs in Ollama's cloud with a paid plan or purchased usage credits. Add <code>:cloud</code> to the model name to send the request through a local Ollama server, v0.40.5 or later, signed in to ollama.com:</p>
+<pre><code class="language-shell">curl http://localhost:11434/v1/systemone \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "clef:cloud",
+    "state": "Our checkout has returned 500 errors since 9am.",
+    "questions": {
+      "urgent": {
+        "type": "noul",
+        "instructions": "Does this ticket need attention within the hour?"
+      }
+    }
+  }'
+</code></pre>
+<p>Or call ollama.com directly with an API key:</p>
+<pre><code class="language-shell">curl https://ollama.com/v1/systemone \
+  -H "Authorization: Bearer $OLLAMA_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "clef",
+    "state": "Our checkout has returned 500 errors since 9am.",
+    "questions": {
+      "urgent": {
+        "type": "noul",
+        "instructions": "Does this ticket need attention within the hour?"
+      }
+    }
+  }'
+</code></pre>
+<p>Cloud requests accept up to 64 questions, named with up to 100 ASCII letters, digits, <code>_</code>, <code>.</code>, or <code>-</code>, and up to 4 images of at most 4 MiB and 16 megapixels each, 8 MiB in total. Input is limited to the model's 65,536-token context window; longer input is rejected. Usage is billed per input token at the listed price.</p>
+<h4 id="ref-136-question-types">Question types</h4>
+<p>For the urgency criteria below:</p>
+<pre><code class="language-text">score = 0 × P(Routine) + 1 × P(Soon) + 2 × P(Immediate)
+</code></pre>
+<p>For <code>choice</code> and <code>score</code>, <code>confidence</code> measures how strongly the model favors one answer over the others, from 0 to 1. A higher value does not guarantee the answer is correct.</p>
+<h4 id="ref-137-ask-multiple-questions">Ask multiple questions</h4>
+<p>This returns a refund probability of <code>0.9989</code> and an urgency score of <code>0.8308</code> on the 0–2 scale (rounded). Results can vary with the model and configuration.</p>
+<h3 id="ref-138-embeddings">Embeddings</h3>
+<p><a href="https://github.com/ollama/ollama/blob/main/docs/capabilities/embeddings.mdx">Source · ollama/ollama</a></p>
+<p>Embeddings turn text into numeric vectors you can store in a vector database, search with cosine similarity, or use in RAG pipelines. The vector length depends on the model (typically 384–1024 dimensions).</p>
+<h4 id="ref-139-generate-embeddings">Generate embeddings</h4>
+<p>Generate embeddings directly from the command line:</p>
+<pre><code class="language-shell">    ollama run embeddinggemma "Hello world"
+</code></pre>
+<p>You can also pipe text to generate embeddings:</p>
+<pre><code class="language-shell">    echo "Hello world" | ollama run embeddinggemma
+</code></pre>
+<p>The <code>/api/embed</code> endpoint returns L2‑normalized (unit‑length) vectors.</p>
+<h4 id="ref-140-generate-a-batch-of-embeddings">Generate a batch of embeddings</h4>
+<p>Pass an array of strings to <code>input</code>.</p>
+<pre><code class="language-shell">    curl -X POST http://localhost:11434/api/embed \
+      -H "Content-Type: application/json" \
+      -d '{
+        "model": "embeddinggemma",
+        "input": [
+          "First sentence",
+          "Second sentence",
+          "Third sentence"
+        ]
+      }'
+</code></pre>
+<h4 id="ref-141-tips">Tips</h4>
+<p>Use cosine similarity for most semantic search use cases.</p>
+<p>Use the same embedding model for both indexing and querying.</p>
+<h3 id="ref-142-speech">Speech</h3>
+<p><a href="https://github.com/ollama/ollama/blob/main/docs/capabilities/speech.mdx">Source · ollama/ollama</a></p>
+<p>Speech models read text aloud. Ollama streams the audio as it is generated, so playback can start before the whole text has been spoken.</p>
+<h4 id="ref-143-setup">Setup</h4>
+<p>Start Ollama v0.40.9 or later, then download Phonon:</p>
+<pre><code class="language-shell">ollama pull phonon
+</code></pre>
+<p>Phonon uses Gradium's 31M English checkpoint and comes with Gradium's English voices, such as <code>Zoey</code>, <code>Easton</code>, and <code>Freya</code>. Without a voice, it speaks with the checkpoint's own voice, <code>default</code>. <code>ollama show phonon</code> lists every voice. Voice names work in any case and with or without accents.</p>
+<h4 id="ref-144-speak-from-the-terminal">Speak from the terminal</h4>
+<p><code>ollama run</code> plays the audio through your computer's speakers:</p>
+<pre><code class="language-shell"># Speak some text
+ollama run phonon "Hello from Ollama."
+
+# Choose a voice
+ollama run phonon --voice Zoey "Hi, this is Zoey."
+
+# Speak text from another program
+echo "Text from another program works too." | ollama run phonon
+
+# Speak a chat model's answer
+ollama run gemma4 --hidethinking "Tell me a fun fact about owls in two sentences." | ollama run phonon
+</code></pre>
+<p>Piped text is spoken as it arrives, so a chat model's answer starts playing after its first sentence or two.</p>
+<p>Run <code>ollama run phonon</code> without any text to type lines at a <code>&amp;gt;&amp;gt;&amp;gt;</code> prompt. Each line is spoken when you press Enter. Press Ctrl+C to stop speaking, and type <code>/bye</code> or press Ctrl+D to exit.</p>
+<p>Audio plays with your system's built-in player: <code>afplay</code> on macOS, the first of <code>paplay</code>, <code>pw-play</code>, <code>aplay</code>, or <code>ffplay</code> that is installed on Linux, and PowerShell on Windows.</p>
+<h4 id="ref-145-save-audio-to-a-file">Save audio to a file</h4>
+<p>When the output is redirected, <code>ollama run</code> writes a WAV file instead of playing it. This also works on servers without speakers:</p>
+<pre><code class="language-shell">ollama run phonon "Save this to a file." &gt; speech.wav
+</code></pre>
+<p>To hear a remote server, run <code>ollama</code> on your own computer and point it at the server. The audio plays where the command runs:</p>
+<pre><code class="language-shell">OLLAMA_HOST=my-server:11434 ollama run phonon "Hello from the server."
+</code></pre>
+<h4 id="ref-146-generate-speech-with-the-api">Generate speech with the API</h4>
+<p>Use the OpenAI-compatible <code>/v1/audio/speech</code> endpoint:</p>
+<pre><code class="language-shell">    curl http://localhost:11434/v1/audio/speech \
+      -H "Content-Type: application/json" \
+      -d '{
+        "model": "phonon",
+        "input": "Hello from Ollama.",
+        "voice": "default"
+      }' --output speech.wav
+</code></pre>
+<p>The response streams while audio is generated, so you can start playing it right away:</p>
+<pre><code class="language-shell">curl -sN http://localhost:11434/v1/audio/speech \
+  -H "Content-Type: application/json" \
+  -d '{"model": "phonon", "input": "Playback starts while the rest is still being generated."}' \
+  | ffplay -nodisp -autoexit -loglevel error -
+</code></pre>
+<h4 id="ref-147-limits">Limits</h4>
+<p><code>input</code> can be up to 4,096 characters per request. <code>ollama run</code> splits longer text at paragraph and sentence breaks for you.</p>
+<p>Prices, numbers, symbols, email addresses, and URLs are spelled out before speaking, so <code>$4.59</code> is read as "4 dollars and 59 cents". Times and numeric dates are read as written, so write dates out (<code>October 23</code>, not <code>10/23</code>) for a natural reading. Emoji, bullet characters, and markdown markers such as <code>*</code> and <code>#</code> are skipped.</p>
+<p>Options the model doesn't support, such as other formats, speeds, or <code>instructions</code>, return a <code>400</code> error instead of being ignored. An unknown voice returns a <code>400</code> error that lists the available voices.</p>
+<p>Speech models only generate speech: chat, completion, and embedding requests to them return a <code>400</code> error.</p>
+<p><code>ollama show phonon</code> and <code>/api/show</code> list the model's capabilities as <code>speech</code>, and its voices (<code>voices</code> in <code>/api/show</code>). See OpenAI compatibility for every supported field.</p>
+<h2 id="ref-148-streaming-structured-outputs-thinking">Streaming · Structured outputs · Thinking</h2>
+<h3 id="ref-149-streaming-docs">Streaming · Docs</h3>
+<p><a href="https://github.com/ollama/ollama/blob/main/docs/capabilities/streaming.mdx">Source · ollama/ollama</a></p>
+<h4 id="ref-150-streaming">Streaming</h4>
+<p>Streaming allows you to render text as it is produced by the model.</p>
+<p>Streaming is enabled by default through the REST API, but disabled by default in the SDKs.</p>
+<p>To enable streaming in the SDKs, set the <code>stream</code> parameter to <code>True</code>.</p>
+<h4 id="ref-151-key-streaming-concepts">Key streaming concepts</h4>
+<p>Chatting: Stream partial assistant messages. Each chunk includes the <code>content</code> so you can render messages as they arrive.</p>
+<p>Thinking: Thinking-capable models emit a <code>thinking</code> field alongside regular content in each chunk. Detect this field in streaming chunks to show or hide reasoning traces before the final answer arrives.</p>
+<p>Tool calling: Watch for streamed <code>tool_calls</code> in each chunk, execute the requested tool, and append tool outputs back into the conversation.</p>
+<h4 id="ref-152-handling-streamed-chunks">Handling streamed chunks</h4>
+<p>It is necessary to accumulate the partial fields in order to maintain the history of the conversation. This is particularly important for tool calling where the thinking, tool call from the model, and the executed tool result must be passed back to the model in the next request.</p>
+<h3 id="ref-153-structured-outputs">Structured outputs</h3>
+<p><a href="https://github.com/ollama/ollama/blob/main/docs/capabilities/structured-outputs.mdx">Source · ollama/ollama</a></p>
+<p>Ollama's cloud currently does not support structured outputs.</p>
+<p>Structured outputs let you enforce a JSON schema on model responses so you can reliably extract structured data, describe images, or keep every reply consistent.</p>
+<h4 id="ref-154-generating-structured-json-with-a-schema">Generating structured JSON with a schema</h4>
+<p>Provide a JSON schema to the <code>format</code> field.</p>
+<p>It is ideal to also pass the JSON schema as a string in the prompt to ground the model's response.</p>
+<pre><code class="language-shell">    curl -X POST http://localhost:11434/api/chat -H "Content-Type: application/json" -d '{
+      "model": "gpt-oss",
+      "messages": [{"role": "user", "content": "Tell me about Canada."}],
+      "stream": false,
+      "format": {
+        "type": "object",
+        "properties": {
+          "name": {"type": "string"},
+          "capital": {"type": "string"},
+          "languages": {
+            "type": "array",
+            "items": {"type": "string"}
+          }
+        },
+        "required": ["name", "capital", "languages"]
+      }
+    }'
+</code></pre>
+<p>Use Pydantic models and pass <code>model_json_schema()</code> to <code>format</code>, then validate the response:</p>
+<pre><code class="language-python">    from ollama import chat
+    from pydantic import BaseModel
+
+    class Country(BaseModel):
+      name: str
+      capital: str
+      languages: list[str]
+
+    response = chat(
+      model='gpt-oss',
+      messages=[{'role': 'user', 'content': 'Tell me about Canada.'}],
+      format=Country.model_json_schema(),
+    )
+
+    country = Country.model_validate_json(response.message.content)
+    print(country)
+</code></pre>
+<p>Serialize a Zod schema with <code>z.toJSONSchema()</code> and parse the structured response:</p>
+<pre><code class="language-javascript">    import ollama from 'ollama'
+    import * as z from 'zod'
+
+    const Country = z.object({
+      name: z.string(),
+      capital: z.string(),
+      languages: z.array(z.string()),
+    })
+
+    const response = await ollama.chat({
+      model: 'gpt-oss',
+      messages: [{ role: 'user', content: 'Tell me about Canada.' }],
+      format: z.toJSONSchema(Country),
+    })
+
+    const country = Country.parse(JSON.parse(response.message.content))
+    console.log(country)
+</code></pre>
+<p>Define the objects you want returned and let the model populate the fields:</p>
+<pre><code class="language-python">from ollama import chat
+from pydantic import BaseModel
+
+class Pet(BaseModel):
+  name: str
+  animal: str
+  age: int
+  color: str | None
+  favorite_toy: str | None
+
+class PetList(BaseModel):
+  pets: list[Pet]
+
+response = chat(
+  model='gpt-oss',
+  messages=[{'role': 'user', 'content': 'I have two cats named Luna and Loki...'}],
+  format=PetList.model_json_schema(),
+)
+
+pets = PetList.model_validate_json(response.message.content)
+print(pets)
+</code></pre>
+<h4 id="ref-155-tips-for-reliable-structured-outputs">Tips for reliable structured outputs</h4>
+<p>Define schemas with Pydantic (Python) or Zod (JavaScript) so they can be reused for validation.</p>
+<p>Lower the temperature (e.g., set it to <code>0</code>) for more deterministic completions.</p>
+<p>Structured outputs work through the OpenAI-compatible API via <code>response_format</code></p>
+<h3 id="ref-156-thinking">Thinking</h3>
+<p><a href="https://github.com/ollama/ollama/blob/main/docs/capabilities/thinking.mdx">Source · ollama/ollama</a></p>
+<p>Thinking-capable models emit a <code>thinking</code> field that separates their reasoning trace from the final answer.</p>
+<p>Use this capability to audit model steps, animate the model <em>thinking</em> in a UI, or hide the trace entirely when you only need the final response.</p>
+<p>Thinking controls vary by model. Use <code>/api/show</code> to discover the values a model supports and the value Ollama uses by default:</p>
+<pre><code class="language-shell">curl http://localhost:11434/api/show -d '{
+  "model": "gpt-oss"
+}'
+</code></pre>
+<p>The response includes a top-level <code>thinking</code> object:</p>
+<pre><code class="language-json">{
+  "thinking": {
+    "values": ["low", "medium", "high"],
+    "default": "medium"
+  }
+}
+</code></pre>
+<p><code>values</code> can contain booleans (<code>true</code> or <code>false</code>) for on/off controls. It can also contain model-defined strings for named levels.</p>
+<p><code>default</code> is used when <code>think</code> is not set.</p>
+<p><code>values: [false]</code> means the model does not support thinking.</p>
+<p>If <code>thinking</code> is omitted, the model has no thinking metadata. The model might conduct thinking based on its existing behavior.</p>
+<h4 id="ref-157-enable-thinking-in-api-calls">Enable thinking in API calls</h4>
+<p><code>false</code>: request no thinking output. Models that cannot disable thinking use their lowest supported level instead.</p>
+<p><code>null</code>: use the model default.</p>
+<p>A string: select a supported level from <code>thinking.values</code>. Use the exact value from <code>/api/show</code>. Numbers are not supported.</p>
+<p>If the model resolves named levels from <code>/api/show</code> metadata, Ollama applies supported names exactly. Unsupported names use the model default.</p>
+<p>The reasoning output and answer use separate fields. Chat returns <code>message.thinking</code> and <code>message.content</code>. Generate returns <code>thinking</code> and <code>response</code>.</p>
+<pre><code class="language-shell">    curl http://localhost:11434/api/chat -d '{
+      "model": "qwen3",
+      "messages": [{
+        "role": "user",
+        "content": "How many letter r are in strawberry?"
+      }],
+      "think": true,
+      "stream": false
+    }'
+</code></pre>
+<h4 id="ref-158-stream-the-reasoning-trace">Stream the reasoning trace</h4>
+<p>Thinking streams interleave reasoning tokens before answer tokens. Detect the first <code>thinking</code> chunk to render a "thinking" section, then switch to the final reply once <code>message.content</code> arrives.</p>
+<h2 id="ref-159-tool-calling-vision-web-search">Tool calling · Vision · Web search</h2>
+<h3 id="ref-160-tool-calling">Tool calling</h3>
+<p><a href="https://github.com/ollama/ollama/blob/main/docs/capabilities/tool-calling.mdx">Source · ollama/ollama</a></p>
+<p>Ollama supports tool calling (also known as function calling) which allows a model to invoke tools and incorporate their results into its replies.</p>
+<h4 id="ref-161-calling-a-single-tool">Calling a single tool</h4>
+<p>Invoke a single tool and include its response in a follow-up request.</p>
+<p>Also known as "single-shot" tool calling.</p>
+<pre><code class="language-shell">    curl -s http://localhost:11434/api/chat -H "Content-Type: application/json" -d '{
+      "model": "qwen3",
+      "messages": [{"role": "user", "content": "What is the temperature in New York?"}],
+      "stream": false,
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_temperature",
+            "description": "Get the current temperature for a city",
+            "parameters": {
+              "type": "object",
+              "required": ["city"],
+              "properties": {
+                "city": {"type": "string", "description": "The name of the city"}
+              }
+            }
+          }
+        }
+      ]
+    }'
+</code></pre>
+<p>Generate a response with a single tool result</p>
+<pre><code class="language-shell">    curl -s http://localhost:11434/api/chat -H "Content-Type: application/json" -d '{
+      "model": "qwen3",
+      "messages": [
+        {"role": "user", "content": "What is the temperature in New York?"},
+        {
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "type": "function",
+              "function": {
+                "index": 0,
+                "name": "get_temperature",
+                "arguments": {"city": "New York"}
+              }
+            }
+          ]
+        },
+        {"role": "tool", "tool_name": "get_temperature", "content": "22°C"}
+      ],
+      "stream": false
+    }'
+</code></pre>
+<p>Install the Ollama Python SDK:</p>
+<pre><code class="language-bash">    # with pip
+    pip install ollama -U
+
+    # with uv
+    uv add ollama    
+</code></pre>
+<p>Install the Ollama JavaScript library:</p>
+<pre><code class="language-bash">    # with npm
+    npm i ollama
+
+    # with bun
+    bun i ollama
+</code></pre>
+<h4 id="ref-162-parallel-tool-calling">Parallel tool calling</h4>
+<p>Request multiple tool calls in parallel, then send all tool responses back to the model.</p>
+<p>Generate a response with multiple tool results</p>
+<h4 id="ref-163-multi-turn-tool-calling-agent-loop">Multi-turn tool calling (Agent loop)</h4>
+<p>An agent loop allows the model to decide when to invoke tools and incorporate their results into its replies.</p>
+<p>It also might help to tell the model that it is in a loop and can make multiple tool calls.</p>
+<h4 id="ref-164-tool-calling-with-streaming">Tool calling with streaming</h4>
+<p>When streaming, gather every chunk of <code>thinking</code>, <code>content</code>, and <code>tool_calls</code>, then return those fields together with any tool results in the follow-up request.</p>
+<p>This loop streams the assistant response, accumulates partial fields, passes them back together, and appends the tool results so the model can complete its answer.</p>
+<h4 id="ref-165-using-functions-as-tools-with-ollama-python-sdk">Using functions as tools with Ollama Python SDK</h4>
+<p>The Python SDK automatically parses functions as a tool schema so we can pass them directly. Schemas can still be passed if needed.</p>
+<pre><code class="language-python">from ollama import chat
+
+def get_temperature(city: str) -&gt; str:
+  """Get the current temperature for a city
+  
+  Args:
+    city: The name of the city
+
+  Returns:
+    The current temperature for the city
+  """
+  temperatures = {
+    'New York': '22°C',
+    'London': '15°C',
+  }
+  return temperatures.get(city, 'Unknown')
+
+available_functions = {
+  'get_temperature': get_temperature,
+}
+# directly pass the function as part of the tools list
+response = chat(model='qwen3', messages=messages, tools=available_functions.values(), think=True)
+</code></pre>
+<h3 id="ref-166-vision">Vision</h3>
+<p><a href="https://github.com/ollama/ollama/blob/main/docs/capabilities/vision.mdx">Source · ollama/ollama</a></p>
+<p>Vision models accept images alongside text so the model can describe, classify, and answer questions about what it sees.</p>
+<p>Provide an <code>images</code> array. SDKs accept file paths, URLs or raw bytes while the REST API expects base64-encoded image data.</p>
+<pre><code class="language-shell">    # 1. Download a sample image
+    curl -L -o test.jpg "https://upload.wikimedia.org/wikipedia/commons/3/3a/Cat03.jpg"
+
+    # 2. Encode the image
+    IMG=$(base64 &lt; test.jpg | tr -d '\n')
+
+    # 3. Send it to Ollama
+    curl -X POST http://localhost:11434/api/chat \
+    -H "Content-Type: application/json" \
+    -d '{
+        "model": "gemma4",
+        "messages": [{
+        "role": "user",
+        "content": "What is in this image?",
+        "images": ["'"$IMG"'"]
+        }],
+        "stream": false
+    }'
+</code></pre>
+<h3 id="ref-167-web-search">Web search</h3>
+<p><a href="https://github.com/ollama/ollama/blob/main/docs/capabilities/web-search.mdx">Source · ollama/ollama</a></p>
+<p>Ollama's web search API can be used to augment models with the latest information to reduce hallucinations and improve accuracy.</p>
+<p>Web search is provided as a REST API with deeper tool integrations in the Python and JavaScript libraries. This also enables models like OpenAI’s gpt-oss models to conduct long-running research tasks.</p>
+<h4 id="ref-168-authentication">Authentication</h4>
+<p>For access to Ollama's web search API, create an API key on your Ollama account.</p>
+<h4 id="ref-169-web-search-api">Web search API</h4>
+<p>Performs a web search for a single query and returns relevant results.</p>
+<h4 id="ref-170-request">Request</h4>
+<p><code>query</code> (string, required): the search query string</p>
+<p><code>max_results</code> (integer, optional): maximum results to return (default 3, max 10)</p>
+<h4 id="ref-171-response">Response</h4>
+<p><code>title</code> (string): the title of the web page</p>
+<p><code>url</code> (string): the URL of the web page</p>
+<p><code>content</code> (string): relevant content snippet from the web page</p>
+<h4 id="ref-172-examples">Examples</h4>
+<p>Ensure OLLAMA_API_KEY is set or it must be passed in the Authorization header.</p>
+<h4 id="ref-173-python-library">Python library</h4>
+<p>More Ollama Python example</p>
+<h4 id="ref-174-javascript-library">JavaScript Library</h4>
+<p>More Ollama JavaScript example</p>
+<h4 id="ref-175-web-fetch-api">Web fetch API</h4>
+<p>Fetches a single web page by URL and returns its content.</p>
+<h4 id="ref-176-request">Request</h4>
+<p><code>url</code> (string, required): the URL to fetch</p>
+<h4 id="ref-177-response">Response</h4>
+<p><code>content</code> (string): the main content of the web page</p>
+<p><code>links</code> (array): array of links found on the page</p>
+<h4 id="ref-178-building-a-search-agent">Building a search agent</h4>
+<p>Use Ollama’s web search API as a tool to build a mini search agent.</p>
+<p>This example uses Alibaba’s Qwen 3 model with 4B parameters.</p>
+<pre><code class="language-bash">ollama pull qwen3:4b
+</code></pre>
+<h4 id="ref-179-context-length-and-agents">Context length and agents</h4>
+<p>Web search results can return thousands of tokens. It is recommended to increase the context length of the model to at least 32000 tokens. Search agents work best with full context length. Ollama's cloud models run at the full context length.</p>
+<h4 id="ref-180-mcp-server">MCP Server</h4>
+<p>You can enable web search in any MCP client through the Python MCP server.</p>
+<h4 id="ref-181-cline">Cline</h4>
+<p>Ollama's web search can be integrated with Cline easily using the MCP server configuration.</p>
+<p><code>Manage MCP Servers</code> &gt; <code>Configure MCP Servers</code> &gt; Add the following configuration:</p>
+<pre><code class="language-json">{
+  "mcpServers": {
+    "web_search_and_fetch": {
+      "type": "stdio",
+      "command": "uv",
+      "args": ["run", "path/to/web-search-mcp.py"],
+      "env": { "OLLAMA_API_KEY": "your_api_key_here" }
+    }
+  }
+}
+</code></pre>
+<h4 id="ref-182-codex">Codex</h4>
+<p>Ollama works well with OpenAI's Codex tool.</p>
+<h4 id="ref-183-goose">Goose</h4>
+<p>Ollama can integrate with Goose via its MCP feature.</p>
+<h4 id="ref-184-other-integrations">Other integrations</h4>
+<p>Ollama can be integrated into most of the tools available either through direct integration of Ollama's API, Python / JavaScript libraries, OpenAI compatible API, and MCP server integration.</p>
+<h2 id="ref-185-sources-and-reuse">Sources and reuse</h2>
+<p>The extended reference contains selected passages from the projects below. The excerpts have been reorganized, shortened and reformatted for CheatNotes. Their original authors retain copyright. Each adapted portion follows the license listed for its source. The starter examples and practice exercise are separate from those excerpts.</p>
+<ul>
+<li>ollama/ollama contributors — MIT</li>
+</ul>
+<p><a href="SOURCES.txt">Source list</a> · <a href="reference-sources.zip">License notices and source materials</a></p>
+
+<!-- POST BODY END -->
+</div>
+<nav class="more-guides" aria-label="Related guides"><strong>More in AI Development</strong><div><a href="../claude/">Claude API ↗</a><a href="../openai/">OpenAI Responses API ↗</a><a href="../gradio/">Gradio ↗</a><a href="../../#cat-10">View all 25</a></div></nav><div class="neighbors" role="navigation" aria-label="Adjacent cheat sheets"><a rel="prev" href="../n8n/"><small>← Previous</small><strong>n8n</strong><span>AI Development</span></a><a rel="next" href="../onnx/"><small>Next →</small><strong>ONNX Runtime</strong><span>AI Development</span></a></div><a class="back" href="../../#library">← All cheat sheets</a></div>
+<aside id="outline"><b data-i="onThisPage">On this page</b><a href="#command-guide">Ollama commands</a><a href="#working-examples">Working examples</a><a href="#quick-reference">Quick reference</a><a href="#set-up-the-example">Set up the example</a><a href="#worked-example">Worked example</a><a href="#verify-the-result">Verify the result</a><a href="#run-the-final-check">Run the final check</a><a href="#practice-exercise">Practice exercise</a><a href="#troubleshooting">Troubleshooting</a><a href="#official-documentation">Official documentation</a><a href="#ref-1-practice-lab">Practice lab</a><a href="#ref-3-ollama-reference">Ollama reference</a><a href="#ref-4-docs-cli-context-length-docker">Docs · CLI · Context length · Docker</a><a href="#ref-26-faq-gpu-import">Faq · GPU · Import</a><a href="#ref-50-linux-modelfile-quickstart">Linux · Modelfile · Quickstart</a><a href="#ref-82-template-troubleshooting-api-introduction">Template · Troubleshooting · API · Introduction</a><a href="#ref-108-openai-compatibility-streaming-audio">Openai compatibility · Streaming · Audio</a><a href="#ref-129-decision-embeddings-speech">Decision · Embeddings · Speech</a><a href="#ref-148-streaming-structured-outputs-thinking">Streaming · Structured outputs · Thinking</a><a href="#ref-159-tool-calling-vision-web-search">Tool calling · Vision · Web search</a><a href="#ref-185-sources-and-reuse">Sources and reuse</a></aside></div>
+<div class="floats"><button class="settings" aria-label="Reading settings" title="Settings"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 7h5m4 0h11M2 17h11m4 0h5"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg></button><a href="#top" aria-label="Back to top">↑</a></div>
+<dialog id="prefs"><div class="cap"><strong data-i="settings">Settings</strong><button data-close aria-label="Close">✕</button></div><div id="options"></div></dialog>
+<dialog id="zoom"><button data-close aria-label="Close">✕</button><img alt="Expanded diagram"></dialog>
+</main>
+<footer><div class="wrap"><div class="columns"><div><a class="brand" href="../../"><img src="../../assets/mark.svg" width="36" height="36" alt="">CheatNotes</a><p>Open-source references for programming, databases, and security.</p><a href="mailto:awjunaid@proton.me">awjunaid@proton.me</a></div><div><h2>Explore</h2><a href="../../#library">Cheat sheets</a><a href="../../#bookmarks">Bookmarks</a><a href="../../about/">About us</a></div><div><h2>Community</h2><a href="../../contribution/">Contribute</a><a href="../../contact/">Contact</a><a href="https://github.com/cheatnotes/cheatnotes">GitHub ↗</a></div><div><h2>Policies</h2><a href="../../privacy-policy/">Privacy policy</a><a href="../../terms-and-conditions/">Terms and conditions</a><a href="https://github.com/cheatnotes/cheatnotes/blob/main/SECURITY.md">Security policy ↗</a></div></div><div class="bottom"><span>© <span id="year">2026</span> Cheat Notes For Dummies</span><div><button id="sharelink">Copy page link</button><a href="#top">Back to top ↑</a></div></div></div></footer><div role="status" id="toast"></div><script defer src="../../assets/common.js"></script>
+<script src="../../assets/vendor/purify.js"></script>
+<script src="../../assets/vendor/marked.js"></script>
+<script src="../../assets/markdown.js"></script>
+<script src="../../assets/reader.js"></script><script>if(location.protocol==='file:')for(const a of document.links){const h=a.getAttribute('href');if(h && /^\.\.?\/[^#]*\/(?:#.*)?$|^\.\.?\/?(?:#.*)?$/.test(h))a.href=h.replace(/\/(?=#|$)/,'/index.html')}</script><script src="../../assets/header.js"></script><script src="../../assets/commands.js"></script><a class="support-fallback" href="https://www.buymeacoffee.com/awjunaid" target="_blank" rel="noopener noreferrer">Buy me a coffee ↗</a>
+<script defer data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="awjunaid" data-description="Support me on Buy me a coffee!" data-message="Support my work and help me create more free cybersecurity, programming, and technical resources." data-color="#FF5F5F" data-position="Right" data-x_margin="18" data-y_margin="18"></script></body></html>
