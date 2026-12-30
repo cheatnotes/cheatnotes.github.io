@@ -1,0 +1,1079 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="tR05lOekMlvyW2aQhkb6RSHb5uMJy-KS9ENMnnBA7nk" />
+<meta name="msvalidate.01" content="C478675322B3A175B29EBD6032D910E5" />
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TB678975"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Argo CD Cheat Sheet | CheatNotes</title>
+<meta name="description" content="Argo CD cheat sheet. Describe a GitOps application, compare desired and live resources and review sync status.">
+<link rel="canonical" href="https://cheatnotes.github.io/cheatsheets/argo-cd/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="theme-color" content="#f2fcf6">
+<meta name="application-name" content="CheatNotes">
+<meta name="author" content="CheatNotes">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="CheatNotes">
+<meta property="og:url" content="https://cheatnotes.github.io/cheatsheets/argo-cd/">
+<meta property="og:title" content="Argo CD Cheat Sheet | CheatNotes">
+<meta property="og:description" content="Argo CD cheat sheet. Describe a GitOps application, compare desired and live resources and review sync status.">
+<meta property="og:image" content="https://cheatnotes.github.io/social-images/argo-cd.png">
+<meta property="og:image:secure_url" content="https://cheatnotes.github.io/social-images/argo-cd.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Argo CD Cheat Sheet by CheatNotes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Argo CD Cheat Sheet | CheatNotes">
+<meta name="twitter:description" content="Argo CD cheat sheet. Describe a GitOps application, compare desired and live resources and review sync status.">
+<meta name="twitter:image" content="https://cheatnotes.github.io/social-images/argo-cd-twitter.png">
+<meta name="twitter:image:alt" content="Argo CD Cheat Sheet by CheatNotes">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Argo CD Cheat Sheet", "description": "Argo CD cheat sheet. Describe a GitOps application, compare desired and live resources and review sync status.", "url": "https://cheatnotes.github.io/cheatsheets/argo-cd/", "mainEntityOfPage": "https://cheatnotes.github.io/cheatsheets/argo-cd/", "author": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/"}, "image": "https://cheatnotes.github.io/social-images/argo-cd.png", "inLanguage": "en", "keywords": ["Argo CD Cheat Sheet", "DevOps Tools", "Argo CD examples", "Argo CD reference"], "articleSection": "DevOps Tools", "publisher": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/", "logo": "https://cheatnotes.github.io/assets/apple-touch-icon.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CheatNotes", "item": "https://cheatnotes.github.io/"}, {"@type": "ListItem", "position": 2, "name": "DevOps Tools", "item": "https://cheatnotes.github.io/#cat-8"}, {"@type": "ListItem", "position": 3, "name": "Argo CD Cheat Sheet", "item": "https://cheatnotes.github.io/cheatsheets/argo-cd/"}]}]}</script>
+<link rel="stylesheet" href="../../assets/site.css"><meta name="keywords" content="Argo CD Cheat Sheet, DevOps Tools, Argo CD examples, Argo CD reference"><link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/markdown.css">
+<link rel="stylesheet" href="../../assets/header.css">
+<link rel="stylesheet" href="../../assets/commands.css"></head>
+<body id="top">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TB678975" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<header class="mast"><div class="wrap">
+<a class="brand" href="../../" aria-label="CheatNotes home"><img src="../../assets/mark.svg" width="36" height="36" alt=""><span>Cheat<b>Notes</b></span></a>
+<nav aria-label="Main" id="main-nav"><a id="browse" aria-current="true" href="../../#library"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m16 6 4 14" />
+  <path d="M12 6v14" />
+  <path d="M8 8v12" />
+  <path d="M4 4v16" />
+</svg>Cheat sheets</a><a id="saved" href="../../#bookmarks"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+</svg>Bookmarks<span id="count"></span></a><a  href="../../contribution/">Contribute</a><a id="about" href="../../about/">About</a><a class="reach" href="../../contact/">Contact</a></nav>
+<div class="head-tools"><a class="head-find" aria-label="Search cheat sheets" title="Search cheat sheets" href="../../#find-"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" />
+</svg></a>
+<a class="github" href="https://github.com/cheatnotes/cheatnotes.github.io" target="_blank" rel="noopener" aria-label="GitHub repository"><img src="../../assets/github.svg" width="19" height="19" alt=""><span>GitHub</span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg></a>
+<button class="menu-btn" aria-controls="main-nav" aria-expanded="false" aria-label="Open navigation"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <line x1="4" x2="20" y1="12" y2="12" />
+  <line x1="4" x2="20" y1="6" y2="6" />
+  <line x1="4" x2="20" y1="18" y2="18" />
+</svg></button></div>
+</div></header>
+<main id="reader" data-slug="argo-cd">
+<div id="progressline"></div>
+<div class="strip"><div class="crumbs"><a href="../../">Home</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><a href="../../#cat-8">DevOps Tools</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><strong>Argo CD</strong></div>
+<div class="controls"><button id="sides" data-i="docsBtn">Docs</button><button id="tocToggle" data-i="onThisPage">On this page</button><button id="theme">Light</button><button class="settings" data-i="settings">Settings</button></div></div>
+<div class="columns3">
+<aside id="libraryside" aria-label="Cheat sheet navigation"><div class="libhead"><div class="tabbar"><button id="libtab" aria-pressed="true">Library · 182</button><button id="topictab" aria-pressed="false">Topics</button></div><label class="libsearch"><i class="glyph search-icon"></i><input type="search" id="filtertopic" autocomplete="off" aria-label="Search cheat sheets" placeholder="Search sheets…"></label></div><div id="directory"><details data-category="Programming"><summary>Programming<span>27</span></summary><a href="../assembly-language/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../c/"><img src="../../assets/c.svg" width="17" height="17" alt="">C</a><a href="../csharp/"><img src="../../assets/csharp.svg" width="17" height="17" alt="">C#</a><a href="../cpp/"><img src="../../assets/cplusplus.svg" width="17" height="17" alt="">C++</a><a href="../dart/"><img src="../../assets/dart.svg" width="17" height="17" alt="">Dart</a><a href="../erlang/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Erlang</a><a href="../fortran/"><img src="../../assets/icons/sigma.svg" width="17" height="17" alt="">Fortran</a><a href="../go/"><img src="../../assets/go.svg" width="17" height="17" alt="">Go</a><a href="../java/"><img src="../../assets/java.svg" width="17" height="17" alt="">Java</a><a href="../javascript/"><img src="../../assets/javascript.svg" width="17" height="17" alt="">JavaScript</a><a href="../json/"><img src="../../assets/icons/braces.svg" width="17" height="17" alt="">JSON</a><a href="../julia/"><img src="../../assets/icons/orbit.svg" width="17" height="17" alt="">Julia</a><a href="../kotlin/"><img src="../../assets/kotlin.svg" width="17" height="17" alt="">Kotlin</a><a href="../mastering-python/"><img src="../../assets/icons/book-marked.svg" width="17" height="17" alt="">Mastering Python</a><a href="../matlab/"><img src="../../assets/icons/chart-spline.svg" width="17" height="17" alt="">MATLAB</a><a href="../perl/"><img src="../../assets/perl.svg" width="17" height="17" alt="">Perl</a><a href="../php/"><img src="../../assets/php.svg" width="17" height="17" alt="">PHP</a><a href="../powershell-reference/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">PowerShell Essentials</a><a href="../python/"><img src="../../assets/python.svg" width="17" height="17" alt="">Python</a><a href="../r/"><img src="../../assets/icons/chart-scatter.svg" width="17" height="17" alt="">R</a><a href="../ruby/"><img src="../../assets/ruby.svg" width="17" height="17" alt="">Ruby</a><a href="../rust/"><img src="../../assets/rust.svg" width="17" height="17" alt="">Rust</a><a href="../secure-scripting/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">Secure Scripting</a><a href="../swift/"><img src="../../assets/swift.svg" width="17" height="17" alt="">Swift</a><a href="../typescript/"><img src="../../assets/typescript.svg" width="17" height="17" alt="">TypeScript</a><a href="../webassembly/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">WebAssembly</a><a href="../windows-batch/"><img src="../../assets/icons/file-code.svg" width="17" height="17" alt="">Windows Batch</a></details><details data-category="Databases"><summary>Databases<span>13</span></summary><a href="../database-controls/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Hardening</a><a href="../elasticsearch/"><img src="../../assets/elasticsearch.svg" width="17" height="17" alt="">Elasticsearch</a><a href="../mariadb/"><img src="../../assets/mariadb.svg" width="17" height="17" alt="">MariaDB</a><a href="../mongodb/"><img src="../../assets/mongodb.svg" width="17" height="17" alt="">MongoDB</a><a href="../mysql/"><img src="../../assets/mysql.svg" width="17" height="17" alt="">MySQL</a><a href="../nosql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">NoSQL</a><a href="../oracledb/"><img src="../../assets/oracle.svg" width="17" height="17" alt="">Oracle Database</a><a href="../postgresql/"><img src="../../assets/postgresql.svg" width="17" height="17" alt="">PostgreSQL</a><a href="../redis/"><img src="../../assets/redis.svg" width="17" height="17" alt="">Redis</a><a href="../query-design/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">Secure Query Design</a><a href="../sql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">SQL</a><a href="../mssql/"><img src="../../assets/microsoftsqlserver.svg" width="17" height="17" alt="">SQL Server</a><a href="../sqlite/"><img src="../../assets/sqlite.svg" width="17" height="17" alt="">SQLite</a></details><details data-category="Security"><summary>Security<span>25</span></summary><a href="../access-models/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Access Control Models</a><a href="../cryptography/"><img src="../../assets/icons/lock-keyhole.svg" width="17" height="17" alt="">Applied Cryptography</a><a href="../assessment-scope/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Assessment Scope</a><a href="../defensive-tools/"><img src="../../assets/icons/shield-plus.svg" width="17" height="17" alt="">Defensive Security Tools</a><a href="../dependency-audits/"><img src="../../assets/icons/package-check.svg" width="17" height="17" alt="">Dependency Audits</a><a href="../forensic-response/"><img src="../../assets/icons/fingerprint.svg" width="17" height="17" alt="">Forensic Response</a><a href="../framework-controls/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">Framework Security</a><a href="../hardware-controls/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Hardware Protection</a><a href="../js-sql-injection/"><img src="../../assets/icons/file-lock-2.svg" width="17" height="17" alt="">JavaScript SQL Safety</a><a href="../layer-2-security/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Layer 2 Security</a><a href="../layered-controls/"><img src="../../assets/icons/shield.svg" width="17" height="17" alt="">Layered Defenses</a><a href="../osint-ethics/"><img src="../../assets/icons/scale.svg" width="17" height="17" alt="">OSINT Ethics</a><a href="../owasp-checklist/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">OWASP Review Checklist</a><a href="../owasp-concepts/"><img src="../../assets/icons/book-open.svg" width="17" height="17" alt="">OWASP Risk Concepts</a><a href="../owasp-top-10/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">OWASP Top 10</a><a href="../privilege-review/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Privilege Review</a><a href="../responsible-reporting/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Responsible Disclosure</a><a href="../tool-governance/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Security Tool Controls</a><a href="../session-security/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Session Security</a><a href="../startup-audit/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">Startup Auditing</a><a href="../stored-sqli/"><img src="../../assets/icons/database-backup.svg" width="17" height="17" alt="">Stored SQL Injection Prevention</a><a href="../union-sql-injection-attack/"><img src="../../assets/icons/combine.svg" width="17" height="17" alt="">UNION SQL Injection Prevention</a><a href="../web-ctf/"><img src="../../assets/icons/flag.svg" width="17" height="17" alt="">Web CTF Defense</a><a href="../web-assessment/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Web Security Reviews</a><a href="../browser-security/"><img src="../../assets/icons/panels-top-left.svg" width="17" height="17" alt="">XSS Prevention</a></details><details data-category="Computer Science"><summary>Computer Science<span>11</span></summary><a href="../algorithms/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Algorithms &amp; Data Structures</a><a href="../assembly/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../binary-foundations/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Binary Foundations</a><a href="../computer-circuits/"><img src="../../assets/icons/circuit-board.svg" width="17" height="17" alt="">Computer Circuits</a><a href="../hardware/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Hardware</a><a href="../computer-organization/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Organization</a><a href="../computer-vision/"><img src="../../assets/icons/scan-eye.svg" width="17" height="17" alt="">Computer Vision</a><a href="../deep-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Deep Learning</a><a href="../large-language-models/"><img src="../../assets/icons/messages-square.svg" width="17" height="17" alt="">Large Language Models</a><a href="../local-mac/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Local MAC Addresses</a><a href="../machine-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Machine Learning</a></details><details data-category="Infrastructure"><summary>Infrastructure<span>13</span></summary><a href="../cisco-ios/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">Cisco IOS</a><a href="../cloud-systems/"><img src="../../assets/icons/cloud.svg" width="17" height="17" alt="">Cloud Systems</a><a href="../networking/"><img src="../../assets/icons/globe.svg" width="17" height="17" alt="">Computer Networking</a><a href="../container-controls/"><img src="../../assets/icons/container.svg" width="17" height="17" alt="">Container Security</a><a href="../devops/"><img src="../../assets/icons/infinity.svg" width="17" height="17" alt="">DevOps Engineering</a><a href="../industrial-security/"><img src="../../assets/icons/factory.svg" width="17" height="17" alt="">Industrial Security</a><a href="../ip-headers/"><img src="../../assets/icons/layers.svg" width="17" height="17" alt="">IP Packet Headers</a><a href="../network-boundaries/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Network Boundaries</a><a href="../service-ports/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Network Service Ports</a><a href="../tcp-ip/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">TCP/IP</a><a href="../tcpdump/"><img src="../../assets/icons/cable.svg" width="17" height="17" alt="">tcpdump</a><a href="../windows-cmd/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Windows CMD</a><a href="../wireshark/"><img src="../../assets/icons/activity.svg" width="17" height="17" alt="">Wireshark Filters</a></details><details data-category="Further Reading"><summary>Further Reading<span>8</span></summary><a href="../arp-defense/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">ARP Defense</a><a href="../database-systems/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Systems</a><a href="../kali-administration/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Kali Linux Administration</a><a href="../quantum-foundations/"><img src="../../assets/icons/atom.svg" width="17" height="17" alt="">Quantum Mechanics</a><a href="../search-operators/"><img src="../../assets/icons/search.svg" width="17" height="17" alt="">Search Operators</a><a href="../security-reporting/"><img src="../../assets/icons/file-check-2.svg" width="17" height="17" alt="">Security Assessment Reporting</a><a href="../social-engineering-defense/"><img src="../../assets/icons/users-round.svg" width="17" height="17" alt="">Social Engineering Defense</a><a href="../human-brain/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">The Human Brain</a></details><details data-category="Frameworks"><summary>Frameworks<span>20</span></summary><a href="../angular/"><img src="../../assets/icons/fw-angular.svg" width="17" height="17" alt="">Angular</a><a href="../aspnet-core/"><img src="../../assets/icons/fw-aspnet-core.svg" width="17" height="17" alt="">ASP.NET Core</a><a href="../astro/"><img src="../../assets/icons/fw-astro.svg" width="17" height="17" alt="">Astro</a><a href="../django/"><img src="../../assets/icons/fw-django.svg" width="17" height="17" alt="">Django</a><a href="../express/"><img src="../../assets/icons/fw-express.svg" width="17" height="17" alt="">Express.js</a><a href="../fastapi/"><img src="../../assets/icons/fw-fastapi.svg" width="17" height="17" alt="">FastAPI</a><a href="../fastify/"><img src="../../assets/icons/fw-fastify.svg" width="17" height="17" alt="">Fastify</a><a href="../flask/"><img src="../../assets/icons/fw-flask.svg" width="17" height="17" alt="">Flask</a><a href="../flutter/"><img src="../../assets/icons/fw-flutter.svg" width="17" height="17" alt="">Flutter</a><a href="../laravel/"><img src="../../assets/icons/fw-laravel.svg" width="17" height="17" alt="">Laravel</a><a href="../nestjs/"><img src="../../assets/icons/fw-nestjs.svg" width="17" height="17" alt="">NestJS</a><a href="../nextjs/"><img src="../../assets/icons/fw-nextjs.svg" width="17" height="17" alt="">Next.js</a><a href="../nuxt/"><img src="../../assets/icons/fw-nuxt.svg" width="17" height="17" alt="">Nuxt</a><a href="../react/"><img src="../../assets/icons/fw-react.svg" width="17" height="17" alt="">React</a><a href="../rails/"><img src="../../assets/icons/fw-rails.svg" width="17" height="17" alt="">Ruby on Rails</a><a href="../solidjs/"><img src="../../assets/icons/fw-solidjs.svg" width="17" height="17" alt="">SolidJS</a><a href="../spring-boot/"><img src="../../assets/icons/fw-spring-boot.svg" width="17" height="17" alt="">Spring Boot</a><a href="../svelte/"><img src="../../assets/icons/fw-svelte.svg" width="17" height="17" alt="">Svelte</a><a href="../sveltekit/"><img src="../../assets/icons/fw-sveltekit.svg" width="17" height="17" alt="">SvelteKit</a><a href="../vue/"><img src="../../assets/icons/fw-vue.svg" width="17" height="17" alt="">Vue.js</a></details><details data-category="DevOps Tools" open><summary>DevOps Tools<span>20</span></summary><a href="../ansible/"><img src="../../assets/icons/ops-ansible.svg" width="17" height="17" alt="">Ansible</a><a href="../argo-cd/" aria-current="page" class="current"><img src="../../assets/icons/ops-argo-cd.svg" width="17" height="17" alt="">Argo CD</a><a href="../caddy/"><img src="../../assets/icons/ops-caddy.svg" width="17" height="17" alt="">Caddy</a><a href="../circleci/"><img src="../../assets/icons/ops-circleci.svg" width="17" height="17" alt="">CircleCI</a><a href="../docker/"><img src="../../assets/icons/ops-docker.svg" width="17" height="17" alt="">Docker</a><a href="../git/"><img src="../../assets/icons/ops-git.svg" width="17" height="17" alt="">Git</a><a href="../github-actions/"><img src="../../assets/icons/ops-github-actions.svg" width="17" height="17" alt="">GitHub Actions</a><a href="../gitlab-ci/"><img src="../../assets/icons/ops-gitlab-ci.svg" width="17" height="17" alt="">GitLab CI/CD</a><a href="../grafana/"><img src="../../assets/icons/ops-grafana.svg" width="17" height="17" alt="">Grafana</a><a href="../helm/"><img src="../../assets/icons/ops-helm.svg" width="17" height="17" alt="">Helm</a><a href="../jenkins/"><img src="../../assets/icons/ops-jenkins.svg" width="17" height="17" alt="">Jenkins</a><a href="../kubernetes/"><img src="../../assets/icons/ops-kubernetes.svg" width="17" height="17" alt="">Kubernetes</a><a href="../nginx/"><img src="../../assets/icons/ops-nginx.svg" width="17" height="17" alt="">NGINX</a><a href="../opentelemetry/"><img src="../../assets/icons/ops-opentelemetry.svg" width="17" height="17" alt="">OpenTelemetry</a><a href="../opentofu/"><img src="../../assets/icons/ops-opentofu.svg" width="17" height="17" alt="">OpenTofu</a><a href="../podman/"><img src="../../assets/icons/ops-podman.svg" width="17" height="17" alt="">Podman</a><a href="../prometheus/"><img src="../../assets/icons/ops-prometheus.svg" width="17" height="17" alt="">Prometheus</a><a href="../pulumi/"><img src="../../assets/icons/ops-pulumi.svg" width="17" height="17" alt="">Pulumi</a><a href="../terraform/"><img src="../../assets/icons/ops-terraform.svg" width="17" height="17" alt="">Terraform</a><a href="../traefik/"><img src="../../assets/icons/ops-traefik.svg" width="17" height="17" alt="">Traefik</a></details><details data-category="Cloud"><summary>Cloud<span>20</span></summary><a href="../linode/"><img src="../../assets/icons/cl-linode.svg" width="17" height="17" alt="">Akamai Linode</a><a href="../alibaba-cloud/"><img src="../../assets/icons/cl-alibaba-cloud.svg" width="17" height="17" alt="">Alibaba Cloud</a><a href="../aws/"><img src="../../assets/icons/cl-aws.svg" width="17" height="17" alt="">AWS</a><a href="../backblaze/"><img src="../../assets/icons/cl-backblaze.svg" width="17" height="17" alt="">Backblaze B2</a><a href="../cloudflare/"><img src="../../assets/icons/cl-cloudflare.svg" width="17" height="17" alt="">Cloudflare Workers</a><a href="../digitalocean/"><img src="../../assets/icons/cl-digitalocean.svg" width="17" height="17" alt="">DigitalOcean</a><a href="../firebase/"><img src="../../assets/icons/cl-firebase.svg" width="17" height="17" alt="">Firebase Hosting</a><a href="../google-cloud/"><img src="../../assets/icons/cl-google-cloud.svg" width="17" height="17" alt="">Google Cloud</a><a href="../hetzner/"><img src="../../assets/icons/cl-hetzner.svg" width="17" height="17" alt="">Hetzner Cloud</a><a href="../ibm-cloud/"><img src="../../assets/icons/cl-ibm-cloud.svg" width="17" height="17" alt="">IBM Cloud</a><a href="../azure/"><img src="../../assets/icons/cl-azure.svg" width="17" height="17" alt="">Microsoft Azure</a><a href="../netlify/"><img src="../../assets/icons/cl-netlify.svg" width="17" height="17" alt="">Netlify</a><a href="../openstack/"><img src="../../assets/icons/cl-openstack.svg" width="17" height="17" alt="">OpenStack</a><a href="../oracle-cloud/"><img src="../../assets/icons/cl-oracle-cloud.svg" width="17" height="17" alt="">Oracle Cloud Infrastructure</a><a href="../railway/"><img src="../../assets/icons/cl-railway.svg" width="17" height="17" alt="">Railway</a><a href="../render/"><img src="../../assets/icons/cl-render.svg" width="17" height="17" alt="">Render</a><a href="../snowflake/"><img src="../../assets/icons/cl-snowflake.svg" width="17" height="17" alt="">Snowflake</a><a href="../supabase/"><img src="../../assets/icons/cl-supabase.svg" width="17" height="17" alt="">Supabase</a><a href="../vercel/"><img src="../../assets/icons/cl-vercel.svg" width="17" height="17" alt="">Vercel</a><a href="../vultr/"><img src="../../assets/icons/cl-vultr.svg" width="17" height="17" alt="">Vultr</a></details><details data-category="AI Development"><summary>AI Development<span>25</span></summary><a href="../ai-agents/"><img src="../../assets/icons/cl-ai-agents.svg" width="17" height="17" alt="">AI Agents</a><a href="../ai-coding/"><img src="../../assets/icons/cl-ai-coding.svg" width="17" height="17" alt="">AI-Assisted Coding</a><a href="../claude/"><img src="../../assets/icons/ai-claude.svg" width="17" height="17" alt="">Claude API</a><a href="../claude-code/"><img src="../../assets/icons/ai-claude-code.svg" width="17" height="17" alt="">Claude Code</a><a href="../cursor/"><img src="../../assets/icons/ai-cursor.svg" width="17" height="17" alt="">Cursor</a><a href="../gemini/"><img src="../../assets/icons/ai-gemini.svg" width="17" height="17" alt="">Google Gemini API</a><a href="../gradio/"><img src="../../assets/icons/ai-gradio.svg" width="17" height="17" alt="">Gradio</a><a href="../hugging-face/"><img src="../../assets/icons/ai-hugging-face.svg" width="17" height="17" alt="">Hugging Face Transformers</a><a href="../keras/"><img src="../../assets/icons/ai-keras.svg" width="17" height="17" alt="">Keras</a><a href="../langchain/"><img src="../../assets/icons/ai-langchain.svg" width="17" height="17" alt="">LangChain</a><a href="../langgraph/"><img src="../../assets/icons/ai-langgraph.svg" width="17" height="17" alt="">LangGraph</a><a href="../mlflow/"><img src="../../assets/icons/ai-mlflow.svg" width="17" height="17" alt="">MLflow</a><a href="../mcp/"><img src="../../assets/icons/cl-mcp.svg" width="17" height="17" alt="">Model Context Protocol</a><a href="../n8n/"><img src="../../assets/icons/ai-n8n.svg" width="17" height="17" alt="">n8n</a><a href="../ollama/"><img src="../../assets/icons/ai-ollama.svg" width="17" height="17" alt="">Ollama</a><a href="../onnx/"><img src="../../assets/icons/ai-onnx.svg" width="17" height="17" alt="">ONNX Runtime</a><a href="../openai/"><img src="../../assets/icons/ai-openai.svg" width="17" height="17" alt="">OpenAI Responses API</a><a href="../opencv/"><img src="../../assets/icons/ai-opencv.svg" width="17" height="17" alt="">OpenCV</a><a href="../pytorch/"><img src="../../assets/icons/ai-pytorch.svg" width="17" height="17" alt="">PyTorch</a><a href="../qdrant/"><img src="../../assets/icons/ai-qdrant.svg" width="17" height="17" alt="">Qdrant</a><a href="../rag/"><img src="../../assets/icons/cl-rag.svg" width="17" height="17" alt="">Retrieval-Augmented Generation</a><a href="../scikit-learn/"><img src="../../assets/icons/ai-scikit-learn.svg" width="17" height="17" alt="">scikit-learn</a><a href="../streamlit/"><img src="../../assets/icons/ai-streamlit.svg" width="17" height="17" alt="">Streamlit</a><a href="../tensorflow/"><img src="../../assets/icons/ai-tensorflow.svg" width="17" height="17" alt="">TensorFlow</a><a href="../token-efficiency/"><img src="../../assets/icons/cl-token-efficiency.svg" width="17" height="17" alt="">Token Efficiency</a></details></div><div id="topiclinks" hidden><a href="#command-guide">Argo CD commands</a><a href="#applicationyaml">application.yaml</a><a href="#ref-1-practice-lab">Practice lab</a><a href="#ref-3-argo-cd-reference">Argo CD reference</a><a href="#ref-4-getting-started">Getting started</a><a href="#ref-13-helm">Helm</a><a href="#ref-23-diffing">Diffing</a><a href="#ref-30-projects">Projects</a><a href="#ref-38-auto-sync">Auto sync</a><a href="#ref-46-kustomize">Kustomize</a><a href="#ref-55-parameters">Parameters</a><a href="#ref-59-sync-waves">Sync waves</a><a href="#ref-64-metrics">Metrics</a><a href="#ref-78-sync-options">Sync options</a><a href="#ref-88-best-practices">Best practices</a><a href="#ref-92-declarative-setup">Declarative setup</a><a href="#ref-100-high-availability">High availability</a><a href="#ref-103-sources-and-reuse">Sources and reuse</a></div><small role="status" id="none" hidden data-i="noMatches">No matches.</small></aside>
+<div id="paper"><div class="banner">
+<a class="eyebrow" href="../../#cat-8"><img src="../../assets/icons/ops-argo-cd.svg" alt="">DevOps Tools</a><h1>Argo CD Cheat Sheet<span>.</span></h1>
+<p>Describe a GitOps application, compare desired and live resources and review sync status.</p>
+<div class="controls"><span class="filetag">HTML</span><a href="README.md"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M10 12.5 8 15l2 2.5" />
+  <path d="m14 12.5 2 2.5-2 2.5" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z" />
+</svg><span data-i="viewSource">View source</span></a><a href="argo-cd-cheat-sheet.pdf" download><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <polyline points="7 10 12 15 17 10" />
+  <line x1="12" x2="12" y1="15" y2="3" />
+</svg>PDF</a><a download="argo-cd-starter.zip" href="starter.zip">Starter ZIP</a><a href="reference-sources.zip" download>Sources</a><button id="share" data-i="copyLink">Copy link</button><button id="mark">Bookmark</button></div></div>
+
+<div id="docbody" class="markdown-body">
+<!-- POST BODY START -->
+<p>Describe a GitOps application, compare desired and live resources and review sync status.</p>
+<section id="cli-reference"><h2 id="command-guide">Argo CD commands</h2><p>Use the argocd client with a trusted server certificate. Replace cd.example.com, shop, staging and lab with your server, application, project and kubeconfig context. Automated synchronization can reverse manual changes.</p><p>Choose individual Bash examples by task. These are independent recipes, not a script to run in order. Replace sample names and IDs before use. Check covers inspection and diagnostics. Change includes local writes, service actions and deployments. Remove marks cleanup that can delete data. Verify the target and backups first.</p><p><a href="https://argo-cd.readthedocs.io/en/stable/user-guide/commands/argocd/">Official reference</a> · 31 commands</p><div class="cli-jump"><a href="#cli-group-0">Access and inventory</a><a href="#cli-group-1">Compare desired and live state</a><a href="#cli-group-2">Reconciliation</a></div><div class="cli-group"><h3 id="cli-group-0">Access and inventory</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check the local binary.</p><pre><code class="language-bash">argocd version --client</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Sign in through the configured identity provider.</p><pre><code class="language-bash">argocd login cd.example.com --sso</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> List saved server contexts.</p><pre><code class="language-bash">argocd context</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Confirm the current identity.</p><pre><code class="language-bash">argocd account get-user-info</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check application permission in the project.</p><pre><code class="language-bash">argocd account can-i sync applications staging/shop</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect registered destinations.</p><pre><code class="language-bash">argocd cluster list</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check repository connection state.</p><pre><code class="language-bash">argocd repo list</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Review application projects.</p><pre><code class="language-bash">argocd proj list</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check allowed sources, destinations and resource kinds.</p><pre><code class="language-bash">argocd proj get staging</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Find applications scoped to staging.</p><pre><code class="language-bash">argocd app list -p staging</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Compare health and sync state.</p><pre><code class="language-bash">argocd app list -o wide</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-1">Compare desired and live state</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Request a fresh comparison.</p><pre><code class="language-bash">argocd app get shop --refresh</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect sources and target revision privately.</p><pre><code class="language-bash">argocd app get shop -o yaml</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Review drift. Differences normally return exit code one.</p><pre><code class="language-bash">argocd app diff shop</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Review generated desired resources in a secure terminal.</p><pre><code class="language-bash">argocd app manifests shop</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Identify managed resources.</p><pre><code class="language-bash">argocd app resources shop</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Map deployment IDs to Git revisions.</p><pre><code class="language-bash">argocd app history shop</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check recent application logs.</p><pre><code class="language-bash">argocd app logs shop --tail 80</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Find resource actions exposed by the server.</p><pre><code class="language-bash">argocd app actions list shop</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Preview reconciliation before writing.</p><pre><code class="language-bash">argocd app sync shop --dry-run</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-2">Reconciliation</h3><div class="cli-item" data-effect="Change"><p><strong>Change</strong> Register a reviewed Application. Auto-sync may deploy immediately.</p><pre><code class="language-bash">argocd app create -f shop.yaml</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Point a single-source application at a reviewed tag.</p><pre><code class="language-bash">argocd app set shop --revision v1.2.0</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Apply desired resources without requesting pruning.</p><pre><code class="language-bash">argocd app sync shop</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Limit sync to the named Deployment. Check dependent resources separately.</p><pre><code class="language-bash">argocd app sync shop --resource apps:Deployment:web</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Require both synchronization and health for a CI gate.</p><pre><code class="language-bash">argocd app wait shop --sync --health --timeout 300</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Stop an active operation. Applied changes remain.</p><pre><code class="language-bash">argocd app terminate-op shop</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Disable automatic sync before a controlled rollback when the application is manually managed.</p><pre><code class="language-bash">argocd app set shop --sync-policy none</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Restore a reviewed history ID. Update Git to keep the recovery durable.</p><pre><code class="language-bash">argocd app rollback shop 3</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Enable automatic reconciliation after reviewing the source.</p><pre><code class="language-bash">argocd app set shop --sync-policy automated</code></pre></div>
+<div class="cli-item" data-effect="Remove"><p><strong>Remove</strong> Remove the Application record and leave its workloads unmanaged.</p><pre><code class="language-bash">argocd app delete shop --cascade=false</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> End the local server session.</p><pre><code class="language-bash">argocd logout cd.example.com</code></pre></div>
+</div></section>
+<h2 id="quick-reference">Quick reference</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>source</code></td>
+<td>Git revision and path</td>
+</tr>
+<tr>
+<td><code>destination</code></td>
+<td>Target cluster and namespace</td>
+</tr>
+<tr>
+<td><code>sync</code></td>
+<td>Apply desired changes</td>
+</tr>
+<tr>
+<td><code>health</code></td>
+<td>Observed workload condition</td>
+</tr>
+</tbody></table>
+<h2 id="before-you-start">Before you start</h2>
+<p>A test Argo CD instance with a read-only repository connection and CLI login. Replace the example URL with a repository containing plain manifests in deploy/test. Pre-create the notes-lab namespace.</p>
+<p>Extract the Starter ZIP or save the files below with the indicated paths. Shell examples use a POSIX terminal.</p>
+<h2 id="starter-files">Starter files</h2>
+<h3 id="applicationyaml"><code>application.yaml</code></h3>
+<pre><code class="language-yaml">apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: notes-preview
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://example.org/team/notes.git
+    targetRevision: main
+    path: deploy/test
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: notes-lab
+</code></pre>
+<h2 id="compare-the-two-states">Compare the two states</h2>
+<pre><code class="language-bash">kubectl config current-context
+kubectl apply --dry-run=server -f application.yaml
+kubectl apply -f application.yaml
+argocd app get notes-preview --refresh
+argocd app diff notes-preview
+</code></pre>
+<p>Registration enables comparison. This example leaves automated sync off. Review every destination and proposed change before continuing. A difference can return exit code 1.</p>
+<h2 id="sync-a-reviewed-revision">Sync a reviewed revision</h2>
+<pre><code class="language-bash">argocd app sync notes-preview --revision "$REVIEWED_SHA"
+argocd app wait notes-preview --health --timeout 120
+argocd app get notes-preview
+</code></pre>
+<p>Set <code>REVIEWED_SHA</code> to the full commit you reviewed first. A new main commit may make the application OutOfSync even when the running pods are healthy.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<p><strong>Unknown revision</strong> — Check repository access and whether the requested commit exists in the configured source.</p>
+<p><strong>Unexpected pruning</strong> — This example omits pruning. Review obsolete resources separately before enabling deletion.</p>
+<h2 id="further-reading">Further reading</h2>
+<p><a href="https://argo-cd.readthedocs.io/en/stable/user-guide/application-specification/">Argo CD documentation</a></p>
+
+<h2 id="ref-1-practice-lab">Practice lab</h2>
+<h3 id="ref-2-a-healthy-service-stays-out-of-sync">A healthy service stays out of sync</h3>
+<p>Compare the target revision to the reviewed commit. Inspect the exact differing field and determine which controller writes it. Limit any diff exception to that field and resource. Make a second intentional change and confirm that it still appears.</p>
+<h2 id="ref-3-argo-cd-reference">Argo CD reference</h2>
+<p>The following sections adapt project documentation. Examples are independent excerpts and may require the surrounding setup in their linked sources.</p>
+<h2 id="ref-4-getting-started">Getting started</h2>
+<p><a href="https://github.com/argoproj/argo-cd/blob/master/docs/getting_started.md">Source · argoproj/argo-cd</a></p>
+<p>This guide assumes you have a grounding in the tools that Argo CD is based on. Please read understanding the basics to learn about these tools.</p>
+<h3 id="ref-5-requirements">Requirements</h3>
+<p>Installed kubectl command-line tool.</p>
+<p>Have a kubeconfig file (default location is <code>/.kube/config</code>).</p>
+<p>CoreDNS. Can be enabled for microk8s by <code>microk8s enable dns &amp;&amp; microk8s stop &amp;&amp; microk8s start</code></p>
+<h3 id="ref-6-1-install-argo-cd">1. Install Argo CD</h3>
+<p>This will create a new <code>argocd</code> namespace where all Argo CD services and application resources will reside. It will also install Argo CD by applying the official manifests from the stable branch. Using a pinned version (like <code>v3.2.0</code>) is recommended for production.</p>
+<p>Why <code>--server-side --force-conflicts</code>? &gt; &gt; The <code>--server-side</code> flag is required because some Argo CD CRDs (like ApplicationSet) exceed the 262KB annotation size limit imposed by client-side <code>kubectl apply</code>. Server-side apply avoids this limitation by not storing the <code>last-applied-configuration</code> annotation. &gt; &gt; The <code>--force-conflicts</code> flag allows the apply operation to take ownership of fields that may have been previously managed by other tools (such as Helm or a previous <code>kubectl apply</code>). This is safe for fresh installs and necessary for upgrades. Note that any custom modifications you've made to fields that are defined in the Argo CD manifests (like <code>affinity</code>, <code>env</code>, or <code>probes</code>) will be overwritten. However, fields not specified in the manifests (like <code>resources</code> limits/requests or <code>tolerations</code>) will be preserved.</p>
+<p>The installation manifests include <code>ClusterRoleBinding</code> resources that reference <code>argocd</code> namespace. If you are installing Argo CD into a different &gt; namespace then make sure to update the namespace reference.</p>
+<p>If you are not interested in UI, SSO, and multi-cluster features, then you can install only the core Argo CD components.</p>
+<p>Follow the instructions to configure a certificate (and ensure that the client OS trusts it).</p>
+<p>Configure the client OS to trust the self signed certificate.</p>
+<p>Use the --insecure flag on all Argo CD CLI operations in this guide.</p>
+<p>Default namespace for <code>kubectl</code> config must be set to <code>argocd</code>. &gt; This is only needed for the following commands since the previous commands have -n argocd already: &gt; &gt; <code>shell &amp;gt; kubectl config set-context --current --namespace=argocd &amp;gt; </code></p>
+<p>Use <code>argocd login --core</code> to configure CLI access and skip steps 3-5.</p>
+<p>This default installation for Redis is using password authentication. The Redis password is stored in Kubernetes secret <code>argocd-redis</code> with key <code>auth</code> in the namespace where Argo CD is installed. &gt; &gt; If you are running Argo CD on Docker Desktop or another local Kubernetes environment, refer to the Running Argo CD Locally guide for the full setup instructions and configuration steps tailored for local clusters.</p>
+<h3 id="ref-7-2-download-argo-cd-cli">2. Download Argo CD CLI</h3>
+<p>Download the latest Argo CD version from More detailed installation instructions can be found via the CLI installation documentation.</p>
+<p>Also available in Mac, Linux and WSL Homebrew:</p>
+<pre><code class="language-bash">brew install argocd
+</code></pre>
+<h3 id="ref-8-service-type-load-balancer">Service Type Load Balancer</h3>
+<p>Change the argocd-server service type to <code>LoadBalancer</code>:</p>
+<pre><code class="language-bash">kubectl patch svc argocd-server -n argocd -p '{"spec": {"type": "LoadBalancer"}}'
+</code></pre>
+<p>After a short wait, your cloud provider will assign an external IP address to the service. You can retrieve this IP with:</p>
+<pre><code class="language-bash">kubectl get svc argocd-server -n argocd -o=jsonpath='{.status.loadBalancer.ingress[0].ip}'
+</code></pre>
+<h3 id="ref-9-ingress">Ingress</h3>
+<p>Follow the ingress documentation on how to configure Argo CD with ingress.</p>
+<h3 id="ref-10-port-forwarding">Port Forwarding</h3>
+<p><code>kubectl port-forward</code> can also be used to connect to the API server without exposing the service.</p>
+<pre><code class="language-bash">kubectl port-forward svc/argocd-server -n argocd 8080:443
+</code></pre>
+<p>The API server can then be accessed using</p>
+<h3 id="ref-11-4-log-in-using-the-cli">4. Log in Using The CLI</h3>
+<p>You should delete the <code>argocd-initial-admin-secret</code> from the Argo CD &gt; namespace once you changed the password. The secret serves no other &gt; purpose than to store the initially generated password in clear and can &gt; safely be deleted at any time. It will be re-created on demand by Argo CD &gt; if a new admin password must be re-generated.</p>
+<p>Using the username <code>admin</code> and the password from above, log in to Argo CD's IP or hostname:</p>
+<pre><code class="language-bash">argocd login &lt;ARGOCD_SERVER&gt;
+</code></pre>
+<p><code>is the host name or IP address of the API server, with an optional port, and without a scheme such as</code> For example, with the port forward from step 3:</p>
+<pre><code class="language-bash">argocd login localhost:8080
+</code></pre>
+<p>The <code>argocd</code> CLI talks to the Argo CD API server over gRPC, which uses HTTP/2. If you access Argo CD through an ingress or reverse proxy that does not support HTTP/2, commands such as <code>argocd login</code> may time out. In that case, either enable HTTP/2 (gRPC) on the ingress, or run the CLI in gRPC-Web mode over HTTP/1.1 with the <code>--grpc-web</code> flag. (The CLI already retries with gRPC-Web when a plain gRPC call fails and prints a warning pointing at <code>--grpc-web</code>.) See the Ingress Configuration page for details.</p>
+<h3 id="ref-12-5-register-a-cluster-to-deploy-apps-to-optional">5. Register a Cluster to Deploy Apps To (Optional)</h3>
+<p>This step registers a cluster's credentials to Argo CD, and is only necessary when deploying to an external cluster. When deploying internally (to the same cluster that Argo CD is running in), should be used as the application's K8s API server address.</p>
+<p>First list all clusters contexts in your current kubeconfig:</p>
+<pre><code class="language-bash">kubectl config get-contexts -o name
+</code></pre>
+<p>Choose a context name from the list and supply it to <code>argocd cluster add CONTEXTNAME</code>. For example, for docker-desktop context, run:</p>
+<pre><code class="language-bash">argocd cluster add docker-desktop
+</code></pre>
+<p>The above command installs a ServiceAccount (<code>argocd-manager</code>), into the kube-system namespace of that kubectl context, and binds the service account to an admin-level ClusterRole. Argo CD uses this service account token to perform its management tasks (i.e. deploy/monitoring).</p>
+<h2 id="ref-13-helm">Helm</h2>
+<p><a href="https://github.com/argoproj/argo-cd/blob/master/docs/user-guide/helm.md">Source · argoproj/argo-cd</a></p>
+<h3 id="ref-14-declarative">Declarative</h3>
+<p>Another example using a public OCI helm chart:</p>
+<pre><code class="language-yaml">apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: nginx
+spec:
+  project: default
+  source:
+    chart: nginx
+    repoURL: registry-1.docker.io/bitnamicharts  # note: the oci:// syntax is not included.
+    targetRevision: 15.9.0
+  destination:
+    name: "in-cluster"
+    namespace: nginx
+</code></pre>
+<p>When using Helm there are multiple ways to provide values &gt; &gt; Order of precedence is <code>parameters &amp;gt; valuesObject &amp;gt; values &amp;gt; valueFiles &amp;gt; helm repository values.yaml</code>. Value precedence has a more detailed example.</p>
+<p>The Declarative Setup section on Helm has more info about how to configure private Helm repositories and private OCI registries.</p>
+<h3 id="ref-15-worked-examples">Worked examples</h3>
+<p>The examples below use the ingress-nginx Helm chart. They show one Application in three forms: chart defaults, inlined <code>valuesObject</code> (declarative YAML instead of <code>argocd app set -p</code>), and a values file stored in a separate Git repository.</p>
+<h3 id="ref-16-values-file-from-another-git-repository">Values file from another Git repository</h3>
+<p>As of Argo CD v2.6, values files do not have to live in the same repository as the chart. You can keep the upstream chart and store only your overrides in Git, without copying the chart into your repository. See multiple sources.</p>
+<p>For example, organize shared and production settings in your values repository:</p>
+<pre><code class="language-text">helm/
+  ingress-nginx/
+    values-common.yaml
+    values-production.yaml
+</code></pre>
+<p>In <code>helm/ingress-nginx/values-common.yaml</code>, set the defaults shared by your environments:</p>
+<pre><code class="language-yaml">controller:
+  replicaCount: 1
+  metrics:
+    enabled: true
+  service:
+    type: ClusterIP
+</code></pre>
+<p>In <code>helm/ingress-nginx/values-production.yaml</code>, override the production settings:</p>
+<pre><code class="language-yaml">controller:
+  replicaCount: 3
+  service:
+    type: LoadBalancer
+</code></pre>
+<p>Reference both files in the Application, with the environment override listed last. Replace  with your repository URL and main with the branch, tag, or commit containing the files.</p>
+<p>The rendered controller has three replicas, a <code>LoadBalancer</code> Service, and metrics enabled. Helm merges the chart defaults with the shared values, then the production values. The last values file wins for conflicting keys; settings omitted from the production file, such as <code>controller.metrics.enabled</code>, retain their shared values. See value precedence for how inline values and parameters can override these files.</p>
+<p><code>ref: values</code> defines the <code>$values</code> prefix. Paths following it are relative to the root of the values repository, not to the chart directory. Leave <code>path</code> unset on this source when the repository only supplies values; setting <code>path</code> also asks Argo CD to generate Kubernetes resources from that directory.</p>
+<p>If the values repository is private, configure its repository credentials in Argo CD. Access to the public chart repository does not grant access to the private values repository. The Application's project must permit both source repositories.</p>
+<p>For another environment, create a separate Application with its own name and destination, and replace the production file with that environment's values file. Keep the chart version the same when you want to promote the same chart across environments. To manage many such Applications from a template, see ApplicationSet.</p>
+<h3 id="ref-17-values-files">Values Files</h3>
+<p>Helm has the ability to use a different, or even multiple "values.yaml" files to derive its parameters from. Alternate or multiple values file(s), can be specified using the <code>--values</code> flag. The flag can be repeated to support multiple values files:</p>
+<pre><code class="language-bash">argocd app set helm-guestbook --values values-production.yaml
+</code></pre>
+<p>Before <code>v2.6</code> of Argo CD, Values files must be in the same git repository as the Helm &gt; chart. The files can be in a different location in which case it can be accessed using &gt; a relative path relative to the root directory of the Helm chart. &gt; As of <code>v2.6</code>, values files can be sourced from a separate repository than the Helm chart &gt; by taking advantage of multiple sources for Applications.</p>
+<p>In the declarative syntax:</p>
+<pre><code class="language-yaml">source:
+  helm:
+    valueFiles:
+    - values-production.yaml
+</code></pre>
+<p>If Helm is passed a non-existing value file during template expansion, it will error out. Missing values files can be ignored (meaning, not passed to Helm) using the <code>--ignore-missing-value-files</code>. This can be particularly helpful to implement a default/override pattern with Application Sets.</p>
+<pre><code class="language-yaml">source:
+  helm:
+    valueFiles:
+    - values-common.yaml
+    - values-optional-override.yaml
+    ignoreMissingValueFiles: true
+</code></pre>
+<h3 id="ref-18-glob-patterns-in-value-files">Glob Patterns in Value Files</h3>
+<p>Glob patterns can be used in <code>valueFiles</code> entries to match multiple files at once. This is useful when the set of environment-specific override files is not known in advance, or when you want to pick up new files automatically without updating the Application spec.</p>
+<pre><code class="language-bash"># Single quotes prevent the shell from expanding the glob before Argo CD receives it
+argocd app set helm-guestbook --values 'envs/*.yaml'
+</code></pre>
+<h3 id="ref-19-supported-pattern-syntax">Supported pattern syntax</h3>
+<p>Glob expansion uses the doublestar library.</p>
+<h3 id="ref-20-how-files-are-passed-to-helm">How files are passed to Helm</h3>
+<p>Each matched file is passed to <code>helm template</code> as a separate <code>--values </code> flag, in the same order they appear after expansion. This is identical to listing each file individually in <code>valueFiles</code>. Argo CD does the expansion before invoking Helm.</p>
+<p>Matched files are expanded in-place within the <code>valueFiles</code> list and sorted in lexical (alphabetical) order. Because Helm gives higher precedence to later <code>--values</code> flags, lexical order determines which file wins when the same key appears in multiple files.</p>
+<h3 id="ref-21-recursive-matching-with">Recursive matching with</h3>
+<p>matches zero or more path segments, so envs//*.yaml also matches files directly &gt; inside envs/ (not just subdirectories). doublestar traverses directories in lexical order &gt; and processes each directory's own files (alphabetically) before descending into its &gt; subdirectories. This means envs/z.yaml always comes before envs/nested/c.yaml, even &gt; though 'n' &lt; 'z' alphabetically. To make ordering fully explicit and predictable, &gt; use numeric prefixes (see Naming conventions).</p>
+<h3 id="ref-22-using-environment-variables-in-glob-patterns">Using environment variables in glob patterns</h3>
+<p>This lets a single Application template expand to the right set of files per app name.</p>
+<h2 id="ref-23-diffing">Diffing</h2>
+<p><a href="https://github.com/argoproj/argo-cd/blob/master/docs/user-guide/diffing.md">Source · argoproj/argo-cd</a></p>
+<h3 id="ref-24-diffing-customization">Diffing Customization</h3>
+<p>There is a bug in the manifest, where it contains extra/unknown fields from the actual K8s spec. These extra fields would get dropped when querying Kubernetes for the live state, resulting in an <code>OutOfSync</code> status indicating a missing field was detected.</p>
+<p>The sync was performed (with pruning disabled), and there are resources which need to be deleted.</p>
+<p>A controller or mutating webhook is altering the object after it was submitted to Kubernetes so it differs from the one in Git.</p>
+<p>A Helm chart is using a template function such as <code>randAlphaNum</code>, which generates different data every time <code>helm template</code> is invoked.</p>
+<p>For Horizontal Pod Autoscaling (HPA) objects, the HPA controller is known to reorder <code>spec.metrics</code> in a specific order. See kubernetes issue #74099. To work around this, you can order <code>spec.metrics</code> in Git in the same order that the controller prefers.</p>
+<p>In case it is impossible to fix the upstream issue, Argo CD allows you to optionally ignore differences of problematic resources. The diffing customization can be configured for single or multiple application resources or at a system level.</p>
+<h3 id="ref-25-application-level-configuration">Application Level Configuration</h3>
+<p>The following sample application is configured to ignore differences in <code>spec.replicas</code> for all deployments:</p>
+<pre><code class="language-yaml">spec:
+  ignoreDifferences:
+    - group: apps
+      kind: Deployment
+      jsonPointers:
+        - /spec/replicas
+</code></pre>
+<p>Note that the <code>group</code> field relates to the Kubernetes API group without the version. The above customization could be narrowed to a resource with the specified name and optional namespace:</p>
+<pre><code class="language-yaml">spec:
+  ignoreDifferences:
+    - group: apps
+      kind: Deployment
+      name: guestbook
+      namespace: default
+      jsonPointers:
+        - /spec/replicas
+</code></pre>
+<p>To ignore fields owned by specific managers defined in your live resources:</p>
+<pre><code class="language-yaml">spec:
+  ignoreDifferences:
+    - group: '*'
+      kind: '*'
+      managedFieldsManagers:
+        - kube-controller-manager
+</code></pre>
+<p>The above configuration will ignore differences from all fields owned by <code>kube-controller-manager</code> for all resources belonging to this application.</p>
+<p>If you have a slash <code>/</code> in your pointer path, you need to replace it with the <code>1</code> character. For example:</p>
+<pre><code class="language-yaml">spec:
+  ignoreDifferences:
+    - kind: Node
+      jsonPointers:
+        - /metadata/labels/node-role.kubernetes.io~1worker
+</code></pre>
+<h3 id="ref-26-system-level-configuration">System-Level Configuration</h3>
+<p>The comparison of resources with well-known issues can be customized at a system level. Ignored differences can be configured for a specified group and kind in <code>resource.customizations</code> key of <code>argocd-cm</code> ConfigMap. Following is an example of a customization which ignores the <code>caBundle</code> field of a <code>MutatingWebhookConfiguration</code> webhooks:</p>
+<pre><code class="language-yaml">data:
+  resource.customizations.ignoreDifferences.admissionregistration.k8s.io_MutatingWebhookConfiguration:
+    |
+    jqPathExpressions:
+    - '.webhooks[]?.clientConfig.caBundle'
+</code></pre>
+<p>Resource customization can also be configured to ignore all differences made by a <code>managedField.manager</code> at the system level. The example below shows how to configure Argo CD to ignore changes made by <code>kube-controller-manager</code> in <code>Deployment</code> resources.</p>
+<pre><code class="language-yaml">data:
+  resource.customizations.ignoreDifferences.apps_Deployment: |
+    managedFieldsManagers:
+    - kube-controller-manager
+</code></pre>
+<p>It is possible to configure <code>ignoreDifferences</code> to be applied to all resources in every Application managed by an Argo CD instance. In order to do so, resource customizations can be configured like in the example below:</p>
+<pre><code class="language-yaml">data:
+  resource.customizations.ignoreDifferences.all: |
+    managedFieldsManagers:
+    - kube-controller-manager
+    jsonPointers:
+    - /spec/replicas
+</code></pre>
+<p>The <code>status</code> field of many resources is often stored in Git/Helm manifest and should be ignored during diffing. The <code>status</code> field is used by Kubernetes controller to persist the current state of the resource and therefore cannot be applied as a desired configuration.</p>
+<pre><code class="language-yaml">data:
+  resource.compareoptions: |
+    # disables status field diffing in specified resource types
+    # 'crd' - CustomResourceDefinitions
+    # 'all' - all resources (default)
+    # 'none' - disabled
+    ignoreResourceStatusField: all
+</code></pre>
+<p>If you rely on the status field being part of your desired state, although this is not recommended, the <code>ignoreResourceStatusField</code> setting can be used to configure this behavior.</p>
+<p>Since it is common for <code>CustomResourceDefinitions</code> to have their <code>status</code> committed to Git, consider using <code>crd</code> over <code>none</code>.</p>
+<h3 id="ref-27-ignoring-rbac-changes-made-by-aggregateroles">Ignoring RBAC changes made by AggregateRoles</h3>
+<p>If you are using Aggregated ClusterRoles and don't want Argo CD to detect the <code>rules</code> changes as drift, you can set <code>resource.compareoptions.ignoreAggregatedRoles: true</code>. Then Argo CD will no longer detect these changes as an event that requires syncing.</p>
+<h3 id="ref-28-known-kubernetes-types-in-crds-resource-limits-volume-mounts">Known Kubernetes types in CRDs (Resource limits, Volume mounts etc)</h3>
+<p>Some CRDs are re-using data structures defined in the Kubernetes source base and therefore inheriting custom JSON/YAML marshaling. Custom marshalers might serialize CRDs in a slightly different format that causes false positives during drift detection.</p>
+<h3 id="ref-29-jq-path-expression-timeout">JQ Path expression timeout</h3>
+<p>By default, the evaluation of a JQPathExpression is limited to one second. If you encounter a "JQ patch execution timed out" error message due to a complex JQPathExpression that requires more time to evaluate, you can extend the timeout period by configuring the <code>ignore.normalizer.jq.timeout</code> setting within the <code>argocd-cmd-params-cm</code> ConfigMap.</p>
+<h2 id="ref-30-projects">Projects</h2>
+<p><a href="https://github.com/argoproj/argo-cd/blob/master/docs/user-guide/projects.md">Source · argoproj/argo-cd</a></p>
+<p>restrict what may be deployed (trusted Git source repositories)</p>
+<p>restrict where apps may be deployed to (destination clusters and namespaces)</p>
+<p>restrict what kinds of objects may or may not be deployed (e.g. RBAC, CRDs, DaemonSets, NetworkPolicy etc...)</p>
+<p>defining project roles to provide application RBAC (bound to OIDC groups and/or JWT tokens)</p>
+<h3 id="ref-31-the-default-project">The Default Project</h3>
+<p>Every application belongs to a single project. If unspecified, an application belongs to the <code>default</code> project, which is created automatically and by default, permits deployments from any source repo, to any cluster, and all resource Kinds. When initially created, it's specification is configured to be the most permissive:</p>
+<pre><code class="language-yaml">spec:
+  sourceRepos:
+  - '*'
+  destinations:
+  - namespace: '*'
+    server: '*'
+  clusterResourceWhitelist:
+  - group: '*'
+    kind: '*'
+</code></pre>
+<p>The <code>default</code> project can be modified, but not deleted. The project is useful for initial testing, but it is recommended to create dedicated projects with explicit source, destination, and resource permissions.</p>
+<p>To remove all permissions from the <code>default</code> project, apply the following manifest to the namespace where Argo CD is installed:</p>
+<pre><code class="language-yaml">apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: default
+spec:
+  sourceRepos: []
+  sourceNamespaces: []
+  destinations: []
+  namespaceResourceBlacklist:
+  - group: '*'
+    kind: '*'
+</code></pre>
+<p>After you modify the <code>default</code> project, any application that attempts to use it will be denied until you explicitly move the application to a more permissive project.</p>
+<h3 id="ref-32-creating-projects">Creating Projects</h3>
+<p>Additional projects can be created to give separate teams different levels of access to namespaces. The following command creates a new project <code>myproject</code> which can deploy applications to namespace <code>mynamespace</code> of cluster <code>The permitted Git source repository is set to</code> repository.</p>
+<pre><code class="language-bash">argocd proj create myproject -d https://kubernetes.default.svc,mynamespace -s https://github.com/argoproj/argocd-example-apps.git
+</code></pre>
+<h3 id="ref-33-managing-projects">Managing Projects</h3>
+<p>Permitted source Git repositories are managed using commands:</p>
+<pre><code class="language-bash">argocd proj add-source &lt;PROJECT&gt; &lt;REPO&gt;
+argocd proj remove-source &lt;PROJECT&gt; &lt;REPO&gt;
+</code></pre>
+<p>We can also do negations of sources (i.e. do <em>not</em> use this repo).</p>
+<h3 id="ref-34-wildcard-patterns-in-source-repositories">Wildcard Patterns in Source Repositories</h3>
+<p>Source repositories support glob-style wildcard patterns. / is a segment boundary: * matches only within a single path segment, and  matches across segments.</p>
+<p><code>*</code> - Matches any characters within a single path segment (between slashes)</p>
+<p>- Matches any characters across multiple path segments (recursive)</p>
+<p>A wildcard placed on the organization segment admits lookalike organizations. Prefer an exact repository URL, or a pattern whose organization segment is bounded by <code>/</code>.</p>
+<pre><code class="language-yaml">spec:
+  sourceRepos:
+    # Bounded to the acme organization. Does not permit acme-evil.
+    - 'https://github.com/acme/*'
+    # Unbounded: * is inside the organization segment, so acme-evil is permitted.
+    - 'https://github.com/acme*/*'
+    # A wildcard at the end of the repository name permits a longer name.
+    - 'https://github.com/acme/pay*'
+</code></pre>
+<p>This differs from RBAC glob matching, which does not treat <code>/</code> as a separator.</p>
+<pre><code class="language-yaml">spec:
+  sourceRepos:
+    # Match all repositories (any Git server)
+    - '*'
+
+    # Match all GitHub repositories (using double-wildcard for recursive matching)
+    - 'https://github.com/**'
+
+    # Match all repositories in a specific organization
+    - 'https://github.com/argoproj/*'
+
+    # Match all repositories in organizations starting with 'my-'
+    - 'https://github.com/my-*/*'
+
+    # Match GitLab group repositories with nested subgroups
+    - 'https://gitlab.com/group/**'
+
+    # Match specific nested path depth
+    - 'https://gitlab.com/group/*/*'  # Exactly two levels deep
+</code></pre>
+<p><em>Any</em> allow source rule (i.e. a rule which isn't prefixed with <code>!</code>) permits the source</p>
+<p>AND <em>no</em> deny source (i.e. a rule which is prefixed with <code>!</code>) rejects the source</p>
+<p>Keep in mind that <code>!*</code> is an invalid rule, since it doesn't make any sense to disallow everything.</p>
+<p>Permitted destination clusters and namespaces are managed with the commands (for clusters always provide server, the name is not used for matching):</p>
+<pre><code class="language-bash">argocd proj add-destination &lt;PROJECT&gt; &lt;CLUSTER&gt;,&lt;NAMESPACE&gt;
+argocd proj remove-destination &lt;PROJECT&gt; &lt;CLUSTER&gt;,&lt;NAMESPACE&gt;
+</code></pre>
+<p>As with sources, we can also do negations of destinations (i.e. install anywhere <em>apart from</em>).</p>
+<p>Declaratively we can do something like this:</p>
+<pre><code class="language-yaml">spec:
+  destinations:
+  # Do not allow any app to be installed in `kube-system`  
+  - namespace: '!kube-system'
+    server: '*'
+  # Or any cluster that has a URL of `team1-*`   
+  - namespace: '*'
+    server: '!https://team1-*'
+    # Any other namespace or server is fine though.
+  - namespace: '*'
+    server: '*'
+</code></pre>
+<p><em>Any</em> allow destination rule (i.e. a rule which isn't prefixed with <code>!</code>) permits the destination</p>
+<p>AND <em>no</em> deny destination (i.e. a rule which is prefixed with <code>!</code>) rejects the destination</p>
+<p>Permitted destination K8s resource kinds are managed with the commands. Note that namespaced-scoped resources are restricted via a deny list, whereas cluster-scoped resources are restricted via allow list.</p>
+<p>When a project uses <code>namespaceResourceWhitelist</code>, the whitelist also controls which child resources appear in the Application resource tree in the UI. Any child resource whose GroupKind is not permitted by the project is omitted from the tree, even if it exists and is healthy in the cluster. For example, if the whitelist includes only <code>apps/Deployment</code> and <code>Service</code>, the Deployment node is shown but its <code>ReplicaSet</code> and <code>Pod</code> children are hidden until <code>apps/ReplicaSet</code> and <code>Pod</code> are added to the whitelist. This filtering does not affect sync permissions for resources already deployed; it only affects observability in the resource tree.</p>
+<h3 id="ref-35-restrict-cluster-scoped-resources-by-name">Restrict Cluster-Scoped Resources by Name</h3>
+<p>It is also possible to deny specific names of cluster-scoped resources.</p>
+<h3 id="ref-36-assign-application-to-a-project">Assign Application To A Project</h3>
+<p>The application project can be changed using <code>app set</code> command. In order to change the project of an app, the user must have permissions to access the new project.</p>
+<h3 id="ref-37-project-roles">Project Roles</h3>
+<p>Projects include a feature called roles that can be used to determine who and what can be done to the applications associated with the project. As an example, it can be used to give a CI pipeline a restricted set of permissions allowing sync operations on a single app (but not change its source or destination).</p>
+<h2 id="ref-38-auto-sync">Auto sync</h2>
+<p><a href="https://github.com/argoproj/argo-cd/blob/master/docs/user-guide/auto_sync.md">Source · argoproj/argo-cd</a></p>
+<h3 id="ref-39-automated-sync-policy">Automated Sync Policy</h3>
+<p>Argo CD has the ability to automatically sync an application when it detects differences between the desired manifests in Git, and the live state in the cluster. A benefit of automatic sync is that CI/CD pipelines no longer need direct access to the Argo CD API server to perform the deployment. Instead, the pipeline makes a commit and push to the Git repository with the changes to the manifests in the tracking Git repo.</p>
+<p>To configure automated sync run:</p>
+<pre><code class="language-bash">argocd app set &lt;APPNAME&gt; --sync-policy automated
+</code></pre>
+<p>Alternatively, if creating the application an application manifest, specify a syncPolicy with an <code>automated</code> policy.</p>
+<pre><code class="language-yaml">spec:
+  syncPolicy:
+    automated: {}
+</code></pre>
+<p>Application CRD now also support explicitly setting automated sync to be turned on or off by using <code>spec.syncPolicy.automated.enabled</code> flag to true or false. When <code>enable</code> field is set to true, Automated Sync is active and when set to false controller will skip automated sync even if <code>prune</code>, <code>self-heal</code> and <code>allowEmpty</code> are set.</p>
+<pre><code class="language-yaml">spec:
+  syncPolicy:
+    automated:
+      enabled: true
+</code></pre>
+<p>Setting the <code>spec.syncPolicy.automated.enabled</code> flag to null will be treated as if automated sync is enabled. When the <code>enabled</code> field is set to false, fields like <code>prune</code>, <code>selfHeal</code> and <code>allowEmpty</code> can be set without enabling them.</p>
+<h3 id="ref-40-temporarily-toggling-auto-sync-for-applications-managed-by-a">Temporarily toggling auto-sync for applications managed by ApplicationSets</h3>
+<p>For a standalone application, toggling auto-sync is performed by changing the application's <code>spec.syncPolicy.automated</code> field. For an ApplicationSet managed application, changing the application's <code>spec.syncPolicy.automated</code> field will, however, have no effect. Controlling Resource Modification has more details about how to perform the toggling for applications managed by ApplicationSets.</p>
+<p>If you only need to disable auto-sync so that you can roll back an application, consider using rollback-aware automated sync instead. It lets you roll back while auto-sync stays enabled, so you don't need to change the ApplicationSet at all.</p>
+<h3 id="ref-41-automatic-pruning">Automatic Pruning</h3>
+<p>By default (and as a safety mechanism), automated sync will not delete resources when Argo CD detects the resource is no longer defined in Git. To prune the resources, a manual sync can always be performed (with pruning checked), or you can opt in to default prune for manual sync via <code>syncPolicy.manualDefaults.prune</code>. Pruning can also be enabled to happen automatically as part of the automated sync by running:</p>
+<pre><code class="language-bash">argocd app set &lt;APPNAME&gt; --auto-prune
+</code></pre>
+<p>Or by setting the prune option to true in the automated sync policy:</p>
+<pre><code class="language-yaml">spec:
+  syncPolicy:
+    automated:
+      prune: true
+</code></pre>
+<h3 id="ref-42-default-manual-sync-options">Default Manual Sync Options</h3>
+<p>You can configure defaults for manual syncs (UI, CLI, or API) without enabling automated sync by setting <code>spec.syncPolicy.manualDefaults</code>.</p>
+<p>When <code>manualDefaults</code> is not set, API, CLI, and UI manual-sync behavior is unchanged from &gt; previous Argo CD releases (for example, <code>argocd app sync</code> without <code>--prune</code> does not prune). &gt; Behavior changes only after you populate this field.</p>
+<p>An explicit value on the sync request always takes precedence. These settings are independent of <code>syncPolicy.automated.*</code>.</p>
+<p>In the bulk sync panel (syncing multiple Applications at once), each checkbox applies only when you toggle it. Untouched flags fall back per Application to that app's <code>manualDefaults</code> (same as the single-app sync panel), then to legacy defaults (<code>false</code>, except <code>prune</code> defaults to <code>true</code> when <code>manualDefaults</code> is set and <code>prune</code> is omitted). Toggling a checkbox on or off forces that value for every selected app.</p>
+<pre><code class="language-bash">argocd app set &lt;APPNAME&gt; --sync-prune --sync-dry-run=false --sync-apply-only=false --sync-force=false
+</code></pre>
+<p>When <code>manualDefaults</code> is set, manual syncs use it for omitted request fields (<code>prune</code>, &gt; <code>dryRun</code>, <code>applyOnly</code>, and <code>force</code>). ApplicationSet RollingSync applies <code>prune</code>, <code>applyOnly</code>, &gt; and <code>force</code> from <code>manualDefaults</code>, but ignores <code>dryRun</code>: a dry-run sync never leaves the &gt; Application Synced/Healthy, which would stall the rollout. Automated sync behavior is &gt; controlled only by <code>syncPolicy.automated</code>. &gt; For RollingSync prune specifically: if automated sync is still enabled on the generated &gt; Application, <code>automated.prune</code> is used; otherwise RollingSync falls back to &gt; <code>manualDefaults.prune</code>. RollingSync apps without <code>manualDefaults</code> keep the previous behavior &gt; (use <code>automated.prune</code> only when automated sync is enabled). &gt; &gt; Rollback does not use <code>manualDefaults</code>. A rollback builds its sync operation from the &gt; rollback request (<code>prune</code> / <code>dryRun</code> as provided) and does not fall back to &gt; <code>syncPolicy.manualDefaults</code> for omitted fields.</p>
+<h3 id="ref-43-automatic-pruning-with-allow-empty-v1-8">Automatic Pruning with Allow-Empty (v1.8)</h3>
+<p>By default (and as a safety mechanism), automated sync with prune have a protection from any automation/human errors when there are no target resources. It prevents application from having empty resources. To allow applications have empty resources, run:</p>
+<pre><code class="language-bash">argocd app set &lt;APPNAME&gt; --allow-empty
+</code></pre>
+<p>Or by setting the allow empty option to true in the automated sync policy:</p>
+<pre><code class="language-yaml">spec:
+  syncPolicy:
+    automated:
+      prune: true
+      allowEmpty: true
+</code></pre>
+<h3 id="ref-44-automatic-self-healing">Automatic Self-Healing</h3>
+<p>Disabling self-heal does not guarantee that live cluster changes in multi-source applications will persist. Although one of the resource's sources remains unchanged, changes in another can trigger <code>autosync</code>. To handle such cases, consider disabling <code>autosync</code>.</p>
+<h3 id="ref-45-automatic-retry-with-a-limit">Automatic Retry with a limit</h3>
+<p><code>limit</code>: number of retry attempts. Set to <code>-1</code> for unlimited retries.</p>
+<p><code>backoff.duration</code>: base wait time before the first retry.</p>
+<p><code>backoff.factor</code>: multiplier applied after each failed attempt.</p>
+<p><code>backoff.maxDuration</code>: maximum wait time between retries, regardless of the number of attempts.</p>
+<h2 id="ref-46-kustomize">Kustomize</h2>
+<p><a href="https://github.com/argoproj/argo-cd/blob/master/docs/user-guide/kustomize.md">Source · argoproj/argo-cd</a></p>
+<h3 id="ref-47-declarative">Declarative</h3>
+<p>You can define a Kustomize application manifest in the declarative GitOps way. Here is an example:</p>
+<pre><code class="language-yaml">apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: kustomize-example
+spec:
+  project: default
+  source:
+    path: examples/helloWorld
+    repoURL: 'https://github.com/kubernetes-sigs/kustomize'
+    targetRevision: HEAD
+  destination:
+    namespace: default
+    server: 'https://kubernetes.default.svc'
+</code></pre>
+<p>If the <code>kustomization.yaml</code> file exists at the location pointed to by <code>repoURL</code> and <code>path</code>, Argo CD will render the manifests using Kustomize.</p>
+<p><code>namePrefix</code> overrides the namePrefix in the kustomization.yaml for Kustomize apps</p>
+<p><code>nameSuffix</code> overrides the nameSuffix in the kustomization.yaml for Kustomize apps</p>
+<p><code>images</code> is a list of Kustomize image overrides</p>
+<p><code>replicas</code> is a list of Kustomize replica overrides</p>
+<p><code>commonLabels</code> is a string map of additional labels</p>
+<p><code>labelWithoutSelector</code> is a boolean value which defines if the common label(s) should be applied to resource selectors. It also excludes common labels from templates unless <code>labelIncludeTemplates</code> is set to true.</p>
+<p><code>labelIncludeTemplates</code> is a boolean value which defines if the common label(s) should be applied to resource templates.</p>
+<p><code>commonAnnotations</code> is a string map of additional annotations</p>
+<p><code>namespace</code> is a Kubernetes resources namespace</p>
+<p><code>commonAnnotationsEnvsubst</code> is a boolean value which enables env variables substitution in annotation values</p>
+<p><code>patches</code> is a list of Kustomize patches that supports inline updates</p>
+<p><code>components</code> is a list of Kustomize components</p>
+<p><code>ignoreMissingComponents</code> prevents kustomize from failing when components do not exist locally by not appending them to kustomization file</p>
+<p><code>forceCommonLabels</code> is a boolean value. When true, Argo CD passes --force to kustomize edit add label, allowing an existing commonLabels/labels entry in kustomization.yaml to be replaced. When false, generation fails if the label key already exists.</p>
+<p><code>forceCommonAnnotations</code> is a boolean value. When true, Argo CD passes --force to kustomize edit add annotation, allowing an existing commonAnnotations entry in kustomization.yaml to be replaced. When false, generation fails if the annotation key already exists.</p>
+<p>To use Kustomize with an overlay, point your path to the overlay.</p>
+<p>If you're generating resources, you should read up how to ignore those generated resources using the <code>IgnoreExtraneous</code> compare option.</p>
+<h3 id="ref-48-patches">Patches</h3>
+<p>Patches are a way to kustomize resources using inline configurations in Argo CD applications. <code>patches</code> follow the same logic as the corresponding Kustomization. Any patches that target existing Kustomization file will be merged.</p>
+<p>This Kustomize example sources manifests from the <code>/kustomize-guestbook</code> folder of the <code>argoproj/argocd-example-apps</code> repository, and patches the <code>Deployment</code> to use port <code>443</code> on the container.</p>
+<pre><code class="language-yaml">apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+metadata:
+  name: kustomize-inline-example
+namespace: test1
+resources:
+  - https://github.com/argoproj/argocd-example-apps//kustomize-guestbook/
+patches:
+  - target:
+      kind: Deployment
+      name: guestbook-ui
+    patch: |-
+      - op: replace
+        path: /spec/template/spec/containers/0/ports/0/containerPort
+        value: 443
+</code></pre>
+<p>This <code>Application</code> does the equivalent using the inline <code>kustomize.patches</code> configuration.</p>
+<p>The inline kustomize patches work well with <code>ApplicationSets</code>, too. Instead of maintaining a patch or overlay for each cluster, patches can now be done in the <code>Application</code> template and utilize attributes from the generators. For example, with <code>external-dns</code> to set the <code>txt-owner-id</code> to the cluster name.</p>
+<h3 id="ref-49-components">Components</h3>
+<p>Kustomize components encapsulate both resources and patches together. They provide a powerful way to modularize and reuse configuration in Kubernetes applications. If Kustomize is passed a non-existing component directory, it will error out. Missing or invalid (missing a Kustomization file) component directories can be ignored (meaning, not passed to Kustomize) using <code>ignoreMissingComponents</code>. This can be particularly helpful to implement a [default/override pattern].</p>
+<h3 id="ref-50-private-remote-bases">Private Remote Bases</h3>
+<p>If you have remote bases that are either (a) HTTPS and need username/password (b) SSH and need SSH private key, then they'll inherit that from the app's repo.</p>
+<p>This will work if the remote bases use the same credentials/private key. It will not work if they use different ones. For security reasons your app only ever knows about its own repo (not other team's or users repos), and so you won't be able to access other private repos, even if Argo CD knows about them.</p>
+<h3 id="ref-51-kustomize-build-options-parameters">kustomize build Options/Parameters</h3>
+<p>To provide build options to <code>kustomize build</code> of default Kustomize version, use <code>kustomize.buildOptions</code> field of <code>argocd-cm</code> ConfigMap. Use <code>kustomize.buildOptions.</code> to register version specific build options.</p>
+<pre><code class="language-yaml">apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: argocd-cm
+  namespace: argocd
+  labels:
+    app.kubernetes.io/name: argocd-cm
+    app.kubernetes.io/part-of: argocd
+data:
+    kustomize.buildOptions: --load-restrictor LoadRestrictionsNone
+    kustomize.buildOptions.v4.4.0: --output /tmp
+</code></pre>
+<p>After modifying <code>kustomize.buildOptions</code>, you may need to restart ArgoCD for the changes to take effect.</p>
+<h3 id="ref-52-custom-kustomize-versions">Custom Kustomize versions</h3>
+<p>Argo CD supports using multiple Kustomize versions simultaneously and specifies required version per application. To add additional versions make sure required versions are bundled and then use <code>kustomize.path.</code> fields of <code>argocd-cm</code> ConfigMap to register bundled additional versions.</p>
+<pre><code class="language-yaml">apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: argocd-cm
+  namespace: argocd
+  labels:
+    app.kubernetes.io/name: argocd-cm
+    app.kubernetes.io/part-of: argocd
+data:
+    kustomize.path.v3.5.1: /custom-tools/kustomize_3_5_1
+    kustomize.path.v3.5.4: /custom-tools/kustomize_3_5_4
+</code></pre>
+<p>Once a new version is configured you can reference it in an Application spec as follows:</p>
+<pre><code class="language-yaml">apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: guestbook
+spec:
+  source:
+    repoURL: https://github.com/argoproj/argocd-example-apps.git
+    targetRevision: HEAD
+    path: kustomize-guestbook
+
+    kustomize:
+      version: v3.5.4
+</code></pre>
+<p>Additionally, the application kustomize version can be configured using the Parameters tab of the Application Details page, or using the following CLI command:</p>
+<pre><code class="language-bash">argocd app set &lt;appName&gt; --kustomize-version v3.5.4
+</code></pre>
+<h3 id="ref-53-build-environment">Build Environment</h3>
+<p>Kustomize apps have access to the standard build environment which can be used in combination with a config management plugin to alter the rendered manifests.</p>
+<p>You can use these build environment variables in your Argo CD Application manifests. You can enable this by setting <code>.spec.source.kustomize.commonAnnotationsEnvsubst</code> to <code>true</code> in your Application manifest.</p>
+<h3 id="ref-54-kustomizing-helm-charts">Kustomizing Helm charts</h3>
+<p>It's possible to render Helm charts with Kustomize. Doing so requires that you pass the <code>--enable-helm</code> flag to the <code>kustomize build</code> command. This flag is not part of the Kustomize options within Argo CD. If you would like to render Helm charts through Kustomize in an Argo CD application, you have two options: You can either create a custom plugin, or modify the <code>argocd-cm</code> ConfigMap to include the <code>--enable-helm</code> flag globally for all Kustomize applications:</p>
+<pre><code class="language-yaml">apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: argocd-cm
+  namespace: argocd
+data:
+  kustomize.buildOptions: --enable-helm
+</code></pre>
+<h2 id="ref-55-parameters">Parameters</h2>
+<p><a href="https://github.com/argoproj/argo-cd/blob/master/docs/user-guide/parameters.md">Source · argoproj/argo-cd</a></p>
+<h3 id="ref-56-parameter-overrides">Parameter Overrides</h3>
+<p>Argo CD provides a mechanism to override the parameters of Argo CD applications that leverages config management tools. This provides flexibility in having most of the application manifests defined in Git, while leaving room for <em>some</em> parts of the k8s manifests determined dynamically, or outside of Git. It also serves as an alternative way of redeploying an application by changing application parameters via Argo CD, instead of making the changes to the manifests in Git.</p>
+<p>Many consider this mode of operation as an anti-pattern to GitOps, since the source of &gt; truth becomes a union of the Git repository, and the application overrides. The Argo CD parameter &gt; overrides feature is provided mainly as a convenience to developers and is intended to be used in &gt; dev/test environments, vs. production environments.</p>
+<p>To use parameter overrides, run the <code>argocd app set -p (COMPONENT=)PARAM=VALUE</code> command:</p>
+<pre><code class="language-bash">argocd app set guestbook -p image=example/guestbook:abcd123
+argocd app sync guestbook
+</code></pre>
+<p>The <code>PARAM</code> is expected to be a normal YAML path</p>
+<pre><code class="language-bash">argocd app set guestbook -p ingress.enabled=true
+argocd app set guestbook -p ingress.hosts[0]=guestbook.myclusterurl
+</code></pre>
+<p>The <code>argocd app set</code> command supports more tool-specific flags such as <code>--kustomize-image</code>, <code>--jsonnet-ext-var-str</code>, etc. You can also specify overrides directly in the source field on the application spec.</p>
+<h3 id="ref-57-overrides-in-multi-source-applications">Overrides in Multi-Source Applications</h3>
+<p>For multi-source applications, Argo CD allows you to override parameters for a specific source using the <code>--source-position</code> flag. Each source in the application spec is indexed starting from <code>0</code>.</p>
+<p>For example, to override a parameter in the second source (index 1) of a multi-source app:</p>
+<pre><code class="language-bash">argocd app set my-app --source-position 1 -p replicaCount=2
+</code></pre>
+<p>A team maintains a "dev" environment, which needs to be continually updated with the latest version of their guestbook application after every build in the tip of master. To address this use case, the application would expose a parameter named <code>image</code>, whose value used in the <code>dev</code> environment contains a placeholder value (e.g. <code>example/guestbook:replaceme</code>). The placeholder value would be determined externally (outside of Git) such as a build system. Then, as part of the build pipeline, the parameter value of the <code>image</code> would be continually updated to the freshly built image (e.g. <code>argocd app set guestbook -p image=example/guestbook:abcd123</code>). A sync operation would result in the application being redeployed with the new image.</p>
+<h3 id="ref-58-store-overrides-in-git">Store Overrides In Git</h3>
+<p>The config management tool specific overrides can be specified in <code>.argocd-source.yaml</code> file stored in the source application directory in the Git repository.</p>
+<p>The <code>.argocd-source.yaml</code> file is used during manifest generation and overrides application source fields, such as <code>kustomize</code>, <code>helm</code> etc.</p>
+<pre><code class="language-yaml">kustomize:
+  images:
+    - quay.io/argoprojlabs/argocd-e2e-container:0.2
+</code></pre>
+<p>Provide the unified way to "override" application parameters in Git and enable the "write back" feature for projects like argocd-image-updater.</p>
+<p>Support "discovering" applications in the Git repository by projects like applicationset (see git files generator)</p>
+<p>You can also store parameter overrides in an application specific file, if you are sourcing multiple applications from a single path in your repository.</p>
+<p>The application specific file must be named .argocd-source-.yaml, where  is the name of the application the overrides are valid for. When combined with the apps-in-any-namespace feature, filename is expected to include the namespace name as a prefix, i.e. .argocd-source-_.yaml.</p>
+<p>If there exists a non-application specific <code>.argocd-source.yaml</code>, parameters included in that file will be merged first, and then the application specific parameters are merged, which can also contain overrides to the parameters stored in the non-application specific file.</p>
+<h2 id="ref-59-sync-waves">Sync waves</h2>
+<p><a href="https://github.com/argoproj/argo-cd/blob/master/docs/user-guide/sync-waves.md">Source · argoproj/argo-cd</a></p>
+<h3 id="ref-60-sync-phases-and-waves">Sync Phases and Waves</h3>
+<p>Sync phases and hooks define when resources are applied such as before or after the main sync operation. This makes it possible to define jobs, or any other resource to run or be applied in any specific order.</p>
+<p>Adding the argocd.argoproj.io/hook annotation to a resource will assign it to a specific phase. During a Sync operation, Argo CD will apply the resource during the appropriate phase of the deployment. Hooks can be any type of Kubernetes resource kind, but tend to be Pod, Job, or Argo Workflows. Multiple hooks can be specified as a comma separated list.</p>
+<p>Apply all the resources marked as PreSync hooks. If any of them fails the whole sync process will stop and will be marked as failed</p>
+<p>Apply all the resources marked as Sync hooks. If any of them fails the whole sync process will be marked as failed. Hooks marked with SyncFail will also run</p>
+<p>Apply all the resources marked as PostSync hooks. If any of them fails the whole sync process will be marked as failed.</p>
+<p>Hooks marked with Skip will not be applied.</p>
+<p>You can use this simple lifecycle method in various scenarios. For example you can run an essential check as a PreSync hook. If it fails then the whole sync operation will stop preventing the deployment from taking place. In a similar manner you can run smoke tests as PostSync hooks. If they succeed you know that your application has passed the validation. If they fail then the whole deployment will be marked as failed and Argo CD can then notify you in order to take further actions.</p>
+<p>Hooks do not run during a selective sync operation. During the SyncFail phase, hooks can be used for cleanup and other housekeeping tasks. If a SyncFail hook itself fails, Argo CD does not take any additional action beyond marking the overall operation as failed.</p>
+<p>During pruning, the wave order is reversed from the creation order. Resources in higher waves are pruned first. If pruning any resource in a wave fails, the operation is marked as failed, and resources in lower waves are not processed. This ensures that dependent resources are deleted in the correct order.</p>
+<h3 id="ref-61-hook-lifecycle-and-cleanup">Hook lifecycle and cleanup</h3>
+<p>Note that if no deletion policy is specified, Argo CD will automatically assume <code>BeforeHookCreation</code> rules.</p>
+<p>Stick to the hook-delete-policy annotation for cleaning up hooks and avoid <code>ttlSecondsAfterFinished</code> &gt; on hook Jobs. Argo CD needs to read the Job to find out how the phase went, and if Kubernetes deletes &gt; it first, the sync can end up waiting for a hook that is not there any more.</p>
+<p>When Helm hook annotations are mapped onto Argo CD hooks, delete-policy evaluation still follows Argo CD sync phases and sync result semantics rather than Helm's per-hook-event lifecycle. For example, a <code>PreSync</code> resource mapped from Helm may remain available until later phases finish, and passive resources such as <code>ServiceAccount</code> do not have a completion state like <code>Job</code> or <code>Workflow</code>.</p>
+<h3 id="ref-62-predelete-hooks">PreDelete Hooks</h3>
+<p>When an Application is deleted, Argo CD checks for PreDelete hooks defined in the Application's manifests</p>
+<p>If PreDelete hooks exist, they are created and executed before any Application resources are deleted</p>
+<p>Argo CD waits for all PreDelete hooks to reach a Healthy state before proceeding with deletion</p>
+<p>Once all PreDelete hooks complete successfully, they are cleaned up and the Application resources are deleted</p>
+<p>The Application will remain in a deleting state with a <code>DeletionError</code> condition</p>
+<p>Application resources will not be deleted until the hook succeeds</p>
+<p>The user can fix the failing hook by updating its manifest in the git repository</p>
+<p>After fixing the hook, Argo CD will automatically retry the deletion on the next reconciliation</p>
+<p>Alternatively, the user can manually delete the failing hook resource to allow deletion to proceed</p>
+<h3 id="ref-63-postdelete-hooks">PostDelete Hooks</h3>
+<p>PostDelete hooks execute after all Application resources have been deleted. They are useful for cleanup operations, notifications, or removing external resources.</p>
+<p>Application resources are deleted first</p>
+<p>Once all Application resources are fully removed, PostDelete hooks are created and executed</p>
+<p>Argo CD waits for all PostDelete hooks to reach a Healthy state</p>
+<p>Once all PostDelete hooks complete successfully, they are cleaned up and the Application is fully removed</p>
+<h2 id="ref-64-metrics">Metrics</h2>
+<p><a href="https://github.com/argoproj/argo-cd/blob/master/docs/operator-manual/metrics.md">Source · argoproj/argo-cd</a></p>
+<p>Argo CD exposes different sets of Prometheus metrics per server. To push these metrics to an OpenTelemetry collector instead of scraping them, see Pushing metrics via OTLP.</p>
+<h3 id="ref-65-application-controller-metrics">Application Controller Metrics</h3>
+<p>Metrics about applications. Scraped at the <code>argocd-metrics:8082/metrics</code> endpoint.</p>
+<p>The sync window metrics (<code>argocd_app_sync_window</code>, <code>argocd_app_sync_blocked</code> &gt; and <code>argocd_app_sync_window_error</code>) are disabled by default. See &gt; Exposing sync window metrics.</p>
+<h3 id="ref-66-metrics-cache-expiration">Metrics Cache Expiration</h3>
+<p>If you use Argo CD with many application and project creation and deletion, the metrics page will keep in cache your application and project's history. If you are having issues because of a large number of metrics cardinality due to deleted resources, you can schedule a metrics reset to clean the history with an application controller flag. Example: <code>--metrics-cache-expiration="24h0m0s"</code>.</p>
+<h3 id="ref-67-exposing-application-labels-as-prometheus-metrics">Exposing Application labels as Prometheus metrics</h3>
+<p>Having the team name as a label to allow routing alerts to specific receivers</p>
+<p>Creating dashboards broken down by business units</p>
+<p>As the Application labels are specific to each company, this feature is disabled by default. To enable it, set the comma-separated <code>controller.metrics.application.labels</code> key in the <code>argocd-cmd-params-cm</code> ConfigMap.</p>
+<p>controller.metrics.application.labels: "team-name,business-unit"</p>
+<p>In either case, the metric would look like:</p>
+<pre><code># TYPE argocd_app_labels gauge
+argocd_app_labels{label_business_unit="bu-id-1",label_team_name="my-team",name="my-app-1",namespace="argocd",project="important-project"} 1
+argocd_app_labels{label_business_unit="bu-id-1",label_team_name="my-team",name="my-app-2",namespace="argocd",project="important-project"} 1
+argocd_app_labels{label_business_unit="bu-id-2",label_team_name="another-team",name="my-app-3",namespace="argocd",project="important-project"} 1
+</code></pre>
+<h3 id="ref-68-exposing-application-conditions-as-prometheus-metrics">Exposing Application conditions as Prometheus metrics</h3>
+<p>Hunting orphaned resources across all deployed applications</p>
+<p>Knowing which resources are excluded from ArgoCD</p>
+<p>As the Application conditions are specific to each company, this feature is disabled by default. To enable it, set the comma-separated <code>controller.metrics.application.conditions</code> key in the <code>argocd-cmd-params-cm</code> ConfigMap.</p>
+<p>controller.metrics.application.conditions: "OrphanedResourceWarning,ExcludedResourceWarning"</p>
+<p>Alternatively, the conditions can be passed as <code>--metrics-application-conditions</code> flags directly to the application controller:</p>
+<pre><code class="language-yaml">containers:
+  - command:
+      - argocd-application-controller
+      - --metrics-application-conditions
+      - OrphanedResourceWarning
+      - --metrics-application-conditions
+      - ExcludedResourceWarning
+</code></pre>
+<h3 id="ref-69-exposing-sync-window-metrics">Exposing sync window metrics</h3>
+<p>The sync window metrics add four series per Application (<code>argocd_app_sync_window</code> per <code>window_kind</code>, <code>argocd_app_sync_blocked</code> and <code>argocd_app_sync_window_error</code>), so they are disabled by default. To enable them, set <code>controller.metrics.sync.windows</code> in the <code>argocd-cmd-params-cm</code> ConfigMap:</p>
+<pre><code class="language-yaml">controller.metrics.sync.windows: "true"
+</code></pre>
+<p>Alternatively, pass <code>--metrics-sync-windows</code> to the application controller.</p>
+<p>When enabled, every Application emits the metrics, even when its project configures no sync windows. The zeros are deliberate: <code>argocd_app_sync_blocked</code> reporting 0 distinguishes "no windows configured" from "blocked because a matching allow window is inactive".</p>
+<h3 id="ref-70-exposing-cluster-labels-as-prometheus-metrics">Exposing Cluster labels as Prometheus metrics</h3>
+<p>As the Cluster labels are specific to each company, this feature is disabled by default. To enable it, set the comma-separated <code>controller.metrics.cluster.labels</code> key in the <code>argocd-cmd-params-cm</code> ConfigMap.</p>
+<p>controller.metrics.cluster.labels: "team-name,environment"</p>
+<p>Alternatively, the labels can be passed as <code>--metrics-cluster-labels</code> flags directly to the application controller:</p>
+<pre><code># TYPE argocd_cluster_labels gauge
+argocd_cluster_labels{label_environment="dev",label_team_name="team1",name="cluster1",server="server1"} 1
+argocd_cluster_labels{label_environment="staging",label_team_name="team2",name="cluster2",server="server2"} 1
+argocd_cluster_labels{label_environment="production",label_team_name="team3",name="cluster3",server="server3"} 1
+</code></pre>
+<h3 id="ref-71-application-set-controller-metrics">Application Set Controller metrics</h3>
+<p>The Application Set controller exposes the following metrics for application sets.</p>
+<p>Similar to the same metric in application controller (<code>argocd_app_labels</code>) the metric <code>argocd_appset_labels</code> is disabled by default. You can enable it by providing the <code>–metrics-applicationset-labels</code> argument to the applicationset controller.</p>
+<h3 id="ref-72-application-set-github-api-metrics">Application Set GitHub API metrics</h3>
+<p>All the following <code>argocd_github_api_*</code> metrics can be enabled upon setting <code>applicationsetcontroller.enable.github.api.metrics: true</code> in <code>argocd-cmd-params-cm</code> ConfigMap. Note that they are disabled by default.</p>
+<h3 id="ref-73-api-server-metrics">API Server Metrics</h3>
+<p>Metrics about API Server API request and response activity (request totals, response codes, etc...). Scraped at the <code>argocd-server-metrics:8083/metrics</code> endpoint. For GRPC metrics to show up environment variable ARGOCD_ENABLE_GRPC_TIME_HISTOGRAM must be set to true.</p>
+<h3 id="ref-74-repo-server-metrics">Repo Server Metrics</h3>
+<p>Metrics about the Repo Server. The gRPC handling-time histogram (<code>grpc_server_handling_seconds</code>) is not exposed by default; enable it with the <code>ARGOCD_ENABLE_GRPC_TIME_HISTOGRAM=true</code> environment variable. The standard <code>grpc_server_*</code> counters and <code>argocd_repo_server_active_requests</code> are always exposed and do not require that variable (the latter is meant to drive HPA scale-out). Scraped at the <code>argocd-repo-server:8084/metrics</code> endpoint.</p>
+<p><code>argocd_repo_server_active_requests</code> counts only requests the concurrency limiter admits. Health-check, &gt; client-streaming, and bidirectional-streaming RPCs (such as <code>GenerateManifestWithFiles</code>) are excluded, so an &gt; HPA driven by this gauge may under-scale while those requests are in flight.</p>
+<h3 id="ref-75-commit-server-metrics">Commit Server Metrics</h3>
+<p>Metrics about the Commit Server. Scraped at the <code>argocd-commit-server:8087/metrics</code> endpoint.</p>
+<h3 id="ref-76-prometheus-operator">Prometheus Operator</h3>
+<p>If using Prometheus Operator, the following ServiceMonitor example manifests can be used. Add a namespace where Argo CD is installed and change <code>metadata.labels.release</code> to the name of label selected by your Prometheus.</p>
+<p>For a high availability setup where the application controller runs multiple replicas, a <code>ServiceMonitor</code> works as expected because endpoint discovery scrapes every controller pod. Other scrapers that are not based on Prometheus Operator (such as Telegraf or Grafana Agent) should use Kubernetes pod or endpoint discovery rather than a ClusterIP target, as scraping the ClusterIP collects metrics from only one replica per request.</p>
+<pre><code class="language-yaml">apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: argocd-metrics
+  labels:
+    release: prometheus-operator
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: argocd-metrics
+  endpoints:
+    - port: metrics
+</code></pre>
+<p>For notifications controller, you need to additionally add following:</p>
+<pre><code class="language-yaml">apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: argocd-notifications-controller
+  labels:
+    release: prometheus-operator
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: argocd-notifications-controller-metrics
+  endpoints:
+    - port: metrics
+</code></pre>
+<p>For the optional Source Hydrator commit server component, you can add the following:</p>
+<pre><code class="language-yaml">apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: argocd-commit-server-metrics
+  labels:
+    release: prometheus-operator
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: argocd-commit-server
+  endpoints:
+    - port: metrics
+</code></pre>
+<h3 id="ref-77-dashboards">Dashboards</h3>
+<p>You can find an example Grafana dashboard or check the demo instance dashboard.</p>
+<h2 id="ref-78-sync-options">Sync options</h2>
+<p><a href="https://github.com/argoproj/argo-cd/blob/master/docs/user-guide/sync-options.md">Source · argoproj/argo-cd</a></p>
+<p>Argo CD allows users to customize some aspects of how it syncs the desired state in the target cluster. Some Sync Options can be defined as annotations in a specific resource. Most of the Sync Options are configured in the Application resource <code>spec.syncPolicy.syncOptions</code> attribute. Multiple Sync Options which are configured with the <code>argocd.argoproj.io/sync-options</code> annotation can be concatenated with a <code>,</code> in the annotation value; white-space will be trimmed.</p>
+<h3 id="ref-79-no-prune-resources">No Prune Resources</h3>
+<p>You may wish to prevent an object from being pruned:</p>
+<pre><code class="language-yaml">metadata:
+  annotations:
+    argocd.argoproj.io/sync-options: Prune=false
+</code></pre>
+<p>It is also possible to set this option as a default option on the application level:</p>
+<pre><code class="language-yaml">apiVersion: argoproj.io/v1alpha1
+kind: Application
+spec:
+  syncPolicy:
+    syncOptions:
+      - Prune=false
+</code></pre>
+<p>Note that setting a Prune sync option on the resource will always override a Prune sync policy defined in the Application.</p>
+<p>The app will be out of sync if Argo CD expects a resource to be pruned. You may wish to use this along with compare options.</p>
+<h3 id="ref-80-resource-pruning-with-confirmation">Resource Pruning With Confirmation</h3>
+<p>Resources such as Namespaces are critical and should not be pruned without confirmation. You can set the <code>Prune=confirm</code> sync option to require manual confirmation before pruning.</p>
+<pre><code class="language-yaml">metadata:
+  annotations:
+    argocd.argoproj.io/sync-options: Prune=confirm
+</code></pre>
+<p>To confirm the pruning you can use Argo CD UI, CLI or manually apply the <code>argocd.argoproj.io/deletion-approved: </code> annotation to the application.</p>
+<p>If a resource with <code>Prune=confirm</code> has been pruned, the sync operation will remain in a Syncing state until pruning is confirmed. The UI will look similar to this, with the "Confirm Pruning" button available to complete the sync:</p>
+<pre><code class="language-yaml">apiVersion: argoproj.io/v1alpha1
+kind: Application
+spec:
+  syncPolicy:
+    syncOptions:
+      - Prune=confirm
+</code></pre>
+<h3 id="ref-81-disable-kubectl-validation">Disable Kubectl Validation</h3>
+<p>For a certain class of objects, it is necessary to <code>kubectl apply</code> them using the <code>--validate=false</code> flag. Examples of this are Kubernetes types which uses <code>RawExtension</code>, such as ServiceCatalog. You can do that using this annotation:</p>
+<pre><code class="language-yaml">metadata:
+  annotations:
+    argocd.argoproj.io/sync-options: Validate=false
+</code></pre>
+<p>If you want to exclude a whole class of objects globally, consider setting <code>resource.customizations</code> in system level configuration.</p>
+<h3 id="ref-82-skip-dry-run-for-new-custom-resources-types">Skip Dry Run for new custom resources types</h3>
+<p>The CRD manifest is part of the same sync. Then Argo CD will automatically skip the dry run, the CRD will be applied and the resource can be created.</p>
+<p>In some cases the CRD is not part of the sync, but it could be created in another way, e.g. by a controller in the cluster. An example is gatekeeper, which creates CRDs in response to user defined <code>ConstraintTemplates</code>. Argo CD cannot find the CRD in the sync and will fail with the error <code>the server could not find the requested resource</code>.</p>
+<p>To skip the dry run for missing resource types, use the following annotation:</p>
+<pre><code class="language-yaml">metadata:
+  annotations:
+    argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
+</code></pre>
+<p>The dry run will still be executed if the CRD is already present in the cluster.</p>
+<p>It is also possible to skip dry run on missing resource for all application resources. You can set the <code>SkipDryRunOnMissingResource=true</code> sync option to skip dry run on missing resource</p>
+<pre><code class="language-yaml">apiVersion: argoproj.io/v1alpha1
+kind: Application
+spec:
+  syncPolicy:
+    syncOptions:
+      - SkipDryRunOnMissingResource=true
+</code></pre>
+<h3 id="ref-83-no-resource-deletion">No Resource Deletion</h3>
+<p>For certain resources you might want to retain them even after your application is deleted, e.g. for Persistent Volume Claims. In such situations you can stop those resources from being cleaned up during app deletion by using the following annotation:</p>
+<pre><code class="language-yaml">metadata:
+  annotations:
+    argocd.argoproj.io/sync-options: Delete=false
+</code></pre>
+<p>Note that setting a Delete sync option on the resource will always override a Delete sync policy defined in the Application.</p>
+<h3 id="ref-84-resource-deletion-with-confirmation">Resource Deletion With Confirmation</h3>
+<p>Resources such as Namespaces are critical and should not be deleted without confirmation. You can set the <code>Delete=confirm</code> sync option to require manual confirmation before deletion.</p>
+<p>To confirm the deletion you can use Argo CD UI, CLI or manually apply the <code>argocd.argoproj.io/deletion-approved: </code> annotation to the application.</p>
+<h3 id="ref-85-apply-resources-outofsync-only">Apply Resources OutOfSync Only</h3>
+<p>The default behavior when syncing your application is to apply every object in the application. For applications containing thousands of objects, this takes quite a long time and puts undue pressure on the Kubernetes API server. It will also significantly increase the size of the <code>status.operationState.syncResult.resources</code> field, which may impact the Kubernetes database.</p>
+<p>Turning on the sync option will sync only out-of-sync resources.</p>
+<p>Unlike Selective Sync, when <code>ApplyOutOfSyncOnly</code> is enabled, Sync Hooks will still run and the sync will be recorded in the history.</p>
+<p>Set sync option via argocd cli</p>
+<h3 id="ref-86-resources-prune-deletion-propagation-policy">Resources Prune Deletion Propagation Policy</h3>
+<p>By default, extraneous resources get pruned using the foreground deletion policy. The propagation policy can be controlled using the <code>PrunePropagationPolicy</code> sync option. Supported policies are background, foreground, and orphan. More information about those policies can be found in the Kubernetes Garbage Collection documentation.</p>
+<h3 id="ref-87-prune-last">Prune Last</h3>
+<p>This feature is to allow the ability for resource pruning to happen as a final, implicit wave of a sync operation, after the other resources have been deployed and become healthy, and after all other waves completed successfully.</p>
+<p>This can also be configured at individual resource level.</p>
+<h2 id="ref-88-best-practices">Best practices</h2>
+<p><a href="https://github.com/argoproj/argo-cd/blob/master/docs/user-guide/best_practices.md">Source · argoproj/argo-cd</a></p>
+<h3 id="ref-89-separating-config-vs-source-code-repositories">Separating Config Vs. Source Code Repositories</h3>
+<p>It provides a clean separation of application code vs. application config. There will be times when you wish to modify just the manifests without triggering an entire CI build. For example, you likely do <em>not</em> want to trigger a build if you simply wish to bump the number of replicas in a Deployment spec.</p>
+<p>Cleaner audit log. For auditing purposes, a repo which only holds configuration will have a much cleaner Git history of what changes were made, without the noise coming from check-ins due to normal development activity.</p>
+<p>Your application may comprise services built from multiple Git repositories, but is deployed as a single unit. Oftentimes, microservices applications comprise services with different versioning schemes, and release cycles (e.g. ELK, Kafka + ZooKeeper). It may not make sense to store the manifests in one of the source code repositories of a single component.</p>
+<p>Separation of access. The developers who are developing the application, may not necessarily be the same people who can/should push to production environments, either intentionally or unintentionally. By having separate repos, commit access can be given to the source code repo, and not the application config repo.</p>
+<p>If you are automating your CI pipeline, pushing manifest changes to the same Git repository can trigger an infinite loop of build jobs and Git commit triggers. Having a separate repo to push config changes to, prevents this from happening.</p>
+<h3 id="ref-90-leaving-room-for-imperativeness">Leaving Room For Imperativeness</h3>
+<p>It may be desired to leave room for some imperativeness/automation, and not have everything defined in your Git manifests. For example, if you want the number of your deployment's replicas to be managed by Horizontal Pod Autoscaler, then you would not want to track <code>replicas</code> in Git.</p>
+<h3 id="ref-91-ensuring-manifests-at-git-revisions-are-truly-immutable">Ensuring Manifests At Git Revisions Are Truly Immutable</h3>
+<p>When using templating tools like <code>helm</code> or <code>kustomize</code>, it is possible for manifests to change their meaning from one day to the next. This is typically caused by changes made to an upstream helm repository or kustomize base.</p>
+<p>For example, consider the following kustomization.yaml</p>
+<pre><code class="language-yaml">resources:
+- github.com/argoproj/argo-cd//manifests/cluster-install
+</code></pre>
+<p>The above kustomization has a remote base to the HEAD revision of the argo-cd repo. Since this is not a stable target, the manifests for this kustomize application can suddenly change meaning, even without any changes to your own Git repository.</p>
+<p>A better version would be to use a Git tag or commit SHA. For example:</p>
+<pre><code class="language-yaml">bases:
+- github.com/argoproj/argo-cd//manifests/cluster-install?ref=v0.11.1
+</code></pre>
+<h2 id="ref-92-declarative-setup">Declarative setup</h2>
+<p><a href="https://github.com/argoproj/argo-cd/blob/master/docs/operator-manual/declarative-setup.md">Source · argoproj/argo-cd</a></p>
+<p>Argo CD applications, projects and settings can be defined declaratively using Kubernetes manifests. These can be updated using <code>kubectl apply</code>, without needing to touch the <code>argocd</code> command-line tool.</p>
+<h3 id="ref-93-quick-reference">Quick Reference</h3>
+<p>All resources, including <code>Application</code> and <code>AppProject</code> specs, have to be installed in the Argo CD namespace (by default <code>argocd</code>).</p>
+<h3 id="ref-94-atomic-configuration">Atomic configuration</h3>
+<p>For each specific kind of ConfigMap and Secret resource, there is only a single supported resource name (as listed in the above table) - if you need to merge things you need to do it before creating them.</p>
+<p>A note about ConfigMap resources &gt; &gt; Be sure to annotate your ConfigMap resources using the label <code>app.kubernetes.io/part-of: argocd</code>, otherwise Argo CD will not be able to use them.</p>
+<h3 id="ref-95-multiple-configuration-objects">Multiple configuration objects</h3>
+<p>For <code>Application</code> and <code>AppProject</code> resources, the name of the resource equals the name of the application or project within Argo CD. This also means that application and project names are unique within a given Argo CD installation - you cannot have the same application name for two different applications.</p>
+<h3 id="ref-96-applications">Applications</h3>
+<p><code>source</code> reference to the desired state in Git (repository, revision, path, environment)</p>
+<p><code>destination</code> reference to the target cluster and namespace. For the cluster one of server or name can be used, but not both (which will result in an error). Under the hood when the server is missing, it is calculated based on the name and used for any operations.</p>
+<p>A minimal Application spec is as follows:</p>
+<pre><code class="language-yaml">apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: guestbook
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/argoproj/argocd-example-apps.git
+    targetRevision: HEAD
+    path: guestbook
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: guestbook
+</code></pre>
+<p>The namespace must match the namespace of your Argo CD instance - typically this is <code>argocd</code>.</p>
+<p>The guestbook example has no <code>Namespace</code> manifest, so the <code>guestbook</code> namespace must exist, or add the <code>CreateNamespace=true</code> sync option. &gt; Without an automated sync policy, the application must be synced manually.</p>
+<p>When creating an application from a Helm repository, the <code>chart</code> attribute must be specified instead of the <code>path</code> attribute within <code>spec.source</code>.</p>
+<pre><code class="language-yaml">spec:
+  project: default
+  source:
+    repoURL: https://argoproj.github.io/argo-helm
+    chart: argo
+</code></pre>
+<p>Without the <code>resources-finalizer.argocd.argoproj.io</code> finalizer, deleting an application will not delete the resources it manages. To perform a cascading delete, you must add the finalizer. See App Deletion.</p>
+<pre><code class="language-yaml">metadata:
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+</code></pre>
+<h3 id="ref-97-app-of-apps">App of Apps</h3>
+<p>You can create an app that creates other apps, which in turn can create other apps. This allows you to declaratively manage a group of apps that can be deployed and configured in concert.</p>
+<h3 id="ref-98-projects">Projects</h3>
+<p><code>sourceRepos</code> reference to the repositories that applications within the project can pull manifests from.</p>
+<p><code>destinations</code> reference to clusters and namespaces that applications within the project can deploy into.</p>
+<p><code>roles</code> list of entities with definitions of their access to resources within the project.</p>
+<p>Projects which can deploy to the Argo CD namespace grant admin access &gt; &gt; If a Project's <code>destinations</code> configuration allows deploying to the namespace in which Argo CD is installed, then &gt; Applications under that project have admin-level access. RBAC access &gt; to admin-level Projects should be carefully restricted, and push access to allowed <code>sourceRepos</code> should be limited &gt; to only admins.</p>
+<p><code>namespaceResourceWhitelist</code> also determines which child resources are visible in the Application resource tree in the UI. To observe workload children such as <code>Pod</code> and <code>apps/ReplicaSet</code> under a <code>Deployment</code>, those GroupKinds must be included in the whitelist. See Projects for details.</p>
+<h3 id="ref-99-repositories">Repositories</h3>
+<p>Some Git hosters - notably GitLab and possibly on-premise GitLab instances as well - require you to &gt; specify the <code>.git</code> suffix in the repository URL, otherwise they will send a HTTP 301 redirect to the &gt; repository URL suffixed with <code>.git</code>. Argo CD will not follow these redirects, so you have to &gt; adjust your repository URL to be suffixed with <code>.git</code>.</p>
+<p>Repository details are stored in secrets. To configure a repo, create a secret which contains repository details. Consider using bitnami-labs/sealed-secrets to store an encrypted secret definition as a Kubernetes manifest. Each repository must have a <code>url</code> field and, depending on whether you connect using HTTPS, SSH, GitHub App or Azure Service Principal, <code>username</code> and <code>password</code> (for HTTPS), <code>sshPrivateKey</code> (for SSH), <code>githubAppPrivateKey</code> (for GitHub App) or <code>azureServicePrincipalClientSecret</code> (for Azure Service Principal). Credentials can be scoped to a project using the optional <code>project</code> field. When omitted, the credential will be used as the default for all projects without a scoped credential.</p>
+<p>The Kubernetes documentation has instructions for creating a secret containing a private key.</p>
+<p>Refer to Azure Container Registry/Azure Repos using Azure Workload Identity</p>
+<p>A registry served over plain HTTP, such as a local registry in a test cluster, must be marked with <code>insecureOCIForceHttp: "true"</code> (the CLI flag is <code>--insecure-oci-force-http</code>); otherwise Argo CD connects with TLS and the connection fails. The field applies to <code>type: oci</code> repositories and to Helm repositories with <code>enableOCI: "true"</code>. Since Argo CD 3.5, a plain-HTTP registry that a chart's OCI dependencies come from needs its own repository secret with this field as well.</p>
+<h2 id="ref-100-high-availability">High availability</h2>
+<p><a href="https://github.com/argoproj/argo-cd/blob/master/docs/operator-manual/high_availability.md">Source · argoproj/argo-cd</a></p>
+<p>Argo CD is largely stateless. All data is persisted as Kubernetes objects, which in turn is stored in Kubernetes' etcd. Redis is only used as a disposable cache and can be safely rebuilt without service disruption.</p>
+<p>A set of HA manifests are provided for users who wish to run Argo CD in a highly available manner. This runs more containers, and runs Redis in HA mode.</p>
+<p>The HA installation will require at least three different nodes due to pod anti-affinity rule in the &gt; specs. Additionally, IPv6 only clusters are not supported.</p>
+<h3 id="ref-101-argocd-repo-server">argocd-repo-server</h3>
+<p>The <code>argocd-repo-server</code> is responsible for cloning Git repository, keeping it up to date and generating manifests using the appropriate tool.</p>
+<p><code>argocd-repo-server</code> fork/exec config management tools to generate manifests. The fork can fail due to lack of memory or limit on the number of OS threads. The <code>--parallelismlimit</code> flag controls how many manifests generations are running concurrently and helps avoid OOM kills.</p>
+<p>The <code>argocd-repo-server</code> ensures that repository is in the clean state during the manifest generation using config management tools such as Kustomize, Helm or custom plugin. As a result Git repositories with multiple applications might affect repository server performance. Read Monorepo Scaling Considerations for more information.</p>
+<p><code>argocd-repo-server</code> clones the repository into <code>/tmp</code> (or the path specified in the <code>TMPDIR</code> env variable). The pod might run out of disk space if it has too many repositories or if the repositories have a lot of files. To avoid this problem mount a persistent volume.</p>
+<p><code>argocd-repo-server</code> uses <code>git ls-remote</code> to resolve ambiguous revisions such as <code>HEAD</code>, a branch or a tag name. This operation happens frequently and might fail. To avoid failed syncs use the <code>ARGOCD_GIT_ATTEMPTS_COUNT</code> environment variable to retry failed requests.</p>
+<p><code>--filter=tree:0</code> limits object transfer only when the Git server supports partial-fetch object filtering. On &gt; self-hosted servers, enable <code>uploadpack.allowFilter</code> &gt; and ensure <code>tree</code> filters are allowed before enabling this optimization. Otherwise, Git ignores the filter and the &gt; targeted <code>HEAD</code> query may transfer the complete tip tree on every revision-cache refresh. Argo CD logs a warning &gt; when Git reports that the filter was ignored.</p>
+<p><code>--git-ls-remote-optimized</code> is a global repo-server flag. Configure it consistently across all repo-server replicas. &gt; During a rolling update, the optimized and default resolvers use separate cache entries, so mutable refs might briefly &gt; resolve from snapshots captured at different times.</p>
+<p>The heads/tags query and targeted <code>HEAD</code> query run concurrently, and each receives the configured Git request timeout. &gt; The optimized cache refresh can therefore wait up to one Git request timeout before falling back to the default resolver.</p>
+<p><code>argocd-repo-server</code> Every 3m (by default) Argo CD checks for changes to the app manifests. Argo CD assumes by default that manifests only change when the repo changes, so it caches the generated manifests (for 24h by default). With Kustomize remote bases, or in case a Helm chart gets changed without bumping its version number, the expected manifests can change even though the repo has not changed. By reducing the cache time, you can get the changes without waiting for 24h. Use <code>--repo-cache-expiration duration</code>, and we'd suggest in low volume environments you try <code>1h</code>. Bear in mind that this will negate the benefits of caching if set too low.</p>
+<p><code>argocd-repo-server</code> executes config management tools such as <code>helm</code> or <code>kustomize</code> and enforces a 90 second timeout. This timeout can be changed by using the <code>ARGOCD_EXEC_TIMEOUT</code> env variable. The value should be in the Go time duration string format, for example, <code>2m30s</code>.</p>
+<p><code>argocd-repo-server</code> will issue a <code>SIGTERM</code> signal to a command that has elapsed the <code>ARGOCD_EXEC_TIMEOUT</code>. In most cases, well-behaved commands will exit immediately when receiving the signal. However, if this does not happen, <code>argocd-repo-server</code> will wait an additional timeout of <code>ARGOCD_EXEC_FATAL_TIMEOUT</code> and then forcefully exit the command with a <code>SIGKILL</code> to prevent stalling. Note that a failure to exit with <code>SIGTERM</code> is usually a bug in either the offending command or in the way <code>argocd-repo-server</code> calls it and should be reported to the issue tracker for further investigation.</p>
+<p>When using the <code>discovery</code> option in Config Management Plugins (CMP), <code>argocd-repo-server</code> copies the repository (or only the files specified via the <code>argocd.argoproj.io/manifest-generate-paths</code> annotation) into a separate directory for each plugin. This can place a heavy load on disk resources for a argocd-repo-server, especially if the repository contains large files. To mitigate this, consider disabling <code>discovery</code> or using Plugin tar stream exclusions.</p>
+<p><code>ARGOCD_ENABLE_GRPC_TIME_HISTOGRAM</code> - Is an environment variable that enables collecting RPC performance metrics. Enable it if you need to troubleshoot performance issues. Note: This metric is expensive to both query and store!</p>
+<h3 id="ref-102-argocd-application-controller">argocd-application-controller</h3>
+<p>The <code>argocd-application-controller</code> uses <code>argocd-repo-server</code> to get generated manifests and Kubernetes API server to get the actual cluster state.</p>
+<p>each controller replica uses two separate queues to process application reconciliation (milliseconds) and app syncing (seconds). The number of queue processors for each queue is controlled by <code>--status-processors</code> (20 by default) and <code>--operation-processors</code> (10 by default) flags. Increase the number of processors if your Argo CD instance manages too many applications. For 1000 applications, we use 50 for <code>--status-processors</code> and 25 for <code>--operation-processors</code></p>
+<p>when the Source Hydrator is enabled, the controller hydrates manifests using a separate queue whose concurrency is controlled by the <code>--hydration-processors</code> flag (5 by default). The hydration queue is keyed by source repo, target revision, and destination branch, so the same key is never hydrated by more than one processor at a time; increasing the count only parallelizes hydration across distinct keys. Increase it if a single controller hydrates many independent repositories or branches and hydration becomes a bottleneck.</p>
+<h2 id="ref-103-sources-and-reuse">Sources and reuse</h2>
+<p>The extended reference contains selected passages from the projects below. The excerpts have been reorganized, shortened and reformatted for CheatNotes. Their original authors retain copyright. Each adapted portion follows the license listed for its source. The starter examples and practice exercise are separate from those excerpts.</p>
+<ul>
+<li>argoproj/argo-cd contributors — Apache 2.0</li>
+</ul>
+<p><a href="SOURCES.txt">Source list</a> · <a href="reference-sources.zip">License notices and source materials</a></p>
+
+<!-- POST BODY END -->
+</div>
+<nav class="more-guides" aria-label="Related guides"><strong>More in DevOps Tools</strong><div><a href="../gitlab-ci/">GitLab CI/CD ↗</a><a href="../jenkins/">Jenkins ↗</a><a href="../circleci/">CircleCI ↗</a><a href="../../#cat-8">View all 20</a></div></nav><div class="neighbors" role="navigation" aria-label="Adjacent cheat sheets"><a rel="prev" href="../ansible/"><small>← Previous</small><strong>Ansible</strong><span>DevOps Tools</span></a><a rel="next" href="../caddy/"><small>Next →</small><strong>Caddy</strong><span>DevOps Tools</span></a></div><a class="back" href="../../#library">← All cheat sheets</a></div>
+<aside id="outline"><b data-i="onThisPage">On this page</b><a href="#command-guide">Argo CD commands</a><a href="#quick-reference">Quick reference</a><a href="#before-you-start">Before you start</a><a href="#starter-files">Starter files</a><a href="#compare-the-two-states">Compare the two states</a><a href="#sync-a-reviewed-revision">Sync a reviewed revision</a><a href="#troubleshooting">Troubleshooting</a><a href="#further-reading">Further reading</a><a href="#ref-1-practice-lab">Practice lab</a><a href="#ref-3-argo-cd-reference">Argo CD reference</a><a href="#ref-4-getting-started">Getting started</a><a href="#ref-13-helm">Helm</a><a href="#ref-23-diffing">Diffing</a><a href="#ref-30-projects">Projects</a><a href="#ref-38-auto-sync">Auto sync</a><a href="#ref-46-kustomize">Kustomize</a><a href="#ref-55-parameters">Parameters</a><a href="#ref-59-sync-waves">Sync waves</a><a href="#ref-64-metrics">Metrics</a><a href="#ref-78-sync-options">Sync options</a><a href="#ref-88-best-practices">Best practices</a><a href="#ref-92-declarative-setup">Declarative setup</a><a href="#ref-100-high-availability">High availability</a><a href="#ref-103-sources-and-reuse">Sources and reuse</a></aside></div>
+<div class="floats"><button class="settings" aria-label="Reading settings" title="Settings"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 7h5m4 0h11M2 17h11m4 0h5"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg></button><a href="#top" aria-label="Back to top">↑</a></div>
+<dialog id="prefs"><div class="cap"><strong data-i="settings">Settings</strong><button data-close aria-label="Close">✕</button></div><div id="options"></div></dialog>
+<dialog id="zoom"><button data-close aria-label="Close">✕</button><img alt="Expanded diagram"></dialog>
+</main>
+<footer><div class="wrap"><div class="columns"><div><a class="brand" href="../../"><img src="../../assets/mark.svg" width="36" height="36" alt="">CheatNotes</a><p>Open-source references for programming, databases, and security.</p><a href="mailto:awjunaid@proton.me">awjunaid@proton.me</a></div><div><h2>Explore</h2><a href="../../#library">Cheat sheets</a><a href="../../#bookmarks">Bookmarks</a><a href="../../about/">About us</a></div><div><h2>Community</h2><a href="../../contribution/">Contribute</a><a href="../../contact/">Contact</a><a href="https://github.com/cheatnotes/cheatnotes">GitHub ↗</a></div><div><h2>Policies</h2><a href="../../privacy-policy/">Privacy policy</a><a href="../../terms-and-conditions/">Terms and conditions</a><a href="https://github.com/cheatnotes/cheatnotes/blob/main/SECURITY.md">Security policy ↗</a></div></div><div class="bottom"><span>© <span id="year">2026</span> Cheat Notes For Dummies</span><div><button id="sharelink">Copy page link</button><a href="#top">Back to top ↑</a></div></div></div></footer><div role="status" id="toast"></div><script defer src="../../assets/common.js"></script>
+<script src="../../assets/vendor/purify.js"></script>
+<script src="../../assets/vendor/marked.js"></script>
+<script src="../../assets/markdown.js"></script>
+<script src="../../assets/reader.js"></script><script>if(location.protocol==='file:')for(const a of document.links){const h=a.getAttribute('href');if(h && /^\.\.?\/[^#]*\/(?:#.*)?$|^\.\.?\/?(?:#.*)?$/.test(h))a.href=h.replace(/\/(?=#|$)/,'/index.html')}</script><script src="../../assets/header.js"></script><script src="../../assets/commands.js"></script><a class="support-fallback" href="https://www.buymeacoffee.com/awjunaid" target="_blank" rel="noopener noreferrer">Buy me a coffee ↗</a>
+<script defer data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="awjunaid" data-description="Support me on Buy me a coffee!" data-message="Support my work and help me create more free cybersecurity, programming, and technical resources." data-color="#FF5F5F" data-position="Right" data-x_margin="18" data-y_margin="18"></script></body></html>

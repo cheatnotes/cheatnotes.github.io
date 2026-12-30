@@ -1,0 +1,1028 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="tR05lOekMlvyW2aQhkb6RSHb5uMJy-KS9ENMnnBA7nk" />
+<meta name="msvalidate.01" content="C478675322B3A175B29EBD6032D910E5" />
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TB678975"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ansible Cheat Sheet | CheatNotes</title>
+<meta name="description" content="Ansible cheat sheet. Run a local playbook, preview file changes and verify idempotence on a second pass. Browse the guide or download the PDF.">
+<link rel="canonical" href="https://cheatnotes.github.io/cheatsheets/ansible/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="theme-color" content="#f2fcf6">
+<meta name="application-name" content="CheatNotes">
+<meta name="author" content="CheatNotes">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="CheatNotes">
+<meta property="og:url" content="https://cheatnotes.github.io/cheatsheets/ansible/">
+<meta property="og:title" content="Ansible Cheat Sheet | CheatNotes">
+<meta property="og:description" content="Ansible cheat sheet. Run a local playbook, preview file changes and verify idempotence on a second pass. Browse the guide or download the PDF.">
+<meta property="og:image" content="https://cheatnotes.github.io/social-images/ansible.png">
+<meta property="og:image:secure_url" content="https://cheatnotes.github.io/social-images/ansible.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ansible Cheat Sheet by CheatNotes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ansible Cheat Sheet | CheatNotes">
+<meta name="twitter:description" content="Ansible cheat sheet. Run a local playbook, preview file changes and verify idempotence on a second pass. Browse the guide or download the PDF.">
+<meta name="twitter:image" content="https://cheatnotes.github.io/social-images/ansible-twitter.png">
+<meta name="twitter:image:alt" content="Ansible Cheat Sheet by CheatNotes">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Ansible Cheat Sheet", "description": "Ansible cheat sheet. Run a local playbook, preview file changes and verify idempotence on a second pass. Browse the guide or download the PDF.", "url": "https://cheatnotes.github.io/cheatsheets/ansible/", "mainEntityOfPage": "https://cheatnotes.github.io/cheatsheets/ansible/", "author": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/"}, "image": "https://cheatnotes.github.io/social-images/ansible.png", "inLanguage": "en", "keywords": ["Ansible Cheat Sheet", "DevOps Tools", "Ansible examples", "Ansible reference"], "articleSection": "DevOps Tools", "publisher": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/", "logo": "https://cheatnotes.github.io/assets/apple-touch-icon.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CheatNotes", "item": "https://cheatnotes.github.io/"}, {"@type": "ListItem", "position": 2, "name": "DevOps Tools", "item": "https://cheatnotes.github.io/#cat-8"}, {"@type": "ListItem", "position": 3, "name": "Ansible Cheat Sheet", "item": "https://cheatnotes.github.io/cheatsheets/ansible/"}]}]}</script>
+<link rel="stylesheet" href="../../assets/site.css"><meta name="keywords" content="Ansible Cheat Sheet, DevOps Tools, Ansible examples, Ansible reference"><link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/markdown.css">
+<link rel="stylesheet" href="../../assets/header.css">
+<link rel="stylesheet" href="../../assets/commands.css"></head>
+<body id="top">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TB678975" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<header class="mast"><div class="wrap">
+<a class="brand" href="../../" aria-label="CheatNotes home"><img src="../../assets/mark.svg" width="36" height="36" alt=""><span>Cheat<b>Notes</b></span></a>
+<nav aria-label="Main" id="main-nav"><a id="browse" aria-current="true" href="../../#library"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m16 6 4 14" />
+  <path d="M12 6v14" />
+  <path d="M8 8v12" />
+  <path d="M4 4v16" />
+</svg>Cheat sheets</a><a id="saved" href="../../#bookmarks"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+</svg>Bookmarks<span id="count"></span></a><a  href="../../contribution/">Contribute</a><a id="about" href="../../about/">About</a><a class="reach" href="../../contact/">Contact</a></nav>
+<div class="head-tools"><a class="head-find" aria-label="Search cheat sheets" title="Search cheat sheets" href="../../#find-"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" />
+</svg></a>
+<a class="github" href="https://github.com/cheatnotes/cheatnotes.github.io" target="_blank" rel="noopener" aria-label="GitHub repository"><img src="../../assets/github.svg" width="19" height="19" alt=""><span>GitHub</span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg></a>
+<button class="menu-btn" aria-controls="main-nav" aria-expanded="false" aria-label="Open navigation"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <line x1="4" x2="20" y1="12" y2="12" />
+  <line x1="4" x2="20" y1="6" y2="6" />
+  <line x1="4" x2="20" y1="18" y2="18" />
+</svg></button></div>
+</div></header>
+<main id="reader" data-slug="ansible">
+<div id="progressline"></div>
+<div class="strip"><div class="crumbs"><a href="../../">Home</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><a href="../../#cat-8">DevOps Tools</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><strong>Ansible</strong></div>
+<div class="controls"><button id="sides" data-i="docsBtn">Docs</button><button id="tocToggle" data-i="onThisPage">On this page</button><button id="theme">Light</button><button class="settings" data-i="settings">Settings</button></div></div>
+<div class="columns3">
+<aside id="libraryside" aria-label="Cheat sheet navigation"><div class="libhead"><div class="tabbar"><button id="libtab" aria-pressed="true">Library · 182</button><button id="topictab" aria-pressed="false">Topics</button></div><label class="libsearch"><i class="glyph search-icon"></i><input type="search" id="filtertopic" autocomplete="off" aria-label="Search cheat sheets" placeholder="Search sheets…"></label></div><div id="directory"><details data-category="Programming"><summary>Programming<span>27</span></summary><a href="../assembly-language/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../c/"><img src="../../assets/c.svg" width="17" height="17" alt="">C</a><a href="../csharp/"><img src="../../assets/csharp.svg" width="17" height="17" alt="">C#</a><a href="../cpp/"><img src="../../assets/cplusplus.svg" width="17" height="17" alt="">C++</a><a href="../dart/"><img src="../../assets/dart.svg" width="17" height="17" alt="">Dart</a><a href="../erlang/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Erlang</a><a href="../fortran/"><img src="../../assets/icons/sigma.svg" width="17" height="17" alt="">Fortran</a><a href="../go/"><img src="../../assets/go.svg" width="17" height="17" alt="">Go</a><a href="../java/"><img src="../../assets/java.svg" width="17" height="17" alt="">Java</a><a href="../javascript/"><img src="../../assets/javascript.svg" width="17" height="17" alt="">JavaScript</a><a href="../json/"><img src="../../assets/icons/braces.svg" width="17" height="17" alt="">JSON</a><a href="../julia/"><img src="../../assets/icons/orbit.svg" width="17" height="17" alt="">Julia</a><a href="../kotlin/"><img src="../../assets/kotlin.svg" width="17" height="17" alt="">Kotlin</a><a href="../mastering-python/"><img src="../../assets/icons/book-marked.svg" width="17" height="17" alt="">Mastering Python</a><a href="../matlab/"><img src="../../assets/icons/chart-spline.svg" width="17" height="17" alt="">MATLAB</a><a href="../perl/"><img src="../../assets/perl.svg" width="17" height="17" alt="">Perl</a><a href="../php/"><img src="../../assets/php.svg" width="17" height="17" alt="">PHP</a><a href="../powershell-reference/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">PowerShell Essentials</a><a href="../python/"><img src="../../assets/python.svg" width="17" height="17" alt="">Python</a><a href="../r/"><img src="../../assets/icons/chart-scatter.svg" width="17" height="17" alt="">R</a><a href="../ruby/"><img src="../../assets/ruby.svg" width="17" height="17" alt="">Ruby</a><a href="../rust/"><img src="../../assets/rust.svg" width="17" height="17" alt="">Rust</a><a href="../secure-scripting/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">Secure Scripting</a><a href="../swift/"><img src="../../assets/swift.svg" width="17" height="17" alt="">Swift</a><a href="../typescript/"><img src="../../assets/typescript.svg" width="17" height="17" alt="">TypeScript</a><a href="../webassembly/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">WebAssembly</a><a href="../windows-batch/"><img src="../../assets/icons/file-code.svg" width="17" height="17" alt="">Windows Batch</a></details><details data-category="Databases"><summary>Databases<span>13</span></summary><a href="../database-controls/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Hardening</a><a href="../elasticsearch/"><img src="../../assets/elasticsearch.svg" width="17" height="17" alt="">Elasticsearch</a><a href="../mariadb/"><img src="../../assets/mariadb.svg" width="17" height="17" alt="">MariaDB</a><a href="../mongodb/"><img src="../../assets/mongodb.svg" width="17" height="17" alt="">MongoDB</a><a href="../mysql/"><img src="../../assets/mysql.svg" width="17" height="17" alt="">MySQL</a><a href="../nosql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">NoSQL</a><a href="../oracledb/"><img src="../../assets/oracle.svg" width="17" height="17" alt="">Oracle Database</a><a href="../postgresql/"><img src="../../assets/postgresql.svg" width="17" height="17" alt="">PostgreSQL</a><a href="../redis/"><img src="../../assets/redis.svg" width="17" height="17" alt="">Redis</a><a href="../query-design/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">Secure Query Design</a><a href="../sql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">SQL</a><a href="../mssql/"><img src="../../assets/microsoftsqlserver.svg" width="17" height="17" alt="">SQL Server</a><a href="../sqlite/"><img src="../../assets/sqlite.svg" width="17" height="17" alt="">SQLite</a></details><details data-category="Security"><summary>Security<span>25</span></summary><a href="../access-models/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Access Control Models</a><a href="../cryptography/"><img src="../../assets/icons/lock-keyhole.svg" width="17" height="17" alt="">Applied Cryptography</a><a href="../assessment-scope/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Assessment Scope</a><a href="../defensive-tools/"><img src="../../assets/icons/shield-plus.svg" width="17" height="17" alt="">Defensive Security Tools</a><a href="../dependency-audits/"><img src="../../assets/icons/package-check.svg" width="17" height="17" alt="">Dependency Audits</a><a href="../forensic-response/"><img src="../../assets/icons/fingerprint.svg" width="17" height="17" alt="">Forensic Response</a><a href="../framework-controls/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">Framework Security</a><a href="../hardware-controls/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Hardware Protection</a><a href="../js-sql-injection/"><img src="../../assets/icons/file-lock-2.svg" width="17" height="17" alt="">JavaScript SQL Safety</a><a href="../layer-2-security/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Layer 2 Security</a><a href="../layered-controls/"><img src="../../assets/icons/shield.svg" width="17" height="17" alt="">Layered Defenses</a><a href="../osint-ethics/"><img src="../../assets/icons/scale.svg" width="17" height="17" alt="">OSINT Ethics</a><a href="../owasp-checklist/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">OWASP Review Checklist</a><a href="../owasp-concepts/"><img src="../../assets/icons/book-open.svg" width="17" height="17" alt="">OWASP Risk Concepts</a><a href="../owasp-top-10/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">OWASP Top 10</a><a href="../privilege-review/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Privilege Review</a><a href="../responsible-reporting/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Responsible Disclosure</a><a href="../tool-governance/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Security Tool Controls</a><a href="../session-security/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Session Security</a><a href="../startup-audit/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">Startup Auditing</a><a href="../stored-sqli/"><img src="../../assets/icons/database-backup.svg" width="17" height="17" alt="">Stored SQL Injection Prevention</a><a href="../union-sql-injection-attack/"><img src="../../assets/icons/combine.svg" width="17" height="17" alt="">UNION SQL Injection Prevention</a><a href="../web-ctf/"><img src="../../assets/icons/flag.svg" width="17" height="17" alt="">Web CTF Defense</a><a href="../web-assessment/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Web Security Reviews</a><a href="../browser-security/"><img src="../../assets/icons/panels-top-left.svg" width="17" height="17" alt="">XSS Prevention</a></details><details data-category="Computer Science"><summary>Computer Science<span>11</span></summary><a href="../algorithms/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Algorithms &amp; Data Structures</a><a href="../assembly/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../binary-foundations/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Binary Foundations</a><a href="../computer-circuits/"><img src="../../assets/icons/circuit-board.svg" width="17" height="17" alt="">Computer Circuits</a><a href="../hardware/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Hardware</a><a href="../computer-organization/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Organization</a><a href="../computer-vision/"><img src="../../assets/icons/scan-eye.svg" width="17" height="17" alt="">Computer Vision</a><a href="../deep-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Deep Learning</a><a href="../large-language-models/"><img src="../../assets/icons/messages-square.svg" width="17" height="17" alt="">Large Language Models</a><a href="../local-mac/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Local MAC Addresses</a><a href="../machine-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Machine Learning</a></details><details data-category="Infrastructure"><summary>Infrastructure<span>13</span></summary><a href="../cisco-ios/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">Cisco IOS</a><a href="../cloud-systems/"><img src="../../assets/icons/cloud.svg" width="17" height="17" alt="">Cloud Systems</a><a href="../networking/"><img src="../../assets/icons/globe.svg" width="17" height="17" alt="">Computer Networking</a><a href="../container-controls/"><img src="../../assets/icons/container.svg" width="17" height="17" alt="">Container Security</a><a href="../devops/"><img src="../../assets/icons/infinity.svg" width="17" height="17" alt="">DevOps Engineering</a><a href="../industrial-security/"><img src="../../assets/icons/factory.svg" width="17" height="17" alt="">Industrial Security</a><a href="../ip-headers/"><img src="../../assets/icons/layers.svg" width="17" height="17" alt="">IP Packet Headers</a><a href="../network-boundaries/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Network Boundaries</a><a href="../service-ports/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Network Service Ports</a><a href="../tcp-ip/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">TCP/IP</a><a href="../tcpdump/"><img src="../../assets/icons/cable.svg" width="17" height="17" alt="">tcpdump</a><a href="../windows-cmd/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Windows CMD</a><a href="../wireshark/"><img src="../../assets/icons/activity.svg" width="17" height="17" alt="">Wireshark Filters</a></details><details data-category="Further Reading"><summary>Further Reading<span>8</span></summary><a href="../arp-defense/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">ARP Defense</a><a href="../database-systems/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Systems</a><a href="../kali-administration/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Kali Linux Administration</a><a href="../quantum-foundations/"><img src="../../assets/icons/atom.svg" width="17" height="17" alt="">Quantum Mechanics</a><a href="../search-operators/"><img src="../../assets/icons/search.svg" width="17" height="17" alt="">Search Operators</a><a href="../security-reporting/"><img src="../../assets/icons/file-check-2.svg" width="17" height="17" alt="">Security Assessment Reporting</a><a href="../social-engineering-defense/"><img src="../../assets/icons/users-round.svg" width="17" height="17" alt="">Social Engineering Defense</a><a href="../human-brain/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">The Human Brain</a></details><details data-category="Frameworks"><summary>Frameworks<span>20</span></summary><a href="../angular/"><img src="../../assets/icons/fw-angular.svg" width="17" height="17" alt="">Angular</a><a href="../aspnet-core/"><img src="../../assets/icons/fw-aspnet-core.svg" width="17" height="17" alt="">ASP.NET Core</a><a href="../astro/"><img src="../../assets/icons/fw-astro.svg" width="17" height="17" alt="">Astro</a><a href="../django/"><img src="../../assets/icons/fw-django.svg" width="17" height="17" alt="">Django</a><a href="../express/"><img src="../../assets/icons/fw-express.svg" width="17" height="17" alt="">Express.js</a><a href="../fastapi/"><img src="../../assets/icons/fw-fastapi.svg" width="17" height="17" alt="">FastAPI</a><a href="../fastify/"><img src="../../assets/icons/fw-fastify.svg" width="17" height="17" alt="">Fastify</a><a href="../flask/"><img src="../../assets/icons/fw-flask.svg" width="17" height="17" alt="">Flask</a><a href="../flutter/"><img src="../../assets/icons/fw-flutter.svg" width="17" height="17" alt="">Flutter</a><a href="../laravel/"><img src="../../assets/icons/fw-laravel.svg" width="17" height="17" alt="">Laravel</a><a href="../nestjs/"><img src="../../assets/icons/fw-nestjs.svg" width="17" height="17" alt="">NestJS</a><a href="../nextjs/"><img src="../../assets/icons/fw-nextjs.svg" width="17" height="17" alt="">Next.js</a><a href="../nuxt/"><img src="../../assets/icons/fw-nuxt.svg" width="17" height="17" alt="">Nuxt</a><a href="../react/"><img src="../../assets/icons/fw-react.svg" width="17" height="17" alt="">React</a><a href="../rails/"><img src="../../assets/icons/fw-rails.svg" width="17" height="17" alt="">Ruby on Rails</a><a href="../solidjs/"><img src="../../assets/icons/fw-solidjs.svg" width="17" height="17" alt="">SolidJS</a><a href="../spring-boot/"><img src="../../assets/icons/fw-spring-boot.svg" width="17" height="17" alt="">Spring Boot</a><a href="../svelte/"><img src="../../assets/icons/fw-svelte.svg" width="17" height="17" alt="">Svelte</a><a href="../sveltekit/"><img src="../../assets/icons/fw-sveltekit.svg" width="17" height="17" alt="">SvelteKit</a><a href="../vue/"><img src="../../assets/icons/fw-vue.svg" width="17" height="17" alt="">Vue.js</a></details><details data-category="DevOps Tools" open><summary>DevOps Tools<span>20</span></summary><a href="../ansible/" aria-current="page" class="current"><img src="../../assets/icons/ops-ansible.svg" width="17" height="17" alt="">Ansible</a><a href="../argo-cd/"><img src="../../assets/icons/ops-argo-cd.svg" width="17" height="17" alt="">Argo CD</a><a href="../caddy/"><img src="../../assets/icons/ops-caddy.svg" width="17" height="17" alt="">Caddy</a><a href="../circleci/"><img src="../../assets/icons/ops-circleci.svg" width="17" height="17" alt="">CircleCI</a><a href="../docker/"><img src="../../assets/icons/ops-docker.svg" width="17" height="17" alt="">Docker</a><a href="../git/"><img src="../../assets/icons/ops-git.svg" width="17" height="17" alt="">Git</a><a href="../github-actions/"><img src="../../assets/icons/ops-github-actions.svg" width="17" height="17" alt="">GitHub Actions</a><a href="../gitlab-ci/"><img src="../../assets/icons/ops-gitlab-ci.svg" width="17" height="17" alt="">GitLab CI/CD</a><a href="../grafana/"><img src="../../assets/icons/ops-grafana.svg" width="17" height="17" alt="">Grafana</a><a href="../helm/"><img src="../../assets/icons/ops-helm.svg" width="17" height="17" alt="">Helm</a><a href="../jenkins/"><img src="../../assets/icons/ops-jenkins.svg" width="17" height="17" alt="">Jenkins</a><a href="../kubernetes/"><img src="../../assets/icons/ops-kubernetes.svg" width="17" height="17" alt="">Kubernetes</a><a href="../nginx/"><img src="../../assets/icons/ops-nginx.svg" width="17" height="17" alt="">NGINX</a><a href="../opentelemetry/"><img src="../../assets/icons/ops-opentelemetry.svg" width="17" height="17" alt="">OpenTelemetry</a><a href="../opentofu/"><img src="../../assets/icons/ops-opentofu.svg" width="17" height="17" alt="">OpenTofu</a><a href="../podman/"><img src="../../assets/icons/ops-podman.svg" width="17" height="17" alt="">Podman</a><a href="../prometheus/"><img src="../../assets/icons/ops-prometheus.svg" width="17" height="17" alt="">Prometheus</a><a href="../pulumi/"><img src="../../assets/icons/ops-pulumi.svg" width="17" height="17" alt="">Pulumi</a><a href="../terraform/"><img src="../../assets/icons/ops-terraform.svg" width="17" height="17" alt="">Terraform</a><a href="../traefik/"><img src="../../assets/icons/ops-traefik.svg" width="17" height="17" alt="">Traefik</a></details><details data-category="Cloud"><summary>Cloud<span>20</span></summary><a href="../linode/"><img src="../../assets/icons/cl-linode.svg" width="17" height="17" alt="">Akamai Linode</a><a href="../alibaba-cloud/"><img src="../../assets/icons/cl-alibaba-cloud.svg" width="17" height="17" alt="">Alibaba Cloud</a><a href="../aws/"><img src="../../assets/icons/cl-aws.svg" width="17" height="17" alt="">AWS</a><a href="../backblaze/"><img src="../../assets/icons/cl-backblaze.svg" width="17" height="17" alt="">Backblaze B2</a><a href="../cloudflare/"><img src="../../assets/icons/cl-cloudflare.svg" width="17" height="17" alt="">Cloudflare Workers</a><a href="../digitalocean/"><img src="../../assets/icons/cl-digitalocean.svg" width="17" height="17" alt="">DigitalOcean</a><a href="../firebase/"><img src="../../assets/icons/cl-firebase.svg" width="17" height="17" alt="">Firebase Hosting</a><a href="../google-cloud/"><img src="../../assets/icons/cl-google-cloud.svg" width="17" height="17" alt="">Google Cloud</a><a href="../hetzner/"><img src="../../assets/icons/cl-hetzner.svg" width="17" height="17" alt="">Hetzner Cloud</a><a href="../ibm-cloud/"><img src="../../assets/icons/cl-ibm-cloud.svg" width="17" height="17" alt="">IBM Cloud</a><a href="../azure/"><img src="../../assets/icons/cl-azure.svg" width="17" height="17" alt="">Microsoft Azure</a><a href="../netlify/"><img src="../../assets/icons/cl-netlify.svg" width="17" height="17" alt="">Netlify</a><a href="../openstack/"><img src="../../assets/icons/cl-openstack.svg" width="17" height="17" alt="">OpenStack</a><a href="../oracle-cloud/"><img src="../../assets/icons/cl-oracle-cloud.svg" width="17" height="17" alt="">Oracle Cloud Infrastructure</a><a href="../railway/"><img src="../../assets/icons/cl-railway.svg" width="17" height="17" alt="">Railway</a><a href="../render/"><img src="../../assets/icons/cl-render.svg" width="17" height="17" alt="">Render</a><a href="../snowflake/"><img src="../../assets/icons/cl-snowflake.svg" width="17" height="17" alt="">Snowflake</a><a href="../supabase/"><img src="../../assets/icons/cl-supabase.svg" width="17" height="17" alt="">Supabase</a><a href="../vercel/"><img src="../../assets/icons/cl-vercel.svg" width="17" height="17" alt="">Vercel</a><a href="../vultr/"><img src="../../assets/icons/cl-vultr.svg" width="17" height="17" alt="">Vultr</a></details><details data-category="AI Development"><summary>AI Development<span>25</span></summary><a href="../ai-agents/"><img src="../../assets/icons/cl-ai-agents.svg" width="17" height="17" alt="">AI Agents</a><a href="../ai-coding/"><img src="../../assets/icons/cl-ai-coding.svg" width="17" height="17" alt="">AI-Assisted Coding</a><a href="../claude/"><img src="../../assets/icons/ai-claude.svg" width="17" height="17" alt="">Claude API</a><a href="../claude-code/"><img src="../../assets/icons/ai-claude-code.svg" width="17" height="17" alt="">Claude Code</a><a href="../cursor/"><img src="../../assets/icons/ai-cursor.svg" width="17" height="17" alt="">Cursor</a><a href="../gemini/"><img src="../../assets/icons/ai-gemini.svg" width="17" height="17" alt="">Google Gemini API</a><a href="../gradio/"><img src="../../assets/icons/ai-gradio.svg" width="17" height="17" alt="">Gradio</a><a href="../hugging-face/"><img src="../../assets/icons/ai-hugging-face.svg" width="17" height="17" alt="">Hugging Face Transformers</a><a href="../keras/"><img src="../../assets/icons/ai-keras.svg" width="17" height="17" alt="">Keras</a><a href="../langchain/"><img src="../../assets/icons/ai-langchain.svg" width="17" height="17" alt="">LangChain</a><a href="../langgraph/"><img src="../../assets/icons/ai-langgraph.svg" width="17" height="17" alt="">LangGraph</a><a href="../mlflow/"><img src="../../assets/icons/ai-mlflow.svg" width="17" height="17" alt="">MLflow</a><a href="../mcp/"><img src="../../assets/icons/cl-mcp.svg" width="17" height="17" alt="">Model Context Protocol</a><a href="../n8n/"><img src="../../assets/icons/ai-n8n.svg" width="17" height="17" alt="">n8n</a><a href="../ollama/"><img src="../../assets/icons/ai-ollama.svg" width="17" height="17" alt="">Ollama</a><a href="../onnx/"><img src="../../assets/icons/ai-onnx.svg" width="17" height="17" alt="">ONNX Runtime</a><a href="../openai/"><img src="../../assets/icons/ai-openai.svg" width="17" height="17" alt="">OpenAI Responses API</a><a href="../opencv/"><img src="../../assets/icons/ai-opencv.svg" width="17" height="17" alt="">OpenCV</a><a href="../pytorch/"><img src="../../assets/icons/ai-pytorch.svg" width="17" height="17" alt="">PyTorch</a><a href="../qdrant/"><img src="../../assets/icons/ai-qdrant.svg" width="17" height="17" alt="">Qdrant</a><a href="../rag/"><img src="../../assets/icons/cl-rag.svg" width="17" height="17" alt="">Retrieval-Augmented Generation</a><a href="../scikit-learn/"><img src="../../assets/icons/ai-scikit-learn.svg" width="17" height="17" alt="">scikit-learn</a><a href="../streamlit/"><img src="../../assets/icons/ai-streamlit.svg" width="17" height="17" alt="">Streamlit</a><a href="../tensorflow/"><img src="../../assets/icons/ai-tensorflow.svg" width="17" height="17" alt="">TensorFlow</a><a href="../token-efficiency/"><img src="../../assets/icons/cl-token-efficiency.svg" width="17" height="17" alt="">Token Efficiency</a></details></div><div id="topiclinks" hidden><a href="#command-guide">Ansible commands</a><a href="#inventoryini">inventory.ini</a><a href="#siteyml">site.yml</a><a href="#ref-1-practice-lab">Practice lab</a><a href="#ref-3-ansible-reference">Ansible reference</a><a href="#ref-4-vault-guide">Vault guide</a><a href="#ref-5-intro-adhoc">Intro adhoc</a><a href="#ref-14-playbooks-tags">Playbooks tags</a><a href="#ref-25-intro-patterns">Intro patterns</a><a href="#ref-33-playbooks-intro">Playbooks intro</a><a href="#ref-42-playbooks-loops">Playbooks loops</a><a href="#ref-49-playbooks-reuse">Playbooks reuse</a><a href="#ref-55-intro-inventory">Intro inventory</a><a href="#ref-60-playbooks-blocks">Playbooks blocks</a><a href="#ref-64-playbooks-handlers">Playbooks handlers</a><a href="#ref-75-playbooks-checkmode">Playbooks checkmode</a><a href="#ref-79-playbooks-variables">Playbooks variables</a><a href="#ref-94-playbooks-templating">Playbooks templating</a><a href="#ref-97-playbooks-conditionals">Playbooks conditionals</a><a href="#ref-102-playbooks-error-handling">Playbooks error handling</a><a href="#ref-110-sources-and-reuse">Sources and reuse</a></div><small role="status" id="none" hidden data-i="noMatches">No matches.</small></aside>
+<div id="paper"><div class="banner">
+<a class="eyebrow" href="../../#cat-8"><img src="../../assets/icons/ops-ansible.svg" alt="">DevOps Tools</a><h1>Ansible Cheat Sheet<span>.</span></h1>
+<p>Run a local playbook, preview file changes and verify idempotence on a second pass.</p>
+<div class="controls"><span class="filetag">HTML</span><a href="README.md"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M10 12.5 8 15l2 2.5" />
+  <path d="m14 12.5 2 2.5-2 2.5" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z" />
+</svg><span data-i="viewSource">View source</span></a><a href="ansible-cheat-sheet.pdf" download><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <polyline points="7 10 12 15 17 10" />
+  <line x1="12" x2="12" y1="15" y2="3" />
+</svg>PDF</a><a download="ansible-starter.zip" href="starter.zip">Starter ZIP</a><a href="reference-sources.zip" download>Sources</a><button id="share" data-i="copyLink">Copy link</button><button id="mark">Bookmark</button></div></div>
+
+<div id="docbody" class="markdown-body">
+<!-- POST BODY START -->
+<p>Run a local playbook, preview file changes and verify idempotence on a second pass.</p>
+<section id="cli-reference"><h2 id="command-guide">Ansible commands</h2><p>Use ansible-core from a trusted automation checkout. The inventory file hosts.yml contains a lab group and web01. Check mode can skip unsupported modules and diffs can reveal secrets.</p><p>Choose individual Bash examples by task. These are independent recipes, not a script to run in order. Replace sample names and IDs before use. Check covers inspection and diagnostics. Change includes local writes, service actions and deployments. Remove marks cleanup that can delete data. Verify the target and backups first.</p><p><a href="https://docs.ansible.com/ansible/latest/command_guide/command_line_tools.html">Official reference</a> · 31 commands</p><div class="cli-jump"><a href="#cli-group-0">Inventory and configuration</a><a href="#cli-group-1">Ad hoc checks and changes</a><a href="#cli-group-2">Playbooks and Vault</a></div><div class="cli-group"><h3 id="cli-group-0">Inventory and configuration</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Find the active interpreter and configuration file.</p><pre><code class="language-bash">ansible --version</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Identify nondefault settings.</p><pre><code class="language-bash">ansible-config dump --only-changed</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Review groups and membership.</p><pre><code class="language-bash">ansible-inventory -i hosts.yml --graph</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect merged host variables privately.</p><pre><code class="language-bash">ansible-inventory -i hosts.yml --host web01</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Preview exactly which hosts match.</p><pre><code class="language-bash">ansible lab -i hosts.yml --list-hosts</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> List installed modules.</p><pre><code class="language-bash">ansible-doc -l</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Read module arguments and return values.</p><pre><code class="language-bash">ansible-doc ansible.builtin.copy</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check available collections.</p><pre><code class="language-bash">ansible-galaxy collection list</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Install reviewed collection pins.</p><pre><code class="language-bash">ansible-galaxy collection install -r requirements.yml</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Create a role skeleton under an existing roles directory.</p><pre><code class="language-bash">ansible-galaxy role init roles/web</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-1">Ad hoc checks and changes</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Test local module execution without SSH.</p><pre><code class="language-bash">ansible localhost -i localhost, -c local -m ansible.builtin.ping</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Verify transport and Python. This does not send ICMP packets.</p><pre><code class="language-bash">ansible lab -i hosts.yml -m ansible.builtin.ping</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Compare operating system families.</p><pre><code class="language-bash">ansible lab -i hosts.yml -m ansible.builtin.setup -a &#x27;filter=ansible_distribution&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect root filesystem capacity.</p><pre><code class="language-bash">ansible lab -i hosts.yml -m ansible.builtin.command -a &#x27;df -h /&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Read file metadata and checksum.</p><pre><code class="language-bash">ansible lab -i hosts.yml -m ansible.builtin.stat -a &#x27;path=/etc/hosts&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inventory service state.</p><pre><code class="language-bash">ansible lab -i hosts.yml -m ansible.builtin.service_facts</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Install a package on a single approved host.</p><pre><code class="language-bash">ansible web01 -i hosts.yml -b -m ansible.builtin.package -a &#x27;name=nginx state=present&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Start and enable the service.</p><pre><code class="language-bash">ansible web01 -i hosts.yml -b -m ansible.builtin.service -a &#x27;name=nginx state=started enabled=yes&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Distribute a nonsecret notice.</p><pre><code class="language-bash">ansible lab -i hosts.yml -m ansible.builtin.copy -a &#x27;src=notice.txt dest=/tmp/lab-notice mode=0644&#x27;</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-2">Playbooks and Vault</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Parse without executing tasks.</p><pre><code class="language-bash">ansible-playbook -i hosts.yml site.yml --syntax-check</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Confirm the play targets.</p><pre><code class="language-bash">ansible-playbook -i hosts.yml site.yml --list-hosts</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Review static tasks.</p><pre><code class="language-bash">ansible-playbook -i hosts.yml site.yml --list-tasks</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Discover supported task subsets.</p><pre><code class="language-bash">ansible-playbook -i hosts.yml site.yml --list-tags</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Preview a canary after reviewing tasks that bypass check mode.</p><pre><code class="language-bash">ansible-playbook -i hosts.yml site.yml --check --diff --limit web01</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Apply only selected tasks to a canary.</p><pre><code class="language-bash">ansible-playbook -i hosts.yml site.yml --limit web01 --tags web</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Limit concurrent worker processes to three.</p><pre><code class="language-bash">ansible-playbook -i hosts.yml site.yml --limit lab -f 3</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Confirm each task interactively.</p><pre><code class="language-bash">ansible-playbook -i hosts.yml site.yml --step</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Create a new encrypted variable file.</p><pre><code class="language-bash">ansible-vault create secrets.yml</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Edit through Vault with a secure editor.</p><pre><code class="language-bash">ansible-vault edit secrets.yml</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Change the vault password after arranging recovery.</p><pre><code class="language-bash">ansible-vault rekey secrets.yml</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Run the trusted playbook with an interactive vault prompt.</p><pre><code class="language-bash">ansible-playbook -i hosts.yml site.yml --ask-vault-pass --limit lab</code></pre></div>
+</div></section>
+<h2 id="quick-reference">Quick reference</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>hosts</code></td>
+<td>Inventory pattern</td>
+</tr>
+<tr>
+<td><code>connection</code></td>
+<td>Transport used for tasks</td>
+</tr>
+<tr>
+<td><code>copy</code></td>
+<td>Manage file contents</td>
+</tr>
+<tr>
+<td><code>assert</code></td>
+<td>Check a condition</td>
+</tr>
+</tbody></table>
+<h2 id="before-you-start">Before you start</h2>
+<p>Ansible Core on a POSIX control machine. The inventory targets only localhost. The playbook writes one file beside itself.</p>
+<p>Extract the Starter ZIP or save the files below with the indicated paths. Shell examples use a POSIX terminal.</p>
+<h2 id="starter-files">Starter files</h2>
+<h3 id="inventoryini"><code>inventory.ini</code></h3>
+<pre><code class="language-ini">[demo]
+localhost ansible_connection=local
+</code></pre>
+<h3 id="siteyml"><code>site.yml</code></h3>
+<pre><code class="language-yaml">- name: Publish local status
+  hosts: demo
+  gather_facts: false
+  vars:
+    channel: preview
+  tasks:
+    - name: Validate the channel
+      ansible.builtin.assert:
+        that:
+          - channel in ['preview', 'stable']
+    - name: Write release marker
+      ansible.builtin.copy:
+        dest: "{{ playbook_dir }}/channel.txt"
+        content: "{{ channel }}\n"
+        mode: "0644"
+</code></pre>
+<h2 id="inspect-the-proposed-change">Inspect the proposed change</h2>
+<pre><code class="language-bash">ansible-inventory -i inventory.ini --graph
+ansible-playbook -i inventory.ini site.yml --syntax-check
+ansible-playbook -i inventory.ini site.yml --check --diff
+</code></pre>
+<p>The inventory should show one local host. In a clean folder the copy task predicts a change while leaving the file absent.</p>
+<h2 id="prove-repeatability">Prove repeatability</h2>
+<pre><code class="language-bash">ansible-playbook -i inventory.ini site.yml
+ansible-playbook -i inventory.ini site.yml
+cat channel.txt
+ansible-playbook -i inventory.ini site.yml -e channel=stable --check --diff
+</code></pre>
+<p>Expect <code>changed=0</code> on the second pass. The final preview shows a one-line difference without replacing preview.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<p><strong>No hosts matched</strong> — Check the demo group and specify the inventory with -i on every invocation.</p>
+<p><strong>File changes every time</strong> — Compare trailing newlines, permissions and variables. Avoid timestamps in files intended to remain stable.</p>
+<h2 id="further-reading">Further reading</h2>
+<p><a href="https://docs.ansible.com/ansible/latest/collections/ansible/builtin/copy_module.html">Ansible documentation</a></p>
+
+<h2 id="ref-1-practice-lab">Practice lab</h2>
+<h3 id="ref-2-the-second-run-still-reports-changes">The second run still reports changes</h3>
+<p>Apply a playbook twice against a disposable local inventory. Identify the first task that changes on every run. Compare the desired file bytes and permissions, watch for variable timestamps and check whether a handler restarts a service unnecessarily.</p>
+<h2 id="ref-3-ansible-reference">Ansible reference</h2>
+<p>The following sections adapt project documentation. Examples are independent excerpts and may require the surrounding setup in their linked sources.</p>
+<h2 id="ref-4-vault-guide">Vault guide</h2>
+<p><a href="https://github.com/ansible/ansible-documentation/blob/devel/docs/docsite/rst/vault_guide/index.rst">Source · ansible/ansible-documentation</a></p>
+<p>Making Open Source More Inclusive</p>
+<p>Red Hat is committed to replacing problematic language in our code, documentation, and web properties. We are beginning with these four terms: master, slave, blacklist, and whitelist. We ask that you open an issue or pull request if you come upon a term that we have missed.</p>
+<p>Encrypting content and files with Ansible vault.</p>
+<p>Using encrypted variables and files.</p>
+<h2 id="ref-5-intro-adhoc">Intro adhoc</h2>
+<p><a href="https://github.com/ansible/ansible-documentation/blob/devel/docs/docsite/rst/command_guide/intro_adhoc.rst">Source · ansible/ansible-documentation</a></p>
+<h3 id="ref-6-introduction-to-ad-hoc-commands">Introduction to ad hoc commands</h3>
+<p>An Ansible ad hoc command uses the <code>/usr/bin/ansible</code> command-line tool to automate a single task on one or more managed nodes. ad hoc commands are quick and easy, but they are not reusable. So why learn about ad hoc commands? ad hoc commands demonstrate the simplicity and power of Ansible. The concepts you learn here will port over directly to the playbook language. Before reading and executing these examples, please read intro_inventory.</p>
+<p>ad hoc commands are great for tasks you repeat rarely. For example, if you want to power off all the machines in your lab when you go on vacation, you could execute a quick one-liner in Ansible without writing a playbook. An ad hoc command looks like this:</p>
+<pre><code class="language-bash">$ ansible [pattern] -m [module] -a "[module options]"
+</code></pre>
+<p>The <code>-a</code> option accepts options either through the <code>key=value</code> syntax or a JSON string starting with <code>{</code> and ending with <code>}</code> for more complex option structure. You can learn more about patterns and modules on other pages.</p>
+<h3 id="ref-7-use-cases-for-ad-hoc-tasks">Use cases for ad hoc tasks</h3>
+<p>ad hoc tasks can be used to reboot servers, copy files, manage packages and users, and much more. You can use any Ansible module in an ad hoc task. ad hoc tasks, like playbooks, use a declarative model, calculating and executing the actions required to reach a specified final state. They achieve a form of idempotence by checking the current state before they begin and doing nothing unless the current state is different from the specified final state.</p>
+<h3 id="ref-8-rebooting-servers">Rebooting servers</h3>
+<p>The default module for the <code>ansible</code> command-line utility is the ansible.builtin.command module. You can use an ad hoc task to call the command module and reboot all web servers in Atlanta, 10 at a time. Before Ansible can do this, you must have all servers in Atlanta listed in a group called [atlanta] in your inventory, and you must have working SSH credentials for each machine in that group. To reboot all the servers in the [atlanta] group:</p>
+<pre><code class="language-bash">$ ansible atlanta -a "/sbin/reboot"
+</code></pre>
+<p>By default, Ansible uses only five simultaneous processes. If you have more hosts than the value set for the fork count, it can increase the time it takes for Ansible to communicate with the hosts. To reboot the [atlanta] servers with 10 parallel forks:</p>
+<pre><code class="language-bash">$ ansible atlanta -a "/sbin/reboot" -f 10
+</code></pre>
+<p>/usr/bin/ansible will default to running from your user account. To connect as a different user:</p>
+<pre><code class="language-bash">$ ansible atlanta -a "/sbin/reboot" -f 10 -u username
+</code></pre>
+<p>Rebooting probably requires privilege escalation. You can connect to the server as <code>username</code> and run the command as the <code>root</code> user by using the become keyword:</p>
+<pre><code class="language-bash">$ ansible atlanta -a "/sbin/reboot" -f 10 -u username --become [--ask-become-pass]
+</code></pre>
+<p>If you add <code>--ask-become-pass</code> or <code>-K</code>, Ansible prompts you for the password to use for privilege escalation (sudo/su/pfexec/doas/etc).</p>
+<p>So far all our examples have used the default 'command' module. To use a different module, pass <code>-m</code> for module name. For example, to use the ansible.builtin.shell module :</p>
+<pre><code class="language-bash">$ ansible raleigh -m ansible.builtin.shell -a 'echo $TERM'
+</code></pre>
+<h3 id="ref-9-managing-files">Managing files</h3>
+<p>If you plan to repeat a task like this, use the ansible.builtin.template module in a playbook.</p>
+<p>The ansible.builtin.file module allows changing ownership and permissions on files. These same options can be passed directly to the <code>copy</code> module as well:</p>
+<pre><code class="language-bash">$ ansible webservers -m ansible.builtin.file -a "dest=/srv/foo/a.txt mode=600"
+$ ansible webservers -m ansible.builtin.file -a "dest=/srv/foo/b.txt mode=600 owner=mdehaan group=mdehaan"
+</code></pre>
+<p>The <code>file</code> module can also create directories, similar to <code>mkdir -p</code>:</p>
+<pre><code class="language-bash">$ ansible webservers -m ansible.builtin.file -a "dest=/path/to/c mode=755 owner=mdehaan group=mdehaan state=directory"
+</code></pre>
+<h3 id="ref-10-managing-packages">Managing packages</h3>
+<p>You might also use an ad hoc task to install, update, or remove packages on managed nodes using a package management module such as <code>yum</code>. Package management modules support common functions to install, remove, and generally manage packages. Some specific functions for a package manager might not be present in the Ansible module since they are not part of general package management.</p>
+<p>Ansible has modules for managing packages under many platforms. If there is no module for your package manager, you can install packages using the command module or create a module for your package manager.</p>
+<h3 id="ref-11-gathering-facts">Gathering facts</h3>
+<p>You can also filter this output to display only certain facts, see the ansible.builtin.setup module documentation for details.</p>
+<h3 id="ref-12-check-mode">Check mode</h3>
+<p>In check mode, Ansible does not make any changes to remote systems. Ansible prints the commands only. It does not run the commands.</p>
+<p>Enabling check mode (<code>-C</code> or <code>--check</code>) in the above command means Ansible does not actually create or update the <code>/root/bar.txt</code> file on any remote systems.</p>
+<h3 id="ref-13-patterns-and-ad-hoc-commands">Patterns and ad-hoc commands</h3>
+<p>Now that you understand the basic elements of Ansible execution, you are ready to learn to automate repetitive tasks using Ansible Playbooks.</p>
+<h2 id="ref-14-playbooks-tags">Playbooks tags</h2>
+<p><a href="https://github.com/ansible/ansible-documentation/blob/devel/docs/docsite/rst/playbook_guide/playbooks_tags.rst">Source · ansible/ansible-documentation</a></p>
+<h3 id="ref-15-adding-tags-with-the-tags-keyword">Adding tags with the tags keyword</h3>
+<p>You can add tags to a single task or include. You can also add tags to multiple tasks by defining them at the level of a block, play, role, or import. The keyword <code>tags</code> addresses all these use cases. The <code>tags</code> keyword always defines tags and adds them to tasks; it does not select or skip tasks for execution. You can only select or skip tasks based on tags at the command line when you run a playbook. See using_tags for more details.</p>
+<h3 id="ref-16-adding-tags-to-individual-tasks">Adding tags to individual tasks</h3>
+<p>If you ran these four tasks in a playbook with <code>--tags ntp</code>, Ansible would run the three tasks tagged <code>ntp</code> and skip the one task that does not have that tag.</p>
+<h3 id="ref-17-adding-tags-to-handlers">Adding tags to handlers</h3>
+<p>Handlers are a special case of tasks that only execute when notified, as such they ignore all tags and cannot be selected for nor against.</p>
+<h3 id="ref-18-adding-tags-to-blocks">Adding tags to blocks</h3>
+<p>Be mindful that <code>tag</code> selection supersedes most other logic, including <code>block</code> error handling. Setting a tag on a task in a <code>block</code> but not in the <code>rescue</code> or <code>always</code> section will prevent those from triggering if your tags selection does not cover the tasks in those sections.</p>
+<pre><code class="language-yaml">- block:
+  - debug: msg=run with tag, but always fail
+    failed_when: true
+    tags: example
+
+  rescue:
+  - debug: msg=I always run because the block always fails, except if you select to only run 'example' tag
+
+  always:
+  - debug: msg=I always run, except if you select to only run 'example' tag
+</code></pre>
+<p>This example runs all 3 tasks if called without specifying <code>--tags</code> but only runs the first task if you run with <code>--tags example</code>.</p>
+<h3 id="ref-19-adding-tags-to-roles">Adding tags to roles</h3>
+<p>When you incorporate a role in your playbook statically with the <code>roles</code> keyword, Ansible adds any tags you define to all the tasks in the role. For example:</p>
+<pre><code class="language-yaml">roles:
+  - role: webserver
+    vars:
+      port: 5000
+    tags: [ web, foo ]
+</code></pre>
+<h3 id="ref-20-adding-tags-to-includes">Adding tags to includes</h3>
+<p>You can apply tags to dynamic includes in a playbook. As with tags on an individual task, tags on an <code>include_*</code> task apply only to the include itself, not to any tasks within the included file or role. If you add <code>mytag</code> to a dynamic include, then run that playbook with <code>--tags mytag</code>, Ansible runs the include itself, runs any tasks within the included file or role tagged with <code>mytag</code>, and skips any tasks within the included file or role without that tag. See selective_reuse for more details.</p>
+<p>You add tags to includes the same way you add tags to any other task:</p>
+<pre><code class="language-yaml">---
+# file: roles/common/tasks/main.yml
+
+- name: Dynamic reuse of database tasks
+  include_tasks: db.yml
+  tags: db
+</code></pre>
+<p>You can add a tag only to the dynamic include of a role. In this example, the <code>foo</code> tag will <code>not</code> apply to tasks inside the <code>bar</code> role:</p>
+<h3 id="ref-21-adding-tags-to-imports">Adding tags to imports</h3>
+<p>You can also apply a tag or tags to all the tasks imported by the static <code>import_role</code> and <code>import_tasks</code> statements:</p>
+<pre><code class="language-yaml">---
+- hosts: webservers
+  tasks:
+    - name: Import the foo role
+      import_role:
+        name: foo
+      tags:
+        - bar
+        - baz
+
+    - name: Import tasks from foo.yml
+      import_tasks: foo.yml
+      tags: [ web, foo ]
+</code></pre>
+<p>By default, Ansible does not apply tag inheritance to dynamic reuse with <code>include_role</code> and <code>include_tasks</code>. If you add tags to an include, they apply only to the include itself, not to any tasks in the included file or role. This allows you to execute selected tasks within a role or task file - see selective_reuse when you run your playbook.</p>
+<p>If you want tag inheritance, you probably want to use imports. However, using both includes and imports in a single playbook can lead to difficult-to-diagnose bugs. For this reason, if your playbook uses <code>include_*</code> to reuse roles or tasks, and you need tag inheritance on one include, Ansible offers two workarounds. You can use the <code>apply</code> keyword:</p>
+<p>Or you can use a block:</p>
+<h3 id="ref-22-special-tags">Special tags</h3>
+<p>Ansible reserves several tag names for special behavior: <code>always</code>, <code>never</code>, <code>tagged</code>, <code>untagged</code> and <code>all</code>. Both <code>always</code> and <code>never</code> are mostly for use in tagging the tasks themselves, the other three are used when selecting which tags to run or skip.</p>
+<h3 id="ref-23-always-and-never">Always and Never</h3>
+<p>Ansible reserves several tag names for special behavior, two of which are <code>always</code> and <code>never</code>. If you assign the <code>always</code> tag to a task or play, Ansible will always run that task or play, unless you specifically skip it (<code>--skip-tags always</code>) or another tag defined on that task.</p>
+<p>If you assign the <code>never</code> tag to a task or play, Ansible skips that task or play unless you specifically request it (<code>--tags never</code>) or another tag defined for that task.</p>
+<p>The rarely-used debug task in the example above only runs when you specifically request the <code>debug</code> or <code>never</code> tags.</p>
+<h3 id="ref-24-selecting-or-skipping-tags-when-you-run-a-playbook">Selecting or skipping tags when you run a playbook</h3>
+<p>Once you have added tags to your tasks, includes, blocks, plays, roles, and imports, you can selectively execute or skip tasks based on their tags when you run ansible-playbook. Ansible runs or skips all tasks with tags that match the tags you pass at the command line. If you have added a tag at the block or play level, with <code>roles</code>, or with an import, that tag applies to every task within the block, play, role, or imported role or file. If you have a role with several tags and you want to call subsets of the role at different times, either use it with dynamic includes, or split the role into multiple roles.</p>
+<h2 id="ref-25-intro-patterns">Intro patterns</h2>
+<p><a href="https://github.com/ansible/ansible-documentation/blob/devel/docs/docsite/rst/inventory_guide/intro_patterns.rst">Source · ansible/ansible-documentation</a></p>
+<p>When you execute Ansible through an ad hoc command or by running a playbook, you must choose which managed nodes or groups you want to execute against. Patterns let you run commands and playbooks against specific hosts and/or groups in your inventory. An Ansible pattern can refer to a single host, an IP address, an inventory group, a set of groups, or all hosts in your inventory. Patterns are highly flexible - you can exclude or require subsets of hosts, use wildcards or regular expressions, and more. Ansible executes on all inventory hosts included in the pattern.</p>
+<h3 id="ref-26-using-patterns">Using patterns</h3>
+<p>You use a pattern almost any time you execute an ad hoc command or a playbook. The pattern is the only element of an ad hoc command that has no flag. It is usually the second element:</p>
+<pre><code class="language-bash">ansible &lt;pattern&gt; -m &lt;module_name&gt; -a "&lt;module options&gt;"
+</code></pre>
+<p>In a playbook, the pattern is the content of the <code>hosts:</code> line for each play:</p>
+<pre><code class="language-yaml">- name: &lt;play_name&gt;
+  hosts: &lt;pattern&gt;
+</code></pre>
+<p>Since you often want to run a command or playbook against multiple hosts at once, patterns often refer to inventory groups. Both the ad hoc command and the playbook above will execute against all machines in the <code>webservers</code> group.</p>
+<h3 id="ref-27-common-patterns">Common patterns</h3>
+<p>This table lists common patterns for targeting inventory hosts and groups.</p>
+<p>Description Pattern(s) Targets</p>
+<p>All hosts all (or *)</p>
+<p>Multiple groups webservers:dbservers all hosts in webservers plus all hosts in dbservers</p>
+<p>Excluding groups webservers:!atlanta all hosts in webservers except those in atlanta</p>
+<p>Intersection of groups webservers:&amp;staging any hosts in webservers that are also in staging</p>
+<p>Once you know the basic patterns, you can combine them. This example:</p>
+<pre><code class="language-yaml">webservers:dbservers:&amp;staging:!phoenix
+</code></pre>
+<p>targets all machines in the groups 'webservers' and 'dbservers' that are also in the group 'staging', except for any machines in the group 'phoenix'.</p>
+<p>You can use wildcard patterns with FQDNs or IP addresses, as long as the hosts are named in your inventory by FQDN or IP address:</p>
+<pre><code class="language-yaml">192.0.*
+*.example.com
+*.com
+</code></pre>
+<p>You can mix wildcard patterns and groups at the same time:</p>
+<pre><code class="language-yaml">one*.com:dbservers
+</code></pre>
+<h3 id="ref-28-limitations-of-patterns">Limitations of patterns</h3>
+<p>Patterns depend on inventory. If a host or group is not listed in your inventory, you cannot use a pattern to target it. If your pattern includes an IP address or hostname that does not appear in your inventory, you will see an error like this:</p>
+<pre><code class="language-text">[WARNING]: No inventory was parsed, only implicit localhost is available
+[WARNING]: Could not match supplied host pattern, ignoring: *.not_in_inventory.com
+</code></pre>
+<p>Your pattern must match your inventory syntax. If you define a host as an alias:</p>
+<pre><code class="language-yaml">atlanta:
+  hosts:
+    host1:
+      http_port: 80
+      maxRequestsPerChild: 808
+      ansible_host: 127.0.0.2
+</code></pre>
+<p>you must use the alias in your pattern. In the example above, you must use <code>host1</code> in your pattern. If you use the IP address, you will once again get the error:</p>
+<pre><code class="language-console">[WARNING]: Could not match supplied host pattern, ignoring: 127.0.0.2
+</code></pre>
+<h3 id="ref-29-pattern-processing-order">Pattern processing order</h3>
+<p>Host in/is (a or b) AND host in/is all(c) AND host NOT in/is all(d, e).</p>
+<p>Host in/is (a or b) AND host in/is all(c) AND host NOT in/is all(e, d).</p>
+<h3 id="ref-30-advanced-pattern-options">Advanced pattern options</h3>
+<p>The common patterns described above will meet most of your needs, but Ansible offers several other ways to define the hosts and groups you want to target.</p>
+<h3 id="ref-31-using-group-position-in-patterns">Using group position in patterns</h3>
+<p>you can use subscripts to select individual hosts or ranges within the webservers group.</p>
+<p>Slicing at specific items """""""""""""""""""""""""</p>
+<p>Result: <code>i-th</code> item of <code>s</code> where the indexing origin is <code>0</code></p>
+<p>If <em>i</em> is negative, the index is relative to the end of sequence <em>s</em>: <code>len(s) + i</code> is substituted. However <code>-0</code> is <code>0</code>.</p>
+<p>Slicing with start and end points """""""""""""""""""""""""""""""""</p>
+<p>Result: slice of <code>s</code> from <code>i</code> to <code>j</code></p>
+<p>The slice of <em>s</em> from <em>i</em> to <em>j</em> is defined as the sequence of items with index <em>k</em> such that <code>i &amp;lt;= k &amp;lt;= j</code>. If <em>i</em> is omitted, use <code>0</code>. If <em>j</em> is omitted, use <code>len(s)</code>. The slice omitting both <em>i</em> and <em>j</em>, results in an invalid host pattern. If <em>i</em> is greater than <em>j</em>, the slice is empty. If <em>i</em> is equal to <em>j</em>, the <em>s[i]</em> is substituted.</p>
+<h3 id="ref-32-patterns-and-ad-hoc-commands">Patterns and ad-hoc commands</h3>
+<p>You can change the behavior of the patterns defined in ad-hoc commands using command-line options. You can also limit the hosts you target on a particular run with the <code>--limit</code> flag.</p>
+<p>Limit to multiple hosts</p>
+<p>Negated limit. Note that single quotes MUST be used to prevent bash interpolation.</p>
+<p>Limit to host group</p>
+<h2 id="ref-33-playbooks-intro">Playbooks intro</h2>
+<p><a href="https://github.com/ansible/ansible-documentation/blob/devel/docs/docsite/rst/playbook_guide/playbooks_intro.rst">Source · ansible/ansible-documentation</a></p>
+<h3 id="ref-34-ansible-playbooks">Ansible playbooks</h3>
+<p>Ansible Playbooks provide a repeatable, reusable, simple configuration management and multimachine deployment system that is well suited to deploying complex applications. If you need to execute a task with Ansible more than once, you can write a playbook and put the playbook under source control. You can then use the playbook to push new configurations or confirm the configuration of remote systems.</p>
+<p>Orchestrate steps of any manual ordered process on multiple sets of machines in a defined order.</p>
+<p>Launch tasks synchronously or asynchronously.</p>
+<h3 id="ref-35-playbook-syntax">Playbook syntax</h3>
+<p>You express playbooks in YAML format with a minimum of syntax. If you are not familiar with YAML, review the yaml_syntax overview and consider installing an add-on for your text editor (see other_tools_and_programs) to help you write clean YAML syntax in your playbooks.</p>
+<p>A playbook consists of one or more 'plays' in an ordered list. The terms 'playbook' and 'play' are sports analogies. Each play executes part of the overall goal of the playbook, running one or more tasks. Each task calls an Ansible module.</p>
+<h3 id="ref-36-playbook-execution">Playbook execution</h3>
+<p>The managed nodes to target, using a pattern.</p>
+<p>At least one task to execute.</p>
+<p>For Ansible 2.10 and later, you should use the fully-qualified collection name (FQCN) in your playbooks. Using the FQCN ensures that you have selected the correct module, because multiple collections can contain modules with the same name. For example, <code>user</code>. See collections_using_playbook.</p>
+<p>Your playbook can include more than just a hosts line and tasks. For example, the playbook above sets a <code>remote_user</code> for each play. The <code>remote_user</code> is the user account for the SSH connection. You can add other playbook_keywords at the playbook, play, or task level to influence how Ansible behaves. Playbook keywords can control the connection plugin, whether to use privilege escalation, how to handle errors, and more. To support a variety of environments, you can set many of these parameters as command-line flags in your Ansible configuration, or in your inventory. Learning the precedence rules for these sources of data helps you as you expand your Ansible ecosystem.</p>
+<h3 id="ref-37-task-execution">Task execution</h3>
+<p>By default, Ansible executes each task in order, one at a time, against all machines matched by the host pattern. Each task executes a module with specific arguments. After a task has executed on all target machines, Ansible moves to the next task. You can use strategies to change this default behavior. Within each play, Ansible applies the same task directives to all hosts. If a task fails on a host, Ansible removes that host from the rotation for the rest of the playbook.</p>
+<p>When you run a playbook, Ansible returns information about connections, the <code>name</code> lines of all your plays and tasks, whether each task has succeeded or failed on each machine, and whether each task has made a change on each machine. At the bottom of the playbook execution, Ansible provides a summary of the nodes that were targeted and how they performed. General failures and fatal "unreachable" communication attempts are kept separate in the counts.</p>
+<h3 id="ref-38-desired-state-and-idempotency">Desired state and idempotency</h3>
+<p>Most Ansible modules check whether the desired final state has already been achieved and exit without performing any actions if that state has been achieved. Repeating the task does not change the final state. Modules that behave this way are 'idempotent'. Whether you run a playbook once or multiple times, the outcome should be the same. However, not all playbooks and not all modules behave this way. If you are unsure, test your playbooks in a sandbox environment before running them multiple times in production.</p>
+<h3 id="ref-39-running-playbooks">Running playbooks</h3>
+<p>To run your playbook, use the ansible-playbook command.</p>
+<pre><code class="language-bash">ansible-playbook playbook.yml -f 10
+</code></pre>
+<p>Use the <code>--verbose</code> flag when running your playbook to see detailed output from successful and unsuccessful tasks.</p>
+<h3 id="ref-40-running-playbooks-in-check-mode">Running playbooks in check mode</h3>
+<p>The Ansible check mode allows you to execute a playbook without applying any alterations to your systems. You can use check mode to test playbooks before you implement them in a production environment.</p>
+<p>To run a playbook in check mode, pass the <code>-C</code> or <code>--check</code> flag to the <code>ansible-playbook</code> command:</p>
+<pre><code class="language-bash">ansible-playbook --check playbook.yaml
+</code></pre>
+<p>Executing this command runs the playbook normally. Instead of implementing any modifications, Ansible provides a report on the changes it would have made. This report includes details such as file modifications, command execution, and module calls.</p>
+<p>Check mode offers a safe and practical approach to examine the functionality of your playbooks without risking unintended changes to your systems. Check mode is also a valuable tool for troubleshooting playbooks that are not functioning as expected.</p>
+<h3 id="ref-41-ansible-pull">Ansible-Pull</h3>
+<p>You can invert the Ansible architecture so that nodes check in to a central location instead of you pushing configuration out to them.</p>
+<h2 id="ref-42-playbooks-loops">Playbooks loops</h2>
+<p><a href="https://github.com/ansible/ansible-documentation/blob/devel/docs/docsite/rst/playbook_guide/playbooks_loops.rst">Source · ansible/ansible-documentation</a></p>
+<h3 id="ref-43-loops">Loops</h3>
+<p>Ansible offers the <code>loop</code>, <code>with_</code>, and <code>until</code> keywords to execute a task multiple times. Examples of commonly-used loops include changing ownership on several files and/or directories with the file module, creating multiple users with the user module, and repeating a polling step until a certain result is reached.</p>
+<h3 id="ref-44-comparing-loops">Comparing loops</h3>
+<p>The normal use case for <code>until</code> has to do with tasks that are likely to fail, while <code>loop</code> and <code>with_</code> are meant for repeating tasks with slight variations.</p>
+<p>The <code>loop</code> and <code>with_</code> will run the task once per item in the list used as input, while <code>until</code> will rerun the task until a condition is met. For programmers the former are "for loops" and the latter is a "while/until loop".</p>
+<p>The <code>with_</code> keywords rely on lookup_plugins - even <code>items</code> is a lookup.</p>
+<p>The <code>loop</code> keyword is equivalent to <code>with_list</code>, and is the best choice for simple loops.</p>
+<p>The <code>loop</code> keyword will not accept a string as input, see query_vs_lookup.</p>
+<p>The <code>until</code> keyword accepts an 'end conditional' (expression that returns <code>True</code> or <code>False</code>) that is "implicitly templated" (no need for <code> </code>), commonly based on the variable you <code>register</code> for the task.</p>
+<p><code>loop_control</code> affects both <code>loop</code> and <code>with_</code>, but not <code>until</code>, which has its own companion keywords: <code>retries</code> and <code>delay</code>.</p>
+<p>Generally speaking, any use of <code>with_*</code> covered in migrating_to_loop can be updated to use <code>loop</code>.</p>
+<p>Be careful when changing <code>with_items</code> to <code>loop</code>, as <code>with_items</code> performs implicit single-level flattening. You may need to use <code>| flatten(1)</code> with <code>loop</code> to match the exact outcome. For example, to get the same output as:</p>
+<pre><code class="language-yaml">with_items:
+  - 1
+  - [2,3]
+  - 4
+</code></pre>
+<p>it is cleaner to keep</p>
+<pre><code class="language-yaml">with_fileglob: '*.txt'
+</code></pre>
+<h3 id="ref-45-iterating-over-a-simple-list">Iterating over a simple list</h3>
+<p>Repeated tasks can be written as standard loops over a simple list of strings. You can define the list directly in the task.</p>
+<p>You can define the list in a variables file, or in the 'vars' section of your play, then refer to the name of the list in the task.</p>
+<p>Either of these examples would be the equivalent of</p>
+<pre><code class="language-yaml">- name: Add user testuser1
+  ansible.builtin.user:
+    name: "testuser1"
+    state: present
+    groups: "wheel"
+
+- name: Add user testuser2
+  ansible.builtin.user:
+    name: "testuser2"
+    state: present
+    groups: "wheel"
+</code></pre>
+<p>You can pass a list directly to a parameter for some plugins. Most of the packaging modules, like yum and apt, have this capability. When available, passing the list to a parameter is better than looping over the task. For example</p>
+<p>name: Optimal yum ansible.builtin.yum: name: " " state: present</p>
+<p>name: Non-optimal yum, slower and may cause issues with interdependencies ansible.builtin.yum: name: " " state: present loop: " "</p>
+<p>Check the module documentation to see if you can pass a list to any particular module's parameter(s).</p>
+<h3 id="ref-46-iterating-over-a-list-of-hashes">Iterating over a list of hashes</h3>
+<p>When combining conditionals with a loop, the <code>when:</code> statement is processed separately for each item. See the_when_statement for examples.</p>
+<h3 id="ref-47-iterating-over-a-dictionary">Iterating over a dictionary</h3>
+<p>name: Using dict2items ansible.builtin.debug: msg: " : " loop: " " vars: server_configs: web_01: ip_address: "10.1.1.50" role: "frontend" db_01: ip_address: "10.1.1.100" role: "backend_db"</p>
+<p>This example iterates over <code>server_configs</code> and prints the key and selected nested fields.</p>
+<p>If the values in the dictionary are themselves dictionaries (for example, each group maps to a dict containing a <code>gid</code>), remember that after applying <code>dict2items</code> each loop item has two attributes: <code>item.key</code> and <code>item.value</code>. Access nested fields via <code>item.value.</code>.</p>
+<h3 id="ref-48-registering-variables-with-a-loop">Registering variables with a loop</h3>
+<p>You can register the output of a loop as a variable. For example</p>
+<p>When you use <code>register</code> with a loop, the data structure placed in the variable will contain a <code>results</code> attribute that is a list of all responses from the module. This differs from the data structure returned when using <code>register</code> without a loop. The <code>changed</code>/<code>failed</code>/<code>skipped</code> attribute that's beside the <code>results</code> will represent the overall state. <code>changed</code>/<code>failed</code> will be <code>true</code> if at least one of the iterations triggered a change/failed, while <code>skipped</code> will be <code>true</code> only if all iterations were skipped.</p>
+<p>Subsequent loops over the registered variable to inspect the results may look like</p>
+<p>name: Fail if return code is not 0 ansible.builtin.fail: msg: "The command () did not have a 0 return code" when: item.rc != 0 loop: " "</p>
+<p>During iteration, the result of the current item will be placed in the variable.</p>
+<p>two register: echo changed_when: echo.stdout != "one"</p>
+<p>You can also use register projections to access task results without registering a variable, or to register multiple variables at once. See registered_variables for details.</p>
+<p>The result of the current item during iteration is also accessible in the <code>result</code> property of the implicit variable <code>_task</code>. This allows for accessing loop item results without registering a variable.</p>
+<p>two changed_when: _task.result.stdout != "one"</p>
+<p>To access the full, accumulated loop result list during iteration, the <code>loop_result</code> property of the <code>_task</code> implicit variable may be used.</p>
+<p>Register projection expressions are evaluated after the task completes, so <code>default</code> is not needed when accessing <code>_task.loop_result</code> if the registered variables are only used after the task. However, if a registered projection variable will be used in a conditional during iteration, <code>default</code> must be used in the register expression itself because the variable does not exist on the first iteration.</p>
+<h2 id="ref-49-playbooks-reuse">Playbooks reuse</h2>
+<p><a href="https://github.com/ansible/ansible-documentation/blob/devel/docs/docsite/rst/playbook_guide/playbooks_reuse.rst">Source · ansible/ansible-documentation</a></p>
+<h3 id="ref-50-reusing-ansible-artifacts">Reusing Ansible artifacts</h3>
+<p>You can write a simple playbook in one very large file, and most users learn the one-file approach first. However, breaking your automation work up into smaller files is an excellent way to organize complex sets of tasks and reuse them. Smaller, more distributed artifacts let you reuse the same variables, tasks, and plays in multiple playbooks to address different use cases. You can use distributed artifacts across multiple parent playbooks or even multiple times within one playbook. For example, you might want to update your customer database as part of several different playbooks. If you put all the tasks related to updating your database in a tasks file or a role, you can reuse them in many playbooks while only maintaining them in one place.</p>
+<h3 id="ref-51-creating-reusable-files-and-roles">Creating reusable files and roles</h3>
+<p>Ansible offers four distributed, reusable artifacts: variables files, task files, playbooks, and roles.</p>
+<p>A variables file contains only variables.</p>
+<p>A task file contains only tasks.</p>
+<p>A playbook contains at least one play, and may contain variables, tasks, and other content. You can reuse tightly focused playbooks, but you can only reuse them statically, not dynamically.</p>
+<p>A role contains a set of related tasks, variables, defaults, handlers, and even modules or other plugins in a defined file-tree. Unlike variables files, task files, or playbooks, roles can be easily uploaded and shared through Ansible Galaxy. See playbooks_reuse_roles for details about creating and using roles.</p>
+<h3 id="ref-52-reusing-playbooks">Reusing playbooks</h3>
+<p>You can incorporate multiple playbooks into a main playbook. However, you can only use imports to reuse playbooks. For example:</p>
+<pre><code class="language-yaml">- import_playbook: webservers.yml
+- import_playbook: databases.yml
+</code></pre>
+<p>Importing incorporates playbooks in other playbooks statically. Ansible runs the plays and tasks in each imported playbook in the order they are listed, just as if they had been defined directly in the main playbook.</p>
+<p>If you run this playbook with <code>ansible-playbook my_playbook -e import_from_extra_var=other_playbook.yml</code>, Ansible imports both one_playbook.yml and other_playbook.yml.</p>
+<h3 id="ref-53-when-to-turn-a-playbook-into-a-role">When to turn a playbook into a role</h3>
+<p>For some use cases, simple playbooks work well. However, starting at a certain level of complexity, roles work better than playbooks. A role lets you store your defaults, handlers, variables, and tasks in separate directories, instead of in a single long document. Roles are easy to share on Ansible Galaxy. For complex use cases, most users find roles easier to read, understand, and maintain than all-in-one playbooks.</p>
+<h3 id="ref-54-reusing-files-and-roles">Reusing files and roles</h3>
+<p>Ansible offers two ways to reuse files and roles in a playbook: dynamic and static.</p>
+<p>You can still use the bare roles keyword at the play level to incorporate a role in a playbook statically. However, the bare include keyword, once used for both task files and playbook-level includes, is now deprecated.</p>
+<p>Including roles, tasks, or variables adds them to a playbook dynamically. Ansible processes included files and roles as they come up in a playbook, so included tasks can be affected by the results of earlier tasks within the top-level playbook. Included roles and tasks are similar to handlers - they may or may not run, depending on the results of other tasks in the top-level playbook.</p>
+<p>The primary advantage of using <code>include_*</code> statements is looping. When a loop is used with an include, the included tasks or roles will be executed once for each item in the loop.</p>
+<p>The file names for included roles, tasks, and vars are templated before inclusion.</p>
+<p>You can pass variables into includes. See ansible_variable_precedence</p>
+<p>Importing roles, tasks, or playbooks adds them to a playbook statically. Ansible pre-processes imported files and roles before it runs any tasks in a playbook, so imported content is never affected by other tasks within the top-level playbook.</p>
+<p>The file names for imported roles and tasks support templating, but the variables must be available when Ansible is pre-processing the imports. This can be done with the <code>vars</code> keyword or by using <code>--extra-vars</code>.</p>
+<p>You can pass variables to imports. You must pass variables if you want to run an imported file more than once in a playbook. For example:</p>
+<pre><code class="language-yaml">tasks:
+- import_tasks: wordpress.yml
+  vars:
+    wp_user: timmy
+
+- import_tasks: wordpress.yml
+  vars:
+    wp_user: alice
+
+- import_tasks: wordpress.yml
+  vars:
+    wp_user: bob
+</code></pre>
+<p>Each approach to reusing distributed Ansible artifacts has advantages and limitations. You may choose dynamic reuse for some playbooks and static reuse for others. Although you can use both dynamic and static reuse in a single playbook, it is best to select one approach per playbook. Mixing static and dynamic reuse can introduce difficult-to-diagnose bugs into your playbooks. This table summarizes the main differences so you can choose the best approach for each playbook you create.</p>
+<p>Type of reuse Dynamic Static</p>
+<p>When processed At runtime, when encountered Pre-processed during playbook parsing</p>
+<p>Task or play All includes are tasks <code>import_playbook</code> cannot be a task</p>
+<p>Task options Apply only to include task itself Apply to all child tasks in import</p>
+<h2 id="ref-55-intro-inventory">Intro inventory</h2>
+<p><a href="https://github.com/ansible/ansible-documentation/blob/devel/docs/docsite/rst/inventory_guide/intro_inventory.rst">Source · ansible/ansible-documentation</a></p>
+<h3 id="ref-56-how-to-build-your-inventory">How to build your inventory</h3>
+<p>Ansible automates tasks on managed nodes or "hosts" in your infrastructure by using a list or group of lists known as inventory. Ansible composes its inventory from one or more 'inventory sources'. While one of these sources can be the list of host names you pass at the command line, most Ansible users create inventory files. Your inventory defines the managed nodes you automate and the variables associated with those hosts. You can also specify groups. Groups allow you to reference multiple associated hosts to target for your automation or to define variables in bulk. Once you define your inventory, you use patterns to select the hosts or groups you want Ansible to run against.</p>
+<p>The simplest inventory is a single file that contains a list of hosts and groups. The default location for this file is <code>/etc/ansible/hosts</code>. You can specify a different inventory source or sources at the command line by using the <code>-i </code> option or by using the configuration system.</p>
+<p>You can generate an inventory dynamically. For example, you can use an inventory plugin to list resources in one or more cloud providers or other sources. See intro_dynamic_inventory.</p>
+<p>You can use multiple sources for inventory, including both dynamic inventory and static files. See using_multiple_inventory_sources.</p>
+<p>You can create a directory with multiple inventory sources, static or dynamic. See inventory_directory.</p>
+<p>The following YAML snippets include an ellipsis (...) to indicate that the snippets are part of a larger YAML file. You can find out more about YAML syntax at yaml_basics.</p>
+<p>You can create your inventory file in one of many formats, depending on the inventory plugins you have. The most common formats are INI and YAML because Ansible includes built-in support for them. This introduction focuses on these two formats, but many other formats and sources are possible.</p>
+<p>A basic INI <code>/etc/ansible/hosts</code> might look like this:</p>
+<pre><code class="language-text">mail.example.com
+
+[webservers]
+foo.example.com
+bar.example.com
+
+[dbservers]
+one.example.com
+two.example.com
+three.example.com
+</code></pre>
+<p>The headings in brackets are group names. You can use group names to classify hosts and to decide which hosts you are controlling at what times and for what purpose. Group names should follow the same guidelines as valid_variable_names.</p>
+<p>Here's the same basic inventory file in YAML format:</p>
+<pre><code class="language-yaml">ungrouped:
+  hosts:
+    mail.example.com:
+webservers:
+  hosts:
+    foo.example.com:
+    bar.example.com:
+dbservers:
+  hosts:
+    one.example.com:
+    two.example.com:
+    three.example.com:
+</code></pre>
+<h3 id="ref-57-default-groups">Default groups</h3>
+<p>Even if you do not define any groups in your inventory, Ansible creates two default groups: <code>all</code> and <code>ungrouped</code>. The <code>all</code> group contains every host. The <code>ungrouped</code> group contains all hosts that do not belong to any other group. Every host always belongs to at least two groups (<code>all</code> and <code>ungrouped</code>, or <code>all</code> and another group). For example, in the basic inventory above, the host <code>mail.example.com</code> belongs to the <code>all</code> and <code>ungrouped</code> groups. The host <code>two.example.com</code> belongs to the <code>all</code> and <code>dbservers</code> groups. Although <code>all</code> and <code>ungrouped</code> are always present, they can be implicit and might not appear in group listings like <code>group_names</code>.</p>
+<h3 id="ref-58-hosts-in-multiple-groups">Hosts in multiple groups</h3>
+<p>What - An application, stack, or microservice (for example, database servers, web servers, and so on).</p>
+<p>Where - A datacenter or region, to talk to local DNS, storage, and so on (for example, east, west).</p>
+<p>When - The development stage, to avoid testing on production resources (for example, prod, test).</p>
+<p>As the example shows, <code>one.example.com</code> exists in the <code>dbservers</code>, <code>east</code>, and <code>prod</code> groups.</p>
+<p>You can create parent/child relationships among groups. Parent groups are also known as nested groups or groups of groups. For example, if all your production hosts are already in groups such as <code>atlanta_prod</code> and <code>denver_prod</code>, you can create a <code>production</code> group that includes those smaller groups. This approach reduces maintenance because you add or remove hosts from the parent group by editing the child groups.</p>
+<p>In INI format, use the <code>:children</code> suffix.</p>
+<p>In YAML format, use the <code>children:</code> entry.</p>
+<p>Any host that is a member of a child group is automatically a member of the parent group.</p>
+<p>A group can have multiple parents and children, but not circular relationships.</p>
+<p>A host can be in multiple groups, but Ansible processes only one instance of the host at runtime. Ansible merges the data from multiple groups.</p>
+<p>Hosts and groups are always 'global'. If you define a host or group more than once under different 'branches' or 'instances', the host or group remains the same entity. Defining a host or group more than once either adds new information to it or overwrites any conflicting information with the latest definition.</p>
+<h3 id="ref-59-adding-ranges-of-hosts">Adding ranges of hosts</h3>
+<p>Some plugins, like YAML and INI, support adding ranges of hosts. If you have many hosts with a similar pattern, you can add the hosts as a range rather than listing each hostname separately:</p>
+<pre><code class="language-text">[webservers]
+www[01:50].example.com
+</code></pre>
+<h2 id="ref-60-playbooks-blocks">Playbooks blocks</h2>
+<p><a href="https://github.com/ansible/ansible-documentation/blob/devel/docs/docsite/rst/playbook_guide/playbooks_blocks.rst">Source · ansible/ansible-documentation</a></p>
+<h3 id="ref-61-blocks">Blocks</h3>
+<p>Blocks create logical groups of tasks. Blocks also offer ways to handle task errors, similar to exception handling in many programming languages.</p>
+<h3 id="ref-62-grouping-tasks-with-blocks">Grouping tasks with blocks</h3>
+<p>All tasks in a block inherit directives applied at the block level. Most of what you can apply to a single task (with the exception of loops) can be applied at the block level, so blocks make it much easier to set data or directives common to the tasks. The directive does not affect the block itself, it is only inherited by the tasks enclosed by a block. For example, a <code>when</code> statement is applied to the tasks within a block, not to the block itself.</p>
+<p>All tasks in a block, including the ones included through <code>include_role</code>, inherit directives applied at the block level.</p>
+<p>Names for blocks have been available since Ansible 2.3. We recommend using names in all tasks, within blocks or elsewhere, for better visibility into the tasks being executed when you run the playbook.</p>
+<h3 id="ref-63-handling-errors-with-blocks">Handling errors with blocks</h3>
+<p>You can control how Ansible responds to task errors using blocks with <code>rescue</code> and <code>always</code> sections.</p>
+<p>Errors caused by invalid task definitions and unreachable hosts do not trigger the <code>rescue</code> or <code>always</code> sections of a block.</p>
+<p>Rescue blocks specify tasks to run when an earlier task in a block fails. This approach is similar to exception handling in many programming languages. Ansible only runs rescue blocks after a task returns a 'failed' state.</p>
+<pre><code class="language-yaml">
+ tasks:
+   - name: Handle the error
+     block:
+       - name: Print a message
+         ansible.builtin.debug:
+           msg: 'I execute normally'
+
+       - name: Force a failure
+         ansible.builtin.command: /bin/false
+
+       - name: Never print this
+         ansible.builtin.debug:
+           msg: 'I never execute, due to the above task failing, :-('
+     rescue:
+       - name: Print when errors
+         ansible.builtin.debug:
+           msg: 'I caught an error, can do stuff here to fix it, :-)'
+</code></pre>
+<p>You can also add an <code>always</code> section to a block. Tasks in the <code>always</code> section run no matter what the task status of the previous block is.</p>
+<pre><code class="language-yaml">
+ tasks:
+   - name: Always do X
+     block:
+       - name: Print a message
+         ansible.builtin.debug:
+           msg: 'I execute normally'
+
+       - name: Force a failure
+         ansible.builtin.command: /bin/false
+
+       - name: Never print this
+         ansible.builtin.debug:
+           msg: 'I never execute :-('
+     always:
+       - name: Always do this
+         ansible.builtin.debug:
+           msg: "This always executes, :-)"
+</code></pre>
+<p>Together, these elements offer complex error handling.</p>
+<p>The tasks in the <code>block</code> execute normally. If any tasks in the block return <code>failed</code>, the <code>rescue</code> section executes tasks to recover from the error. The <code>always</code> section runs regardless of the results of the <code>block</code> and <code>rescue</code> sections.</p>
+<p>If an error occurs in the block and the rescue task succeeds, Ansible reverts the failed status of the original task for the run and continues to run the play as if the original task had succeeded. The rescued task is considered successful and does not trigger <code>max_fail_percentage</code> or <code>any_errors_fatal</code> configurations. However, Ansible still reports a failure in the playbook statistics.</p>
+<p>You can use blocks with <code>flush_handlers</code> in a rescue task to ensure that all handlers run even if an error occurs:</p>
+<pre><code class="language-yaml">
+ tasks:
+   - name: Attempt and graceful roll back demo
+     block:
+       - name: Print a message
+         ansible.builtin.debug:
+           msg: 'I execute normally'
+         changed_when: true
+         notify: Run me even after an error
+
+       - name: Force a failure
+         ansible.builtin.command: /bin/false
+     rescue:
+       - name: Make sure all handlers run
+         meta: flush_handlers
+ handlers:
+    - name: Run me even after an error
+      ansible.builtin.debug:
+        msg: 'This handler runs even on error'
+</code></pre>
+<p>ansible_failed_task The task that returned 'failed' and triggered the rescue. For example, to get the name use <code>ansible_failed_task.name</code>.</p>
+<p>These can be inspected in the <code>rescue</code> section:</p>
+<pre><code class="language-yaml">
+ tasks:
+   - name: Attempt and graceful roll back demo
+     block:
+       - name: Do Something
+         ansible.builtin.shell: grep $(whoami) /etc/hosts
+
+       - name: Force a failure, if previous one succeeds
+         ansible.builtin.command: /bin/false
+     rescue:
+       - name: All is good if the first task failed
+         when: ansible_failed_task.name == 'Do Something'
+         ansible.builtin.debug:
+           msg: All is good, ignore error as grep could not find 'me' in hosts
+
+       - name: All is good if the second task failed
+         when: "'/bin/false' in ansible_failed_result.cmd | d([])"
+         ansible.builtin.fail:
+           msg: It is still false!!!
+</code></pre>
+<p>In <code>ansible-core</code> 2.14 or later, both variables are propagated from an inner block to an outer <code>rescue</code> portion of a block when nesting blocks.</p>
+<h2 id="ref-64-playbooks-handlers">Playbooks handlers</h2>
+<p><a href="https://github.com/ansible/ansible-documentation/blob/devel/docs/docsite/rst/playbook_guide/playbooks_handlers.rst">Source · ansible/ansible-documentation</a></p>
+<p>Sometimes you want a task to run only when a change is made on a machine. For example, you may want to restart a service if a task updates the configuration of that service, but not if the configuration is unchanged. Ansible uses handlers to address this use case. Handlers are tasks that only run when notified.</p>
+<h3 id="ref-65-handler-example">Handler example</h3>
+<p>This playbook, <code>verify-apache.yml</code>, contains a single play with a handler.</p>
+<p>In this example playbook, the Apache server is restarted by the handler after all tasks are completed in the play.</p>
+<h3 id="ref-66-notifying-and-loops">Notifying and loops</h3>
+<p>Tasks can use loops to notify handlers. This is particularly useful when combined with variables to trigger multiple dynamic notifications.</p>
+<p>Note that the handlers are triggered if the task as a whole is changed. When a loop is used the changed state is set if any of the loop items are changed. That is, any change triggers all of the handlers.</p>
+<h3 id="ref-67-naming-handlers">Naming handlers</h3>
+<p>Handlers must be named in order for tasks to be able to notify them using the <code>notify</code> keyword.</p>
+<p>Alternatively, handlers can utilize the <code>listen</code> keyword. Using this handler keyword, handlers can listen on topics that can group multiple handlers as follows:</p>
+<pre><code class="language-yaml">tasks:
+  - name: Restart everything
+    command: echo "this task will restart the web services"
+    notify: "restart web services"
+
+handlers:
+  - name: Restart memcached
+    service:
+      name: memcached
+      state: restarted
+    listen: "restart web services"
+
+  - name: Restart apache
+    service:
+      name: apache
+      state: restarted
+    listen: "restart web services"
+</code></pre>
+<p>Notifying the <code>restart web services</code> topic results in executing all handlers listening to that topic regardless of how those handlers are named.</p>
+<p>This use makes it much easier to trigger multiple handlers. It also decouples handlers from their names, making it easier to share handlers among playbooks and roles (especially when using third-party roles from a shared source such as Ansible Galaxy).</p>
+<p>Each handler should have a globally unique name. If multiple handlers are defined with the same name, only the last one loaded into the play (see <code>handlers_insertion_order</code>_) can be notified and executed, effectively shadowing all of the previous handlers with the same name.</p>
+<h3 id="ref-68-handler-insertion-order-into-the-play">Handler insertion order into the play</h3>
+<p>In case handlers having the same name the last one loaded into the play, as per the above order, can be notified and executed.</p>
+<h3 id="ref-69-controlling-when-handlers-run">Controlling when handlers run</h3>
+<p>The <code>meta: flush_handlers</code> task triggers any handlers that have been notified at that point in the play.</p>
+<p>Once handlers are executed, either automatically after each mentioned section or manually by the <code>flush_handlers</code> meta task, they can be notified and run again in later sections of the play.</p>
+<h3 id="ref-70-defining-when-tasks-change">Defining when tasks change</h3>
+<p>You can control when handlers are notified about task changes using the <code>changed_when</code> keyword.</p>
+<p>If the variable used in the handler name is not available, the entire play fails. Changing that variable mid-play will not result in newly created handler.</p>
+<p>name: Set host variables based on distribution include_vars: ".yml"</p>
+<p>name: Restart web service ansible.builtin.service: name: " " state: restarted</p>
+<p>While handler names can contain a template, <code>listen</code> topics cannot.</p>
+<h3 id="ref-71-handlers-in-roles">Handlers in roles</h3>
+<p>Handlers from roles are not just contained in their roles but rather inserted into the global scope with all other handlers from a play. As such they can be used outside of the role they are defined in. It also means that their name can conflict with handlers from outside the role. To ensure that a handler from a role is notified as opposed to one from outside the role with the same name, notify the handler by using its name in the following form: <code>role_name : handler_name</code>.</p>
+<p>Handlers notified within the <code>roles</code> section are automatically flushed at the end of the <code>tasks</code> section.</p>
+<h3 id="ref-72-includes-and-imports-in-handlers">Includes and imports in handlers</h3>
+<p>Notifying a dynamic include such as <code>include_task</code> as a handler results in executing all tasks from within the include. It is not possible to notify a handler defined inside a dynamic include.</p>
+<h3 id="ref-73-meta-tasks-as-handlers">Meta tasks as handlers</h3>
+<p>Since Ansible 2.14 meta tasks are allowed to be used and notified as handlers. Note that however <code>flush_handlers</code> cannot be used as a handler to prevent unexpected behavior.</p>
+<h3 id="ref-74-limitations">Limitations</h3>
+<p>A handler cannot run <code>import_role</code> nor <code>include_role</code>. Handlers ignore tags.</p>
+<h2 id="ref-75-playbooks-checkmode">Playbooks checkmode</h2>
+<p><a href="https://github.com/ansible/ansible-documentation/blob/devel/docs/docsite/rst/playbook_guide/playbooks_checkmode.rst">Source · ansible/ansible-documentation</a></p>
+<p>Ansible provides two modes of execution that validate tasks: check mode and diff mode. These modes can be used separately or together. They are useful when you are creating or editing a playbook or role and you want to know what it will do. In check mode, Ansible runs without making any changes on remote systems. Modules that support check mode report the changes they would have made. Modules that do not support check mode report nothing and do nothing. In diff mode, Ansible provides before-and-after comparisons. Modules that support diff mode display detailed information. You can combine check mode and diff mode for detailed validation of your playbook or role.</p>
+<h3 id="ref-76-using-check-mode">Using check mode</h3>
+<p>Check mode is just a simulation. It will not generate output for tasks that use conditionals based on registered variables (results of prior tasks). However, it is great for validating configuration management playbooks that run on one node at a time. To run a playbook in check mode:</p>
+<pre><code class="language-console">ansible-playbook foo.yml --check
+</code></pre>
+<h3 id="ref-77-enforcing-or-preventing-check-mode-on-tasks">Enforcing or preventing check mode on tasks</h3>
+<p>To force a task to run in check mode, even when the playbook is called without <code>--check</code>, set <code>check_mode: true</code>.</p>
+<p>To force a task to run in normal mode and make changes to the system, even when the playbook is called with <code>--check</code>, set <code>check_mode: false</code>.</p>
+<pre><code class="language-yaml">tasks:
+  - name: This task will always make changes to the system
+    ansible.builtin.command: /something/to/run --even-in-check-mode
+    check_mode: false
+
+  - name: This task will never make changes to the system
+    ansible.builtin.lineinfile:
+      line: "important config"
+      dest: /path/to/myconfig.conf
+      state: present
+    check_mode: true
+    register: changes_to_important_config
+</code></pre>
+<p>Running single tasks with <code>check_mode: true</code> can be useful for testing Ansible modules, either to test the module itself or to test the conditions under which a module would make changes. You can register variables (see playbooks_conditionals) on these tasks for even more detail on the potential changes.</p>
+<h3 id="ref-78-using-diff-mode">Using diff mode</h3>
+<p>The <code>--diff</code> option for ansible-playbook can be used alone or with <code>--check</code>. When you run in diff mode, any module that supports diff mode reports the changes made or, if used with <code>--check</code>, the changes that would have been made. Diff mode is most common in modules that manipulate files (for example, the template module) but other modules might also show 'before and after' information (for example, the user module).</p>
+<p>Diff mode produces a large amount of output, so it is best used when checking a single host at a time. For example:</p>
+<pre><code class="language-console">ansible-playbook foo.yml --check --diff --limit foo.example.com
+</code></pre>
+<h2 id="ref-79-playbooks-variables">Playbooks variables</h2>
+<p><a href="https://github.com/ansible/ansible-documentation/blob/devel/docs/docsite/rst/playbook_guide/playbooks_variables.rst">Source · ansible/ansible-documentation</a></p>
+<h3 id="ref-80-using-variables">Using variables</h3>
+<p>Ansible uses variables to manage differences between systems. With Ansible, you can execute tasks and playbooks on multiple systems with a single command. To represent the variations among those different systems, you can create variables with standard YAML syntax, including lists and dictionaries. You can define these variables in your playbooks, in your inventory, in reusable files or roles, or at the command line. You can also create variables during a playbook run by registering the return value of a task as a new variable.</p>
+<p>After you create a variable, you can use it in module arguments, in conditional "when" statements, in templates, and in loops.</p>
+<h3 id="ref-81-creating-valid-variable-names">Creating valid variable names</h3>
+<p>Not all strings are valid Ansible variable names. A variable name can only include letters, numbers, and underscores. <code>Python keywords</code>_ or playbook keywords are not valid variable names. A variable name cannot begin with a number.</p>
+<p>Variable names can begin with an underscore. In many programming languages, variables that begin with an underscore are private. This is not true in Ansible. Ansible treats variables that begin with an underscore the same as any other variable. Do not rely on this convention for privacy or security.</p>
+<p>Valid variable names Not valid</p>
+<p><code>foo_env</code> playbook keywords such as <code>environment</code></p>
+<p>Ansible defines certain variables internally. You cannot define these variables.</p>
+<p>Avoid variable names that overwrite Jinja2 global functions listed in working_with_playbooks, such as lookup, query, q, now, and undef.</p>
+<h3 id="ref-82-simple-variables">Simple variables</h3>
+<p>Simple variables combine a variable name with a single value. You can use this syntax, and the syntax for lists and dictionaries shown below, in a variety of places. For details about setting variables in inventory, in playbooks, in reusable files, in roles, or at the command line, see setting_variables.</p>
+<h3 id="ref-83-defining-simple-variables">Defining simple variables</h3>
+<p>You can define a simple variable using standard YAML syntax. For example:</p>
+<pre><code class="language-text">remote_install_path: /opt/my_app_config
+</code></pre>
+<h3 id="ref-84-referencing-simple-variables">Referencing simple variables</h3>
+<p>ansible.builtin.template: src: foo.cfg.j2 dest: ' /foo.cfg'</p>
+<p>Ansible allows Jinja2 loops and conditionals in templates but not in playbooks. You cannot create a loop of tasks. Ansible playbooks are pure machine-parseable YAML.</p>
+<h3 id="ref-85-when-to-quote-variables-a-yaml-gotcha">When to quote variables (a YAML gotcha)</h3>
+<p>If you start a value with <code> </code>, you must quote the whole expression to create valid YAML syntax. If you do not quote the whole expression, the YAML parser cannot interpret the syntax. The parser cannot determine if it is a variable or the start of a YAML dictionary. For guidance on writing YAML, see the yaml_syntax documentation.</p>
+<h3 id="ref-86-list-variables">List variables</h3>
+<p>A list variable combines a variable name with multiple values. You can store the multiple values as an itemized list or in square brackets <code>[]</code>, separated with commas.</p>
+<h3 id="ref-87-defining-variables-as-lists">Defining variables as lists</h3>
+<p>You can define variables with multiple values using YAML lists. For example:</p>
+<pre><code class="language-yaml">region:
+  - northeast
+  - southeast
+  - midwest
+</code></pre>
+<h3 id="ref-88-referencing-list-variables">Referencing list variables</h3>
+<p>The value of this expression would be "northeast".</p>
+<h3 id="ref-89-dictionary-variables">Dictionary variables</h3>
+<p>A dictionary stores data in key-value pairs. Usually, you use dictionaries to store related data, such as the information contained in an ID or a user profile.</p>
+<h3 id="ref-90-defining-variables-as-key-value-dictionaries">Defining variables as key-value dictionaries</h3>
+<p>You can define more complex variables using YAML dictionaries. A YAML dictionary maps keys to values. For example:</p>
+<pre><code class="language-yaml">foo:
+  field1: one
+  field2: two
+</code></pre>
+<h3 id="ref-91-referencing-key-value-dictionary-variables">Referencing key-value dictionary variables</h3>
+<p>If you use a variable defined as a key-value dictionary (also called a hash), you can use individual, specific items from that dictionary using either bracket notation or dot notation:</p>
+<pre><code class="language-yaml">foo['field1']
+foo.field1
+</code></pre>
+<h3 id="ref-92-combining-variables">Combining variables</h3>
+<p>To merge variables that contain lists or dictionaries, you can use the following approaches.</p>
+<h3 id="ref-93-registering-variables">Registering variables</h3>
+<p>You can create variables from the output of an Ansible task with the task keyword <code>register</code>. You can use the registered variables in any later task in your play. For example:</p>
+<pre><code class="language-yaml">- hosts: web_servers
+
+  tasks:
+
+     - name: Run a shell command and register its output as a variable
+       ansible.builtin.shell: /usr/bin/foo
+       register: foo_result
+       ignore_errors: true
+
+     - name: Run a shell command using output of the previous task
+       ansible.builtin.shell: /usr/bin/bar
+       when: foo_result.rc == 5
+</code></pre>
+<p>For more examples of using registered variables in conditions on later tasks, see playbooks_conditionals. Registered variables may be simple variables, list variables, dictionary variables, or complex nested data structures. The documentation for each module includes a <code>RETURN</code> section that describes the return values for that module. To see the values for a particular task, run your playbook with <code>-v</code>.</p>
+<h2 id="ref-94-playbooks-templating">Playbooks templating</h2>
+<p><a href="https://github.com/ansible/ansible-documentation/blob/devel/docs/docsite/rst/playbook_guide/playbooks_templating.rst">Source · ansible/ansible-documentation</a></p>
+<h3 id="ref-95-templating-jinja2">Templating (Jinja2)</h3>
+<p>Ansible uses Jinja2 templating to enable dynamic expressions and access to variables and facts. You can use templating with the template module. For example, you can create a template for a configuration file, then deploy that configuration file to multiple environments and supply the correct data (IP address, hostname, version) for each environment. You can also use templating in playbooks directly, by templating task names and more. You can use all the standard filters and tests included in Jinja2. Ansible includes additional specialized filters for selecting and transforming data, tests for evaluating template expressions, and lookup_plugins for retrieving data from external sources such as files, APIs, and databases for use in templating.</p>
+<p>All templating happens on the Ansible control node before the task is sent and executed on the target machine. This approach minimizes the package requirements on the target (jinja2 is only required on the control node). It also limits the amount of data Ansible passes to the target machine. Ansible parses templates on the control node and passes only the information needed for each task to the target machine, instead of passing all the data on the control node and parsing it on the target.</p>
+<p>Files and data used by the template module must be utf-8 encoded.</p>
+<h3 id="ref-96-jinja2-example">Jinja2 Example</h3>
+<p>In this example, we want to write the server hostname to its /tmp/hostname.</p>
+<p>Our directory looks like this:</p>
+<pre><code class="language-console">├── hostname.yml
+├── templates
+    └── test.j2
+</code></pre>
+<p>playbooks_intro An introduction to playbooks playbook_tips Tips and tricks for playbooks Jinja2 Docs Jinja2 documentation, includes the syntax and semantics of the templates Communication Got questions? Need help? Want to share your ideas? Visit the Ansible communication guide</p>
+<h2 id="ref-97-playbooks-conditionals">Playbooks conditionals</h2>
+<p><a href="https://github.com/ansible/ansible-documentation/blob/devel/docs/docsite/rst/playbook_guide/playbooks_conditionals.rst">Source · ansible/ansible-documentation</a></p>
+<h3 id="ref-98-conditionals">Conditionals</h3>
+<p>In a playbook, you may want to execute different tasks or have different goals, depending on the value of a fact (data about the remote system), a variable, or the result of a previous task. You may want the value of some variables to depend on the value of other variables. Or you may want to create additional groups of hosts based on whether the hosts match other criteria. You can do all of these things with conditionals.</p>
+<p>Ansible uses Jinja2 tests and filters in conditionals. Ansible supports all the standard tests and filters and adds some unique ones as well.</p>
+<p>There are many options to control execution flow in Ansible. You can find more examples of supported conditionals at &lt;</p>
+<h3 id="ref-99-basic-conditionals-with-when">Basic conditionals with when</h3>
+<p>The simplest conditional statement applies to a single task. Create the task, then add a <code>when</code> statement that applies a test. The <code>when</code> clause is a raw Jinja2 expression without double curly braces (see jinja2_simple). When you run the task or playbook, Ansible evaluates the test for all hosts. On any host where the test passes (returns a value of True), Ansible runs that task. For example, if you are installing mysql on multiple machines, some of which have SELinux enabled, you might have a task to configure SELinux to allow mysql to run. You would only want that task to run on machines that have SELinux enabled:</p>
+<pre><code class="language-yaml">tasks:
+  - name: Configure SELinux to start mysql on any port
+    ansible.posix.seboolean:
+      name: mysql_connect_any
+      state: true
+      persistent: true
+    when: ansible_selinux.status == "enabled"
+    # all variables can be used directly in conditionals without double curly braces
+</code></pre>
+<h3 id="ref-100-conditionals-based-on-ansible-facts">Conditionals based on ansible_facts</h3>
+<p>You can install a certain package only when the operating system is a particular version.</p>
+<p>You can skip configuring a firewall on hosts with internal IP addresses.</p>
+<p>You can perform cleanup tasks only when a filesystem is getting full.</p>
+<pre><code class="language-yaml">- name: Show facts available on the system
+  ansible.builtin.debug:
+    var: ansible_facts
+</code></pre>
+<p>Here is a sample conditional based on a fact:</p>
+<pre><code class="language-yaml">tasks:
+  - name: Shut down Debian flavored systems
+    ansible.builtin.command: /sbin/shutdown -t now
+    when: ansible_facts['os_family'] == "Debian"
+</code></pre>
+<p>If you have multiple conditions, you can group them with parentheses:</p>
+<pre><code class="language-yaml">tasks:
+  - name: Shut down CentOS 6 and Debian 7 systems
+    ansible.builtin.command: /sbin/shutdown -t now
+    when: (ansible_facts['distribution'] == "CentOS" and ansible_facts['distribution_major_version'] == "6") or
+          (ansible_facts['distribution'] == "Debian" and ansible_facts['distribution_major_version'] == "7")
+</code></pre>
+<p>You can use logical operators to combine conditions. When you have multiple conditions that all need to be true (that is, a logical <code>and</code>), you can specify them as a list:</p>
+<pre><code class="language-yaml">tasks:
+  - name: Shut down CentOS 6 systems
+    ansible.builtin.command: /sbin/shutdown -t now
+    when:
+      - ansible_facts['distribution'] == "CentOS"
+      - ansible_facts['distribution_major_version'] == "6"
+</code></pre>
+<p>If a fact or variable is a string, and you need to run a mathematical comparison on it, use a filter to ensure that Ansible reads the value as an integer:</p>
+<pre><code class="language-yaml">tasks:
+  - ansible.builtin.shell: echo "only on Red Hat 6, derivatives, and later"
+    when: ansible_facts['os_family'] == "RedHat" and ansible_facts['lsb']['major_release'] | int &gt;= 6
+</code></pre>
+<h3 id="ref-101-conditions-based-on-registered-variables">Conditions based on registered variables</h3>
+<p>You create the name of the registered variable using the <code>register</code> keyword. A registered variable always contains the status of the task that created it as well as any output that the task generated. You can use registered variables in templates and action lines as well as in conditional <code>when</code> statements. You can access the string contents of the registered variable using <code>variable.stdout</code>. For example:</p>
+<pre><code class="language-yaml">- name: Test play
+  hosts: all
+
+  tasks:
+
+      - name: Register a variable
+        ansible.builtin.shell: cat /etc/motd
+        register: motd_contents
+
+      - name: Use the variable in conditional statement
+        ansible.builtin.shell: echo "motd contains the word hi"
+        when: motd_contents.stdout.find('hi') != -1
+</code></pre>
+<p>The string content of a registered variable can be empty. If you want to run another task only on hosts where the stdout of your registered variable is empty, check the registered variable's string contents for emptiness:</p>
+<pre><code class="language-yaml">- name: check registered variable for emptiness
+  hosts: all
+
+  tasks:
+
+      - name: List contents of directory
+        ansible.builtin.command: ls mydir
+        register: contents
+
+      - name: Check contents for emptiness
+        ansible.builtin.debug:
+          msg: "Directory is empty"
+        when: contents.stdout == ""
+</code></pre>
+<p>The <code>default</code> filter is required in conditionals because they are evaluated during each iteration. In contrast, register projections are evaluated after the task completes, so <code>default</code> is not needed there. See playbooks_loops for examples of using <code>_task.loop_result</code> in register projections.</p>
+<h2 id="ref-102-playbooks-error-handling">Playbooks error handling</h2>
+<p><a href="https://github.com/ansible/ansible-documentation/blob/devel/docs/docsite/rst/playbook_guide/playbooks_error_handling.rst">Source · ansible/ansible-documentation</a></p>
+<h3 id="ref-103-error-handling-in-playbooks">Error handling in playbooks</h3>
+<p>When Ansible receives a non-zero return code from a command or a failure from a module, by default it stops executing on that host and continues on other hosts. However, in some circumstances, you may want different behavior. Sometimes a non-zero return code indicates success. Sometimes you want a failure on one host to stop execution on all hosts. Ansible provides tools and settings to handle these situations and help you get the behavior, output, and reporting you want.</p>
+<h3 id="ref-104-ignoring-failed-commands">Ignoring failed commands</h3>
+<p>By default, Ansible stops executing tasks on a host when a task fails on that host. You can use <code>ignore_errors</code> to continue despite of the failure.</p>
+<pre><code class="language-yaml">- name: Do not count this as a failure
+  ansible.builtin.command: /bin/false
+  ignore_errors: true
+</code></pre>
+<p>The <code>ignore_errors</code> directive only works when the task can run and returns a value of 'failed'. It does not make Ansible ignore undefined variable errors, connection failures, execution issues (for example, missing packages), or syntax errors.</p>
+<h3 id="ref-105-ignoring-unreachable-host-errors">Ignoring unreachable host errors</h3>
+<p>You can ignore a task failure due to the host instance being 'UNREACHABLE' with the <code>ignore_unreachable</code> keyword. Ansible ignores the task errors but continues to execute future tasks against the unreachable host. For example, at the task level:</p>
+<pre><code class="language-yaml">- name: This executes, fails, and the failure is ignored
+  ansible.builtin.command: /bin/true
+  ignore_unreachable: true
+
+- name: This executes, fails, and ends the play for this host
+  ansible.builtin.command: /bin/true
+</code></pre>
+<p>And at the playbook level:</p>
+<pre><code class="language-yaml">- hosts: all
+  ignore_unreachable: true
+  tasks:
+  - name: This executes, fails, and the failure is ignored
+    ansible.builtin.command: /bin/true
+
+  - name: This executes, fails, and ends the play for this host
+    ansible.builtin.command: /bin/true
+    ignore_unreachable: false
+</code></pre>
+<h3 id="ref-106-resetting-unreachable-hosts">Resetting unreachable hosts</h3>
+<p>If Ansible cannot connect to a host, it marks that host as 'UNREACHABLE' and removes it from the list of active hosts for the run. You can use <code>meta: clear_host_errors</code> to reactivate all hosts, so subsequent tasks can try to reach them again.</p>
+<h3 id="ref-107-handlers-and-failure">Handlers and failure</h3>
+<p>Ansible runs handlers at the end of each play. If a task notifies a handler but another task fails later in the play, by default the handler does <em>not</em> run on that host, which may leave the host in an unexpected state. For example, a task could update a configuration file and notify a handler to restart some service. If a task later in the same play fails, the configuration file might be changed but the service will not be restarted.</p>
+<p>You can change this behavior with the <code>--force-handlers</code> command-line option, by including <code>force_handlers: True</code> in a play, or by adding <code>force_handlers = True</code> to ansible.cfg. When handlers are forced, Ansible will run all notified handlers on all hosts, even hosts with failed tasks. (Note that certain errors could still prevent the handler from running, such as a host becoming unreachable.)</p>
+<h3 id="ref-108-defining-failure">Defining failure</h3>
+<p>Ansible lets you define what "failure" means in each task using the <code>failed_when</code> conditional. As with all conditionals in Ansible, lists of multiple <code>failed_when</code> conditions are joined with an implicit <code>and</code>, meaning the task only fails when <em>all</em> conditions are met. If you want to trigger a failure when <em>any</em> of the conditions is met, you must define the conditions in a single string with an explicit <code>or</code> operator.</p>
+<p>For example, to fail when either of two conditions is true:</p>
+<pre><code class="language-yaml">- name: Fail task when either condition is met
+  ansible.builtin.command: /usr/bin/example-command
+  register: command_result
+  failed_when: command_result.rc != 0 or 'ERROR' in command_result.stdout
+</code></pre>
+<p>You may check for failure by searching for a word or phrase in the output of a command</p>
+<pre><code class="language-yaml">- name: Fail task when the command error output prints FAILED
+  ansible.builtin.command: /usr/bin/example-command -x -y -z
+  register: command_result
+  failed_when: "'FAILED' in command_result.stderr"
+</code></pre>
+<p>or based on the return code</p>
+<pre><code class="language-yaml">- name: Fail task when both files are identical
+  ansible.builtin.raw: diff foo/file1 bar/file2
+  register: diff_cmd
+  failed_when: diff_cmd.rc == 0 or diff_cmd.rc &gt;= 2
+</code></pre>
+<p>You can also combine multiple conditions for failure. This task will fail if both conditions are true:</p>
+<pre><code class="language-yaml">- name: Check if a file exists in temp and fail task if it does
+  ansible.builtin.command: ls /tmp/this_should_not_be_here
+  register: result
+  failed_when:
+    - result.rc == 0
+    - '"No such" not in result.stderr'
+</code></pre>
+<p>If you have too many conditions to fit neatly into one line, you can split it into a multi-line YAML value with <code>&amp;gt;</code>.</p>
+<pre><code class="language-yaml">- name: example of many failed_when conditions with OR
+  ansible.builtin.shell: "./myBinary"
+  register: ret
+  failed_when: &gt;
+    ("No such file or directory" in ret.stdout) or
+    (ret.stderr != '') or
+    (ret.rc == 10)
+</code></pre>
+<p>You may also access task results without registering a variable via the <code>result</code> property of the implicit variable <code>_task</code>.</p>
+<p>The <code>_task</code> implicit variable can be used in all conditional keywords, including <code>when</code>, <code>until</code>, <code>failed_when</code>, <code>changed_when</code>, and <code>break_when</code>.</p>
+<p>You can also combine multiple conditions to override "changed" result.</p>
+<p>If you still use them, ansible will raise a warning that conditional statements should not include jinja2 templating delimiters.</p>
+<h3 id="ref-109-aborting-a-play-on-all-hosts">Aborting a play on all hosts</h3>
+<p>Sometimes you want a failure on a single host, or failures on a certain percentage of hosts, to abort the entire play on all hosts. You can stop play execution after the first failure happens with <code>any_errors_fatal</code>. For finer-grained control, you can use <code>max_fail_percentage</code> to abort the run after a given percentage of hosts has failed.</p>
+<p>If you set <code>any_errors_fatal</code> and a task returns an error, Ansible finishes the fatal task on all hosts in the current batch and then stops executing the play on all hosts. Subsequent tasks and plays are not executed. You can recover from fatal errors by adding a rescue section to the block. You can set <code>any_errors_fatal</code> at the play or block level.</p>
+<h2 id="ref-110-sources-and-reuse">Sources and reuse</h2>
+<p>The extended reference contains selected passages from the projects below. The excerpts have been reorganized, shortened and reformatted for CheatNotes. Their original authors retain copyright. Each adapted portion follows the license listed for its source. The starter examples and practice exercise are separate from those excerpts.</p>
+<ul>
+<li>ansible/ansible-documentation contributors — GPL-3.0</li>
+</ul>
+<p><a href="SOURCES.txt">Source list</a> · <a href="reference-sources.zip">License notices and source materials</a></p>
+
+<!-- POST BODY END -->
+</div>
+<nav class="more-guides" aria-label="Related guides"><strong>More in DevOps Tools</strong><div><a href="../prometheus/">Prometheus ↗</a><a href="../grafana/">Grafana ↗</a><a href="../nginx/">NGINX ↗</a><a href="../../#cat-8">View all 20</a></div></nav><div class="neighbors" role="navigation" aria-label="Adjacent cheat sheets"><a rel="prev" href="../vue/"><small>← Previous</small><strong>Vue.js</strong><span>Frameworks</span></a><a rel="next" href="../argo-cd/"><small>Next →</small><strong>Argo CD</strong><span>DevOps Tools</span></a></div><a class="back" href="../../#library">← All cheat sheets</a></div>
+<aside id="outline"><b data-i="onThisPage">On this page</b><a href="#command-guide">Ansible commands</a><a href="#quick-reference">Quick reference</a><a href="#before-you-start">Before you start</a><a href="#starter-files">Starter files</a><a href="#inspect-the-proposed-change">Inspect the proposed change</a><a href="#prove-repeatability">Prove repeatability</a><a href="#troubleshooting">Troubleshooting</a><a href="#further-reading">Further reading</a><a href="#ref-1-practice-lab">Practice lab</a><a href="#ref-3-ansible-reference">Ansible reference</a><a href="#ref-4-vault-guide">Vault guide</a><a href="#ref-5-intro-adhoc">Intro adhoc</a><a href="#ref-14-playbooks-tags">Playbooks tags</a><a href="#ref-25-intro-patterns">Intro patterns</a><a href="#ref-33-playbooks-intro">Playbooks intro</a><a href="#ref-42-playbooks-loops">Playbooks loops</a><a href="#ref-49-playbooks-reuse">Playbooks reuse</a><a href="#ref-55-intro-inventory">Intro inventory</a><a href="#ref-60-playbooks-blocks">Playbooks blocks</a><a href="#ref-64-playbooks-handlers">Playbooks handlers</a><a href="#ref-75-playbooks-checkmode">Playbooks checkmode</a><a href="#ref-79-playbooks-variables">Playbooks variables</a><a href="#ref-94-playbooks-templating">Playbooks templating</a><a href="#ref-97-playbooks-conditionals">Playbooks conditionals</a><a href="#ref-102-playbooks-error-handling">Playbooks error handling</a><a href="#ref-110-sources-and-reuse">Sources and reuse</a></aside></div>
+<div class="floats"><button class="settings" aria-label="Reading settings" title="Settings"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 7h5m4 0h11M2 17h11m4 0h5"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg></button><a href="#top" aria-label="Back to top">↑</a></div>
+<dialog id="prefs"><div class="cap"><strong data-i="settings">Settings</strong><button data-close aria-label="Close">✕</button></div><div id="options"></div></dialog>
+<dialog id="zoom"><button data-close aria-label="Close">✕</button><img alt="Expanded diagram"></dialog>
+</main>
+<footer><div class="wrap"><div class="columns"><div><a class="brand" href="../../"><img src="../../assets/mark.svg" width="36" height="36" alt="">CheatNotes</a><p>Open-source references for programming, databases, and security.</p><a href="mailto:awjunaid@proton.me">awjunaid@proton.me</a></div><div><h2>Explore</h2><a href="../../#library">Cheat sheets</a><a href="../../#bookmarks">Bookmarks</a><a href="../../about/">About us</a></div><div><h2>Community</h2><a href="../../contribution/">Contribute</a><a href="../../contact/">Contact</a><a href="https://github.com/cheatnotes/cheatnotes">GitHub ↗</a></div><div><h2>Policies</h2><a href="../../privacy-policy/">Privacy policy</a><a href="../../terms-and-conditions/">Terms and conditions</a><a href="https://github.com/cheatnotes/cheatnotes/blob/main/SECURITY.md">Security policy ↗</a></div></div><div class="bottom"><span>© <span id="year">2026</span> Cheat Notes For Dummies</span><div><button id="sharelink">Copy page link</button><a href="#top">Back to top ↑</a></div></div></div></footer><div role="status" id="toast"></div><script defer src="../../assets/common.js"></script>
+<script src="../../assets/vendor/purify.js"></script>
+<script src="../../assets/vendor/marked.js"></script>
+<script src="../../assets/markdown.js"></script>
+<script src="../../assets/reader.js"></script><script>if(location.protocol==='file:')for(const a of document.links){const h=a.getAttribute('href');if(h && /^\.\.?\/[^#]*\/(?:#.*)?$|^\.\.?\/?(?:#.*)?$/.test(h))a.href=h.replace(/\/(?=#|$)/,'/index.html')}</script><script src="../../assets/header.js"></script><script src="../../assets/commands.js"></script><a class="support-fallback" href="https://www.buymeacoffee.com/awjunaid" target="_blank" rel="noopener noreferrer">Buy me a coffee ↗</a>
+<script defer data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="awjunaid" data-description="Support me on Buy me a coffee!" data-message="Support my work and help me create more free cybersecurity, programming, and technical resources." data-color="#FF5F5F" data-position="Right" data-x_margin="18" data-y_margin="18"></script></body></html>

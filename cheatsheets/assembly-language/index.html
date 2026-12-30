@@ -1,0 +1,2388 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="tR05lOekMlvyW2aQhkb6RSHb5uMJy-KS9ENMnnBA7nk" />
+<meta name="msvalidate.01" content="C478675322B3A175B29EBD6032D910E5" />
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TB678975"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assembly Cheat Sheet for Syntax and Addressing | CheatNotes</title>
+<meta name="description" content="Assembly Language cheat sheet. A quick reference for registers, instruction syntax, memory addressing and calling conventions.">
+<link rel="canonical" href="https://cheatnotes.github.io/cheatsheets/assembly-language/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="theme-color" content="#f2fcf6">
+<meta name="application-name" content="CheatNotes">
+<meta name="author" content="CheatNotes">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="CheatNotes">
+<meta property="og:url" content="https://cheatnotes.github.io/cheatsheets/assembly-language/">
+<meta property="og:title" content="Assembly Cheat Sheet for Syntax and Addressing | CheatNotes">
+<meta property="og:description" content="Assembly Language cheat sheet. A quick reference for registers, instruction syntax, memory addressing and calling conventions.">
+<meta property="og:image" content="https://cheatnotes.github.io/social-images/assembly-language.png">
+<meta property="og:image:secure_url" content="https://cheatnotes.github.io/social-images/assembly-language.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Assembly Language Cheat Sheet by CheatNotes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Assembly Cheat Sheet for Syntax and Addressing | CheatNotes">
+<meta name="twitter:description" content="Assembly Language cheat sheet. A quick reference for registers, instruction syntax, memory addressing and calling conventions.">
+<meta name="twitter:image" content="https://cheatnotes.github.io/social-images/assembly-language-twitter.png">
+<meta name="twitter:image:alt" content="Assembly Language Cheat Sheet by CheatNotes">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Assembly Cheat Sheet for Syntax and Addressing", "description": "Assembly Language cheat sheet. A quick reference for registers, instruction syntax, memory addressing and calling conventions.", "url": "https://cheatnotes.github.io/cheatsheets/assembly-language/", "mainEntityOfPage": "https://cheatnotes.github.io/cheatsheets/assembly-language/", "author": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/"}, "image": "https://cheatnotes.github.io/social-images/assembly-language.png", "inLanguage": "en", "keywords": ["Assembly Language Cheat Sheet", "Programming", "Assembly Language examples", "Assembly Language reference"], "articleSection": "Programming", "publisher": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/", "logo": "https://cheatnotes.github.io/assets/apple-touch-icon.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CheatNotes", "item": "https://cheatnotes.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Programming", "item": "https://cheatnotes.github.io/#cat-1"}, {"@type": "ListItem", "position": 3, "name": "Assembly Cheat Sheet for Syntax and Addressing", "item": "https://cheatnotes.github.io/cheatsheets/assembly-language/"}]}]}</script>
+<link rel="stylesheet" href="../../assets/site.css"><meta name="keywords" content="Assembly Language Cheat Sheet, Programming, Assembly Language examples, Assembly Language reference"><link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/markdown.css">
+<link rel="stylesheet" href="../../assets/header.css">
+<link rel="stylesheet" href="../../assets/commands.css"></head>
+<body id="top">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TB678975" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<header class="mast"><div class="wrap">
+<a class="brand" href="../../" aria-label="CheatNotes home"><img src="../../assets/mark.svg" width="36" height="36" alt=""><span>Cheat<b>Notes</b></span></a>
+<nav aria-label="Main" id="main-nav"><a id="browse" aria-current="true" href="../../#library"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m16 6 4 14" />
+  <path d="M12 6v14" />
+  <path d="M8 8v12" />
+  <path d="M4 4v16" />
+</svg>Cheat sheets</a><a id="saved" href="../../#bookmarks"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+</svg>Bookmarks<span id="count"></span></a><a  href="../../contribution/">Contribute</a><a id="about" href="../../about/">About</a><a class="reach" href="../../contact/">Contact</a></nav>
+<div class="head-tools"><a class="head-find" aria-label="Search cheat sheets" title="Search cheat sheets" href="../../#find-"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" />
+</svg></a>
+<a class="github" href="https://github.com/cheatnotes/cheatnotes.github.io" target="_blank" rel="noopener" aria-label="GitHub repository"><img src="../../assets/github.svg" width="19" height="19" alt=""><span>GitHub</span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg></a>
+<button class="menu-btn" aria-controls="main-nav" aria-expanded="false" aria-label="Open navigation"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <line x1="4" x2="20" y1="12" y2="12" />
+  <line x1="4" x2="20" y1="6" y2="6" />
+  <line x1="4" x2="20" y1="18" y2="18" />
+</svg></button></div>
+</div></header>
+<main id="reader" data-slug="assembly-language">
+<div id="progressline"></div>
+<div class="strip"><div class="crumbs"><a href="../../">Home</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><a href="../../#cat-1">Programming</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><strong>Assembly Language</strong></div>
+<div class="controls"><button id="sides" data-i="docsBtn">Docs</button><button id="tocToggle" data-i="onThisPage">On this page</button><button id="theme">Light</button><button class="settings" data-i="settings">Settings</button></div></div>
+<div class="columns3">
+<aside id="libraryside" aria-label="Cheat sheet navigation"><div class="libhead"><div class="tabbar"><button id="libtab" aria-pressed="true">Library · 182</button><button id="topictab" aria-pressed="false">Topics</button></div><label class="libsearch"><i class="glyph search-icon"></i><input type="search" id="filtertopic" autocomplete="off" aria-label="Search cheat sheets" placeholder="Search sheets…"></label></div><div id="directory"><details data-category="Programming" open><summary>Programming<span>27</span></summary><a href="../assembly-language/" aria-current="page" class="current"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../c/"><img src="../../assets/c.svg" width="17" height="17" alt="">C</a><a href="../csharp/"><img src="../../assets/csharp.svg" width="17" height="17" alt="">C#</a><a href="../cpp/"><img src="../../assets/cplusplus.svg" width="17" height="17" alt="">C++</a><a href="../dart/"><img src="../../assets/dart.svg" width="17" height="17" alt="">Dart</a><a href="../erlang/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Erlang</a><a href="../fortran/"><img src="../../assets/icons/sigma.svg" width="17" height="17" alt="">Fortran</a><a href="../go/"><img src="../../assets/go.svg" width="17" height="17" alt="">Go</a><a href="../java/"><img src="../../assets/java.svg" width="17" height="17" alt="">Java</a><a href="../javascript/"><img src="../../assets/javascript.svg" width="17" height="17" alt="">JavaScript</a><a href="../json/"><img src="../../assets/icons/braces.svg" width="17" height="17" alt="">JSON</a><a href="../julia/"><img src="../../assets/icons/orbit.svg" width="17" height="17" alt="">Julia</a><a href="../kotlin/"><img src="../../assets/kotlin.svg" width="17" height="17" alt="">Kotlin</a><a href="../mastering-python/"><img src="../../assets/icons/book-marked.svg" width="17" height="17" alt="">Mastering Python</a><a href="../matlab/"><img src="../../assets/icons/chart-spline.svg" width="17" height="17" alt="">MATLAB</a><a href="../perl/"><img src="../../assets/perl.svg" width="17" height="17" alt="">Perl</a><a href="../php/"><img src="../../assets/php.svg" width="17" height="17" alt="">PHP</a><a href="../powershell-reference/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">PowerShell Essentials</a><a href="../python/"><img src="../../assets/python.svg" width="17" height="17" alt="">Python</a><a href="../r/"><img src="../../assets/icons/chart-scatter.svg" width="17" height="17" alt="">R</a><a href="../ruby/"><img src="../../assets/ruby.svg" width="17" height="17" alt="">Ruby</a><a href="../rust/"><img src="../../assets/rust.svg" width="17" height="17" alt="">Rust</a><a href="../secure-scripting/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">Secure Scripting</a><a href="../swift/"><img src="../../assets/swift.svg" width="17" height="17" alt="">Swift</a><a href="../typescript/"><img src="../../assets/typescript.svg" width="17" height="17" alt="">TypeScript</a><a href="../webassembly/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">WebAssembly</a><a href="../windows-batch/"><img src="../../assets/icons/file-code.svg" width="17" height="17" alt="">Windows Batch</a></details><details data-category="Databases"><summary>Databases<span>13</span></summary><a href="../database-controls/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Hardening</a><a href="../elasticsearch/"><img src="../../assets/elasticsearch.svg" width="17" height="17" alt="">Elasticsearch</a><a href="../mariadb/"><img src="../../assets/mariadb.svg" width="17" height="17" alt="">MariaDB</a><a href="../mongodb/"><img src="../../assets/mongodb.svg" width="17" height="17" alt="">MongoDB</a><a href="../mysql/"><img src="../../assets/mysql.svg" width="17" height="17" alt="">MySQL</a><a href="../nosql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">NoSQL</a><a href="../oracledb/"><img src="../../assets/oracle.svg" width="17" height="17" alt="">Oracle Database</a><a href="../postgresql/"><img src="../../assets/postgresql.svg" width="17" height="17" alt="">PostgreSQL</a><a href="../redis/"><img src="../../assets/redis.svg" width="17" height="17" alt="">Redis</a><a href="../query-design/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">Secure Query Design</a><a href="../sql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">SQL</a><a href="../mssql/"><img src="../../assets/microsoftsqlserver.svg" width="17" height="17" alt="">SQL Server</a><a href="../sqlite/"><img src="../../assets/sqlite.svg" width="17" height="17" alt="">SQLite</a></details><details data-category="Security"><summary>Security<span>25</span></summary><a href="../access-models/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Access Control Models</a><a href="../cryptography/"><img src="../../assets/icons/lock-keyhole.svg" width="17" height="17" alt="">Applied Cryptography</a><a href="../assessment-scope/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Assessment Scope</a><a href="../defensive-tools/"><img src="../../assets/icons/shield-plus.svg" width="17" height="17" alt="">Defensive Security Tools</a><a href="../dependency-audits/"><img src="../../assets/icons/package-check.svg" width="17" height="17" alt="">Dependency Audits</a><a href="../forensic-response/"><img src="../../assets/icons/fingerprint.svg" width="17" height="17" alt="">Forensic Response</a><a href="../framework-controls/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">Framework Security</a><a href="../hardware-controls/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Hardware Protection</a><a href="../js-sql-injection/"><img src="../../assets/icons/file-lock-2.svg" width="17" height="17" alt="">JavaScript SQL Safety</a><a href="../layer-2-security/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Layer 2 Security</a><a href="../layered-controls/"><img src="../../assets/icons/shield.svg" width="17" height="17" alt="">Layered Defenses</a><a href="../osint-ethics/"><img src="../../assets/icons/scale.svg" width="17" height="17" alt="">OSINT Ethics</a><a href="../owasp-checklist/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">OWASP Review Checklist</a><a href="../owasp-concepts/"><img src="../../assets/icons/book-open.svg" width="17" height="17" alt="">OWASP Risk Concepts</a><a href="../owasp-top-10/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">OWASP Top 10</a><a href="../privilege-review/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Privilege Review</a><a href="../responsible-reporting/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Responsible Disclosure</a><a href="../tool-governance/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Security Tool Controls</a><a href="../session-security/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Session Security</a><a href="../startup-audit/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">Startup Auditing</a><a href="../stored-sqli/"><img src="../../assets/icons/database-backup.svg" width="17" height="17" alt="">Stored SQL Injection Prevention</a><a href="../union-sql-injection-attack/"><img src="../../assets/icons/combine.svg" width="17" height="17" alt="">UNION SQL Injection Prevention</a><a href="../web-ctf/"><img src="../../assets/icons/flag.svg" width="17" height="17" alt="">Web CTF Defense</a><a href="../web-assessment/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Web Security Reviews</a><a href="../browser-security/"><img src="../../assets/icons/panels-top-left.svg" width="17" height="17" alt="">XSS Prevention</a></details><details data-category="Computer Science"><summary>Computer Science<span>11</span></summary><a href="../algorithms/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Algorithms &amp; Data Structures</a><a href="../assembly/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../binary-foundations/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Binary Foundations</a><a href="../computer-circuits/"><img src="../../assets/icons/circuit-board.svg" width="17" height="17" alt="">Computer Circuits</a><a href="../hardware/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Hardware</a><a href="../computer-organization/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Organization</a><a href="../computer-vision/"><img src="../../assets/icons/scan-eye.svg" width="17" height="17" alt="">Computer Vision</a><a href="../deep-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Deep Learning</a><a href="../large-language-models/"><img src="../../assets/icons/messages-square.svg" width="17" height="17" alt="">Large Language Models</a><a href="../local-mac/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Local MAC Addresses</a><a href="../machine-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Machine Learning</a></details><details data-category="Infrastructure"><summary>Infrastructure<span>13</span></summary><a href="../cisco-ios/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">Cisco IOS</a><a href="../cloud-systems/"><img src="../../assets/icons/cloud.svg" width="17" height="17" alt="">Cloud Systems</a><a href="../networking/"><img src="../../assets/icons/globe.svg" width="17" height="17" alt="">Computer Networking</a><a href="../container-controls/"><img src="../../assets/icons/container.svg" width="17" height="17" alt="">Container Security</a><a href="../devops/"><img src="../../assets/icons/infinity.svg" width="17" height="17" alt="">DevOps Engineering</a><a href="../industrial-security/"><img src="../../assets/icons/factory.svg" width="17" height="17" alt="">Industrial Security</a><a href="../ip-headers/"><img src="../../assets/icons/layers.svg" width="17" height="17" alt="">IP Packet Headers</a><a href="../network-boundaries/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Network Boundaries</a><a href="../service-ports/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Network Service Ports</a><a href="../tcp-ip/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">TCP/IP</a><a href="../tcpdump/"><img src="../../assets/icons/cable.svg" width="17" height="17" alt="">tcpdump</a><a href="../windows-cmd/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Windows CMD</a><a href="../wireshark/"><img src="../../assets/icons/activity.svg" width="17" height="17" alt="">Wireshark Filters</a></details><details data-category="Further Reading"><summary>Further Reading<span>8</span></summary><a href="../arp-defense/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">ARP Defense</a><a href="../database-systems/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Systems</a><a href="../kali-administration/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Kali Linux Administration</a><a href="../quantum-foundations/"><img src="../../assets/icons/atom.svg" width="17" height="17" alt="">Quantum Mechanics</a><a href="../search-operators/"><img src="../../assets/icons/search.svg" width="17" height="17" alt="">Search Operators</a><a href="../security-reporting/"><img src="../../assets/icons/file-check-2.svg" width="17" height="17" alt="">Security Assessment Reporting</a><a href="../social-engineering-defense/"><img src="../../assets/icons/users-round.svg" width="17" height="17" alt="">Social Engineering Defense</a><a href="../human-brain/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">The Human Brain</a></details><details data-category="Frameworks"><summary>Frameworks<span>20</span></summary><a href="../angular/"><img src="../../assets/icons/fw-angular.svg" width="17" height="17" alt="">Angular</a><a href="../aspnet-core/"><img src="../../assets/icons/fw-aspnet-core.svg" width="17" height="17" alt="">ASP.NET Core</a><a href="../astro/"><img src="../../assets/icons/fw-astro.svg" width="17" height="17" alt="">Astro</a><a href="../django/"><img src="../../assets/icons/fw-django.svg" width="17" height="17" alt="">Django</a><a href="../express/"><img src="../../assets/icons/fw-express.svg" width="17" height="17" alt="">Express.js</a><a href="../fastapi/"><img src="../../assets/icons/fw-fastapi.svg" width="17" height="17" alt="">FastAPI</a><a href="../fastify/"><img src="../../assets/icons/fw-fastify.svg" width="17" height="17" alt="">Fastify</a><a href="../flask/"><img src="../../assets/icons/fw-flask.svg" width="17" height="17" alt="">Flask</a><a href="../flutter/"><img src="../../assets/icons/fw-flutter.svg" width="17" height="17" alt="">Flutter</a><a href="../laravel/"><img src="../../assets/icons/fw-laravel.svg" width="17" height="17" alt="">Laravel</a><a href="../nestjs/"><img src="../../assets/icons/fw-nestjs.svg" width="17" height="17" alt="">NestJS</a><a href="../nextjs/"><img src="../../assets/icons/fw-nextjs.svg" width="17" height="17" alt="">Next.js</a><a href="../nuxt/"><img src="../../assets/icons/fw-nuxt.svg" width="17" height="17" alt="">Nuxt</a><a href="../react/"><img src="../../assets/icons/fw-react.svg" width="17" height="17" alt="">React</a><a href="../rails/"><img src="../../assets/icons/fw-rails.svg" width="17" height="17" alt="">Ruby on Rails</a><a href="../solidjs/"><img src="../../assets/icons/fw-solidjs.svg" width="17" height="17" alt="">SolidJS</a><a href="../spring-boot/"><img src="../../assets/icons/fw-spring-boot.svg" width="17" height="17" alt="">Spring Boot</a><a href="../svelte/"><img src="../../assets/icons/fw-svelte.svg" width="17" height="17" alt="">Svelte</a><a href="../sveltekit/"><img src="../../assets/icons/fw-sveltekit.svg" width="17" height="17" alt="">SvelteKit</a><a href="../vue/"><img src="../../assets/icons/fw-vue.svg" width="17" height="17" alt="">Vue.js</a></details><details data-category="DevOps Tools"><summary>DevOps Tools<span>20</span></summary><a href="../ansible/"><img src="../../assets/icons/ops-ansible.svg" width="17" height="17" alt="">Ansible</a><a href="../argo-cd/"><img src="../../assets/icons/ops-argo-cd.svg" width="17" height="17" alt="">Argo CD</a><a href="../caddy/"><img src="../../assets/icons/ops-caddy.svg" width="17" height="17" alt="">Caddy</a><a href="../circleci/"><img src="../../assets/icons/ops-circleci.svg" width="17" height="17" alt="">CircleCI</a><a href="../docker/"><img src="../../assets/icons/ops-docker.svg" width="17" height="17" alt="">Docker</a><a href="../git/"><img src="../../assets/icons/ops-git.svg" width="17" height="17" alt="">Git</a><a href="../github-actions/"><img src="../../assets/icons/ops-github-actions.svg" width="17" height="17" alt="">GitHub Actions</a><a href="../gitlab-ci/"><img src="../../assets/icons/ops-gitlab-ci.svg" width="17" height="17" alt="">GitLab CI/CD</a><a href="../grafana/"><img src="../../assets/icons/ops-grafana.svg" width="17" height="17" alt="">Grafana</a><a href="../helm/"><img src="../../assets/icons/ops-helm.svg" width="17" height="17" alt="">Helm</a><a href="../jenkins/"><img src="../../assets/icons/ops-jenkins.svg" width="17" height="17" alt="">Jenkins</a><a href="../kubernetes/"><img src="../../assets/icons/ops-kubernetes.svg" width="17" height="17" alt="">Kubernetes</a><a href="../nginx/"><img src="../../assets/icons/ops-nginx.svg" width="17" height="17" alt="">NGINX</a><a href="../opentelemetry/"><img src="../../assets/icons/ops-opentelemetry.svg" width="17" height="17" alt="">OpenTelemetry</a><a href="../opentofu/"><img src="../../assets/icons/ops-opentofu.svg" width="17" height="17" alt="">OpenTofu</a><a href="../podman/"><img src="../../assets/icons/ops-podman.svg" width="17" height="17" alt="">Podman</a><a href="../prometheus/"><img src="../../assets/icons/ops-prometheus.svg" width="17" height="17" alt="">Prometheus</a><a href="../pulumi/"><img src="../../assets/icons/ops-pulumi.svg" width="17" height="17" alt="">Pulumi</a><a href="../terraform/"><img src="../../assets/icons/ops-terraform.svg" width="17" height="17" alt="">Terraform</a><a href="../traefik/"><img src="../../assets/icons/ops-traefik.svg" width="17" height="17" alt="">Traefik</a></details><details data-category="Cloud"><summary>Cloud<span>20</span></summary><a href="../linode/"><img src="../../assets/icons/cl-linode.svg" width="17" height="17" alt="">Akamai Linode</a><a href="../alibaba-cloud/"><img src="../../assets/icons/cl-alibaba-cloud.svg" width="17" height="17" alt="">Alibaba Cloud</a><a href="../aws/"><img src="../../assets/icons/cl-aws.svg" width="17" height="17" alt="">AWS</a><a href="../backblaze/"><img src="../../assets/icons/cl-backblaze.svg" width="17" height="17" alt="">Backblaze B2</a><a href="../cloudflare/"><img src="../../assets/icons/cl-cloudflare.svg" width="17" height="17" alt="">Cloudflare Workers</a><a href="../digitalocean/"><img src="../../assets/icons/cl-digitalocean.svg" width="17" height="17" alt="">DigitalOcean</a><a href="../firebase/"><img src="../../assets/icons/cl-firebase.svg" width="17" height="17" alt="">Firebase Hosting</a><a href="../google-cloud/"><img src="../../assets/icons/cl-google-cloud.svg" width="17" height="17" alt="">Google Cloud</a><a href="../hetzner/"><img src="../../assets/icons/cl-hetzner.svg" width="17" height="17" alt="">Hetzner Cloud</a><a href="../ibm-cloud/"><img src="../../assets/icons/cl-ibm-cloud.svg" width="17" height="17" alt="">IBM Cloud</a><a href="../azure/"><img src="../../assets/icons/cl-azure.svg" width="17" height="17" alt="">Microsoft Azure</a><a href="../netlify/"><img src="../../assets/icons/cl-netlify.svg" width="17" height="17" alt="">Netlify</a><a href="../openstack/"><img src="../../assets/icons/cl-openstack.svg" width="17" height="17" alt="">OpenStack</a><a href="../oracle-cloud/"><img src="../../assets/icons/cl-oracle-cloud.svg" width="17" height="17" alt="">Oracle Cloud Infrastructure</a><a href="../railway/"><img src="../../assets/icons/cl-railway.svg" width="17" height="17" alt="">Railway</a><a href="../render/"><img src="../../assets/icons/cl-render.svg" width="17" height="17" alt="">Render</a><a href="../snowflake/"><img src="../../assets/icons/cl-snowflake.svg" width="17" height="17" alt="">Snowflake</a><a href="../supabase/"><img src="../../assets/icons/cl-supabase.svg" width="17" height="17" alt="">Supabase</a><a href="../vercel/"><img src="../../assets/icons/cl-vercel.svg" width="17" height="17" alt="">Vercel</a><a href="../vultr/"><img src="../../assets/icons/cl-vultr.svg" width="17" height="17" alt="">Vultr</a></details><details data-category="AI Development"><summary>AI Development<span>25</span></summary><a href="../ai-agents/"><img src="../../assets/icons/cl-ai-agents.svg" width="17" height="17" alt="">AI Agents</a><a href="../ai-coding/"><img src="../../assets/icons/cl-ai-coding.svg" width="17" height="17" alt="">AI-Assisted Coding</a><a href="../claude/"><img src="../../assets/icons/ai-claude.svg" width="17" height="17" alt="">Claude API</a><a href="../claude-code/"><img src="../../assets/icons/ai-claude-code.svg" width="17" height="17" alt="">Claude Code</a><a href="../cursor/"><img src="../../assets/icons/ai-cursor.svg" width="17" height="17" alt="">Cursor</a><a href="../gemini/"><img src="../../assets/icons/ai-gemini.svg" width="17" height="17" alt="">Google Gemini API</a><a href="../gradio/"><img src="../../assets/icons/ai-gradio.svg" width="17" height="17" alt="">Gradio</a><a href="../hugging-face/"><img src="../../assets/icons/ai-hugging-face.svg" width="17" height="17" alt="">Hugging Face Transformers</a><a href="../keras/"><img src="../../assets/icons/ai-keras.svg" width="17" height="17" alt="">Keras</a><a href="../langchain/"><img src="../../assets/icons/ai-langchain.svg" width="17" height="17" alt="">LangChain</a><a href="../langgraph/"><img src="../../assets/icons/ai-langgraph.svg" width="17" height="17" alt="">LangGraph</a><a href="../mlflow/"><img src="../../assets/icons/ai-mlflow.svg" width="17" height="17" alt="">MLflow</a><a href="../mcp/"><img src="../../assets/icons/cl-mcp.svg" width="17" height="17" alt="">Model Context Protocol</a><a href="../n8n/"><img src="../../assets/icons/ai-n8n.svg" width="17" height="17" alt="">n8n</a><a href="../ollama/"><img src="../../assets/icons/ai-ollama.svg" width="17" height="17" alt="">Ollama</a><a href="../onnx/"><img src="../../assets/icons/ai-onnx.svg" width="17" height="17" alt="">ONNX Runtime</a><a href="../openai/"><img src="../../assets/icons/ai-openai.svg" width="17" height="17" alt="">OpenAI Responses API</a><a href="../opencv/"><img src="../../assets/icons/ai-opencv.svg" width="17" height="17" alt="">OpenCV</a><a href="../pytorch/"><img src="../../assets/icons/ai-pytorch.svg" width="17" height="17" alt="">PyTorch</a><a href="../qdrant/"><img src="../../assets/icons/ai-qdrant.svg" width="17" height="17" alt="">Qdrant</a><a href="../rag/"><img src="../../assets/icons/cl-rag.svg" width="17" height="17" alt="">Retrieval-Augmented Generation</a><a href="../scikit-learn/"><img src="../../assets/icons/ai-scikit-learn.svg" width="17" height="17" alt="">scikit-learn</a><a href="../streamlit/"><img src="../../assets/icons/ai-streamlit.svg" width="17" height="17" alt="">Streamlit</a><a href="../tensorflow/"><img src="../../assets/icons/ai-tensorflow.svg" width="17" height="17" alt="">TensorFlow</a><a href="../token-efficiency/"><img src="../../assets/icons/cl-token-efficiency.svg" width="17" height="17" alt="">Token Efficiency</a></details></div><div id="topiclinks" hidden><a href="#command-guide">Assembly Language commands</a><a href="#working-examples">Working examples</a><a href="#translation-pipeline">Translation pipeline</a><a href="#cisc-versus-risc">CISC versus RISC</a><a href="#twos-complement">Two&#x27;s complement</a><a href="#endianness">Endianness</a><a href="#general-purpose-registers">General-purpose registers</a><a href="#vector-and-control-registers">Vector and control registers</a><a href="#address-versus-value">Address versus value</a><a href="#unsigned-division">Unsigned division</a><a href="#multiword-addition">Multiword addition</a><a href="#bit-field-extraction">Bit-field extraction</a><a href="#while-loop">While loop</a><a href="#array-loop">Array loop</a><a href="#conventional-stack-frame">Conventional stack frame</a><a href="#call-assembly-from-c">Call assembly from C</a><a href="#string-instructions">String instructions</a><a href="#structures-and-offsets">Structures and offsets</a><a href="#hello-world-without-libc">Hello World without libc</a><a href="#read-and-echo-a-chunk">Read and echo a chunk</a><a href="#scalar-example">Scalar example</a><a href="#packed-simd">Packed SIMD</a><a href="#build-commands">Build commands</a><a href="#gdb-command-reference">GDB command reference</a><a href="#debugging-workflow">Debugging workflow</a><a href="#performance-concepts">Performance concepts</a><a href="#atomic-operations-and-memory-ordering">Atomic operations and memory ordering</a><a href="#register-reference">Register reference</a><a href="#simple-function-gnu-assembler-syntax-aarch64">Simple function (GNU assembler syntax, AArch64)</a><a href="#non-leaf-function">Non-leaf function</a><a href="#sum-an-array-rv64-gnu-assembler-syntax">Sum an array (RV64, GNU assembler syntax)</a><a href="#8086-legacy-16-bit-assembly">8086 (legacy 16-bit assembly)</a><a href="#dos-com-example">DOS COM example</a><a href="#intel-versus-att">Intel versus AT&amp;T</a><a href="#correctness-checklist">Correctness checklist</a><a href="#program-a-count-set-bits-without-popcnt">Program A: Count set bits without POPCNT</a><a href="#program-b-find-a-bounded-byte">Program B: Find a bounded byte</a><a href="#program-c-convert-an-unsigned-64-bit-value-to-decimal-text">Program C: Convert an unsigned 64-bit value to decimal text</a><a href="#exercises-and-expected-results">Exercises and expected results</a><a href="#x86-64-instruction-families">x86-64 instruction families</a><a href="#c-expression-patterns-32-bit-integers">C expression patterns (32-bit integers)</a><a href="#glossary">Glossary</a><a href="#further-reading">Further reading</a></div><small role="status" id="none" hidden data-i="noMatches">No matches.</small></aside>
+<div id="paper"><div class="banner">
+<a class="eyebrow" href="../../#cat-1"><img src="../../assets/icons/binary.svg" alt="">Programming</a><h1>Assembly Language Cheat Sheet<span>.</span></h1>
+<p>A quick reference for registers, instruction syntax, memory addressing and calling conventions.</p>
+<div class="controls"><span class="filetag">HTML</span><a href="README.md"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M10 12.5 8 15l2 2.5" />
+  <path d="m14 12.5 2 2.5-2 2.5" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z" />
+</svg><span data-i="viewSource">View source</span></a><a href="assembly-language-cheat-sheet.pdf" download><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <polyline points="7 10 12 15 17 10" />
+  <line x1="12" x2="12" y1="15" y2="3" />
+</svg>PDF</a><a href="starter.zip" download>Starter ZIP</a><button id="share" data-i="copyLink">Copy link</button><button id="mark">Bookmark</button></div></div>
+
+<div id="docbody" class="markdown-body">
+<!-- POST BODY START -->
+<section id="cli-reference"><h2 id="command-guide">Assembly Language commands</h2><p>Open the examples folder from Starter ZIP in Bash. Linux x86-64, GNU assembler in AT&amp;T syntax and GCC. Each function returns a small status via main. The wrapper prints that status. Run each example independently. Return to this directory after trying project commands. Use a scratch copy because build steps can replace output files.</p><p>Check covers inspection and local calculations. Change includes builds, installs and script runs. Use trusted source files only.</p><p><a href="https://sourceware.org/binutils/docs/as/">Official reference</a> · 30 commands</p><div class="cli-jump"><a href="#working-examples">3 code examples ↓</a><a href="#cli-group-0">Run the examples</a><a href="#cli-group-1">Tools and runtime</a><a href="#cli-group-2">Inspect local builds</a><a href="#cli-group-3">Check individual files</a><a href="#cli-group-4">Review files in Bash</a></div><div class="cli-group"><h3 id="cli-group-0">Run the examples</h3><div class="cli-item" data-effect="Change"><p><strong>Change</strong> Return an integer through EAX. 12.</p><pre><code class="language-bash">gcc add.s -o demo &amp;&amp; (./demo; echo $?)</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Select the larger signed value. 9.</p><pre><code class="language-bash">gcc max.s -o demo &amp;&amp; (./demo; echo $?)</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Sum a countdown. 15.</p><pre><code class="language-bash">gcc series.s -o demo &amp;&amp; (./demo; echo $?)</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-1">Tools and runtime</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Confirm x86_64 before using this register set and calling convention.</p><pre><code class="language-bash">uname -m</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check the GNU assembler target architecture.</p><pre><code class="language-bash">as --version</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Identify the installed linker release.</p><pre><code class="language-bash">ld --version</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Verify that the compiler driver targets the same ABI.</p><pre><code class="language-bash">gcc -dumpmachine</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Assemble a relocatable object without C runtime startup code.</p><pre><code class="language-bash">as --64 add.s -o add.o</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Link main through the C runtime so ret returns to a valid caller.</p><pre><code class="language-bash">gcc add.o -o add-demo</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Print the return status immediately before another command overwrites it.</p><pre><code class="language-bash">./add-demo; echo $?</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check executable format and bitness.</p><pre><code class="language-bash">file add-demo</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect the object header and confirm its machine type.</p><pre><code class="language-bash">readelf -h add.o</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-2">Inspect local builds</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Compare executable sections with the non-executable stack marker.</p><pre><code class="language-bash">readelf -S add.o</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Verify that main has global binding for linking.</p><pre><code class="language-bash">readelf -s add.o</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> List symbols defined by this object only.</p><pre><code class="language-bash">nm --defined-only add.o</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Compare the emitted instructions with your source.</p><pre><code class="language-bash">objdump -d add.o</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> See the same instruction bytes using Intel operand order.</p><pre><code class="language-bash">objdump -d -M intel add.o</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Measure section sizes without counting the entire ELF container.</p><pre><code class="language-bash">size add.o</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Add source line information for stepping through the comparison.</p><pre><code class="language-bash">gcc -g max.s -o max-debug</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Print a listing with offsets beside the countdown instructions.</p><pre><code class="language-bash">as --64 -al series.s -o series.o</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect relocation entries and see whether the local branch needs external resolution.</p><pre><code class="language-bash">readelf -r series.o</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-3">Check individual files</h3><div class="cli-item" data-effect="Change"><p><strong>Change</strong> Return an integer through EAX. Check assembly syntax by producing a separate relocatable object without linking.</p><pre><code class="language-bash">gcc -c add.s -o add-check.o</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Select the larger signed value. Check assembly syntax by producing a separate relocatable object without linking.</p><pre><code class="language-bash">gcc -c max.s -o max-check.o</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Sum a countdown. Check assembly syntax by producing a separate relocatable object without linking.</p><pre><code class="language-bash">gcc -c series.s -o series-check.o</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-4">Review files in Bash</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check that all three downloads are present and nonempty before troubleshooting a missing entry point.</p><pre><code class="language-bash">ls -lh add.s max.s series.s</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Number blank lines as well as source lines to match the locations in diagnostics for the first example.</p><pre><code class="language-bash">nl -ba add.s | head -n 24</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect the file type and line endings when the second example behaves differently after transfer.</p><pre><code class="language-bash">file max.s</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Read the opening declarations of the third example without executing it.</p><pre><code class="language-bash">sed -n &#x27;1,12p&#x27; series.s</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Compare source line counts after copying snippets. A missing final newline can affect the totals.</p><pre><code class="language-bash">wc -l add.s max.s series.s</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> After saving an untouched copy in a sibling original folder, compare it with your edits. A status of one means the files differ.</p><pre><code class="language-bash">diff -u ../original/add.s add.s</code></pre></div>
+</div></section><section class="workshop"><h2 id="working-examples">Working examples</h2><p>Open the examples folder from Starter ZIP in Bash. Linux x86-64, GNU assembler in AT&amp;T syntax and GCC. Each function returns a small status via main. The wrapper prints that status. Run each example independently. Return to this directory after trying project commands. Use a scratch copy because build steps can replace output files.</p><h3 id="recipe-1">1. Return an integer through EAX</h3><p>The System V ABI returns an int in EAX. Immediate operands use a dollar prefix. The shell sees only the low eight bits of the exit status, so keep these demonstration values small.</p><p>Save as <code>add.s</code></p><pre><code class="language-x86asm">.text
+.globl main
+main:
+    movl $7, %eax
+    addl $5, %eax
+    ret
+.section .note.GNU-stack,&quot;&quot;,@progbits</code></pre><p><strong>Run</strong></p><pre><code class="language-bash">gcc add.s -o demo &amp;&amp; (./demo; echo $?)</code></pre><blockquote><p><strong>Expected result</strong> · 12</p></blockquote><h3 id="recipe-2">2. Select the larger signed value</h3><p>Compare the candidate in ECX against the current value in EAX. A signed conditional move replaces the result only when the current value is smaller. Swap the constants to exercise the other case.</p><p>Save as <code>max.s</code></p><pre><code class="language-x86asm">.text
+.globl main
+main:
+    movl $4, %eax
+    movl $9, %ecx
+    cmpl %ecx, %eax
+    cmovl %ecx, %eax
+    ret
+.section .note.GNU-stack,&quot;&quot;,@progbits</code></pre><p><strong>Run</strong></p><pre><code class="language-bash">gcc max.s -o demo &amp;&amp; (./demo; echo $?)</code></pre><blockquote><p><strong>Expected result</strong> · 9</p></blockquote><h3 id="recipe-3">3. Sum a countdown</h3><p>XOR clears the accumulator. Each pass adds the current counter and DEC sets the zero flag. The backward branch stops as soon as the positive starting count reaches zero.</p><p>Save as <code>series.s</code></p><pre><code class="language-x86asm">.text
+.globl main
+main:
+    xorl %eax, %eax
+    movl $5, %ecx
+.Lagain:
+    addl %ecx, %eax
+    decl %ecx
+    jne .Lagain
+    ret
+.section .note.GNU-stack,&quot;&quot;,@progbits</code></pre><p><strong>Run</strong></p><pre><code class="language-bash">gcc series.s -o demo &amp;&amp; (./demo; echo $?)</code></pre><blockquote><p><strong>Expected result</strong> · 15</p></blockquote></section>
+
+<blockquote>
+<p>A detailed practical reference for computer science, systems programming, computer architecture, embedded development, debugging, compiler output, and performance engineering.</p>
+<p><strong>Primary environment:</strong> x86-64, Intel syntax, NASM, Linux (System V ABI). Other environments are identified explicitly. Assembly is architecture-specific: instructions, registers, calling conventions, assembler directives, and operating-system interfaces are not universally interchangeable.</p>
+</blockquote>
+<h2 id="table-of-contents">Table of contents</h2>
+<ol>
+<li><a href="#1-fundamentals">Fundamentals</a></li>
+<li><a href="#2-number-systems-and-data-representation">Number systems and data representation</a></li>
+<li><a href="#3-x86-64-registers">Registers</a></li>
+<li><a href="#4-memory-and-addressing-modes">Memory and addressing modes</a></li>
+<li><a href="#5-program-structure-and-assembler-directives">Program structure and assembler directives</a></li>
+<li><a href="#6-data-movement-and-conversions">Data movement and conversions</a></li>
+<li><a href="#7-arithmetic-instructions">Arithmetic instructions</a></li>
+<li><a href="#8-bitwise-operations-and-shifts">Bitwise operations and shifts</a></li>
+<li><a href="#9-flags-and-comparisons">Flags and comparisons</a></li>
+<li><a href="#10-branches-and-loops">Branches and loops</a></li>
+<li><a href="#11-stack-and-functions">Stack and functions</a></li>
+<li><a href="#12-calling-conventions-and-c-interoperability">Calling conventions and C interoperability</a></li>
+<li><a href="#13-arrays-strings-and-structures">Arrays, strings, and structures</a></li>
+<li><a href="#14-linux-system-calls">Linux system calls</a></li>
+<li><a href="#15-floating-point-and-simd">Floating point and SIMD</a></li>
+<li><a href="#16-files-object-formats-linking-and-relocation">Files, object formats, linking, and relocation</a></li>
+<li><a href="#17-debugging-and-disassembly">Debugging and disassembly</a></li>
+<li><a href="#18-performance-and-concurrency">Performance and concurrency</a></li>
+<li><a href="#19-arm64-assembly">ARM64 assembly</a></li>
+<li><a href="#20-risc-v-assembly">RISC-V assembly</a></li>
+<li><a href="#21-8086-and-att-syntax">8086 and AT&amp;T syntax</a></li>
+<li><a href="#22-common-mistakes-and-troubleshooting">Common mistakes and troubleshooting</a></li>
+<li><a href="#23-complete-programs-and-exercises">Complete programs and exercises</a></li>
+<li><a href="#24-quick-reference-tables-and-glossary">Quick-reference tables and glossary</a></li>
+</ol>
+<hr>
+<h2 id="1-fundamentals">1. Fundamentals</h2>
+<p>Assembly language is a low-level, human-readable representation of instructions executed by a processor. Unlike a high-level programming language, it exposes details such as register allocation, memory addresses, operand sizes, arithmetic flags, and control transfers. A CPU executes encoded machine instructions, not assembly text. An assembler converts mnemonics, labels, and expressions into binary instructions and data, usually producing an object file that a linker combines with other objects into an executable or library.</p>
+<p>The instruction set architecture (ISA) defines what machine instructions mean. The microarchitecture is the hardware implementation of that ISA: different processors can execute the same machine code while having different pipelines, caches, throughput, and timing.</p>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Mnemonic</td>
+<td>Human-readable instruction name, such as <code>mov</code> or <code>add</code></td>
+</tr>
+<tr>
+<td>Operand</td>
+<td>Register, immediate constant, or memory location used by an instruction</td>
+</tr>
+<tr>
+<td>Opcode</td>
+<td>Encoded instruction operation</td>
+</tr>
+<tr>
+<td>Register</td>
+<td>Small CPU storage location accessed directly by instructions</td>
+</tr>
+<tr>
+<td>Immediate</td>
+<td>Constant encoded in an instruction</td>
+</tr>
+<tr>
+<td>Label</td>
+<td>Symbolic name for an address or position</td>
+</tr>
+<tr>
+<td>Directive</td>
+<td>Assembler command, not necessarily a CPU instruction</td>
+</tr>
+<tr>
+<td>ISA</td>
+<td>Contract between machine code and processor</td>
+</tr>
+<tr>
+<td>ABI</td>
+<td>Binary interface rules for calls, data layout, and operating-system interaction</td>
+</tr>
+</tbody></table>
+<p>In Intel syntax, a typical two-operand instruction puts the destination first:</p>
+<pre><code class="language-asm">mov eax, 10       ; EAX = 10
+add eax, 5        ; EAX = 15
+sub eax, 3        ; EAX = 12
+</code></pre>
+<p>The semicolon begins a comment in NASM. Registers are written without prefixes. Brackets normally indicate memory access. The destination of an arithmetic instruction is also an input for most ordinary x86 arithmetic.</p>
+<h3 id="translation-pipeline">Translation pipeline</h3>
+<pre><code class="language-text">Source (.asm) --&gt; Assembler --&gt; Object (.o)
+                                  |
+Other objects and libraries ------+
+                                  v
+                                Linker --&gt; Executable
+                                              |
+                                            Loader
+                                              |
+                                             CPU
+</code></pre>
+<p>High-level code usually gives the compiler freedom to select registers and instructions. In handwritten assembly, you take responsibility for those choices. Assembly can be useful when interacting with hardware, implementing calling conventions, studying compiler output, working on boot or kernel code, or optimizing measured hot paths. It is not automatically faster than compiler-generated code, and it generally costs more to maintain.</p>
+<h3 id="cisc-versus-risc">CISC versus RISC</h3>
+<p>x86 is traditionally described as a complex instruction set (CISC), with variable-length encodings and many instructions that support memory operands. ARM64 and RISC-V are often described as reduced instruction set (RISC) architectures. They typically use separate load/store instructions and register-to-register arithmetic. These categories describe architectural design tendencies, not an absolute measure of speed or efficiency.</p>
+<h2 id="2-number-systems-and-data-representation">2. Number systems and data representation</h2>
+<p>Processors manipulate bit patterns. How you interpret a bit pattern depends on its size and whether it represents an unsigned integer, signed integer, floating-point number, pointer, or other object.</p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th align="right">Bits</th>
+<th align="right">Bytes</th>
+<th>Unsigned range</th>
+<th>Signed two's-complement range</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Byte</td>
+<td align="right">8</td>
+<td align="right">1</td>
+<td>0 to 255</td>
+<td>-128 to 127</td>
+</tr>
+<tr>
+<td>Word</td>
+<td align="right">16</td>
+<td align="right">2</td>
+<td>0 to 65,535</td>
+<td>-32,768 to 32,767</td>
+</tr>
+<tr>
+<td>Doubleword (dword)</td>
+<td align="right">32</td>
+<td align="right">4</td>
+<td>0 to 4,294,967,295</td>
+<td>-2^31 to 2^31-1</td>
+</tr>
+<tr>
+<td>Quadword (qword)</td>
+<td align="right">64</td>
+<td align="right">8</td>
+<td>0 to 2^64-1</td>
+<td>-2^63 to 2^63-1</td>
+</tr>
+</tbody></table>
+<p>Here, word means 16 bits in x86 terminology; other architectures may use different conventions.</p>
+<pre><code class="language-text">Decimal   Binary       Hexadecimal
+0         00000000     0x00
+1         00000001     0x01
+15        00001111     0x0F
+16        00010000     0x10
+127       01111111     0x7F
+128       10000000     0x80
+255       11111111     0xFF
+</code></pre>
+<p>Each hexadecimal digit represents four binary bits. In NASM, examples of integer literals include <code>42</code>, <code>0x2A</code>, <code>2Ah</code>, and <code>0b101010</code>. Hexadecimal is convenient for representing addresses and masks, because each byte corresponds to two hexadecimal digits.</p>
+<h3 id="twos-complement">Two's complement</h3>
+<p>Signed integers are usually represented in two's complement. To calculate an N-bit negative representation, invert every bit of the positive value and add one, discarding any carry beyond N bits.</p>
+<pre><code class="language-text">+5          00000101
+invert      11111010
+add 1       11111011 = -5 (signed 8-bit)
+</code></pre>
+<p>The same pattern can have different interpretations: <code>0xFF</code> means 255 unsigned or -1 signed as an eight-bit value. Most ordinary addition and subtraction instructions manipulate the patterns identically. Signedness matters when interpreting overflow, extending values, dividing, or choosing comparison conditions.</p>
+<h3 id="endianness">Endianness</h3>
+<p>x86 is little-endian: the least significant byte of a multi-byte value occupies the lowest address.</p>
+<pre><code class="language-text">Value: 0x12345678
+
+Address      Little endian     Big endian
+0x1000       78                12
+0x1001       56                34
+0x1002       34                56
+0x1003       12                78
+</code></pre>
+<p>Endianness concerns byte order in memory, not a reversal of individual bits. When reading a binary file or network protocol, confirm its specified byte order before interpreting fields. On x86, <code>bswap eax</code> converts the byte order of a 32-bit register value; <code>bswap rax</code> does the same for 64 bits.</p>
+<p>Integer operations have a fixed width. A 32-bit addition that mathematically produces 2^32 wraps to zero in the destination; the carry flag reports the unsigned carry. Signed overflow is a different condition and is reported by the overflow flag. Do not assume that an arithmetic instruction raises an exception merely because its result wraps.</p>
+<h2 id="3-x86-64-registers">3. x86-64 registers</h2>
+<h3 id="general-purpose-registers">General-purpose registers</h3>
+<table>
+<thead>
+<tr>
+<th>64-bit</th>
+<th>32-bit</th>
+<th>16-bit</th>
+<th>Low 8-bit</th>
+<th>Typical role</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>RAX</td>
+<td>EAX</td>
+<td>AX</td>
+<td>AL</td>
+<td>Accumulator, return value</td>
+</tr>
+<tr>
+<td>RBX</td>
+<td>EBX</td>
+<td>BX</td>
+<td>BL</td>
+<td>General data, callee-saved</td>
+</tr>
+<tr>
+<td>RCX</td>
+<td>ECX</td>
+<td>CX</td>
+<td>CL</td>
+<td>Counter, shift count, fourth System V integer argument</td>
+</tr>
+<tr>
+<td>RDX</td>
+<td>EDX</td>
+<td>DX</td>
+<td>DL</td>
+<td>High dividend/product, third argument</td>
+</tr>
+<tr>
+<td>RSI</td>
+<td>ESI</td>
+<td>SI</td>
+<td>SIL</td>
+<td>Source pointer, second argument</td>
+</tr>
+<tr>
+<td>RDI</td>
+<td>EDI</td>
+<td>DI</td>
+<td>DIL</td>
+<td>Destination pointer, first argument</td>
+</tr>
+<tr>
+<td>RBP</td>
+<td>EBP</td>
+<td>BP</td>
+<td>BPL</td>
+<td>Optional frame pointer, callee-saved</td>
+</tr>
+<tr>
+<td>RSP</td>
+<td>ESP</td>
+<td>SP</td>
+<td>SPL</td>
+<td>Stack pointer</td>
+</tr>
+<tr>
+<td>R8</td>
+<td>R8D</td>
+<td>R8W</td>
+<td>R8B</td>
+<td>Fifth argument</td>
+</tr>
+<tr>
+<td>R9</td>
+<td>R9D</td>
+<td>R9W</td>
+<td>R9B</td>
+<td>Sixth argument</td>
+</tr>
+<tr>
+<td>R10</td>
+<td>R10D</td>
+<td>R10W</td>
+<td>R10B</td>
+<td>Temporary; Linux syscall fourth argument</td>
+</tr>
+<tr>
+<td>R11</td>
+<td>R11D</td>
+<td>R11W</td>
+<td>R11B</td>
+<td>Temporary</td>
+</tr>
+<tr>
+<td>R12</td>
+<td>R12D</td>
+<td>R12W</td>
+<td>R12B</td>
+<td>Callee-saved</td>
+</tr>
+<tr>
+<td>R13</td>
+<td>R13D</td>
+<td>R13W</td>
+<td>R13B</td>
+<td>Callee-saved</td>
+</tr>
+<tr>
+<td>R14</td>
+<td>R14D</td>
+<td>R14W</td>
+<td>R14B</td>
+<td>Callee-saved</td>
+</tr>
+<tr>
+<td>R15</td>
+<td>R15D</td>
+<td>R15W</td>
+<td>R15B</td>
+<td>Callee-saved</td>
+</tr>
+</tbody></table>
+<p>The first four legacy registers additionally support AH, BH, CH, and DH (bits 8 through 15). These high-byte registers cannot be encoded in instructions requiring a REX prefix, so avoid mixing them with newer register forms.</p>
+<p><strong>Register-width rule:</strong> writing a 32-bit general-purpose register in 64-bit mode clears its upper 32 bits. Writing an 8-bit or 16-bit subregister preserves the other bits.</p>
+<pre><code class="language-asm">mov rax, 0x1122334455667788
+mov al, 0xAA        ; RAX = 0x11223344556677AA
+mov ax, 0x1234      ; RAX = 0x1122334455661234
+mov eax, 0x89ABCDEF ; RAX = 0x0000000089ABCDEF
+</code></pre>
+<p>Other registers include RIP, the instruction pointer, and RFLAGS, which contains condition flags and control flags. RIP-relative addressing provides convenient position-independent references. Segment registers include CS, SS, DS, ES, FS, and GS; in ordinary 64-bit flat-address programs, FS and GS remain particularly relevant to thread-local or platform-specific data.</p>
+<h3 id="vector-and-control-registers">Vector and control registers</h3>
+<p>XMM registers hold 128-bit vector values, YMM registers hold 256-bit values using AVX, and ZMM registers hold 512-bit values with AVX-512 on supported implementations. The wider vector names overlap their corresponding narrower registers. MXCSR controls and reports certain SSE floating-point conditions. Control registers such as CR0 and CR3 relate to processor operation and virtual memory; access to them is privileged and not part of normal application programming.</p>
+<h2 id="4-memory-and-addressing-modes">4. Memory and addressing modes</h2>
+<p>An address identifies a location in a process's virtual address space. The processor and operating system translate virtual addresses into physical storage through paging. A pointer is a value representing an address, while dereferencing that pointer reads or writes the object at the address.</p>
+<pre><code class="language-asm">mov rax, rbx          ; register value
+mov rax, 123          ; immediate value
+mov rax, [rbx]        ; load 8 bytes from memory
+mov [rbx], rax        ; store 8 bytes
+mov byte [rbx], 7     ; explicit size required here
+lea rax, [rbx+16]     ; calculate address; no memory read
+</code></pre>
+<p>An ordinary x86 effective address can combine a base, an index, a scale (1, 2, 4, or 8), and a displacement.</p>
+<pre><code class="language-text">effective address = base + index * scale + displacement
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Form</th>
+<th>Example</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Register indirect</td>
+<td><code>[rax]</code></td>
+<td>Address in RAX</td>
+</tr>
+<tr>
+<td>Base + offset</td>
+<td><code>[rbp-8]</code></td>
+<td>Local stack slot</td>
+</tr>
+<tr>
+<td>Base + index</td>
+<td><code>[rdi+rcx]</code></td>
+<td>Byte buffer element</td>
+</tr>
+<tr>
+<td>Scaled index</td>
+<td><code>[rdi+rcx*4]</code></td>
+<td>32-bit array element</td>
+</tr>
+<tr>
+<td>Indexed with displacement</td>
+<td><code>[rdi+rcx*8+16]</code></td>
+<td>Element after a header</td>
+</tr>
+<tr>
+<td>RIP-relative</td>
+<td><code>[rel message]</code></td>
+<td>Symbol located relative to instruction pointer</td>
+</tr>
+</tbody></table>
+<p>RSP cannot be used as a normal scaled index. RIP-relative addressing cannot simultaneously include a normal index register, so obtain a base pointer first for indexed global arrays. Most ordinary integer instructions permit at most one explicit memory operand; a memory-to-memory move must generally use a register as an intermediate or an appropriate string instruction.</p>
+<h3 id="address-versus-value">Address versus value</h3>
+<pre><code class="language-asm">section .data
+value dq 42
+
+section .text
+lea rax, [rel value]  ; address of value
+mov rbx, [rel value]  ; contents = 42
+</code></pre>
+<p>LEA computes an effective address without accessing that memory. It is also useful for arithmetic such as <code>lea eax, [rdi+rdi*4]</code> to compute five times the low 32 bits of RDI. Unlike ADD, LEA does not update arithmetic flags.</p>
+<p>Always ensure that a pointer refers to valid accessible storage and that sufficient bytes exist for the access. x86 often permits unaligned ordinary loads, but some instructions require alignment, and a load crossing into an unmapped page can fault. Correct alignment also matters to ABIs, atomic operations, and performance.</p>
+<h2 id="5-program-structure-and-assembler-directives">5. Program structure and assembler directives</h2>
+<p>NASM source can declare initialized data, uninitialized storage, executable text, and symbols.</p>
+<pre><code class="language-asm">bits 64
+default rel
+
+section .rodata
+    message db "Assembly", 10
+    message_len equ $ - message
+
+section .data
+    counter dq 0
+    numbers dd 10, 20, 30
+
+section .bss
+    buffer resb 256
+    result resq 1
+
+section .text
+    global _start
+
+_start:
+    mov eax, 60       ; Linux x86-64 exit syscall
+    xor edi, edi      ; exit status 0
+    syscall
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Directive</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>db</code>, <code>dw</code>, <code>dd</code>, <code>dq</code></td>
+<td>Define 1-, 2-, 4-, 8-byte initialized elements</td>
+</tr>
+<tr>
+<td><code>resb</code>, <code>resw</code>, <code>resd</code>, <code>resq</code></td>
+<td>Reserve elements of corresponding sizes</td>
+</tr>
+<tr>
+<td><code>equ</code></td>
+<td>Define an assembly-time constant</td>
+</tr>
+<tr>
+<td><code>times n</code></td>
+<td>Repeat following data or instruction n times</td>
+</tr>
+<tr>
+<td><code>align n</code></td>
+<td>Align the current position</td>
+</tr>
+<tr>
+<td><code>section</code></td>
+<td>Select object section</td>
+</tr>
+<tr>
+<td><code>global</code></td>
+<td>Export a symbol</td>
+</tr>
+<tr>
+<td><code>extern</code></td>
+<td>Declare an external symbol</td>
+</tr>
+<tr>
+<td><code>%define</code></td>
+<td>Preprocessor substitution</td>
+</tr>
+<tr>
+<td><code>%macro</code> / <code>%endmacro</code></td>
+<td>Define a parameterized macro</td>
+</tr>
+<tr>
+<td><code>%include</code></td>
+<td>Include another source file</td>
+</tr>
+<tr>
+<td><code>$</code></td>
+<td>Current assembly position</td>
+</tr>
+<tr>
+<td><code>$$</code></td>
+<td>Start of current section</td>
+</tr>
+</tbody></table>
+<p>A label stores no data by itself: it names the address of the following item. <code>equ</code> differs from allocating a variable. The expression <code>message_len equ $ - message</code> computes the number of bytes between the label and the current position at assembly time.</p>
+<p>The .text section usually becomes executable, .rodata read-only, .data initialized writable storage, and .bss zero-initialized writable storage in a normally loaded ELF executable. The file does not need to contain all the zero bytes for .bss. Directives and section permissions depend on the assembler, object format, linker, and loader.</p>
+<p>Example macro:</p>
+<pre><code class="language-asm">%macro ZERO 1
+    xor %1, %1
+%endmacro
+
+ZERO eax
+ZERO edx
+</code></pre>
+<p>Macros expand during assembly, unlike functions that transfer control at runtime. Excessive macro expansion may increase code size. NASM local labels beginning with a dot are associated with the preceding nonlocal label, allowing several functions to have their own <code>.loop</code> or <code>.done</code>.</p>
+<h2 id="6-data-movement-and-conversions">6. Data movement and conversions</h2>
+<table>
+<thead>
+<tr>
+<th>Instruction</th>
+<th>Example</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>MOV</td>
+<td><code>mov rax, rbx</code></td>
+<td>Copy bits</td>
+</tr>
+<tr>
+<td>MOVZX</td>
+<td><code>movzx eax, byte [rdi]</code></td>
+<td>Zero-extend</td>
+</tr>
+<tr>
+<td>MOVSX</td>
+<td><code>movsx eax, byte [rdi]</code></td>
+<td>Sign-extend</td>
+</tr>
+<tr>
+<td>MOVSXD</td>
+<td><code>movsxd rax, eax</code></td>
+<td>Sign-extend 32 to 64 bits</td>
+</tr>
+<tr>
+<td>LEA</td>
+<td><code>lea rax, [rdi+8]</code></td>
+<td>Compute effective address</td>
+</tr>
+<tr>
+<td>XCHG</td>
+<td><code>xchg eax, ebx</code></td>
+<td>Exchange values</td>
+</tr>
+<tr>
+<td>CMOVcc</td>
+<td><code>cmove eax, ebx</code></td>
+<td>Conditionally copy</td>
+</tr>
+<tr>
+<td>SETcc</td>
+<td><code>sete al</code></td>
+<td>Write byte 0 or 1</td>
+</tr>
+<tr>
+<td>BSWAP</td>
+<td><code>bswap eax</code></td>
+<td>Reverse byte order</td>
+</tr>
+<tr>
+<td>CBW/CWDE/CDQE</td>
+<td><code>cdqe</code></td>
+<td>Sign-extend accumulator</td>
+</tr>
+<tr>
+<td>CWD/CDQ/CQO</td>
+<td><code>cqo</code></td>
+<td>Extend accumulator into double-width register pair</td>
+</tr>
+</tbody></table>
+<p>MOV does not change the arithmetic flags. SETcc writes only a byte; clearing or extending that byte is important when returning a full-width result.</p>
+<pre><code class="language-asm">; Return 1 if signed int a is less than b, otherwise 0.
+; EDI = a, ESI = b
+xor eax, eax
+cmp edi, esi
+setl al
+ret
+</code></pre>
+<p>Unsigned and signed byte loads differ: for a memory byte containing 0xFF, <code>movzx eax, byte [rdi]</code> produces 255, while <code>movsx eax, byte [rdi]</code> produces the 32-bit representation of -1. Use <code>movsx rax, byte [rdi]</code> if you require the full 64-bit signed result. An instruction such as <code>movsx eax, byte [rdi]</code> still clears the upper 32 bits of RAX due to the architectural register-width rule.</p>
+<p>A register or memory operand is usually sized by the other operand. When the assembler cannot infer a memory size, specify byte, word, dword, or qword. Not every instruction supports every combination of sizes.</p>
+<h2 id="7-arithmetic-instructions">7. Arithmetic instructions</h2>
+<table>
+<thead>
+<tr>
+<th>Instruction</th>
+<th>Example</th>
+<th>Operation</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ADD</td>
+<td><code>add rax, rbx</code></td>
+<td>RAX = RAX + RBX</td>
+</tr>
+<tr>
+<td>ADC</td>
+<td><code>adc rax, rbx</code></td>
+<td>Add including carry flag</td>
+</tr>
+<tr>
+<td>SUB</td>
+<td><code>sub rax, rbx</code></td>
+<td>RAX = RAX - RBX</td>
+</tr>
+<tr>
+<td>SBB</td>
+<td><code>sbb rax, rbx</code></td>
+<td>Subtract including borrow</td>
+</tr>
+<tr>
+<td>INC</td>
+<td><code>inc rax</code></td>
+<td>Add one; preserves CF</td>
+</tr>
+<tr>
+<td>DEC</td>
+<td><code>dec rax</code></td>
+<td>Subtract one; preserves CF</td>
+</tr>
+<tr>
+<td>NEG</td>
+<td><code>neg rax</code></td>
+<td>Two's-complement negation</td>
+</tr>
+<tr>
+<td>MUL</td>
+<td><code>mul rbx</code></td>
+<td>Unsigned full-width multiply</td>
+</tr>
+<tr>
+<td>IMUL</td>
+<td><code>imul rax, rbx</code></td>
+<td>Signed multiply, low result</td>
+</tr>
+<tr>
+<td>DIV</td>
+<td><code>div rbx</code></td>
+<td>Unsigned integer division</td>
+</tr>
+<tr>
+<td>IDIV</td>
+<td><code>idiv rbx</code></td>
+<td>Signed integer division</td>
+</tr>
+<tr>
+<td>CMP</td>
+<td><code>cmp rax, rbx</code></td>
+<td>Set flags like subtraction</td>
+</tr>
+</tbody></table>
+<p>For the one-operand 64-bit form of MUL, the inputs are RAX and the explicit operand; the 128-bit product is returned in RDX:RAX. One-operand IMUL uses signed multiplication with the same paired output. Two- and three-operand IMUL forms produce a truncated result of the selected width and can report signed overflow.</p>
+<pre><code class="language-asm">mov eax, 6
+imul eax, eax, 7       ; EAX = 42
+</code></pre>
+<h3 id="unsigned-division">Unsigned division</h3>
+<pre><code class="language-asm">mov eax, 100
+xor edx, edx           ; dividend = EDX:EAX
+mov ecx, 7
+div ecx                ; EAX = 14, EDX = 2
+</code></pre>
+<p>For 64-bit DIV, the dividend is RDX:RAX, the quotient goes to RAX, and the remainder to RDX. Zero the high half for an ordinary single-width unsigned dividend. For signed division use sign extension rather than clearing it:</p>
+<pre><code class="language-asm">mov rax, -100
+cqo                    ; RDX:RAX = sign-extended -100
+mov rcx, 7
+idiv rcx               ; RAX = -14, RDX = -2
+</code></pre>
+<p>IDIV truncates the quotient toward zero, and the remainder has the dividend's sign when nonzero. Division by zero and a quotient that does not fit cause a divide exception. For example, dividing the most-negative signed integer by -1 cannot fit in the original signed width.</p>
+<h3 id="multiword-addition">Multiword addition</h3>
+<p>Add two unsigned 128-bit numbers where the low parts are in RAX and RBX and high parts are in RDX and RCX:</p>
+<pre><code class="language-asm">add rax, rbx
+adc rdx, rcx
+; RDX:RAX contains the result modulo 2^128.
+; CF indicates carry beyond 128 bits.
+</code></pre>
+<p>Do not insert an instruction that overwrites CF between ADD and ADC. SBB extends subtraction similarly. Integer overflow handling should match the intended numeric domain: modular wraparound, signed bounds checking, saturating arithmetic, or a wider representation.</p>
+<h2 id="8-bitwise-operations-and-shifts">8. Bitwise operations and shifts</h2>
+<table>
+<thead>
+<tr>
+<th>Instruction</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>AND</td>
+<td>Bit is 1 only if both input bits are 1</td>
+</tr>
+<tr>
+<td>OR</td>
+<td>Bit is 1 if either input bit is 1</td>
+</tr>
+<tr>
+<td>XOR</td>
+<td>Bit is 1 if exactly one input bit is 1</td>
+</tr>
+<tr>
+<td>NOT</td>
+<td>Invert all bits; arithmetic flags unchanged</td>
+</tr>
+<tr>
+<td>TEST</td>
+<td>AND for flags only</td>
+</tr>
+<tr>
+<td>SHL/SAL</td>
+<td>Left shift, zero fill</td>
+</tr>
+<tr>
+<td>SHR</td>
+<td>Logical right shift, zero fill</td>
+</tr>
+<tr>
+<td>SAR</td>
+<td>Arithmetic right shift, replicates sign bit</td>
+</tr>
+<tr>
+<td>ROL/ROR</td>
+<td>Rotate left/right within operand</td>
+</tr>
+<tr>
+<td>RCL/RCR</td>
+<td>Rotate through carry</td>
+</tr>
+<tr>
+<td>BT/BTS/BTR/BTC</td>
+<td>Test/set/reset/complement selected bit</td>
+</tr>
+<tr>
+<td>BSF/BSR</td>
+<td>Scan set bits</td>
+</tr>
+<tr>
+<td>POPCNT</td>
+<td>Count set bits, on supported CPUs</td>
+</tr>
+</tbody></table>
+<pre><code class="language-asm">or eax, 1           ; set bit 0
+and eax, 0xFFFFFFFE ; clear bit 0
+xor eax, 1          ; toggle bit 0
+test eax, 1         ; ZF = 1 when bit 0 is clear
+shl eax, 3          ; multiply by 8 modulo 2^32
+shr eax, 2          ; unsigned division by 4
+</code></pre>
+<p>SAR and SHR are different for negative signed operands. SAR rounds negative quotients toward negative infinity when interpreted as division by a power of two, while IDIV rounds toward zero.</p>
+<p>Variable legacy shift counts are supplied in CL, not an arbitrary general-purpose register. x86 masks ordinary 32-bit shift counts to five bits, and 64-bit shift counts to six bits. Do not directly translate a language's out-of-range shift semantics into an assumption that hardware behaves identically.</p>
+<h3 id="bit-field-extraction">Bit-field extraction</h3>
+<pre><code class="language-asm">; Extract bits 8 through 15 of a 32-bit value.
+mov eax, edi
+shr eax, 8
+and eax, 0xFF
+</code></pre>
+<p>Masks are especially useful with packed data, device-control registers, permissions, and binary formats. Check whether the target uses memory-mapped I/O before treating it like ordinary cached RAM: device accesses may have different ordering, width, and volatility requirements.</p>
+<p>For BSF and BSR, check ZF when the input is zero; their destination is undefined in that case. Instructions such as TZCNT and LZCNT have different zero-input results and require the appropriate CPU support. Packed SIMD comparisons may generate masks rather than scalar flags.</p>
+<h2 id="9-flags-and-comparisons">9. Flags and comparisons</h2>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>CF (carry)</td>
+<td>Unsigned carry or borrow</td>
+</tr>
+<tr>
+<td>ZF (zero)</td>
+<td>Result is zero</td>
+</tr>
+<tr>
+<td>SF (sign)</td>
+<td>Most significant result bit</td>
+</tr>
+<tr>
+<td>OF (overflow)</td>
+<td>Signed arithmetic overflow</td>
+</tr>
+<tr>
+<td>PF (parity)</td>
+<td>Even parity of low byte</td>
+</tr>
+<tr>
+<td>AF (auxiliary carry)</td>
+<td>Carry/borrow across low nibble boundary</td>
+</tr>
+<tr>
+<td>DF (direction)</td>
+<td>Direction of string operations</td>
+</tr>
+<tr>
+<td>IF (interrupt enable)</td>
+<td>Maskable-interrupt control, subject to privilege</td>
+</tr>
+</tbody></table>
+<p>CMP changes flags as though it calculated its first operand minus its second operand, but discards the result. TEST calculates a bitwise AND for flags, also discarding the result. Jcc, CMOVcc, and SETcc consume conditions encoded by flags.</p>
+<table>
+<thead>
+<tr>
+<th>Condition suffix</th>
+<th>Meaning</th>
+<th>Flag test</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>E / Z</td>
+<td>Equal / zero</td>
+<td>ZF = 1</td>
+</tr>
+<tr>
+<td>NE / NZ</td>
+<td>Not equal / nonzero</td>
+<td>ZF = 0</td>
+</tr>
+<tr>
+<td>A</td>
+<td>Unsigned above</td>
+<td>CF = 0 and ZF = 0</td>
+</tr>
+<tr>
+<td>AE / NB</td>
+<td>Unsigned above or equal</td>
+<td>CF = 0</td>
+</tr>
+<tr>
+<td>B / C</td>
+<td>Unsigned below / carry</td>
+<td>CF = 1</td>
+</tr>
+<tr>
+<td>BE</td>
+<td>Unsigned below or equal</td>
+<td>CF = 1 or ZF = 1</td>
+</tr>
+<tr>
+<td>G</td>
+<td>Signed greater</td>
+<td>ZF = 0 and SF = OF</td>
+</tr>
+<tr>
+<td>GE</td>
+<td>Signed greater or equal</td>
+<td>SF = OF</td>
+</tr>
+<tr>
+<td>L</td>
+<td>Signed less</td>
+<td>SF != OF</td>
+</tr>
+<tr>
+<td>LE</td>
+<td>Signed less or equal</td>
+<td>ZF = 1 or SF != OF</td>
+</tr>
+<tr>
+<td>O / NO</td>
+<td>Overflow / no overflow</td>
+<td>OF = 1 / 0</td>
+</tr>
+<tr>
+<td>S / NS</td>
+<td>Negative / nonnegative result</td>
+<td>SF = 1 / 0</td>
+</tr>
+<tr>
+<td>P / NP</td>
+<td>Parity / no parity</td>
+<td>PF = 1 / 0</td>
+</tr>
+</tbody></table>
+<p>Example: comparing the 32-bit pattern 0xFFFFFFFF with 1 gives an unsigned greater-than result but a signed less-than result. Choose JA or JG based on the source data type, not the apparent spelling of the instruction.</p>
+<pre><code class="language-asm">cmp edi, esi
+jl .signed_less
+; signed a &gt;= b
+.signed_less:
+</code></pre>
+<p>Flags are shared state. An intervening ADD, XOR, or other flag-writing instruction can destroy the result expected by a later conditional branch. MOV and LEA do not overwrite arithmetic flags. INC and DEC preserve CF but change several other flags, which means that they do not behave exactly like ADD and SUB for flag-dependent sequences.</p>
+<h2 id="10-branches-and-loops">10. Branches and loops</h2>
+<p>JMP transfers execution unconditionally. Conditional branches transfer execution only when their condition is true. A label is resolved to an address or relative offset during assembly and linking.</p>
+<pre><code class="language-asm">; int max_signed(int a, int b)
+mov eax, edi
+cmp edi, esi
+jge .done
+mov eax, esi
+.done:
+ret
+</code></pre>
+<p>A conditional move can express the same selection without a branch:</p>
+<pre><code class="language-asm">mov eax, edi
+cmp edi, esi
+cmovl eax, esi
+ret
+</code></pre>
+<p>A conditional move is not always faster. A predictable branch may be more efficient than extending a dependency chain, and a memory-source CMOV may still access memory regardless of the condition. Prefer valid operands, clear semantics, and profiling.</p>
+<h3 id="while-loop">While loop</h3>
+<pre><code class="language-asm">; Return sum of unsigned integers 1 through n modulo 2^64.
+; RDI = n
+xor eax, eax
+test rdi, rdi
+jz .done
+.loop:
+    add rax, rdi
+    dec rdi
+    jnz .loop
+.done:
+ret
+</code></pre>
+<h3 id="array-loop">Array loop</h3>
+<pre><code class="language-asm">; uint64_t sum_u32(const uint32_t *a, size_t n)
+; RDI = array, RSI = element count
+xor eax, eax
+xor ecx, ecx
+.loop:
+    cmp rcx, rsi
+    jae .done
+    mov edx, [rdi+rcx*4]
+    add rax, rdx
+    inc rcx
+    jmp .loop
+.done:
+ret
+</code></pre>
+<p>This is valid for a readable array containing at least n elements. A zero length returns zero without touching the array. In x86-64, LOOP decrements a count and branches when nonzero, but ordinary explicit decrement/branch patterns are often easier to compose and optimize on modern processors.</p>
+<p>When implementing nested loops, assign separate registers to each loop variable or preserve them across inner operations. Consider how empty arrays, boundary cases, and unsigned wraparound affect termination.</p>
+<h2 id="11-stack-and-functions">11. Stack and functions</h2>
+<p>The x86 stack generally grows toward lower addresses. RSP points to the current top. PUSH decreases RSP and writes a value; POP reads a value and increases RSP. CALL pushes the return address and transfers control; RET pops a return address and transfers control back. A call does not automatically preserve arbitrary registers.</p>
+<pre><code class="language-text">Higher addresses
++------------------+
+| Caller storage   |
++------------------+
+| Return address   |  [RBP+8] in standard frame
++------------------+
+| Saved RBP        |  [RBP]
++------------------+
+| Local variables  |  [RBP-8], ...
++------------------+  &lt;-- RSP after allocation
+Lower addresses
+</code></pre>
+<h3 id="conventional-stack-frame">Conventional stack frame</h3>
+<pre><code class="language-asm">my_function:
+    push rbp
+    mov rbp, rsp
+    sub rsp, 16
+
+    mov qword [rbp-8], 42
+    mov rax, [rbp-8]
+
+    leave
+    ret
+</code></pre>
+<p>LEAVE is equivalent to setting RSP to RBP and popping RBP in a conventional frame. A frame pointer is optional when the code maintains suitable unwind information and uses RSP-relative offsets correctly. Leaf functions that do not need local stack space can simply compute and return.</p>
+<p>The stack is not a general-purpose unlimited storage pool. Large stack allocations may overflow reserved stack storage, and some environments require stack probing. Do not return pointers to ordinary local stack data after the function has returned, because the lifetime of that data has ended.</p>
+<h2 id="12-calling-conventions-and-c-interoperability">12. Calling conventions and C interoperability</h2>
+<p>Calling conventions specify who places arguments into registers or stack locations, where return values appear, which registers must be restored, and how stack alignment is maintained.</p>
+<table>
+<thead>
+<tr>
+<th>ABI</th>
+<th>Integer/pointer argument registers</th>
+<th>Integer return</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>System V AMD64 (Linux and many Unix-like x86-64 systems)</td>
+<td>RDI, RSI, RDX, RCX, R8, R9</td>
+<td>RAX</td>
+</tr>
+<tr>
+<td>Microsoft x64 (Windows)</td>
+<td>RCX, RDX, R8, R9</td>
+<td>RAX</td>
+</tr>
+<tr>
+<td>AArch64 AAPCS64</td>
+<td>X0-X7</td>
+<td>X0</td>
+</tr>
+<tr>
+<td>RISC-V integer psABI</td>
+<td>A0-A7</td>
+<td>A0</td>
+</tr>
+</tbody></table>
+<p>These are ordinary scalar cases; aggregates, floating-point parameters, vector types, and variadic functions have additional rules.</p>
+<p>Under System V AMD64, RBX, RBP, R12-R15, and RSP are callee-saved. RAX, RCX, RDX, RSI, RDI, R8-R11 and vector registers are generally caller-saved. The stack must be aligned to at least 16 bytes immediately before a normal CALL; at normal function entry, RSP modulo 16 is 8 because CALL pushed an eight-byte return address. Some stack-passed vector arguments require stronger alignment. User-space leaf functions may use the 128-byte red zone below RSP under this ABI; do not rely on it in kernel code or on Windows.</p>
+<p>Windows x64 requires the caller to reserve 32 bytes of shadow space for the four register arguments even when the callee does not use them. Windows preserves additional general-purpose registers and the low 128 bits of XMM6-XMM15. Do not call a Windows function using Linux's System V register order.</p>
+<h3 id="call-assembly-from-c">Call assembly from C</h3>
+<pre><code class="language-asm">; add64.asm -- NASM, ELF64
+global add64
+section .text
+add64:
+    lea rax, [rdi+rsi]
+    ret
+
+section .note.GNU-stack noalloc noexec nowrite progbits
+</code></pre>
+<pre><code class="language-c">/* main.c */
+#include &lt;stdio.h&gt;
+#include &lt;stdint.h&gt;
+#include &lt;inttypes.h&gt;
+
+extern uint64_t add64(uint64_t a, uint64_t b);
+
+int main(void) {
+    printf("%" PRIu64 "\n", add64(20, 22));
+    return 0;
+}
+</code></pre>
+<pre><code class="language-sh">nasm -f elf64 add64.asm -o add64.o
+gcc main.c add64.o -o demo
+./demo
+# 42
+</code></pre>
+<p>C declarations must agree with the actual assembly interface. For a C function accepting an int, use the relevant low 32 bits rather than assuming that unspecified upper bits of the 64-bit argument register contain a sign extension. For floating-point scalar parameters under System V, XMM registers are normally involved. Variadic calls need AL to communicate the number (or ABI-permitted upper bound) of vector argument registers used.</p>
+<p>An external call may clobber caller-saved registers. If a value is needed after the call, store it in a properly preserved register or stack slot. Do not confuse a callee-saved register with a register that the caller is prohibited from changing; it means the called routine must restore the initial value before returning if it changes it.</p>
+<h2 id="13-arrays-strings-and-structures">13. Arrays, strings, and structures</h2>
+<p>An array is a contiguous sequence of its element type. To address element i, multiply i by element size and add the base address. Bounds checks are not automatically supplied by assembly.</p>
+<pre><code class="language-asm">section .data
+values dd 11, 22, 33, 44
+
+section .text
+lea rdi, [rel values]
+mov ecx, 2
+mov eax, [rdi+rcx*4] ; 33
+</code></pre>
+<p>A C string is a sequence of bytes ending in a zero byte. Not every byte array is a string, and binary buffers may contain embedded zero bytes. Prefer explicit lengths when dealing with arbitrary binary data.</p>
+<pre><code class="language-asm">; size_t strlen_simple(const char *s)
+xor eax, eax
+.loop:
+    cmp byte [rdi+rax], 0
+    je .done
+    inc rax
+    jmp .loop
+.done:
+ret
+</code></pre>
+<p>This implementation requires a valid NUL-terminated string. It is a teaching example and does not detect missing terminators.</p>
+<h3 id="string-instructions">String instructions</h3>
+<table>
+<thead>
+<tr>
+<th>Instruction</th>
+<th>Operation</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>MOVSB/MOVSW/MOVSD/MOVSQ</td>
+<td>Copy element from RSI to RDI</td>
+</tr>
+<tr>
+<td>STOSB/STOSW/STOSD/STOSQ</td>
+<td>Store accumulator element to RDI</td>
+</tr>
+<tr>
+<td>LODSB/LODSW/LODSD/LODSQ</td>
+<td>Load element from RSI into accumulator</td>
+</tr>
+<tr>
+<td>SCASB</td>
+<td>Compare AL with byte at RDI</td>
+</tr>
+<tr>
+<td>CMPSB</td>
+<td>Compare bytes at RSI and RDI</td>
+</tr>
+<tr>
+<td>REP</td>
+<td>Repeat for RCX iterations (64-bit address size)</td>
+</tr>
+<tr>
+<td>REPE/REPZ</td>
+<td>Repeat comparison while equal and count nonzero</td>
+</tr>
+<tr>
+<td>REPNE/REPNZ</td>
+<td>Repeat comparison while unequal and count nonzero</td>
+</tr>
+<tr>
+<td>CLD/STD</td>
+<td>Clear/set direction flag</td>
+</tr>
+</tbody></table>
+<p>For a nonoverlapping byte copy, System V arguments place destination, source, and length in RDI, RSI, and RDX respectively:</p>
+<pre><code class="language-asm">; void *copy_bytes(void *dst, const void *src, size_t n)
+mov rax, rdi
+mov rcx, rdx
+cld
+rep movsb
+ret
+</code></pre>
+<p>This has memcpy-style nonoverlap requirements, not memmove semantics. A general memmove must handle overlapping regions in a safe direction. The direction flag must be clear when returning to conforming System V and Windows x64 callers.</p>
+<h3 id="structures-and-offsets">Structures and offsets</h3>
+<pre><code class="language-c">struct Point {
+    int x;
+    int y;
+};
+</code></pre>
+<pre><code class="language-asm">%define POINT_X 0
+%define POINT_Y 4
+
+; int sum_point(const struct Point *p)
+mov eax, [rdi+POINT_X]
+add eax, [rdi+POINT_Y]
+ret
+</code></pre>
+<p>Structure layouts can include implicit padding to satisfy alignment. The structure's total size may be greater than the sum of field sizes. For interoperable code, derive sizes and offsets from the actual target ABI or generate constants from C using sizeof and offsetof. Do not assume structures are packed simply because their members appear next to each other in source.</p>
+<h2 id="14-linux-system-calls">14. Linux system calls</h2>
+<p>A system call requests a service from the kernel. It is distinct from calling an ordinary library function: library functions follow the user-space calling convention, whereas a system call follows a kernel-specific interface.</p>
+<p>For Linux x86-64, the SYSCALL instruction uses RAX for the syscall number and RDI, RSI, RDX, R10, R8, R9 for the six integer argument positions. The result appears in RAX. RCX and R11 are clobbered by SYSCALL. A kernel error is conventionally represented by a negative error number in the range -4095 through -1; libc wrappers typically return -1 and set errno instead.</p>
+<table>
+<thead>
+<tr>
+<th>Linux x86-64 syscall</th>
+<th align="right">Number</th>
+<th>Arguments</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>read</td>
+<td align="right">0</td>
+<td>fd, buffer, count</td>
+</tr>
+<tr>
+<td>write</td>
+<td align="right">1</td>
+<td>fd, buffer, count</td>
+</tr>
+<tr>
+<td>close</td>
+<td align="right">3</td>
+<td>fd</td>
+</tr>
+<tr>
+<td>lseek</td>
+<td align="right">8</td>
+<td>fd, offset, whence</td>
+</tr>
+<tr>
+<td>mmap</td>
+<td align="right">9</td>
+<td>addr, length, prot, flags, fd, offset</td>
+</tr>
+<tr>
+<td>munmap</td>
+<td align="right">11</td>
+<td>addr, length</td>
+</tr>
+<tr>
+<td>getpid</td>
+<td align="right">39</td>
+<td>none</td>
+</tr>
+<tr>
+<td>exit</td>
+<td align="right">60</td>
+<td>status</td>
+</tr>
+<tr>
+<td>exit_group</td>
+<td align="right">231</td>
+<td>status</td>
+</tr>
+<tr>
+<td>openat</td>
+<td align="right">257</td>
+<td>dirfd, pathname, flags, mode</td>
+</tr>
+</tbody></table>
+<p>These values are specifically for the Linux x86-64 syscall ABI, not 32-bit Linux, Windows, macOS, ARM64, or RISC-V.</p>
+<h3 id="hello-world-without-libc">Hello World without libc</h3>
+<p>Save as hello.asm.</p>
+<pre><code class="language-asm">bits 64
+default rel
+global _start
+
+section .rodata
+    message db "Hello, assembly!", 10
+    length equ $ - message
+
+section .text
+_start:
+    mov eax, 1
+    mov edi, 1
+    lea rsi, [rel message]
+    mov edx, length
+    syscall
+
+    mov eax, 60
+    xor edi, edi
+    syscall
+
+section .note.GNU-stack noalloc noexec nowrite progbits
+</code></pre>
+<p>Build on a Linux x86-64 system with NASM and GNU binutils installed:</p>
+<pre><code class="language-sh">nasm -f elf64 hello.asm -o hello.o
+ld -o hello hello.o
+./hello
+</code></pre>
+<p>Expected output: Hello, assembly!</p>
+<p>File descriptors are small nonnegative integer handles supplied by the kernel. An ordinary process generally starts with descriptor 0 for standard input, 1 for standard output, and 2 for standard error. The shell may redirect these descriptors to a file, pipe, or another destination.</p>
+<p>The simple Hello World intentionally omits production-level error and short-write handling. A robust write loop must check the returned byte count, advance the pointer by the number written, subtract that amount from the remaining length, and handle interruptions and errors. Similarly, read can return fewer bytes than requested, zero at EOF, or a negative error. A raw read does not automatically append a NUL terminator.</p>
+<h3 id="read-and-echo-a-chunk">Read and echo a chunk</h3>
+<pre><code class="language-asm">bits 64
+default rel
+global _start
+
+section .bss
+    buf resb 256
+
+section .text
+_start:
+.retry_read:
+    xor eax, eax
+    xor edi, edi
+    lea rsi, [rel buf]
+    mov edx, 256
+    syscall
+
+    cmp rax, -4          ; -EINTR
+    je .retry_read
+    test rax, rax
+    js .error
+    jz .success
+
+    lea rsi, [rel buf]
+    mov rdx, rax         ; remaining bytes
+.write_loop:
+    mov eax, 1
+    mov edi, 1
+    syscall
+    cmp rax, -4
+    je .write_loop
+    test rax, rax
+    jle .error
+    add rsi, rax
+    sub rdx, rax
+    jnz .write_loop
+
+.success:
+    xor edi, edi
+    jmp .exit
+.error:
+    mov edi, 1
+.exit:
+    mov eax, 60
+    syscall
+
+section .note.GNU-stack noalloc noexec nowrite progbits
+</code></pre>
+<p>The example echoes one input chunk of at most 256 bytes, handling interrupted reads/writes and partial writes. It is not an unlimited stream copier. On a real application, decide how to report errors, how to handle nonblocking descriptors, and whether a stream should be read until EOF.</p>
+<h2 id="15-floating-point-and-simd">15. Floating point and SIMD</h2>
+<p>Floating-point values encode a sign, exponent, and significand. Common IEEE 754 formats include binary32 (single precision, 32 bits) and binary64 (double precision, 64 bits). These formats represent approximations of many real numbers; even simple decimal fractions may not have an exact binary representation.</p>
+<p>The legacy x87 unit provides a stack of floating-point registers. Most modern x86-64 application ABIs use SSE-family registers for ordinary scalar floating-point arguments and returns. SSE2 is part of the normal x86-64 baseline; optional features such as AVX2 and AVX-512 require hardware and operating-system support.</p>
+<table>
+<thead>
+<tr>
+<th>Scalar single</th>
+<th>Scalar double</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>MOVSS</td>
+<td>MOVSD</td>
+<td>Move scalar float/double</td>
+</tr>
+<tr>
+<td>ADDSS</td>
+<td>ADDSD</td>
+<td>Add</td>
+</tr>
+<tr>
+<td>SUBSS</td>
+<td>SUBSD</td>
+<td>Subtract</td>
+</tr>
+<tr>
+<td>MULSS</td>
+<td>MULSD</td>
+<td>Multiply</td>
+</tr>
+<tr>
+<td>DIVSS</td>
+<td>DIVSD</td>
+<td>Divide</td>
+</tr>
+<tr>
+<td>SQRTSS</td>
+<td>SQRTSD</td>
+<td>Square root</td>
+</tr>
+<tr>
+<td>UCOMISS</td>
+<td>UCOMISD</td>
+<td>Compare (unordered-aware)</td>
+</tr>
+<tr>
+<td>CVTSI2SS</td>
+<td>CVTSI2SD</td>
+<td>Signed integer to float/double</td>
+</tr>
+<tr>
+<td>CVTTSS2SI</td>
+<td>CVTTSD2SI</td>
+<td>Float/double to signed integer, truncating</td>
+</tr>
+</tbody></table>
+<p>Floating-point MOVSD is distinct from the integer string instruction written with the same mnemonic. The operand form distinguishes them.</p>
+<h3 id="scalar-example">Scalar example</h3>
+<pre><code class="language-asm">; double square_plus_one(double x)
+; XMM0 = x, result in XMM0
+section .rodata
+one dq 1.0
+
+section .text
+square_plus_one:
+    mulsd xmm0, xmm0
+    addsd xmm0, [rel one]
+    ret
+</code></pre>
+<p>NaN values are unordered. UCOMISD sets ZF, PF and CF for unordered comparisons, so ordinary equality checks without a preceding parity check can misclassify NaN as equality.</p>
+<pre><code class="language-asm">ucomisd xmm0, xmm1
+jp .unordered
+je .equal
+jb .less
+; otherwise greater
+</code></pre>
+<p>Repeated floating-point sums can produce different final results when the terms are reordered, because each intermediate operation can be rounded. Numeric algorithms need suitable error analysis, not merely fast instructions. MXCSR rounding modes and exception controls can also affect results.</p>
+<h3 id="packed-simd">Packed SIMD</h3>
+<p>SIMD means single instruction, multiple data. Packed instructions apply the same operation to several independent lanes at once.</p>
+<pre><code class="language-text">128-bit XMM register as four float32 lanes:
+
+         lane 3     lane 2     lane 1     lane 0
+A       [    4   |     3   |     2   |     1   ]
+B       [   40   |    30   |    20   |    10   ]
+ADDPS   [   44   |    33   |    22   |    11   ]
+</code></pre>
+<pre><code class="language-asm">; void add_four(float *out, const float *a, const float *b)
+; Three buffers each contain at least four floats.
+add_four:
+    movups xmm0, [rsi]
+    movups xmm1, [rdx]
+    addps xmm0, xmm1
+    movups [rdi], xmm0
+    ret
+</code></pre>
+<p>MOVUPS permits unaligned vector memory operands. MOVAPS has alignment requirements. Both still require the complete accessed memory range to be valid. For general arrays, process full vector chunks and handle the remaining elements separately rather than reading past the array's end.</p>
+<p>Useful packed instructions include PADDD (packed integer addition), PSUBD, PAND, PXOR, ADDPS, MULPS, and ADDPD. AVX uses V-prefixed instructions and often provides three explicit operands, for example <code>vaddps ymm0, ymm1, ymm2</code>. When using wider AVX instructions in callable functions, consider VZEROUPPER before returning or calling legacy SSE code on processors where the transition penalty matters.</p>
+<p>For optional CPU features, use documented CPUID checks and, where needed, verify OS-managed extended register state with XGETBV. A processor advertising an AVX feature is not sufficient by itself if the operating system does not enable the necessary register state. Prefer a portable implementation and dispatch to optional optimized paths only when supported.</p>
+<h2 id="16-files-object-formats-linking-and-relocation">16. Files, object formats, linking, and relocation</h2>
+<table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Common platforms</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ELF</td>
+<td>Linux, many Unix-like systems, embedded systems</td>
+</tr>
+<tr>
+<td>PE/COFF</td>
+<td>Windows</td>
+</tr>
+<tr>
+<td>Mach-O</td>
+<td>macOS and other Apple platforms</td>
+</tr>
+<tr>
+<td>Raw binary</td>
+<td>Firmware, embedded data, selected boot environments</td>
+</tr>
+</tbody></table>
+<p>An object file contains sections, machine code, data, symbol tables, and possibly relocation entries and debugging information. A linker resolves symbol references across object files and libraries and arranges the program's sections and segments. The operating system loads applicable segments into virtual memory and applies the required access permissions.</p>
+<p>A static library commonly stores a collection of object files. A shared library is loaded and linked into a process using the platform's dynamic linking system. Under ELF, the Global Offset Table (GOT) helps with address references and the Procedure Linkage Table (PLT) commonly helps route external function calls.</p>
+<p>Position-independent code avoids relying on a fixed absolute load address for normal internal references. Linux PIE executables can be loaded at randomized addresses. On x86-64, use RIP-relative addressing for appropriate local references:</p>
+<pre><code class="language-asm">default rel
+lea rdi, [rel message]
+mov eax, [rel number]
+</code></pre>
+<p>For external dynamically linked symbols, use the relocation forms required by the object format and linker. For example, NASM ELF64 can request a PLT call with <code>call puts wrt ..plt</code>. A direct absolute reference to a symbol can require a relocation unsuitable for PIE. Do not merely disable PIE to conceal an addressing bug.</p>
+<h3 id="build-commands">Build commands</h3>
+<pre><code class="language-sh"># Assemble with DWARF debugging information
+nasm -f elf64 -g -F dwarf example.asm -o example.o
+
+# Link a program with its own _start
+ld -o example example.o
+
+# Or link an assembly function together with a C main
+gcc -g main.c example.o -o example
+
+# Inspect symbols, sections, relocations and machine instructions
+nm example.o
+readelf -h -S -s -r example.o
+objdump -dr -Mintel example.o
+file example
+</code></pre>
+<p>Use LD directly for independent programs that define a valid process entry point and perform their own startup. Use a compiler driver such as GCC when linking with C libraries or standard runtime startup. A function labeled main is not the same as the raw operating-system entry point _start. The latter has no ordinary caller return address and should not return with RET.</p>
+<h2 id="17-debugging-and-disassembly">17. Debugging and disassembly</h2>
+<p>Debugging assembly involves observing instructions, registers, stack values, memory, flags, and the actual reason a program stopped. Work from reproducible input and compare each meaningful state with what the algorithm predicts.</p>
+<h3 id="gdb-command-reference">GDB command reference</h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>gdb ./example</code></td>
+<td>Start debugger for executable</td>
+</tr>
+<tr>
+<td><code>set disassembly-flavor intel</code></td>
+<td>Display Intel syntax</td>
+</tr>
+<tr>
+<td><code>starti</code></td>
+<td>Stop at first executed instruction</td>
+</tr>
+<tr>
+<td><code>break _start</code></td>
+<td>Set a breakpoint at a symbol</td>
+</tr>
+<tr>
+<td><code>break *0xADDRESS</code></td>
+<td>Break at an actual instruction address</td>
+</tr>
+<tr>
+<td><code>run</code></td>
+<td>Launch the program</td>
+</tr>
+<tr>
+<td><code>continue</code></td>
+<td>Resume execution</td>
+</tr>
+<tr>
+<td><code>si</code></td>
+<td>Execute one machine instruction</td>
+</tr>
+<tr>
+<td><code>ni</code></td>
+<td>Step over a call at instruction level</td>
+</tr>
+<tr>
+<td><code>finish</code></td>
+<td>Run until selected frame returns</td>
+</tr>
+<tr>
+<td><code>info registers</code></td>
+<td>Inspect general registers and flags</td>
+</tr>
+<tr>
+<td><code>p/x $rax</code></td>
+<td>Print RAX in hexadecimal</td>
+</tr>
+<tr>
+<td><code>x/8gx $rsp</code></td>
+<td>Examine eight 8-byte stack values</td>
+</tr>
+<tr>
+<td><code>x/16xb $rdi</code></td>
+<td>Examine 16 individual bytes</td>
+</tr>
+<tr>
+<td><code>x/s $rsi</code></td>
+<td>Display a NUL-terminated string</td>
+</tr>
+<tr>
+<td><code>x/10i $rip</code></td>
+<td>Decode ten instructions</td>
+</tr>
+<tr>
+<td><code>disassemble /r</code></td>
+<td>Show instructions and encoding bytes</td>
+</tr>
+<tr>
+<td><code>display/i $pc</code></td>
+<td>Display current instruction at each stop</td>
+</tr>
+<tr>
+<td><code>bt</code></td>
+<td>Show backtrace when unwind information permits</td>
+</tr>
+<tr>
+<td><code>quit</code></td>
+<td>Exit GDB</td>
+</tr>
+</tbody></table>
+<p>GDB uses a dollar sign when referring to registers in its expression language. These expressions are not NASM syntax. Debugger memory examinations can fail if the address is inaccessible. Unwinding handwritten assembly may be incomplete unless appropriate frame or unwind metadata is available.</p>
+<h3 id="debugging-workflow">Debugging workflow</h3>
+<ol>
+<li>Reproduce the fault with the smallest input that still demonstrates the problem.</li>
+<li>Inspect the stopped instruction and determine the width and address of each operand.</li>
+<li>Check registers used to compute the effective address, including sign and zero extension.</li>
+<li>Inspect stack alignment and the most recent call or return when the failure follows a function call.</li>
+<li>Verify whether the comparison is signed or unsigned and whether any intervening operation destroyed flags.</li>
+<li>For division, check divisor, dividend high half, and quotient range.</li>
+<li>Identify the first instruction where actual state diverges from expected state.</li>
+<li>Repair the root cause, rerun the original case, and test boundary cases.</li>
+</ol>
+<p>Strace is useful for Linux programs that perform system calls; it reports syscall names, arguments, return results, and errors. It does not replace instruction-level debugging.</p>
+<p>Compiler output is another learning resource:</p>
+<pre><code class="language-sh">gcc -S -masm=intel -O0 program.c -o unoptimized.s
+gcc -S -masm=intel -O2 program.c -o optimized.s
+objdump -d -Mintel executable
+</code></pre>
+<p>GCC's Intel-syntax output still uses GNU assembler directives, so it is not necessarily directly accepted by NASM. Compare both compiler outputs to see how optimizers change register allocation, branches, and memory accesses.</p>
+<h2 id="18-performance-and-concurrency">18. Performance and concurrency</h2>
+<h3 id="performance-concepts">Performance concepts</h3>
+<p>Latency is the time until an operation's result becomes available. Throughput describes how many operations can be started or completed in a given interval. A dependency chain prevents an instruction from proceeding before a prior result is ready; independent work may overlap.</p>
+<p>Modern CPUs can reorder execution internally while preserving required architectural behavior. They use branch prediction, caches, translation lookaside buffers, multiple execution resources, and speculative execution. Exact timing depends on processor model, operand dependencies, cache state, memory placement and surrounding code. Avoid universal claims such as every instruction taking one clock cycle.</p>
+<table>
+<thead>
+<tr>
+<th>Technique</th>
+<th>Potential benefit</th>
+<th>Caveat</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Keep reusable values in registers</td>
+<td>Reduce repeated loads</td>
+<td>Register pressure can create spills</td>
+</tr>
+<tr>
+<td>Traverse contiguous arrays</td>
+<td>Improve locality</td>
+<td>Irregular data may need different algorithms</td>
+</tr>
+<tr>
+<td>Reduce unpredictable branches</td>
+<td>Improve prediction behavior</td>
+<td>Branchless code can cost more work</td>
+</tr>
+<tr>
+<td>Unroll loops</td>
+<td>Reduce loop overhead</td>
+<td>Can increase code size and pressure</td>
+</tr>
+<tr>
+<td>Use SIMD</td>
+<td>Process multiple elements</td>
+<td>Handle tails, alignment and feature checks</td>
+</tr>
+<tr>
+<td>Reduce unnecessary stores</td>
+<td>Limit traffic</td>
+<td>Maintain correct visible results</td>
+</tr>
+<tr>
+<td>Choose a better algorithm</td>
+<td>Often greatest benefit</td>
+<td>Requires analysis of workloads</td>
+</tr>
+</tbody></table>
+<p>A cache line commonly contains 64 bytes on modern x86 processors, but code should avoid assuming all architectures have the same line size. Cache misses and expensive memory transfers may dominate the cost of simple arithmetic.</p>
+<p>Measure performance using representative inputs, multiple repetitions, and suitable tools. Linux perf can provide counts of instructions, cycles and selected hardware events where permissions and CPU support permit. Benchmarking tiny snippets is particularly sensitive to timer overhead, optimization, warm-up and outliers.</p>
+<h3 id="atomic-operations-and-memory-ordering">Atomic operations and memory ordering</h3>
+<p>Concurrent threads can access shared memory. A sequence consisting of a load, ADD, and store is not inherently a single atomic increment. Two threads could read the same old value and overwrite one another's update.</p>
+<pre><code class="language-asm">; Atomic increment of a suitably aligned shared 64-bit counter.
+; RDI points to a valid shared counter.
+lock add qword [rdi], 1
+</code></pre>
+<p>LOCK prefixes supported read-modify-write instructions to give them atomic behavior and strong ordering on x86. XCHG with a memory operand has implicit locking behavior. CMPXCHG supports compare-and-exchange patterns and uses the accumulator as the expected value.</p>
+<p>Compiler-level concurrency semantics are separate from CPU instruction semantics. When mixing assembly with C or C++, use compatible synchronization and atomic object representations. A fence does not automatically make a non-atomic data race valid, and volatile is not a substitute for proper inter-thread synchronization. On other architectures, explicit acquire/release operations and fences may be needed for patterns that work with x86 ordering.</p>
+<p>False sharing happens when independently modified data occupies the same cache line and creates coherence traffic. Padding and alignment can sometimes help, but excessive padding increases memory usage. Measure real workloads before committing to low-level optimization.</p>
+<h2 id="19-arm64-assembly">19. ARM64 assembly</h2>
+<p>AArch64 is the 64-bit execution state of the ARM architecture. Its assembly language differs substantially from x86: general arithmetic commonly uses separate source and destination registers, and memory transfers use explicit load/store instructions.</p>
+<h3 id="register-reference">Register reference</h3>
+<table>
+<thead>
+<tr>
+<th>Register</th>
+<th>Typical meaning under AAPCS64</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>X0-X7</td>
+<td>Integer arguments and results; W0-W7 are low 32 bits</td>
+</tr>
+<tr>
+<td>X8</td>
+<td>Indirect result location in applicable calls</td>
+</tr>
+<tr>
+<td>X9-X15</td>
+<td>Caller-saved temporaries</td>
+</tr>
+<tr>
+<td>X16-X17</td>
+<td>Intra-procedure-call scratch registers</td>
+</tr>
+<tr>
+<td>X18</td>
+<td>Platform register or temporary depending on platform</td>
+</tr>
+<tr>
+<td>X19-X28</td>
+<td>Callee-saved</td>
+</tr>
+<tr>
+<td>X29</td>
+<td>Frame pointer when used</td>
+</tr>
+<tr>
+<td>X30</td>
+<td>Link register</td>
+</tr>
+<tr>
+<td>SP</td>
+<td>Stack pointer, normally 16-byte aligned</td>
+</tr>
+<tr>
+<td>XZR/WZR</td>
+<td>Zero register</td>
+</tr>
+<tr>
+<td>V0-V31</td>
+<td>Vector/floating-point registers</td>
+</tr>
+</tbody></table>
+<p>Writes to W registers clear the upper half of corresponding X registers. ARM64 uses NZCV flags: negative, zero, carry and overflow. Arithmetic instructions such as ADD do not normally set flags, whereas ADDS does. CMP is an alias for a flag-setting subtraction that discards its result.</p>
+<table>
+<thead>
+<tr>
+<th>x86-64 idea</th>
+<th>AArch64 example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Copy register</td>
+<td><code>mov x0, x1</code></td>
+</tr>
+<tr>
+<td>Add</td>
+<td><code>add x0, x1, x2</code></td>
+</tr>
+<tr>
+<td>Subtract</td>
+<td><code>sub x0, x1, x2</code></td>
+</tr>
+<tr>
+<td>Compare</td>
+<td><code>cmp x0, x1</code></td>
+</tr>
+<tr>
+<td>Load 64-bit</td>
+<td><code>ldr x0, [x1]</code></td>
+</tr>
+<tr>
+<td>Store 64-bit</td>
+<td><code>str x0, [x1]</code></td>
+</tr>
+<tr>
+<td>Load unsigned byte</td>
+<td><code>ldrb w0, [x1]</code></td>
+</tr>
+<tr>
+<td>Multiply</td>
+<td><code>mul x0, x1, x2</code></td>
+</tr>
+<tr>
+<td>Signed divide</td>
+<td><code>sdiv x0, x1, x2</code></td>
+</tr>
+<tr>
+<td>Conditional branch</td>
+<td><code>b.eq label</code></td>
+</tr>
+<tr>
+<td>Direct call</td>
+<td><code>bl function</code></td>
+</tr>
+<tr>
+<td>Return</td>
+<td><code>ret</code></td>
+</tr>
+</tbody></table>
+<p>ARM64 integer division by zero returns zero for SDIV/UDIV instead of raising the x86 divide exception. Its carry flag on subtraction also uses a different convention from x86: set means no borrow. Keep architecture-specific flags in mind when translating algorithms.</p>
+<h3 id="simple-function-gnu-assembler-syntax-aarch64">Simple function (GNU assembler syntax, AArch64)</h3>
+<pre><code class="language-asm">.text
+.global sum_two
+sum_two:
+    add x0, x0, x1
+    ret
+</code></pre>
+<h3 id="non-leaf-function">Non-leaf function</h3>
+<pre><code class="language-asm">.text
+.global compute
+compute:
+    stp x29, x30, [sp, #-16]!
+    mov x29, sp
+    bl helper
+    add x0, x0, #1
+    ldp x29, x30, [sp], #16
+    ret
+</code></pre>
+<p>BL writes the next instruction address into X30 rather than implicitly pushing it to memory. A non-leaf function generally preserves the return address when making another call. STP stores a register pair; LDP loads one. The addressing suffixes in this example perform pre-index and post-index stack updates.</p>
+<p>Linux AArch64 raw system calls use X8 for the syscall number, X0-X5 for arguments, X0 for the result, and <code>svc #0</code> to enter the kernel. Syscall numbers differ from x86-64: for example, write is 64 and exit is 93.</p>
+<h2 id="20-risc-v-assembly">20. RISC-V assembly</h2>
+<p>RISC-V is an open instruction set with optional extensions. The RV64 base integer ISA uses 64-bit general-purpose registers; extensions add multiplication, atomics, floating-point, compressed encodings, vectors, and other capabilities. Confirm the exact target ISA and ABI before choosing instructions.</p>
+<table>
+<thead>
+<tr>
+<th>Register name</th>
+<th>Hardware register(s)</th>
+<th>ABI role</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>zero</td>
+<td>x0</td>
+<td>Always reads zero</td>
+</tr>
+<tr>
+<td>ra</td>
+<td>x1</td>
+<td>Return address</td>
+</tr>
+<tr>
+<td>sp</td>
+<td>x2</td>
+<td>Stack pointer</td>
+</tr>
+<tr>
+<td>gp</td>
+<td>x3</td>
+<td>Global pointer</td>
+</tr>
+<tr>
+<td>tp</td>
+<td>x4</td>
+<td>Thread pointer</td>
+</tr>
+<tr>
+<td>t0-t2</td>
+<td>x5-x7</td>
+<td>Temporaries</td>
+</tr>
+<tr>
+<td>s0/fp-s1</td>
+<td>x8-x9</td>
+<td>Saved registers</td>
+</tr>
+<tr>
+<td>a0-a7</td>
+<td>x10-x17</td>
+<td>Arguments; a0-a1 also results</td>
+</tr>
+<tr>
+<td>s2-s11</td>
+<td>x18-x27</td>
+<td>Saved registers</td>
+</tr>
+<tr>
+<td>t3-t6</td>
+<td>x28-x31</td>
+<td>Temporaries</td>
+</tr>
+</tbody></table>
+<p>RISC-V does not use an x86-style arithmetic condition flag register. Comparison and branch instructions compare registers directly. Writing x0 has no effect.</p>
+<table>
+<thead>
+<tr>
+<th>Instruction</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>add a0, a1, a2</code></td>
+<td>Three-register addition</td>
+</tr>
+<tr>
+<td><code>addi a0, a0, 12</code></td>
+<td>Add immediate</td>
+</tr>
+<tr>
+<td><code>sub a0, a1, a2</code></td>
+<td>Subtract</td>
+</tr>
+<tr>
+<td><code>ld a0, 0(a1)</code></td>
+<td>Load 64-bit value (RV64)</td>
+</tr>
+<tr>
+<td><code>sd a0, 0(a1)</code></td>
+<td>Store 64-bit value (RV64)</td>
+</tr>
+<tr>
+<td><code>lw a0, 0(a1)</code></td>
+<td>Load 32-bit value, sign-extend on RV64</td>
+</tr>
+<tr>
+<td><code>lwu a0, 0(a1)</code></td>
+<td>Load unsigned 32-bit, zero-extend on RV64</td>
+</tr>
+<tr>
+<td><code>beq a0, a1, label</code></td>
+<td>Branch equal</td>
+</tr>
+<tr>
+<td><code>blt a0, a1, label</code></td>
+<td>Branch signed less</td>
+</tr>
+<tr>
+<td><code>bltu a0, a1, label</code></td>
+<td>Branch unsigned less</td>
+</tr>
+<tr>
+<td><code>slt a0, a1, a2</code></td>
+<td>Set if signed less</td>
+</tr>
+<tr>
+<td><code>jal ra, label</code></td>
+<td>PC-relative jump and link</td>
+</tr>
+<tr>
+<td><code>ret</code></td>
+<td>Return pseudoinstruction</td>
+</tr>
+</tbody></table>
+<p>Pseudo-instructions such as LI, MV, J, CALL, and RET may expand into one or more actual machine instructions depending on operands and symbol locations. MUL and DIV generally require the M extension or applicable subsets, rather than the base integer instruction set alone.</p>
+<h3 id="sum-an-array-rv64-gnu-assembler-syntax">Sum an array (RV64, GNU assembler syntax)</h3>
+<pre><code class="language-asm">.text
+.globl sum_array
+sum_array:
+    li t0, 0            # running total
+    beq a1, zero, .done
+.loop:
+    lwu t1, 0(a0)
+    add t0, t0, t1
+    addi a0, a0, 4
+    addi a1, a1, -1
+    bne a1, zero, .loop
+.done:
+    mv a0, t0
+    ret
+</code></pre>
+<p>This function uses a0 as a pointer to unsigned 32-bit values and a1 as the number of elements. It returns the sum modulo 2^64. It is a leaf function and needs no stack frame.</p>
+<p>On standard Linux RISC-V, raw system calls use a7 for the syscall number, a0-a5 for arguments, a0 for the return value, and ECALL for the transition. The standard Linux RV64 syscall numbers for write and exit are 64 and 93 respectively. Bare-metal ECALL handling instead depends on the execution environment.</p>
+<h2 id="21-8086-and-att-syntax">21. 8086 and AT&amp;T syntax</h2>
+<h3 id="8086-legacy-16-bit-assembly">8086 (legacy 16-bit assembly)</h3>
+<p>The original 8086 uses 16-bit general registers AX, BX, CX, DX, SP, BP, SI and DI. It also uses CS, DS, SS and ES segment registers and an instruction pointer IP. Address calculations in real mode use a segment base multiplied by 16 plus an offset, subject to platform address wrapping behavior.</p>
+<pre><code class="language-text">segment = 0x1234
+offset  = 0x0020
+linear calculation = 0x12340 + 0x0020 = 0x12360
+</code></pre>
+<p>The same physical location can be represented by multiple segment:offset combinations. Original 8086 addressing modes are more restrictive than modern x86-64; allowable combinations include BX or BP with SI or DI, plus an optional displacement.</p>
+<h3 id="dos-com-example">DOS COM example</h3>
+<pre><code class="language-asm">; Assemble with: nasm -f bin doshello.asm -o doshello.com
+; Run in a compatible DOS environment or emulator.
+bits 16
+org 0x100
+
+mov ah, 0x09
+mov dx, message
+int 0x21
+
+mov ax, 0x4C00
+int 0x21
+
+message db 'Hello from 16-bit DOS!', 13, 10, '$'
+</code></pre>
+<p>DOS INT 21h function 09h prints a dollar-terminated string, not a C string. This depends on the DOS service interface and ordinary COM program startup conventions. It is not a Linux or modern native Windows program. BIOS interrupts and DOS interrupts are different interfaces, and old real-mode examples will not generally run directly in protected or long-mode user space.</p>
+<h3 id="intel-versus-att">Intel versus AT&amp;T</h3>
+<table>
+<thead>
+<tr>
+<th>Intel syntax</th>
+<th>AT&amp;T syntax</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>mov eax, ebx</code></td>
+<td><code>movl %ebx, %eax</code></td>
+</tr>
+<tr>
+<td><code>add rax, 5</code></td>
+<td><code>addq $5, %rax</code></td>
+</tr>
+<tr>
+<td><code>mov eax, [rbp-4]</code></td>
+<td><code>movl -4(%rbp), %eax</code></td>
+</tr>
+<tr>
+<td><code>mov eax, [rdi+rcx*4+8]</code></td>
+<td><code>movl 8(%rdi,%rcx,4), %eax</code></td>
+</tr>
+<tr>
+<td><code>cmp eax, ebx</code></td>
+<td><code>cmpl %ebx, %eax</code></td>
+</tr>
+<tr>
+<td><code>lea rax, [rel data]</code> (NASM)</td>
+<td><code>leaq data(%rip), %rax</code> (GAS)</td>
+</tr>
+</tbody></table>
+<p>AT&amp;T generally uses source-before-destination, register prefixes %, immediate prefixes $, and size suffixes b, w, l and q. Intel syntax generally reverses ordinary two-operand ordering and uses square brackets for memory operands. GNU as also supports an Intel mode using <code>.intel_syntax noprefix</code>; the directives remain GNU assembler directives rather than NASM directives.</p>
+<h2 id="22-common-mistakes-and-troubleshooting">22. Common mistakes and troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Likely cause and correction</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Segmentation fault on MOV</td>
+<td>Invalid pointer or wrong operand size; inspect address and mapped permissions</td>
+</tr>
+<tr>
+<td>Incorrect output from a loop</td>
+<td>Off-by-one bound, zero-length case or overwritten counter</td>
+</tr>
+<tr>
+<td>Divide exception</td>
+<td>Zero divisor, wrong high dividend half or quotient overflow</td>
+</tr>
+<tr>
+<td>Unexpected huge negative/positive value</td>
+<td>Wrong sign extension or signedness</td>
+</tr>
+<tr>
+<td>Function crashes at return</td>
+<td>Unbalanced pushes, wrong stack offset or corrupted return address</td>
+</tr>
+<tr>
+<td>Library call crashes</td>
+<td>Wrong ABI, alignment, shadow space or argument classification</td>
+</tr>
+<tr>
+<td>Linker reports undefined symbol</td>
+<td>Missing definition, incorrect symbol name or missing object/library</td>
+</tr>
+<tr>
+<td>PIE relocation error</td>
+<td>Absolute symbol reference incompatible with target; use proper relocations</td>
+</tr>
+<tr>
+<td>Illegal instruction</td>
+<td>CPU/OS does not support selected feature or execution reached invalid code</td>
+</tr>
+<tr>
+<td>Flag-dependent branch fails</td>
+<td>Flags overwritten between comparison and branch</td>
+</tr>
+<tr>
+<td>String copy corrupts data</td>
+<td>Overlap, wrong length, invalid destination or direction flag</td>
+</tr>
+<tr>
+<td>Floating-point compare surprising</td>
+<td>NaN, rounding or invalid comparison condition</td>
+</tr>
+</tbody></table>
+<h3 id="correctness-checklist">Correctness checklist</h3>
+<ul>
+<li>Match every operand's width to its documented data type.</li>
+<li>Confirm expected sign extension and overflow behavior.</li>
+<li>Ensure memory is allocated, accessible, and large enough for full accesses.</li>
+<li>Respect array boundaries even in vectorized loops.</li>
+<li>Maintain required stack alignment at calling boundaries.</li>
+<li>Restore callee-saved registers and the stack pointer.</li>
+<li>Account for caller-saved registers after calls.</li>
+<li>Handle zero length, empty inputs, negative numbers, and maximum values.</li>
+<li>Check return codes and partial I/O.</li>
+<li>Use the correct architecture, assembler syntax and ABI.</li>
+<li>Document inputs, outputs, clobbers, preconditions and error behavior.</li>
+<li>Test against a straightforward reference implementation.</li>
+</ul>
+<p>Avoid mixing 32-bit and 64-bit addressing models accidentally. Using EAX to hold a pointer may destroy the upper address bits in a 64-bit process. On the other hand, using 64-bit registers when processing 32-bit signed C arguments without appropriate sign extension may introduce incorrect comparisons. Explicitly choose widths based on the interface.</p>
+<p>A comment should describe an important invariant or intention rather than simply repeating the instruction's literal effect. For example, documenting that RSI contains the number of remaining elements is more useful than commenting that DEC RSI decrements RSI.</p>
+<h2 id="23-complete-programs-and-exercises">23. Complete programs and exercises</h2>
+<h3 id="program-a-count-set-bits-without-popcnt">Program A: Count set bits without POPCNT</h3>
+<p>This uses Kernighan's bit-counting method: subtracting one from a nonzero integer and ANDing it with its original value clears the least significant set bit. The loop runs once per set bit.</p>
+<pre><code class="language-asm">; uint64_t count_bits(uint64_t value)
+global count_bits
+section .text
+count_bits:
+    xor eax, eax
+.loop:
+    test rdi, rdi
+    jz .done
+    lea rdx, [rdi-1]
+    and rdi, rdx
+    inc eax
+    jmp .loop
+.done:
+    ret
+
+section .note.GNU-stack noalloc noexec nowrite progbits
+</code></pre>
+<p>Input 0 returns 0, input 15 returns 4, and an all-ones 64-bit value returns 64. Using POPCNT would be much shorter on supported targets, but the loop demonstrates the bit-manipulation invariant.</p>
+<h3 id="program-b-find-a-bounded-byte">Program B: Find a bounded byte</h3>
+<pre><code class="language-asm">; const unsigned char *find_byte(const unsigned char *p,
+;                                size_t n, unsigned char needle)
+; RDI = p, RSI = n, DL = needle; return NULL if absent.
+global find_byte
+section .text
+find_byte:
+    xor eax, eax
+    test rsi, rsi
+    jz .done
+.loop:
+    cmp byte [rdi], dl
+    je .found
+    inc rdi
+    dec rsi
+    jnz .loop
+.done:
+    ret
+.found:
+    mov rax, rdi
+    ret
+
+section .note.GNU-stack noalloc noexec nowrite progbits
+</code></pre>
+<p>This uses an explicit length and can search a buffer containing embedded zero bytes. It returns the address of the first matching byte. For positive length, the pointer must refer to at least that many readable bytes.</p>
+<h3 id="program-c-convert-an-unsigned-64-bit-value-to-decimal-text">Program C: Convert an unsigned 64-bit value to decimal text</h3>
+<p>A practical technique for numeric output is repeatedly dividing the value by 10 and collecting remainder digits in reverse order. By writing backward from the end of a buffer, the function produces digits in the correct order without needing a second reversal pass.</p>
+<pre><code class="language-asm">; char *u64_decimal(uint64_t value, char *end)
+; end points one past a writable 21-byte-or-larger buffer.
+; Returns pointer to NUL-terminated decimal digits.
+; Buffer capacity includes up to 20 digits plus NUL.
+global u64_decimal
+section .text
+u64_decimal:
+    mov rax, rdi
+    dec rsi
+    mov byte [rsi], 0
+    mov ecx, 10
+.loop:
+    xor edx, edx
+    div rcx
+    add dl, '0'
+    dec rsi
+    mov [rsi], dl
+    test rax, rax
+    jnz .loop
+    mov rax, rsi
+    ret
+
+section .note.GNU-stack noalloc noexec nowrite progbits
+</code></pre>
+<p>The do-while structure correctly handles zero by generating one digit. The returned pointer can be somewhere inside the buffer rather than at its beginning. The caller retains ownership of the underlying storage.</p>
+<h3 id="exercises-and-expected-results">Exercises and expected results</h3>
+<table>
+<thead>
+<tr>
+<th>Exercise</th>
+<th>Suggested test</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Swap two 32-bit integers</td>
+<td>(12, 7) becomes (7, 12)</td>
+</tr>
+<tr>
+<td>Compute absolute difference of two unsigned 64-bit values</td>
+<td>(9, 20) returns 11</td>
+</tr>
+<tr>
+<td>Sum array of unsigned 32-bit numbers</td>
+<td>[1, 2, 3, 4] returns 10</td>
+</tr>
+<tr>
+<td>Find maximum signed 32-bit value in nonempty array</td>
+<td>[-7, -2, -10] returns -2</td>
+</tr>
+<tr>
+<td>Count a byte's set bits</td>
+<td>0xB5 returns 5</td>
+</tr>
+<tr>
+<td>Determine parity of a 64-bit value</td>
+<td>0xF returns even</td>
+</tr>
+<tr>
+<td>Compute Fibonacci numbers iteratively</td>
+<td>F(0)=0, F(1)=1, F(10)=55</td>
+</tr>
+<tr>
+<td>Convert unsigned integer to decimal</td>
+<td>0 -&gt; "0", 42 -&gt; "42"</td>
+</tr>
+<tr>
+<td>Reverse an array in place</td>
+<td>[1, 2, 3] becomes [3, 2, 1]</td>
+</tr>
+<tr>
+<td>Compare two fixed-length byte arrays</td>
+<td>Equal bytes yield equality</td>
+</tr>
+<tr>
+<td>Implement bounded string length</td>
+<td>Maximum bound prevents overread</td>
+</tr>
+<tr>
+<td>Add two 128-bit integers</td>
+<td>Verify carry across low-half overflow</td>
+</tr>
+<tr>
+<td>Implement a SIMD float sum</td>
+<td>Compare against scalar results allowing appropriate numerical tolerance</td>
+</tr>
+<tr>
+<td>Port a sum function to AArch64</td>
+<td>Check ABI arguments and return register</td>
+</tr>
+<tr>
+<td>Port a sum function to RV64</td>
+<td>Check zero-length case and register preservation</td>
+</tr>
+</tbody></table>
+<p>For each exercise, write down the input/output contract before the first instruction. Give every used register an intentional role. Construct normal, minimum, maximum and invalid-input tests where the function promises to handle invalid input. A good self-check compares its outputs against a trusted higher-level implementation.</p>
+<h2 id="24-quick-reference-tables-and-glossary">24. Quick-reference tables and glossary</h2>
+<h3 id="x86-64-instruction-families">x86-64 instruction families</h3>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Common instructions</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Data transfer</td>
+<td>MOV, MOVZX, MOVSX, MOVSXD, LEA, XCHG</td>
+</tr>
+<tr>
+<td>Arithmetic</td>
+<td>ADD, ADC, SUB, SBB, INC, DEC, MUL, IMUL, DIV, IDIV, NEG</td>
+</tr>
+<tr>
+<td>Logic</td>
+<td>AND, OR, XOR, NOT, TEST</td>
+</tr>
+<tr>
+<td>Shifts and rotates</td>
+<td>SHL, SHR, SAR, ROL, ROR, RCL, RCR</td>
+</tr>
+<tr>
+<td>Comparison</td>
+<td>CMP, TEST, UCOMISS, UCOMISD</td>
+</tr>
+<tr>
+<td>Control flow</td>
+<td>JMP, Jcc, CALL, RET</td>
+</tr>
+<tr>
+<td>Conditional data</td>
+<td>CMOVcc, SETcc</td>
+</tr>
+<tr>
+<td>Stack</td>
+<td>PUSH, POP, LEAVE</td>
+</tr>
+<tr>
+<td>Strings</td>
+<td>MOVS, STOS, LODS, CMPS, SCAS, REP</td>
+</tr>
+<tr>
+<td>System interface</td>
+<td>SYSCALL, CPUID</td>
+</tr>
+<tr>
+<td>Atomic operations</td>
+<td>LOCK ADD, XCHG, CMPXCHG, XADD</td>
+</tr>
+<tr>
+<td>Floating point</td>
+<td>ADDSD, MULSD, DIVSD, SQRTSD</td>
+</tr>
+<tr>
+<td>Packed vector</td>
+<td>ADDPS, PADDD, PXOR, MOVUPS</td>
+</tr>
+<tr>
+<td>Byte/bit manipulation</td>
+<td>BSWAP, BT, BSF, BSR, POPCNT</td>
+</tr>
+</tbody></table>
+<h3 id="c-expression-patterns-32-bit-integers">C expression patterns (32-bit integers)</h3>
+<table>
+<thead>
+<tr>
+<th>C-like expression</th>
+<th>Intel assembly with inputs in EDI and ESI</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>a + b</td>
+<td><code>lea eax, [rdi+rsi]</code></td>
+</tr>
+<tr>
+<td>a - b</td>
+<td><code>mov eax, edi</code>; <code>sub eax, esi</code></td>
+</tr>
+<tr>
+<td>a &amp; b</td>
+<td><code>mov eax, edi</code>; <code>and eax, esi</code></td>
+</tr>
+<tr>
+<td>a | b</td>
+<td><code>mov eax, edi</code>; <code>or eax, esi</code></td>
+</tr>
+<tr>
+<td>a ^ b</td>
+<td><code>mov eax, edi</code>; <code>xor eax, esi</code></td>
+</tr>
+<tr>
+<td>a == b</td>
+<td><code>xor eax,eax</code>; <code>cmp edi,esi</code>; <code>sete al</code></td>
+</tr>
+<tr>
+<td>a &lt; b (signed)</td>
+<td><code>xor eax,eax</code>; <code>cmp edi,esi</code>; <code>setl al</code></td>
+</tr>
+<tr>
+<td>a &lt; b (unsigned)</td>
+<td><code>xor eax,eax</code>; <code>cmp edi,esi</code>; <code>setb al</code></td>
+</tr>
+</tbody></table>
+<p>The expressions illustrate machine-width operations; C signed overflow and invalid shifts have language-specific restrictions that are not identical to hardware wraparound.</p>
+<h3 id="glossary">Glossary</h3>
+<ul>
+<li><strong>Alignment:</strong> placement of data at addresses satisfying a required multiple.</li>
+<li><strong>Assembler:</strong> software that encodes machine instructions from assembly source.</li>
+<li><strong>Disassembler:</strong> software that decodes instruction bytes into assembly-like text.</li>
+<li><strong>Effective address:</strong> calculated memory address for an instruction operand.</li>
+<li><strong>Endianness:</strong> byte ordering of multibyte objects.</li>
+<li><strong>Heap:</strong> dynamically allocated memory managed by an allocator or runtime.</li>
+<li><strong>Immediate:</strong> literal constant encoded in an instruction.</li>
+<li><strong>Interrupt:</strong> event transferring control to an appropriate handler, according to processor and operating-system rules.</li>
+<li><strong>Exception:</strong> processor-detected condition, such as a fault or trap.</li>
+<li><strong>Page:</strong> fixed-size unit of virtual memory mapping, with sizes depending on hardware and configuration.</li>
+<li><strong>Relocation:</strong> adjustment to an encoded address or symbol reference during link or load.</li>
+<li><strong>Stack frame:</strong> function-associated stack storage and saved state.</li>
+<li><strong>Register spill:</strong> temporary movement of a register-held value to memory due to register allocation demands.</li>
+<li><strong>Leaf function:</strong> function that does not call another function.</li>
+<li><strong>PIE:</strong> position-independent executable.</li>
+<li><strong>ABI:</strong> application binary interface governing interoperability.</li>
+<li><strong>SIMD:</strong> single instruction, multiple data.</li>
+<li><strong>Atomic operation:</strong> indivisible operation with respect to relevant concurrent observers.</li>
+<li><strong>Undefined behavior:</strong> behavior for which a programming language or instruction specification provides no relevant guarantee.</li>
+</ul>
+<h3 id="further-reading">Further reading</h3>
+<p>These are useful primary references to consult when implementing production-level assembly or targeting a different processor or operating system:</p>
+<ul>
+<li>Intel 64 and IA-32 Architectures Software Developer's Manuals — instruction semantics and system architecture.</li>
+<li>AMD64 Architecture Programmer's Manual — instruction and architecture details.</li>
+<li>NASM documentation — syntax, macros, object formats and assembler directives.</li>
+<li>System V Application Binary Interface, AMD64 Architecture Processor Supplement — register usage, parameter classification, stack and object conventions.</li>
+<li>Microsoft x64 calling convention documentation — Windows ABI and unwind requirements.</li>
+<li>Arm Architecture Reference Manual and Procedure Call Standard for the Arm 64-bit Architecture (AAPCS64).</li>
+<li>RISC-V Instruction Set Manual and RISC-V ABI Specification.</li>
+<li>Linux man-pages for syscall, read, write, openat, mmap and related interfaces.</li>
+<li>GNU assembler, GNU linker and GDB manuals.</li>
+</ul>
+<hr>
+<p><strong>Study advice:</strong> master register widths, memory addressing, flags, control flow, and the stack before progressing to SIMD, kernel interfaces, cross-architecture work and optimization. The most important skill is not memorizing every mnemonic, but understanding the complete state transition caused by each instruction and the assumptions required by the surrounding program.</p>
+
+<!-- POST BODY END -->
+</div>
+<nav class="more-guides" aria-label="Related guides"><strong>More in Programming</strong><div><a href="../fortran/">Fortran ↗</a><a href="../json/">JSON ↗</a><a href="../julia/">Julia ↗</a><a href="../../#cat-1">View all 27</a></div></nav><div class="neighbors" role="navigation" aria-label="Adjacent cheat sheets"><a rel="prev" href="../token-efficiency/"><small>← Previous</small><strong>Token Efficiency</strong><span>AI Development</span></a><a rel="next" href="../c/"><small>Next →</small><strong>C</strong><span>Programming</span></a></div><a class="back" href="../../#library">← All cheat sheets</a></div>
+<aside id="outline"><b data-i="onThisPage">On this page</b><a href="#command-guide">Assembly Language commands</a><a href="#working-examples">Working examples</a><a href="#table-of-contents">Table of contents</a><a href="#1-fundamentals">1. Fundamentals</a><a href="#2-number-systems-and-data-representation">2. Number systems and data representation</a><a href="#3-x86-64-registers">3. x86-64 registers</a><a href="#4-memory-and-addressing-modes">4. Memory and addressing modes</a><a href="#5-program-structure-and-assembler-directives">5. Program structure and assembler directives</a><a href="#6-data-movement-and-conversions">6. Data movement and conversions</a><a href="#7-arithmetic-instructions">7. Arithmetic instructions</a><a href="#8-bitwise-operations-and-shifts">8. Bitwise operations and shifts</a><a href="#9-flags-and-comparisons">9. Flags and comparisons</a><a href="#10-branches-and-loops">10. Branches and loops</a><a href="#11-stack-and-functions">11. Stack and functions</a><a href="#12-calling-conventions-and-c-interoperability">12. Calling conventions and C interoperability</a><a href="#13-arrays-strings-and-structures">13. Arrays, strings, and structures</a><a href="#14-linux-system-calls">14. Linux system calls</a><a href="#15-floating-point-and-simd">15. Floating point and SIMD</a><a href="#16-files-object-formats-linking-and-relocation">16. Files, object formats, linking, and relocation</a><a href="#17-debugging-and-disassembly">17. Debugging and disassembly</a><a href="#18-performance-and-concurrency">18. Performance and concurrency</a><a href="#19-arm64-assembly">19. ARM64 assembly</a><a href="#20-risc-v-assembly">20. RISC-V assembly</a><a href="#21-8086-and-att-syntax">21. 8086 and AT&amp;T syntax</a><a href="#22-common-mistakes-and-troubleshooting">22. Common mistakes and troubleshooting</a><a href="#23-complete-programs-and-exercises">23. Complete programs and exercises</a><a href="#24-quick-reference-tables-and-glossary">24. Quick-reference tables and glossary</a></aside></div>
+<div class="floats"><button class="settings" aria-label="Reading settings" title="Settings"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 7h5m4 0h11M2 17h11m4 0h5"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg></button><a href="#top" aria-label="Back to top">↑</a></div>
+<dialog id="prefs"><div class="cap"><strong data-i="settings">Settings</strong><button data-close aria-label="Close">✕</button></div><div id="options"></div></dialog>
+<dialog id="zoom"><button data-close aria-label="Close">✕</button><img alt="Expanded diagram"></dialog>
+</main>
+<footer><div class="wrap"><div class="columns"><div><a class="brand" href="../../"><img src="../../assets/mark.svg" width="36" height="36" alt="">CheatNotes</a><p>Open-source references for programming, databases, and security.</p><a href="mailto:awjunaid@proton.me">awjunaid@proton.me</a></div><div><h2>Explore</h2><a href="../../#library">Cheat sheets</a><a href="../../#bookmarks">Bookmarks</a><a href="../../about/">About us</a></div><div><h2>Community</h2><a href="../../contribution/">Contribute</a><a href="../../contact/">Contact</a><a href="https://github.com/cheatnotes/cheatnotes">GitHub ↗</a></div><div><h2>Policies</h2><a href="../../privacy-policy/">Privacy policy</a><a href="../../terms-and-conditions/">Terms and conditions</a><a href="https://github.com/cheatnotes/cheatnotes/blob/main/SECURITY.md">Security policy ↗</a></div></div><div class="bottom"><span>© <span id="year">2026</span> Cheat Notes For Dummies</span><div><button id="sharelink">Copy page link</button><a href="#top">Back to top ↑</a></div></div></div></footer><div role="status" id="toast"></div><script defer src="../../assets/common.js"></script>
+<script src="../../assets/vendor/purify.js"></script>
+<script src="../../assets/vendor/marked.js"></script>
+<script src="../../assets/markdown.js"></script>
+<script src="../../assets/reader.js"></script><script>if(location.protocol==='file:')for(const a of document.links){const h=a.getAttribute('href');if(h && /^\.\.?\/[^#]*\/(?:#.*)?$|^\.\.?\/?(?:#.*)?$/.test(h))a.href=h.replace(/\/(?=#|$)/,'/index.html')}</script><script src="../../assets/header.js"></script><script src="../../assets/commands.js"></script><a class="support-fallback" href="https://www.buymeacoffee.com/awjunaid" target="_blank" rel="noopener noreferrer">Buy me a coffee ↗</a>
+<script defer data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="awjunaid" data-description="Support me on Buy me a coffee!" data-message="Support my work and help me create more free cybersecurity, programming, and technical resources." data-color="#FF5F5F" data-position="Right" data-x_margin="18" data-y_margin="18"></script></body></html>
