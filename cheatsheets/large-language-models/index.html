@@ -1,0 +1,1220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="tR05lOekMlvyW2aQhkb6RSHb5uMJy-KS9ENMnnBA7nk" />
+<meta name="msvalidate.01" content="C478675322B3A175B29EBD6032D910E5" />
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TB678975"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Large Language Models Cheat Sheet | CheatNotes</title>
+<meta name="description" content="Large Language Models cheat sheet. Follow tokens through attention and transformer layers, then explore generation, RAG and LLM evaluation.">
+<link rel="canonical" href="https://cheatnotes.github.io/cheatsheets/large-language-models/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="theme-color" content="#f2fcf6">
+<meta name="application-name" content="CheatNotes">
+<meta name="author" content="CheatNotes">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="CheatNotes">
+<meta property="og:url" content="https://cheatnotes.github.io/cheatsheets/large-language-models/">
+<meta property="og:title" content="Large Language Models Cheat Sheet | CheatNotes">
+<meta property="og:description" content="Large Language Models cheat sheet. Follow tokens through attention and transformer layers, then explore generation, RAG and LLM evaluation.">
+<meta property="og:image" content="https://cheatnotes.github.io/social-images/large-language-models.png">
+<meta property="og:image:secure_url" content="https://cheatnotes.github.io/social-images/large-language-models.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Large Language Models Cheat Sheet by CheatNotes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Large Language Models Cheat Sheet | CheatNotes">
+<meta name="twitter:description" content="Large Language Models cheat sheet. Follow tokens through attention and transformer layers, then explore generation, RAG and LLM evaluation.">
+<meta name="twitter:image" content="https://cheatnotes.github.io/social-images/large-language-models-twitter.png">
+<meta name="twitter:image:alt" content="Large Language Models Cheat Sheet by CheatNotes">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Large Language Models Cheat Sheet", "description": "Large Language Models cheat sheet. Follow tokens through attention and transformer layers, then explore generation, RAG and LLM evaluation.", "url": "https://cheatnotes.github.io/cheatsheets/large-language-models/", "mainEntityOfPage": "https://cheatnotes.github.io/cheatsheets/large-language-models/", "author": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/"}, "image": "https://cheatnotes.github.io/social-images/large-language-models.png", "inLanguage": "en", "keywords": ["Large Language Models Cheat Sheet", "Computer Science", "Large Language Models examples", "Large Language Models reference"], "articleSection": "Computer Science", "publisher": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/", "logo": "https://cheatnotes.github.io/assets/apple-touch-icon.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CheatNotes", "item": "https://cheatnotes.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Computer Science", "item": "https://cheatnotes.github.io/#cat-4"}, {"@type": "ListItem", "position": 3, "name": "Large Language Models Cheat Sheet", "item": "https://cheatnotes.github.io/cheatsheets/large-language-models/"}]}]}</script>
+<link rel="stylesheet" href="../../assets/site.css"><meta name="keywords" content="Large Language Models Cheat Sheet, Computer Science, Large Language Models examples, Large Language Models reference"><link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/markdown.css">
+<link rel="stylesheet" href="../../assets/header.css">
+</head>
+<body id="top">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TB678975" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<header class="mast"><div class="wrap">
+<a class="brand" href="../../" aria-label="CheatNotes home"><img src="../../assets/mark.svg" width="36" height="36" alt=""><span>Cheat<b>Notes</b></span></a>
+<nav aria-label="Main" id="main-nav"><a id="browse" aria-current="true" href="../../#library"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m16 6 4 14" />
+  <path d="M12 6v14" />
+  <path d="M8 8v12" />
+  <path d="M4 4v16" />
+</svg>Cheat sheets</a><a id="saved" href="../../#bookmarks"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+</svg>Bookmarks<span id="count"></span></a><a  href="../../contribution/">Contribute</a><a id="about" href="../../about/">About</a><a class="reach" href="../../contact/">Contact</a></nav>
+<div class="head-tools"><a class="head-find" aria-label="Search cheat sheets" title="Search cheat sheets" href="../../#find-"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" />
+</svg></a>
+<a class="github" href="https://github.com/cheatnotes/cheatnotes.github.io" target="_blank" rel="noopener" aria-label="GitHub repository"><img src="../../assets/github.svg" width="19" height="19" alt=""><span>GitHub</span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg></a>
+<button class="menu-btn" aria-controls="main-nav" aria-expanded="false" aria-label="Open navigation"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <line x1="4" x2="20" y1="12" y2="12" />
+  <line x1="4" x2="20" y1="6" y2="6" />
+  <line x1="4" x2="20" y1="18" y2="18" />
+</svg></button></div>
+</div></header>
+<main id="reader" data-slug="large-language-models">
+<div id="progressline"></div>
+<div class="strip"><div class="crumbs"><a href="../../">Home</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><a href="../../#cat-4">Computer Science</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><strong>Large Language Models</strong></div>
+<div class="controls"><button id="sides" data-i="docsBtn">Docs</button><button id="tocToggle" data-i="onThisPage">On this page</button><button id="theme">Light</button><button class="settings" data-i="settings">Settings</button></div></div>
+<div class="columns3">
+<aside id="libraryside" aria-label="Cheat sheet navigation"><div class="libhead"><div class="tabbar"><button id="libtab" aria-pressed="true">Library · 182</button><button id="topictab" aria-pressed="false">Topics</button></div><label class="libsearch"><i class="glyph search-icon"></i><input type="search" id="filtertopic" autocomplete="off" aria-label="Search cheat sheets" placeholder="Search sheets…"></label></div><div id="directory"><details data-category="Programming"><summary>Programming<span>27</span></summary><a href="../assembly-language/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../c/"><img src="../../assets/c.svg" width="17" height="17" alt="">C</a><a href="../csharp/"><img src="../../assets/csharp.svg" width="17" height="17" alt="">C#</a><a href="../cpp/"><img src="../../assets/cplusplus.svg" width="17" height="17" alt="">C++</a><a href="../dart/"><img src="../../assets/dart.svg" width="17" height="17" alt="">Dart</a><a href="../erlang/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Erlang</a><a href="../fortran/"><img src="../../assets/icons/sigma.svg" width="17" height="17" alt="">Fortran</a><a href="../go/"><img src="../../assets/go.svg" width="17" height="17" alt="">Go</a><a href="../java/"><img src="../../assets/java.svg" width="17" height="17" alt="">Java</a><a href="../javascript/"><img src="../../assets/javascript.svg" width="17" height="17" alt="">JavaScript</a><a href="../json/"><img src="../../assets/icons/braces.svg" width="17" height="17" alt="">JSON</a><a href="../julia/"><img src="../../assets/icons/orbit.svg" width="17" height="17" alt="">Julia</a><a href="../kotlin/"><img src="../../assets/kotlin.svg" width="17" height="17" alt="">Kotlin</a><a href="../mastering-python/"><img src="../../assets/icons/book-marked.svg" width="17" height="17" alt="">Mastering Python</a><a href="../matlab/"><img src="../../assets/icons/chart-spline.svg" width="17" height="17" alt="">MATLAB</a><a href="../perl/"><img src="../../assets/perl.svg" width="17" height="17" alt="">Perl</a><a href="../php/"><img src="../../assets/php.svg" width="17" height="17" alt="">PHP</a><a href="../powershell-reference/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">PowerShell Essentials</a><a href="../python/"><img src="../../assets/python.svg" width="17" height="17" alt="">Python</a><a href="../r/"><img src="../../assets/icons/chart-scatter.svg" width="17" height="17" alt="">R</a><a href="../ruby/"><img src="../../assets/ruby.svg" width="17" height="17" alt="">Ruby</a><a href="../rust/"><img src="../../assets/rust.svg" width="17" height="17" alt="">Rust</a><a href="../secure-scripting/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">Secure Scripting</a><a href="../swift/"><img src="../../assets/swift.svg" width="17" height="17" alt="">Swift</a><a href="../typescript/"><img src="../../assets/typescript.svg" width="17" height="17" alt="">TypeScript</a><a href="../webassembly/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">WebAssembly</a><a href="../windows-batch/"><img src="../../assets/icons/file-code.svg" width="17" height="17" alt="">Windows Batch</a></details><details data-category="Databases"><summary>Databases<span>13</span></summary><a href="../database-controls/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Hardening</a><a href="../elasticsearch/"><img src="../../assets/elasticsearch.svg" width="17" height="17" alt="">Elasticsearch</a><a href="../mariadb/"><img src="../../assets/mariadb.svg" width="17" height="17" alt="">MariaDB</a><a href="../mongodb/"><img src="../../assets/mongodb.svg" width="17" height="17" alt="">MongoDB</a><a href="../mysql/"><img src="../../assets/mysql.svg" width="17" height="17" alt="">MySQL</a><a href="../nosql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">NoSQL</a><a href="../oracledb/"><img src="../../assets/oracle.svg" width="17" height="17" alt="">Oracle Database</a><a href="../postgresql/"><img src="../../assets/postgresql.svg" width="17" height="17" alt="">PostgreSQL</a><a href="../redis/"><img src="../../assets/redis.svg" width="17" height="17" alt="">Redis</a><a href="../query-design/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">Secure Query Design</a><a href="../sql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">SQL</a><a href="../mssql/"><img src="../../assets/microsoftsqlserver.svg" width="17" height="17" alt="">SQL Server</a><a href="../sqlite/"><img src="../../assets/sqlite.svg" width="17" height="17" alt="">SQLite</a></details><details data-category="Security"><summary>Security<span>25</span></summary><a href="../access-models/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Access Control Models</a><a href="../cryptography/"><img src="../../assets/icons/lock-keyhole.svg" width="17" height="17" alt="">Applied Cryptography</a><a href="../assessment-scope/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Assessment Scope</a><a href="../defensive-tools/"><img src="../../assets/icons/shield-plus.svg" width="17" height="17" alt="">Defensive Security Tools</a><a href="../dependency-audits/"><img src="../../assets/icons/package-check.svg" width="17" height="17" alt="">Dependency Audits</a><a href="../forensic-response/"><img src="../../assets/icons/fingerprint.svg" width="17" height="17" alt="">Forensic Response</a><a href="../framework-controls/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">Framework Security</a><a href="../hardware-controls/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Hardware Protection</a><a href="../js-sql-injection/"><img src="../../assets/icons/file-lock-2.svg" width="17" height="17" alt="">JavaScript SQL Safety</a><a href="../layer-2-security/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Layer 2 Security</a><a href="../layered-controls/"><img src="../../assets/icons/shield.svg" width="17" height="17" alt="">Layered Defenses</a><a href="../osint-ethics/"><img src="../../assets/icons/scale.svg" width="17" height="17" alt="">OSINT Ethics</a><a href="../owasp-checklist/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">OWASP Review Checklist</a><a href="../owasp-concepts/"><img src="../../assets/icons/book-open.svg" width="17" height="17" alt="">OWASP Risk Concepts</a><a href="../owasp-top-10/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">OWASP Top 10</a><a href="../privilege-review/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Privilege Review</a><a href="../responsible-reporting/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Responsible Disclosure</a><a href="../tool-governance/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Security Tool Controls</a><a href="../session-security/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Session Security</a><a href="../startup-audit/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">Startup Auditing</a><a href="../stored-sqli/"><img src="../../assets/icons/database-backup.svg" width="17" height="17" alt="">Stored SQL Injection Prevention</a><a href="../union-sql-injection-attack/"><img src="../../assets/icons/combine.svg" width="17" height="17" alt="">UNION SQL Injection Prevention</a><a href="../web-ctf/"><img src="../../assets/icons/flag.svg" width="17" height="17" alt="">Web CTF Defense</a><a href="../web-assessment/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Web Security Reviews</a><a href="../browser-security/"><img src="../../assets/icons/panels-top-left.svg" width="17" height="17" alt="">XSS Prevention</a></details><details data-category="Computer Science" open><summary>Computer Science<span>11</span></summary><a href="../algorithms/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Algorithms &amp; Data Structures</a><a href="../assembly/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../binary-foundations/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Binary Foundations</a><a href="../computer-circuits/"><img src="../../assets/icons/circuit-board.svg" width="17" height="17" alt="">Computer Circuits</a><a href="../hardware/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Hardware</a><a href="../computer-organization/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Organization</a><a href="../computer-vision/"><img src="../../assets/icons/scan-eye.svg" width="17" height="17" alt="">Computer Vision</a><a href="../deep-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Deep Learning</a><a href="../large-language-models/" aria-current="page" class="current"><img src="../../assets/icons/messages-square.svg" width="17" height="17" alt="">Large Language Models</a><a href="../local-mac/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Local MAC Addresses</a><a href="../machine-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Machine Learning</a></details><details data-category="Infrastructure"><summary>Infrastructure<span>13</span></summary><a href="../cisco-ios/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">Cisco IOS</a><a href="../cloud-systems/"><img src="../../assets/icons/cloud.svg" width="17" height="17" alt="">Cloud Systems</a><a href="../networking/"><img src="../../assets/icons/globe.svg" width="17" height="17" alt="">Computer Networking</a><a href="../container-controls/"><img src="../../assets/icons/container.svg" width="17" height="17" alt="">Container Security</a><a href="../devops/"><img src="../../assets/icons/infinity.svg" width="17" height="17" alt="">DevOps Engineering</a><a href="../industrial-security/"><img src="../../assets/icons/factory.svg" width="17" height="17" alt="">Industrial Security</a><a href="../ip-headers/"><img src="../../assets/icons/layers.svg" width="17" height="17" alt="">IP Packet Headers</a><a href="../network-boundaries/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Network Boundaries</a><a href="../service-ports/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Network Service Ports</a><a href="../tcp-ip/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">TCP/IP</a><a href="../tcpdump/"><img src="../../assets/icons/cable.svg" width="17" height="17" alt="">tcpdump</a><a href="../windows-cmd/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Windows CMD</a><a href="../wireshark/"><img src="../../assets/icons/activity.svg" width="17" height="17" alt="">Wireshark Filters</a></details><details data-category="Further Reading"><summary>Further Reading<span>8</span></summary><a href="../arp-defense/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">ARP Defense</a><a href="../database-systems/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Systems</a><a href="../kali-administration/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Kali Linux Administration</a><a href="../quantum-foundations/"><img src="../../assets/icons/atom.svg" width="17" height="17" alt="">Quantum Mechanics</a><a href="../search-operators/"><img src="../../assets/icons/search.svg" width="17" height="17" alt="">Search Operators</a><a href="../security-reporting/"><img src="../../assets/icons/file-check-2.svg" width="17" height="17" alt="">Security Assessment Reporting</a><a href="../social-engineering-defense/"><img src="../../assets/icons/users-round.svg" width="17" height="17" alt="">Social Engineering Defense</a><a href="../human-brain/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">The Human Brain</a></details><details data-category="Frameworks"><summary>Frameworks<span>20</span></summary><a href="../angular/"><img src="../../assets/icons/fw-angular.svg" width="17" height="17" alt="">Angular</a><a href="../aspnet-core/"><img src="../../assets/icons/fw-aspnet-core.svg" width="17" height="17" alt="">ASP.NET Core</a><a href="../astro/"><img src="../../assets/icons/fw-astro.svg" width="17" height="17" alt="">Astro</a><a href="../django/"><img src="../../assets/icons/fw-django.svg" width="17" height="17" alt="">Django</a><a href="../express/"><img src="../../assets/icons/fw-express.svg" width="17" height="17" alt="">Express.js</a><a href="../fastapi/"><img src="../../assets/icons/fw-fastapi.svg" width="17" height="17" alt="">FastAPI</a><a href="../fastify/"><img src="../../assets/icons/fw-fastify.svg" width="17" height="17" alt="">Fastify</a><a href="../flask/"><img src="../../assets/icons/fw-flask.svg" width="17" height="17" alt="">Flask</a><a href="../flutter/"><img src="../../assets/icons/fw-flutter.svg" width="17" height="17" alt="">Flutter</a><a href="../laravel/"><img src="../../assets/icons/fw-laravel.svg" width="17" height="17" alt="">Laravel</a><a href="../nestjs/"><img src="../../assets/icons/fw-nestjs.svg" width="17" height="17" alt="">NestJS</a><a href="../nextjs/"><img src="../../assets/icons/fw-nextjs.svg" width="17" height="17" alt="">Next.js</a><a href="../nuxt/"><img src="../../assets/icons/fw-nuxt.svg" width="17" height="17" alt="">Nuxt</a><a href="../react/"><img src="../../assets/icons/fw-react.svg" width="17" height="17" alt="">React</a><a href="../rails/"><img src="../../assets/icons/fw-rails.svg" width="17" height="17" alt="">Ruby on Rails</a><a href="../solidjs/"><img src="../../assets/icons/fw-solidjs.svg" width="17" height="17" alt="">SolidJS</a><a href="../spring-boot/"><img src="../../assets/icons/fw-spring-boot.svg" width="17" height="17" alt="">Spring Boot</a><a href="../svelte/"><img src="../../assets/icons/fw-svelte.svg" width="17" height="17" alt="">Svelte</a><a href="../sveltekit/"><img src="../../assets/icons/fw-sveltekit.svg" width="17" height="17" alt="">SvelteKit</a><a href="../vue/"><img src="../../assets/icons/fw-vue.svg" width="17" height="17" alt="">Vue.js</a></details><details data-category="DevOps Tools"><summary>DevOps Tools<span>20</span></summary><a href="../ansible/"><img src="../../assets/icons/ops-ansible.svg" width="17" height="17" alt="">Ansible</a><a href="../argo-cd/"><img src="../../assets/icons/ops-argo-cd.svg" width="17" height="17" alt="">Argo CD</a><a href="../caddy/"><img src="../../assets/icons/ops-caddy.svg" width="17" height="17" alt="">Caddy</a><a href="../circleci/"><img src="../../assets/icons/ops-circleci.svg" width="17" height="17" alt="">CircleCI</a><a href="../docker/"><img src="../../assets/icons/ops-docker.svg" width="17" height="17" alt="">Docker</a><a href="../git/"><img src="../../assets/icons/ops-git.svg" width="17" height="17" alt="">Git</a><a href="../github-actions/"><img src="../../assets/icons/ops-github-actions.svg" width="17" height="17" alt="">GitHub Actions</a><a href="../gitlab-ci/"><img src="../../assets/icons/ops-gitlab-ci.svg" width="17" height="17" alt="">GitLab CI/CD</a><a href="../grafana/"><img src="../../assets/icons/ops-grafana.svg" width="17" height="17" alt="">Grafana</a><a href="../helm/"><img src="../../assets/icons/ops-helm.svg" width="17" height="17" alt="">Helm</a><a href="../jenkins/"><img src="../../assets/icons/ops-jenkins.svg" width="17" height="17" alt="">Jenkins</a><a href="../kubernetes/"><img src="../../assets/icons/ops-kubernetes.svg" width="17" height="17" alt="">Kubernetes</a><a href="../nginx/"><img src="../../assets/icons/ops-nginx.svg" width="17" height="17" alt="">NGINX</a><a href="../opentelemetry/"><img src="../../assets/icons/ops-opentelemetry.svg" width="17" height="17" alt="">OpenTelemetry</a><a href="../opentofu/"><img src="../../assets/icons/ops-opentofu.svg" width="17" height="17" alt="">OpenTofu</a><a href="../podman/"><img src="../../assets/icons/ops-podman.svg" width="17" height="17" alt="">Podman</a><a href="../prometheus/"><img src="../../assets/icons/ops-prometheus.svg" width="17" height="17" alt="">Prometheus</a><a href="../pulumi/"><img src="../../assets/icons/ops-pulumi.svg" width="17" height="17" alt="">Pulumi</a><a href="../terraform/"><img src="../../assets/icons/ops-terraform.svg" width="17" height="17" alt="">Terraform</a><a href="../traefik/"><img src="../../assets/icons/ops-traefik.svg" width="17" height="17" alt="">Traefik</a></details><details data-category="Cloud"><summary>Cloud<span>20</span></summary><a href="../linode/"><img src="../../assets/icons/cl-linode.svg" width="17" height="17" alt="">Akamai Linode</a><a href="../alibaba-cloud/"><img src="../../assets/icons/cl-alibaba-cloud.svg" width="17" height="17" alt="">Alibaba Cloud</a><a href="../aws/"><img src="../../assets/icons/cl-aws.svg" width="17" height="17" alt="">AWS</a><a href="../backblaze/"><img src="../../assets/icons/cl-backblaze.svg" width="17" height="17" alt="">Backblaze B2</a><a href="../cloudflare/"><img src="../../assets/icons/cl-cloudflare.svg" width="17" height="17" alt="">Cloudflare Workers</a><a href="../digitalocean/"><img src="../../assets/icons/cl-digitalocean.svg" width="17" height="17" alt="">DigitalOcean</a><a href="../firebase/"><img src="../../assets/icons/cl-firebase.svg" width="17" height="17" alt="">Firebase Hosting</a><a href="../google-cloud/"><img src="../../assets/icons/cl-google-cloud.svg" width="17" height="17" alt="">Google Cloud</a><a href="../hetzner/"><img src="../../assets/icons/cl-hetzner.svg" width="17" height="17" alt="">Hetzner Cloud</a><a href="../ibm-cloud/"><img src="../../assets/icons/cl-ibm-cloud.svg" width="17" height="17" alt="">IBM Cloud</a><a href="../azure/"><img src="../../assets/icons/cl-azure.svg" width="17" height="17" alt="">Microsoft Azure</a><a href="../netlify/"><img src="../../assets/icons/cl-netlify.svg" width="17" height="17" alt="">Netlify</a><a href="../openstack/"><img src="../../assets/icons/cl-openstack.svg" width="17" height="17" alt="">OpenStack</a><a href="../oracle-cloud/"><img src="../../assets/icons/cl-oracle-cloud.svg" width="17" height="17" alt="">Oracle Cloud Infrastructure</a><a href="../railway/"><img src="../../assets/icons/cl-railway.svg" width="17" height="17" alt="">Railway</a><a href="../render/"><img src="../../assets/icons/cl-render.svg" width="17" height="17" alt="">Render</a><a href="../snowflake/"><img src="../../assets/icons/cl-snowflake.svg" width="17" height="17" alt="">Snowflake</a><a href="../supabase/"><img src="../../assets/icons/cl-supabase.svg" width="17" height="17" alt="">Supabase</a><a href="../vercel/"><img src="../../assets/icons/cl-vercel.svg" width="17" height="17" alt="">Vercel</a><a href="../vultr/"><img src="../../assets/icons/cl-vultr.svg" width="17" height="17" alt="">Vultr</a></details><details data-category="AI Development"><summary>AI Development<span>25</span></summary><a href="../ai-agents/"><img src="../../assets/icons/cl-ai-agents.svg" width="17" height="17" alt="">AI Agents</a><a href="../ai-coding/"><img src="../../assets/icons/cl-ai-coding.svg" width="17" height="17" alt="">AI-Assisted Coding</a><a href="../claude/"><img src="../../assets/icons/ai-claude.svg" width="17" height="17" alt="">Claude API</a><a href="../claude-code/"><img src="../../assets/icons/ai-claude-code.svg" width="17" height="17" alt="">Claude Code</a><a href="../cursor/"><img src="../../assets/icons/ai-cursor.svg" width="17" height="17" alt="">Cursor</a><a href="../gemini/"><img src="../../assets/icons/ai-gemini.svg" width="17" height="17" alt="">Google Gemini API</a><a href="../gradio/"><img src="../../assets/icons/ai-gradio.svg" width="17" height="17" alt="">Gradio</a><a href="../hugging-face/"><img src="../../assets/icons/ai-hugging-face.svg" width="17" height="17" alt="">Hugging Face Transformers</a><a href="../keras/"><img src="../../assets/icons/ai-keras.svg" width="17" height="17" alt="">Keras</a><a href="../langchain/"><img src="../../assets/icons/ai-langchain.svg" width="17" height="17" alt="">LangChain</a><a href="../langgraph/"><img src="../../assets/icons/ai-langgraph.svg" width="17" height="17" alt="">LangGraph</a><a href="../mlflow/"><img src="../../assets/icons/ai-mlflow.svg" width="17" height="17" alt="">MLflow</a><a href="../mcp/"><img src="../../assets/icons/cl-mcp.svg" width="17" height="17" alt="">Model Context Protocol</a><a href="../n8n/"><img src="../../assets/icons/ai-n8n.svg" width="17" height="17" alt="">n8n</a><a href="../ollama/"><img src="../../assets/icons/ai-ollama.svg" width="17" height="17" alt="">Ollama</a><a href="../onnx/"><img src="../../assets/icons/ai-onnx.svg" width="17" height="17" alt="">ONNX Runtime</a><a href="../openai/"><img src="../../assets/icons/ai-openai.svg" width="17" height="17" alt="">OpenAI Responses API</a><a href="../opencv/"><img src="../../assets/icons/ai-opencv.svg" width="17" height="17" alt="">OpenCV</a><a href="../pytorch/"><img src="../../assets/icons/ai-pytorch.svg" width="17" height="17" alt="">PyTorch</a><a href="../qdrant/"><img src="../../assets/icons/ai-qdrant.svg" width="17" height="17" alt="">Qdrant</a><a href="../rag/"><img src="../../assets/icons/cl-rag.svg" width="17" height="17" alt="">Retrieval-Augmented Generation</a><a href="../scikit-learn/"><img src="../../assets/icons/ai-scikit-learn.svg" width="17" height="17" alt="">scikit-learn</a><a href="../streamlit/"><img src="../../assets/icons/ai-streamlit.svg" width="17" height="17" alt="">Streamlit</a><a href="../tensorflow/"><img src="../../assets/icons/ai-tensorflow.svg" width="17" height="17" alt="">TensorFlow</a><a href="../token-efficiency/"><img src="../../assets/icons/cl-token-efficiency.svg" width="17" height="17" alt="">Token Efficiency</a></details></div><div id="topiclinks" hidden><a href="#table-of-contents">Table of contents</a><a href="#11--the-prediction-loop">1.1 🟢 The prediction loop</a><a href="#12--where-llms-sit">1.2 🟢 Where LLMs sit</a><a href="#13--short-history">1.3 🟢 Short history</a><a href="#21--tokenization">2.1 🟢 Tokenization</a><a href="#22--byte-pair-encoding-bpe">2.2 🔵 Byte Pair Encoding (BPE)</a><a href="#23--embeddings">2.3 🔴 Embeddings</a><a href="#24--positional-information">2.4 🔵 Positional information</a><a href="#31--query-key-value">3.1 🔵 Query, Key, Value</a><a href="#32--scaled-dot-product-attention">3.2 🔴 Scaled dot-product attention</a><a href="#33--causal-mask">3.3 🔴 Causal mask</a><a href="#34--multi-head-attention">3.4 🔴 Multi-head attention</a><a href="#35--attention-variants">3.5 💡 Attention variants</a><a href="#41--one-block">4.1 🔴 One block</a><a href="#42--feed-forward-network">4.2 🔵 Feed-forward network</a><a href="#43--mixture-of-experts-moe">4.3 🟢 Mixture of Experts (MoE)</a><a href="#44--three-families">4.4 🟢 Three families</a><a href="#45--counting-parameters-gpt-2-small">4.5 🧮 Counting parameters: GPT-2 small</a><a href="#51--the-loss">5.1 🔵 The loss</a><a href="#52--the-data-pipeline">5.2 🟢 The data pipeline</a><a href="#53--scaling-laws">5.3 🔵 Scaling laws</a><a href="#54--training-recipe">5.4 🔵 Training recipe</a><a href="#61--supervised-fine-tuning-sft">6.1 🟢 Supervised fine-tuning (SFT)</a><a href="#62--rlhf">6.2 🔴 RLHF</a><a href="#63--lora-cheap-fine-tuning">6.3 🔵 LoRA: cheap fine-tuning</a><a href="#64--prompt-rag-or-fine-tune">6.4 💡 Prompt, RAG or fine-tune?</a><a href="#71--temperature">7.1 🔴 Temperature</a><a href="#72--decoding-methods">7.2 🔵 Decoding methods</a><a href="#81--two-phases">8.1 🟢 Two phases</a><a href="#82--kv-cache">8.2 🔴 KV cache</a><a href="#83--quantization">8.3 🔵 Quantization</a><a href="#84--more-speed-ups">8.4 🟢 More speed-ups</a><a href="#91--prompting">9.1 🟢 Prompting</a><a href="#92--retrieval-augmented-generation-rag">9.2 🔴 Retrieval-Augmented Generation (RAG)</a><a href="#93--agents-and-tool-use">9.3 🔴 Agents and tool use</a><a href="#101--how-to-measure">10.1 🔵 How to measure</a><a href="#102--limitations">10.2 🔴 Limitations</a><a href="#103--safety-and-security">10.3 🔴 Safety and security</a><a href="#all-the-formulas-at-a-glance">All the formulas at a glance</a><a href="#glossary">Glossary</a><a href="#self-test">Self-test</a></div><small role="status" id="none" hidden data-i="noMatches">No matches.</small></aside>
+<div id="paper"><div class="banner">
+<a class="eyebrow" href="../../#cat-4"><img src="../../assets/icons/messages-square.svg" alt="">Computer Science</a><h1>Large Language Models Cheat Sheet<span>.</span></h1>
+<p>Follow tokens through attention and transformer layers, then explore generation, RAG and LLM evaluation.</p>
+<div class="controls"><span class="filetag">HTML</span><a href="README.md"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M10 12.5 8 15l2 2.5" />
+  <path d="m14 12.5 2 2.5-2 2.5" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z" />
+</svg><span data-i="viewSource">View source</span></a><a href="large-language-models-cheat-sheet.pdf" download><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <polyline points="7 10 12 15 17 10" />
+  <line x1="12" x2="12" y1="15" y2="3" />
+</svg>PDF</a><button id="share" data-i="copyLink">Copy link</button><button id="mark">Bookmark</button></div></div>
+
+<div id="docbody" class="markdown-body">
+<!-- POST BODY START -->
+<blockquote>
+<p><strong>How to read this file.</strong> Every figure is a <code>```d3</code> block that draws into <code>container</code> (no imports, no external files). They render in viewers that support this convention; github.com shows them as plain code. Math uses <code>$...$</code> / <code>$$...$$</code> LaTeX.</p>
+<p>Legend used in headings: 🟢 concept · 🔵 formula/tool · 🔴 key mechanism · 💡 intuition / tip · 🧮 worked example</p>
+</blockquote>
+<hr>
+<h3 id="table-of-contents">Table of contents</h3>
+<ol>
+<li><a href="#1-what-is-an-llm">What is an LLM?</a></li>
+<li><a href="#2-tokens-and-embeddings">Tokens and embeddings</a></li>
+<li><a href="#3-attention">Attention</a></li>
+<li><a href="#4-the-transformer">The Transformer</a></li>
+<li><a href="#5-pretraining">Pretraining</a></li>
+<li><a href="#6-fine-tuning-and-alignment">Fine-tuning and alignment</a></li>
+<li><a href="#7-generating-text">Generating text</a></li>
+<li><a href="#8-making-inference-efficient">Making inference efficient</a></li>
+<li><a href="#9-using-llms-prompting-rag-agents">Using LLMs: prompting, RAG, agents</a></li>
+<li><a href="#10-evaluation-limits-and-safety">Evaluation, limits and safety</a></li>
+<li><a href="#11-quick-reference">Quick reference</a></li>
+</ol>
+<hr>
+<h2 id="1-what-is-an-llm">1. What is an LLM?</h2>
+<p>A <strong>large language model</strong> is a neural network trained to predict the next <strong>token</strong> (a word or piece of a word) given all the tokens before it. That single objective, applied to trillions of tokens, forces the network to pick up grammar, facts, styles of reasoning and code.</p>
+<p><span class="math" data-tex="$$
+\boxed{P(x_1, x_2, \dots, x_T) = \prod_{t=1}^{T} P(x_t \mid x_1, \dots, x_{t-1})}
+$$"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><menclose notation="box"><mrow data-mjx-texclass="ORD"><mstyle displaystyle="true" scriptlevel="0"><mrow data-mjx-texclass="ORD"><mi>P</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><msub><mi>x</mi><mn>2</mn></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mi>x</mi><mi>T</mi></msub><mo stretchy="false">)</mo><mo>=</mo><munderover><mo data-mjx-texclass="OP">∏</mo><mrow data-mjx-texclass="ORD"><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mrow data-mjx-texclass="ORD"><mi>T</mi></mrow></munderover><mi>P</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mi>t</mi></msub><mo>∣</mo><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mi>x</mi><mrow data-mjx-texclass="ORD"><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false">)</mo></mrow></mstyle></mrow></menclose></math></span></p>
+<p>In words: the probability of a whole text is the product of the probabilities of each token given what came before it.</p>
+<h3 id="11--the-prediction-loop">1.1 🟢 The prediction loop</h3>
+<p>The model produces <strong>one token at a time</strong>. The chosen token is appended to the input and the model runs again. This is called <strong>autoregressive</strong> generation.</p>
+<div class="code-block"><div class="plot"><img src="figure-01.svg" alt="Large Language Models diagram 1"></div><pre><code class="language-d3">var W = 760, H = 250;
+var svg = d3.select(container).append("svg").attr("viewBox", "0 0 " + W + " " + H).attr("width", "100%").style("max-width", W + "px").style("background", "#fff").attr("font-family", "sans-serif");
+svg.append("defs").append("marker").attr("id", "l1").attr("viewBox", "0 0 10 10").attr("refX", 9).attr("refY", 5).attr("markerWidth", 7).attr("markerHeight", 7).attr("orient", "auto").append("path").attr("d", "M0,0 L10,5 L0,10 z").attr("fill", "#444");
+function box(x, y, w, h, c, t, s) {
+  svg.append("rect").attr("x", x).attr("y", y).attr("width", w).attr("height", h).attr("rx", 9).attr("fill", c).attr("stroke", "#333");
+  svg.append("text").attr("x", x + w / 2).attr("y", y + h / 2 + (s ? -3 : 5)).attr("text-anchor", "middle").attr("font-size", 14).text(t);
+  if (s) svg.append("text").attr("x", x + w / 2).attr("y", y + h / 2 + 17).attr("text-anchor", "middle").attr("font-size", 11).attr("fill", "#555").text(s);
+}
+function arrow(x1, x2) { svg.append("line").attr("x1", x1).attr("x2", x2).attr("y1", 90).attr("y2", 90).attr("stroke", "#444").attr("marker-end", "url(#l1)"); }
+box(20, 60, 160, 60, "#e8f3e6", "\"The sky is\"", "input tokens");
+box(230, 60, 130, 60, "#e3eefa", "LLM", "billions of weights");
+box(410, 60, 160, 60, "#fff4d9", "blue 0.71", "clear 0.14 · falling 0.02");
+box(620, 60, 120, 60, "#fdeaea", "\"blue\"", "picked token");
+arrow(182, 228); arrow(362, 408); arrow(572, 618);
+svg.append("path").attr("d", "M680,122 V190 H100 V124").attr("fill", "none").attr("stroke", "#444").attr("stroke-dasharray", "6 4").attr("marker-end", "url(#l1)");
+svg.append("text").attr("x", 390).attr("y", 214).attr("text-anchor", "middle").attr("font-size", 13).attr("fill", "#555").text("append the token to the input and repeat until a stop token");
+svg.append("text").attr("x", 380).attr("y", 28).attr("text-anchor", "middle").attr("font-weight", "bold").attr("font-size", 15).text("Next-token prediction (illustrative probabilities)");
+</code></pre></div>
+<h3 id="12--where-llms-sit">1.2 🟢 Where LLMs sit</h3>
+<div class="code-block"><div class="plot"><img src="figure-02.svg" alt="Large Language Models diagram 2"></div><pre><code class="language-d3">var W = 520, H = 340;
+var svg = d3.select(container).append("svg").attr("viewBox", "0 0 " + W + " " + H).attr("width", "100%").style("max-width", W + "px").style("background", "#fff").attr("font-family", "sans-serif");
+[[160, "#e8f3e6", "Artificial Intelligence"], [125, "#e3eefa", "Machine Learning"], [90, "#fff4d9", "Deep Learning"], [52, "#fdeaea", "LLMs"]].forEach(function (d, i) {
+  var cy = 330 - d[0];
+  svg.append("circle").attr("cx", 260).attr("cy", cy).attr("r", d[0]).attr("fill", d[1]).attr("stroke", "#444");
+  svg.append("text").attr("x", 260).attr("y", i === 3 ? cy + 5 : cy - d[0] + 23).attr("text-anchor", "middle").attr("font-size", 14).attr("font-weight", "bold").text(d[2]);
+});
+</code></pre></div>
+<h3 id="13--short-history">1.3 🟢 Short history</h3>
+<div class="code-block"><div class="plot"><img src="figure-03.svg" alt="Large Language Models diagram 3"></div><pre><code class="language-d3">var W = 820, H = 230;
+var svg = d3.select(container).append("svg").attr("viewBox", "0 0 " + W + " " + H).attr("width", "100%").style("background", "#fff").attr("font-family", "sans-serif");
+svg.append("line").attr("x1", 30).attr("x2", 790).attr("y1", 115).attr("y2", 115).attr("stroke", "#444").attr("stroke-width", 2);
+var ev = [["2013", "word2vec", "word vectors"], ["2017", "Transformer", "attention only"], ["2018", "BERT, GPT-1", "pretraining"], ["2020", "GPT-3", "few-shot"], ["2022", "ChatGPT", "chat + RLHF"], ["2023", "Llama, GPT-4", "open weights"], ["2024", "o1", "reasoning"], ["2025", "DeepSeek-R1", "open reasoning"]];
+ev.forEach(function (e, i) {
+  var x = 55 + i * 101, up = i % 2 === 0;
+  svg.append("line").attr("x1", x).attr("x2", x).attr("y1", 115).attr("y2", up ? 75 : 155).attr("stroke", "#999");
+  svg.append("circle").attr("cx", x).attr("cy", 115).attr("r", 7).attr("fill", "#4e93cf");
+  var y = up ? 30 : 172;
+  [[e[0], 13, "bold", "#222"], [e[1], 12, "normal", "#222"], [e[2], 11, "normal", "#666"]].forEach(function (l, k) {
+    svg.append("text").attr("x", x).attr("y", y + k * 16).attr("text-anchor", "middle").attr("font-size", l[1]).attr("font-weight", l[2]).attr("fill", l[3]).text(l[0]);
+  });
+});
+</code></pre></div>
+<hr>
+<h2 id="2-tokens-and-embeddings">2. Tokens and embeddings</h2>
+<h3 id="21--tokenization">2.1 🟢 Tokenization</h3>
+<p>Networks work with numbers, so text is first cut into <strong>tokens</strong> and each token is mapped to an integer ID. Common words are usually one token; rare words split into several.</p>
+<p>💡 For English, <strong>1 token ≈ 4 characters ≈ ¾ of a word</strong>. Other languages and code can differ a lot.</p>
+<div class="code-block"><div class="plot"><img src="figure-04.svg" alt="Large Language Models diagram 4"></div><pre><code class="language-d3">var W = 700, H = 190;
+var svg = d3.select(container).append("svg").attr("viewBox", "0 0 " + W + " " + H).attr("width", "100%").style("max-width", W + "px").style("background", "#fff").attr("font-family", "sans-serif");
+var toks = [["Token", 3771], ["ization", 2065], ["·is", 318], ["·surprisingly", 9204], ["·use", 779], ["ful", 913], [".", 13]];
+var cols = ["#cfe3f7", "#d7efd0", "#fde0c8", "#f3d0e4"], x = 20;
+svg.append("text").attr("x", 20).attr("y", 30).attr("font-size", 15).attr("font-weight", "bold").text("\"Tokenization is surprisingly useful.\"");
+toks.forEach(function (t, i) {
+  var w = Math.max(50, t[0].length * 9 + 18);
+  svg.append("rect").attr("x", x).attr("y", 55).attr("width", w).attr("height", 40).attr("rx", 6).attr("fill", cols[i % 4]).attr("stroke", "#444");
+  svg.append("text").attr("x", x + w / 2).attr("y", 80).attr("text-anchor", "middle").attr("font-size", 14).text(t[0]);
+  svg.append("text").attr("x", x + w / 2).attr("y", 122).attr("text-anchor", "middle").attr("font-size", 13).attr("fill", "#b03030").text(t[1]);
+  x += w + 6;
+});
+svg.append("text").attr("x", 20).attr("y", 165).attr("font-size", 12).attr("fill", "#555").text("· marks a leading space. Splits and IDs are illustrative; each tokenizer has its own.");
+</code></pre></div>
+<h3 id="22--byte-pair-encoding-bpe">2.2 🔵 Byte Pair Encoding (BPE)</h3>
+<p>BPE builds the vocabulary by repeating one step: <strong>find the most frequent adjacent pair and merge it into a new symbol</strong>.</p>
+<p>🧮 <strong>Example.</strong> Corpus: <code>low</code> ×5, <code>lower</code> ×2, <code>newest</code> ×6, <code>widest</code> ×3. Start from single characters.</p>
+<table>
+<thead>
+<tr>
+<th align="center">Merge</th>
+<th align="center">Pair</th>
+<th align="center">Count</th>
+<th align="center">New symbol</th>
+<th align="left"><code>newest</code> now looks like</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="center">1</td>
+<td align="center">e + s</td>
+<td align="center">6 + 3 = 9</td>
+<td align="center"><code>es</code></td>
+<td align="left">n e w es t</td>
+</tr>
+<tr>
+<td align="center">2</td>
+<td align="center">es + t</td>
+<td align="center">9</td>
+<td align="center"><code>est</code></td>
+<td align="left">n e w est</td>
+</tr>
+<tr>
+<td align="center">3</td>
+<td align="center">l + o</td>
+<td align="center">5 + 2 = 7</td>
+<td align="center"><code>lo</code></td>
+<td align="left">n e w est</td>
+</tr>
+<tr>
+<td align="center">4</td>
+<td align="center">lo + w</td>
+<td align="center">7</td>
+<td align="center"><code>low</code></td>
+<td align="left">n e w est</td>
+</tr>
+</tbody></table>
+<h3 id="23--embeddings">2.3 🔴 Embeddings</h3>
+<p>Each token ID selects one row of the <strong>embedding matrix</strong> <span class="math" data-tex="$E \in \mathbb{R}^{V \times d}$"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>E</mi><mo>∈</mo><msup><mrow data-mjx-texclass="ORD"><mi mathvariant="double-struck">R</mi></mrow><mrow data-mjx-texclass="ORD"><mi>V</mi><mo>×</mo><mi>d</mi></mrow></msup></math></span>, where <span class="math" data-tex="$V$"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>V</mi></math></span> is the vocabulary size and <span class="math" data-tex="$d$"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>d</mi></math></span> the model width. The row is a vector that is <strong>learned</strong> during training. Tokens used in similar ways end up with similar vectors.</p>
+<div class="code-block"><div class="plot"><img src="figure-05.svg" alt="Large Language Models diagram 5"></div><pre><code class="language-d3">var W = 520, H = 340;
+var svg = d3.select(container).append("svg").attr("viewBox", "0 0 " + W + " " + H).attr("width", "100%").style("max-width", W + "px").style("background", "#fff").attr("font-family", "sans-serif");
+svg.append("rect").attr("x", 30).attr("y", 40).attr("width", 460).attr("height", 270).attr("fill", "#fafafa").attr("stroke", "#999");
+svg.append("text").attr("x", 260).attr("y", 24).attr("text-anchor", "middle").attr("font-weight", "bold").attr("font-size", 15).text("Embedding space, projected to 2-D (illustrative)");
+[["#4e93cf", [["cat", 100, 100], ["dog", 140, 80], ["horse", 125, 135]]], ["#2e9e5b", [["Paris", 350, 90], ["Tokyo", 400, 115], ["Lahore", 360, 140]]], ["#d9558e", [["run", 130, 250], ["walk", 175, 270], ["jump", 100, 280]]], ["#f2a20c", [["king", 330, 230], ["queen", 420, 230], ["man", 320, 285], ["woman", 410, 285]]]].forEach(function (g) {
+  g[1].forEach(function (p) {
+    svg.append("circle").attr("cx", p[1]).attr("cy", p[2]).attr("r", 6).attr("fill", g[0]);
+    svg.append("text").attr("x", p[1] + 9).attr("y", p[2] + 4).attr("font-size", 13).text(p[0]);
+  });
+});
+</code></pre></div>
+<p><strong>Cosine similarity</strong> measures how close two vectors point:</p>
+<p><span class="math" data-tex="$$
+\cos(u, v) = \frac{u \cdot v}{\lVert u \rVert \, \lVert v \rVert} \in [-1, 1]
+$$"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mi>cos</mi><mo data-mjx-texclass="NONE">⁡</mo><mo stretchy="false">(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>u</mi><mo>⋅</mo><mi>v</mi></mrow><mrow><mo data-mjx-texclass="OPEN" fence="false" stretchy="false">‖</mo><mi>u</mi><mo data-mjx-texclass="CLOSE" fence="false" stretchy="false">‖</mo><mstyle scriptlevel="0"><mspace width="0.167em"></mspace></mstyle><mo data-mjx-texclass="OPEN" fence="false" stretchy="false">‖</mo><mi>v</mi><mo data-mjx-texclass="CLOSE" fence="false" stretchy="false">‖</mo></mrow></mfrac><mo>∈</mo><mo stretchy="false">[</mo><mo>−</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false">]</mo></math></span></p>
+<h3 id="24--positional-information">2.4 🔵 Positional information</h3>
+<p>Attention by itself does not know word order, so position must be added. "Dog bites man" and "man bites dog" contain the same tokens.</p>
+<table>
+<thead>
+<tr>
+<th align="left">Method</th>
+<th align="left">Idea</th>
+<th align="left">Used in</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">Sinusoidal</td>
+<td align="left">Add fixed sine/cosine waves to embeddings</td>
+<td align="left">Original Transformer</td>
+</tr>
+<tr>
+<td align="left">Learned</td>
+<td align="left">Learn one vector per position</td>
+<td align="left">GPT-2, BERT</td>
+</tr>
+<tr>
+<td align="left"><strong>RoPE</strong></td>
+<td align="left">Rotate query and key vectors by an angle that grows with position</td>
+<td align="left">Llama and many modern models</td>
+</tr>
+<tr>
+<td align="left">ALiBi</td>
+<td align="left">Subtract a distance penalty from attention scores</td>
+<td align="left">BLOOM, MPT</td>
+</tr>
+</tbody></table>
+<p><span class="math" data-tex="$$
+PE_{(pos, 2i)} = \sin\!\left(\frac{pos}{10000^{2i/d}}\right), \qquad PE_{(pos, 2i+1)} = \cos\!\left(\frac{pos}{10000^{2i/d}}\right)
+$$"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mi>P</mi><msub><mi>E</mi><mrow data-mjx-texclass="ORD"><mo stretchy="false">(</mo><mi>p</mi><mi>o</mi><mi>s</mi><mo>,</mo><mn>2</mn><mi>i</mi><mo stretchy="false">)</mo></mrow></msub><mo>=</mo><mi>sin</mi><mstyle scriptlevel="0"><mspace width="-0.167em"></mspace></mstyle><mrow data-mjx-texclass="INNER"><mo data-mjx-texclass="OPEN">(</mo><mfrac><mrow><mi>p</mi><mi>o</mi><mi>s</mi></mrow><msup><mn>10000</mn><mrow data-mjx-texclass="ORD"><mn>2</mn><mi>i</mi><mrow data-mjx-texclass="ORD"><mo>/</mo></mrow><mi>d</mi></mrow></msup></mfrac><mo data-mjx-texclass="CLOSE">)</mo></mrow><mo>,</mo><mstyle scriptlevel="0"><mspace width="2em"></mspace></mstyle><mi>P</mi><msub><mi>E</mi><mrow data-mjx-texclass="ORD"><mo stretchy="false">(</mo><mi>p</mi><mi>o</mi><mi>s</mi><mo>,</mo><mn>2</mn><mi>i</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></msub><mo>=</mo><mi>cos</mi><mstyle scriptlevel="0"><mspace width="-0.167em"></mspace></mstyle><mrow data-mjx-texclass="INNER"><mo data-mjx-texclass="OPEN">(</mo><mfrac><mrow><mi>p</mi><mi>o</mi><mi>s</mi></mrow><msup><mn>10000</mn><mrow data-mjx-texclass="ORD"><mn>2</mn><mi>i</mi><mrow data-mjx-texclass="ORD"><mo>/</mo></mrow><mi>d</mi></mrow></msup></mfrac><mo data-mjx-texclass="CLOSE">)</mo></mrow></math></span></p>
+<div class="code-block"><div class="plot"><img src="figure-06.svg" alt="Large Language Models diagram 6"></div><pre><code class="language-d3">var W = 660, H = 300, d = 32, N = 50;
+var svg = d3.select(container).append("svg").attr("viewBox", "0 0 " + W + " " + H).attr("width", "100%").style("max-width", W + "px").style("background", "#fff").attr("font-family", "sans-serif");
+svg.append("text").attr("x", W / 2).attr("y", 22).attr("text-anchor", "middle").attr("font-weight", "bold").attr("font-size", 15).text("Sinusoidal positional encoding (blue = −1, red = +1)");
+var col = d3.scaleLinear().domain([-1, 0, 1]).range(["#2b6cb0", "#ffffff", "#c0392b"]);
+for (var p = 0; p &lt; N; p++) for (var k = 0; k &lt; d; k++) {
+  var i = Math.floor(k / 2), a = p / Math.pow(10000, 2 * i / d), v = k % 2 ? Math.cos(a) : Math.sin(a);
+  svg.append("rect").attr("x", 60 + p * 11.5).attr("y", 40 + k * 7).attr("width", 11.5).attr("height", 7).attr("fill", col(v));
+}
+svg.append("text").attr("x", 347).attr("y", 285).attr("text-anchor", "middle").attr("font-size", 12).text("position in the sequence →");
+svg.append("text").attr("transform", "translate(30,150) rotate(-90)").attr("text-anchor", "middle").attr("font-size", 12).text("embedding dimension");
+</code></pre></div>
+<hr>
+<h2 id="3-attention">3. Attention</h2>
+<p>Attention lets each token <strong>look at other tokens and pull in the information it needs</strong>. In "The animal didn't cross the street because <strong>it</strong> was tired", the model must link <em>it</em> to <em>animal</em>.</p>
+<div class="code-block"><div class="plot"><img src="figure-07.svg" alt="Large Language Models diagram 7"></div><pre><code class="language-d3">var W = 700, H = 230;
+var svg = d3.select(container).append("svg").attr("viewBox", "0 0 " + W + " " + H).attr("width", "100%").style("max-width", W + "px").style("background", "#fff").attr("font-family", "sans-serif");
+var words = ["The", "animal", "didn't", "cross", "the", "street", "because", "it"];
+var w = [0.04, 0.55, 0.03, 0.06, 0.02, 0.14, 0.04, 0.12];
+function X(i) { return 50 + i * 85; }
+words.forEach(function (t, i) {
+  if (i &lt; 7) svg.append("path").attr("d", "M" + X(7) + ",150 Q" + (X(7) + X(i)) / 2 + "," + (150 - (7 - i) * 36) + " " + X(i) + ",150").attr("fill", "none").attr("stroke", "#d9453f").attr("stroke-width", 1 + w[i] * 14).attr("opacity", 0.3 + w[i]);
+  svg.append("text").attr("x", X(i)).attr("y", 172).attr("text-anchor", "middle").attr("font-size", 15).attr("font-weight", i === 7 ? "bold" : "normal").text(t);
+  svg.append("text").attr("x", X(i)).attr("y", 192).attr("text-anchor", "middle").attr("font-size", 11).attr("fill", "#666").text(w[i].toFixed(2));
+});
+svg.append("text").attr("x", 350).attr("y", 220).attr("text-anchor", "middle").attr("font-size", 12).attr("fill", "#555").text("attention weights from \"it\" (illustrative): thicker = more attention");
+</code></pre></div>
+<h3 id="31--query-key-value">3.1 🔵 Query, Key, Value</h3>
+<p>Each token vector <span class="math" data-tex="$x$"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi></math></span> is projected three ways: <span class="math" data-tex="$q = W_Q x$"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>q</mi><mo>=</mo><msub><mi>W</mi><mi>Q</mi></msub><mi>x</mi></math></span>, <span class="math" data-tex="$k = W_K x$"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi><mo>=</mo><msub><mi>W</mi><mi>K</mi></msub><mi>x</mi></math></span>, <span class="math" data-tex="$v = W_V x$"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>v</mi><mo>=</mo><msub><mi>W</mi><mi>V</mi></msub><mi>x</mi></math></span>.</p>
+<table>
+<thead>
+<tr>
+<th align="left">Vector</th>
+<th align="left">Question it answers</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>Query</strong></td>
+<td align="left">What am I looking for?</td>
+</tr>
+<tr>
+<td align="left"><strong>Key</strong></td>
+<td align="left">What do I contain, so others can find me?</td>
+</tr>
+<tr>
+<td align="left"><strong>Value</strong></td>
+<td align="left">What do I pass on if someone attends to me?</td>
+</tr>
+</tbody></table>
+<h3 id="32--scaled-dot-product-attention">3.2 🔴 Scaled dot-product attention</h3>
+<p><span class="math" data-tex="$$
+\boxed{\text{Attention}(Q, K, V) = \text{softmax}\!\left(\frac{QK^T}{\sqrt{d_k}} + M\right) V}
+$$"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><menclose notation="box"><mrow data-mjx-texclass="ORD"><mstyle displaystyle="true" scriptlevel="0"><mrow data-mjx-texclass="ORD"><mtext>Attention</mtext><mo stretchy="false">(</mo><mi>Q</mi><mo>,</mo><mi>K</mi><mo>,</mo><mi>V</mi><mo stretchy="false">)</mo><mo>=</mo><mtext>softmax</mtext><mstyle scriptlevel="0"><mspace width="-0.167em"></mspace></mstyle><mrow data-mjx-texclass="INNER"><mo data-mjx-texclass="OPEN">(</mo><mfrac><mrow><mi>Q</mi><msup><mi>K</mi><mi>T</mi></msup></mrow><msqrt><msub><mi>d</mi><mi>k</mi></msub></msqrt></mfrac><mo>+</mo><mi>M</mi><mo data-mjx-texclass="CLOSE">)</mo></mrow><mi>V</mi></mrow></mstyle></mrow></menclose></math></span></p>
+<p><span class="math" data-tex="$M$"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>M</mi></math></span> is the mask. Dividing by <span class="math" data-tex="$\sqrt{d_k}$"><math xmlns="http://www.w3.org/1998/Math/MathML"><msqrt><msub><mi>d</mi><mi>k</mi></msub></msqrt></math></span> keeps the scores from growing with dimension, which would push softmax into a region with tiny gradients.</p>
+<div class="code-block"><div class="plot"><img src="figure-08.svg" alt="Large Language Models diagram 8"></div><pre><code class="language-d3">var W = 820, H = 150;
+var svg = d3.select(container).append("svg").attr("viewBox", "0 0 " + W + " " + H).attr("width", "100%").style("background", "#fff").attr("font-family", "sans-serif");
+svg.append("defs").append("marker").attr("id", "l3").attr("viewBox", "0 0 10 10").attr("refX", 9).attr("refY", 5).attr("markerWidth", 7).attr("markerHeight", 7).attr("orient", "auto").append("path").attr("d", "M0,0 L10,5 L0,10 z").attr("fill", "#444");
+[["Q · Kᵀ", "compare", "#e3eefa"], ["÷ √dₖ", "scale", "#e8f3e6"], ["+ mask", "hide future", "#fdeaea"], ["softmax", "weights sum to 1", "#fff4d9"], ["× V", "mix values", "#f3d0e4"]].forEach(function (s, i) {
+  var x = 20 + i * 162;
+  svg.append("rect").attr("x", x).attr("y", 40).attr("width", 130).attr("height", 62).attr("rx", 9).attr("fill", s[2]).attr("stroke", "#444");
+  svg.append("text").attr("x", x + 65).attr("y", 68).attr("text-anchor", "middle").attr("font-size", 16).text(s[0]);
+  svg.append("text").attr("x", x + 65).attr("y", 89).attr("text-anchor", "middle").attr("font-size", 11).attr("fill", "#555").text(s[1]);
+  if (i &lt; 4) svg.append("line").attr("x1", x + 132).attr("x2", x + 160).attr("y1", 71).attr("y2", 71).attr("stroke", "#444").attr("marker-end", "url(#l3)");
+});
+</code></pre></div>
+<p>🧮 <strong>Worked example.</strong> <span class="math" data-tex="$d_k = 2$"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>d</mi><mi>k</mi></msub><mo>=</mo><mn>2</mn></math></span>, query <span class="math" data-tex="$q = [1, 0]$"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>q</mi><mo>=</mo><mo stretchy="false">[</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="false">]</mo></math></span>, three tokens:</p>
+<table>
+<thead>
+<tr>
+<th align="center">Token</th>
+<th align="center">Key</th>
+<th align="center">Value</th>
+<th align="center"><span class="math" data-tex="$q \cdot k$"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>q</mi><mo>⋅</mo><mi>k</mi></math></span></th>
+<th align="center"><span class="math" data-tex="$\div\sqrt2$"><math xmlns="http://www.w3.org/1998/Math/MathML"><mo>÷</mo><msqrt><mn>2</mn></msqrt></math></span></th>
+<th align="center">Weight</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="center">1</td>
+<td align="center">[1, 0]</td>
+<td align="center">[1, 0]</td>
+<td align="center">1</td>
+<td align="center">0.707</td>
+<td align="center">0.401</td>
+</tr>
+<tr>
+<td align="center">2</td>
+<td align="center">[0, 1]</td>
+<td align="center">[0, 1]</td>
+<td align="center">0</td>
+<td align="center">0</td>
+<td align="center">0.198</td>
+</tr>
+<tr>
+<td align="center">3</td>
+<td align="center">[1, 1]</td>
+<td align="center">[2, 2]</td>
+<td align="center">1</td>
+<td align="center">0.707</td>
+<td align="center">0.401</td>
+</tr>
+</tbody></table>
+<p>Output <span class="math" data-tex="$= 0.401\,[1,0] + 0.198\,[0,1] + 0.401\,[2,2] = [1.203,\ 1.000]$"><math xmlns="http://www.w3.org/1998/Math/MathML"><mo>=</mo><mn>0.401</mn><mstyle scriptlevel="0"><mspace width="0.167em"></mspace></mstyle><mo stretchy="false">[</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="false">]</mo><mo>+</mo><mn>0.198</mn><mstyle scriptlevel="0"><mspace width="0.167em"></mspace></mstyle><mo stretchy="false">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false">]</mo><mo>+</mo><mn>0.401</mn><mstyle scriptlevel="0"><mspace width="0.167em"></mspace></mstyle><mo stretchy="false">[</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo stretchy="false">]</mo><mo>=</mo><mo stretchy="false">[</mo><mn>1.203</mn><mo>,</mo><mtext>&nbsp;</mtext><mn>1.000</mn><mo stretchy="false">]</mo></math></span>.</p>
+<h3 id="33--causal-mask">3.3 🔴 Causal mask</h3>
+<p>A language model must not see the future while predicting it. Scores for later positions are set to <span class="math" data-tex="$-\infty$"><math xmlns="http://www.w3.org/1998/Math/MathML"><mo>−</mo><mi mathvariant="normal">∞</mi></math></span>, so their softmax weight is exactly 0.</p>
+<div class="code-block"><div class="plot"><img src="figure-09.svg" alt="Large Language Models diagram 9"></div><pre><code class="language-d3">var W = 420, H = 360, s = 50;
+var svg = d3.select(container).append("svg").attr("viewBox", "0 0 " + W + " " + H).attr("width", "100%").style("max-width", W + "px").style("background", "#fff").attr("font-family", "sans-serif");
+var t = ["I", "love", "deep", "neural", "nets"];
+svg.append("text").attr("x", W / 2).attr("y", 24).attr("text-anchor", "middle").attr("font-weight", "bold").attr("font-size", 15).text("Who can attend to whom");
+t.forEach(function (r, i) {
+  svg.append("text").attr("x", 90).attr("y", 90 + i * s + 30).attr("text-anchor", "end").attr("font-size", 13).text(r);
+  svg.append("text").attr("x", 100 + i * s + 25).attr("y", 78).attr("text-anchor", "middle").attr("font-size", 13).text(r);
+  t.forEach(function (c, j) {
+    var ok = j &lt;= i;
+    svg.append("rect").attr("x", 100 + j * s).attr("y", 90 + i * s).attr("width", s).attr("height", s).attr("fill", ok ? "#8fb8e0" : "#eee").attr("stroke", "#fff").attr("stroke-width", 2);
+    svg.append("text").attr("x", 100 + j * s + 25).attr("y", 90 + i * s + 30).attr("text-anchor", "middle").attr("font-size", 13).text(ok ? "✓" : "−∞");
+  });
+});
+svg.append("text").attr("x", 225).attr("y", 355).attr("text-anchor", "middle").attr("font-size", 12).attr("fill", "#555").text("row = query token, column = key token");
+</code></pre></div>
+<h3 id="34--multi-head-attention">3.4 🔴 Multi-head attention</h3>
+<p>One head can only express one kind of relationship at a time. The model runs <span class="math" data-tex="$h$"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>h</mi></math></span> heads in parallel, each with <span class="math" data-tex="$d_k = d/h$"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>d</mi><mi>k</mi></msub><mo>=</mo><mi>d</mi><mrow data-mjx-texclass="ORD"><mo>/</mo></mrow><mi>h</mi></math></span>, then concatenates and projects:</p>
+<p><span class="math" data-tex="$$
+\text{MultiHead}(x) = \text{Concat}(\text{head}_1, \dots, \text{head}_h)\, W_O
+$$"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mtext>MultiHead</mtext><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mtext>Concat</mtext><mo stretchy="false">(</mo><msub><mtext>head</mtext><mn>1</mn></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mtext>head</mtext><mi>h</mi></msub><mo stretchy="false">)</mo><mstyle scriptlevel="0"><mspace width="0.167em"></mspace></mstyle><msub><mi>W</mi><mi>O</mi></msub></math></span></p>
+<div class="code-block"><div class="plot"><img src="figure-10.svg" alt="Large Language Models diagram 10"></div><pre><code class="language-d3">var W = 640, H = 300;
+var svg = d3.select(container).append("svg").attr("viewBox", "0 0 " + W + " " + H).attr("width", "100%").style("max-width", W + "px").style("background", "#fff").attr("font-family", "sans-serif");
+function box(x, y, w, t, c) {
+  svg.append("rect").attr("x", x).attr("y", y).attr("width", w).attr("height", 36).attr("rx", 8).attr("fill", c).attr("stroke", "#444");
+  svg.append("text").attr("x", x + w / 2).attr("y", y + 23).attr("text-anchor", "middle").attr("font-size", 13).text(t);
+}
+function line(a, b, c, d) { svg.append("line").attr("x1", a).attr("y1", b).attr("x2", c).attr("y2", d).attr("stroke", "#888"); }
+["#cfe3f7", "#d7efd0", "#fde0c8", "#f3d0e4"].forEach(function (c, i) {
+  var x = 40 + i * 145;
+  line(320, 256, x + 60, 176); line(x + 60, 140, 320, 100);
+  box(x, 140, 120, "Head " + (i + 1), c);
+});
+box(230, 256, 180, "token vectors x", "#e8f3e6");
+box(230, 64, 180, "Concatenate", "#eee");
+box(230, 12, 180, "Linear W_O", "#fff4d9");
+line(320, 64, 320, 48);
+</code></pre></div>
+<h3 id="35--attention-variants">3.5 💡 Attention variants</h3>
+<table>
+<thead>
+<tr>
+<th align="left">Variant</th>
+<th align="left">Change</th>
+<th align="left">Trade-off</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">Multi-query (MQA)</td>
+<td align="left">All heads share one key/value head</td>
+<td align="left">Much smaller cache, some quality loss</td>
+</tr>
+<tr>
+<td align="left">Grouped-query (GQA)</td>
+<td align="left">Heads share key/value in groups</td>
+<td align="left">Middle ground, very common</td>
+</tr>
+<tr>
+<td align="left">Sliding window</td>
+<td align="left">Attend only to nearby tokens</td>
+<td align="left">Cheaper, weaker long-range links</td>
+</tr>
+<tr>
+<td align="left">FlashAttention</td>
+<td align="left">Same math, memory-efficient GPU kernel</td>
+<td align="left">Faster with no approximation</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="4-the-transformer">4. The Transformer</h2>
+<h3 id="41--one-block">4.1 🔴 One block</h3>
+<p>A modern decoder block has two sub-layers, each with <strong>normalization first</strong> and a <strong>residual (skip) connection</strong>:</p>
+<p><span class="math" data-tex="$$
+h = x + \text{Attention}(\text{Norm}(x)), \qquad y = h + \text{FFN}(\text{Norm}(h))
+$$"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mi>h</mi><mo>=</mo><mi>x</mi><mo>+</mo><mtext>Attention</mtext><mo stretchy="false">(</mo><mtext>Norm</mtext><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo>,</mo><mstyle scriptlevel="0"><mspace width="2em"></mspace></mstyle><mi>y</mi><mo>=</mo><mi>h</mi><mo>+</mo><mtext>FFN</mtext><mo stretchy="false">(</mo><mtext>Norm</mtext><mo stretchy="false">(</mo><mi>h</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></math></span></p>
+<div class="code-block"><div class="plot"><img src="figure-11.svg" alt="Large Language Models diagram 11"></div><pre><code class="language-d3">var W = 420, H = 520;
+var svg = d3.select(container).append("svg").attr("viewBox", "0 0 " + W + " " + H).attr("width", "100%").style("max-width", W + "px").style("background", "#fff").attr("font-family", "sans-serif");
+svg.append("defs").append("marker").attr("id", "l4").attr("viewBox", "0 0 10 10").attr("refX", 9).attr("refY", 5).attr("markerWidth", 7).attr("markerHeight", 7).attr("orient", "auto").append("path").attr("d", "M0,0 L10,5 L0,10 z").attr("fill", "#444");
+var st = [["input x", "#e8f3e6"], ["Norm", "#eee"], ["Masked multi-head attention", "#e3eefa"], ["⊕ add", "#fff4d9"], ["Norm", "#eee"], ["Feed-forward network", "#f3d0e4"], ["⊕ add", "#fff4d9"], ["output y", "#e8f3e6"]];
+st.forEach(function (s, i) {
+  var y = 470 - i * 64;
+  svg.append("rect").attr("x", 100).attr("y", y).attr("width", 220).attr("height", 38).attr("rx", 8).attr("fill", s[1]).attr("stroke", "#444");
+  svg.append("text").attr("x", 210).attr("y", y + 24).attr("text-anchor", "middle").attr("font-size", 14).text(s[0]);
+  if (i &lt; 7) svg.append("line").attr("x1", 210).attr("x2", 210).attr("y1", y).attr("y2", y - 24).attr("stroke", "#444").attr("marker-end", "url(#l4)");
+});
+function skip(a, b) { svg.append("path").attr("d", "M210," + a + " H55 V" + b + " H98").attr("fill", "none").attr("stroke", "#d9453f").attr("stroke-width", 2).attr("marker-end", "url(#l4)"); }
+skip(458, 297); skip(266, 105);
+svg.append("text").attr("transform", "translate(40,290) rotate(-90)").attr("text-anchor", "middle").attr("font-size", 12).attr("fill", "#b03030").text("residual connections");
+</code></pre></div>
+<p>A full model is: <strong>embedding → <span class="math" data-tex="$N$"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>N</mi></math></span> identical blocks → final norm → linear layer over the vocabulary → softmax</strong>.</p>
+<table>
+<thead>
+<tr>
+<th align="left">Part</th>
+<th align="left">Job</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">Attention</td>
+<td align="left">Moves information <strong>between</strong> tokens</td>
+</tr>
+<tr>
+<td align="left">Feed-forward</td>
+<td align="left">Processes each token <strong>on its own</strong></td>
+</tr>
+<tr>
+<td align="left">Residual</td>
+<td align="left">Lets gradients flow through very deep stacks</td>
+</tr>
+<tr>
+<td align="left">Norm (LayerNorm / RMSNorm)</td>
+<td align="left">Keeps activation scale stable</td>
+</tr>
+</tbody></table>
+<h3 id="42--feed-forward-network">4.2 🔵 Feed-forward network</h3>
+<p><span class="math" data-tex="$$
+\text{FFN}(x) = W_2\, g(W_1 x), \qquad \text{SwiGLU}(x) = W_2\big(\text{SiLU}(W_1 x) \odot W_3 x\big)
+$$"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mtext>FFN</mtext><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>W</mi><mn>2</mn></msub><mstyle scriptlevel="0"><mspace width="0.167em"></mspace></mstyle><mi>g</mi><mo stretchy="false">(</mo><msub><mi>W</mi><mn>1</mn></msub><mi>x</mi><mo stretchy="false">)</mo><mo>,</mo><mstyle scriptlevel="0"><mspace width="2em"></mspace></mstyle><mtext>SwiGLU</mtext><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>W</mi><mn>2</mn></msub><mrow data-mjx-texclass="ORD"><mo minsize="1.2em" maxsize="1.2em">(</mo></mrow><mtext>SiLU</mtext><mo stretchy="false">(</mo><msub><mi>W</mi><mn>1</mn></msub><mi>x</mi><mo stretchy="false">)</mo><mo>⊙</mo><msub><mi>W</mi><mn>3</mn></msub><mi>x</mi><mrow data-mjx-texclass="ORD"><mo minsize="1.2em" maxsize="1.2em">)</mo></mrow></math></span></p>
+<p>The classic hidden width is <span class="math" data-tex="$4d$"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>4</mn><mi>d</mi></math></span>. <strong>GELU</strong> is used in GPT-2; <strong>SwiGLU</strong> is common in newer models.</p>
+<div class="code-block"><div class="plot"><img src="figure-12.svg" alt="Large Language Models diagram 12"></div><pre><code class="language-d3">var W = 520, H = 320;
+var svg = d3.select(container).append("svg").attr("viewBox", "0 0 " + W + " " + H).attr("width", "100%").style("max-width", W + "px").style("background", "#fff").attr("font-family", "sans-serif");
+var sx = d3.scaleLinear().domain([-4, 4]).range([40, 500]), sy = d3.scaleLinear().domain([-0.6, 4]).range([290, 30]);
+svg.append("line").attr("x1", sx(-4)).attr("x2", sx(4)).attr("y1", sy(0)).attr("y2", sy(0)).attr("stroke", "#333");
+svg.append("line").attr("x1", sx(0)).attr("x2", sx(0)).attr("y1", sy(-0.6)).attr("y2", sy(4)).attr("stroke", "#333");
+function erf(x) { var t = 1 / (1 + 0.3275911 * Math.abs(x)); var y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x); return x &gt;= 0 ? y : -y; }
+[["ReLU", "#f2a20c", function (z) { return Math.max(0, z); }], ["GELU", "#4e93cf", function (z) { return z * 0.5 * (1 + erf(z / Math.SQRT2)); }], ["SiLU", "#d9558e", function (z) { return z / (1 + Math.exp(-z)); }]].forEach(function (f, i) {
+  var pts = d3.range(-4, 4.01, 0.05).map(function (z) { return [z, f[2](z)]; });
+  svg.append("path").datum(pts).attr("d", d3.line().x(function (d) { return sx(d[0]); }).y(function (d) { return sy(d[1]); })).attr("fill", "none").attr("stroke", f[1]).attr("stroke-width", 2.5);
+  svg.append("text").attr("x", 60).attr("y", 50 + i * 20).attr("font-size", 14).attr("fill", f[1]).text("— " + f[0]);
+});
+</code></pre></div>
+<h3 id="43--mixture-of-experts-moe">4.3 🟢 Mixture of Experts (MoE)</h3>
+<p>The single FFN is replaced by many <strong>expert</strong> FFNs. A small <strong>router</strong> sends each token to only the top few. Total parameters grow a lot while compute per token stays much lower.</p>
+<div class="code-block"><div class="plot"><img src="figure-13.svg" alt="Large Language Models diagram 13"></div><pre><code class="language-d3">var W = 620, H = 270;
+var svg = d3.select(container).append("svg").attr("viewBox", "0 0 " + W + " " + H).attr("width", "100%").style("max-width", W + "px").style("background", "#fff").attr("font-family", "sans-serif");
+function box(x, y, w, t, c) {
+  svg.append("rect").attr("x", x).attr("y", y).attr("width", w).attr("height", 40).attr("rx", 8).attr("fill", c).attr("stroke", "#444");
+  svg.append("text").attr("x", x + w / 2).attr("y", y + 25).attr("text-anchor", "middle").attr("font-size", 13).text(t);
+}
+for (var i = 0; i &lt; 6; i++) {
+  var x = 20 + i * 100, on = i === 1 || i === 4;
+  svg.append("line").attr("x1", 310).attr("y1", 80).attr("x2", x + 40).attr("y2", 140).attr("stroke", on ? "#d9453f" : "#ccc").attr("stroke-width", on ? 3 : 1);
+  svg.append("line").attr("x1", x + 40).attr("y1", 180).attr("x2", 310).attr("y2", 220).attr("stroke", on ? "#d9453f" : "#ccc").attr("stroke-width", on ? 3 : 1);
+  box(x, 140, 80, "Expert " + (i + 1), on ? "#fdeaea" : "#f4f6f8");
+}
+box(230, 40, 160, "Router (top-2)", "#fff4d9");
+box(230, 220, 160, "Weighted sum", "#e8f3e6");
+svg.append("text").attr("x", 310).attr("y", 24).attr("text-anchor", "middle").attr("font-size", 13).text("one token vector");
+</code></pre></div>
+<h3 id="44--three-families">4.4 🟢 Three families</h3>
+<table>
+<thead>
+<tr>
+<th align="left">Family</th>
+<th align="left">Attention</th>
+<th align="left">Trained to</th>
+<th align="left">Good for</th>
+<th align="left">Examples</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">Encoder-only</td>
+<td align="left">Both directions</td>
+<td align="left">Fill masked words</td>
+<td align="left">Classification, search embeddings</td>
+<td align="left">BERT</td>
+</tr>
+<tr>
+<td align="left">Decoder-only</td>
+<td align="left">Causal</td>
+<td align="left">Predict next token</td>
+<td align="left">Generation, chat</td>
+<td align="left">GPT, Llama</td>
+</tr>
+<tr>
+<td align="left">Encoder–decoder</td>
+<td align="left">Both + cross-attention</td>
+<td align="left">Map input to output</td>
+<td align="left">Translation, summarising</td>
+<td align="left">T5, BART</td>
+</tr>
+</tbody></table>
+<h3 id="45--counting-parameters-gpt-2-small">4.5 🧮 Counting parameters: GPT-2 small</h3>
+<p><span class="math" data-tex="$V = 50{,}257$"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>V</mi><mo>=</mo><mn>50,257</mn></math></span>, <span class="math" data-tex="$d = 768$"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>d</mi><mo>=</mo><mn>768</mn></math></span>, 12 layers, 12 heads, context 1,024.</p>
+<table>
+<thead>
+<tr>
+<th align="left">Component</th>
+<th align="left">Formula</th>
+<th align="right">Parameters</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">Token embedding</td>
+<td align="left"><span class="math" data-tex="$V \times d$"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>V</mi><mo>×</mo><mi>d</mi></math></span></td>
+<td align="right">38,597,376</td>
+</tr>
+<tr>
+<td align="left">Position embedding</td>
+<td align="left"><span class="math" data-tex="$1024 \times d$"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1024</mn><mo>×</mo><mi>d</mi></math></span></td>
+<td align="right">786,432</td>
+</tr>
+<tr>
+<td align="left">Attention, per block</td>
+<td align="left"><span class="math" data-tex="$4d^2 + 4d$"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>4</mn><msup><mi>d</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><mi>d</mi></math></span></td>
+<td align="right">2,362,368</td>
+</tr>
+<tr>
+<td align="left">FFN, per block</td>
+<td align="left"><span class="math" data-tex="$8d^2 + 5d$"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>8</mn><msup><mi>d</mi><mn>2</mn></msup><mo>+</mo><mn>5</mn><mi>d</mi></math></span></td>
+<td align="right">4,722,432</td>
+</tr>
+<tr>
+<td align="left">Two norms, per block</td>
+<td align="left"><span class="math" data-tex="$4d$"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>4</mn><mi>d</mi></math></span></td>
+<td align="right">3,072</td>
+</tr>
+<tr>
+<td align="left"><strong>12 blocks</strong></td>
+<td align="left"></td>
+<td align="right">85,054,464</td>
+</tr>
+<tr>
+<td align="left">Final norm</td>
+<td align="left"><span class="math" data-tex="$2d$"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>2</mn><mi>d</mi></math></span></td>
+<td align="right">1,536</td>
+</tr>
+<tr>
+<td align="left"><strong>Total</strong> (output layer shares embedding weights)</td>
+<td align="left"></td>
+<td align="right"><strong>124,439,808</strong></td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="5-pretraining">5. Pretraining</h2>
+<h3 id="51--the-loss">5.1 🔵 The loss</h3>
+<p><span class="math" data-tex="$$
+\boxed{L = -\frac{1}{T}\sum_{t=1}^{T} \log P_\theta(x_t \mid x_{&lt;t})}, \qquad \text{Perplexity} = e^{L}
+$$"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><menclose notation="box"><mrow data-mjx-texclass="ORD"><mstyle displaystyle="true" scriptlevel="0"><mrow data-mjx-texclass="ORD"><mi>L</mi><mo>=</mo><mo>−</mo><mfrac><mn>1</mn><mi>T</mi></mfrac><munderover><mo data-mjx-texclass="OP">∑</mo><mrow data-mjx-texclass="ORD"><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mrow data-mjx-texclass="ORD"><mi>T</mi></mrow></munderover><mi>log</mi><mo data-mjx-texclass="NONE">⁡</mo><msub><mi>P</mi><mi>θ</mi></msub><mo stretchy="false">(</mo><msub><mi>x</mi><mi>t</mi></msub><mo>∣</mo><msub><mi>x</mi><mrow data-mjx-texclass="ORD"><mo>&lt;</mo><mi>t</mi></mrow></msub><mo stretchy="false">)</mo></mrow></mstyle></mrow></menclose><mo>,</mo><mstyle scriptlevel="0"><mspace width="2em"></mspace></mstyle><mtext>Perplexity</mtext><mo>=</mo><msup><mi>e</mi><mrow data-mjx-texclass="ORD"><mi>L</mi></mrow></msup></math></span></p>
+<p>🧮 If the model gives the correct token probability 0.6, that token's loss is <span class="math" data-tex="$-\ln 0.6 = 0.511$"><math xmlns="http://www.w3.org/1998/Math/MathML"><mo>−</mo><mi>ln</mi><mo data-mjx-texclass="NONE">⁡</mo><mn>0.6</mn><mo>=</mo><mn>0.511</mn></math></span>. An average loss of 2.0 means perplexity <span class="math" data-tex="$e^2 \approx 7.39$"><math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>e</mi><mn>2</mn></msup><mo>≈</mo><mn>7.39</mn></math></span>: roughly as unsure as choosing among 7 equally likely tokens.</p>
+<h3 id="52--the-data-pipeline">5.2 🟢 The data pipeline</h3>
+<div class="code-block"><div class="plot"><img src="figure-14.svg" alt="Large Language Models diagram 14"></div><pre><code class="language-d3">var W = 760, H = 330;
+var svg = d3.select(container).append("svg").attr("viewBox", "0 0 " + W + " " + H).attr("width", "100%").style("max-width", W + "px").style("background", "#fff").attr("font-family", "sans-serif");
+[["Raw web, books, code", "#eee"], ["Extract text, filter by language", "#e3eefa"], ["Remove duplicates", "#e8f3e6"], ["Quality and safety filters", "#fff4d9"], ["Mix, shuffle, tokenize", "#f3d0e4"]].forEach(function (s, i) {
+  var w = 700 - i * 100, x = (760 - w) / 2;
+  svg.append("rect").attr("x", x).attr("y", 15 + i * 62).attr("width", w).attr("height", 46).attr("rx", 8).attr("fill", s[1]).attr("stroke", "#444");
+  svg.append("text").attr("x", 380).attr("y", 43 + i * 62).attr("text-anchor", "middle").attr("font-size", 14).text(s[0]);
+});
+</code></pre></div>
+<h3 id="53--scaling-laws">5.3 🔵 Scaling laws</h3>
+<p>Loss falls predictably, roughly as a power law, as parameters (<span class="math" data-tex="$N$"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>N</mi></math></span>), training tokens (<span class="math" data-tex="$D$"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>D</mi></math></span>) and compute grow. The <strong>Chinchilla</strong> study found that, for a fixed compute budget, <span class="math" data-tex="$N$"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>N</mi></math></span> and <span class="math" data-tex="$D$"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>D</mi></math></span> should grow together, at about <strong>20 tokens per parameter</strong>. Many current models train far past that point so they are cheaper to run.</p>
+<p><span class="math" data-tex="$$
+\text{Training FLOPs} \approx 6\,N\,D
+$$"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mtext>Training FLOPs</mtext><mo>≈</mo><mn>6</mn><mstyle scriptlevel="0"><mspace width="0.167em"></mspace></mstyle><mi>N</mi><mstyle scriptlevel="0"><mspace width="0.167em"></mspace></mstyle><mi>D</mi></math></span></p>
+<p>🧮 <span class="math" data-tex="$N = 7 \times 10^9$"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>N</mi><mo>=</mo><mn>7</mn><mo>×</mo><msup><mn>10</mn><mn>9</mn></msup></math></span>, <span class="math" data-tex="$D = 1.4 \times 10^{11}$"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>D</mi><mo>=</mo><mn>1.4</mn><mo>×</mo><msup><mn>10</mn><mrow data-mjx-texclass="ORD"><mn>11</mn></mrow></msup></math></span> gives <span class="math" data-tex="$\approx 5.9 \times 10^{21}$"><math xmlns="http://www.w3.org/1998/Math/MathML"><mo>≈</mo><mn>5.9</mn><mo>×</mo><msup><mn>10</mn><mrow data-mjx-texclass="ORD"><mn>21</mn></mrow></msup></math></span> FLOPs. At a sustained <span class="math" data-tex="$4 \times 10^{14}$"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>4</mn><mo>×</mo><msup><mn>10</mn><mrow data-mjx-texclass="ORD"><mn>14</mn></mrow></msup></math></span> FLOP/s per GPU that is about 4,100 GPU-hours.</p>
+<div class="code-block"><div class="plot"><img src="figure-15.svg" alt="Large Language Models diagram 15"></div><pre><code class="language-d3">var W = 560, H = 320;
+var svg = d3.select(container).append("svg").attr("viewBox", "0 0 " + W + " " + H).attr("width", "100%").style("max-width", W + "px").style("background", "#fff").attr("font-family", "sans-serif");
+var sx = d3.scaleLog().domain([1, 1000]).range([60, 540]), sy = d3.scaleLinear().domain([1.5, 4]).range([270, 40]);
+svg.append("text").attr("x", 300).attr("y", 22).attr("text-anchor", "middle").attr("font-weight", "bold").attr("font-size", 15).text("Loss vs. compute (schematic)");
+svg.append("line").attr("x1", 60).attr("x2", 540).attr("y1", 270).attr("y2", 270).attr("stroke", "#333");
+svg.append("line").attr("x1", 60).attr("x2", 60).attr("y1", 40).attr("y2", 270).attr("stroke", "#333");
+var pts = d3.range(0, 3.01, 0.05).map(function (e) { var c = Math.pow(10, e); return [c, 1.7 + 2 * Math.pow(c, -0.25)]; });
+svg.append("path").datum(pts).attr("d", d3.line().x(function (d) { return sx(d[0]); }).y(function (d) { return sy(d[1]); })).attr("fill", "none").attr("stroke", "#4e93cf").attr("stroke-width", 3.5);
+[1, 10, 100, 1000].forEach(function (t) { svg.append("text").attr("x", sx(t)).attr("y", 288).attr("text-anchor", "middle").attr("font-size", 11).text(t + "×"); });
+svg.append("text").attr("x", 300).attr("y", 312).attr("text-anchor", "middle").attr("font-size", 12).text("relative compute (log scale)");
+svg.append("text").attr("transform", "translate(24,155) rotate(-90)").attr("text-anchor", "middle").attr("font-size", 12).text("loss");
+</code></pre></div>
+<h3 id="54--training-recipe">5.4 🔵 Training recipe</h3>
+<table>
+<thead>
+<tr>
+<th align="left">Ingredient</th>
+<th align="left">Typical choice</th>
+<th align="left">Why</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">Optimizer</td>
+<td align="left">AdamW</td>
+<td align="left">Adam with separate weight decay</td>
+</tr>
+<tr>
+<td align="left">Schedule</td>
+<td align="left">Warm-up, then cosine decay</td>
+<td align="left">Stable start, fine finish</td>
+</tr>
+<tr>
+<td align="left">Gradient clipping</td>
+<td align="left">Norm ≈ 1.0</td>
+<td align="left">Stops spikes</td>
+</tr>
+<tr>
+<td align="left">Precision</td>
+<td align="left">BF16 mixed precision</td>
+<td align="left">Faster, half the memory of FP32</td>
+</tr>
+<tr>
+<td align="left">Parallelism</td>
+<td align="left">Data, tensor, pipeline</td>
+<td align="left">Model does not fit on one GPU</td>
+</tr>
+<tr>
+<td align="left">Memory sharding</td>
+<td align="left">ZeRO / FSDP</td>
+<td align="left">Splits optimizer state and weights</td>
+</tr>
+</tbody></table>
+<div class="code-block"><div class="plot"><img src="figure-16.svg" alt="Large Language Models diagram 16"></div><pre><code class="language-d3">var W = 560, H = 300;
+var svg = d3.select(container).append("svg").attr("viewBox", "0 0 " + W + " " + H).attr("width", "100%").style("max-width", W + "px").style("background", "#fff").attr("font-family", "sans-serif");
+var sx = d3.scaleLinear().domain([0, 100]).range([50, 540]), sy = d3.scaleLinear().domain([0, 1.1]).range([250, 40]);
+svg.append("text").attr("x", 295).attr("y", 22).attr("text-anchor", "middle").attr("font-weight", "bold").attr("font-size", 15).text("Warm-up + cosine decay");
+svg.append("line").attr("x1", 50).attr("x2", 540).attr("y1", 250).attr("y2", 250).attr("stroke", "#333");
+svg.append("line").attr("x1", 50).attr("x2", 50).attr("y1", 40).attr("y2", 250).attr("stroke", "#333");
+var pts = d3.range(0, 101).map(function (s) { return [s, s &lt; 10 ? s / 10 : 0.1 + 0.9 * 0.5 * (1 + Math.cos(Math.PI * (s - 10) / 90))]; });
+svg.append("path").datum(pts).attr("d", d3.line().x(function (d) { return sx(d[0]); }).y(function (d) { return sy(d[1]); })).attr("fill", "none").attr("stroke", "#2e9e5b").attr("stroke-width", 3.5);
+svg.append("text").attr("x", 295).attr("y", 280).attr("text-anchor", "middle").attr("font-size", 12).text("training progress (%)");
+svg.append("text").attr("transform", "translate(22,145) rotate(-90)").attr("text-anchor", "middle").attr("font-size", 12).text("learning rate (relative)");
+</code></pre></div>
+<hr>
+<h2 id="6-fine-tuning-and-alignment">6. Fine-tuning and alignment</h2>
+<p>A <strong>base model</strong> only continues text. To make it a helpful assistant it goes through further training.</p>
+<div class="code-block"><div class="plot"><img src="figure-17.svg" alt="Large Language Models diagram 17"></div><pre><code class="language-d3">var W = 800, H = 160;
+var svg = d3.select(container).append("svg").attr("viewBox", "0 0 " + W + " " + H).attr("width", "100%").style("background", "#fff").attr("font-family", "sans-serif");
+svg.append("defs").append("marker").attr("id", "l6").attr("viewBox", "0 0 10 10").attr("refX", 9).attr("refY", 5).attr("markerWidth", 7).attr("markerHeight", 7).attr("orient", "auto").append("path").attr("d", "M0,0 L10,5 L0,10 z").attr("fill", "#444");
+[["1. Pretraining", "predict next token", "→ base model", "#e3eefa"], ["2. SFT", "copy good answers", "→ follows instructions", "#e8f3e6"], ["3. Preference tuning", "RLHF / DPO", "→ preferred style", "#fff4d9"], ["4. Reasoning RL", "reward correct results", "→ longer thinking", "#f3d0e4"]].forEach(function (s, i) {
+  var x = 15 + i * 200;
+  svg.append("rect").attr("x", x).attr("y", 30).attr("width", 165).attr("height", 90).attr("rx", 10).attr("fill", s[3]).attr("stroke", "#444");
+  [s[0], s[1], s[2]].forEach(function (t, k) { svg.append("text").attr("x", x + 82).attr("y", 57 + k * 23).attr("text-anchor", "middle").attr("font-size", k ? 12 : 14).attr("font-weight", k ? "normal" : "bold").text(t); });
+  if (i &lt; 3) svg.append("line").attr("x1", x + 167).attr("x2", x + 198).attr("y1", 75).attr("y2", 75).attr("stroke", "#444").attr("marker-end", "url(#l6)");
+});
+</code></pre></div>
+<h3 id="61--supervised-fine-tuning-sft">6.1 🟢 Supervised fine-tuning (SFT)</h3>
+<p>Train on (instruction, good answer) pairs with the same next-token loss, usually counting only the answer tokens. <strong>Data quality matters more than quantity.</strong></p>
+<h3 id="62--rlhf">6.2 🔴 RLHF</h3>
+<div class="code-block"><div class="plot"><img src="figure-18.svg" alt="Large Language Models diagram 18"></div><pre><code class="language-d3">var W = 700, H = 250;
+var svg = d3.select(container).append("svg").attr("viewBox", "0 0 " + W + " " + H).attr("width", "100%").style("max-width", W + "px").style("background", "#fff").attr("font-family", "sans-serif");
+svg.append("defs").append("marker").attr("id", "l7").attr("viewBox", "0 0 10 10").attr("refX", 9).attr("refY", 5).attr("markerWidth", 7).attr("markerHeight", 7).attr("orient", "auto").append("path").attr("d", "M0,0 L10,5 L0,10 z").attr("fill", "#444");
+function box(x, y, t, c) {
+  svg.append("rect").attr("x", x).attr("y", y).attr("width", 180).attr("height", 46).attr("rx", 9).attr("fill", c).attr("stroke", "#444");
+  svg.append("text").attr("x", x + 90).attr("y", y + 28).attr("text-anchor", "middle").attr("font-size", 13).text(t);
+}
+function arrow(a, b, c, d) { svg.append("line").attr("x1", a).attr("y1", b).attr("x2", c).attr("y2", d).attr("stroke", "#444").attr("marker-end", "url(#l7)"); }
+box(20, 30, "Model writes 2+ answers", "#e3eefa"); box(260, 30, "Humans rank them", "#e8f3e6"); box(500, 30, "Train reward model", "#fff4d9");
+box(500, 170, "Reward model scores", "#fff4d9"); box(260, 170, "PPO updates policy", "#f3d0e4"); box(20, 170, "Aligned model", "#fdeaea");
+arrow(202, 53, 258, 53); arrow(442, 53, 498, 53); arrow(590, 78, 590, 168); arrow(498, 193, 442, 193); arrow(258, 193, 202, 193);
+svg.append("text").attr("x", 350).attr("y", 130).attr("text-anchor", "middle").attr("font-size", 12).attr("fill", "#555").text("a KL penalty keeps the policy close to the starting model");
+</code></pre></div>
+<p><span class="math" data-tex="$$
+\max_\theta\ \mathbb{E}\big[r(x, y)\big] - \beta\, \text{KL}\big(\pi_\theta \,\Vert\, \pi_{ref}\big)
+$$"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><munder><mo data-mjx-texclass="OP" movablelimits="true">max</mo><mi>θ</mi></munder><mtext>&nbsp;</mtext><mrow data-mjx-texclass="ORD"><mi mathvariant="double-struck">E</mi></mrow><mrow data-mjx-texclass="ORD"><mo minsize="1.2em" maxsize="1.2em">[</mo></mrow><mi>r</mi><mo stretchy="false">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false">)</mo><mrow data-mjx-texclass="ORD"><mo minsize="1.2em" maxsize="1.2em">]</mo></mrow><mo>−</mo><mi>β</mi><mstyle scriptlevel="0"><mspace width="0.167em"></mspace></mstyle><mtext>KL</mtext><mrow data-mjx-texclass="ORD"><mo minsize="1.2em" maxsize="1.2em">(</mo></mrow><msub><mi>π</mi><mi>θ</mi></msub><mstyle scriptlevel="0"><mspace width="0.167em"></mspace></mstyle><mo data-mjx-texclass="ORD" fence="false" stretchy="false">‖</mo><mstyle scriptlevel="0"><mspace width="0.167em"></mspace></mstyle><msub><mi>π</mi><mrow data-mjx-texclass="ORD"><mi>r</mi><mi>e</mi><mi>f</mi></mrow></msub><mrow data-mjx-texclass="ORD"><mo minsize="1.2em" maxsize="1.2em">)</mo></mrow></math></span></p>
+<p><strong>DPO</strong> (Direct Preference Optimization) skips the separate reward model and learns directly from (chosen <span class="math" data-tex="$y_w$"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>y</mi><mi>w</mi></msub></math></span>, rejected <span class="math" data-tex="$y_l$"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>y</mi><mi>l</mi></msub></math></span>) pairs:</p>
+<p><span class="math" data-tex="$$
+L = -\log \sigma\!\left(\beta \log\frac{\pi_\theta(y_w|x)}{\pi_{ref}(y_w|x)} - \beta \log\frac{\pi_\theta(y_l|x)}{\pi_{ref}(y_l|x)}\right)
+$$"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mi>L</mi><mo>=</mo><mo>−</mo><mi>log</mi><mo data-mjx-texclass="NONE">⁡</mo><mi>σ</mi><mstyle scriptlevel="0"><mspace width="-0.167em"></mspace></mstyle><mrow data-mjx-texclass="INNER"><mo data-mjx-texclass="OPEN">(</mo><mi>β</mi><mi>log</mi><mo data-mjx-texclass="NONE">⁡</mo><mfrac><mrow><msub><mi>π</mi><mi>θ</mi></msub><mo stretchy="false">(</mo><msub><mi>y</mi><mi>w</mi></msub><mo data-mjx-texclass="ORD" stretchy="false">|</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><mrow><msub><mi>π</mi><mrow data-mjx-texclass="ORD"><mi>r</mi><mi>e</mi><mi>f</mi></mrow></msub><mo stretchy="false">(</mo><msub><mi>y</mi><mi>w</mi></msub><mo data-mjx-texclass="ORD" stretchy="false">|</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></mfrac><mo>−</mo><mi>β</mi><mi>log</mi><mo data-mjx-texclass="NONE">⁡</mo><mfrac><mrow><msub><mi>π</mi><mi>θ</mi></msub><mo stretchy="false">(</mo><msub><mi>y</mi><mi>l</mi></msub><mo data-mjx-texclass="ORD" stretchy="false">|</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><mrow><msub><mi>π</mi><mrow data-mjx-texclass="ORD"><mi>r</mi><mi>e</mi><mi>f</mi></mrow></msub><mo stretchy="false">(</mo><msub><mi>y</mi><mi>l</mi></msub><mo data-mjx-texclass="ORD" stretchy="false">|</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></mfrac><mo data-mjx-texclass="CLOSE">)</mo></mrow></math></span></p>
+<h3 id="63--lora-cheap-fine-tuning">6.3 🔵 LoRA: cheap fine-tuning</h3>
+<p>Freeze the big matrix <span class="math" data-tex="$W$"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>W</mi></math></span> and learn a small low-rank update:</p>
+<p><span class="math" data-tex="$$
+\boxed{W&#x27; = W + \frac{\alpha}{r} BA}, \qquad B \in \mathbb{R}^{d \times r},\ A \in \mathbb{R}^{r \times d}
+$$"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><menclose notation="box"><mrow data-mjx-texclass="ORD"><mstyle displaystyle="true" scriptlevel="0"><mrow data-mjx-texclass="ORD"><msup><mi>W</mi><mo data-mjx-alternate="1">′</mo></msup><mo>=</mo><mi>W</mi><mo>+</mo><mfrac><mi>α</mi><mi>r</mi></mfrac><mi>B</mi><mi>A</mi></mrow></mstyle></mrow></menclose><mo>,</mo><mstyle scriptlevel="0"><mspace width="2em"></mspace></mstyle><mi>B</mi><mo>∈</mo><msup><mrow data-mjx-texclass="ORD"><mi mathvariant="double-struck">R</mi></mrow><mrow data-mjx-texclass="ORD"><mi>d</mi><mo>×</mo><mi>r</mi></mrow></msup><mo>,</mo><mtext>&nbsp;</mtext><mi>A</mi><mo>∈</mo><msup><mrow data-mjx-texclass="ORD"><mi mathvariant="double-struck">R</mi></mrow><mrow data-mjx-texclass="ORD"><mi>r</mi><mo>×</mo><mi>d</mi></mrow></msup></math></span></p>
+<div class="code-block"><div class="plot"><img src="figure-19.svg" alt="Large Language Models diagram 19"></div><pre><code class="language-d3">var W = 640, H = 240;
+var svg = d3.select(container).append("svg").attr("viewBox", "0 0 " + W + " " + H).attr("width", "100%").style("max-width", W + "px").style("background", "#fff").attr("font-family", "sans-serif");
+function mat(x, y, w, h, c, t, s) {
+  svg.append("rect").attr("x", x).attr("y", y).attr("width", w).attr("height", h).attr("fill", c).attr("stroke", "#333");
+  svg.append("text").attr("x", x + w / 2).attr("y", 200).attr("text-anchor", "middle").attr("font-size", 14).attr("font-weight", "bold").text(t);
+  svg.append("text").attr("x", x + w / 2).attr("y", 220).attr("text-anchor", "middle").attr("font-size", 12).attr("fill", "#555").text(s);
+}
+mat(40, 30, 140, 140, "#ccc", "W (frozen)", "d × d");
+mat(280, 30, 28, 140, "#f2b84b", "B (trained)", "d × r");
+mat(420, 86, 140, 28, "#f2b84b", "A (trained)", "r × d");
+[["+", 230], ["×", 364]].forEach(function (p) { svg.append("text").attr("x", p[1]).attr("y", 108).attr("text-anchor", "middle").attr("font-size", 30).text(p[0]); });
+</code></pre></div>
+<p>🧮 With <span class="math" data-tex="$d = 4096$"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>d</mi><mo>=</mo><mn>4096</mn></math></span>, <span class="math" data-tex="$r = 8$"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>r</mi><mo>=</mo><mn>8</mn></math></span>: the full matrix has 16,777,216 weights, LoRA trains only 65,536 (<strong>0.39%</strong>). <strong>QLoRA</strong> also stores the frozen model in 4-bit.</p>
+<h3 id="64--prompt-rag-or-fine-tune">6.4 💡 Prompt, RAG or fine-tune?</h3>
+<table>
+<thead>
+<tr>
+<th align="left">Need</th>
+<th align="left">Try first</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">Different format or tone</td>
+<td align="left">Better prompt, a few examples</td>
+</tr>
+<tr>
+<td align="left">Fresh or private facts</td>
+<td align="left">RAG (§9.2)</td>
+</tr>
+<tr>
+<td align="left">Consistent behaviour at large scale</td>
+<td align="left">Fine-tuning</td>
+</tr>
+<tr>
+<td align="left">Smaller, cheaper model for one task</td>
+<td align="left">Distillation or fine-tuning</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="7-generating-text">7. Generating text</h2>
+<p>The model outputs logits <span class="math" data-tex="$z$"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>z</mi></math></span>. A <strong>decoding strategy</strong> turns them into a token.</p>
+<h3 id="71--temperature">7.1 🔴 Temperature</h3>
+<p><span class="math" data-tex="$$
+\boxed{p_i = \frac{e^{z_i / T}}{\sum_j e^{z_j / T}}}
+$$"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><menclose notation="box"><mrow data-mjx-texclass="ORD"><mstyle displaystyle="true" scriptlevel="0"><mrow data-mjx-texclass="ORD"><msub><mi>p</mi><mi>i</mi></msub><mo>=</mo><mfrac><msup><mi>e</mi><mrow data-mjx-texclass="ORD"><msub><mi>z</mi><mi>i</mi></msub><mrow data-mjx-texclass="ORD"><mo>/</mo></mrow><mi>T</mi></mrow></msup><mrow><munder><mo data-mjx-texclass="OP">∑</mo><mi>j</mi></munder><msup><mi>e</mi><mrow data-mjx-texclass="ORD"><msub><mi>z</mi><mi>j</mi></msub><mrow data-mjx-texclass="ORD"><mo>/</mo></mrow><mi>T</mi></mrow></msup></mrow></mfrac></mrow></mstyle></mrow></menclose></math></span></p>
+<div class="code-block"><div class="plot"><img src="figure-20.svg" alt="Large Language Models diagram 20"></div><pre><code class="language-d3">var z = [4, 3, 2, 1], names = ["blue", "clear", "grey", "green"];
+var svg = d3.select(container).append("svg").attr("viewBox", "0 0 720 260").attr("width", "100%").style("background", "#fff").attr("font-family", "sans-serif");
+[[0.5, "T = 0.5 (focused)", "#4e93cf"], [1, "T = 1 (as trained)", "#2e9e5b"], [2, "T = 2 (random)", "#d9453f"]].forEach(function (c, k) {
+  var e = z.map(function (v) { return Math.exp(v / c[0]); }), s = d3.sum(e), x0 = 20 + k * 240;
+  svg.append("text").attr("x", x0 + 100).attr("y", 24).attr("text-anchor", "middle").attr("font-weight", "bold").attr("font-size", 14).text(c[1]);
+  e.forEach(function (v, i) {
+    var p = v / s, h = p * 170;
+    svg.append("rect").attr("x", x0 + i * 50 + 6).attr("y", 220 - h).attr("width", 36).attr("height", h).attr("fill", c[2]);
+    svg.append("text").attr("x", x0 + i * 50 + 24).attr("y", 214 - h).attr("text-anchor", "middle").attr("font-size", 11).text(p.toFixed(2));
+    svg.append("text").attr("x", x0 + i * 50 + 24).attr("y", 238).attr("text-anchor", "middle").attr("font-size", 12).text(names[i]);
+  });
+});
+</code></pre></div>
+<h3 id="72--decoding-methods">7.2 🔵 Decoding methods</h3>
+<table>
+<thead>
+<tr>
+<th align="left">Method</th>
+<th align="left">How it chooses</th>
+<th align="left">Use for</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">Greedy</td>
+<td align="left">Always the most likely token</td>
+<td align="left">Extraction, simple facts</td>
+</tr>
+<tr>
+<td align="left">Beam search</td>
+<td align="left">Keeps several best partial sequences</td>
+<td align="left">Translation</td>
+</tr>
+<tr>
+<td align="left">Top-k</td>
+<td align="left">Samples from the <span class="math" data-tex="$k$"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi></math></span> most likely</td>
+<td align="left">Creative text</td>
+</tr>
+<tr>
+<td align="left">Top-p (nucleus)</td>
+<td align="left">Samples from the smallest set whose probability ≥ <span class="math" data-tex="$p$"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>p</mi></math></span></td>
+<td align="left">General chat</td>
+</tr>
+<tr>
+<td align="left">Min-p</td>
+<td align="left">Drops tokens below a fraction of the top probability</td>
+<td align="left">Higher temperatures</td>
+</tr>
+</tbody></table>
+<div class="code-block"><div class="plot"><img src="figure-21.svg" alt="Large Language Models diagram 21"></div><pre><code class="language-d3">var p = [0.45, 0.25, 0.15, 0.08, 0.04, 0.02, 0.01];
+var svg = d3.select(container).append("svg").attr("viewBox", "0 0 520 270").attr("width", "100%").style("max-width", "520px").style("background", "#fff").attr("font-family", "sans-serif");
+svg.append("text").attr("x", 260).attr("y", 24).attr("text-anchor", "middle").attr("font-weight", "bold").attr("font-size", 15).text("Top-p = 0.9: keep tokens until the total reaches 0.9");
+var cum = 0;
+p.forEach(function (v, i) {
+  var keep = cum &lt; 0.9; cum += v;
+  var x = 30 + i * 68, h = v * 370;
+  svg.append("rect").attr("x", x).attr("y", 220 - h).attr("width", 48).attr("height", h).attr("fill", keep ? "#4e93cf" : "#ccc");
+  svg.append("text").attr("x", x + 24).attr("y", 214 - h).attr("text-anchor", "middle").attr("font-size", 12).text(v.toFixed(2));
+  svg.append("text").attr("x", x + 24).attr("y", 238).attr("text-anchor", "middle").attr("font-size", 11).attr("fill", "#555").text("Σ " + cum.toFixed(2));
+});
+svg.append("text").attr("x", 260).attr("y", 262).attr("text-anchor", "middle").attr("font-size", 12).attr("fill", "#555").text("blue = can be sampled · grey = removed");
+</code></pre></div>
+<hr>
+<h2 id="8-making-inference-efficient">8. Making inference efficient</h2>
+<h3 id="81--two-phases">8.1 🟢 Two phases</h3>
+<table>
+<thead>
+<tr>
+<th align="left">Phase</th>
+<th align="left">Work</th>
+<th align="left">Limited by</th>
+<th align="left">Metric</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>Prefill</strong></td>
+<td align="left">Reads the whole prompt in parallel</td>
+<td align="left">Compute</td>
+<td align="left">Time to first token</td>
+</tr>
+<tr>
+<td align="left"><strong>Decode</strong></td>
+<td align="left">Generates one token at a time</td>
+<td align="left">Memory bandwidth</td>
+<td align="left">Tokens per second</td>
+</tr>
+</tbody></table>
+<h3 id="82--kv-cache">8.2 🔴 KV cache</h3>
+<p>Keys and values of earlier tokens never change under causal attention, so they are <strong>stored and reused</strong>.</p>
+<div class="code-block"><div class="plot"><img src="figure-22.svg" alt="Large Language Models diagram 22"></div><pre><code class="language-d3">var svg = d3.select(container).append("svg").attr("viewBox", "0 0 600 250").attr("width", "100%").style("max-width", "600px").style("background", "#fff").attr("font-family", "sans-serif");
+[4, 5, 6].forEach(function (n, r) {
+  var y = 45 + r * 62;
+  svg.append("text").attr("x", 20).attr("y", y + 25).attr("font-size", 13).text("step " + (r + 1));
+  for (var i = 0; i &lt; n; i++) {
+    var fresh = i === n - 1;
+    svg.append("rect").attr("x", 90 + i * 58).attr("y", y).attr("width", 50).attr("height", 40).attr("rx", 6).attr("fill", fresh ? "#f2b84b" : "#d7efd0").attr("stroke", "#444");
+    svg.append("text").attr("x", 115 + i * 58).attr("y", y + 25).attr("text-anchor", "middle").attr("font-size", 12).text("t" + (i + 1));
+  }
+});
+svg.append("text").attr("x", 300).attr("y", 24).attr("text-anchor", "middle").attr("font-weight", "bold").attr("font-size", 14).text("green = reused from cache · orange = newly computed");
+</code></pre></div>
+<p><span class="math" data-tex="$$
+\text{Cache bytes} = 2 \times L \times n_{kv} \times d_{head} \times \text{bytes per value} \times \text{tokens}
+$$"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mtext>Cache bytes</mtext><mo>=</mo><mn>2</mn><mo>×</mo><mi>L</mi><mo>×</mo><msub><mi>n</mi><mrow data-mjx-texclass="ORD"><mi>k</mi><mi>v</mi></mrow></msub><mo>×</mo><msub><mi>d</mi><mrow data-mjx-texclass="ORD"><mi>h</mi><mi>e</mi><mi>a</mi><mi>d</mi></mrow></msub><mo>×</mo><mtext>bytes per value</mtext><mo>×</mo><mtext>tokens</mtext></math></span></p>
+<p>🧮 Llama 3 8B: <span class="math" data-tex="$L = 32$"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>L</mi><mo>=</mo><mn>32</mn></math></span>, <span class="math" data-tex="$n_{kv} = 8$"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>n</mi><mrow data-mjx-texclass="ORD"><mi>k</mi><mi>v</mi></mrow></msub><mo>=</mo><mn>8</mn></math></span>, <span class="math" data-tex="$d_{head} = 128$"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>d</mi><mrow data-mjx-texclass="ORD"><mi>h</mi><mi>e</mi><mi>a</mi><mi>d</mi></mrow></msub><mo>=</mo><mn>128</mn></math></span>, 16-bit values gives 128 KiB per token, so <strong>1 GiB</strong> for 8,192 tokens.</p>
+<h3 id="83--quantization">8.3 🔵 Quantization</h3>
+<p>Store weights with fewer bits. 🧮 Memory for a 7-billion-parameter model (weights only):</p>
+<div class="code-block"><div class="plot"><img src="figure-23.svg" alt="Large Language Models diagram 23"></div><pre><code class="language-d3">var svg = d3.select(container).append("svg").attr("viewBox", "0 0 560 210").attr("width", "100%").style("max-width", "560px").style("background", "#fff").attr("font-family", "sans-serif");
+[["FP32", 28, "#d9453f"], ["FP16 / BF16", 14, "#f2a20c"], ["INT8", 7, "#4e93cf"], ["INT4", 3.5, "#2e9e5b"]].forEach(function (d, i) {
+  var y = 20 + i * 45;
+  svg.append("text").attr("x", 110).attr("y", y + 21).attr("text-anchor", "end").attr("font-size", 13).text(d[0]);
+  svg.append("rect").attr("x", 120).attr("y", y).attr("width", d[1] * 13).attr("height", 32).attr("fill", d[2]);
+  svg.append("text").attr("x", 128 + d[1] * 13).attr("y", y + 21).attr("font-size", 13).text(d[1] + " GB");
+});
+</code></pre></div>
+<h3 id="84--more-speed-ups">8.4 🟢 More speed-ups</h3>
+<table>
+<thead>
+<tr>
+<th align="left">Technique</th>
+<th align="left">Idea</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">Continuous batching</td>
+<td align="left">New requests join the batch as others finish</td>
+</tr>
+<tr>
+<td align="left">Speculative decoding</td>
+<td align="left">A small model drafts tokens, the large one checks them together</td>
+</tr>
+<tr>
+<td align="left">Prompt caching</td>
+<td align="left">Reuse the prefill of a repeated prefix</td>
+</tr>
+<tr>
+<td align="left">PagedAttention</td>
+<td align="left">Manage the KV cache in pages to reduce waste</td>
+</tr>
+<tr>
+<td align="left">Distillation</td>
+<td align="left">Train a small model to imitate a large one</td>
+</tr>
+<tr>
+<td align="left">Pruning</td>
+<td align="left">Remove weights or heads that matter little</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="9-using-llms-prompting-rag-agents">9. Using LLMs: prompting, RAG, agents</h2>
+<h3 id="91--prompting">9.1 🟢 Prompting</h3>
+<table>
+<thead>
+<tr>
+<th align="left">Technique</th>
+<th align="left">What you do</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">Zero-shot</td>
+<td align="left">Ask directly</td>
+</tr>
+<tr>
+<td align="left">Few-shot</td>
+<td align="left">Show a few input → output examples</td>
+</tr>
+<tr>
+<td align="left">Chain-of-thought</td>
+<td align="left">Ask it to reason step by step (reasoning models often do this unprompted)</td>
+</tr>
+<tr>
+<td align="left">Role and context</td>
+<td align="left">Say who the answer is for and why</td>
+</tr>
+<tr>
+<td align="left">Structured output</td>
+<td align="left">Specify JSON or a schema</td>
+</tr>
+<tr>
+<td align="left">Self-check</td>
+<td align="left">Ask it to verify against stated criteria</td>
+</tr>
+</tbody></table>
+<p>💡 <strong>A good prompt has:</strong> task, context, constraints, format, and an example if the format is unusual.</p>
+<blockquote>
+<p>❌ <code>Explain attention.</code></p>
+<p>✅ <code>Explain self-attention to a developer who knows matrix multiplication but not Transformers. Use one numeric example and stay under 200 words.</code></p>
+</blockquote>
+<h3 id="92--retrieval-augmented-generation-rag">9.2 🔴 Retrieval-Augmented Generation (RAG)</h3>
+<p>Look up relevant documents first, then let the model answer <strong>from them</strong>.</p>
+<div class="code-block"><div class="plot"><img src="figure-24.svg" alt="Large Language Models diagram 24"></div><pre><code class="language-d3">var svg = d3.select(container).append("svg").attr("viewBox", "0 0 760 270").attr("width", "100%").style("background", "#fff").attr("font-family", "sans-serif");
+svg.append("defs").append("marker").attr("id", "l9").attr("viewBox", "0 0 10 10").attr("refX", 9).attr("refY", 5).attr("markerWidth", 7).attr("markerHeight", 7).attr("orient", "auto").append("path").attr("d", "M0,0 L10,5 L0,10 z").attr("fill", "#444");
+function box(x, y, t, c) {
+  svg.append("rect").attr("x", x).attr("y", y).attr("width", 140).attr("height", 44).attr("rx", 9).attr("fill", c).attr("stroke", "#444");
+  svg.append("text").attr("x", x + 70).attr("y", y + 27).attr("text-anchor", "middle").attr("font-size", 13).text(t);
+}
+function arrow(a, b, c, d) { svg.append("line").attr("x1", a).attr("y1", b).attr("x2", c).attr("y2", d).attr("stroke", "#444").attr("marker-end", "url(#l9)"); }
+box(20, 40, "Documents", "#eee"); box(210, 40, "Split in chunks", "#e3eefa"); box(400, 40, "Embed", "#e3eefa"); box(590, 40, "Vector database", "#fff4d9");
+box(20, 180, "User question", "#e8f3e6"); box(210, 180, "Embed", "#e3eefa"); box(400, 180, "Prompt + top chunks", "#f3d0e4"); box(590, 180, "LLM answer", "#fdeaea");
+arrow(162, 62, 208, 62); arrow(352, 62, 398, 62); arrow(542, 62, 588, 62); arrow(162, 202, 208, 202); arrow(542, 202, 588, 202);
+arrow(300, 180, 610, 86); arrow(640, 86, 500, 178);
+svg.append("text").attr("x", 20).attr("y", 24).attr("font-size", 13).attr("font-weight", "bold").text("Indexing (done once)");
+svg.append("text").attr("x", 20).attr("y", 254).attr("font-size", 13).attr("font-weight", "bold").text("Query time");
+</code></pre></div>
+<p><strong>Improvements:</strong> hybrid search (keywords + vectors), a reranker, sensible chunk size with overlap, and asking the model to cite its chunks.</p>
+<h3 id="93--agents-and-tool-use">9.3 🔴 Agents and tool use</h3>
+<p>An <strong>agent</strong> is a model in a loop that can call tools (search, code, APIs), read the results and decide the next step.</p>
+<div class="code-block"><div class="plot"><img src="figure-25.svg" alt="Large Language Models diagram 25"></div><pre><code class="language-d3">var svg = d3.select(container).append("svg").attr("viewBox", "0 0 520 320").attr("width", "100%").style("max-width", "520px").style("background", "#fff").attr("font-family", "sans-serif");
+svg.append("defs").append("marker").attr("id", "l10").attr("viewBox", "0 0 10 10").attr("refX", 9).attr("refY", 5).attr("markerWidth", 7).attr("markerHeight", 7).attr("orient", "auto").append("path").attr("d", "M0,0 L10,5 L0,10 z").attr("fill", "#444");
+var n = [["Think / plan", 260, 50, "#e3eefa"], ["Call a tool", 420, 160, "#fff4d9"], ["Read result", 260, 270, "#e8f3e6"], ["Goal met?", 100, 160, "#f3d0e4"]];
+n.forEach(function (d, i) {
+  var b = n[(i + 1) % 4], dx = b[1] - d[1], dy = b[2] - d[2];
+  svg.append("line").attr("x1", d[1] + dx * 0.3).attr("y1", d[2] + dy * 0.3).attr("x2", d[1] + dx * 0.72).attr("y2", d[2] + dy * 0.72).attr("stroke", "#444").attr("stroke-width", 2).attr("marker-end", "url(#l10)");
+  svg.append("ellipse").attr("cx", d[1]).attr("cy", d[2]).attr("rx", 72).attr("ry", 32).attr("fill", d[3]).attr("stroke", "#444");
+  svg.append("text").attr("x", d[1]).attr("y", d[2] + 5).attr("text-anchor", "middle").attr("font-size", 14).text(d[0]);
+});
+svg.append("text").attr("x", 260).attr("y", 165).attr("text-anchor", "middle").attr("font-size", 13).attr("fill", "#555").text("repeat until done");
+</code></pre></div>
+<hr>
+<h2 id="10-evaluation-limits-and-safety">10. Evaluation, limits and safety</h2>
+<h3 id="101--how-to-measure">10.1 🔵 How to measure</h3>
+<table>
+<thead>
+<tr>
+<th align="left">What</th>
+<th align="left">Metric or benchmark</th>
+<th align="left">Caveat</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">Language modelling</td>
+<td align="left">Perplexity</td>
+<td align="left">Not the same as usefulness</td>
+</tr>
+<tr>
+<td align="left">Knowledge</td>
+<td align="left">MMLU</td>
+<td align="left">Can leak into training data</td>
+</tr>
+<tr>
+<td align="left">Math</td>
+<td align="left">GSM8K, MATH</td>
+<td align="left">Small ones are saturated</td>
+</tr>
+<tr>
+<td align="left">Code</td>
+<td align="left">HumanEval, SWE-bench</td>
+<td align="left">Test quality matters</td>
+</tr>
+<tr>
+<td align="left">Chat preference</td>
+<td align="left">Human votes (Arena)</td>
+<td align="left">Favours style and length</td>
+</tr>
+<tr>
+<td align="left">Your product</td>
+<td align="left"><strong>Your own test set</strong></td>
+<td align="left">The most relevant one</td>
+</tr>
+</tbody></table>
+<h3 id="102--limitations">10.2 🔴 Limitations</h3>
+<table>
+<thead>
+<tr>
+<th align="left">Problem</th>
+<th align="left">Why it happens</th>
+<th align="left">Mitigation</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">Hallucination</td>
+<td align="left">Trained to produce plausible text</td>
+<td align="left">RAG, citations, verification</td>
+</tr>
+<tr>
+<td align="left">Knowledge cutoff</td>
+<td align="left">Training data ends at a date</td>
+<td align="left">Search tools, RAG</td>
+</tr>
+<tr>
+<td align="left">Arithmetic slips</td>
+<td align="left">Predicts digits, does not execute</td>
+<td align="left">Code tool</td>
+</tr>
+<tr>
+<td align="left">Character counting</td>
+<td align="left">Sees tokens, not letters</td>
+<td align="left">Code tool</td>
+</tr>
+<tr>
+<td align="left">Bias</td>
+<td align="left">Learned from human data</td>
+<td align="left">Evaluation, data curation</td>
+</tr>
+<tr>
+<td align="left">Lost in long context</td>
+<td align="left">Attention to middle parts can weaken</td>
+<td align="left">Put key facts near start or end</td>
+</tr>
+</tbody></table>
+<h3 id="103--safety-and-security">10.3 🔴 Safety and security</h3>
+<ul>
+<li><strong>Prompt injection:</strong> text in a web page or file pretends to be instructions. Treat retrieved content as data, limit tool permissions, and confirm risky actions.</li>
+<li><strong>Jailbreaks:</strong> prompts that try to bypass safety training. Use layered filters and red-teaming.</li>
+<li><strong>Data leakage:</strong> do not put secrets in prompts or training data.</li>
+<li><strong>Unsafe output:</strong> never run generated code or SQL without checks or a sandbox.</li>
+</ul>
+<div class="code-block"><div class="plot"><img src="figure-26.svg" alt="Large Language Models diagram 26"></div><pre><code class="language-d3">var svg = d3.select(container).append("svg").attr("viewBox", "0 0 700 130").attr("width", "100%").style("max-width", "700px").style("background", "#fff").attr("font-family", "sans-serif");
+[["Input filter", "#e3eefa"], ["Aligned model", "#e8f3e6"], ["Output filter", "#fff4d9"], ["Tool permissions", "#f3d0e4"], ["Human review", "#fdeaea"]].forEach(function (d, i) {
+  svg.append("rect").attr("x", 15 + i * 137).attr("y", 40).attr("width", 122).attr("height", 55).attr("rx", 9).attr("fill", d[1]).attr("stroke", "#444");
+  svg.append("text").attr("x", 76 + i * 137).attr("y", 73).attr("text-anchor", "middle").attr("font-size", 13).text(d[0]);
+});
+svg.append("text").attr("x", 350).attr("y", 22).attr("text-anchor", "middle").attr("font-weight", "bold").attr("font-size", 14).text("Defence in depth: no single layer is enough");
+</code></pre></div>
+<hr>
+<h2 id="11-quick-reference">11. Quick reference</h2>
+<h3 id="all-the-formulas-at-a-glance">All the formulas at a glance</h3>
+<table>
+<thead>
+<tr>
+<th align="left">Topic</th>
+<th align="left">Formula</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">Language model</td>
+<td align="left"><span class="math" data-tex="$P(x_{1:T}) = \prod_t P(x_t \mid x_{&lt;t})$"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>P</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mrow data-mjx-texclass="ORD"><mn>1</mn><mo>:</mo><mi>T</mi></mrow></msub><mo stretchy="false">)</mo><mo>=</mo><munder><mo data-mjx-texclass="OP">∏</mo><mi>t</mi></munder><mi>P</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mi>t</mi></msub><mo>∣</mo><msub><mi>x</mi><mrow data-mjx-texclass="ORD"><mo>&lt;</mo><mi>t</mi></mrow></msub><mo stretchy="false">)</mo></math></span></td>
+</tr>
+<tr>
+<td align="left">Attention</td>
+<td align="left"><span class="math" data-tex="$\text{softmax}(QK^T/\sqrt{d_k} + M)\,V$"><math xmlns="http://www.w3.org/1998/Math/MathML"><mtext>softmax</mtext><mo stretchy="false">(</mo><mi>Q</mi><msup><mi>K</mi><mi>T</mi></msup><mrow data-mjx-texclass="ORD"><mo>/</mo></mrow><msqrt><msub><mi>d</mi><mi>k</mi></msub></msqrt><mo>+</mo><mi>M</mi><mo stretchy="false">)</mo><mstyle scriptlevel="0"><mspace width="0.167em"></mspace></mstyle><mi>V</mi></math></span></td>
+</tr>
+<tr>
+<td align="left">Transformer block</td>
+<td align="left"><span class="math" data-tex="$h = x + \text{Attn}(\text{Norm}(x)),\ y = h + \text{FFN}(\text{Norm}(h))$"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>h</mi><mo>=</mo><mi>x</mi><mo>+</mo><mtext>Attn</mtext><mo stretchy="false">(</mo><mtext>Norm</mtext><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo>,</mo><mtext>&nbsp;</mtext><mi>y</mi><mo>=</mo><mi>h</mi><mo>+</mo><mtext>FFN</mtext><mo stretchy="false">(</mo><mtext>Norm</mtext><mo stretchy="false">(</mo><mi>h</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></math></span></td>
+</tr>
+<tr>
+<td align="left">Loss / perplexity</td>
+<td align="left"><span class="math" data-tex="$L = -\frac1T\sum \log p(x_t),\ e^{L}$"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>L</mi><mo>=</mo><mo>−</mo><mfrac><mn>1</mn><mi>T</mi></mfrac><mo data-mjx-texclass="OP">∑</mo><mi>log</mi><mo data-mjx-texclass="NONE">⁡</mo><mi>p</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mi>t</mi></msub><mo stretchy="false">)</mo><mo>,</mo><mtext>&nbsp;</mtext><msup><mi>e</mi><mrow data-mjx-texclass="ORD"><mi>L</mi></mrow></msup></math></span></td>
+</tr>
+<tr>
+<td align="left">Training compute</td>
+<td align="left"><span class="math" data-tex="$\approx 6ND$"><math xmlns="http://www.w3.org/1998/Math/MathML"><mo>≈</mo><mn>6</mn><mi>N</mi><mi>D</mi></math></span></td>
+</tr>
+<tr>
+<td align="left">Temperature</td>
+<td align="left"><span class="math" data-tex="$p_i \propto e^{z_i/T}$"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>p</mi><mi>i</mi></msub><mo>∝</mo><msup><mi>e</mi><mrow data-mjx-texclass="ORD"><msub><mi>z</mi><mi>i</mi></msub><mrow data-mjx-texclass="ORD"><mo>/</mo></mrow><mi>T</mi></mrow></msup></math></span></td>
+</tr>
+<tr>
+<td align="left">LoRA</td>
+<td align="left"><span class="math" data-tex="$W&#x27; = W + \frac{\alpha}{r}BA$"><math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>W</mi><mo data-mjx-alternate="1">′</mo></msup><mo>=</mo><mi>W</mi><mo>+</mo><mfrac><mi>α</mi><mi>r</mi></mfrac><mi>B</mi><mi>A</mi></math></span></td>
+</tr>
+<tr>
+<td align="left">Cosine similarity</td>
+<td align="left"><span class="math" data-tex="$u\cdot v / (\lVert u\rVert\lVert v\rVert)$"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>u</mi><mo>⋅</mo><mi>v</mi><mrow data-mjx-texclass="ORD"><mo>/</mo></mrow><mo stretchy="false">(</mo><mo data-mjx-texclass="OPEN" fence="false" stretchy="false">‖</mo><mi>u</mi><mo data-mjx-texclass="CLOSE" fence="false" stretchy="false">‖</mo><mo data-mjx-texclass="OPEN" fence="false" stretchy="false">‖</mo><mi>v</mi><mo data-mjx-texclass="CLOSE" fence="false" stretchy="false">‖</mo><mo stretchy="false">)</mo></math></span></td>
+</tr>
+</tbody></table>
+<h3 id="glossary">Glossary</h3>
+<table>
+<thead>
+<tr>
+<th align="left">Term</th>
+<th align="left">Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">Token</td>
+<td align="left">Unit of text the model reads and writes</td>
+</tr>
+<tr>
+<td align="left">Context window</td>
+<td align="left">Maximum tokens the model can use at once</td>
+</tr>
+<tr>
+<td align="left">Parameters</td>
+<td align="left">Learned weights</td>
+</tr>
+<tr>
+<td align="left">Base model</td>
+<td align="left">Pretrained only</td>
+</tr>
+<tr>
+<td align="left">Instruct / chat model</td>
+<td align="left">Tuned to follow instructions</td>
+</tr>
+<tr>
+<td align="left">Inference</td>
+<td align="left">Running the trained model</td>
+</tr>
+<tr>
+<td align="left">Embedding</td>
+<td align="left">Vector that represents a token or text</td>
+</tr>
+<tr>
+<td align="left">Hallucination</td>
+<td align="left">Confident but false output</td>
+</tr>
+<tr>
+<td align="left">Grounding</td>
+<td align="left">Basing answers on supplied sources</td>
+</tr>
+<tr>
+<td align="left">Open-weight</td>
+<td align="left">Weights can be downloaded</td>
+</tr>
+</tbody></table>
+<h3 id="self-test">Self-test</h3>
+<ol>
+<li>Why divide by <span class="math" data-tex="$\sqrt{d_k}$"><math xmlns="http://www.w3.org/1998/Math/MathML"><msqrt><msub><mi>d</mi><mi>k</mi></msub></msqrt></math></span> in attention?</li>
+<li>What does the causal mask prevent?</li>
+<li>Why does the KV cache speed up decoding?</li>
+<li>When would you choose RAG over fine-tuning?</li>
+</ol>
+<details><summary>Answers</summary>
+
+<ol>
+<li>To stop large scores from saturating softmax. 2. Seeing future tokens. 3. Old keys and values are not recomputed. 4. When facts are private or change often.</li>
+</ol>
+</details>
+
+<!-- POST BODY END -->
+</div>
+<nav class="more-guides" aria-label="Related guides"><strong>More in Computer Science</strong><div><a href="../computer-organization/">Computer Organization ↗</a><a href="../algorithms/">Algorithms &amp; Data Structures ↗</a><a href="../assembly/">Assembly Language ↗</a><a href="../../#cat-4">View all 11</a></div></nav><div class="neighbors" role="navigation" aria-label="Adjacent cheat sheets"><a rel="prev" href="../deep-learning/"><small>← Previous</small><strong>Deep Learning</strong><span>Computer Science</span></a><a rel="next" href="../local-mac/"><small>Next →</small><strong>Local MAC Addresses</strong><span>Computer Science</span></a></div><a class="back" href="../../#library">← All cheat sheets</a></div>
+<aside id="outline"><b data-i="onThisPage">On this page</b><a href="#1-what-is-an-llm">1. What is an LLM?</a><a href="#2-tokens-and-embeddings">2. Tokens and embeddings</a><a href="#3-attention">3. Attention</a><a href="#4-the-transformer">4. The Transformer</a><a href="#5-pretraining">5. Pretraining</a><a href="#6-fine-tuning-and-alignment">6. Fine-tuning and alignment</a><a href="#7-generating-text">7. Generating text</a><a href="#8-making-inference-efficient">8. Making inference efficient</a><a href="#9-using-llms-prompting-rag-agents">9. Using LLMs: prompting, RAG, agents</a><a href="#10-evaluation-limits-and-safety">10. Evaluation, limits and safety</a><a href="#11-quick-reference">11. Quick reference</a></aside></div>
+<div class="floats"><button class="settings" aria-label="Reading settings" title="Settings"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 7h5m4 0h11M2 17h11m4 0h5"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg></button><a href="#top" aria-label="Back to top">↑</a></div>
+<dialog id="prefs"><div class="cap"><strong data-i="settings">Settings</strong><button data-close aria-label="Close">✕</button></div><div id="options"></div></dialog>
+<dialog id="zoom"><button data-close aria-label="Close">✕</button><img alt="Expanded diagram"></dialog>
+</main>
+<footer><div class="wrap"><div class="columns"><div><a class="brand" href="../../"><img src="../../assets/mark.svg" width="36" height="36" alt="">CheatNotes</a><p>Open-source references for programming, databases, and security.</p><a href="mailto:awjunaid@proton.me">awjunaid@proton.me</a></div><div><h2>Explore</h2><a href="../../#library">Cheat sheets</a><a href="../../#bookmarks">Bookmarks</a><a href="../../about/">About us</a></div><div><h2>Community</h2><a href="../../contribution/">Contribute</a><a href="../../contact/">Contact</a><a href="https://github.com/cheatnotes/cheatnotes">GitHub ↗</a></div><div><h2>Policies</h2><a href="../../privacy-policy/">Privacy policy</a><a href="../../terms-and-conditions/">Terms and conditions</a><a href="https://github.com/cheatnotes/cheatnotes/blob/main/SECURITY.md">Security policy ↗</a></div></div><div class="bottom"><span>© <span id="year">2026</span> Cheat Notes For Dummies</span><div><button id="sharelink">Copy page link</button><a href="#top">Back to top ↑</a></div></div></div></footer><div role="status" id="toast"></div><script defer src="../../assets/common.js"></script>
+<script src="../../assets/vendor/purify.js"></script>
+<script src="../../assets/vendor/marked.js"></script>
+<script src="../../assets/markdown.js"></script>
+<script src="../../assets/reader.js"></script><script>if(location.protocol==='file:')for(const a of document.links){const h=a.getAttribute('href');if(h && /^\.\.?\/[^#]*\/(?:#.*)?$|^\.\.?\/?(?:#.*)?$/.test(h))a.href=h.replace(/\/(?=#|$)/,'/index.html')}</script><script src="../../assets/header.js"></script><a class="support-fallback" href="https://www.buymeacoffee.com/awjunaid" target="_blank" rel="noopener noreferrer">Buy me a coffee ↗</a>
+<script defer data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="awjunaid" data-description="Support me on Buy me a coffee!" data-message="Support my work and help me create more free cybersecurity, programming, and technical resources." data-color="#FF5F5F" data-position="Right" data-x_margin="18" data-y_margin="18"></script></body></html>

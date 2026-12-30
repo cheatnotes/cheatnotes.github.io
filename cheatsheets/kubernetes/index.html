@@ -1,0 +1,810 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="tR05lOekMlvyW2aQhkb6RSHb5uMJy-KS9ENMnnBA7nk" />
+<meta name="msvalidate.01" content="C478675322B3A175B29EBD6032D910E5" />
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TB678975"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kubernetes Cheat Sheet | CheatNotes</title>
+<meta name="description" content="Kubernetes cheat sheet. Deploy replicas, check rollout health and reach a local development workload with kubectl.">
+<link rel="canonical" href="https://cheatnotes.github.io/cheatsheets/kubernetes/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="theme-color" content="#f2fcf6">
+<meta name="application-name" content="CheatNotes">
+<meta name="author" content="CheatNotes">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="CheatNotes">
+<meta property="og:url" content="https://cheatnotes.github.io/cheatsheets/kubernetes/">
+<meta property="og:title" content="Kubernetes Cheat Sheet | CheatNotes">
+<meta property="og:description" content="Kubernetes cheat sheet. Deploy replicas, check rollout health and reach a local development workload with kubectl.">
+<meta property="og:image" content="https://cheatnotes.github.io/social-images/kubernetes.png">
+<meta property="og:image:secure_url" content="https://cheatnotes.github.io/social-images/kubernetes.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kubernetes Cheat Sheet by CheatNotes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Kubernetes Cheat Sheet | CheatNotes">
+<meta name="twitter:description" content="Kubernetes cheat sheet. Deploy replicas, check rollout health and reach a local development workload with kubectl.">
+<meta name="twitter:image" content="https://cheatnotes.github.io/social-images/kubernetes-twitter.png">
+<meta name="twitter:image:alt" content="Kubernetes Cheat Sheet by CheatNotes">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Kubernetes Cheat Sheet", "description": "Kubernetes cheat sheet. Deploy replicas, check rollout health and reach a local development workload with kubectl.", "url": "https://cheatnotes.github.io/cheatsheets/kubernetes/", "mainEntityOfPage": "https://cheatnotes.github.io/cheatsheets/kubernetes/", "author": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/"}, "image": "https://cheatnotes.github.io/social-images/kubernetes.png", "inLanguage": "en", "keywords": ["Kubernetes Cheat Sheet", "DevOps Tools", "Kubernetes examples", "Kubernetes reference"], "articleSection": "DevOps Tools", "publisher": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/", "logo": "https://cheatnotes.github.io/assets/apple-touch-icon.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CheatNotes", "item": "https://cheatnotes.github.io/"}, {"@type": "ListItem", "position": 2, "name": "DevOps Tools", "item": "https://cheatnotes.github.io/#cat-8"}, {"@type": "ListItem", "position": 3, "name": "Kubernetes Cheat Sheet", "item": "https://cheatnotes.github.io/cheatsheets/kubernetes/"}]}]}</script>
+<link rel="stylesheet" href="../../assets/site.css"><meta name="keywords" content="Kubernetes Cheat Sheet, DevOps Tools, Kubernetes examples, Kubernetes reference"><link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/markdown.css">
+<link rel="stylesheet" href="../../assets/header.css">
+<link rel="stylesheet" href="../../assets/commands.css"></head>
+<body id="top">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TB678975" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<header class="mast"><div class="wrap">
+<a class="brand" href="../../" aria-label="CheatNotes home"><img src="../../assets/mark.svg" width="36" height="36" alt=""><span>Cheat<b>Notes</b></span></a>
+<nav aria-label="Main" id="main-nav"><a id="browse" aria-current="true" href="../../#library"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m16 6 4 14" />
+  <path d="M12 6v14" />
+  <path d="M8 8v12" />
+  <path d="M4 4v16" />
+</svg>Cheat sheets</a><a id="saved" href="../../#bookmarks"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+</svg>Bookmarks<span id="count"></span></a><a  href="../../contribution/">Contribute</a><a id="about" href="../../about/">About</a><a class="reach" href="../../contact/">Contact</a></nav>
+<div class="head-tools"><a class="head-find" aria-label="Search cheat sheets" title="Search cheat sheets" href="../../#find-"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" />
+</svg></a>
+<a class="github" href="https://github.com/cheatnotes/cheatnotes.github.io" target="_blank" rel="noopener" aria-label="GitHub repository"><img src="../../assets/github.svg" width="19" height="19" alt=""><span>GitHub</span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg></a>
+<button class="menu-btn" aria-controls="main-nav" aria-expanded="false" aria-label="Open navigation"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <line x1="4" x2="20" y1="12" y2="12" />
+  <line x1="4" x2="20" y1="6" y2="6" />
+  <line x1="4" x2="20" y1="18" y2="18" />
+</svg></button></div>
+</div></header>
+<main id="reader" data-slug="kubernetes">
+<div id="progressline"></div>
+<div class="strip"><div class="crumbs"><a href="../../">Home</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><a href="../../#cat-8">DevOps Tools</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><strong>Kubernetes</strong></div>
+<div class="controls"><button id="sides" data-i="docsBtn">Docs</button><button id="tocToggle" data-i="onThisPage">On this page</button><button id="theme">Light</button><button class="settings" data-i="settings">Settings</button></div></div>
+<div class="columns3">
+<aside id="libraryside" aria-label="Cheat sheet navigation"><div class="libhead"><div class="tabbar"><button id="libtab" aria-pressed="true">Library · 182</button><button id="topictab" aria-pressed="false">Topics</button></div><label class="libsearch"><i class="glyph search-icon"></i><input type="search" id="filtertopic" autocomplete="off" aria-label="Search cheat sheets" placeholder="Search sheets…"></label></div><div id="directory"><details data-category="Programming"><summary>Programming<span>27</span></summary><a href="../assembly-language/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../c/"><img src="../../assets/c.svg" width="17" height="17" alt="">C</a><a href="../csharp/"><img src="../../assets/csharp.svg" width="17" height="17" alt="">C#</a><a href="../cpp/"><img src="../../assets/cplusplus.svg" width="17" height="17" alt="">C++</a><a href="../dart/"><img src="../../assets/dart.svg" width="17" height="17" alt="">Dart</a><a href="../erlang/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Erlang</a><a href="../fortran/"><img src="../../assets/icons/sigma.svg" width="17" height="17" alt="">Fortran</a><a href="../go/"><img src="../../assets/go.svg" width="17" height="17" alt="">Go</a><a href="../java/"><img src="../../assets/java.svg" width="17" height="17" alt="">Java</a><a href="../javascript/"><img src="../../assets/javascript.svg" width="17" height="17" alt="">JavaScript</a><a href="../json/"><img src="../../assets/icons/braces.svg" width="17" height="17" alt="">JSON</a><a href="../julia/"><img src="../../assets/icons/orbit.svg" width="17" height="17" alt="">Julia</a><a href="../kotlin/"><img src="../../assets/kotlin.svg" width="17" height="17" alt="">Kotlin</a><a href="../mastering-python/"><img src="../../assets/icons/book-marked.svg" width="17" height="17" alt="">Mastering Python</a><a href="../matlab/"><img src="../../assets/icons/chart-spline.svg" width="17" height="17" alt="">MATLAB</a><a href="../perl/"><img src="../../assets/perl.svg" width="17" height="17" alt="">Perl</a><a href="../php/"><img src="../../assets/php.svg" width="17" height="17" alt="">PHP</a><a href="../powershell-reference/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">PowerShell Essentials</a><a href="../python/"><img src="../../assets/python.svg" width="17" height="17" alt="">Python</a><a href="../r/"><img src="../../assets/icons/chart-scatter.svg" width="17" height="17" alt="">R</a><a href="../ruby/"><img src="../../assets/ruby.svg" width="17" height="17" alt="">Ruby</a><a href="../rust/"><img src="../../assets/rust.svg" width="17" height="17" alt="">Rust</a><a href="../secure-scripting/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">Secure Scripting</a><a href="../swift/"><img src="../../assets/swift.svg" width="17" height="17" alt="">Swift</a><a href="../typescript/"><img src="../../assets/typescript.svg" width="17" height="17" alt="">TypeScript</a><a href="../webassembly/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">WebAssembly</a><a href="../windows-batch/"><img src="../../assets/icons/file-code.svg" width="17" height="17" alt="">Windows Batch</a></details><details data-category="Databases"><summary>Databases<span>13</span></summary><a href="../database-controls/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Hardening</a><a href="../elasticsearch/"><img src="../../assets/elasticsearch.svg" width="17" height="17" alt="">Elasticsearch</a><a href="../mariadb/"><img src="../../assets/mariadb.svg" width="17" height="17" alt="">MariaDB</a><a href="../mongodb/"><img src="../../assets/mongodb.svg" width="17" height="17" alt="">MongoDB</a><a href="../mysql/"><img src="../../assets/mysql.svg" width="17" height="17" alt="">MySQL</a><a href="../nosql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">NoSQL</a><a href="../oracledb/"><img src="../../assets/oracle.svg" width="17" height="17" alt="">Oracle Database</a><a href="../postgresql/"><img src="../../assets/postgresql.svg" width="17" height="17" alt="">PostgreSQL</a><a href="../redis/"><img src="../../assets/redis.svg" width="17" height="17" alt="">Redis</a><a href="../query-design/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">Secure Query Design</a><a href="../sql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">SQL</a><a href="../mssql/"><img src="../../assets/microsoftsqlserver.svg" width="17" height="17" alt="">SQL Server</a><a href="../sqlite/"><img src="../../assets/sqlite.svg" width="17" height="17" alt="">SQLite</a></details><details data-category="Security"><summary>Security<span>25</span></summary><a href="../access-models/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Access Control Models</a><a href="../cryptography/"><img src="../../assets/icons/lock-keyhole.svg" width="17" height="17" alt="">Applied Cryptography</a><a href="../assessment-scope/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Assessment Scope</a><a href="../defensive-tools/"><img src="../../assets/icons/shield-plus.svg" width="17" height="17" alt="">Defensive Security Tools</a><a href="../dependency-audits/"><img src="../../assets/icons/package-check.svg" width="17" height="17" alt="">Dependency Audits</a><a href="../forensic-response/"><img src="../../assets/icons/fingerprint.svg" width="17" height="17" alt="">Forensic Response</a><a href="../framework-controls/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">Framework Security</a><a href="../hardware-controls/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Hardware Protection</a><a href="../js-sql-injection/"><img src="../../assets/icons/file-lock-2.svg" width="17" height="17" alt="">JavaScript SQL Safety</a><a href="../layer-2-security/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Layer 2 Security</a><a href="../layered-controls/"><img src="../../assets/icons/shield.svg" width="17" height="17" alt="">Layered Defenses</a><a href="../osint-ethics/"><img src="../../assets/icons/scale.svg" width="17" height="17" alt="">OSINT Ethics</a><a href="../owasp-checklist/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">OWASP Review Checklist</a><a href="../owasp-concepts/"><img src="../../assets/icons/book-open.svg" width="17" height="17" alt="">OWASP Risk Concepts</a><a href="../owasp-top-10/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">OWASP Top 10</a><a href="../privilege-review/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Privilege Review</a><a href="../responsible-reporting/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Responsible Disclosure</a><a href="../tool-governance/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Security Tool Controls</a><a href="../session-security/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Session Security</a><a href="../startup-audit/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">Startup Auditing</a><a href="../stored-sqli/"><img src="../../assets/icons/database-backup.svg" width="17" height="17" alt="">Stored SQL Injection Prevention</a><a href="../union-sql-injection-attack/"><img src="../../assets/icons/combine.svg" width="17" height="17" alt="">UNION SQL Injection Prevention</a><a href="../web-ctf/"><img src="../../assets/icons/flag.svg" width="17" height="17" alt="">Web CTF Defense</a><a href="../web-assessment/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Web Security Reviews</a><a href="../browser-security/"><img src="../../assets/icons/panels-top-left.svg" width="17" height="17" alt="">XSS Prevention</a></details><details data-category="Computer Science"><summary>Computer Science<span>11</span></summary><a href="../algorithms/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Algorithms &amp; Data Structures</a><a href="../assembly/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../binary-foundations/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Binary Foundations</a><a href="../computer-circuits/"><img src="../../assets/icons/circuit-board.svg" width="17" height="17" alt="">Computer Circuits</a><a href="../hardware/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Hardware</a><a href="../computer-organization/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Organization</a><a href="../computer-vision/"><img src="../../assets/icons/scan-eye.svg" width="17" height="17" alt="">Computer Vision</a><a href="../deep-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Deep Learning</a><a href="../large-language-models/"><img src="../../assets/icons/messages-square.svg" width="17" height="17" alt="">Large Language Models</a><a href="../local-mac/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Local MAC Addresses</a><a href="../machine-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Machine Learning</a></details><details data-category="Infrastructure"><summary>Infrastructure<span>13</span></summary><a href="../cisco-ios/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">Cisco IOS</a><a href="../cloud-systems/"><img src="../../assets/icons/cloud.svg" width="17" height="17" alt="">Cloud Systems</a><a href="../networking/"><img src="../../assets/icons/globe.svg" width="17" height="17" alt="">Computer Networking</a><a href="../container-controls/"><img src="../../assets/icons/container.svg" width="17" height="17" alt="">Container Security</a><a href="../devops/"><img src="../../assets/icons/infinity.svg" width="17" height="17" alt="">DevOps Engineering</a><a href="../industrial-security/"><img src="../../assets/icons/factory.svg" width="17" height="17" alt="">Industrial Security</a><a href="../ip-headers/"><img src="../../assets/icons/layers.svg" width="17" height="17" alt="">IP Packet Headers</a><a href="../network-boundaries/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Network Boundaries</a><a href="../service-ports/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Network Service Ports</a><a href="../tcp-ip/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">TCP/IP</a><a href="../tcpdump/"><img src="../../assets/icons/cable.svg" width="17" height="17" alt="">tcpdump</a><a href="../windows-cmd/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Windows CMD</a><a href="../wireshark/"><img src="../../assets/icons/activity.svg" width="17" height="17" alt="">Wireshark Filters</a></details><details data-category="Further Reading"><summary>Further Reading<span>8</span></summary><a href="../arp-defense/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">ARP Defense</a><a href="../database-systems/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Systems</a><a href="../kali-administration/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Kali Linux Administration</a><a href="../quantum-foundations/"><img src="../../assets/icons/atom.svg" width="17" height="17" alt="">Quantum Mechanics</a><a href="../search-operators/"><img src="../../assets/icons/search.svg" width="17" height="17" alt="">Search Operators</a><a href="../security-reporting/"><img src="../../assets/icons/file-check-2.svg" width="17" height="17" alt="">Security Assessment Reporting</a><a href="../social-engineering-defense/"><img src="../../assets/icons/users-round.svg" width="17" height="17" alt="">Social Engineering Defense</a><a href="../human-brain/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">The Human Brain</a></details><details data-category="Frameworks"><summary>Frameworks<span>20</span></summary><a href="../angular/"><img src="../../assets/icons/fw-angular.svg" width="17" height="17" alt="">Angular</a><a href="../aspnet-core/"><img src="../../assets/icons/fw-aspnet-core.svg" width="17" height="17" alt="">ASP.NET Core</a><a href="../astro/"><img src="../../assets/icons/fw-astro.svg" width="17" height="17" alt="">Astro</a><a href="../django/"><img src="../../assets/icons/fw-django.svg" width="17" height="17" alt="">Django</a><a href="../express/"><img src="../../assets/icons/fw-express.svg" width="17" height="17" alt="">Express.js</a><a href="../fastapi/"><img src="../../assets/icons/fw-fastapi.svg" width="17" height="17" alt="">FastAPI</a><a href="../fastify/"><img src="../../assets/icons/fw-fastify.svg" width="17" height="17" alt="">Fastify</a><a href="../flask/"><img src="../../assets/icons/fw-flask.svg" width="17" height="17" alt="">Flask</a><a href="../flutter/"><img src="../../assets/icons/fw-flutter.svg" width="17" height="17" alt="">Flutter</a><a href="../laravel/"><img src="../../assets/icons/fw-laravel.svg" width="17" height="17" alt="">Laravel</a><a href="../nestjs/"><img src="../../assets/icons/fw-nestjs.svg" width="17" height="17" alt="">NestJS</a><a href="../nextjs/"><img src="../../assets/icons/fw-nextjs.svg" width="17" height="17" alt="">Next.js</a><a href="../nuxt/"><img src="../../assets/icons/fw-nuxt.svg" width="17" height="17" alt="">Nuxt</a><a href="../react/"><img src="../../assets/icons/fw-react.svg" width="17" height="17" alt="">React</a><a href="../rails/"><img src="../../assets/icons/fw-rails.svg" width="17" height="17" alt="">Ruby on Rails</a><a href="../solidjs/"><img src="../../assets/icons/fw-solidjs.svg" width="17" height="17" alt="">SolidJS</a><a href="../spring-boot/"><img src="../../assets/icons/fw-spring-boot.svg" width="17" height="17" alt="">Spring Boot</a><a href="../svelte/"><img src="../../assets/icons/fw-svelte.svg" width="17" height="17" alt="">Svelte</a><a href="../sveltekit/"><img src="../../assets/icons/fw-sveltekit.svg" width="17" height="17" alt="">SvelteKit</a><a href="../vue/"><img src="../../assets/icons/fw-vue.svg" width="17" height="17" alt="">Vue.js</a></details><details data-category="DevOps Tools" open><summary>DevOps Tools<span>20</span></summary><a href="../ansible/"><img src="../../assets/icons/ops-ansible.svg" width="17" height="17" alt="">Ansible</a><a href="../argo-cd/"><img src="../../assets/icons/ops-argo-cd.svg" width="17" height="17" alt="">Argo CD</a><a href="../caddy/"><img src="../../assets/icons/ops-caddy.svg" width="17" height="17" alt="">Caddy</a><a href="../circleci/"><img src="../../assets/icons/ops-circleci.svg" width="17" height="17" alt="">CircleCI</a><a href="../docker/"><img src="../../assets/icons/ops-docker.svg" width="17" height="17" alt="">Docker</a><a href="../git/"><img src="../../assets/icons/ops-git.svg" width="17" height="17" alt="">Git</a><a href="../github-actions/"><img src="../../assets/icons/ops-github-actions.svg" width="17" height="17" alt="">GitHub Actions</a><a href="../gitlab-ci/"><img src="../../assets/icons/ops-gitlab-ci.svg" width="17" height="17" alt="">GitLab CI/CD</a><a href="../grafana/"><img src="../../assets/icons/ops-grafana.svg" width="17" height="17" alt="">Grafana</a><a href="../helm/"><img src="../../assets/icons/ops-helm.svg" width="17" height="17" alt="">Helm</a><a href="../jenkins/"><img src="../../assets/icons/ops-jenkins.svg" width="17" height="17" alt="">Jenkins</a><a href="../kubernetes/" aria-current="page" class="current"><img src="../../assets/icons/ops-kubernetes.svg" width="17" height="17" alt="">Kubernetes</a><a href="../nginx/"><img src="../../assets/icons/ops-nginx.svg" width="17" height="17" alt="">NGINX</a><a href="../opentelemetry/"><img src="../../assets/icons/ops-opentelemetry.svg" width="17" height="17" alt="">OpenTelemetry</a><a href="../opentofu/"><img src="../../assets/icons/ops-opentofu.svg" width="17" height="17" alt="">OpenTofu</a><a href="../podman/"><img src="../../assets/icons/ops-podman.svg" width="17" height="17" alt="">Podman</a><a href="../prometheus/"><img src="../../assets/icons/ops-prometheus.svg" width="17" height="17" alt="">Prometheus</a><a href="../pulumi/"><img src="../../assets/icons/ops-pulumi.svg" width="17" height="17" alt="">Pulumi</a><a href="../terraform/"><img src="../../assets/icons/ops-terraform.svg" width="17" height="17" alt="">Terraform</a><a href="../traefik/"><img src="../../assets/icons/ops-traefik.svg" width="17" height="17" alt="">Traefik</a></details><details data-category="Cloud"><summary>Cloud<span>20</span></summary><a href="../linode/"><img src="../../assets/icons/cl-linode.svg" width="17" height="17" alt="">Akamai Linode</a><a href="../alibaba-cloud/"><img src="../../assets/icons/cl-alibaba-cloud.svg" width="17" height="17" alt="">Alibaba Cloud</a><a href="../aws/"><img src="../../assets/icons/cl-aws.svg" width="17" height="17" alt="">AWS</a><a href="../backblaze/"><img src="../../assets/icons/cl-backblaze.svg" width="17" height="17" alt="">Backblaze B2</a><a href="../cloudflare/"><img src="../../assets/icons/cl-cloudflare.svg" width="17" height="17" alt="">Cloudflare Workers</a><a href="../digitalocean/"><img src="../../assets/icons/cl-digitalocean.svg" width="17" height="17" alt="">DigitalOcean</a><a href="../firebase/"><img src="../../assets/icons/cl-firebase.svg" width="17" height="17" alt="">Firebase Hosting</a><a href="../google-cloud/"><img src="../../assets/icons/cl-google-cloud.svg" width="17" height="17" alt="">Google Cloud</a><a href="../hetzner/"><img src="../../assets/icons/cl-hetzner.svg" width="17" height="17" alt="">Hetzner Cloud</a><a href="../ibm-cloud/"><img src="../../assets/icons/cl-ibm-cloud.svg" width="17" height="17" alt="">IBM Cloud</a><a href="../azure/"><img src="../../assets/icons/cl-azure.svg" width="17" height="17" alt="">Microsoft Azure</a><a href="../netlify/"><img src="../../assets/icons/cl-netlify.svg" width="17" height="17" alt="">Netlify</a><a href="../openstack/"><img src="../../assets/icons/cl-openstack.svg" width="17" height="17" alt="">OpenStack</a><a href="../oracle-cloud/"><img src="../../assets/icons/cl-oracle-cloud.svg" width="17" height="17" alt="">Oracle Cloud Infrastructure</a><a href="../railway/"><img src="../../assets/icons/cl-railway.svg" width="17" height="17" alt="">Railway</a><a href="../render/"><img src="../../assets/icons/cl-render.svg" width="17" height="17" alt="">Render</a><a href="../snowflake/"><img src="../../assets/icons/cl-snowflake.svg" width="17" height="17" alt="">Snowflake</a><a href="../supabase/"><img src="../../assets/icons/cl-supabase.svg" width="17" height="17" alt="">Supabase</a><a href="../vercel/"><img src="../../assets/icons/cl-vercel.svg" width="17" height="17" alt="">Vercel</a><a href="../vultr/"><img src="../../assets/icons/cl-vultr.svg" width="17" height="17" alt="">Vultr</a></details><details data-category="AI Development"><summary>AI Development<span>25</span></summary><a href="../ai-agents/"><img src="../../assets/icons/cl-ai-agents.svg" width="17" height="17" alt="">AI Agents</a><a href="../ai-coding/"><img src="../../assets/icons/cl-ai-coding.svg" width="17" height="17" alt="">AI-Assisted Coding</a><a href="../claude/"><img src="../../assets/icons/ai-claude.svg" width="17" height="17" alt="">Claude API</a><a href="../claude-code/"><img src="../../assets/icons/ai-claude-code.svg" width="17" height="17" alt="">Claude Code</a><a href="../cursor/"><img src="../../assets/icons/ai-cursor.svg" width="17" height="17" alt="">Cursor</a><a href="../gemini/"><img src="../../assets/icons/ai-gemini.svg" width="17" height="17" alt="">Google Gemini API</a><a href="../gradio/"><img src="../../assets/icons/ai-gradio.svg" width="17" height="17" alt="">Gradio</a><a href="../hugging-face/"><img src="../../assets/icons/ai-hugging-face.svg" width="17" height="17" alt="">Hugging Face Transformers</a><a href="../keras/"><img src="../../assets/icons/ai-keras.svg" width="17" height="17" alt="">Keras</a><a href="../langchain/"><img src="../../assets/icons/ai-langchain.svg" width="17" height="17" alt="">LangChain</a><a href="../langgraph/"><img src="../../assets/icons/ai-langgraph.svg" width="17" height="17" alt="">LangGraph</a><a href="../mlflow/"><img src="../../assets/icons/ai-mlflow.svg" width="17" height="17" alt="">MLflow</a><a href="../mcp/"><img src="../../assets/icons/cl-mcp.svg" width="17" height="17" alt="">Model Context Protocol</a><a href="../n8n/"><img src="../../assets/icons/ai-n8n.svg" width="17" height="17" alt="">n8n</a><a href="../ollama/"><img src="../../assets/icons/ai-ollama.svg" width="17" height="17" alt="">Ollama</a><a href="../onnx/"><img src="../../assets/icons/ai-onnx.svg" width="17" height="17" alt="">ONNX Runtime</a><a href="../openai/"><img src="../../assets/icons/ai-openai.svg" width="17" height="17" alt="">OpenAI Responses API</a><a href="../opencv/"><img src="../../assets/icons/ai-opencv.svg" width="17" height="17" alt="">OpenCV</a><a href="../pytorch/"><img src="../../assets/icons/ai-pytorch.svg" width="17" height="17" alt="">PyTorch</a><a href="../qdrant/"><img src="../../assets/icons/ai-qdrant.svg" width="17" height="17" alt="">Qdrant</a><a href="../rag/"><img src="../../assets/icons/cl-rag.svg" width="17" height="17" alt="">Retrieval-Augmented Generation</a><a href="../scikit-learn/"><img src="../../assets/icons/ai-scikit-learn.svg" width="17" height="17" alt="">scikit-learn</a><a href="../streamlit/"><img src="../../assets/icons/ai-streamlit.svg" width="17" height="17" alt="">Streamlit</a><a href="../tensorflow/"><img src="../../assets/icons/ai-tensorflow.svg" width="17" height="17" alt="">TensorFlow</a><a href="../token-efficiency/"><img src="../../assets/icons/cl-token-efficiency.svg" width="17" height="17" alt="">Token Efficiency</a></details></div><div id="topiclinks" hidden><a href="#command-guide">Kubernetes commands</a><a href="#webyaml">web.yaml</a><a href="#ref-1-practice-lab">Practice lab</a><a href="#ref-3-kubernetes-reference">Kubernetes reference</a><a href="#ref-4-volumes">Volumes</a><a href="#ref-7-configmap">Configmap</a><a href="#ref-11-job">Job</a><a href="#ref-18-persistent-volumes">Persistent volumes</a><a href="#ref-24-ingress">Ingress</a><a href="#ref-29-service">Service</a><a href="#ref-33-pod-lifecycle">Pod lifecycle</a><a href="#ref-37-daemonset">Daemonset</a><a href="#ref-44-deployment">Deployment</a><a href="#ref-47-statefulset">Statefulset</a><a href="#ref-58-assign-pod-node">Assign pod node</a><a href="#ref-64-dns-pod-service">DNS pod service</a><a href="#ref-70-labels">Labels</a><a href="#ref-76-ingress-controllers">Ingress controllers</a><a href="#ref-79-namespaces">Namespaces</a><a href="#ref-89-manage-resources-containers">Manage resources containers</a><a href="#ref-94-service-traffic-policy">Service traffic policy</a><a href="#ref-97-sources-and-reuse">Sources and reuse</a></div><small role="status" id="none" hidden data-i="noMatches">No matches.</small></aside>
+<div id="paper"><div class="banner">
+<a class="eyebrow" href="../../#cat-8"><img src="../../assets/icons/ops-kubernetes.svg" alt="">DevOps Tools</a><h1>Kubernetes Cheat Sheet<span>.</span></h1>
+<p>Deploy replicas, check rollout health and reach a local development workload with kubectl.</p>
+<div class="controls"><span class="filetag">HTML</span><a href="README.md"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M10 12.5 8 15l2 2.5" />
+  <path d="m14 12.5 2 2.5-2 2.5" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z" />
+</svg><span data-i="viewSource">View source</span></a><a href="kubernetes-cheat-sheet.pdf" download><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <polyline points="7 10 12 15 17 10" />
+  <line x1="12" x2="12" y1="15" y2="3" />
+</svg>PDF</a><a download="kubernetes-starter.zip" href="starter.zip">Starter ZIP</a><a href="reference-sources.zip" download>Sources</a><button id="share" data-i="copyLink">Copy link</button><button id="mark">Bookmark</button></div></div>
+
+<div id="docbody" class="markdown-body">
+<!-- POST BODY START -->
+<p>Deploy replicas, check rollout health and reach a local development workload with kubectl.</p>
+<section id="cli-reference"><h2 id="command-guide">Kubernetes commands</h2><p>Use kubectl against a lab cluster. Replace demo, web and web-0 with the namespace, Deployment and an actual Pod name. A successful apply does not imply readiness.</p><p>Choose individual Bash examples by task. These are independent recipes, not a script to run in order. Replace sample names and IDs before use. Check covers inspection and diagnostics. Change includes local writes, service actions and deployments. Remove marks cleanup that can delete data. Verify the target and backups first.</p><p><a href="https://kubernetes.io/docs/reference/kubectl/quick-reference/">Official reference</a> · 43 commands</p><div class="cli-jump"><a href="#cli-group-0">Scope and discovery</a><a href="#cli-group-1">Deploy and expose</a><a href="#cli-group-2">Incident response</a><a href="#cli-group-3">Scaling and recovery</a></div><div class="cli-group"><h3 id="cli-group-0">Scope and discovery</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Read the client version.</p><pre><code class="language-bash">kubectl version --client</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> List configured cluster and identity combinations.</p><pre><code class="language-bash">kubectl config get-contexts</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Verify the active target.</p><pre><code class="language-bash">kubectl config current-context</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Select the lab context for future commands.</p><pre><code class="language-bash">kubectl config use-context lab</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Locate control plane services.</p><pre><code class="language-bash">kubectl cluster-info</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Discover supported namespaced kinds.</p><pre><code class="language-bash">kubectl api-resources --namespaced=true</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Read schema details from the API.</p><pre><code class="language-bash">kubectl explain deployment.spec.strategy</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check the current identity before a rollout.</p><pre><code class="language-bash">kubectl auth can-i patch deployments -n demo</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect readiness and node versions.</p><pre><code class="language-bash">kubectl get nodes -o wide</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Identify available namespaces.</p><pre><code class="language-bash">kubectl get namespaces</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-1">Deploy and expose</h3><div class="cli-item" data-effect="Change"><p><strong>Change</strong> Create a dedicated test namespace.</p><pre><code class="language-bash">kubectl create namespace demo</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Generate a Deployment without submitting it.</p><pre><code class="language-bash">kubectl create deployment web --image=nginx:alpine -n demo --dry-run=client -o yaml</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Validate against admission policies without persisting resources.</p><pre><code class="language-bash">kubectl apply --dry-run=server -n demo -f app.yaml</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Review changes. Exit code one means differences were found.</p><pre><code class="language-bash">kubectl diff -n demo -f app.yaml</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Reconcile resources from the reviewed file.</p><pre><code class="language-bash">kubectl apply -n demo -f app.yaml</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Create an internal ClusterIP Service.</p><pre><code class="language-bash">kubectl expose deployment web -n demo --port=80 --target-port=80</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Trace the workload and Service.</p><pre><code class="language-bash">kubectl get deploy,rs,pods,svc -n demo -o wide</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Confirm selectors match Pod labels.</p><pre><code class="language-bash">kubectl get pods -n demo -l app=web --show-labels</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Find Service backends.</p><pre><code class="language-bash">kubectl get endpointslices -n demo -l kubernetes.io/service-name=web</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Open a temporary localhost tunnel until Ctrl+C.</p><pre><code class="language-bash">kubectl port-forward -n demo svc/web 8080:80</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Store nonsecret configuration.</p><pre><code class="language-bash">kubectl create configmap settings --from-file=app.conf -n demo</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect persistent claim binding.</p><pre><code class="language-bash">kubectl get pvc -n demo</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-2">Incident response</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect scheduling decisions and failed probes.</p><pre><code class="language-bash">kubectl describe pod web-0 -n demo</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Order namespace events by creation time.</p><pre><code class="language-bash">kubectl get events -n demo --sort-by=.metadata.creationTimestamp</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Read recent container output.</p><pre><code class="language-bash">kubectl logs -n demo web-0 --tail=100</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Recover output from the previous container instance.</p><pre><code class="language-bash">kubectl logs -n demo web-0 -c web --previous</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Compare logs across replicas.</p><pre><code class="language-bash">kubectl logs -n demo -l app=web --all-containers=true --prefix</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check configuration in an NGINX Pod.</p><pre><code class="language-bash">kubectl exec -n demo web-0 -- nginx -t</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Compare container metrics when Metrics Server is installed.</p><pre><code class="language-bash">kubectl top pods -n demo --containers</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check node saturation.</p><pre><code class="language-bash">kubectl top nodes</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Read restart counters for automation.</p><pre><code class="language-bash">kubectl get pod web-0 -n demo -o jsonpath=&#x27;{.status.containerStatuses[*].restartCount}&#x27;</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-3">Scaling and recovery</h3><div class="cli-item" data-effect="Change"><p><strong>Change</strong> Change desired replicas unless another controller owns the value.</p><pre><code class="language-bash">kubectl scale deployment/web -n demo --replicas=3</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Update the container named web.</p><pre><code class="language-bash">kubectl set image deployment/web web=nginx:stable-alpine -n demo</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Wait for the new revision with a deadline.</p><pre><code class="language-bash">kubectl rollout status deployment/web -n demo --timeout=120s</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Look up previous revisions.</p><pre><code class="language-bash">kubectl rollout history deployment/web -n demo</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Pause rollout reconciliation.</p><pre><code class="language-bash">kubectl rollout pause deployment/web -n demo</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Resume pending changes.</p><pre><code class="language-bash">kubectl rollout resume deployment/web -n demo</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Replace Pods under the rollout strategy.</p><pre><code class="language-bash">kubectl rollout restart deployment/web -n demo</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Restore the recorded Pod template after reviewing revision two.</p><pre><code class="language-bash">kubectl rollout undo deployment/web -n demo --to-revision=2</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Prevent new ordinary placements during maintenance.</p><pre><code class="language-bash">kubectl cordon worker-1</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Preview evictions before planning maintenance.</p><pre><code class="language-bash">kubectl drain worker-1 --ignore-daemonsets --dry-run=server</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Allow scheduling again.</p><pre><code class="language-bash">kubectl uncordon worker-1</code></pre></div>
+<div class="cli-item" data-effect="Remove"><p><strong>Remove</strong> Remove only reviewed resources in the manifest. Check for storage objects first.</p><pre><code class="language-bash">kubectl delete -n demo -f app.yaml</code></pre></div>
+</div></section>
+<h2 id="quick-reference">Quick reference</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Deployment</code></td>
+<td>Desired replica set</td>
+</tr>
+<tr>
+<td><code>selector</code></td>
+<td>Labels that identify managed pods</td>
+</tr>
+<tr>
+<td><code>readinessProbe</code></td>
+<td>Tests whether a pod can serve</td>
+</tr>
+<tr>
+<td><code>port-forward</code></td>
+<td>Temporary tunnel to one pod</td>
+</tr>
+</tbody></table>
+<h2 id="before-you-start">Before you start</h2>
+<p>kubectl connected to a disposable local cluster. Check the context before applying anything. Use a new namespace named notes-lab.</p>
+<p>Extract the Starter ZIP or save the files below with the indicated paths. Shell examples use a POSIX terminal.</p>
+<h2 id="starter-files">Starter files</h2>
+<h3 id="webyaml"><code>web.yaml</code></h3>
+<pre><code class="language-yaml">apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: notes
+spec:
+  replicas: 2
+  selector:
+    matchLabels: {app: notes}
+  template:
+    metadata:
+      labels: {app: notes}
+    spec:
+      containers:
+        - name: web
+          image: nginx:alpine
+          ports:
+            - containerPort: 80
+          readinessProbe:
+            httpGet: {path: /, port: 80}
+            periodSeconds: 5
+</code></pre>
+<h2 id="start-a-rollout">Start a rollout</h2>
+<pre><code class="language-bash">kubectl config current-context
+kubectl create namespace notes-lab
+kubectl -n notes-lab apply -f web.yaml
+kubectl -n notes-lab rollout status deployment/notes --timeout=120s
+kubectl -n notes-lab get pods -l app=notes
+</code></pre>
+<p>Wait for two ready pods. The selector matches the template labels. The probe runs inside the cluster even when no external port is open.</p>
+<h2 id="test-the-workload">Test the workload</h2>
+<pre><code class="language-bash">kubectl -n notes-lab port-forward deployment/notes 8082:80
+# In another terminal
+curl -I http://127.0.0.1:8082/
+kubectl -n notes-lab logs -l app=notes --tail=5
+</code></pre>
+<p>Expect HTTP 200. Stop forwarding with Ctrl+C. Remove only the demo workload with <code>kubectl -n notes-lab delete -f web.yaml</code>.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<p><strong>Pending pod</strong> — Use <code>kubectl -n notes-lab describe pods</code> to inspect scheduling events and available capacity.</p>
+<p><strong>Probe failure</strong> — Check the container port and path. A running process can still be unready.</p>
+<h2 id="further-reading">Further reading</h2>
+<p><a href="https://kubernetes.io/docs/concepts/workloads/controllers/deployment/">Kubernetes documentation</a></p>
+
+<h2 id="ref-1-practice-lab">Practice lab</h2>
+<h3 id="ref-2-pods-run-but-the-service-is-empty">Pods run but the service is empty</h3>
+<p>Compare the Service selector with live pod labels and inspect EndpointSlices. Check readiness and target ports next. Forwarding to a pod can work even when the Service routes nowhere, so test both paths and record the first point where they diverge.</p>
+<h2 id="ref-3-kubernetes-reference">Kubernetes reference</h2>
+<p>The following sections adapt project documentation. Examples are independent excerpts and may require the surrounding setup in their linked sources.</p>
+<h2 id="ref-4-volumes">Volumes</h2>
+<p><a href="https://github.com/kubernetes/website/blob/main/content/en/docs/concepts/storage/volumes.md">Source · kubernetes/website</a></p>
+<p>populating a configuration file based on a or a</p>
+<p>providing some temporary scratch space for a Pod</p>
+<p>sharing a filesystem between two different containers in the same Pod</p>
+<p>sharing a filesystem between two different Pods (even if those Pods run on different nodes)</p>
+<p>durably storing data so that it stays available even if the Pod restarts or is replaced</p>
+<p>passing configuration information to an app running in a container, based on details of the Pod the container is in (for example: telling a what namespace the Pod is running in)</p>
+<p>providing read-only access to data in a different container image</p>
+<p>Data sharing can be between different local processes within a container, or between different containers, or between Pods.</p>
+<h3 id="ref-5-why-volumes-are-important">Why volumes are important</h3>
+<p>Data persistence: On-disk files in a are ephemeral, which presents some problems for non-trivial applications when running in containers. One problem occurs when a container crashes or is stopped; the container state is not saved, so all of the files that were created or modified during the lifetime of the container are lost. After a crash, kubelet restarts the container with a clean state.</p>
+<p>Shared storage: Another problem occurs when multiple containers are running in a <code>Pod</code> and need to share files. It can be challenging to set up and access a shared filesystem across all of the containers.</p>
+<p>The Kubernetes abstraction can help you to solve both of these problems.</p>
+<p>Before you learn about,, and, you should read up about and make sure that you understand how Kubernetes uses Pods to run containers.</p>
+<h3 id="ref-6-how-volumes-work">How volumes work</h3>
+<p>Kubernetes supports many types of volumes. A can use any number of volume types simultaneously. Ephemeral volume types have a lifetime linked to a specific Pod, but persistent volumes exist beyond the lifetime of any individual Pod. When a Pod ceases to exist, Kubernetes destroys ephemeral volumes; however, Kubernetes does not destroy persistent volumes. For any kind of volume in a given Pod, data is preserved across container restarts.</p>
+<p>At its core, a volume is a directory, possibly with some data in it, which is accessible to the containers in a pod. How that directory comes to be, the medium that backs it, and the contents of it are determined by the particular volume type used.</p>
+<p>To use a volume, specify the volumes to provide for the Pod in <code>.spec.volumes</code> and declare where to mount those volumes into containers in <code>.spec.containers[*].volumeMounts</code>.</p>
+<p>When the <code>DynamicNodeLocalEphemeralVolumes</code> feature gate is enabled, you can dynamically add and remove node-local ephemeral volumes (<code>emptyDir</code>, <code>configMap</code>, <code>secret</code>, <code>projected</code>, and <code>image</code>) on a running Pod via the Pod <code>/dynamic</code> subresource without recreating the Pod. For details, see Dynamically Add and Remove Ephemeral Volumes.</p>
+<p>When a Pod is launched, a process in the container sees a filesystem view composed from the initial contents of the, plus volumes (if defined) mounted inside the container. The process sees a root filesystem that initially matches the contents of the container image. Any writes to within that filesystem hierarchy, if allowed, affect what that process views when it performs a subsequent filesystem access. Volumes are mounted at specified paths within the container filesystem. For each container defined within a Pod, you must independently specify where to mount each volume that the container uses.</p>
+<p>Volumes cannot mount within other volumes (but see Using subPath for a related mechanism). Also, a volume cannot contain a hard link to anything in a different volume.</p>
+<p>Kubernetes creates these volumes when the Pod starts on a node, then deletes them when the Pod is removed.</p>
+<h2 id="ref-7-configmap">Configmap</h2>
+<p><a href="https://github.com/kubernetes/website/blob/main/content/en/docs/concepts/configuration/configmap.md">Source · kubernetes/website</a></p>
+<p>ConfigMap does not provide secrecy or encryption. If the data you want to store are confidential, use a rather than a ConfigMap, or use additional (third party) tools to keep your data private.</p>
+<h3 id="ref-8-motivation">Motivation</h3>
+<p>Use a ConfigMap for setting configuration data separately from application code.</p>
+<p>For example, imagine that you are developing an application that you can run on your own computer (for development) and in the cloud (to handle real traffic). You write the code to look in an environment variable named <code>DATABASE_HOST</code>. Locally, you set that variable to <code>localhost</code>. In the cloud, you set it to refer to a Kubernetes that exposes the database component to your cluster. This lets you fetch a container image running in the cloud and debug the exact same code locally if needed.</p>
+<p>A ConfigMap is not designed to hold large chunks of data. The data stored in a ConfigMap cannot exceed 1 MiB. If you need to store settings that are larger than this limit, you may want to consider mounting a volume or use a separate database or file service.</p>
+<h3 id="ref-9-configmap-object">ConfigMap object</h3>
+<p>A ConfigMap is an that lets you store configuration for other objects to use. Unlike most Kubernetes objects that have a <code>spec</code>, a ConfigMap has <code>data</code> and <code>binaryData</code> fields. These fields accept key-value pairs as their values. Both the <code>data</code> field and the <code>binaryData</code> are optional. The <code>data</code> field is designed to contain UTF-8 strings while the <code>binaryData</code> field is designed to contain binary data as base64-encoded strings.</p>
+<p>The name of a ConfigMap must be a valid DNS subdomain name.</p>
+<p>Each key under the <code>data</code> or the <code>binaryData</code> field must consist of alphanumeric characters, <code>-</code>, <code>_</code> or <code>.</code>. The keys stored in <code>data</code> must not overlap with the keys in the <code>binaryData</code> field.</p>
+<p>Starting from v1.19, you can add an <code>immutable</code> field to a ConfigMap definition to create an immutable ConfigMap.</p>
+<h3 id="ref-10-configmaps-and-pods">ConfigMaps and Pods</h3>
+<p>You can write a Pod <code>spec</code> that refers to a ConfigMap and configures the container(s) in that Pod based on the data in the ConfigMap. The Pod and the ConfigMap must be in the same.</p>
+<p>The <code>spec</code> of a cannot refer to a ConfigMap or any other API objects.</p>
+<p>Here's an example ConfigMap that has some keys with single values, and other keys where the value looks like a fragment of a configuration format.</p>
+<pre><code class="language-yaml">apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: game-demo
+data:
+  # property-like keys; each key maps to a simple value
+  player_initial_lives: "3"
+  ui_properties_file_name: "user-interface.properties"
+
+  # file-like keys
+  game.properties: |
+    enemy.types=aliens,monsters
+    player.maximum-lives=5
+  user-interface.properties: |
+    color.good=purple
+    color.bad=yellow
+    allow.textmode=true
+</code></pre>
+<p>Inside a container command and args</p>
+<p>Environment variables for a container</p>
+<p>Add a file in read-only volume, for the application to read</p>
+<p>Write code to run inside the Pod that uses the Kubernetes API to read a ConfigMap</p>
+<p>These different methods lend themselves to different ways of modeling the data being consumed. For the first three methods, the uses the data from the ConfigMap when it launches container(s) for a Pod.</p>
+<p>The fourth method means you have to write code to read the ConfigMap and its data. However, because you're using the Kubernetes API directly, your application can subscribe to get updates whenever the ConfigMap changes, and react when that happens. By accessing the Kubernetes API directly, this technique also lets you access a ConfigMap in a different namespace.</p>
+<p>A ConfigMap doesn't differentiate between single line property values and multi-line file-like values. What matters is how Pods and other objects consume those values.</p>
+<p>For this example, defining a volume and mounting it inside the <code>demo</code> container as <code>/config</code> creates two files, <code>/config/game.properties</code> and <code>/config/user-interface.properties</code>, even though there are four keys in the ConfigMap. This is because the Pod definition specifies an <code>items</code> array in the <code>volumes</code> section. If you omit the <code>items</code> array entirely, every key in the ConfigMap becomes a file with the same name as the key, and you get 4 files.</p>
+<h2 id="ref-11-job">Job</h2>
+<p><a href="https://github.com/kubernetes/website/blob/main/content/en/docs/concepts/workloads/controllers/job.md">Source · kubernetes/website</a></p>
+<p>A Job creates one or more Pods and will continue to retry execution of the Pods until a specified number of them successfully terminate. As pods successfully complete, the Job tracks the successful completions. When a specified number of successful completions is reached, the task (ie, Job) is complete. Deleting a Job will clean up the Pods it created. Suspending a Job will delete its active Pods until the Job is resumed again.</p>
+<p>A simple case is to create one Job object in order to reliably run one Pod to completion. The Job object will start a new Pod if the first Pod fails or is deleted (for example due to a node hardware failure or a node reboot).</p>
+<p>You can also use a Job to run multiple Pods in parallel.</p>
+<p>If you want to run a Job (either a single task, or several in parallel) on a schedule, see CronJob.</p>
+<h3 id="ref-12-running-an-example-job">Running an example Job</h3>
+<p>Here is an example Job config. It computes π to 2000 places and prints it out. It takes around 10s to complete.</p>
+<p>You can run the example with this command:</p>
+<pre><code class="language-shell">kubectl apply -f https://kubernetes.io/examples/controllers/job.yaml
+</code></pre>
+<p>To view completed Pods of a Job, use <code>kubectl get pods</code>.</p>
+<p>To list all the Pods that belong to a Job in a machine readable form, you can use a command like this:</p>
+<pre><code class="language-shell">pods=$(kubectl get pods --selector=batch.kubernetes.io/job-name=pi --output=jsonpath='{.items[*].metadata.name}')
+echo $pods
+</code></pre>
+<p>Here, the selector is the same as the selector for the Job. The <code>--output=jsonpath</code> option specifies an expression with the name from each Pod in the returned list.</p>
+<p>View the standard output of one of the pods:</p>
+<pre><code class="language-shell">kubectl logs $pods
+</code></pre>
+<p>Another way to view the logs of a Job:</p>
+<pre><code class="language-shell">kubectl logs jobs/pi
+</code></pre>
+<h3 id="ref-13-writing-a-job-spec">Writing a Job spec</h3>
+<p>As with all other Kubernetes config, a Job needs <code>apiVersion</code>, <code>kind</code>, and <code>metadata</code> fields.</p>
+<p>When the control plane creates new Pods for a Job, the <code>.metadata.name</code> of the Job is part of the basis for naming those Pods. The name of a Job must be a valid DNS subdomain value, but this can produce unexpected results for the Pod hostnames. For best compatibility, the name should follow the more restrictive rules for a DNS label. Even when the name is a DNS subdomain, the name must be no longer than 63 characters.</p>
+<p>A Job also needs a <code>.spec</code> section.</p>
+<h3 id="ref-14-job-labels">Job Labels</h3>
+<p>Job labels will have <code>batch.kubernetes.io/</code> prefix for <code>job-name</code> and <code>controller-uid</code>.</p>
+<h3 id="ref-15-pod-template">Pod Template</h3>
+<p>The <code>.spec.template</code> is the only required field of the <code>.spec</code>.</p>
+<p>The <code>.spec.template</code> is a pod template. It has exactly the same schema as a, except it is nested and does not have an <code>apiVersion</code> or <code>kind</code>.</p>
+<p>In addition to required fields for a Pod, a pod template in a Job must specify appropriate labels (see pod selector) and an appropriate restart policy.</p>
+<p>Only a <code>RestartPolicy</code> equal to <code>Never</code> or <code>OnFailure</code> is allowed.</p>
+<h3 id="ref-16-pod-selector">Pod selector</h3>
+<p>The <code>.spec.selector</code> field is optional. In almost all cases you should not specify it. See section specifying your own pod selector.</p>
+<h3 id="ref-17-parallel-execution-for-jobs">Parallel execution for Jobs</h3>
+<p>normally, only one Pod is started, unless the Pod fails.</p>
+<p>the Job is complete as soon as its Pod terminates successfully.</p>
+<p>specify a non-zero positive value for <code>.spec.completions</code>.</p>
+<p>the Job represents the overall task, and is complete when there are <code>.spec.completions</code> successful Pods.</p>
+<p>when using <code>.spec.completionMode="Indexed"</code>, each Pod gets a different index in the range 0 to <code>.spec.completions-1</code>.</p>
+<p>do not specify <code>.spec.completions</code>, default to <code>.spec.parallelism</code>.</p>
+<p>the Pods must coordinate amongst themselves or an external service to determine what each should work on. For example, a Pod might fetch a batch of up to N items from the work queue.</p>
+<h2 id="ref-18-persistent-volumes">Persistent volumes</h2>
+<p><a href="https://github.com/kubernetes/website/blob/main/content/en/docs/concepts/storage/persistent-volumes.md">Source · kubernetes/website</a></p>
+<p>This document describes <em>persistent volumes</em> in Kubernetes. Familiarity with volumes, StorageClasses and VolumeAttributesClasses is suggested.</p>
+<h3 id="ref-19-introduction">Introduction</h3>
+<p>Managing storage is a distinct problem from managing compute instances. The PersistentVolume subsystem provides an API for users and administrators that abstracts details of how storage is provided from how it is consumed. To do this, we introduce two new API resources: PersistentVolume and PersistentVolumeClaim.</p>
+<p>A <em>PersistentVolume</em> (PV) is a piece of storage in the cluster that has been provisioned by an administrator or dynamically provisioned using Storage Classes. It is a resource in the cluster just like a node is a cluster resource. PVs are volume plugins like Volumes, but have a lifecycle independent of any individual Pod that uses the PV. This API object captures the details of the implementation of the storage, be that NFS, iSCSI, or a cloud-provider-specific storage system.</p>
+<p>A <em>PersistentVolumeClaim</em> (PVC) is a request for storage by a user. It is similar to a Pod. Pods consume node resources and PVCs consume PV resources. Pods can request specific levels of resources (CPU and Memory). Claims can request specific size and access modes (e.g., they can be mounted ReadWriteOnce, ReadOnlyMany, ReadWriteMany, or ReadWriteOncePod, see AccessModes).</p>
+<p>While PersistentVolumeClaims allow a user to consume abstract storage resources, it is common that users need PersistentVolumes with varying properties, such as performance, for different problems. Cluster administrators need to be able to offer a variety of PersistentVolumes that differ in more ways than size and access modes, without exposing users to the details of how those volumes are implemented. For these needs, there is the <em>StorageClass</em> resource.</p>
+<h3 id="ref-20-provisioning">Provisioning</h3>
+<p>There are two ways PVs may be provisioned: statically or dynamically.</p>
+<h3 id="ref-21-static">Static</h3>
+<p>A cluster administrator creates a number of PVs. They carry the details of the real storage, which is available for use by cluster users. They exist in the Kubernetes API and are available for consumption.</p>
+<h3 id="ref-22-dynamic">Dynamic</h3>
+<p>When none of the static PVs the administrator created match a user's PersistentVolumeClaim, the cluster may try to dynamically provision a volume specially for the PVC. This provisioning is based on StorageClasses: the PVC must request a storage class and the administrator must have created and configured that class for dynamic provisioning to occur. Claims that request the class <code>""</code> effectively disable dynamic provisioning for themselves.</p>
+<p>To enable dynamic storage provisioning based on storage class, the cluster administrator needs to enable the <code>DefaultStorageClass</code> admission controller on the API server. This can be done, for example, by ensuring that <code>DefaultStorageClass</code> is among the comma-delimited, ordered list of values for the <code>--enable-admission-plugins</code> flag of the API server component.</p>
+<h3 id="ref-23-binding">Binding</h3>
+<p>A user creates, or in the case of dynamic provisioning, has already created, a PersistentVolumeClaim with a specific amount of storage requested and with certain access modes. A control loop in the control plane watches for new PVCs, finds a matching PV (if possible), and binds them together. If a PV was dynamically provisioned for a new PVC, the loop will always bind that PV to the PVC. Otherwise, the user will always get at least what they asked for, but the volume may be in excess of what was requested. Once bound, PersistentVolumeClaim binds are exclusive, regardless of how they were bound. A PVC to PV binding is a one-to-one mapping, using a ClaimRef which is a bi-directional binding between the PersistentVolume and the PersistentVolumeClaim.</p>
+<p>Claims will remain unbound indefinitely if a matching volume does not exist. Claims will be bound as matching volumes become available. For example, a cluster provisioned with many 50Gi PVs would not match a PVC requesting 100Gi. The PVC can be bound when a 100Gi PV is added to the cluster.</p>
+<h2 id="ref-24-ingress">Ingress</h2>
+<p><a href="https://github.com/kubernetes/website/blob/main/content/en/docs/concepts/services-networking/ingress.md">Source · kubernetes/website</a></p>
+<p>The Kubernetes project recommends using Gateway instead of Ingress. The Ingress API has been frozen.</p>
+<p>The Ingress API is generally available, and is subject to the stability guarantees for generally available APIs. The Kubernetes project has no plans to remove Ingress from Kubernetes.</p>
+<p>The Ingress API is no longer being developed, and will have no further changes or updates made to it.</p>
+<h3 id="ref-25-terminology">Terminology</h3>
+<p>Node: A worker machine in Kubernetes, part of a cluster.</p>
+<p>Cluster: A set of Nodes that run containerized applications managed by Kubernetes. For this example, and in most common Kubernetes deployments, nodes in the cluster are not part of the public internet.</p>
+<p>Edge router: A router that enforces the firewall policy for your cluster. This could be a gateway managed by a cloud provider or a physical piece of hardware.</p>
+<p>Cluster network: A set of links, logical or physical, that facilitate communication within a cluster according to the Kubernetes networking model.</p>
+<p>Service: A Kubernetes that identifies a set of Pods using selectors. Unless mentioned otherwise, Services are assumed to have virtual IPs only routable within the cluster network.</p>
+<p>Ingress exposes HTTP and HTTPS routes from outside the cluster to within the cluster. Traffic routing is controlled by rules defined on the Ingress resource.</p>
+<p>An Ingress may be configured to give Services externally-reachable URLs, load balance traffic, terminate SSL / TLS, and offer name-based virtual hosting. An Ingress controller is responsible for fulfilling the Ingress, usually with a load balancer, though it may also configure your edge router or additional frontends to help handle the traffic.</p>
+<p>An Ingress does not expose arbitrary ports or protocols. Exposing services other than HTTP and HTTPS to the internet typically uses a service of type Service.Type=NodePort or Service.Type=LoadBalancer.</p>
+<h3 id="ref-26-prerequisites">Prerequisites</h3>
+<p>You must have an Ingress controller to satisfy an Ingress. Only creating an Ingress resource has no effect.</p>
+<p>You can choose from a number of Ingress controllers.</p>
+<p>Ideally, all Ingress controllers should fit the reference specification. In reality, the various Ingress controllers operate slightly differently.</p>
+<p>Make sure you review your Ingress controller's documentation to understand the caveats of choosing it.</p>
+<h3 id="ref-27-the-ingress-resource">The Ingress resource</h3>
+<p>An Ingress needs <code>apiVersion</code>, <code>kind</code>, <code>metadata</code> and <code>spec</code> fields. The name of an Ingress object must be a valid DNS subdomain name. For general information about working with config files, see deploying applications, configuring containers, managing resources. Ingress controllers frequently use annotations to configure behavior. Review the documentation for your choice of ingress controller to learn which annotations are expected and / or supported.</p>
+<p>The Ingress spec has all the information needed to configure a load balancer or proxy server. Most importantly, it contains a list of rules matched against all incoming requests. Ingress resource only supports rules for directing HTTP(S) traffic.</p>
+<p>If the <code>ingressClassName</code> is omitted, a default Ingress class should be defined.</p>
+<p>Some ingress controllers work even without the definition of a default IngressClass. Even if you use an ingress controller that is able to operate without any IngressClass, the Kubernetes project still recommends that you define a default IngressClass.</p>
+<h3 id="ref-28-ingress-rules">Ingress rules</h3>
+<p>An optional host. In this example, no host is specified, so the rule applies to all inbound HTTP traffic through the IP address specified. If a host is provided (for example, foo.bar.com), the rules apply to that host.</p>
+<p>A list of paths (for example, <code>/testpath</code>), each of which has an associated backend defined with a <code>service.name</code> and a <code>service.port.name</code> or <code>service.port.number</code>. Both the host and path must match the content of an incoming request before the load balancer directs traffic to the referenced Service.</p>
+<h2 id="ref-29-service">Service</h2>
+<p><a href="https://github.com/kubernetes/website/blob/main/content/en/docs/concepts/services-networking/service.md">Source · kubernetes/website</a></p>
+<p>A key aim of Services in Kubernetes is that you don't need to modify your existing application to use an unfamiliar service discovery mechanism. You can run code in Pods, whether this is a code designed for a cloud-native world, or an older app you've containerized. You use a Service to make that set of Pods available on the network so that clients can interact with it.</p>
+<p>If you use a to run your app, that Deployment can create and destroy Pods dynamically. From one moment to the next, you don't know how many of those Pods are working and healthy; you might not even know what those healthy Pods are named. Kubernetes are created and destroyed to match the desired state of your cluster. Pods are ephemeral resources (you should not expect that an individual Pod is reliable and durable).</p>
+<p>Each Pod gets its own IP address (Kubernetes expects network plugins to ensure this). For a given Deployment in your cluster, the set of Pods running in one moment in time could be different from the set of Pods running that application a moment later.</p>
+<p>This leads to a problem: if some set of Pods (call them "backends") provides functionality to other Pods (call them "frontends") inside your cluster, how do the frontends find out and keep track of which IP address to connect to, so that the frontend can use the backend part of the workload?</p>
+<h3 id="ref-30-services-in-kubernetes">Services in Kubernetes</h3>
+<p>The Service API, part of Kubernetes, is an abstraction to help you expose groups of Pods over a network. Each Service object defines a logical set of endpoints (usually these endpoints are Pods) along with a policy about how to make those pods accessible.</p>
+<p>For example, consider a stateless image-processing backend which is running with 3 replicas. Those replicas are fungible—frontends do not care which backend they use. While the actual Pods that compose the backend set may change, the frontend clients should not need to be aware of that, nor should they need to keep track of the set of backends themselves.</p>
+<p>The Service abstraction enables this decoupling.</p>
+<p>Canary deployments are a common use case for Services. To learn what's involved, follow the Deploy a Release Using a Canary Deployment tutorial.</p>
+<p>The set of Pods targeted by a Service is usually determined by a that you define. To learn about other ways to define Service endpoints, see Services <em>without</em> selectors.</p>
+<p>If your workload speaks HTTP, you might choose to use an Ingress to control how web traffic reaches that workload. Ingress is not a Service type, but it acts as the entry point for your cluster. An Ingress lets you consolidate your routing rules into a single resource, so that you can expose multiple components of your workload, running separately in your cluster, behind a single listener.</p>
+<p>The Gateway API for Kubernetes provides extra capabilities beyond Ingress and Service. You can add Gateway to your cluster - it is a family of extension APIs, implemented using - and then use these to configure access to network services that are running in your cluster.</p>
+<h3 id="ref-31-cloud-native-service-discovery">Cloud-native service discovery</h3>
+<p>If you're able to use Kubernetes APIs for service discovery in your application, you can query the for matching EndpointSlices. Kubernetes updates the EndpointSlices for a Service whenever the set of Pods in a Service changes.</p>
+<p>For non-native applications, Kubernetes offers ways to place a network port or load balancer in between your application and the backend Pods.</p>
+<h3 id="ref-32-defining-a-service">Defining a Service</h3>
+<p>A Service is an (the same way that a Pod or a ConfigMap is an object). You can create, view or modify Service definitions using the Kubernetes API. Usually you use a tool such as <code>kubectl</code> to make those API calls for you.</p>
+<h2 id="ref-33-pod-lifecycle">Pod lifecycle</h2>
+<p><a href="https://github.com/kubernetes/website/blob/main/content/en/docs/concepts/workloads/pods/pod-lifecycle.md">Source · kubernetes/website</a></p>
+<p>While a Pod runs, the kubelet manages containers and translates the Pod's spec for the container runtime. The kubelet also manages executing probes that track the health of your application.</p>
+<p>Like individual application containers, Pods are considered to be relatively ephemeral (rather than durable) entities. Pods are created, assigned a unique ID (UID), and scheduled to run on nodes where they remain until termination (according to restart policy) or deletion. If a dies, the Pods running on (or scheduled to run on) that node are marked for deletion. The control plane marks the Pods for removal after a timeout period.</p>
+<h3 id="ref-34-pod-lifetime">Pod lifetime</h3>
+<p>While a Pod is running, the kubelet is able to restart containers to handle some kind of faults. Within a Pod, Kubernetes tracks different container states and determines what action to take to make the Pod healthy again. This is done in a polling loop that periodically reconciles the desired state (a Pod spec) with the actual state of the running containers.</p>
+<p>In the Kubernetes API, Pods have both a specification and an actual status. The status for a Pod object consists of a set of Pod conditions. You can also inject custom readiness information into the condition data for a Pod, if that is useful to your application.</p>
+<p>Pods are only scheduled once in their lifetime; assigning a Pod to a specific node is called <em>binding</em>, and the process of selecting which node to use is called <em>scheduling</em>. Once a Pod has been scheduled and is bound to a node, Kubernetes tries to run that Pod on the node. The Pod runs on that node until it stops, or until the Pod is terminated; if Kubernetes isn't able to start the Pod on the selected node (for example, if the node crashes before the Pod starts), then that particular Pod never starts.</p>
+<p>You can use Pod Scheduling Readiness to delay scheduling for a Pod until all its <em>scheduling gates</em> are removed. For example, you might want to define a set of Pods but only trigger scheduling once all the Pods have been created.</p>
+<h3 id="ref-35-pods-and-fault-recovery">Pods and fault recovery</h3>
+<p>If one of the containers in the Pod fails, then Kubernetes may try to restart that specific container. Read How Pods handle problems with containers to learn more.</p>
+<p>Pods can however fail in a way that the cluster cannot recover from, and in that case Kubernetes does not attempt to heal the Pod further; instead, Kubernetes deletes the Pod and relies on other components to provide automatic healing.</p>
+<p>If a Pod is scheduled to a and that node then fails, the Pod is treated as unhealthy and Kubernetes eventually deletes the Pod. A Pod won't survive an due to a lack of resources or Node maintenance.</p>
+<p>Kubernetes uses a higher-level abstraction, called a, that handles the work of managing the relatively disposable Pod instances.</p>
+<p>A given Pod (as defined by a UID) is never "rescheduled" to a different node; instead, that Pod can be replaced by a new, near-identical Pod. If you make a replacement Pod, it can even have same name (as in <code>.metadata.name</code>) that the old Pod had, but the replacement would have a different <code>.metadata.uid</code> from the old Pod.</p>
+<p>Kubernetes does not guarantee that a replacement for an existing Pod would be scheduled to the same node as the old Pod that was being replaced.</p>
+<h3 id="ref-36-associated-lifetimes">Associated lifetimes</h3>
+<p>When something is said to have the same lifetime as a Pod, such as a, that means that the thing exists as long as that specific Pod (with that exact UID) exists. If that Pod is deleted for any reason, and even if an identical replacement is created, the related thing (a volume, in this example) is also destroyed and created anew.</p>
+<h2 id="ref-37-daemonset">Daemonset</h2>
+<p><a href="https://github.com/kubernetes/website/blob/main/content/en/docs/concepts/workloads/controllers/daemonset.md">Source · kubernetes/website</a></p>
+<p>A <em>DaemonSet</em> ensures that all (or some) Nodes run a copy of a Pod. As nodes are added to the cluster, Pods are added to them. As nodes are removed from the cluster, those Pods are garbage collected. Deleting a DaemonSet will clean up the Pods it created.</p>
+<p>running a cluster storage daemon on every node</p>
+<p>running a logs collection daemon on every node</p>
+<p>running a node monitoring daemon on every node</p>
+<p>In a simple case, one DaemonSet, covering all nodes, would be used for each type of daemon. A more complex setup might use multiple DaemonSets for a single type of daemon, but with different flags and/or different memory and cpu requests for different hardware types.</p>
+<h3 id="ref-38-create-a-daemonset">Create a DaemonSet</h3>
+<p>Create a DaemonSet based on the YAML file:</p>
+<pre><code>kubectl apply -f https://k8s.io/examples/controllers/daemonset.yaml
+</code></pre>
+<h3 id="ref-39-required-fields">Required Fields</h3>
+<p>As with all other Kubernetes config, a DaemonSet needs <code>apiVersion</code>, <code>kind</code>, and <code>metadata</code> fields. For general information about working with config files, see running stateless applications and object management using kubectl.</p>
+<p>The name of a DaemonSet object must be a valid DNS subdomain name.</p>
+<p>A DaemonSet also needs a <code>.spec</code> section.</p>
+<h3 id="ref-40-pod-template">Pod Template</h3>
+<p>The <code>.spec.template</code> is one of the required fields in <code>.spec</code>.</p>
+<p>In addition to required fields for a Pod, a Pod template in a DaemonSet has to specify appropriate labels (see pod selector).</p>
+<p>A Pod Template in a DaemonSet must have a <code>RestartPolicy</code> equal to <code>Always</code>, or be unspecified, which defaults to <code>Always</code>.</p>
+<h3 id="ref-41-pod-selector">Pod Selector</h3>
+<p>The <code>.spec.selector</code> field is a pod selector. It works the same as the <code>.spec.selector</code> of a Job.</p>
+<p>You must specify a pod selector that matches the labels of the <code>.spec.template</code>. Also, once a DaemonSet is created, its <code>.spec.selector</code> can not be mutated. Mutating the pod selector can lead to the unintentional orphaning of Pods, and it was found to be confusing to users.</p>
+<p><code>matchLabels</code> - works the same as the <code>.spec.selector</code> of a ReplicationController.</p>
+<p><code>matchExpressions</code> - allows building more sophisticated selectors by specifying key, list of values and an operator that relates the key and values.</p>
+<p>When the two are specified the result is ANDed.</p>
+<p>The <code>.spec.selector</code> must match the <code>.spec.template.metadata.labels</code>. Config with these two not matching will be rejected by the API.</p>
+<h3 id="ref-42-running-pods-on-select-nodes">Running Pods on select Nodes</h3>
+<p>If you specify a <code>.spec.template.spec.nodeSelector</code>, then the DaemonSet controller will create Pods on nodes which match that node selector. Likewise if you specify a <code>.spec.template.spec.affinity</code>, then DaemonSet controller will create Pods on nodes which match that node affinity. If you do not specify either, then the DaemonSet controller will create Pods on all nodes.</p>
+<h3 id="ref-43-how-daemon-pods-are-scheduled">How Daemon Pods are scheduled</h3>
+<p>A DaemonSet can be used to ensure that all eligible nodes run a copy of a Pod. The DaemonSet controller creates a Pod for each eligible node and adds the <code>spec.affinity.nodeAffinity</code> field of the Pod to match the target host. After the Pod is created, the default scheduler typically takes over and then binds the Pod to the target host by setting the <code>.spec.nodeName</code> field. If the new Pod cannot fit on the node, the default scheduler may preempt (evict) some of the existing Pods based on the priority of the new Pod.</p>
+<p>If it's important that the DaemonSet pod run on each node, it's often desirable to set the <code>.spec.template.spec.priorityClassName</code> of the DaemonSet to a PriorityClass with a higher priority to ensure that this eviction occurs.</p>
+<p>The user can specify a different scheduler for the Pods of the DaemonSet, by setting the <code>.spec.template.spec.schedulerName</code> field of the DaemonSet.</p>
+<p>The original node affinity specified at the <code>.spec.template.spec.affinity.nodeAffinity</code> field (if specified) is taken into consideration by the DaemonSet controller when evaluating the eligible nodes, but is replaced on the created Pod with the node affinity that matches the name of the eligible node.</p>
+<pre><code class="language-yaml">nodeAffinity:
+  requiredDuringSchedulingIgnoredDuringExecution:
+    nodeSelectorTerms:
+    - matchFields:
+      - key: metadata.name
+        operator: In
+        values:
+        - target-host-name
+</code></pre>
+<h2 id="ref-44-deployment">Deployment</h2>
+<p><a href="https://github.com/kubernetes/website/blob/main/content/en/docs/concepts/workloads/controllers/deployment.md">Source · kubernetes/website</a></p>
+<p>A <em>Deployment</em> provides declarative updates for and.</p>
+<p>You describe a <em>desired state</em> in a Deployment, and the Deployment changes the actual state to the desired state at a controlled rate. You can define Deployments to create new ReplicaSets, or to remove existing Deployments and adopt all their resources with new Deployments.</p>
+<p>Do not manage ReplicaSets owned by a Deployment. Consider opening an issue in the main Kubernetes repository if your use case is not covered below.</p>
+<h3 id="ref-45-use-case">Use Case</h3>
+<p>Create a Deployment to rollout a ReplicaSet. The ReplicaSet creates Pods in the background. Check the status of the rollout to see if it succeeds or not.</p>
+<p>Declare the new state of the Pods by updating the PodTemplateSpec of the Deployment. A new ReplicaSet is created, and the Deployment gradually scales it up while scaling down the old ReplicaSet, ensuring Pods are replaced at a controlled rate. Each new ReplicaSet updates the revision of the Deployment.</p>
+<p>Rollback to an earlier Deployment revision if the current state of the Deployment is not stable. Each rollback updates the revision of the Deployment.</p>
+<p>Scale up the Deployment to facilitate more load.</p>
+<p>Pause the rollout of a Deployment to apply multiple fixes to its PodTemplateSpec and then resume it to start a new rollout.</p>
+<p>Use the status of the Deployment as an indicator that a rollout has stuck.</p>
+<p>Clean up older ReplicaSets that you don't need anymore.</p>
+<h3 id="ref-46-creating-a-deployment">Creating a Deployment</h3>
+<p>A Deployment named <code>nginx-deployment</code> is created, indicated by the <code>.metadata.name</code> field. This name will become the basis for the ReplicaSets and Pods which are created later. See Writing a Deployment Spec for more details.</p>
+<p>The Deployment creates a ReplicaSet that creates three replicated Pods, indicated by the <code>.spec.replicas</code> field.</p>
+<p>The <code>.spec.selector</code> field defines how the created ReplicaSet finds which Pods to manage. In this case, you select a label that is defined in the Pod template (<code>app: nginx</code>). However, more sophisticated selection rules are possible, as long as the Pod template itself satisfies the rule.</p>
+<p>The Pods are labeled <code>app: nginx</code>using the <code>.metadata.labels</code> field.</p>
+<p>The Pod template's specification, or <code>.spec</code> field, indicates that the Pods run one container, <code>nginx</code>, which runs the <code>nginx</code> Docker Hub image at version 1.14.2.</p>
+<p>Create one container and name it <code>nginx</code> using the <code>.spec.containers[0].name</code> field.</p>
+<p>Create the Deployment by running the following command:</p>
+<pre><code class="language-shell">   kubectl apply -f https://k8s.io/examples/controllers/nginx-deployment.yaml
+</code></pre>
+<p>Run <code>kubectl get deployments</code> to check if the Deployment was created.</p>
+<p>If the Deployment is still being created, the output is similar to the following:</p>
+<pre><code>   NAME               READY   UP-TO-DATE   AVAILABLE   AGE
+   nginx-deployment   0/3     0            0           1s
+</code></pre>
+<p><code>NAME</code> lists the names of the Deployments in the namespace.</p>
+<p><code>READY</code> displays how many replicas of the application are available to your users. It follows the pattern ready/desired.</p>
+<p><code>UP-TO-DATE</code> displays the number of replicas that have been updated to achieve the desired state.</p>
+<p><code>AVAILABLE</code> displays how many replicas of the application are available to your users.</p>
+<p><code>AGE</code> displays the amount of time that the application has been running.</p>
+<p>Notice how the number of desired replicas is 3 according to <code>.spec.replicas</code> field.</p>
+<p>To see the Deployment rollout status, run <code>kubectl rollout status deployment/nginx-deployment</code>.</p>
+<p>The output is similar to:</p>
+<pre><code>   Waiting for rollout to finish: 2 out of 3 new replicas have been updated...
+   deployment "nginx-deployment" successfully rolled out
+</code></pre>
+<p>Run the <code>kubectl get deployments</code> again a few seconds later. The output is similar to this:</p>
+<pre><code>   NAME               READY   UP-TO-DATE   AVAILABLE   AGE
+   nginx-deployment   3/3     3            3           18s
+</code></pre>
+<p>Notice that the Deployment has created all three replicas, and all replicas are up-to-date (they contain the latest Pod template) and available.</p>
+<p>To see the ReplicaSet (<code>rs</code>) created by the Deployment, run <code>kubectl get rs</code>. The output is similar to this:</p>
+<pre><code>   NAME                          DESIRED   CURRENT   READY   AGE
+   nginx-deployment-75675f5897   3         3         3       18s
+</code></pre>
+<p><code>NAME</code> lists the names of the ReplicaSets in the namespace.</p>
+<p><code>DESIRED</code> displays the desired number of <em>replicas</em> of the application, which you define when you create the Deployment. This is the <em>desired state</em>.</p>
+<p><code>CURRENT</code> displays how many replicas are currently running.</p>
+<h2 id="ref-47-statefulset">Statefulset</h2>
+<p><a href="https://github.com/kubernetes/website/blob/main/content/en/docs/concepts/workloads/controllers/statefulset.md">Source · kubernetes/website</a></p>
+<p>StatefulSet is the workload API object used to manage stateful applications.</p>
+<h3 id="ref-48-using-statefulsets">Using StatefulSets</h3>
+<p>Stable, unique network identifiers.</p>
+<p>Ordered, graceful deployment and scaling.</p>
+<p>Ordered, automated rolling updates.</p>
+<p>In the above, stable is synonymous with persistence across Pod (re)scheduling. If an application doesn't require any stable identifiers or ordered deployment, deletion, or scaling, you should deploy your application using a workload object that provides a set of stateless replicas. Deployment or ReplicaSet may be better suited to your stateless needs.</p>
+<h3 id="ref-49-limitations">Limitations</h3>
+<p>The storage for a given Pod must either be provisioned by a PersistentVolume Provisioner based on the requested <em>storage class</em>, or pre-provisioned by an admin.</p>
+<p>Deleting and/or scaling a StatefulSet down will <em>not</em> delete the volumes associated with the StatefulSet. This is done to ensure data safety, which is generally more valuable than an automatic purge of all related StatefulSet resources.</p>
+<p>StatefulSets currently require a Headless Service to be responsible for the network identity of the Pods. You are responsible for creating this Service.</p>
+<p>StatefulSets do not provide any guarantees on the termination of pods when a StatefulSet is deleted. To achieve ordered and graceful termination of the pods in the StatefulSet, it is possible to scale the StatefulSet down to 0 prior to deletion.</p>
+<p>When using Rolling Updates with the default Pod Management Policy (<code>OrderedReady</code>), it's possible to get into a broken state that requires manual intervention to repair.</p>
+<h3 id="ref-50-components">Components</h3>
+<p>This example uses the <code>ReadWriteOnce</code> access mode, for simplicity. For production use, the Kubernetes project recommends using the <code>ReadWriteOncePod</code> access mode instead.</p>
+<p>A Headless Service, named <code>nginx</code>, is used to control the network domain.</p>
+<p>The StatefulSet, named <code>web</code>, has a Spec that indicates that 3 replicas of the nginx container will be launched in unique Pods.</p>
+<p>The <code>volumeClaimTemplates</code> will provide stable storage using PersistentVolumes provisioned by a PersistentVolume Provisioner.</p>
+<p>The name of a StatefulSet object must be a valid DNS label.</p>
+<h3 id="ref-51-pod-selector">Pod Selector</h3>
+<p>You must set the <code>.spec.selector</code> field of a StatefulSet to match the labels of its <code>.spec.template.metadata.labels</code>. Failing to specify a matching Pod Selector will result in a validation error during StatefulSet creation.</p>
+<h3 id="ref-52-volume-claim-templates">Volume Claim Templates</h3>
+<p>The StorageClass specified for the volume claim is set up to use dynamic provisioning.</p>
+<p>The cluster already contains a PersistentVolume with the correct StorageClass and sufficient available storage space.</p>
+<h3 id="ref-53-minimum-ready-seconds">Minimum ready seconds</h3>
+<p><code>.spec.minReadySeconds</code> is an optional field that specifies the minimum number of seconds for which a newly created Pod should be running and ready without any of its containers crashing, for it to be considered available. This is used to check progression of a rollout when using a Rolling Update strategy. This field defaults to 0 (the Pod will be considered available as soon as it is ready). To learn more about when a Pod is considered ready, see Container Probes.</p>
+<h3 id="ref-54-pod-identity">Pod Identity</h3>
+<p>StatefulSet Pods have a unique identity that consists of an ordinal, a stable network identity, and stable storage. The identity sticks to the Pod, regardless of which node it's (re)scheduled on.</p>
+<h3 id="ref-55-ordinal-index">Ordinal Index</h3>
+<p>For a StatefulSet with N replicas, each Pod in the StatefulSet will be assigned an integer ordinal, that is unique over the Set. By default, pods will be assigned ordinals from 0 up through N-1. The StatefulSet controller will also add a pod label with this index: <code>apps.kubernetes.io/pod-index</code>.</p>
+<h3 id="ref-56-start-ordinal">Start ordinal</h3>
+<p><code>.spec.ordinals.start</code>: If the <code>.spec.ordinals.start</code> field is set, Pods will be assigned ordinals from <code>.spec.ordinals.start</code> up through <code>.spec.ordinals.start +.spec.replicas - 1</code>.</p>
+<h3 id="ref-57-stable-network-id">Stable Network ID</h3>
+<p>Each Pod in a StatefulSet derives its hostname from the name of the StatefulSet and the ordinal of the Pod. The pattern for the constructed hostname is <code>$(statefulset name)-$(ordinal)</code>. The example above will create three Pods named <code>web-0,web-1,web-2</code>. A StatefulSet can use a Headless Service to control the domain of its Pods. The domain managed by this Service takes the form: <code>$(service name).$(namespace).svc.cluster.local</code>, where "cluster.local" is the cluster domain. As each Pod is created, it gets a matching DNS subdomain, taking the form: <code>$(podname).$(governing service domain)</code>, where the governing service is defined by the <code>serviceName</code> field on the StatefulSet.</p>
+<h2 id="ref-58-assign-pod-node">Assign pod node</h2>
+<p><a href="https://github.com/kubernetes/website/blob/main/content/en/docs/concepts/scheduling-eviction/assign-pod-node.md">Source · kubernetes/website</a></p>
+<p>You can constrain a so that it is <em>restricted</em> to run on particular, or to <em>prefer</em> to run on particular nodes. There are several ways to do this and the recommended approaches all use label selectors to facilitate the selection. Often, you do not need to set any such constraints; the will automatically do a reasonable placement (for example, spreading your Pods across nodes so as not place Pods on a node with insufficient free resources). However, there are some circumstances where you may want to control which node the Pod deploys to, for example, to ensure that a Pod ends up on a node with an SSD attached to it, or to co-locate Pods from two different services that communicate a lot into the same availability zone.</p>
+<p>nodeSelector field matching against node labels</p>
+<p>Pod topology spread constraints</p>
+<h3 id="ref-59-node-labels">Node labels</h3>
+<p>Like many other Kubernetes objects, nodes have labels. You can attach labels manually. Kubernetes also populates a standard set of labels on all nodes in a cluster.</p>
+<p>The value of these labels is cloud provider specific and is not guaranteed to be reliable. For example, the value of <code>kubernetes.io/hostname</code> may be the same as the node name in some environments and a different value in other environments.</p>
+<h3 id="ref-60-node-isolation-restriction">Node isolation/restriction</h3>
+<p>Adding labels to nodes allows you to target Pods for scheduling on specific nodes or groups of nodes. You can use this functionality to ensure that specific Pods only run on nodes with certain isolation, security, or regulatory properties.</p>
+<p>If you use labels for node isolation, choose label keys that the cannot modify. This prevents a compromised node from setting those labels on itself so that the scheduler schedules workloads onto the compromised node.</p>
+<p>The <code>NodeRestriction</code> admission plugin prevents the kubelet from setting or modifying labels with a <code>node-restriction.kubernetes.io/</code> prefix.</p>
+<p>Ensure you are using the Node authorizer and have <em>enabled</em> the <code>NodeRestriction</code> admission plugin.</p>
+<p>Add labels with the <code>node-restriction.kubernetes.io/</code> prefix to your nodes, and use those labels in your node selectors. For example, <code>example.com.node-restriction.kubernetes.io/fips=true</code> or <code>example.com.node-restriction.kubernetes.io/pci-dss=true</code>.</p>
+<h3 id="ref-61-nodeselector">nodeSelector</h3>
+<p><code>nodeSelector</code> is the simplest recommended form of node selection constraint. You can add the <code>nodeSelector</code> field to your Pod specification and specify the node labels you want the target node to have. Kubernetes only schedules the Pod onto nodes that have each of the labels you specify.</p>
+<h3 id="ref-62-affinity-and-anti-affinity">Affinity and anti-affinity</h3>
+<p>The affinity/anti-affinity language is more expressive. <code>nodeSelector</code> only selects nodes with all the specified labels. Affinity/anti-affinity gives you more control over the selection logic.</p>
+<p>You can indicate that a rule is <em>soft</em> or <em>preferred</em>, so that the scheduler still schedules the Pod even if it can't find a matching node.</p>
+<p>You can constrain a Pod using labels on other Pods running on the node (or other topological domain), instead of just node labels, which allows you to define rules for which Pods can be co-located on a node.</p>
+<p>Node affinity* functions like the <code>nodeSelector</code> field but is more expressive and allows you to specify soft rules.</p>
+<p>Inter-pod affinity/anti-affinity* allows you to constrain Pods against labels on other Pods.</p>
+<h3 id="ref-63-node-affinity">Node affinity</h3>
+<p><code>requiredDuringSchedulingIgnoredDuringExecution</code>: The scheduler can't schedule the Pod unless the rule is met. This functions like <code>nodeSelector</code>, but with a more expressive syntax.</p>
+<h2 id="ref-64-dns-pod-service">DNS pod service</h2>
+<p><a href="https://github.com/kubernetes/website/blob/main/content/en/docs/concepts/services-networking/dns-pod-service.md">Source · kubernetes/website</a></p>
+<p>Kubernetes creates DNS records for Services and Pods. You can contact Services with consistent DNS names instead of IP addresses.</p>
+<p>Kubernetes publishes information about Pods and Services which is used to program DNS. kubelet configures Pods' DNS so that running containers can look up Services by name rather than IP.</p>
+<p>Services defined in the cluster are assigned DNS names. By default, a client Pod's DNS search list includes the Pod's own namespace and the cluster's default domain.</p>
+<h3 id="ref-65-namespaces-of-services">Namespaces of Services</h3>
+<p>A DNS query may return different results based on the namespace of the Pod making it. DNS queries that don't specify a namespace are limited to the Pod's namespace. Access Services in other namespaces by specifying it in the DNS query.</p>
+<p>For example, consider a Pod in a <code>test</code> namespace. A <code>data</code> Service is in the <code>prod</code> namespace.</p>
+<p>A query for <code>data</code> returns no results, because it uses the Pod's <code>test</code> namespace.</p>
+<p>A query for <code>data.prod</code> returns the intended result, because it specifies the namespace.</p>
+<p>DNS queries may be expanded using the Pod's <code>/etc/resolv.conf</code>. kubelet configures this file for each Pod. For example, a query for just <code>data</code> may be expanded to <code>data.test.svc.cluster.local</code>. The values of the <code>search</code> option are used to expand queries. To learn more about DNS queries, see the <code>resolv.conf</code> manual page.</p>
+<pre><code>nameserver 10.32.0.10
+search &lt;namespace&gt;.svc.cluster.local svc.cluster.local cluster.local
+options ndots:5
+</code></pre>
+<p>In summary, a Pod in the <em>test</em> namespace can successfully resolve either <code>data.prod</code> or <code>data.prod.svc.cluster.local</code>.</p>
+<h3 id="ref-66-dns-records">DNS Records</h3>
+<p>What objects get DNS records?</p>
+<h3 id="ref-67-a-aaaa-records">A/AAAA records</h3>
+<p>"Normal" (not headless) Services are assigned DNS A and/or AAAA records, depending on the IP family or families of the Service, with a name of the form <code>my-svc.my-namespace.svc.cluster-domain.example</code>. This resolves to the cluster IP of the Service.</p>
+<p>Headless Services (without a cluster IP) are also assigned DNS A and/or AAAA records, with a name of the form <code>my-svc.my-namespace.svc.cluster-domain.example</code>. Unlike normal Services, this resolves to the set of IPs of all of the Pods selected by the Service. Clients are expected to consume the set or else use standard round-robin selection from the set.</p>
+<h3 id="ref-68-srv-records">SRV records</h3>
+<p>SRV Records are created for named ports that are part of normal or headless services.</p>
+<p>For each named port, the SRV record has the form <code>_port-name._port-protocol.my-svc.my-namespace.svc.cluster-domain.example</code>.</p>
+<p>For a regular Service, this resolves to the port number and the domain name: <code>my-svc.my-namespace.svc.cluster-domain.example</code>.</p>
+<p>For a headless Service, this resolves to multiple answers, one for each Pod that is backing the Service, and contains the port number and the domain name of the Pod of the form <code>hostname.my-svc.my-namespace.svc.cluster-domain.example</code>.</p>
+<h3 id="ref-69-a-aaaa-records">A/AAAA records</h3>
+<p>Kube-DNS versions, prior to the implementation of the DNS specification, had the following DNS resolution:</p>
+<pre><code>&lt;pod-IPv4-address&gt;.&lt;namespace&gt;.pod.&lt;cluster-domain&gt;
+</code></pre>
+<p>For example, if a Pod in the <code>default</code> namespace has the IP address 172.17.0.3, and the domain name for your cluster is <code>cluster.local</code>, then the Pod has a DNS name:</p>
+<pre><code>172-17-0-3.default.pod.cluster.local
+</code></pre>
+<p>Some cluster DNS mechanisms, like CoreDNS, also provide <code>A</code> records for:</p>
+<pre><code>&lt;pod-ipv4-address&gt;.&lt;service-name&gt;.&lt;my-namespace&gt;.svc.&lt;cluster-domain.example&gt;
+</code></pre>
+<p>For example, if a Pod in the <code>cafe</code> namespace has the IP address 172.17.0.3, is an endpoint of a Service named <code>barista</code>, and the domain name for your cluster is <code>cluster.local</code>, then the Pod would have this service-scoped DNS <code>A</code> record.</p>
+<pre><code>172-17-0-3.barista.cafe.svc.cluster.local
+</code></pre>
+<p>Currently when a Pod is created, its hostname (as observed from within the Pod) is the Pod's <code>metadata.name</code> value.</p>
+<p>The Pod spec has an optional <code>hostname</code> field, which can be used to specify a different hostname. When specified, it takes precedence over the Pod's name to be the hostname of the Pod (again, as observed from within the Pod). For example, given a Pod with <code>spec.hostname</code> set to <code>"my-host"</code>, the Pod will have its hostname set to <code>"my-host"</code>.</p>
+<p>The Pod spec also has an optional <code>subdomain</code> field which can be used to indicate that the pod is part of sub-group of the namespace. For example, a Pod with <code>spec.hostname</code> set to <code>"foo"</code>, and <code>spec.subdomain</code> set to <code>"bar"</code>, in namespace <code>"my-namespace"</code>, will have its hostname set to <code>"foo"</code> and its fully qualified domain name (FQDN) set to <code>"foo.bar.my-namespace.svc.cluster.local"</code> (once more, as observed from within the Pod).</p>
+<h2 id="ref-70-labels">Labels</h2>
+<p><a href="https://github.com/kubernetes/website/blob/main/content/en/docs/concepts/overview/working-with-objects/labels.md">Source · kubernetes/website</a></p>
+<p><em>Labels</em> are key/value pairs that are attached to such as Pods. Labels are intended to be used to specify identifying attributes of objects that are meaningful and relevant to users, but do not directly imply semantics to the core system. Labels can be used to organize and to select subsets of objects. Labels can be attached to objects at creation time and subsequently added and modified at any time. Each object can have a set of key/value labels defined. Each Key must be unique for a given object.</p>
+<pre><code class="language-json">"metadata": {
+  "labels": {
+    "key1" : "value1",
+    "key2" : "value2"
+  }
+}
+</code></pre>
+<p>Labels allow for efficient queries and watches and are ideal for use in UIs and CLIs. Non-identifying information should be recorded using annotations.</p>
+<h3 id="ref-71-motivation">Motivation</h3>
+<p>Labels enable users to map their own organizational structures onto system objects in a loosely coupled fashion, without requiring clients to store these mappings.</p>
+<p>Service deployments and batch processing pipelines are often multi-dimensional entities (e.g., multiple partitions or deployments, multiple release tracks, multiple tiers, multiple micro-services per tier). Management often requires cross-cutting operations, which breaks encapsulation of strictly hierarchical representations, especially rigid hierarchies determined by the infrastructure rather than by users.</p>
+<p>These are examples of commonly used labels; you are free to develop your own conventions. Keep in mind that label Key must be unique for a given object.</p>
+<h3 id="ref-72-syntax-and-character-set">Syntax and character set</h3>
+<p><em>Labels</em> are key/value pairs. Valid label keys have two segments: an optional prefix and name, separated by a slash (<code>/</code>). The name segment is required and must be 63 characters or less, beginning and ending with an alphanumeric character (<code>[a-z0-9A-Z]</code>) with dashes (<code>-</code>), underscores (<code>_</code>), dots (<code>.</code>), and alphanumerics between. The prefix is optional. If specified, the prefix must be a DNS subdomain: a series of DNS labels separated by dots (<code>.</code>), not longer than 253 characters in total, followed by a slash (<code>/</code>).</p>
+<p>If the prefix is omitted, the label Key is presumed to be private to the user. Automated system components (e.g. <code>kube-scheduler</code>, <code>kube-controller-manager</code>, <code>kube-apiserver</code>, <code>kubectl</code>, or other third-party automation) which add labels to end-user objects must specify a prefix.</p>
+<p>The <code>kubernetes.io/</code> and <code>k8s.io/</code> prefixes are reserved for Kubernetes core components.</p>
+<p>could contain dashes (<code>-</code>), underscores (<code>_</code>), dots (<code>.</code>), and alphanumerics between.</p>
+<p>For example, here's a manifest for a Pod that has two labels <code>environment: production</code> and <code>app: nginx</code>:</p>
+<pre><code class="language-yaml">apiVersion: v1
+kind: Pod
+metadata:
+  name: label-demo
+  labels:
+    environment: production
+    app: nginx
+spec:
+  containers:
+  - name: nginx
+    image: nginx:1.14.2
+    ports:
+    - containerPort: 80
+</code></pre>
+<h3 id="ref-73-label-selectors">Label selectors</h3>
+<p>Unlike names and UIDs, labels do not provide uniqueness. In general, we expect many objects to carry the same label(s).</p>
+<p>Via a <em>label selector</em>, the client/user can identify a set of objects. The label selector is the core grouping primitive in Kubernetes.</p>
+<p>The API currently supports two types of selectors: <em>equality-based</em> and <em>set-based</em>. A label selector can be made of multiple <em>requirements</em> which are comma-separated. In the case of multiple requirements, all must be satisfied so the comma separator acts as a logical <em>AND</em> (<code>&amp;&amp;</code>) operator.</p>
+<p>The semantics of empty or non-specified selectors are dependent on the context, and API types that use selectors should document the validity and meaning of them.</p>
+<p>For some API types, such as ReplicaSets, the label selectors of two instances must not overlap within a namespace, or the controller can see that as conflicting instructions and fail to determine how many replicas should be present.</p>
+<p>For both equality-based and set-based conditions there is no logical <em>OR</em> (<code>||</code>) operator. Ensure your filter statements are structured accordingly.</p>
+<h3 id="ref-74-equality-based-requirement"><em>Equality-based</em> requirement</h3>
+<p>The former selects all resources with key equal to <code>environment</code> and value equal to <code>production</code>. The latter selects all resources with key equal to <code>tier</code> and value distinct from <code>frontend</code>, and all resources with no labels with the <code>tier</code> key. One could filter for resources in <code>production</code> excluding <code>frontend</code> using the comma operator: <code>environment=production,tier!=frontend</code></p>
+<p>One usage scenario for equality-based label requirement is for Pods to specify node selection criteria. For example, the sample Pod below selects nodes where the <code>accelerator</code> label exists and is set to <code>nvidia-tesla-p100</code>.</p>
+<pre><code class="language-yaml">apiVersion: v1
+kind: Pod
+metadata:
+  name: cuda-test
+spec:
+  containers:
+    - name: cuda-test
+      image: "registry.k8s.io/cuda-vector-add:v0.1"
+      resources:
+        limits:
+          nvidia.com/gpu: 1
+  nodeSelector:
+    accelerator: nvidia-tesla-p100
+</code></pre>
+<h3 id="ref-75-set-based-requirement"><em>Set-based</em> requirement</h3>
+<p><em>Set-based</em> label requirements allow filtering keys according to a set of values. Three kinds of operators are supported: <code>in</code>,<code>notin</code> and <code>exists</code> (only the key identifier). For example:</p>
+<pre><code>environment in (production, qa)
+tier notin (frontend, backend)
+partition
+!partition
+</code></pre>
+<h2 id="ref-76-ingress-controllers">Ingress controllers</h2>
+<p><a href="https://github.com/kubernetes/website/blob/main/content/en/docs/concepts/services-networking/ingress-controllers.md">Source · kubernetes/website</a></p>
+<p>Kubernetes as a project supports and maintains AWS, and GCE ingress controllers.</p>
+<h3 id="ref-77-third-party-ingress-controllers">Third party ingress controllers</h3>
+<p>AKS Application Gateway Ingress Controller is an ingress controller that configures the Azure Application Gateway.</p>
+<p>Alibaba Cloud API Gateway Ingress is an ingress controller that configures the Alibaba Cloud Native API Gateway, which is also the commercial version of Higress.</p>
+<p>Apache APISIX ingress controller is an Apache APISIX-based ingress controller.</p>
+<p>Avi Kubernetes Operator provides L4-L7 load-balancing using VMware NSX Advanced Load Balancer.</p>
+<p>BFE Ingress Controller is a BFE-based ingress controller.</p>
+<p>BunkerWeb Ingress Controller is an ingress controller for BunkerWeb, WAF (Web Application Firewall) based on nginx.</p>
+<p>Cilium Ingress Controller is an ingress controller powered by Cilium.</p>
+<p>The Citrix ingress controller works with Citrix Application Delivery Controller.</p>
+<p>Contour is an Envoy based ingress controller.</p>
+<p>Emissary-Ingress API Gateway is an Envoy-based ingress controller.</p>
+<p>EnRoute is an Envoy based API gateway that can run as an ingress controller.</p>
+<p>F5 BIG-IP Container Ingress Services for Kubernetes lets you use an Ingress to configure F5 BIG-IP virtual servers.</p>
+<p>FortiADC Ingress Controller support the Kubernetes Ingress resources and allows you to manage FortiADC objects from Kubernetes</p>
+<p>Gloo is an open-source ingress controller based on Envoy, which offers API gateway functionality.</p>
+<p>Higress is an Envoy based API gateway that can run as an ingress controller.</p>
+<p>The HAProxy Ingress Controller for Kubernetes is an ingress controller for HAProxy.</p>
+<p>Istio Ingress is an Istio based ingress controller.</p>
+<p>The Kong Ingress Controller for Kubernetes is an ingress controller driving Kong Gateway.</p>
+<p>Kusk Gateway is an OpenAPI-driven ingress controller based on Envoy.</p>
+<p>N42 Gateway is an Ingress and Gateway API controller for HAProxy.</p>
+<p>The NGINX Ingress Controller for Kubernetes works with the NGINX webserver (as a proxy).</p>
+<p>The ngrok-operator is a controller for ngrok that supports both Ingress and Gateway API for adding secure public access to your K8s Services.</p>
+<p>The OCI Native Ingress Controller is an Ingress controller for Oracle Cloud Infrastructure which allows you to manage the OCI Load Balancer.</p>
+<p>OpenNJet Ingress Controller is a OpenNJet-based ingress controller.</p>
+<p>The Pomerium Ingress Controller is based on Pomerium, which offers context-aware access policy.</p>
+<p>Skipper HTTP router and reverse proxy for service composition, including use cases like Kubernetes Ingress, designed as a library to build your custom proxy.</p>
+<p>The Traefik Kubernetes Ingress provider is an ingress controller for the Traefik proxy.</p>
+<p>Tyk Operator extends Ingress with Custom Resources to bring API Management capabilities to Ingress. Tyk Operator works with the Open Source Tyk Gateway &amp; Tyk Cloud control plane.</p>
+<p>Voyager is an ingress controller for HAProxy.</p>
+<p>Wallarm Ingress Controller is an Ingress Controller that provides WAAP (WAF) and API Security capabilities.</p>
+<h3 id="ref-78-using-multiple-ingress-controllers">Using multiple Ingress controllers</h3>
+<p>You may deploy any number of ingress controllers using ingress class within a cluster. Note the <code>.metadata.name</code> of your ingress class resource. When you create an ingress you would need that name to specify the <code>ingressClassName</code> field on your Ingress object (refer to IngressSpec v1 reference). <code>ingressClassName</code> is a replacement of the older annotation method.</p>
+<p>If you do not specify an IngressClass for an Ingress, and your cluster has exactly one IngressClass marked as default, then Kubernetes applies the cluster's default IngressClass to the Ingress. You mark an IngressClass as default by setting the <code>ingressclass.kubernetes.io/is-default-class</code> annotation on that IngressClass, with the string value <code>"true"</code>.</p>
+<p>Ideally, all ingress controllers should fulfill this specification, but the various ingress controllers operate slightly differently.</p>
+<h2 id="ref-79-namespaces">Namespaces</h2>
+<p><a href="https://github.com/kubernetes/website/blob/main/content/en/docs/concepts/overview/working-with-objects/namespaces.md">Source · kubernetes/website</a></p>
+<p>In Kubernetes, <em>namespaces</em> provide a mechanism for isolating groups of resources within a single cluster. Names of resources need to be unique within a namespace, but not across namespaces. Namespace-based scoping is applicable only for namespaced <em>(e.g. Deployments, Services, etc.)</em> and not for cluster-wide objects <em>(e.g. StorageClass, Nodes, PersistentVolumes, etc.)</em>.</p>
+<h3 id="ref-80-when-to-use-multiple-namespaces">When to Use Multiple Namespaces</h3>
+<p>Namespaces are intended for use in environments with many users spread across multiple teams, or projects. For clusters with a few to tens of users, you should not need to create or think about namespaces at all. Start using namespaces when you need the features they provide.</p>
+<p>Namespaces provide a scope for names. Names of resources need to be unique within a namespace, but not across namespaces. Namespaces cannot be nested inside one another and each Kubernetes resource can only be in one namespace.</p>
+<p>Namespaces are a way to divide cluster resources between multiple users (via resource quota).</p>
+<p>It is not necessary to use multiple namespaces to separate slightly different resources, such as different versions of the same software: use to distinguish resources within the same namespace.</p>
+<p>For a production cluster, consider <em>not</em> using the <code>default</code> namespace. Instead, make other namespaces and use those.</p>
+<h3 id="ref-81-initial-namespaces">Initial namespaces</h3>
+<p><code>default</code> : Kubernetes includes this namespace so that you can start using your new cluster without first creating a namespace.</p>
+<p><code>kube-node-lease</code> : This namespace holds Lease objects associated with each node. Node leases allow the kubelet to send heartbeats so that the control plane can detect node failure.</p>
+<p><code>kube-public</code> : This namespace is readable by <em>all</em> clients (including those not authenticated). This namespace is mostly reserved for cluster usage, in case that some resources should be visible and readable publicly throughout the whole cluster. The public aspect of this namespace is only a convention, not a requirement.</p>
+<p><code>kube-system</code> : The namespace for objects created by the Kubernetes system.</p>
+<h3 id="ref-82-working-with-namespaces">Working with Namespaces</h3>
+<p>Creation and deletion of namespaces are described in the Admin Guide documentation for namespaces.</p>
+<p>Avoid creating namespaces with the prefix <code>kube-</code>, since it is reserved for Kubernetes system namespaces.</p>
+<h3 id="ref-83-viewing-namespaces">Viewing namespaces</h3>
+<p>You can list the current namespaces in a cluster using:</p>
+<pre><code class="language-shell">kubectl get namespace
+</code></pre>
+<h3 id="ref-84-setting-the-namespace-for-a-request">Setting the namespace for a request</h3>
+<p>To set the namespace for a current request, use the <code>--namespace</code> flag.</p>
+<pre><code class="language-shell">kubectl run nginx --image=nginx --namespace=&lt;insert-namespace-name-here&gt;
+kubectl get pods --namespace=&lt;insert-namespace-name-here&gt;
+</code></pre>
+<h3 id="ref-85-setting-the-namespace-preference">Setting the namespace preference</h3>
+<p>You can permanently save the namespace for all subsequent kubectl commands in that context.</p>
+<pre><code class="language-shell">kubectl config set-context --current --namespace=&lt;insert-namespace-name-here&gt;
+# Validate it
+kubectl config view --minify | grep namespace:
+</code></pre>
+<h3 id="ref-86-namespaces-and-dns">Namespaces and DNS</h3>
+<p>When you create a Service, it creates a corresponding DNS entry. This entry is of the form ..svc.cluster.local, which means that if a container only uses , it will resolve to the service which is local to a namespace. This is useful for using the same configuration across multiple namespaces such as Development, Staging and Production. If you want to reach across namespaces, you need to use the fully qualified domain name (FQDN).</p>
+<p>As a result, all namespace names must be valid RFC 1123 DNS labels.</p>
+<p>By creating namespaces with the same name as public top-level domains, Services in these namespaces can have short DNS names that overlap with public DNS records. Workloads from any namespace performing a DNS lookup without a trailing dot will be redirected to those services, taking precedence over public DNS.</p>
+<p>To mitigate this, limit privileges for creating namespaces to trusted users. If required, you could additionally configure third-party security controls, such as admission webhooks, to block creating any namespace with the name of public TLDs.</p>
+<h3 id="ref-87-not-all-objects-are-in-a-namespace">Not all objects are in a namespace</h3>
+<p>Most Kubernetes resources (e.g. Pods, Services, Deployments, and others) are in some namespaces. However namespace resources are not themselves in a namespace. And low-level resources, such as Nodes and PersistentVolumes, are not in any namespace.</p>
+<p>To see which Kubernetes resources are and aren't in a namespace:</p>
+<pre><code class="language-shell"># In a namespace
+kubectl api-resources --namespaced=true
+
+# Not in a namespace
+kubectl api-resources --namespaced=false
+</code></pre>
+<h3 id="ref-88-automatic-labelling">Automatic labelling</h3>
+<p>The Kubernetes control plane sets an immutable <code>kubernetes.io/metadata.name</code> on all namespaces. The value of the label is the namespace name.</p>
+<h2 id="ref-89-manage-resources-containers">Manage resources containers</h2>
+<p><a href="https://github.com/kubernetes/website/blob/main/content/en/docs/concepts/configuration/manage-resources-containers.md">Source · kubernetes/website</a></p>
+<p>When you specify a, you can optionally specify how much of each resource a or Pod needs. The most common resources to specify are CPU and memory (RAM); there are others.</p>
+<p>When you specify the resource <em>request</em> for a Pod or its containers, the uses this information to decide which node to place the Pod on. When you specify a resource <em>limit</em> for a Pod or container, the enforces those limits so that the running workload is not allowed to use more of that resource than the limit you set. The kubelet also reserves at least the <em>request</em> amount of that system resource specifically for that Pod or container to use.</p>
+<h3 id="ref-90-requests-and-limits">Requests and limits</h3>
+<p>If the node where a Pod is running has enough of a resource available, it's possible (and allowed) for a container to use more resource than its <code>request</code> for that resource specifies.</p>
+<p>For example, if you set a <code>memory</code> request of 256 MiB for a container, and that container is in a Pod scheduled to a Node with 8GiB of memory and no other Pods, then the container can try to use more RAM.</p>
+<p>Limits are a different story. Both <code>cpu</code> and <code>memory</code> limits are applied by the kubelet (and ), and are ultimately enforced by the kernel. On Linux nodes, the Linux kernel enforces limits with. The behavior of <code>cpu</code> and <code>memory</code> limit enforcement is slightly different.</p>
+<p><code>cpu</code> limits are enforced by CPU throttling. When a container approaches its <code>cpu</code> limit, the kernel will restrict access to the CPU corresponding to the container's limit. Thus, a <code>cpu</code> limit is a hard limit the kernel enforces. Containers may not use more CPU than is specified in their <code>cpu</code> limit.</p>
+<p><code>memory</code> limits are enforced by the kernel with out of memory (OOM) kills. When a container uses more than its <code>memory</code> limit, the kernel may terminate it. However, terminations only happen when the kernel detects memory pressure. Thus, a container that over allocates memory may not be immediately killed. This means <code>memory</code> limits are enforced reactively. A container may use more memory than its <code>memory</code> limit, but if it does, it may get killed.</p>
+<p>There is a feature <code>MemoryQoS</code> which adds memory throttling and optional memory reservation on Linux nodes using cgroup v2. For details, see Memory QoS with cgroup v2.</p>
+<p>If you specify a limit for a resource, but do not specify any request, and no admission-time mechanism has applied a default request for that resource, then Kubernetes copies the limit you specified and uses it as the requested value for the resource.</p>
+<h3 id="ref-91-resource-types">Resource types</h3>
+<p>Clusters can also provide extended resources (resources with a custom name, typically exposed by device plugins).</p>
+<h3 id="ref-92-huge-pages">Huge pages</h3>
+<p>For Linux workloads, you can specify <em>huge page</em> resources. Huge pages are a Linux-specific feature where the node kernel allocates blocks of memory that are much larger than the default page size.</p>
+<p>For example, on a system where the default page size is 4KiB, you could specify a limit, <code>hugepages-2Mi: 80Mi</code>. If the container tries allocating over 40 2MiB huge pages (a total of 80 MiB), that allocation fails.</p>
+<p>You cannot overcommit <code>hugepages-*</code> resources. This is different from the <code>memory</code> and <code>cpu</code> resources.</p>
+<p>CPU and memory are collectively referred to as <em>compute resources</em>, or <em>resources</em>. Compute resources are measurable quantities that can be requested, allocated, and consumed. They are distinct from API resources. API resources, such as Pods and Services are objects that can be read and modified through the Kubernetes API server.</p>
+<h3 id="ref-93-resource-requests-and-limits-of-pod-and-container">Resource requests and limits of Pod and container</h3>
+<p>Even when you specify requests and limits only for individual containers, it is useful to think about the overall resource requests and limits for a Pod. For a particular resource, the Pod's <em>effective request/limit</em> aggregates that resource across its containers. Because init containers run before the other containers, this is not a plain sum; see Resource sharing within containers for how it is calculated. Any Pod overhead is added on top, and Pod-level resources, if you set them, replace the aggregate for the resources they name.</p>
+<h2 id="ref-94-service-traffic-policy">Service traffic policy</h2>
+<p><a href="https://github.com/kubernetes/website/blob/main/content/en/docs/concepts/services-networking/service-traffic-policy.md">Source · kubernetes/website</a></p>
+<p><em>Service Internal Traffic Policy</em> enables internal traffic restrictions to only route internal traffic to endpoints within the node the traffic originated from. The "internal" traffic here refers to traffic originated from Pods in the current cluster. This can help to reduce costs and improve performance.</p>
+<h3 id="ref-95-using-service-internal-traffic-policy">Using Service Internal Traffic Policy</h3>
+<p>You can enable the internal-only traffic policy for a, by setting its <code>.spec.internalTrafficPolicy</code> to <code>Local</code>. This tells kube-proxy to only use node local endpoints for cluster internal traffic.</p>
+<p>For pods on nodes with no endpoints for a given Service, the Service behaves as if it has zero endpoints (for Pods on this node) even if the service does have endpoints on other nodes.</p>
+<h3 id="ref-96-how-it-works">How it works</h3>
+<p>The kube-proxy filters the endpoints it routes to based on the <code>spec.internalTrafficPolicy</code> setting. When it's set to <code>Local</code>, only node local endpoints are considered. When it's <code>Cluster</code> (the default), or is not set, Kubernetes considers all endpoints.</p>
+<p>Read about Topology Aware Routing</p>
+<p>Read about Service External Traffic Policy</p>
+<h2 id="ref-97-sources-and-reuse">Sources and reuse</h2>
+<p>The extended reference contains selected passages from the projects below. The excerpts have been reorganized, shortened and reformatted for CheatNotes. Their original authors retain copyright. Each adapted portion follows the license listed for its source. The starter examples and practice exercise are separate from those excerpts.</p>
+<ul>
+<li>kubernetes/website contributors — CC BY 4.0</li>
+</ul>
+<p><a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0</a> applies to the indicated text. See the notices for separate code terms.</p>
+<p><a href="SOURCES.txt">Source list</a> · <a href="reference-sources.zip">License notices and source materials</a></p>
+
+<!-- POST BODY END -->
+</div>
+<nav class="more-guides" aria-label="Related guides"><strong>More in DevOps Tools</strong><div><a href="../argo-cd/">Argo CD ↗</a><a href="../github-actions/">GitHub Actions ↗</a><a href="../gitlab-ci/">GitLab CI/CD ↗</a><a href="../../#cat-8">View all 20</a></div></nav><div class="neighbors" role="navigation" aria-label="Adjacent cheat sheets"><a rel="prev" href="../jenkins/"><small>← Previous</small><strong>Jenkins</strong><span>DevOps Tools</span></a><a rel="next" href="../nginx/"><small>Next →</small><strong>NGINX</strong><span>DevOps Tools</span></a></div><a class="back" href="../../#library">← All cheat sheets</a></div>
+<aside id="outline"><b data-i="onThisPage">On this page</b><a href="#command-guide">Kubernetes commands</a><a href="#quick-reference">Quick reference</a><a href="#before-you-start">Before you start</a><a href="#starter-files">Starter files</a><a href="#start-a-rollout">Start a rollout</a><a href="#test-the-workload">Test the workload</a><a href="#troubleshooting">Troubleshooting</a><a href="#further-reading">Further reading</a><a href="#ref-1-practice-lab">Practice lab</a><a href="#ref-3-kubernetes-reference">Kubernetes reference</a><a href="#ref-4-volumes">Volumes</a><a href="#ref-7-configmap">Configmap</a><a href="#ref-11-job">Job</a><a href="#ref-18-persistent-volumes">Persistent volumes</a><a href="#ref-24-ingress">Ingress</a><a href="#ref-29-service">Service</a><a href="#ref-33-pod-lifecycle">Pod lifecycle</a><a href="#ref-37-daemonset">Daemonset</a><a href="#ref-44-deployment">Deployment</a><a href="#ref-47-statefulset">Statefulset</a><a href="#ref-58-assign-pod-node">Assign pod node</a><a href="#ref-64-dns-pod-service">DNS pod service</a><a href="#ref-70-labels">Labels</a><a href="#ref-76-ingress-controllers">Ingress controllers</a><a href="#ref-79-namespaces">Namespaces</a><a href="#ref-89-manage-resources-containers">Manage resources containers</a><a href="#ref-94-service-traffic-policy">Service traffic policy</a><a href="#ref-97-sources-and-reuse">Sources and reuse</a></aside></div>
+<div class="floats"><button class="settings" aria-label="Reading settings" title="Settings"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 7h5m4 0h11M2 17h11m4 0h5"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg></button><a href="#top" aria-label="Back to top">↑</a></div>
+<dialog id="prefs"><div class="cap"><strong data-i="settings">Settings</strong><button data-close aria-label="Close">✕</button></div><div id="options"></div></dialog>
+<dialog id="zoom"><button data-close aria-label="Close">✕</button><img alt="Expanded diagram"></dialog>
+</main>
+<footer><div class="wrap"><div class="columns"><div><a class="brand" href="../../"><img src="../../assets/mark.svg" width="36" height="36" alt="">CheatNotes</a><p>Open-source references for programming, databases, and security.</p><a href="mailto:awjunaid@proton.me">awjunaid@proton.me</a></div><div><h2>Explore</h2><a href="../../#library">Cheat sheets</a><a href="../../#bookmarks">Bookmarks</a><a href="../../about/">About us</a></div><div><h2>Community</h2><a href="../../contribution/">Contribute</a><a href="../../contact/">Contact</a><a href="https://github.com/cheatnotes/cheatnotes">GitHub ↗</a></div><div><h2>Policies</h2><a href="../../privacy-policy/">Privacy policy</a><a href="../../terms-and-conditions/">Terms and conditions</a><a href="https://github.com/cheatnotes/cheatnotes/blob/main/SECURITY.md">Security policy ↗</a></div></div><div class="bottom"><span>© <span id="year">2026</span> Cheat Notes For Dummies</span><div><button id="sharelink">Copy page link</button><a href="#top">Back to top ↑</a></div></div></div></footer><div role="status" id="toast"></div><script defer src="../../assets/common.js"></script>
+<script src="../../assets/vendor/purify.js"></script>
+<script src="../../assets/vendor/marked.js"></script>
+<script src="../../assets/markdown.js"></script>
+<script src="../../assets/reader.js"></script><script>if(location.protocol==='file:')for(const a of document.links){const h=a.getAttribute('href');if(h && /^\.\.?\/[^#]*\/(?:#.*)?$|^\.\.?\/?(?:#.*)?$/.test(h))a.href=h.replace(/\/(?=#|$)/,'/index.html')}</script><script src="../../assets/header.js"></script><script src="../../assets/commands.js"></script><a class="support-fallback" href="https://www.buymeacoffee.com/awjunaid" target="_blank" rel="noopener noreferrer">Buy me a coffee ↗</a>
+<script defer data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="awjunaid" data-description="Support me on Buy me a coffee!" data-message="Support my work and help me create more free cybersecurity, programming, and technical resources." data-color="#FF5F5F" data-position="Right" data-x_margin="18" data-y_margin="18"></script></body></html>

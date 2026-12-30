@@ -1,0 +1,1074 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="tR05lOekMlvyW2aQhkb6RSHb5uMJy-KS9ENMnnBA7nk" />
+<meta name="msvalidate.01" content="C478675322B3A175B29EBD6032D910E5" />
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TB678975"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LangGraph Cheat Sheet | CheatNotes</title>
+<meta name="description" content="LangGraph cheat sheet. Build a state graph with conditional branches, use partial updates and trace both routing outcomes.">
+<link rel="canonical" href="https://cheatnotes.github.io/cheatsheets/langgraph/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="theme-color" content="#f2fcf6">
+<meta name="application-name" content="CheatNotes">
+<meta name="author" content="CheatNotes">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="CheatNotes">
+<meta property="og:url" content="https://cheatnotes.github.io/cheatsheets/langgraph/">
+<meta property="og:title" content="LangGraph Cheat Sheet | CheatNotes">
+<meta property="og:description" content="LangGraph cheat sheet. Build a state graph with conditional branches, use partial updates and trace both routing outcomes.">
+<meta property="og:image" content="https://cheatnotes.github.io/social-images/langgraph.png">
+<meta property="og:image:secure_url" content="https://cheatnotes.github.io/social-images/langgraph.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LangGraph Cheat Sheet by CheatNotes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LangGraph Cheat Sheet | CheatNotes">
+<meta name="twitter:description" content="LangGraph cheat sheet. Build a state graph with conditional branches, use partial updates and trace both routing outcomes.">
+<meta name="twitter:image" content="https://cheatnotes.github.io/social-images/langgraph-twitter.png">
+<meta name="twitter:image:alt" content="LangGraph Cheat Sheet by CheatNotes">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "LangGraph Cheat Sheet", "description": "LangGraph cheat sheet. Build a state graph with conditional branches, use partial updates and trace both routing outcomes.", "url": "https://cheatnotes.github.io/cheatsheets/langgraph/", "mainEntityOfPage": "https://cheatnotes.github.io/cheatsheets/langgraph/", "author": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/"}, "image": "https://cheatnotes.github.io/social-images/langgraph.png", "inLanguage": "en", "keywords": ["LangGraph Cheat Sheet", "AI Development", "LangGraph examples", "LangGraph reference"], "articleSection": "AI Development", "publisher": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/", "logo": "https://cheatnotes.github.io/assets/apple-touch-icon.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CheatNotes", "item": "https://cheatnotes.github.io/"}, {"@type": "ListItem", "position": 2, "name": "AI Development", "item": "https://cheatnotes.github.io/#cat-10"}, {"@type": "ListItem", "position": 3, "name": "LangGraph Cheat Sheet", "item": "https://cheatnotes.github.io/cheatsheets/langgraph/"}]}]}</script>
+<link rel="stylesheet" href="../../assets/site.css"><meta name="keywords" content="LangGraph Cheat Sheet, AI Development, LangGraph examples, LangGraph reference"><link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/markdown.css">
+<link rel="stylesheet" href="../../assets/header.css">
+<link rel="stylesheet" href="../../assets/commands.css"></head>
+<body id="top">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TB678975" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<header class="mast"><div class="wrap">
+<a class="brand" href="../../" aria-label="CheatNotes home"><img src="../../assets/mark.svg" width="36" height="36" alt=""><span>Cheat<b>Notes</b></span></a>
+<nav aria-label="Main" id="main-nav"><a id="browse" aria-current="true" href="../../#library"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m16 6 4 14" />
+  <path d="M12 6v14" />
+  <path d="M8 8v12" />
+  <path d="M4 4v16" />
+</svg>Cheat sheets</a><a id="saved" href="../../#bookmarks"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+</svg>Bookmarks<span id="count"></span></a><a  href="../../contribution/">Contribute</a><a id="about" href="../../about/">About</a><a class="reach" href="../../contact/">Contact</a></nav>
+<div class="head-tools"><a class="head-find" aria-label="Search cheat sheets" title="Search cheat sheets" href="../../#find-"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" />
+</svg></a>
+<a class="github" href="https://github.com/cheatnotes/cheatnotes.github.io" target="_blank" rel="noopener" aria-label="GitHub repository"><img src="../../assets/github.svg" width="19" height="19" alt=""><span>GitHub</span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg></a>
+<button class="menu-btn" aria-controls="main-nav" aria-expanded="false" aria-label="Open navigation"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <line x1="4" x2="20" y1="12" y2="12" />
+  <line x1="4" x2="20" y1="6" y2="6" />
+  <line x1="4" x2="20" y1="18" y2="18" />
+</svg></button></div>
+</div></header>
+<main id="reader" data-slug="langgraph">
+<div id="progressline"></div>
+<div class="strip"><div class="crumbs"><a href="../../">Home</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><a href="../../#cat-10">AI Development</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><strong>LangGraph</strong></div>
+<div class="controls"><button id="sides" data-i="docsBtn">Docs</button><button id="tocToggle" data-i="onThisPage">On this page</button><button id="theme">Light</button><button class="settings" data-i="settings">Settings</button></div></div>
+<div class="columns3">
+<aside id="libraryside" aria-label="Cheat sheet navigation"><div class="libhead"><div class="tabbar"><button id="libtab" aria-pressed="true">Library · 182</button><button id="topictab" aria-pressed="false">Topics</button></div><label class="libsearch"><i class="glyph search-icon"></i><input type="search" id="filtertopic" autocomplete="off" aria-label="Search cheat sheets" placeholder="Search sheets…"></label></div><div id="directory"><details data-category="Programming"><summary>Programming<span>27</span></summary><a href="../assembly-language/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../c/"><img src="../../assets/c.svg" width="17" height="17" alt="">C</a><a href="../csharp/"><img src="../../assets/csharp.svg" width="17" height="17" alt="">C#</a><a href="../cpp/"><img src="../../assets/cplusplus.svg" width="17" height="17" alt="">C++</a><a href="../dart/"><img src="../../assets/dart.svg" width="17" height="17" alt="">Dart</a><a href="../erlang/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Erlang</a><a href="../fortran/"><img src="../../assets/icons/sigma.svg" width="17" height="17" alt="">Fortran</a><a href="../go/"><img src="../../assets/go.svg" width="17" height="17" alt="">Go</a><a href="../java/"><img src="../../assets/java.svg" width="17" height="17" alt="">Java</a><a href="../javascript/"><img src="../../assets/javascript.svg" width="17" height="17" alt="">JavaScript</a><a href="../json/"><img src="../../assets/icons/braces.svg" width="17" height="17" alt="">JSON</a><a href="../julia/"><img src="../../assets/icons/orbit.svg" width="17" height="17" alt="">Julia</a><a href="../kotlin/"><img src="../../assets/kotlin.svg" width="17" height="17" alt="">Kotlin</a><a href="../mastering-python/"><img src="../../assets/icons/book-marked.svg" width="17" height="17" alt="">Mastering Python</a><a href="../matlab/"><img src="../../assets/icons/chart-spline.svg" width="17" height="17" alt="">MATLAB</a><a href="../perl/"><img src="../../assets/perl.svg" width="17" height="17" alt="">Perl</a><a href="../php/"><img src="../../assets/php.svg" width="17" height="17" alt="">PHP</a><a href="../powershell-reference/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">PowerShell Essentials</a><a href="../python/"><img src="../../assets/python.svg" width="17" height="17" alt="">Python</a><a href="../r/"><img src="../../assets/icons/chart-scatter.svg" width="17" height="17" alt="">R</a><a href="../ruby/"><img src="../../assets/ruby.svg" width="17" height="17" alt="">Ruby</a><a href="../rust/"><img src="../../assets/rust.svg" width="17" height="17" alt="">Rust</a><a href="../secure-scripting/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">Secure Scripting</a><a href="../swift/"><img src="../../assets/swift.svg" width="17" height="17" alt="">Swift</a><a href="../typescript/"><img src="../../assets/typescript.svg" width="17" height="17" alt="">TypeScript</a><a href="../webassembly/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">WebAssembly</a><a href="../windows-batch/"><img src="../../assets/icons/file-code.svg" width="17" height="17" alt="">Windows Batch</a></details><details data-category="Databases"><summary>Databases<span>13</span></summary><a href="../database-controls/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Hardening</a><a href="../elasticsearch/"><img src="../../assets/elasticsearch.svg" width="17" height="17" alt="">Elasticsearch</a><a href="../mariadb/"><img src="../../assets/mariadb.svg" width="17" height="17" alt="">MariaDB</a><a href="../mongodb/"><img src="../../assets/mongodb.svg" width="17" height="17" alt="">MongoDB</a><a href="../mysql/"><img src="../../assets/mysql.svg" width="17" height="17" alt="">MySQL</a><a href="../nosql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">NoSQL</a><a href="../oracledb/"><img src="../../assets/oracle.svg" width="17" height="17" alt="">Oracle Database</a><a href="../postgresql/"><img src="../../assets/postgresql.svg" width="17" height="17" alt="">PostgreSQL</a><a href="../redis/"><img src="../../assets/redis.svg" width="17" height="17" alt="">Redis</a><a href="../query-design/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">Secure Query Design</a><a href="../sql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">SQL</a><a href="../mssql/"><img src="../../assets/microsoftsqlserver.svg" width="17" height="17" alt="">SQL Server</a><a href="../sqlite/"><img src="../../assets/sqlite.svg" width="17" height="17" alt="">SQLite</a></details><details data-category="Security"><summary>Security<span>25</span></summary><a href="../access-models/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Access Control Models</a><a href="../cryptography/"><img src="../../assets/icons/lock-keyhole.svg" width="17" height="17" alt="">Applied Cryptography</a><a href="../assessment-scope/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Assessment Scope</a><a href="../defensive-tools/"><img src="../../assets/icons/shield-plus.svg" width="17" height="17" alt="">Defensive Security Tools</a><a href="../dependency-audits/"><img src="../../assets/icons/package-check.svg" width="17" height="17" alt="">Dependency Audits</a><a href="../forensic-response/"><img src="../../assets/icons/fingerprint.svg" width="17" height="17" alt="">Forensic Response</a><a href="../framework-controls/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">Framework Security</a><a href="../hardware-controls/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Hardware Protection</a><a href="../js-sql-injection/"><img src="../../assets/icons/file-lock-2.svg" width="17" height="17" alt="">JavaScript SQL Safety</a><a href="../layer-2-security/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Layer 2 Security</a><a href="../layered-controls/"><img src="../../assets/icons/shield.svg" width="17" height="17" alt="">Layered Defenses</a><a href="../osint-ethics/"><img src="../../assets/icons/scale.svg" width="17" height="17" alt="">OSINT Ethics</a><a href="../owasp-checklist/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">OWASP Review Checklist</a><a href="../owasp-concepts/"><img src="../../assets/icons/book-open.svg" width="17" height="17" alt="">OWASP Risk Concepts</a><a href="../owasp-top-10/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">OWASP Top 10</a><a href="../privilege-review/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Privilege Review</a><a href="../responsible-reporting/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Responsible Disclosure</a><a href="../tool-governance/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Security Tool Controls</a><a href="../session-security/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Session Security</a><a href="../startup-audit/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">Startup Auditing</a><a href="../stored-sqli/"><img src="../../assets/icons/database-backup.svg" width="17" height="17" alt="">Stored SQL Injection Prevention</a><a href="../union-sql-injection-attack/"><img src="../../assets/icons/combine.svg" width="17" height="17" alt="">UNION SQL Injection Prevention</a><a href="../web-ctf/"><img src="../../assets/icons/flag.svg" width="17" height="17" alt="">Web CTF Defense</a><a href="../web-assessment/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Web Security Reviews</a><a href="../browser-security/"><img src="../../assets/icons/panels-top-left.svg" width="17" height="17" alt="">XSS Prevention</a></details><details data-category="Computer Science"><summary>Computer Science<span>11</span></summary><a href="../algorithms/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Algorithms &amp; Data Structures</a><a href="../assembly/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../binary-foundations/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Binary Foundations</a><a href="../computer-circuits/"><img src="../../assets/icons/circuit-board.svg" width="17" height="17" alt="">Computer Circuits</a><a href="../hardware/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Hardware</a><a href="../computer-organization/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Organization</a><a href="../computer-vision/"><img src="../../assets/icons/scan-eye.svg" width="17" height="17" alt="">Computer Vision</a><a href="../deep-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Deep Learning</a><a href="../large-language-models/"><img src="../../assets/icons/messages-square.svg" width="17" height="17" alt="">Large Language Models</a><a href="../local-mac/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Local MAC Addresses</a><a href="../machine-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Machine Learning</a></details><details data-category="Infrastructure"><summary>Infrastructure<span>13</span></summary><a href="../cisco-ios/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">Cisco IOS</a><a href="../cloud-systems/"><img src="../../assets/icons/cloud.svg" width="17" height="17" alt="">Cloud Systems</a><a href="../networking/"><img src="../../assets/icons/globe.svg" width="17" height="17" alt="">Computer Networking</a><a href="../container-controls/"><img src="../../assets/icons/container.svg" width="17" height="17" alt="">Container Security</a><a href="../devops/"><img src="../../assets/icons/infinity.svg" width="17" height="17" alt="">DevOps Engineering</a><a href="../industrial-security/"><img src="../../assets/icons/factory.svg" width="17" height="17" alt="">Industrial Security</a><a href="../ip-headers/"><img src="../../assets/icons/layers.svg" width="17" height="17" alt="">IP Packet Headers</a><a href="../network-boundaries/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Network Boundaries</a><a href="../service-ports/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Network Service Ports</a><a href="../tcp-ip/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">TCP/IP</a><a href="../tcpdump/"><img src="../../assets/icons/cable.svg" width="17" height="17" alt="">tcpdump</a><a href="../windows-cmd/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Windows CMD</a><a href="../wireshark/"><img src="../../assets/icons/activity.svg" width="17" height="17" alt="">Wireshark Filters</a></details><details data-category="Further Reading"><summary>Further Reading<span>8</span></summary><a href="../arp-defense/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">ARP Defense</a><a href="../database-systems/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Systems</a><a href="../kali-administration/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Kali Linux Administration</a><a href="../quantum-foundations/"><img src="../../assets/icons/atom.svg" width="17" height="17" alt="">Quantum Mechanics</a><a href="../search-operators/"><img src="../../assets/icons/search.svg" width="17" height="17" alt="">Search Operators</a><a href="../security-reporting/"><img src="../../assets/icons/file-check-2.svg" width="17" height="17" alt="">Security Assessment Reporting</a><a href="../social-engineering-defense/"><img src="../../assets/icons/users-round.svg" width="17" height="17" alt="">Social Engineering Defense</a><a href="../human-brain/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">The Human Brain</a></details><details data-category="Frameworks"><summary>Frameworks<span>20</span></summary><a href="../angular/"><img src="../../assets/icons/fw-angular.svg" width="17" height="17" alt="">Angular</a><a href="../aspnet-core/"><img src="../../assets/icons/fw-aspnet-core.svg" width="17" height="17" alt="">ASP.NET Core</a><a href="../astro/"><img src="../../assets/icons/fw-astro.svg" width="17" height="17" alt="">Astro</a><a href="../django/"><img src="../../assets/icons/fw-django.svg" width="17" height="17" alt="">Django</a><a href="../express/"><img src="../../assets/icons/fw-express.svg" width="17" height="17" alt="">Express.js</a><a href="../fastapi/"><img src="../../assets/icons/fw-fastapi.svg" width="17" height="17" alt="">FastAPI</a><a href="../fastify/"><img src="../../assets/icons/fw-fastify.svg" width="17" height="17" alt="">Fastify</a><a href="../flask/"><img src="../../assets/icons/fw-flask.svg" width="17" height="17" alt="">Flask</a><a href="../flutter/"><img src="../../assets/icons/fw-flutter.svg" width="17" height="17" alt="">Flutter</a><a href="../laravel/"><img src="../../assets/icons/fw-laravel.svg" width="17" height="17" alt="">Laravel</a><a href="../nestjs/"><img src="../../assets/icons/fw-nestjs.svg" width="17" height="17" alt="">NestJS</a><a href="../nextjs/"><img src="../../assets/icons/fw-nextjs.svg" width="17" height="17" alt="">Next.js</a><a href="../nuxt/"><img src="../../assets/icons/fw-nuxt.svg" width="17" height="17" alt="">Nuxt</a><a href="../react/"><img src="../../assets/icons/fw-react.svg" width="17" height="17" alt="">React</a><a href="../rails/"><img src="../../assets/icons/fw-rails.svg" width="17" height="17" alt="">Ruby on Rails</a><a href="../solidjs/"><img src="../../assets/icons/fw-solidjs.svg" width="17" height="17" alt="">SolidJS</a><a href="../spring-boot/"><img src="../../assets/icons/fw-spring-boot.svg" width="17" height="17" alt="">Spring Boot</a><a href="../svelte/"><img src="../../assets/icons/fw-svelte.svg" width="17" height="17" alt="">Svelte</a><a href="../sveltekit/"><img src="../../assets/icons/fw-sveltekit.svg" width="17" height="17" alt="">SvelteKit</a><a href="../vue/"><img src="../../assets/icons/fw-vue.svg" width="17" height="17" alt="">Vue.js</a></details><details data-category="DevOps Tools"><summary>DevOps Tools<span>20</span></summary><a href="../ansible/"><img src="../../assets/icons/ops-ansible.svg" width="17" height="17" alt="">Ansible</a><a href="../argo-cd/"><img src="../../assets/icons/ops-argo-cd.svg" width="17" height="17" alt="">Argo CD</a><a href="../caddy/"><img src="../../assets/icons/ops-caddy.svg" width="17" height="17" alt="">Caddy</a><a href="../circleci/"><img src="../../assets/icons/ops-circleci.svg" width="17" height="17" alt="">CircleCI</a><a href="../docker/"><img src="../../assets/icons/ops-docker.svg" width="17" height="17" alt="">Docker</a><a href="../git/"><img src="../../assets/icons/ops-git.svg" width="17" height="17" alt="">Git</a><a href="../github-actions/"><img src="../../assets/icons/ops-github-actions.svg" width="17" height="17" alt="">GitHub Actions</a><a href="../gitlab-ci/"><img src="../../assets/icons/ops-gitlab-ci.svg" width="17" height="17" alt="">GitLab CI/CD</a><a href="../grafana/"><img src="../../assets/icons/ops-grafana.svg" width="17" height="17" alt="">Grafana</a><a href="../helm/"><img src="../../assets/icons/ops-helm.svg" width="17" height="17" alt="">Helm</a><a href="../jenkins/"><img src="../../assets/icons/ops-jenkins.svg" width="17" height="17" alt="">Jenkins</a><a href="../kubernetes/"><img src="../../assets/icons/ops-kubernetes.svg" width="17" height="17" alt="">Kubernetes</a><a href="../nginx/"><img src="../../assets/icons/ops-nginx.svg" width="17" height="17" alt="">NGINX</a><a href="../opentelemetry/"><img src="../../assets/icons/ops-opentelemetry.svg" width="17" height="17" alt="">OpenTelemetry</a><a href="../opentofu/"><img src="../../assets/icons/ops-opentofu.svg" width="17" height="17" alt="">OpenTofu</a><a href="../podman/"><img src="../../assets/icons/ops-podman.svg" width="17" height="17" alt="">Podman</a><a href="../prometheus/"><img src="../../assets/icons/ops-prometheus.svg" width="17" height="17" alt="">Prometheus</a><a href="../pulumi/"><img src="../../assets/icons/ops-pulumi.svg" width="17" height="17" alt="">Pulumi</a><a href="../terraform/"><img src="../../assets/icons/ops-terraform.svg" width="17" height="17" alt="">Terraform</a><a href="../traefik/"><img src="../../assets/icons/ops-traefik.svg" width="17" height="17" alt="">Traefik</a></details><details data-category="Cloud"><summary>Cloud<span>20</span></summary><a href="../linode/"><img src="../../assets/icons/cl-linode.svg" width="17" height="17" alt="">Akamai Linode</a><a href="../alibaba-cloud/"><img src="../../assets/icons/cl-alibaba-cloud.svg" width="17" height="17" alt="">Alibaba Cloud</a><a href="../aws/"><img src="../../assets/icons/cl-aws.svg" width="17" height="17" alt="">AWS</a><a href="../backblaze/"><img src="../../assets/icons/cl-backblaze.svg" width="17" height="17" alt="">Backblaze B2</a><a href="../cloudflare/"><img src="../../assets/icons/cl-cloudflare.svg" width="17" height="17" alt="">Cloudflare Workers</a><a href="../digitalocean/"><img src="../../assets/icons/cl-digitalocean.svg" width="17" height="17" alt="">DigitalOcean</a><a href="../firebase/"><img src="../../assets/icons/cl-firebase.svg" width="17" height="17" alt="">Firebase Hosting</a><a href="../google-cloud/"><img src="../../assets/icons/cl-google-cloud.svg" width="17" height="17" alt="">Google Cloud</a><a href="../hetzner/"><img src="../../assets/icons/cl-hetzner.svg" width="17" height="17" alt="">Hetzner Cloud</a><a href="../ibm-cloud/"><img src="../../assets/icons/cl-ibm-cloud.svg" width="17" height="17" alt="">IBM Cloud</a><a href="../azure/"><img src="../../assets/icons/cl-azure.svg" width="17" height="17" alt="">Microsoft Azure</a><a href="../netlify/"><img src="../../assets/icons/cl-netlify.svg" width="17" height="17" alt="">Netlify</a><a href="../openstack/"><img src="../../assets/icons/cl-openstack.svg" width="17" height="17" alt="">OpenStack</a><a href="../oracle-cloud/"><img src="../../assets/icons/cl-oracle-cloud.svg" width="17" height="17" alt="">Oracle Cloud Infrastructure</a><a href="../railway/"><img src="../../assets/icons/cl-railway.svg" width="17" height="17" alt="">Railway</a><a href="../render/"><img src="../../assets/icons/cl-render.svg" width="17" height="17" alt="">Render</a><a href="../snowflake/"><img src="../../assets/icons/cl-snowflake.svg" width="17" height="17" alt="">Snowflake</a><a href="../supabase/"><img src="../../assets/icons/cl-supabase.svg" width="17" height="17" alt="">Supabase</a><a href="../vercel/"><img src="../../assets/icons/cl-vercel.svg" width="17" height="17" alt="">Vercel</a><a href="../vultr/"><img src="../../assets/icons/cl-vultr.svg" width="17" height="17" alt="">Vultr</a></details><details data-category="AI Development" open><summary>AI Development<span>25</span></summary><a href="../ai-agents/"><img src="../../assets/icons/cl-ai-agents.svg" width="17" height="17" alt="">AI Agents</a><a href="../ai-coding/"><img src="../../assets/icons/cl-ai-coding.svg" width="17" height="17" alt="">AI-Assisted Coding</a><a href="../claude/"><img src="../../assets/icons/ai-claude.svg" width="17" height="17" alt="">Claude API</a><a href="../claude-code/"><img src="../../assets/icons/ai-claude-code.svg" width="17" height="17" alt="">Claude Code</a><a href="../cursor/"><img src="../../assets/icons/ai-cursor.svg" width="17" height="17" alt="">Cursor</a><a href="../gemini/"><img src="../../assets/icons/ai-gemini.svg" width="17" height="17" alt="">Google Gemini API</a><a href="../gradio/"><img src="../../assets/icons/ai-gradio.svg" width="17" height="17" alt="">Gradio</a><a href="../hugging-face/"><img src="../../assets/icons/ai-hugging-face.svg" width="17" height="17" alt="">Hugging Face Transformers</a><a href="../keras/"><img src="../../assets/icons/ai-keras.svg" width="17" height="17" alt="">Keras</a><a href="../langchain/"><img src="../../assets/icons/ai-langchain.svg" width="17" height="17" alt="">LangChain</a><a href="../langgraph/" aria-current="page" class="current"><img src="../../assets/icons/ai-langgraph.svg" width="17" height="17" alt="">LangGraph</a><a href="../mlflow/"><img src="../../assets/icons/ai-mlflow.svg" width="17" height="17" alt="">MLflow</a><a href="../mcp/"><img src="../../assets/icons/cl-mcp.svg" width="17" height="17" alt="">Model Context Protocol</a><a href="../n8n/"><img src="../../assets/icons/ai-n8n.svg" width="17" height="17" alt="">n8n</a><a href="../ollama/"><img src="../../assets/icons/ai-ollama.svg" width="17" height="17" alt="">Ollama</a><a href="../onnx/"><img src="../../assets/icons/ai-onnx.svg" width="17" height="17" alt="">ONNX Runtime</a><a href="../openai/"><img src="../../assets/icons/ai-openai.svg" width="17" height="17" alt="">OpenAI Responses API</a><a href="../opencv/"><img src="../../assets/icons/ai-opencv.svg" width="17" height="17" alt="">OpenCV</a><a href="../pytorch/"><img src="../../assets/icons/ai-pytorch.svg" width="17" height="17" alt="">PyTorch</a><a href="../qdrant/"><img src="../../assets/icons/ai-qdrant.svg" width="17" height="17" alt="">Qdrant</a><a href="../rag/"><img src="../../assets/icons/cl-rag.svg" width="17" height="17" alt="">Retrieval-Augmented Generation</a><a href="../scikit-learn/"><img src="../../assets/icons/ai-scikit-learn.svg" width="17" height="17" alt="">scikit-learn</a><a href="../streamlit/"><img src="../../assets/icons/ai-streamlit.svg" width="17" height="17" alt="">Streamlit</a><a href="../tensorflow/"><img src="../../assets/icons/ai-tensorflow.svg" width="17" height="17" alt="">TensorFlow</a><a href="../token-efficiency/"><img src="../../assets/icons/cl-token-efficiency.svg" width="17" height="17" alt="">Token Efficiency</a></details></div><div id="topiclinks" hidden><a href="#command-guide">LangGraph commands</a><a href="#working-examples">Working examples</a><a href="#requirementstxt">requirements.txt</a><a href="#flowpy">flow.py</a><a href="#checkpy">check.py</a><a href="#ref-1-practice-lab">Practice lab</a><a href="#ref-3-langgraph-reference">LangGraph reference</a><a href="#ref-4-state-message-langgraph-types">State · Message · Langgraph · Types</a><a href="#ref-8-pregel-main-last-value-runtime">Pregel · Main · Last value · Runtime</a><a href="#ref-12-config-write-ui">Config · Write · UI</a><a href="#ref-16-func-init-topic-langgraph-errors">Func · Init · Topic · Langgraph · Errors</a><a href="#ref-20-loop-remote-algo">Loop · Remote · Algo</a><a href="#ref-24-channels-base-base-init-memory-init">Channels · Base · Base · Init · Memory · Init</a><a href="#ref-28-sources-and-reuse">Sources and reuse</a></div><small role="status" id="none" hidden data-i="noMatches">No matches.</small></aside>
+<div id="paper"><div class="banner">
+<a class="eyebrow" href="../../#cat-10"><img src="../../assets/icons/ai-langgraph.svg" alt="">AI Development</a><h1>LangGraph Cheat Sheet<span>.</span></h1>
+<p>Build a state graph with conditional branches, use partial updates and trace both routing outcomes.</p>
+<div class="controls"><span class="filetag">HTML</span><a href="README.md"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M10 12.5 8 15l2 2.5" />
+  <path d="m14 12.5 2 2.5-2 2.5" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z" />
+</svg><span data-i="viewSource">View source</span></a><a href="langgraph-cheat-sheet.pdf" download><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <polyline points="7 10 12 15 17 10" />
+  <line x1="12" x2="12" y1="15" y2="3" />
+</svg>PDF</a><a download="langgraph-starter.zip" href="starter.zip">Starter ZIP</a><a href="reference-sources.zip" download>Sources</a><button id="share" data-i="copyLink">Copy link</button><button id="mark">Bookmark</button></div></div>
+
+<div id="docbody" class="markdown-body">
+<!-- POST BODY START -->
+<p>Build a state graph with conditional branches, use partial updates and trace both routing outcomes.</p>
+<p>Route a support request to a draft or a human queue. Use a deterministic score to isolate routing behavior. A real model can supply a score later, after calibration on labeled tickets.</p>
+<section id="cli-reference"><h2 id="command-guide">LangGraph commands</h2><p>The Python examples run in process. Development server commands also require a compatible graph project containing langgraph.json, a declared graph object and dependencies. Keep test traces private.</p><p>Start in the examples folder from Starter ZIP. Follow the setup steps once, then choose individual Bash commands by task. Check covers diagnostics. Change includes local writes, service actions and inference requests. Remove marks cleanup. Review file paths, permissions and usage costs before running a command.</p><p><a href="https://docs.langchain.com/langsmith/cli">Official reference</a> · 30 commands</p><div class="cli-jump"><a href="#working-examples">3 code examples ↓</a><a href="#cli-group-0">Prepare the workspace</a><a href="#cli-group-1">Run the three included examples</a><a href="#cli-group-2">State and execution</a><a href="#cli-group-3">Local graph server</a></div><div class="cli-group"><h3 id="cli-group-0">Prepare the workspace</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Use Python 3.12 for the included fixtures. Confirm the interpreter before installing dependencies.</p><pre><code class="language-bash">python --version</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Create a clean environment in the extracted examples folder to avoid dependency conflicts.</p><pre><code class="language-bash">python -m venv .venv</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Select the environment in Bash. Run the remaining Python commands in this shell.</p><pre><code class="language-bash">source .venv/bin/activate</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Verify that the shell resolves Python to the intended virtual environment.</p><pre><code class="language-bash">python -c &#x27;import sys; print(sys.executable)&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Install the direct dependency versions supplied with the examples. Resolve any platform-specific wheel differences before continuing.</p><pre><code class="language-bash">python -m pip install -r requirements.txt</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect the main distribution version, installation path and dependencies.</p><pre><code class="language-bash">python -m pip show langgraph</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Detect inconsistent installed package requirements before importing the library.</p><pre><code class="language-bash">python -m pip check</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Smoke-test the import without making an inference request.</p><pre><code class="language-bash">python -c &#x27;from langgraph.graph import StateGraph, START, END; print(&quot;Import OK&quot;)&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Record the full resolved environment in a new file. Review private package URLs before sharing.</p><pre><code class="language-bash">python -m pip freeze &gt; lab-lock.txt</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Compare installed packages with the environment used to reproduce an issue.</p><pre><code class="language-bash">python -m pip list --format=columns</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-1">Run the three included examples</h3><div class="cli-item" data-effect="Change"><p><strong>Change</strong> Check syntax before running the state.py example. This does not execute application logic.</p><pre><code class="language-bash">python -m py_compile state.py</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Apply a typed state update. The graph returns a count of five.</p><pre><code class="language-bash">python state.py</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Check syntax before running the route.py example. This does not execute application logic.</p><pre><code class="language-bash">python -m py_compile route.py</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Route a request with a condition. The two fixtures take different branches.</p><pre><code class="language-bash">python route.py</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Check syntax before running the memory.py example. This does not execute application logic.</p><pre><code class="language-bash">python -m py_compile memory.py</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Continue a thread in memory. The second invocation contains both entries.</p><pre><code class="language-bash">python memory.py</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-2">State and execution</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Identify the reserved entry and exit sentinels when reading graph edges.</p><pre><code class="language-bash">python -c &#x27;from langgraph.graph import StateGraph, START, END; print(START, END)&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Register a node and verify its name without compiling the graph.</p><pre><code class="language-bash">python -c &#x27;from langgraph.graph import StateGraph, START, END; g=StateGraph(dict); g.add_node(&quot;echo&quot;,lambda s:s); print(list(g.nodes))&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect static edges before adding routing logic.</p><pre><code class="language-bash">python -c &#x27;from langgraph.graph import StateGraph, START, END; g=StateGraph(dict); g.add_node(&quot;echo&quot;,lambda s:s); g.add_edge(START,&quot;echo&quot;); print(g.edges)&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect a combined navigation and state update object.</p><pre><code class="language-bash">python -c &#x27;from langgraph.graph import StateGraph, START, END; from langgraph.types import Command; print(Command(goto=&quot;review&quot;,update={&quot;status&quot;:&quot;pending&quot;}))&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Build an individual work item for a fan-out operation.</p><pre><code class="language-bash">python -c &#x27;from langgraph.graph import StateGraph, START, END; from langgraph.types import Send; print(Send(&quot;worker&quot;,{&quot;id&quot;:7}))&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Confirm a new in-memory saver has no previous checkpoint.</p><pre><code class="language-bash">python -c &#x27;from langgraph.graph import StateGraph, START, END; from langgraph.checkpoint.memory import InMemorySaver; print(InMemorySaver().get({&quot;configurable&quot;:{&quot;thread_id&quot;:&quot;lab&quot;}}))&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect a bounded retry policy before attaching it to an idempotent node.</p><pre><code class="language-bash">python -c &#x27;from langgraph.graph import StateGraph, START, END; from langgraph.types import RetryPolicy; print(RetryPolicy(max_attempts=2))&#x27;</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-3">Local graph server</h3><div class="cli-item" data-effect="Change"><p><strong>Change</strong> Install the optional in-memory development runtime in this environment.</p><pre><code class="language-bash">python -m pip install &quot;langgraph-cli[inmem]&quot;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check the separately versioned graph CLI.</p><pre><code class="language-bash">langgraph --version</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check the project file syntax privately before starting a server.</p><pre><code class="language-bash">python -m json.tool langgraph.json</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Find host, port and browser options supported by your installed runtime.</p><pre><code class="language-bash">langgraph dev --help</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Start a trusted graph on loopback without automatically opening Studio.</p><pre><code class="language-bash">langgraph dev --no-browser --host 127.0.0.1 --port 2024</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check server liveness from a second terminal.</p><pre><code class="language-bash">curl -fsS http://127.0.0.1:2024/ok</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Build an image from reviewed project dependencies with Docker. Exclude secret files.</p><pre><code class="language-bash">langgraph build -t lab-graph:local</code></pre></div>
+</div></section>
+<section class="workshop"><h2 id="working-examples">Working examples</h2><p>Extract Starter ZIP and open the examples directory in a terminal. Each file runs independently with the dependencies described here. Use a fresh folder for scripts that write files. Leave RUN_LIVE and RUN_UI unset for the local tests.</p><p><strong>Install in an isolated Python 3.12 environment</strong></p><pre><code class="language-bash">python -m pip install langgraph==1.3.6 langchain-core==1.9.8</code></pre><h3 id="recipe-1">1. Apply a typed state update</h3><p>A node returns the keys it changes. StateGraph merges the update into the typed state before END. No model or API key is required.</p><p>Save as <code>state.py</code> and run <code>python state.py</code>.</p><pre><code class="language-python">from typing import TypedDict
+from langgraph.graph import StateGraph, START, END
+
+class State(TypedDict):
+    count: int
+
+g = StateGraph(State)
+g.add_node(&quot;increment&quot;, lambda s: {&quot;count&quot;: s[&quot;count&quot;] + 1})
+g.add_edge(START, &quot;increment&quot;)
+g.add_edge(&quot;increment&quot;, END)
+out = g.compile().invoke({&quot;count&quot;: 4})
+assert out[&quot;count&quot;] == 5
+print(out)</code></pre><blockquote><p><strong>Expected result</strong> · The graph returns a count of five.</p></blockquote><h3 id="recipe-2">2. Route a request with a condition</h3><p>Use a deterministic threshold to send uncertain requests to review. Both branches terminate explicitly so the graph cannot cycle indefinitely.</p><p>Save as <code>route.py</code> and run <code>python route.py</code>.</p><pre><code class="language-python">from typing import TypedDict
+from langgraph.graph import StateGraph, START, END
+
+class State(TypedDict):
+    score: float
+    decision: str
+
+g = StateGraph(State)
+for name in [&quot;review&quot;, &quot;accept&quot;]:
+    g.add_node(name, lambda s, label=name: {&quot;decision&quot;: label})
+    g.add_edge(name, END)
+g.add_conditional_edges(START, lambda s: &quot;review&quot; if s[&quot;score&quot;] &lt; .8 else &quot;accept&quot;)
+app = g.compile()
+for value in [.4, .95]:
+    print(app.invoke({&quot;score&quot;: value, &quot;decision&quot;: &quot;&quot;})[&quot;decision&quot;])</code></pre><blockquote><p><strong>Expected result</strong> · The two fixtures take different branches.</p></blockquote><h3 id="recipe-3">3. Continue a thread in memory</h3><p>A reducer appends new values instead of replacing the list. The thread ID identifies the checkpoint sequence. InMemorySaver loses state when this process exits.</p><p>Save as <code>memory.py</code> and run <code>python memory.py</code>.</p><pre><code class="language-python">from typing import Annotated, TypedDict
+from operator import add
+from langgraph.graph import StateGraph, START, END
+from langgraph.checkpoint.memory import InMemorySaver
+
+class State(TypedDict):
+    items: Annotated[list[str], add]
+
+g = StateGraph(State)
+g.add_node(&quot;keep&quot;, lambda s: {&quot;items&quot;: []})
+g.add_edge(START, &quot;keep&quot;)
+g.add_edge(&quot;keep&quot;, END)
+app = g.compile(checkpointer=InMemorySaver())
+cfg = {&quot;configurable&quot;: {&quot;thread_id&quot;: &quot;lab&quot;}}
+app.invoke({&quot;items&quot;: [&quot;A&quot;]}, cfg)
+result = app.invoke({&quot;items&quot;: [&quot;B&quot;]}, cfg)
+assert result[&quot;items&quot;] == [&quot;A&quot;, &quot;B&quot;]
+print(result)</code></pre><blockquote><p><strong>Expected result</strong> · The second invocation contains both entries.</p></blockquote></section>
+<h2 id="quick-reference">Quick reference</h2>
+<table>
+<thead>
+<tr>
+<th>API or concept</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>StateGraph</code></td>
+<td>Graph builder with a state schema</td>
+</tr>
+<tr>
+<td><code>START</code></td>
+<td>Entry marker</td>
+</tr>
+<tr>
+<td><code>END</code></td>
+<td>Termination marker</td>
+</tr>
+<tr>
+<td><code>add_node</code></td>
+<td>Register a state update</td>
+</tr>
+<tr>
+<td><code>add_conditional_edges</code></td>
+<td>Select the next node from state</td>
+</tr>
+</tbody></table>
+<h2 id="set-up-the-example">Set up the example</h2>
+<p>Extract the Starter ZIP into a new folder. It contains the files shown below and GUIDE.md. Use Python 3.12 and a separate virtual environment. The activation command below uses a POSIX shell. On Windows PowerShell use <code>.\.venv\Scripts\Activate.ps1</code>.</p>
+<pre><code class="language-bash">python -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+</code></pre>
+<h3 id="requirementstxt">requirements.txt</h3>
+<pre><code class="language-text">langgraph&gt;=1,&lt;2
+</code></pre>
+<h2 id="worked-example">Worked example</h2>
+<h3 id="flowpy"><code>flow.py</code></h3>
+<pre><code class="language-python">from typing import TypedDict
+from langgraph.graph import StateGraph, START, END
+
+class State(TypedDict, total=False):
+    text: str
+    score: float
+    result: str
+
+def assess(state):
+    known = state["text"].strip().lower() == "opening hours"
+    return {"score": 0.95 if known else 0.25}
+
+def route(state):
+    return "draft" if state["score"] &gt;= 0.9 else "review"
+
+builder = StateGraph(State)
+builder.add_node("assess", assess)
+builder.add_node("draft", lambda s: {"result": "Open 9 to 5"})
+builder.add_node("review", lambda s: {"result": "Human review"})
+builder.add_edge(START, "assess")
+builder.add_conditional_edges("assess", route, ["draft", "review"])
+for node in ["draft", "review"]:
+    builder.add_edge(node, END)
+graph = builder.compile()
+
+if __name__ == "__main__":
+    print(graph.invoke({"text": "Opening hours"}))
+</code></pre>
+<pre><code class="language-bash">python flow.py
+</code></pre>
+<p>The final state keeps the original text and adds score and result. Nodes return only the keys they change. The routing function chooses a node name without mutating state.</p>
+<h2 id="verify-the-result">Verify the result</h2>
+<h3 id="checkpy"><code>check.py</code></h3>
+<pre><code class="language-python">from flow import graph, route
+
+events = list(graph.stream({"text": "Refund"}, stream_mode="updates"))
+print(events)
+assert [next(iter(e)) for e in events] == ["assess", "review"]
+assert route({"score": 0.90}) == "draft"
+assert route({"score": 0.899}) == "review"
+</code></pre>
+<pre><code class="language-bash">python check.py
+</code></pre>
+<p>Expect two updates. The routing function itself emits no state update. The boundary tests document that equality is accepted.</p>
+<h2 id="practice-exercise">Practice exercise</h2>
+<p>Introduce a third path for empty input. Give it an explicit edge to END and test whitespace-only text. Keep routing decisions separate from side effects.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<p><strong>Both branches run</strong> — Check for an extra unconditional edge from assess alongside the conditional edges.</p>
+<p><strong>Missing state key</strong> — Validate the initial text before invoking the graph. A TypedDict describes structure without enforcing it at runtime.</p>
+<h2 id="official-documentation">Official documentation</h2>
+<p><a href="https://docs.langchain.com/oss/python/langgraph/graph-api">LangGraph reference</a></p>
+
+<h2 id="ref-1-practice-lab">Practice lab</h2>
+<h3 id="ref-2-a-workflow-repeats-a-completed-step">A workflow repeats a completed step</h3>
+<p>Log the state returned by each node and the routing decision separately. Resume after a simulated interruption. Give an external action a stable operation ID so replay cannot duplicate it. Test the boundary case that should route directly to END.</p>
+<h2 id="ref-3-langgraph-reference">LangGraph reference</h2>
+<p>The API notes below are grouped by resource or module. The source links identify the library and version behind each excerpt. Check that version against the dependencies in your project.</p>
+<p>The following sections adapt project documentation. Examples are independent excerpts and may require the surrounding setup in their linked sources.</p>
+<h2 id="ref-4-state-message-langgraph-types">State · Message · Langgraph · Types</h2>
+<h3 id="ref-5-state">State</h3>
+<p><a href="https://pypi.org/project/langgraph/1.3.6/">Source · langgraph 1.3.6</a></p>
+<p>Module file · <code>langgraph/graph/state.py</code></p>
+<p><strong><code>StateGraph</code></strong></p>
+<p>A graph whose nodes communicate by reading and writing to a shared state.</p>
+<p>The signature of each node is <code>State -&amp;gt; Partial</code>.</p>
+<p>Each state key can optionally be annotated with a reducer function that will be used to aggregate the values of that key received from multiple nodes. The signature of a reducer function is <code>(Value, Value) -&amp;gt; Value</code>.</p>
+<p><code>StateGraph</code> is a builder class and cannot be used directly for execution. You must first call <code>.compile()</code> to create an executable graph that supports methods like <code>invoke()</code>, <code>stream()</code>, <code>astream()</code>, and <code>ainvoke()</code>. See the <code>CompiledStateGraph</code> documentation for more details.</p>
+<p><code>state_schema</code> — The schema class that defines the state.</p>
+<p><code>context_schema</code> — The schema class that defines the runtime context.</p>
+<p>Use this to expose immutable context data to your nodes, like <code>user_id</code>, <code>db_conn</code>, etc.</p>
+<p><code>input_schema</code> — The schema class that defines the input to the graph.</p>
+<p><code>output_schema</code> — The schema class that defines the output from the graph.</p>
+<p>The <code>config_schema</code> parameter is deprecated in v0.6.0 and support will be removed in v2.0.0. Please use <code>context_schema</code> instead to specify the schema for run-scoped context.</p>
+<p><strong><code>StateGraph.set_node_defaults</code></strong></p>
+<p>Set default node policies that apply to every node in this graph.</p>
+<p>Per-node values passed to <code>add_node</code> always take precedence over these defaults. Defaults are applied at <code>compile()</code> time. Policies set here are not inherited by subgraphs.</p>
+<p><code>retry_policy</code> and <code>timeout</code> defaults apply to all nodes, including error-handler nodes. <code>cache_policy</code> and <code>error_handler</code> defaults only apply to regular nodes -- caching error-handler results is unsafe, and handlers must never catch themselves.</p>
+<p><code>Args</code> — their own via <code>add_node(..., retry_policy=...)</code>. Also applies to error-handler nodes.</p>
+<p><code>cache_policy</code> — Default cache policy for nodes that don't specify their own via <code>add_node(..., cache_policy=...)</code>. Does not apply to error-handler nodes.</p>
+<p><code>error_handler</code> — Default error handler invoked when any regular node raises and does not have its own <code>error_handler</code> set via <code>add_node</code>. The handler is not invoked when an error-handler node itself raises -- handler failures fail the run.</p>
+<p><code>timeout</code> — Default timeout policy for nodes that don't specify their own via <code>add_node(..., timeout=...)</code>. Also applies to error-handler nodes. Accepts a <code>TimeoutPolicy</code>, a number of seconds (<code>float</code>), or a <code>timedelta</code>.</p>
+<p><code>Self</code> — The builder instance, for chaining.</p>
+<p><strong><code>StateGraph.add_node</code></strong></p>
+<p>Add a new node to the <code>StateGraph</code>, input schema is inferred as the state schema.</p>
+<p>Will take the name of the function/runnable as the node name.</p>
+<p><code>node</code> — The function or runnable this node will run.</p>
+<p><code>defer</code> — Whether to defer the execution of the node until the run is about to end.</p>
+<p><code>metadata</code> — The metadata associated with the node.</p>
+<p><code>input_schema</code> — The input schema for the node. (Default: the graph's state schema)</p>
+<p><code>retry_policy</code> — The retry policy for the node.</p>
+<p>If a sequence is provided, the first matching policy will be applied.</p>
+<p><code>cache_policy</code> — The cache policy for the node.</p>
+<p>Useful for edgeless graphs with nodes that return <code>Command</code> objects.</p>
+<p>If a <code>dict</code> is provided, the keys will be used as the target node names and the values will be used as the labels for the edges.</p>
+<p>If a <code>tuple</code> is provided, the values will be used as the target node names.</p>
+<p>This is only used for graph rendering and doesn't have any effect on the graph execution.</p>
+<p>Add a new node to the <code>StateGraph</code> where input schema is specified.</p>
+<p><code>input_schema</code> — The input schema for the node.</p>
+<p><code>node</code> — The name of the node.</p>
+<p><code>action</code> — The function or runnable this node will run.</p>
+<p>Add a new node to the <code>StateGraph</code>, input schema is specified.</p>
+<p><code>Args</code> — If a string is provided, it will be used as the node name, and action will be used as the function or runnable.</p>
+<p><code>action</code> — The action associated with the node.</p>
+<p>Will be used as the node function or runnable if <code>node</code> is a string (node name).</p>
+<p>Add a new node to the <code>StateGraph</code>.</p>
+<p><code>error_handler</code> — Optional node-level error handler callable for this node.</p>
+<p><code>trace_policy</code> — Optional policy controlling how this node's run is traced. Its <code>process_inputs</code> callable transforms the node's input before it is recorded (e.g. to omit or summarize large message history) without changing the value passed to the node. Does not affect execution.</p>
+<p><code>timeout</code> — Timeout for each node attempt. A number or <code>timedelta</code> is a hard wall-clock cap and is not refreshed. Use <code>TimeoutPolicy</code> to configure both a wall-clock <code>run_timeout</code> and an <code>idle_timeout</code> refreshed by progress signals. When exceeded, a <code>NodeTimeoutError</code> is raised and the retry policy (if any) decides whether to retry. Timeouts are supported only for async nodes; sync nodes cannot be safely cancelled in-process.</p>
+<p><strong><code>StateGraph.add_edge</code></strong></p>
+<p>Add a directed edge from the start node (or list of start nodes) to the end node.</p>
+<p>When a single start node is provided, the graph will wait for that node to complete before executing the end node. When multiple start nodes are provided, the graph will wait for ALL of the start nodes to complete before executing the end node.</p>
+<p><code>start_key</code> — The key(s) of the start node(s) of the edge.</p>
+<p><code>end_key</code> — The key of the end node of the edge.</p>
+<p><strong><code>StateGraph.add_conditional_edges</code></strong></p>
+<p>Add a conditional edge from the starting node to any number of destination nodes.</p>
+<p><code>path</code> — The callable that determines the next node or nodes.</p>
+<p>If not specifying <code>path_map</code> it should return one or more nodes.</p>
+<p>If it returns <code>'END'</code>, the graph will stop execution.</p>
+<p><code>path_map</code> — Optional mapping of paths to node names.</p>
+<p>If omitted the paths returned by <code>path</code> should be node names.</p>
+<p><code>Self</code> — The instance of the graph, allowing for method chaining.</p>
+<p>Without type hints on the <code>path</code> function's return value (e.g., <code>-&amp;gt; Literal["foo", "end"]:</code>) or a path_map, the graph visualization assumes the edge could transition to any node in the graph.</p>
+<p><strong><code>StateGraph.add_sequence</code></strong></p>
+<p>Add a sequence of nodes that will be executed in the provided order.</p>
+<p><code>Args</code> — If no names are provided, the name will be inferred from the node object (e.g. a <code>Runnable</code> or a <code>Callable</code> name).</p>
+<p>Each node will be executed in the order provided.</p>
+<p><strong><code>StateGraph.set_entry_point</code></strong></p>
+<p>Specifies the first node to be called in the graph.</p>
+<p><code>key</code> — The key of the node to set as the entry point.</p>
+<p><strong><code>StateGraph.set_conditional_entry_point</code></strong></p>
+<p>Sets a conditional entry point in the graph.</p>
+<p><code>Args</code> — If not specifying <code>path_map</code> it should return one or more nodes.</p>
+<p><strong><code>StateGraph.set_finish_point</code></strong></p>
+<p>Marks a node as a finish point of the graph.</p>
+<p>If the graph reaches this node, it will cease execution.</p>
+<p><code>key</code> — The key of the node to set as the finish point.</p>
+<p><strong><code>StateGraph.compile</code></strong></p>
+<p>Compiles the <code>StateGraph</code> into a <code>CompiledStateGraph</code> object.</p>
+<p>The compiled graph implements the <code>Runnable</code> interface and can be invoked, streamed, batched, and run asynchronously.</p>
+<p><code>Args</code> — If provided, this <code>Checkpointer</code> serves as a fully versioned "short-term memory" for the graph, allowing it to be paused, resumed, and replayed from any point.</p>
+<p>If <code>None</code>, it may inherit the parent graph's checkpointer when used as a subgraph.</p>
+<p>If <code>False</code>, it will not use or inherit any checkpointer.</p>
+<p>The <code>thread_id</code> is the key used to store and retrieve checkpoints. Use a unique ID for independent runs, or reuse the same ID to accumulate state across invocations (e.g., for conversation memory).</p>
+<p><code>interrupt_before</code> — An optional list of node names to interrupt before.</p>
+<p><code>interrupt_after</code> — An optional list of node names to interrupt after.</p>
+<p><code>debug</code> — A flag indicating whether to enable debug mode.</p>
+<p><code>name</code> — The name to use for the compiled graph.</p>
+<p><code>transformers</code> — Optional sequence of <code>StreamTransformer</code> classes or configured factories. Classes and factories are instantiated per run whenever <code>stream_events(version="v3")</code> / <code>astream_events(version="v3")</code> is called and are propagated to subgraph scopes. Custom factories should follow the standard <code>StreamTransformer</code> constructor shape by accepting <code>scope</code> as their first argument. Appended after the built-in stream transformers.</p>
+<p><code>transformers</code> is deprecated along with <code>stream_events(version="v3")</code> and <code>astream_events(version="v3")</code>, and will be removed in LangGraph 1.4.0. Use <code>stream()</code> or <code>astream()</code> with <code>stream_mode</code> and <code>version="v2"</code> instead. See the migration guide.</p>
+<h3 id="ref-6-message">Message</h3>
+<p><a href="https://pypi.org/project/langgraph/1.3.6/">Source · langgraph 1.3.6</a></p>
+<p>Module file · <code>langgraph/graph/message.py</code></p>
+<p><strong><code>add_messages</code></strong></p>
+<p>Merges two lists of messages, updating existing messages by ID.</p>
+<p>By default, this ensures the state is "append-only", unless the new message has the same ID as an existing message.</p>
+<p><code>left</code> — The base list of <code>Messages</code>.</p>
+<p><code>right</code> — The list of <code>Messages</code> (or single <code>Message</code>) to merge into the base list.</p>
+<p><code>format</code> — The format to return messages in. If <code>None</code> then <code>Messages</code> will be returned as is. If <code>langchain-openai</code> then <code>Messages</code> will be returned as <code>BaseMessage</code> objects with their contents formatted to match OpenAI message format, meaning contents can be string, <code>'text'</code> blocks, or <code>'image_url'</code> blocks and tool responses are returned as their own <code>ToolMessage</code> objects.</p>
+<p>Must have <code>langchain-core&amp;gt;=0.3.11</code> installed to use this feature.</p>
+<p><code>Returns</code> — If a message in <code>right</code> has the same ID as a message in <code>left</code>, the message from <code>right</code> will replace the message from <code>left</code>.</p>
+<p><code>Example</code> — Basic usage ``python from langchain_core.messages import AIMessage, HumanMessage</p>
+<p><code>messages</code> — Annotated[list, add_messages(format="langchain-openai")]</p>
+<p><strong><code>MessageGraph</code></strong></p>
+<p>A StateGraph where every node receives a list of messages as input and returns one or more messages as output.</p>
+<p>MessageGraph is a subclass of StateGraph whose entire state is a single, append-only* list of messages. Each node in a MessageGraph takes a list of messages as input and returns zero or more messages as output. The <code>add_messages</code> function is used to merge the output messages from each node into the existing list of messages in the graph's state.</p>
+<p><strong><code>push_message</code></strong></p>
+<p>Write a message manually to the <code>messages</code> / <code>messages-tuple</code> stream mode.</p>
+<p>Will automatically write to the channel specified in the <code>state_key</code> unless <code>state_key</code> is <code>None</code>.</p>
+<h3 id="ref-7-langgraph-types">Langgraph · Types</h3>
+<p><a href="https://pypi.org/project/langgraph/1.3.6/">Source · langgraph 1.3.6</a></p>
+<p>Module file · <code>langgraph/types.py</code></p>
+<p><strong><code>TaskPayload</code></strong></p>
+<p>Payload for a task start event.</p>
+<p><strong><code>TaskResultPayload</code></strong></p>
+<p>Payload for a task result event.</p>
+<p><strong><code>CheckpointTask</code></strong></p>
+<p>A task entry within a <code>CheckpointPayload</code>.</p>
+<p><strong><code>CheckpointPayload</code></strong></p>
+<p>Payload for a checkpoint event.</p>
+<p><strong><code>ValuesStreamPart</code></strong></p>
+<p>Stream part emitted for <code>stream_mode="values"</code>.</p>
+<p><code>data</code> contains the full state after each step, as returned by <code>read_channels()</code>.</p>
+<p><strong><code>UpdatesStreamPart</code></strong></p>
+<p>Stream part emitted for <code>stream_mode="updates"</code>.</p>
+<p><code>data</code> maps node names to their outputs. May also contain <code>interrupt</code> (tuple of <code>Interrupt</code> dicts) and <code>metadata</code> keys.</p>
+<p><strong><code>MessagesStreamPart</code></strong></p>
+<p>Stream part emitted for <code>stream_mode="messages"</code>.</p>
+<p><code>data</code> is a 2-tuple of <code>(message, metadata)</code> where <code>message</code> is a <code>BaseMessage</code> (e.g. <code>AIMessageChunk</code>) and <code>metadata</code> is a dict containing keys like <code>langgraph_step</code>, <code>langgraph_node</code>, <code>langgraph_triggers</code>, etc.</p>
+<p><strong><code>CustomStreamPart</code></strong></p>
+<p>Stream part emitted for <code>stream_mode="custom"</code>.</p>
+<p><code>data</code> is whatever value was passed to <code>StreamWriter</code> inside a node.</p>
+<p><strong><code>CheckpointStreamPart</code></strong></p>
+<p>Stream part emitted for <code>stream_mode="checkpoints"</code>.</p>
+<p><strong><code>TasksStreamPart</code></strong></p>
+<p>Stream part emitted for <code>stream_mode="tasks"</code>.</p>
+<p>For task start events, <code>data</code> is a <code>TaskPayload</code> with <code>id</code>, <code>name</code>, <code>input</code>, and <code>triggers</code> keys.</p>
+<p>For task result events, <code>data</code> is a <code>TaskResultPayload</code> with <code>id</code>, <code>name</code>, <code>error</code>, <code>interrupts</code>, and <code>result</code> keys.</p>
+<p><strong><code>DebugStreamPart</code></strong></p>
+<p>Stream part emitted for <code>stream_mode="debug"</code>.</p>
+<p><strong><code>ToolsStreamPart</code></strong></p>
+<p>Stream part emitted for <code>stream_mode="tools"</code>.</p>
+<p><code>data</code> is a <code>ToolsPayload</code>: one of the <code>tool-started</code>, <code>tool-output-delta</code>, <code>tool-finished</code> and <code>tool-error</code> events, told apart by its <code>event</code> key.</p>
+<p><strong><code>GraphOutput</code></strong></p>
+<p>Typed container returned by <code>invoke()</code> / <code>ainvoke()</code> with <code>version="v2"</code>.</p>
+<p><code>value</code> — The final output of the graph (dict, Pydantic model, dataclass, etc.).</p>
+<p><code>interrupts</code> — Any interrupts that occurred during execution.</p>
+<p><strong><code>RetryPolicy</code></strong></p>
+<p>Configuration for retrying nodes.</p>
+<p><strong><code>TimeoutPolicy</code></strong></p>
+<p>Configuration for timing out node attempts.</p>
+<p>Timeouts rely on asyncio cancellation. If your node uses synchronous time.sleep() or other CPU-bound work that blocks the GIL, the timeout will not be fired until after the event loop has been released.</p>
+<p>Under <code>refresh_on="auto"</code>, an internal handler refreshes the timeout on any callback event that occurs in the execution of the node or its nested descendants.</p>
+<p><strong><code>TimeoutPolicy.coerce</code></strong></p>
+<p>Normalize a timeout value to positive-second policy fields.</p>
+<p><strong><code>CachePolicy</code></strong></p>
+<p>Configuration for caching nodes.</p>
+<p><strong><code>TracePolicy</code></strong></p>
+<p>Configuration for how a node's run is traced.</p>
+<p><code>Scope</code> — this only transforms what the node's <em>own</em> run records. Child runs created by a traced <code>bound</code> runnable and the root graph run are not affected. Plain function nodes are traced with <code>trace=False</code>, so they have no such child runs.</p>
+<p>Not intended to redact secrets. To redact inputs/outputs across all runs (children included), use the LangSmith client's <code>hide_inputs</code>/<code>hide_outputs</code>/<code>anonymizer</code> instead.</p>
+<p>Each processor receives the node's raw input/output value (not a normalized kwargs dict) and returns the value to record.</p>
+<p><strong><code>omit_payload</code></strong></p>
+<p><code>TracePolicy</code> helper that records an empty payload, dropping the value entirely.</p>
+<p>Use as <code>process_inputs</code> and/or <code>process_outputs</code> on a <code>TracePolicy</code> to keep a node's span and its timing while omitting its inputs/outputs from the trace.</p>
+<p><strong><code>Interrupt</code></strong></p>
+<p>Information about an interrupt that occurred in a node.</p>
+<p><strong><code>CacheKey</code></strong></p>
+<p>Cache key for a task.</p>
+<p><strong><code>StateSnapshot</code></strong></p>
+<p>Snapshot of the state of the graph at the beginning of a step.</p>
+<p><strong><code>Send</code></strong></p>
+<p>A message or packet to send to a specific node in the graph.</p>
+<p>The <code>Send</code> class is used within a <code>StateGraph</code>'s conditional edges to dynamically invoke a node with a custom state at the next step.</p>
+<p>Importantly, the sent state can differ from the core graph's state, allowing for flexible and dynamic workflow management.</p>
+<p>One such example is a "map-reduce" workflow where your graph invokes the same node multiple times in parallel with different states, before aggregating the results back into the main graph's state.</p>
+<p><code>arg</code> — The state or message to send to the target node.</p>
+<p><code>timeout</code> — Optional timeout policy for this specific pushed task. If omitted, the target node's timeout policy is used.</p>
+<p><code>jokes</code> — Annotated[list[str], operator.add]</p>
+<p>Initialize a new instance of the <code>Send</code> class.</p>
+<p><code>timeout</code> — Optional timeout policy for this specific pushed task. A number or <code>timedelta</code> is treated as a hard <code>run_timeout</code>.</p>
+<p><strong><code>Command</code></strong></p>
+<p>One or more commands to update the graph's state and send messages to nodes.</p>
+<p><code>Args</code> — - <code>None</code>: the current graph - <code>Command.PARENT</code>: closest parent graph</p>
+<p><code>update</code> — Update to apply to the graph's state.</p>
+<p><strong><code>interrupt</code></strong></p>
+<p>Interrupt the graph with a resumable exception from within a node.</p>
+<p>The <code>interrupt</code> function enables human-in-the-loop workflows by pausing graph execution and surfacing a value to the client. This value can communicate context or request input required to resume execution.</p>
+<p>In a given node, the first invocation of this function raises a <code>GraphInterrupt</code> exception, halting execution. The provided <code>value</code> is included with the exception and sent to the client executing the graph.</p>
+<p>A client resuming the graph must use the <code>Command</code> primitive to specify a value for the interrupt and continue execution. The graph resumes from the start of the node, re-executing all logic.</p>
+<p>If a node contains multiple <code>interrupt</code> calls, LangGraph matches resume values to interrupts based on their order in the node. This list of resume values is scoped to the specific task executing the node and is not shared across tasks.</p>
+<p>To use an <code>interrupt</code>, you must enable a checkpointer, as the feature relies on persisting the graph state.</p>
+<p><code>human_value</code> — Optional[str] """Human value will be updated using an interrupt."""</p>
+<p>for chunk in graph.stream({"foo": "abc"}, config): print(chunk)</p>
+<p>for chunk in graph.stream(Command(resume="some input from a human!!!"), config): print(chunk)</p>
+<p><code>value</code> — The value to surface to the client when the graph is interrupted.</p>
+<p><code>response_schema</code> — Optional schema for the value expected on resume, surfaced to clients so they can render a typed input form. Accepts a JSON Schema <code>dict</code> (used as-is, resume values are not validated), or a Pydantic model class, <code>TypedDict</code>, or dataclass, which are converted to JSON Schema for clients and used to validate the resume value; the validated object is what <code>interrupt</code> returns.</p>
+<p><code>Returns</code> — validated against <code>response_schema</code> when one that supports validation was given.</p>
+<p><strong><code>Overwrite</code></strong></p>
+<p>Receiving multiple <code>Overwrite</code> values for the same channel in a single super-step will raise an <code>InvalidUpdateError</code>.</p>
+<p><code>messages</code> — Annotated[list, operator.add]</p>
+<h2 id="ref-8-pregel-main-last-value-runtime">Pregel · Main · Last value · Runtime</h2>
+<h3 id="ref-9-pregel-main">Pregel · Main</h3>
+<p><a href="https://pypi.org/project/langgraph/1.3.6/">Source · langgraph 1.3.6</a></p>
+<p>Module file · <code>langgraph/pregel/main.py</code></p>
+<p><strong><code>NodeBuilder.subscribe_only</code></strong></p>
+<p>Subscribe to a single channel.</p>
+<p><strong><code>NodeBuilder.subscribe_to</code></strong></p>
+<p>Node will be invoked when any of these channels are updated, with a dict of the channel values as input.</p>
+<p><code>read</code> — If <code>True</code>, the channels will be included in the input to the node. Otherwise, they will trigger the node without being sent in input.</p>
+<p><strong><code>NodeBuilder.read_from</code></strong></p>
+<p>Adds the specified channels to read from, without subscribing to them.</p>
+<p><strong><code>NodeBuilder.do</code></strong></p>
+<p>Adds the specified node.</p>
+<p><strong><code>NodeBuilder.write_to</code></strong></p>
+<p><code>Args</code> — kwargs: Channel name and value mappings.</p>
+<p><strong><code>NodeBuilder.meta</code></strong></p>
+<p>Add tags or metadata to the node.</p>
+<p><strong><code>NodeBuilder.add_retry_policies</code></strong></p>
+<p>Adds retry policies to the node.</p>
+<p><strong><code>NodeBuilder.add_cache_policy</code></strong></p>
+<p>Adds cache policies to the node.</p>
+<p><strong><code>NodeBuilder.set_timeout</code></strong></p>
+<p>Set the per-attempt timeout policy for this node.</p>
+<p><strong><code>Pregel</code></strong></p>
+<p>Pregel manages the runtime behavior for LangGraph applications.</p>
+<p>Pregel combines actors and channels into a single application. Actors read data from channels and write data to channels. Pregel organizes the execution of the application into multiple steps, following the Pregel Algorithm/Bulk Synchronous Parallel model.</p>
+<p>Repeat until no actors are selected for execution, or a maximum number of steps is reached.</p>
+<p>An actor is a <code>PregelNode</code>. It subscribes to channels, reads data from them, and writes data to them. It can be thought of as an actor in the Pregel algorithm. <code>PregelNodes</code> implement LangChain's Runnable interface.</p>
+<p><strong><code>Pregel.get_graph</code></strong></p>
+<p>Return a drawable representation of the computation graph.</p>
+<p><strong><code>Pregel.with_config</code></strong></p>
+<p>Create a copy of the Pregel object with an updated config.</p>
+<p><strong><code>Pregel.get_subgraphs</code></strong></p>
+<p>Get the subgraphs of the graph.</p>
+<p><code>Args</code> — as <code>parent|child</code> (without task IDs). A nested namespace needs <code>recurse=True</code>.</p>
+<p><code>recurse</code> — Whether to recurse into the subgraphs. If <code>False</code>, only the immediate subgraphs will be returned.</p>
+<p><strong><code>Pregel.get_state</code></strong></p>
+<p>Get the current state of the graph.</p>
+<p><strong><code>Pregel.get_state_history</code></strong></p>
+<p>Get the history of the state of the graph.</p>
+<p><strong><code>Pregel.aget_state_history</code></strong></p>
+<p>Asynchronously get the history of the state of the graph.</p>
+<p><strong><code>Pregel.bulk_update_state</code></strong></p>
+<p>Apply updates to the graph state in bulk. Requires a checkpointer to be set.</p>
+<p><code>supersteps</code> — A list of supersteps, each including a list of updates to apply sequentially to a graph state.</p>
+<p>Each update is a tuple of the form <code>(values, as_node, task_id)</code> where <code>task_id</code> is optional.</p>
+<p><strong><code>Pregel.abulk_update_state</code></strong></p>
+<p>Asynchronously apply updates to the graph state in bulk. Requires a checkpointer to be set.</p>
+<p><strong><code>Pregel.update_state</code></strong></p>
+<p>Update the state of the graph with the given values, as if they came from node <code>as_node</code>. If <code>as_node</code> is not provided, it will be set to the last node that updated the state, if not ambiguous.</p>
+<p><strong><code>Pregel.aupdate_state</code></strong></p>
+<p>Asynchronously update the state of the graph with the given values, as if they came from node <code>as_node</code>. If <code>as_node</code> is not provided, it will be set to the last node that updated the state, if not ambiguous.</p>
+<p><strong><code>Pregel.stream</code></strong></p>
+<p>Stream graph steps for a single input.</p>
+<p><code>input</code> — The input to the graph.</p>
+<p><code>config</code> — The configuration to use for the run.</p>
+<p><code>context</code> — The static context to use for the run. !!! version-added "Added in version 0.6.0"</p>
+<p>You can pass a list as the <code>stream_mode</code> parameter to stream multiple modes at once. The streamed outputs will be tuples of <code>(mode, data)</code>.</p>
+<p><code>print_mode</code> — Accepts the same values as <code>stream_mode</code>, but only prints the output to the console, for debugging purposes.</p>
+<p>Does not affect the output of the graph in any way.</p>
+<p><code>output_keys</code> — The keys to stream, defaults to all non-context channels.</p>
+<p><code>interrupt_before</code> — Nodes to interrupt before, defaults to all nodes in the graph.</p>
+<p><code>interrupt_after</code> — Nodes to interrupt after, defaults to all nodes in the graph.</p>
+<p><code>durability</code> — The durability mode for the graph execution, defaults to <code>"async"</code>.</p>
+<p><code>control</code> — Optional run control used to request cooperative drain.</p>
+<p><code>subgraphs</code> — Whether to stream events from inside subgraphs, defaults to <code>False</code>.</p>
+<p>If <code>True</code>, the events will be emitted as tuples <code>(namespace, data)</code>, or <code>(namespace, mode, data)</code> if <code>stream_mode</code> is a list, where <code>namespace</code> is a tuple with the path to the node where a subgraph is invoked, e.g. <code>("parent_node:", "child_node:")</code>.</p>
+<p>Yields: The output of each step in the graph. The output shape depends on the <code>stream_mode</code>.</p>
+<p><strong><code>Pregel.astream</code></strong></p>
+<p>Asynchronously stream graph steps for a single input.</p>
+<p><strong><code>Pregel.stream_events</code></strong></p>
+<p>Stream events from this graph.</p>
+<p>For <code>version="v1"</code> / <code>"v2"</code>, delegates to <code>Runnable.(a)stream_events</code>; synchronous v1/v2 event streaming is not implemented in langchain-core, so use <code>astream_events</code> for those versions. For <code>version="v3"</code>, returns a <code>GraphRunStream</code> whose typed projections the caller drives by iterating — no background thread.</p>
+<p><code>version="v3"</code> is deprecated and will be removed in LangGraph 1.4.0. Use <code>stream()</code> with <code>stream_mode</code> and <code>version="v2"</code> instead. See the migration guide.</p>
+<p>Builds a <code>StreamMux</code> from the built-in transformers, this graph's compile-time <code>stream_transformers</code>, and any additional <code>transformers=</code> supplied at the call site. <code>run.output</code>, <code>run.interrupted</code>, and <code>run.interrupts</code> work regardless of which transformers are registered.</p>
+<p><code>Note</code> — of a <code>stream_events(version="v3")</code> run is not fully supported. The outer v3 messages handler reroutes <code>BaseChatModel.invoke</code> through the v2 event protocol, so the inner v1 handler does not see <code>on_llm_new_token</code> chunks. The inner stream still yields a finalized message via <code>on_llm_end</code>. Call <code>chat_model.stream(...)</code> explicitly to get token-level streaming.</p>
+<p><code>version</code> — Streaming-event schema version. <code>"v3"</code> selects the content-block-centric streaming protocol.</p>
+<p><code>interrupt_before</code> — Nodes to interrupt before, if any. Honored on every version that can run; type-checked only on the <code>version="v3"</code> overloads.</p>
+<p><code>interrupt_after</code> — Nodes to interrupt after, if any. Honored on every version that can run; type-checked only on the <code>version="v3"</code> overloads.</p>
+<p><code>control</code> — Optional run control used to request cooperative drain. Honored on every version that can run; type-checked only on the <code>version="v3"</code> overloads.</p>
+<p><code>Returns</code> — to drive the run. For <code>version="v1"</code>/<code>"v2"</code>, <code>astream_events</code> yields <code>StreamEvent</code> dicts; the synchronous v1/v2 path is not implemented in langchain-core.</p>
+<p><strong><code>Pregel.astream_events</code></strong></p>
+<p>For <code>version="v3"</code>, returns an <code>AsyncGraphRunStream</code> whose projections can be awaited concurrently; each subscribed cursor drives the pump when its buffer is empty. The same nesting limitation as the sync path applies — see <code>stream_events</code> for details.</p>
+<p><code>version="v3"</code> is deprecated and will be removed in LangGraph 1.4.0. Use <code>astream()</code> with <code>stream_mode</code> and <code>version="v2"</code> instead. See the migration guide.</p>
+<p><strong><code>Pregel.invoke</code></strong></p>
+<p>Run the graph with a single input and config.</p>
+<p><code>input</code> — The input data for the graph. It can be a dictionary or any other type.</p>
+<p><code>config</code> — The configuration for the graph run.</p>
+<p><code>stream_mode</code> — The stream mode for the graph run.</p>
+<p><code>output_keys</code> — The output keys to retrieve from the graph run.</p>
+<p><code>interrupt_before</code> — The nodes to interrupt the graph run before.</p>
+<p><code>interrupt_after</code> — The nodes to interrupt the graph run after.</p>
+<p><code>version</code> — The streaming format version. <code>"v1"</code> (default) returns the traditional format, <code>"v2"</code> returns <code>StreamPart</code> typed dicts when <code>stream_mode</code> is not <code>"values"</code>. kwargs: Additional keyword arguments to pass to the graph run.</p>
+<p><code>Returns</code> — If <code>stream_mode</code> is not <code>"values"</code>, it returns a list of output chunks.</p>
+<p><strong><code>Pregel.ainvoke</code></strong></p>
+<p>Asynchronously run the graph with a single input and config.</p>
+<p><strong><code>Pregel.clear_cache</code></strong></p>
+<p>Clear the cache for the given nodes.</p>
+<p><strong><code>Pregel.aclear_cache</code></strong></p>
+<p>Asynchronously clear the cache for the given nodes.</p>
+<h3 id="ref-10-last-value">Last value</h3>
+<p><a href="https://pypi.org/project/langgraph/1.3.6/">Source · langgraph 1.3.6</a></p>
+<p>Module file · <code>langgraph/channels/last_value.py</code></p>
+<p><strong><code>LastValue</code></strong></p>
+<p>Stores the last value received, can receive at most one value per step.</p>
+<p><strong><code>LastValue.ValueType</code></strong></p>
+<p>The type of the value stored in the channel.</p>
+<p><strong><code>LastValue.UpdateType</code></strong></p>
+<p>The type of the update received by the channel.</p>
+<p><strong><code>LastValue.copy</code></strong></p>
+<p>Return a copy of the channel.</p>
+<p><strong><code>LastValueAfterFinish</code></strong></p>
+<p>Stores the last value received, but only made available after finish(). Once made available, clears the value.</p>
+<h3 id="ref-11-runtime">Runtime</h3>
+<p><a href="https://pypi.org/project/langgraph/1.3.6/">Source · langgraph 1.3.6</a></p>
+<p>Module file · <code>langgraph/runtime.py</code></p>
+<p><strong><code>ExecutionInfo</code></strong></p>
+<p>Read-only execution info/metadata for the execution of current thread/run/node.</p>
+<p><strong><code>ExecutionInfo.patch</code></strong></p>
+<p>Return a new execution info object with selected fields replaced.</p>
+<p><strong><code>ServerInfo</code></strong></p>
+<p>Metadata injected by LangGraph Server. None when running open-source LangGraph without LangSmith deployments.</p>
+<p><strong><code>RunControl</code></strong></p>
+<p>Run-scoped control surface for cooperative draining.</p>
+<p>Intended for a single graph run. Create a fresh <code>RunControl</code> per run; reusing a control after <code>request_drain()</code> leaves it drained.</p>
+<p>Safe to call from any thread: the drain request is represented by a single attribute write, so no lock is needed for this signal. If more mutable state is added here, add synchronization.</p>
+<p><strong><code>Runtime</code></strong></p>
+<p>Convenience class that bundles run-scoped context and other runtime utilities.</p>
+<p><code>Runtime</code> does not include <code>config</code>. To access <code>RunnableConfig</code>, you can inject it directly by adding a <code>config: RunnableConfig</code> parameter to your node function (recommended), or use <code>get_config()</code> from <code>langgraph.config</code>.</p>
+<p><code>ToolRuntime</code> (from <code>langgraph.prebuilt</code>) is a subclass that provides similar functionality but is designed specifically for tools. It shares <code>context</code>, <code>store</code>, and <code>stream_writer</code> with <code>Runtime</code>, and adds tool-specific attributes like <code>config</code>, <code>state</code>, and <code>tool_call_id</code>.</p>
+<p><strong><code>Runtime.merge</code></strong></p>
+<p>Merge two runtimes together.</p>
+<p>If a value is not provided in the other runtime, the value from the current runtime is used.</p>
+<p><strong><code>Runtime.override</code></strong></p>
+<p>Replace the runtime with a new runtime with the given overrides.</p>
+<p><strong><code>Runtime.patch_execution_info</code></strong></p>
+<p>Return a new runtime with selected execution_info fields replaced.</p>
+<p><strong><code>get_runtime</code></strong></p>
+<p>Get the runtime for the current graph run.</p>
+<p><code>context_schema</code> — Optional schema used for type hinting the return type of the runtime.</p>
+<h2 id="ref-12-config-write-ui">Config · Write · UI</h2>
+<h3 id="ref-13-config">Config</h3>
+<p><a href="https://pypi.org/project/langgraph/1.3.6/">Source · langgraph 1.3.6</a></p>
+<p>Module file · <code>langgraph/config.py</code></p>
+<p><strong><code>get_store</code></strong></p>
+<p>Access LangGraph store from inside a graph node or entrypoint task at runtime.</p>
+<p><strong><code>get_stream_writer</code></strong></p>
+<p>Access LangGraph <code>StreamWriter</code> from inside a graph node or entrypoint task at runtime.</p>
+<p>Can be called from inside any <code>StateGraph</code> node or functional API <code>task</code>.</p>
+<p>for chunk in graph.stream({"foo": 1}, stream_mode="custom"): print(chunk) ``</p>
+<p>for chunk in workflow.stream(1, stream_mode="custom"): print(chunk) ``</p>
+<h3 id="ref-14-write">Write</h3>
+<p><a href="https://pypi.org/project/langgraph/1.3.6/">Source · langgraph 1.3.6</a></p>
+<p>Module file · <code>langgraph/pregel/_write.py</code></p>
+<p><strong><code>ChannelWrite</code></strong></p>
+<p>Implements the logic for sending writes to CONFIG_KEY_SEND. Can be used as a runnable or as a static method to call imperatively.</p>
+<p><strong><code>ChannelWrite.is_writer</code></strong></p>
+<p>Used by PregelNode to distinguish between writers and other runnables.</p>
+<p><strong><code>ChannelWrite.get_static_writes</code></strong></p>
+<p>Used to get conditional writes a writer declares for static analysis.</p>
+<p><strong><code>ChannelWrite.register_writer</code></strong></p>
+<p>Used to mark a runnable as a writer, so that it can be detected by is_writer. Instances of ChannelWrite are automatically marked as writers. Optionally, a list of declared writes can be passed for static analysis.</p>
+<h3 id="ref-15-ui">UI</h3>
+<p><a href="https://pypi.org/project/langgraph/1.3.6/">Source · langgraph 1.3.6</a></p>
+<p>Module file · <code>langgraph/graph/ui.py</code></p>
+<p><strong><code>UIMessage</code></strong></p>
+<p>A message type for UI updates in LangGraph.</p>
+<p>This TypedDict represents a UI message that can be sent to update the UI state. It contains information about the UI component to render and its properties.</p>
+<p><code>type</code> — Literal type indicating this is a UI message.</p>
+<p><code>id</code> — Unique identifier for the UI message.</p>
+<p><code>name</code> — Name of the UI component to render.</p>
+<p><code>props</code> — Properties to pass to the UI component.</p>
+<p><code>metadata</code> — Additional metadata about the UI message.</p>
+<p><strong><code>RemoveUIMessage</code></strong></p>
+<p>A message type for removing UI components in LangGraph.</p>
+<p>This TypedDict represents a message that can be sent to remove a UI component from the current state.</p>
+<p><code>type</code> — Literal type indicating this is a remove-ui message.</p>
+<p><code>id</code> — Unique identifier of the UI message to remove.</p>
+<p><strong><code>push_ui_message</code></strong></p>
+<p>Push a new UI message to update the UI state.</p>
+<p>This function creates and sends a UI message that will be rendered in the UI. It also updates the graph state with the new UI message.</p>
+<p><code>id</code> — Optional unique identifier for the UI message. If not provided, a random UUID will be generated.</p>
+<p><code>metadata</code> — Optional additional metadata about the UI message.</p>
+<p><code>message</code> — Optional message object to associate with the UI message.</p>
+<p><code>state_key</code> — Key in the graph state where the UI messages are stored.</p>
+<p><code>merge</code> — Whether to merge props with existing UI message (True) or replace them (False).</p>
+<p><strong><code>ui_message_reducer</code></strong></p>
+<p>Merge two lists of UI messages, supporting removing UI messages.</p>
+<p>This function combines two lists of UI messages, handling both regular UI messages and <code>remove-ui</code> messages. When a <code>remove-ui</code> message is encountered, it removes any UI message with the matching ID from the current state.</p>
+<p><code>left</code> — First list of UI messages or single UI message.</p>
+<p><code>right</code> — Second list of UI messages or single UI message.</p>
+<h2 id="ref-16-func-init-topic-langgraph-errors">Func · Init · Topic · Langgraph · Errors</h2>
+<h3 id="ref-17-func-init">Func · Init</h3>
+<p><a href="https://pypi.org/project/langgraph/1.3.6/">Source · langgraph 1.3.6</a></p>
+<p>Module file · <code>langgraph/func/__init__.py</code></p>
+<p><strong><code>task</code></strong></p>
+<p>Define a LangGraph task using the <code>task</code> decorator.</p>
+<p>The <code>task</code> decorator supports both sync and async functions. To use async functions, ensure that you are using Python 3.11 or higher.</p>
+<p><code>name</code> — An optional name for the task. If not provided, the function name will be used.</p>
+<p><code>retry_policy</code> — An optional retry policy (or list of policies) to use for the task in case of a failure.</p>
+<p><code>cache_policy</code> — An optional cache policy to use for the task. This allows caching of the task results.</p>
+<p><code>timeout</code> — Timeout for each task attempt. A number or <code>timedelta</code> is a hard wall-clock cap and is not refreshed. Use <code>TimeoutPolicy</code> to configure both a wall-clock <code>run_timeout</code> and an <code>idle_timeout</code> refreshed by progress signals. For long-running work that doesn't naturally emit progress, call <code>runtime.heartbeat()</code> from inside the task. When the timeout fires, <code>NodeTimeoutError</code> is raised and the retry policy (if any) decides whether to retry. Supported only for async tasks; sync tasks cannot be safely cancelled in-process.</p>
+<p><strong><code>entrypoint</code></strong></p>
+<p>Define a LangGraph workflow using the <code>entrypoint</code> decorator.</p>
+<p>The decorated function must accept a single parameter, which serves as the input to the function. This input parameter can be of any type. Use a dictionary to pass multiple parameters to the function.</p>
+<p>The entrypoint decorator can be applied to sync functions or async functions.</p>
+<p>The <code>previous</code> parameter can be used to access the return value of the previous invocation of the entrypoint on the same thread id. This value is only available when a checkpointer is provided.</p>
+<p>If you want <code>previous</code> to be different from the return value, you can use the <code>entrypoint.final</code> object to return a value while saving a different value to the checkpoint.</p>
+<p><code>Args</code> — its state across runs.</p>
+<p><code>store</code> — A generalized key-value store. Some implementations may support semantic search capabilities through an optional <code>index</code> configuration.</p>
+<p><code>cache</code> — A cache to use for caching the results of the workflow.</p>
+<p><code>context_schema</code> — Specifies the schema for the context object that will be passed to the workflow.</p>
+<p><code>cache_policy</code> — A cache policy to use for caching the results of the workflow.</p>
+<p><code>retry_policy</code> — A retry policy (or list of policies) to use for the workflow in case of a failure.</p>
+<p><code>timeout</code> — Timeout for each workflow attempt. A number or <code>timedelta</code> is a hard wall-clock cap and is not refreshed. Use <code>TimeoutPolicy</code> to configure both a wall-clock <code>run_timeout</code> and an <code>idle_timeout</code> refreshed by progress signals. For long-running work that doesn't naturally emit progress, call <code>runtime.heartbeat()</code> from inside the workflow. When the timeout fires, <code>NodeTimeoutError</code> is raised and the retry policy (if any) decides whether to retry. Supported only for async workflows; sync workflows cannot be safely cancelled in-process.</p>
+<p><code>Example</code> — Using entrypoint and tasks ``python import time</p>
+<p>The workflow includes: 1. Generating an essay about the given topic. 2. Interrupting the workflow for human review of the generated essay.</p>
+<p>Upon resuming the workflow, compose_essay task will not be re-executed as its result is cached by the checkpointer.</p>
+<p><code>Example</code> — Accessing the previous return value When a checkpointer is enabled the function can access the previous return value of the previous invocation on the same thread id.</p>
+<p>``python from typing import Optional</p>
+<p>from langgraph.checkpoint.memory import MemorySaver</p>
+<p><code>Example</code> — Using <code>entrypoint.final</code> to save a value The <code>entrypoint.final</code> object allows you to return a value while saving a different value to the checkpoint. This value will be accessible in the next invocation of the entrypoint via the <code>previous</code> parameter, as long as the same thread id is used.</p>
+<p>``python from typing import Any</p>
+<p>my_workflow.invoke(3, config) # 0 (previous was None) my_workflow.invoke(1, config) # 6 (previous was 3 * 2 from the previous invocation) ``</p>
+<p>Initialize the entrypoint decorator.</p>
+<h3 id="ref-18-topic">Topic</h3>
+<p><a href="https://pypi.org/project/langgraph/1.3.6/">Source · langgraph 1.3.6</a></p>
+<p>Module file · <code>langgraph/channels/topic.py</code></p>
+<p>A configurable PubSub Topic.</p>
+<p><code>typ</code> — The type of the value stored in the channel.</p>
+<p><code>accumulate</code> — Whether to accumulate values across steps. If <code>False</code>, the channel will be emptied after each step.</p>
+<h3 id="ref-19-langgraph-errors">Langgraph · Errors</h3>
+<p><a href="https://pypi.org/project/langgraph/1.3.6/">Source · langgraph 1.3.6</a></p>
+<p>Module file · <code>langgraph/errors.py</code></p>
+<p><strong><code>GraphDrained</code></strong></p>
+<p>Raised when a graph run exits early due to a drain request.</p>
+<p>This indicates the graph stopped cooperatively at a superstep boundary because <code>RunControl.request_drain()</code> was called (e.g., in response to SIGTERM). The checkpoint is saved and the run can be resumed later.</p>
+<p><strong><code>GraphRecursionError</code></strong></p>
+<p>Raised when the graph has exhausted the maximum number of steps.</p>
+<p>This prevents infinite loops. To increase the maximum number of steps, run your graph with a config specifying a higher <code>recursion_limit</code>.</p>
+<p><strong><code>InvalidUpdateError</code></strong></p>
+<p>Raised when attempting to update a channel with an invalid set of updates.</p>
+<p><strong><code>GraphInterrupt</code></strong></p>
+<p>Raised when a subgraph is interrupted, suppressed by the root graph. Never raised directly, or surfaced to the user.</p>
+<p><strong><code>NodeInterrupt</code></strong></p>
+<p>Raised by a node to interrupt execution.</p>
+<p><strong><code>EmptyInputError</code></strong></p>
+<p>Raised when graph receives an empty input.</p>
+<p><strong><code>TaskNotFound</code></strong></p>
+<p>Raised when the executor is unable to find a task (for distributed mode).</p>
+<p><strong><code>UnknownInterruptError</code></strong></p>
+<p>Raised in strict resume mode when a resume doesn't match the pending interrupts.</p>
+<p><code>pending_ids</code> lists the interrupts still waiting for an answer. The error is raised before anything is written, so they can still be answered.</p>
+<p>A single value with no interrupt pending is accepted, because it resumes a graph paused at a static breakpoint (<code>interrupt_before</code> or <code>interrupt_after</code>).</p>
+<p>Each <code>interrupt()</code> call in a task has its own id, so an answer retried after the task asked its next question is refused instead of answering that question.</p>
+<p><strong><code>NodeError</code></strong></p>
+<p>Failure context passed to a node-level error handler.</p>
+<p><strong><code>NodeCancelledError</code></strong></p>
+<p>Raised when a node body raises <code>asyncio.CancelledError</code> itself.</p>
+<p><code>asyncio.CancelledError</code> is a <code>BaseException</code> and the pregel runner treats cancelled task futures as silent tear-down (e.g. when it stops sibling tasks after a peer fails). That is the correct behaviour for <em>framework-initiated</em> cancellation, but a user node that raises <code>asyncio.CancelledError</code> from its own body should surface as a node failure, the same way any other exception would.</p>
+<p>The retry layer converts user-raised <code>asyncio.CancelledError</code> into this type so it flows through the normal error path and the run reports as <code>error</code> instead of silently succeeding.</p>
+<p><strong><code>NodeTimeoutError</code></strong></p>
+<p>Raised when a node invocation exceeds one of its configured timeouts.</p>
+<p>Does not inherit from the built-in <code>TimeoutError</code> (a subclass of <code>OSError</code>) so that the default <code>RetryPolicy</code> treats it as retryable.</p>
+<p>Both <code>idle_timeout</code> and <code>run_timeout</code> reflect the configured policy at the time of the failure (each is <code>None</code> if not configured). <code>kind</code> and <code>timeout</code> identify which one fired.</p>
+<p><strong><code>is_invalid_resume</code></strong></p>
+<p>Whether <code>error</code> was raised because a resume value didn't match <code>response_schema</code>.</p>
+<p><code>interrupt()</code> raises a <code>pydantic.ValidationError</code> in that case. <code>ToolNode</code> uses this to tell it apart from invalid tool arguments when a tool calls <code>interrupt()</code> or runs a graph that does, so the resume fails and the interrupt can be answered again.</p>
+<h2 id="ref-20-loop-remote-algo">Loop · Remote · Algo</h2>
+<h3 id="ref-21-loop">Loop</h3>
+<p><a href="https://pypi.org/project/langgraph/1.3.6/">Source · langgraph 1.3.6</a></p>
+<p>Module file · <code>langgraph/pregel/_loop.py</code></p>
+<p><strong><code>PregelLoop.put_writes</code></strong></p>
+<p>Put writes for a task, to be read by the next tick.</p>
+<p><strong><code>PregelLoop.accept_push</code></strong></p>
+<p>Accept a PUSH from a task, potentially returning a new task to start.</p>
+<p><strong><code>PregelLoop.tick</code></strong></p>
+<p>Execute a single iteration of the Pregel loop.</p>
+<h3 id="ref-22-remote">Remote</h3>
+<p><a href="https://pypi.org/project/langgraph/1.3.6/">Source · langgraph 1.3.6</a></p>
+<p>Module file · <code>langgraph/pregel/remote.py</code></p>
+<p><strong><code>RemoteException</code></strong></p>
+<p>Exception raised when an error occurs in the remote graph.</p>
+<p><strong><code>RemoteGraph</code></strong></p>
+<p>The <code>RemoteGraph</code> class is a client implementation for calling remote APIs that implement the LangGraph Server API specification.</p>
+<p><code>RemoteGraph</code> behaves the same way as a <code>Graph</code> and can be used directly as a node in another <code>Graph</code>.</p>
+<p>Specify <code>url</code>, <code>api_key</code>, and/or <code>headers</code> to create default sync and async clients.</p>
+<p>If <code>client</code> or <code>sync_client</code> are provided, they will be used instead of the default clients. See <code>LangGraphClient</code> and <code>SyncLangGraphClient</code> for details on the default clients. At least one of <code>url</code>, <code>client</code>, or <code>sync_client</code> must be provided.</p>
+<p><code>assistant_id</code> — The assistant ID or graph name of the remote graph to use.</p>
+<p><code>url</code> — The URL of the remote API.</p>
+<p><code>api_key</code> — The API key to use for authentication. If not provided, it will be read from the environment (<code>LANGGRAPH_API_KEY</code>, <code>LANGSMITH_API_KEY</code>, or <code>LANGCHAIN_API_KEY</code>).</p>
+<p><code>headers</code> — Additional headers to include in the requests.</p>
+<p><code>client</code> — A <code>LangGraphClient</code> instance to use instead of creating a default client.</p>
+<p><code>sync_client</code> — A <code>SyncLangGraphClient</code> instance to use instead of creating a default client.</p>
+<p><code>config</code> — An optional <code>RunnableConfig</code> instance with additional configuration.</p>
+<p><code>name</code> — Human-readable name to attach to the RemoteGraph instance. This is useful for adding <code>RemoteGraph</code> as a subgraph via <code>graph.add_node(remote_graph)</code>. If not provided, defaults to the assistant ID.</p>
+<p><code>distributed_tracing</code> — Whether to enable sending LangSmith distributed tracing headers.</p>
+<p><strong><code>RemoteGraph.get_graph</code></strong></p>
+<p>Get graph by graph name.</p>
+<p><code>config</code> — This parameter is not used.</p>
+<p><code>xray</code> — Include graph representation of subgraphs. If an integer value is provided, only subgraphs with a depth less than or equal to the value will be included.</p>
+<p><strong><code>RemoteGraph.get_state</code></strong></p>
+<p>Get the state of a thread.</p>
+<p><code>subgraphs</code> — Include subgraphs in the state.</p>
+<p><code>headers</code> — Optional custom headers to include with the request.</p>
+<p><code>params</code> — Optional query parameters to include with the request.</p>
+<p><strong><code>RemoteGraph.get_state_history</code></strong></p>
+<p>Get the state history of a thread.</p>
+<p><code>filter</code> — Metadata to filter on.</p>
+<p><code>before</code> — A <code>RunnableConfig</code> that includes checkpoint metadata.</p>
+<p><code>limit</code> — Max number of states to return.</p>
+<p><strong><code>RemoteGraph.update_state</code></strong></p>
+<p>Update the state of a thread.</p>
+<p><code>values</code> — Values to update to the state.</p>
+<p><code>as_node</code> — Update the state as if this node had just executed.</p>
+<p><strong><code>RemoteGraph.stream</code></strong></p>
+<p>Create a run and stream the results.</p>
+<p><code>input</code> — Input to the graph.</p>
+<p><code>config</code> — A <code>RunnableConfig</code> for graph invocation.</p>
+<p><code>stream_mode</code> — Stream mode(s) to use.</p>
+<p><code>interrupt_before</code> — Interrupt the graph before these nodes.</p>
+<p><code>interrupt_after</code> — Interrupt the graph after these nodes.</p>
+<p><code>headers</code> — Additional headers to pass to the request. kwargs: Additional params to pass to client.runs.stream.</p>
+<p>Yields: The output of the graph.</p>
+<p><strong><code>RemoteGraph.stream_events</code></strong></p>
+<p>Stream events from this remote graph.</p>
+<p>For <code>version="v3"</code>, returns a <code>_RemoteGraphRunStream</code> whose surface matches the local <code>GraphRunStream</code>. For other versions, delegates to <code>Runnable.stream_events</code>.</p>
+<p><strong><code>RemoteGraph.astream_events</code></strong></p>
+<p>Async-stream events from this remote graph.</p>
+<p><strong><code>RemoteGraph.invoke</code></strong></p>
+<p>Create a run, wait until it finishes and return the final state.</p>
+<p><code>headers</code> — Additional headers to pass to the request.</p>
+<p><code>version</code> — The streaming format version. <code>"v1"</code> (default) returns the traditional format, <code>"v2"</code> returns <code>StreamPart</code> typed dicts. kwargs: Additional params to pass to RemoteGraph.stream.</p>
+<p><strong><code>RemoteGraph.ainvoke</code></strong></p>
+<p><code>version</code> — The streaming format version. <code>"v1"</code> (default) returns the traditional format, <code>"v2"</code> returns <code>StreamPart</code> typed dicts. kwargs: Additional params to pass to RemoteGraph.astream.</p>
+<h3 id="ref-23-algo">Algo</h3>
+<p><a href="https://pypi.org/project/langgraph/1.3.6/">Source · langgraph 1.3.6</a></p>
+<p>Module file · <code>langgraph/pregel/_algo.py</code></p>
+<p><strong><code>WritesProtocol</code></strong></p>
+<p>Protocol for objects containing writes to be applied to checkpoint. Implemented by PregelTaskWrites and PregelExecutableTask.</p>
+<p><strong><code>PregelTaskWrites</code></strong></p>
+<p>Simplest implementation of WritesProtocol, for usage with writes that don't originate from a runnable task, eg. graph input, update_state, etc.</p>
+<p><strong><code>should_interrupt</code></strong></p>
+<p>Check if the graph should be interrupted based on current state.</p>
+<p><strong><code>local_read</code></strong></p>
+<p>Function injected under CONFIG_KEY_READ in task config, to read current state. Used by conditional edges to read a copy of the state with reflecting the writes from that node only.</p>
+<p><strong><code>increment</code></strong></p>
+<p>Default channel versioning function, increments the current int version.</p>
+<p><strong><code>apply_writes</code></strong></p>
+<p>Apply writes from a set of tasks (usually the tasks from a Pregel step) to the checkpoint and channels, and return managed values writes to be applied externally.</p>
+<p><code>checkpoint</code> — The checkpoint to update.</p>
+<p><code>channels</code> — The channels to update.</p>
+<p><code>tasks</code> — The tasks to apply writes from.</p>
+<p><code>get_next_version</code> — Optional function to determine the next version of a channel.</p>
+<p><code>trigger_to_nodes</code> — Mapping of channel names to the set of nodes that can be triggered by updates to that channel.</p>
+<p><strong><code>prepare_next_tasks</code></strong></p>
+<p>Prepare the set of tasks that will make up the next Pregel step.</p>
+<p><code>pending_writes</code> — The list of pending writes.</p>
+<p><code>processes</code> — The mapping of process names to PregelNode instances.</p>
+<p><code>channels</code> — The mapping of channel names to BaseChannel instances.</p>
+<p><code>managed</code> — The mapping of managed value names to functions.</p>
+<p><code>for_execution</code> — Whether the tasks are being prepared for execution.</p>
+<p><code>store</code> — An instance of BaseStore to make it available for usage within tasks.</p>
+<p><code>checkpointer</code> — <code>Checkpointer</code> instance used for saving checkpoints.</p>
+<p><code>manager</code> — The parent run manager to use for the tasks.</p>
+<p><code>trigger_to_nodes</code> — Optional: Mapping of channel names to the set of nodes that are can be triggered by that channel.</p>
+<p><code>updated_channels</code> — Optional. Set of channel names that have been updated during the previous step. Using in conjunction with trigger_to_nodes to speed up the process of determining which nodes should be triggered in the next step.</p>
+<p><code>Returns</code> — are the tasks themselves. This is the union of all PUSH tasks (Sends) and PULL tasks (nodes triggered by edges).</p>
+<p><strong><code>prepare_single_task</code></strong></p>
+<p>Prepares a single task for the next Pregel step, given a task path, which uniquely identifies a PUSH or PULL task within the graph.</p>
+<p><strong><code>prepare_push_task_functional</code></strong></p>
+<p>Prepare a push task with an attached caller. Used for the functional API.</p>
+<p><strong><code>prepare_node_error_handler_task</code></strong></p>
+<p>Prepare an immediate node-level error handler task for a failed task.</p>
+<p><strong><code>checkpoint_null_version</code></strong></p>
+<p>Get the null version for the checkpoint, if available.</p>
+<p><strong><code>task_path_str</code></strong></p>
+<p>Generate a string representation of the task path.</p>
+<p><strong><code>sanitize_untracked_values_in_send</code></strong></p>
+<p>Pop any values belonging to UntrackedValue channels in Send.arg for safe checkpointing.</p>
+<p>Send is often called with state to be passed to the dest node, which may contain UntrackedValues at the top level. Send is not typed and arg may be a nested dict.</p>
+<h2 id="ref-24-channels-base-base-init-memory-init">Channels · Base · Base · Init · Memory · Init</h2>
+<h3 id="ref-25-channels-base">Channels · Base</h3>
+<p><a href="https://pypi.org/project/langgraph/1.3.6/">Source · langgraph 1.3.6</a></p>
+<p>Module file · <code>langgraph/channels/base.py</code></p>
+<p><strong><code>BaseChannel</code></strong></p>
+<p>Base class for all channels.</p>
+<p><strong><code>BaseChannel.copy</code></strong></p>
+<p>By default, delegates to <code>checkpoint()</code> and <code>from_checkpoint()</code>.</p>
+<p>Subclasses can override this method with a more efficient implementation.</p>
+<p><strong><code>BaseChannel.checkpoint</code></strong></p>
+<p>Return a serializable representation of the channel's current state.</p>
+<p>Raises <code>EmptyChannelError</code> if the channel is empty (never updated yet), or doesn't support checkpoints.</p>
+<p><strong><code>BaseChannel.from_checkpoint</code></strong></p>
+<p>Return a new identical channel, optionally initialized from a checkpoint.</p>
+<p>If the checkpoint contains complex data structures, they should be copied.</p>
+<p><strong><code>BaseChannel.get</code></strong></p>
+<p>Return the current value of the channel.</p>
+<p>Raises <code>EmptyChannelError</code> if the channel is empty (never updated yet).</p>
+<p><strong><code>BaseChannel.is_available</code></strong></p>
+<p>Return <code>True</code> if the channel is available (not empty), <code>False</code> otherwise.</p>
+<p>Subclasses should override this method to provide a more efficient implementation than calling <code>get()</code> and catching <code>EmptyChannelError</code>.</p>
+<p><strong><code>BaseChannel.update</code></strong></p>
+<p>Update the channel's value with the given sequence of updates. The order of the updates in the sequence is arbitrary. This method is called by Pregel for all channels at the end of each step.</p>
+<p>If there are no updates, it is called with an empty sequence.</p>
+<p>Raises <code>InvalidUpdateError</code> if the sequence of updates is invalid.</p>
+<p>Returns <code>True</code> if the channel was updated, <code>False</code> otherwise.</p>
+<p><strong><code>BaseChannel.consume</code></strong></p>
+<p>Notify the channel that a subscribed task ran.</p>
+<p>A channel can use this method to modify its state, preventing the value from being consumed again.</p>
+<p><strong><code>BaseChannel.finish</code></strong></p>
+<p>Notify the channel that the Pregel run is finishing.</p>
+<p>A channel can use this method to modify its state, preventing finish.</p>
+<h3 id="ref-26-base-init">Base · Init</h3>
+<p><a href="https://pypi.org/project/langgraph-checkpoint/4.4.2/">Source · langgraph-checkpoint 4.4.2</a></p>
+<p>Module file · <code>langgraph/checkpoint/base/__init__.py</code></p>
+<p><strong><code>TranscriptConflictError</code></strong></p>
+<p>A transcript entry already exists at this seq with different content.</p>
+<p><strong><code>CheckpointMetadata</code></strong></p>
+<p>Metadata associated with a checkpoint.</p>
+<p><strong><code>Checkpoint</code></strong></p>
+<p>State snapshot at a given point in time.</p>
+<p><strong><code>CheckpointTuple</code></strong></p>
+<p>A tuple containing a checkpoint and its associated data.</p>
+<p><strong><code>DeltaChannelHistory</code></strong></p>
+<p>Per-channel result entry from <code>BaseCheckpointSaver.get_delta_channel_history</code>.</p>
+<p>Part of the <code>DeltaChannel</code> support surface; in beta. Field names and semantics may change.</p>
+<p>Within a single checkpoint, writes are ordered by <code>writes_sort_key</code>, <code>(task_path, task_id, idx)</code>, which is the order live execution applies a super-step's task writes in. <code>task_id</code> is a hash of the path, so ordering by it permutes parallel tasks writing one channel, and reducers need not be order-invariant. Writes stored without a <code>task_path</code> (graph input, <code>update_state</code> and <code>Command</code> updates, rows predating the column) sort first, by <code>task_id</code>. * <code>seed</code> — the stored value at the nearest ancestor whose <code>channel_values[ch]</code> is populated. Omitted if the walk reached the root without finding any stored value (consumer treats absence as "start empty"). Typically a <code>_DeltaSnapshot</code> for delta channels with finite snapshot frequency, or a plain value for threads migrated from a pre-delta channel type.</p>
+<p><strong><code>writes_sort_key</code></strong></p>
+<p>Sort key for the writes of one super-step.</p>
+<p>Live execution applies a super-step's tasks in this order, so a saver that replays stored writes, as <code>get_delta_channel_history</code> does, must sort them by it too, or an order-sensitive reducer rebuilds a different value than the run produced. <code>task_path</code> is the string passed to <code>put_writes</code>.</p>
+<p><strong><code>BaseCheckpointSaver</code></strong></p>
+<p>Base class for creating a graph checkpointer.</p>
+<p>Checkpointers allow LangGraph agents to persist their state within and across multiple interactions.</p>
+<p>The <code>thread_id</code> is the primary key used to store and retrieve checkpoints. Without it, the checkpointer cannot save state, resume from interrupts, or enable time-travel debugging.</p>
+<p><code>serde</code> — Serializer for encoding/decoding checkpoints.</p>
+<p><code>Note</code> — versions to avoid blocking the main thread.</p>
+<p><strong><code>BaseCheckpointSaver.config_specs</code></strong></p>
+<p>Define the configuration options for the checkpoint saver.</p>
+<p><code>list</code> — List of configuration field specs.</p>
+<p><strong><code>BaseCheckpointSaver.get</code></strong></p>
+<p>Fetch a checkpoint using the given configuration.</p>
+<p><code>config</code> — Configuration specifying which checkpoint to retrieve.</p>
+<p><strong><code>BaseCheckpointSaver.get_tuple</code></strong></p>
+<p>Fetch a checkpoint tuple using the given configuration.</p>
+<p><code>Returns</code> — <code>pending_writes</code> must be in <code>writes_sort_key</code> order.</p>
+<p><strong><code>BaseCheckpointSaver.list</code></strong></p>
+<p>List checkpoints that match the given criteria.</p>
+<p><code>config</code> — Base configuration for filtering checkpoints.</p>
+<p><code>before</code> — List checkpoints created before this configuration.</p>
+<p><code>limit</code> — Maximum number of checkpoints to return.</p>
+<p><strong><code>BaseCheckpointSaver.put</code></strong></p>
+<p>Store a checkpoint with its configuration and metadata.</p>
+<p><code>config</code> — Configuration for the checkpoint.</p>
+<p><code>checkpoint</code> — The checkpoint to store.</p>
+<p><code>metadata</code> — Additional metadata for the checkpoint.</p>
+<p><code>new_versions</code> — New channel versions as of this write.</p>
+<p><code>RunnableConfig</code> — Updated configuration after storing the checkpoint.</p>
+<p><strong><code>BaseCheckpointSaver.put_writes</code></strong></p>
+<p>Store intermediate writes linked to a checkpoint.</p>
+<p><code>config</code> — Configuration of the related checkpoint.</p>
+<p><code>writes</code> — List of writes to store.</p>
+<p><code>task_id</code> — Identifier for the task creating the writes.</p>
+<p><code>task_path</code> — Path of the task creating the writes.</p>
+<p><strong><code>BaseCheckpointSaver.copy_thread</code></strong></p>
+<p>Copy all checkpoints and writes from one thread to another.</p>
+<p><code>source_thread_id</code> — The thread ID to copy from.</p>
+<p>Implementations must copy the complete parent chain (all ancestor checkpoints and their <code>checkpoint_writes</code>) — copying only the head checkpoint will leave the target thread with <code>DeltaChannel</code> state that cannot be reconstructed (no path back to a <code>_DeltaSnapshot</code> ancestor). Equivalently, the copy must include enough ancestors that every <code>DeltaChannel</code>-backed key has either a <code>_DeltaSnapshot</code> in <code>channel_values</code> somewhere in the chain, or a complete write history back to the chain root.</p>
+<p><strong><code>BaseCheckpointSaver.prune</code></strong></p>
+<p>Prune checkpoints for the given threads.</p>
+<p><code>thread_ids</code> — The thread IDs to prune.</p>
+<p><code>strategy</code> — The pruning strategy. <code>"keep_latest"</code> retains only the most recent checkpoint per namespace. <code>"delete"</code> removes all checkpoints.</p>
+<p>Custom implementations must be <code>DeltaChannel</code>-aware. <code>DeltaChannel</code> stores only a sentinel in <code>channel_values</code> for non-snapshot steps; reconstruction walks the parent chain via <code>get_delta_channel_history</code>, accumulating rows from <code>checkpoint_writes</code> until it reaches an ancestor whose <code>channel_values</code> contains a <code>_DeltaSnapshot</code> blob (written every <code>snapshot_frequency</code> updates).</p>
+<p><strong><code>BaseCheckpointSaver.aget</code></strong></p>
+<p>Asynchronously fetch a checkpoint using the given configuration.</p>
+<p><strong><code>BaseCheckpointSaver.aget_tuple</code></strong></p>
+<p>Asynchronously fetch a checkpoint tuple using the given configuration.</p>
+<p><strong><code>BaseCheckpointSaver.alist</code></strong></p>
+<p>Asynchronously list checkpoints that match the given criteria.</p>
+<p><code>filter</code> — Additional filtering criteria for metadata.</p>
+<p><strong><code>BaseCheckpointSaver.aput</code></strong></p>
+<p>Asynchronously store a checkpoint with its configuration and metadata.</p>
+<p><strong><code>BaseCheckpointSaver.aput_writes</code></strong></p>
+<p>Asynchronously store intermediate writes linked to a checkpoint.</p>
+<p><strong><code>BaseCheckpointSaver.adelete_thread</code></strong></p>
+<p>Delete all checkpoints and writes associated with a specific thread ID.</p>
+<p><code>thread_id</code> — The thread ID whose checkpoints should be deleted.</p>
+<p><strong><code>BaseCheckpointSaver.adelete_for_runs</code></strong></p>
+<p>Asynchronously delete all checkpoints and writes for the given run IDs.</p>
+<p><code>run_ids</code> — The run IDs whose checkpoints should be deleted.</p>
+<p><strong><code>BaseCheckpointSaver.acopy_thread</code></strong></p>
+<p>Asynchronously copy all checkpoints and writes from one thread to another.</p>
+<p><strong><code>BaseCheckpointSaver.aprune</code></strong></p>
+<p>Asynchronously prune checkpoints for the given threads.</p>
+<p><strong><code>BaseCheckpointSaver.get_transcript</code></strong></p>
+<p>Read a transcript up to <code>ref.head</code> in the thread and namespace of <code>config</code>.</p>
+<p>Part of transcript support; in beta. A saver that overrides this also stores each <code>_TranscriptWrite</code> in <code>put</code> by the rules on that type.</p>
+<p><strong><code>BaseCheckpointSaver.get_delta_channel_history</code></strong></p>
+<p>Walk the parent chain returning per-channel writes + seed.</p>
+<p>This method is part of the <code>DeltaChannel</code> support surface and is in beta. The signature, return shape (<code>DeltaChannelHistory</code>), and interaction with <code>_DeltaSnapshot</code> blobs may change. Override at your own risk; the default implementation will continue to work against the public <code>BaseCheckpointSaver</code> contract.</p>
+<p>For each requested channel, walks ancestors of the checkpoint identified by <code>config</code> (following <code>parent_config</code>) and accumulates <code>pending_writes</code> for that channel. The walk terminates per-channel at the nearest ancestor whose <code>channel_values[ch]</code> is populated; that value is returned as <code>seed</code>. If the walk reaches the root without finding a stored value, <code>seed</code> is omitted from that channel's entry — the consumer treats the absence as "start empty."</p>
+<p>Walks the parent chain (not <code>list(before=...)</code>): for forked threads, only on-path ancestors contribute.</p>
+<p>The default implementation walks <code>get_tuple</code> + <code>parent_config</code> once for all channels — each ancestor visited once, not once per channel. Savers with direct storage access (<code>InMemorySaver</code>, <code>PostgresSaver</code>) override for performance; the return contract is fixed here.</p>
+<p><code>PendingWrite</code> carries no <code>task_path</code>, so this default replays each checkpoint's writes in <code>get_tuple</code>'s <code>pending_writes</code> order, which <code>get_tuple</code> must return in <code>writes_sort_key</code> order.</p>
+<p><code>config</code> — Configuration identifying the target checkpoint.</p>
+<p><code>channels</code> — Channel names to walk for. Empty → empty mapping.</p>
+<p><strong><code>BaseCheckpointSaver.aget_delta_channel_history</code></strong></p>
+<p>This method is part of the <code>DeltaChannel</code> support surface and is in beta. See <code>get_delta_channel_history</code> for caveats.</p>
+<p><strong><code>BaseCheckpointSaver.get_next_version</code></strong></p>
+<p>Generate the next version ID for a channel.</p>
+<p>Default is to use integer versions, incrementing by <code>1</code>.</p>
+<p>If you override, you can use <code>str</code>/<code>int</code>/<code>float</code> versions, as long as they are monotonically increasing.</p>
+<p><code>current</code> — The current version identifier (<code>int</code>, <code>float</code>, or <code>str</code>).</p>
+<p><code>channel</code> — Deprecated argument, kept for backwards compatibility.</p>
+<p><code>V</code> — The next version identifier, which must be increasing.</p>
+<p><strong><code>BaseCheckpointSaver.with_allowlist</code></strong></p>
+<p>Return a shallow clone with a derived msgpack allowlist.</p>
+<p><strong><code>EmptyChannelError</code></strong></p>
+<p>Raised when attempting to get the value of a channel that hasn't been updated for the first time yet.</p>
+<p><strong><code>get_checkpoint_metadata</code></strong></p>
+<p>Get checkpoint metadata in a backwards-compatible manner.</p>
+<p><strong><code>create_checkpoint</code></strong></p>
+<p>Create a checkpoint for the given channels.</p>
+<h3 id="ref-27-memory-init">Memory · Init</h3>
+<p><a href="https://pypi.org/project/langgraph-checkpoint/4.4.2/">Source · langgraph-checkpoint 4.4.2</a></p>
+<p>Module file · <code>langgraph/checkpoint/memory/__init__.py</code></p>
+<p><strong><code>InMemorySaver</code></strong></p>
+<p>An in-memory checkpoint saver.</p>
+<p>This checkpoint saver stores checkpoints in memory using a <code>defaultdict</code>.</p>
+<p><code>Note</code> — For production use cases we recommend installing langgraph-checkpoint-postgres and using <code>PostgresSaver</code> / <code>AsyncPostgresSaver</code>.</p>
+<p>If you are using LangSmith Deployment, no checkpointer needs to be specified. The correct managed checkpointer will be used automatically.</p>
+<p><code>serde</code> — The serializer to use for serializing and deserializing checkpoints.</p>
+<p><strong><code>InMemorySaver.get_delta_channel_history</code></strong></p>
+<p><code>Override</code> — walk the parent chain ONCE for all requested channels.</p>
+<p>Each channel terminates independently at the nearest ancestor whose stored blob is non-empty. Other channels keep walking until they find their own terminator or hit the root.</p>
+<p>A blob is the value AT its ancestor, prior to the writes stored under that same ancestor (those writes produce its child, which is on the path to the target). This holds for <code>_DeltaSnapshot</code> blobs and for pre-delta plain values alike, so the seed ancestor's own writes are always collected. Writes at ancestors older than the seed are subsumed by the seed value and are never reached — the walk terminates there.</p>
+<p><strong><code>InMemorySaver.get_tuple</code></strong></p>
+<p>Get a checkpoint tuple from the in-memory storage.</p>
+<p>This method retrieves a checkpoint tuple from the in-memory storage based on the provided config. If the config contains a <code>checkpoint_id</code> key, the checkpoint with the matching thread ID and timestamp is retrieved. Otherwise, the latest checkpoint for the given thread ID is retrieved.</p>
+<p><code>config</code> — The config to use for retrieving the checkpoint.</p>
+<p><strong><code>InMemorySaver.list</code></strong></p>
+<p>List checkpoints from the in-memory storage.</p>
+<p>This method retrieves a list of checkpoint tuples from the in-memory storage based on the provided criteria.</p>
+<p>Yields: An iterator of matching checkpoint tuples.</p>
+<p><strong><code>InMemorySaver.put</code></strong></p>
+<p>Save a checkpoint to the in-memory storage.</p>
+<p>This method saves a checkpoint to the in-memory storage. The checkpoint is associated with the provided config.</p>
+<p><code>config</code> — The config to associate with the checkpoint.</p>
+<p><code>checkpoint</code> — The checkpoint to save.</p>
+<p><code>metadata</code> — Additional metadata to save with the checkpoint.</p>
+<p><code>new_versions</code> — New versions as of this write</p>
+<p><code>RunnableConfig</code> — The updated config containing the saved checkpoint's timestamp.</p>
+<p><strong><code>InMemorySaver.put_writes</code></strong></p>
+<p>Save a list of writes to the in-memory storage.</p>
+<p>This method saves a list of writes to the in-memory storage. The writes are associated with the provided config.</p>
+<p><code>config</code> — The config to associate with the writes.</p>
+<p><code>writes</code> — The writes to save.</p>
+<p><code>RunnableConfig</code> — The updated config containing the saved writes' timestamp.</p>
+<p><strong><code>InMemorySaver.aget_tuple</code></strong></p>
+<p>This method is an asynchronous wrapper around <code>get_tuple</code> that runs the synchronous method in a separate thread using asyncio.</p>
+<p><strong><code>InMemorySaver.alist</code></strong></p>
+<p>This method is an asynchronous wrapper around <code>list</code> that runs the synchronous method in a separate thread using asyncio.</p>
+<p><code>config</code> — The config to use for listing the checkpoints.</p>
+<p>Yields: An asynchronous iterator of checkpoint tuples.</p>
+<p><strong><code>InMemorySaver.aput_writes</code></strong></p>
+<p>This method is an asynchronous wrapper around <code>put_writes</code> that runs the synchronous method in a separate thread using asyncio.</p>
+<p><code>writes</code> — The writes to save, each as a (channel, value) pair.</p>
+<p><strong><code>InMemorySaver.adelete_thread</code></strong></p>
+<p>Delete all checkpoints and writes associated with a thread ID.</p>
+<p><code>thread_id</code> — The thread ID to delete.</p>
+<p><strong><code>PersistentDict</code></strong></p>
+<p>Persistent dictionary with an API compatible with shelve and anydbm.</p>
+<p>The dict is kept in memory, so the dictionary operations run as fast as a regular dictionary.</p>
+<p>Write to disk is delayed until close or sync (similar to gdbm's fast mode).</p>
+<p>Input file format is automatically discovered. Output file format is selectable between pickle, json, and csv. All three serialization formats are backed by fast C implementations.</p>
+<p><strong><code>PersistentDict.sync</code></strong></p>
+<p>Write dict to disk</p>
+<h2 id="ref-28-sources-and-reuse">Sources and reuse</h2>
+<p>The extended reference contains selected passages from the projects below. The excerpts have been reorganized, shortened and reformatted for CheatNotes. Their original authors retain copyright. Each adapted portion follows the license listed for its source. The starter examples and practice exercise are separate from those excerpts.</p>
+<ul>
+<li>langgraph 1.3.6 contributors — MIT</li>
+<li>langgraph-checkpoint 4.4.2 contributors — MIT</li>
+</ul>
+<p><a href="SOURCES.txt">Source list</a> · <a href="reference-sources.zip">License notices and source materials</a></p>
+
+<!-- POST BODY END -->
+</div>
+<nav class="more-guides" aria-label="Related guides"><strong>More in AI Development</strong><div><a href="../ollama/">Ollama ↗</a><a href="../gemini/">Google Gemini API ↗</a><a href="../claude/">Claude API ↗</a><a href="../../#cat-10">View all 25</a></div></nav><div class="neighbors" role="navigation" aria-label="Adjacent cheat sheets"><a rel="prev" href="../langchain/"><small>← Previous</small><strong>LangChain</strong><span>AI Development</span></a><a rel="next" href="../mlflow/"><small>Next →</small><strong>MLflow</strong><span>AI Development</span></a></div><a class="back" href="../../#library">← All cheat sheets</a></div>
+<aside id="outline"><b data-i="onThisPage">On this page</b><a href="#command-guide">LangGraph commands</a><a href="#working-examples">Working examples</a><a href="#quick-reference">Quick reference</a><a href="#set-up-the-example">Set up the example</a><a href="#worked-example">Worked example</a><a href="#verify-the-result">Verify the result</a><a href="#practice-exercise">Practice exercise</a><a href="#troubleshooting">Troubleshooting</a><a href="#official-documentation">Official documentation</a><a href="#ref-1-practice-lab">Practice lab</a><a href="#ref-3-langgraph-reference">LangGraph reference</a><a href="#ref-4-state-message-langgraph-types">State · Message · Langgraph · Types</a><a href="#ref-8-pregel-main-last-value-runtime">Pregel · Main · Last value · Runtime</a><a href="#ref-12-config-write-ui">Config · Write · UI</a><a href="#ref-16-func-init-topic-langgraph-errors">Func · Init · Topic · Langgraph · Errors</a><a href="#ref-20-loop-remote-algo">Loop · Remote · Algo</a><a href="#ref-24-channels-base-base-init-memory-init">Channels · Base · Base · Init · Memory · Init</a><a href="#ref-28-sources-and-reuse">Sources and reuse</a></aside></div>
+<div class="floats"><button class="settings" aria-label="Reading settings" title="Settings"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 7h5m4 0h11M2 17h11m4 0h5"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg></button><a href="#top" aria-label="Back to top">↑</a></div>
+<dialog id="prefs"><div class="cap"><strong data-i="settings">Settings</strong><button data-close aria-label="Close">✕</button></div><div id="options"></div></dialog>
+<dialog id="zoom"><button data-close aria-label="Close">✕</button><img alt="Expanded diagram"></dialog>
+</main>
+<footer><div class="wrap"><div class="columns"><div><a class="brand" href="../../"><img src="../../assets/mark.svg" width="36" height="36" alt="">CheatNotes</a><p>Open-source references for programming, databases, and security.</p><a href="mailto:awjunaid@proton.me">awjunaid@proton.me</a></div><div><h2>Explore</h2><a href="../../#library">Cheat sheets</a><a href="../../#bookmarks">Bookmarks</a><a href="../../about/">About us</a></div><div><h2>Community</h2><a href="../../contribution/">Contribute</a><a href="../../contact/">Contact</a><a href="https://github.com/cheatnotes/cheatnotes">GitHub ↗</a></div><div><h2>Policies</h2><a href="../../privacy-policy/">Privacy policy</a><a href="../../terms-and-conditions/">Terms and conditions</a><a href="https://github.com/cheatnotes/cheatnotes/blob/main/SECURITY.md">Security policy ↗</a></div></div><div class="bottom"><span>© <span id="year">2026</span> Cheat Notes For Dummies</span><div><button id="sharelink">Copy page link</button><a href="#top">Back to top ↑</a></div></div></div></footer><div role="status" id="toast"></div><script defer src="../../assets/common.js"></script>
+<script src="../../assets/vendor/purify.js"></script>
+<script src="../../assets/vendor/marked.js"></script>
+<script src="../../assets/markdown.js"></script>
+<script src="../../assets/reader.js"></script><script>if(location.protocol==='file:')for(const a of document.links){const h=a.getAttribute('href');if(h && /^\.\.?\/[^#]*\/(?:#.*)?$|^\.\.?\/?(?:#.*)?$/.test(h))a.href=h.replace(/\/(?=#|$)/,'/index.html')}</script><script src="../../assets/header.js"></script><script src="../../assets/commands.js"></script><a class="support-fallback" href="https://www.buymeacoffee.com/awjunaid" target="_blank" rel="noopener noreferrer">Buy me a coffee ↗</a>
+<script defer data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="awjunaid" data-description="Support me on Buy me a coffee!" data-message="Support my work and help me create more free cybersecurity, programming, and technical resources." data-color="#FF5F5F" data-position="Right" data-x_margin="18" data-y_margin="18"></script></body></html>

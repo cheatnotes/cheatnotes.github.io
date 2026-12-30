@@ -1,0 +1,1351 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="tR05lOekMlvyW2aQhkb6RSHb5uMJy-KS9ENMnnBA7nk" />
+<meta name="msvalidate.01" content="C478675322B3A175B29EBD6032D910E5" />
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TB678975"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LangChain Cheat Sheet | CheatNotes</title>
+<meta name="description" content="LangChain cheat sheet. Compose a prompt, a local test model and a parser with the Runnable API, then validate batch responses.">
+<link rel="canonical" href="https://cheatnotes.github.io/cheatsheets/langchain/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="theme-color" content="#f2fcf6">
+<meta name="application-name" content="CheatNotes">
+<meta name="author" content="CheatNotes">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="CheatNotes">
+<meta property="og:url" content="https://cheatnotes.github.io/cheatsheets/langchain/">
+<meta property="og:title" content="LangChain Cheat Sheet | CheatNotes">
+<meta property="og:description" content="LangChain cheat sheet. Compose a prompt, a local test model and a parser with the Runnable API, then validate batch responses.">
+<meta property="og:image" content="https://cheatnotes.github.io/social-images/langchain.png">
+<meta property="og:image:secure_url" content="https://cheatnotes.github.io/social-images/langchain.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LangChain Cheat Sheet by CheatNotes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LangChain Cheat Sheet | CheatNotes">
+<meta name="twitter:description" content="LangChain cheat sheet. Compose a prompt, a local test model and a parser with the Runnable API, then validate batch responses.">
+<meta name="twitter:image" content="https://cheatnotes.github.io/social-images/langchain-twitter.png">
+<meta name="twitter:image:alt" content="LangChain Cheat Sheet by CheatNotes">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "LangChain Cheat Sheet", "description": "LangChain cheat sheet. Compose a prompt, a local test model and a parser with the Runnable API, then validate batch responses.", "url": "https://cheatnotes.github.io/cheatsheets/langchain/", "mainEntityOfPage": "https://cheatnotes.github.io/cheatsheets/langchain/", "author": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/"}, "image": "https://cheatnotes.github.io/social-images/langchain.png", "inLanguage": "en", "keywords": ["LangChain Cheat Sheet", "AI Development", "LangChain examples", "LangChain reference"], "articleSection": "AI Development", "publisher": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/", "logo": "https://cheatnotes.github.io/assets/apple-touch-icon.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CheatNotes", "item": "https://cheatnotes.github.io/"}, {"@type": "ListItem", "position": 2, "name": "AI Development", "item": "https://cheatnotes.github.io/#cat-10"}, {"@type": "ListItem", "position": 3, "name": "LangChain Cheat Sheet", "item": "https://cheatnotes.github.io/cheatsheets/langchain/"}]}]}</script>
+<link rel="stylesheet" href="../../assets/site.css"><meta name="keywords" content="LangChain Cheat Sheet, AI Development, LangChain examples, LangChain reference"><link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/markdown.css">
+<link rel="stylesheet" href="../../assets/header.css">
+<link rel="stylesheet" href="../../assets/commands.css"></head>
+<body id="top">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TB678975" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<header class="mast"><div class="wrap">
+<a class="brand" href="../../" aria-label="CheatNotes home"><img src="../../assets/mark.svg" width="36" height="36" alt=""><span>Cheat<b>Notes</b></span></a>
+<nav aria-label="Main" id="main-nav"><a id="browse" aria-current="true" href="../../#library"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m16 6 4 14" />
+  <path d="M12 6v14" />
+  <path d="M8 8v12" />
+  <path d="M4 4v16" />
+</svg>Cheat sheets</a><a id="saved" href="../../#bookmarks"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+</svg>Bookmarks<span id="count"></span></a><a  href="../../contribution/">Contribute</a><a id="about" href="../../about/">About</a><a class="reach" href="../../contact/">Contact</a></nav>
+<div class="head-tools"><a class="head-find" aria-label="Search cheat sheets" title="Search cheat sheets" href="../../#find-"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" />
+</svg></a>
+<a class="github" href="https://github.com/cheatnotes/cheatnotes.github.io" target="_blank" rel="noopener" aria-label="GitHub repository"><img src="../../assets/github.svg" width="19" height="19" alt=""><span>GitHub</span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg></a>
+<button class="menu-btn" aria-controls="main-nav" aria-expanded="false" aria-label="Open navigation"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <line x1="4" x2="20" y1="12" y2="12" />
+  <line x1="4" x2="20" y1="6" y2="6" />
+  <line x1="4" x2="20" y1="18" y2="18" />
+</svg></button></div>
+</div></header>
+<main id="reader" data-slug="langchain">
+<div id="progressline"></div>
+<div class="strip"><div class="crumbs"><a href="../../">Home</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><a href="../../#cat-10">AI Development</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><strong>LangChain</strong></div>
+<div class="controls"><button id="sides" data-i="docsBtn">Docs</button><button id="tocToggle" data-i="onThisPage">On this page</button><button id="theme">Light</button><button class="settings" data-i="settings">Settings</button></div></div>
+<div class="columns3">
+<aside id="libraryside" aria-label="Cheat sheet navigation"><div class="libhead"><div class="tabbar"><button id="libtab" aria-pressed="true">Library · 182</button><button id="topictab" aria-pressed="false">Topics</button></div><label class="libsearch"><i class="glyph search-icon"></i><input type="search" id="filtertopic" autocomplete="off" aria-label="Search cheat sheets" placeholder="Search sheets…"></label></div><div id="directory"><details data-category="Programming"><summary>Programming<span>27</span></summary><a href="../assembly-language/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../c/"><img src="../../assets/c.svg" width="17" height="17" alt="">C</a><a href="../csharp/"><img src="../../assets/csharp.svg" width="17" height="17" alt="">C#</a><a href="../cpp/"><img src="../../assets/cplusplus.svg" width="17" height="17" alt="">C++</a><a href="../dart/"><img src="../../assets/dart.svg" width="17" height="17" alt="">Dart</a><a href="../erlang/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Erlang</a><a href="../fortran/"><img src="../../assets/icons/sigma.svg" width="17" height="17" alt="">Fortran</a><a href="../go/"><img src="../../assets/go.svg" width="17" height="17" alt="">Go</a><a href="../java/"><img src="../../assets/java.svg" width="17" height="17" alt="">Java</a><a href="../javascript/"><img src="../../assets/javascript.svg" width="17" height="17" alt="">JavaScript</a><a href="../json/"><img src="../../assets/icons/braces.svg" width="17" height="17" alt="">JSON</a><a href="../julia/"><img src="../../assets/icons/orbit.svg" width="17" height="17" alt="">Julia</a><a href="../kotlin/"><img src="../../assets/kotlin.svg" width="17" height="17" alt="">Kotlin</a><a href="../mastering-python/"><img src="../../assets/icons/book-marked.svg" width="17" height="17" alt="">Mastering Python</a><a href="../matlab/"><img src="../../assets/icons/chart-spline.svg" width="17" height="17" alt="">MATLAB</a><a href="../perl/"><img src="../../assets/perl.svg" width="17" height="17" alt="">Perl</a><a href="../php/"><img src="../../assets/php.svg" width="17" height="17" alt="">PHP</a><a href="../powershell-reference/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">PowerShell Essentials</a><a href="../python/"><img src="../../assets/python.svg" width="17" height="17" alt="">Python</a><a href="../r/"><img src="../../assets/icons/chart-scatter.svg" width="17" height="17" alt="">R</a><a href="../ruby/"><img src="../../assets/ruby.svg" width="17" height="17" alt="">Ruby</a><a href="../rust/"><img src="../../assets/rust.svg" width="17" height="17" alt="">Rust</a><a href="../secure-scripting/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">Secure Scripting</a><a href="../swift/"><img src="../../assets/swift.svg" width="17" height="17" alt="">Swift</a><a href="../typescript/"><img src="../../assets/typescript.svg" width="17" height="17" alt="">TypeScript</a><a href="../webassembly/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">WebAssembly</a><a href="../windows-batch/"><img src="../../assets/icons/file-code.svg" width="17" height="17" alt="">Windows Batch</a></details><details data-category="Databases"><summary>Databases<span>13</span></summary><a href="../database-controls/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Hardening</a><a href="../elasticsearch/"><img src="../../assets/elasticsearch.svg" width="17" height="17" alt="">Elasticsearch</a><a href="../mariadb/"><img src="../../assets/mariadb.svg" width="17" height="17" alt="">MariaDB</a><a href="../mongodb/"><img src="../../assets/mongodb.svg" width="17" height="17" alt="">MongoDB</a><a href="../mysql/"><img src="../../assets/mysql.svg" width="17" height="17" alt="">MySQL</a><a href="../nosql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">NoSQL</a><a href="../oracledb/"><img src="../../assets/oracle.svg" width="17" height="17" alt="">Oracle Database</a><a href="../postgresql/"><img src="../../assets/postgresql.svg" width="17" height="17" alt="">PostgreSQL</a><a href="../redis/"><img src="../../assets/redis.svg" width="17" height="17" alt="">Redis</a><a href="../query-design/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">Secure Query Design</a><a href="../sql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">SQL</a><a href="../mssql/"><img src="../../assets/microsoftsqlserver.svg" width="17" height="17" alt="">SQL Server</a><a href="../sqlite/"><img src="../../assets/sqlite.svg" width="17" height="17" alt="">SQLite</a></details><details data-category="Security"><summary>Security<span>25</span></summary><a href="../access-models/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Access Control Models</a><a href="../cryptography/"><img src="../../assets/icons/lock-keyhole.svg" width="17" height="17" alt="">Applied Cryptography</a><a href="../assessment-scope/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Assessment Scope</a><a href="../defensive-tools/"><img src="../../assets/icons/shield-plus.svg" width="17" height="17" alt="">Defensive Security Tools</a><a href="../dependency-audits/"><img src="../../assets/icons/package-check.svg" width="17" height="17" alt="">Dependency Audits</a><a href="../forensic-response/"><img src="../../assets/icons/fingerprint.svg" width="17" height="17" alt="">Forensic Response</a><a href="../framework-controls/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">Framework Security</a><a href="../hardware-controls/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Hardware Protection</a><a href="../js-sql-injection/"><img src="../../assets/icons/file-lock-2.svg" width="17" height="17" alt="">JavaScript SQL Safety</a><a href="../layer-2-security/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Layer 2 Security</a><a href="../layered-controls/"><img src="../../assets/icons/shield.svg" width="17" height="17" alt="">Layered Defenses</a><a href="../osint-ethics/"><img src="../../assets/icons/scale.svg" width="17" height="17" alt="">OSINT Ethics</a><a href="../owasp-checklist/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">OWASP Review Checklist</a><a href="../owasp-concepts/"><img src="../../assets/icons/book-open.svg" width="17" height="17" alt="">OWASP Risk Concepts</a><a href="../owasp-top-10/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">OWASP Top 10</a><a href="../privilege-review/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Privilege Review</a><a href="../responsible-reporting/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Responsible Disclosure</a><a href="../tool-governance/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Security Tool Controls</a><a href="../session-security/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Session Security</a><a href="../startup-audit/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">Startup Auditing</a><a href="../stored-sqli/"><img src="../../assets/icons/database-backup.svg" width="17" height="17" alt="">Stored SQL Injection Prevention</a><a href="../union-sql-injection-attack/"><img src="../../assets/icons/combine.svg" width="17" height="17" alt="">UNION SQL Injection Prevention</a><a href="../web-ctf/"><img src="../../assets/icons/flag.svg" width="17" height="17" alt="">Web CTF Defense</a><a href="../web-assessment/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Web Security Reviews</a><a href="../browser-security/"><img src="../../assets/icons/panels-top-left.svg" width="17" height="17" alt="">XSS Prevention</a></details><details data-category="Computer Science"><summary>Computer Science<span>11</span></summary><a href="../algorithms/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Algorithms &amp; Data Structures</a><a href="../assembly/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../binary-foundations/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Binary Foundations</a><a href="../computer-circuits/"><img src="../../assets/icons/circuit-board.svg" width="17" height="17" alt="">Computer Circuits</a><a href="../hardware/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Hardware</a><a href="../computer-organization/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Organization</a><a href="../computer-vision/"><img src="../../assets/icons/scan-eye.svg" width="17" height="17" alt="">Computer Vision</a><a href="../deep-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Deep Learning</a><a href="../large-language-models/"><img src="../../assets/icons/messages-square.svg" width="17" height="17" alt="">Large Language Models</a><a href="../local-mac/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Local MAC Addresses</a><a href="../machine-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Machine Learning</a></details><details data-category="Infrastructure"><summary>Infrastructure<span>13</span></summary><a href="../cisco-ios/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">Cisco IOS</a><a href="../cloud-systems/"><img src="../../assets/icons/cloud.svg" width="17" height="17" alt="">Cloud Systems</a><a href="../networking/"><img src="../../assets/icons/globe.svg" width="17" height="17" alt="">Computer Networking</a><a href="../container-controls/"><img src="../../assets/icons/container.svg" width="17" height="17" alt="">Container Security</a><a href="../devops/"><img src="../../assets/icons/infinity.svg" width="17" height="17" alt="">DevOps Engineering</a><a href="../industrial-security/"><img src="../../assets/icons/factory.svg" width="17" height="17" alt="">Industrial Security</a><a href="../ip-headers/"><img src="../../assets/icons/layers.svg" width="17" height="17" alt="">IP Packet Headers</a><a href="../network-boundaries/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Network Boundaries</a><a href="../service-ports/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Network Service Ports</a><a href="../tcp-ip/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">TCP/IP</a><a href="../tcpdump/"><img src="../../assets/icons/cable.svg" width="17" height="17" alt="">tcpdump</a><a href="../windows-cmd/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Windows CMD</a><a href="../wireshark/"><img src="../../assets/icons/activity.svg" width="17" height="17" alt="">Wireshark Filters</a></details><details data-category="Further Reading"><summary>Further Reading<span>8</span></summary><a href="../arp-defense/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">ARP Defense</a><a href="../database-systems/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Systems</a><a href="../kali-administration/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Kali Linux Administration</a><a href="../quantum-foundations/"><img src="../../assets/icons/atom.svg" width="17" height="17" alt="">Quantum Mechanics</a><a href="../search-operators/"><img src="../../assets/icons/search.svg" width="17" height="17" alt="">Search Operators</a><a href="../security-reporting/"><img src="../../assets/icons/file-check-2.svg" width="17" height="17" alt="">Security Assessment Reporting</a><a href="../social-engineering-defense/"><img src="../../assets/icons/users-round.svg" width="17" height="17" alt="">Social Engineering Defense</a><a href="../human-brain/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">The Human Brain</a></details><details data-category="Frameworks"><summary>Frameworks<span>20</span></summary><a href="../angular/"><img src="../../assets/icons/fw-angular.svg" width="17" height="17" alt="">Angular</a><a href="../aspnet-core/"><img src="../../assets/icons/fw-aspnet-core.svg" width="17" height="17" alt="">ASP.NET Core</a><a href="../astro/"><img src="../../assets/icons/fw-astro.svg" width="17" height="17" alt="">Astro</a><a href="../django/"><img src="../../assets/icons/fw-django.svg" width="17" height="17" alt="">Django</a><a href="../express/"><img src="../../assets/icons/fw-express.svg" width="17" height="17" alt="">Express.js</a><a href="../fastapi/"><img src="../../assets/icons/fw-fastapi.svg" width="17" height="17" alt="">FastAPI</a><a href="../fastify/"><img src="../../assets/icons/fw-fastify.svg" width="17" height="17" alt="">Fastify</a><a href="../flask/"><img src="../../assets/icons/fw-flask.svg" width="17" height="17" alt="">Flask</a><a href="../flutter/"><img src="../../assets/icons/fw-flutter.svg" width="17" height="17" alt="">Flutter</a><a href="../laravel/"><img src="../../assets/icons/fw-laravel.svg" width="17" height="17" alt="">Laravel</a><a href="../nestjs/"><img src="../../assets/icons/fw-nestjs.svg" width="17" height="17" alt="">NestJS</a><a href="../nextjs/"><img src="../../assets/icons/fw-nextjs.svg" width="17" height="17" alt="">Next.js</a><a href="../nuxt/"><img src="../../assets/icons/fw-nuxt.svg" width="17" height="17" alt="">Nuxt</a><a href="../react/"><img src="../../assets/icons/fw-react.svg" width="17" height="17" alt="">React</a><a href="../rails/"><img src="../../assets/icons/fw-rails.svg" width="17" height="17" alt="">Ruby on Rails</a><a href="../solidjs/"><img src="../../assets/icons/fw-solidjs.svg" width="17" height="17" alt="">SolidJS</a><a href="../spring-boot/"><img src="../../assets/icons/fw-spring-boot.svg" width="17" height="17" alt="">Spring Boot</a><a href="../svelte/"><img src="../../assets/icons/fw-svelte.svg" width="17" height="17" alt="">Svelte</a><a href="../sveltekit/"><img src="../../assets/icons/fw-sveltekit.svg" width="17" height="17" alt="">SvelteKit</a><a href="../vue/"><img src="../../assets/icons/fw-vue.svg" width="17" height="17" alt="">Vue.js</a></details><details data-category="DevOps Tools"><summary>DevOps Tools<span>20</span></summary><a href="../ansible/"><img src="../../assets/icons/ops-ansible.svg" width="17" height="17" alt="">Ansible</a><a href="../argo-cd/"><img src="../../assets/icons/ops-argo-cd.svg" width="17" height="17" alt="">Argo CD</a><a href="../caddy/"><img src="../../assets/icons/ops-caddy.svg" width="17" height="17" alt="">Caddy</a><a href="../circleci/"><img src="../../assets/icons/ops-circleci.svg" width="17" height="17" alt="">CircleCI</a><a href="../docker/"><img src="../../assets/icons/ops-docker.svg" width="17" height="17" alt="">Docker</a><a href="../git/"><img src="../../assets/icons/ops-git.svg" width="17" height="17" alt="">Git</a><a href="../github-actions/"><img src="../../assets/icons/ops-github-actions.svg" width="17" height="17" alt="">GitHub Actions</a><a href="../gitlab-ci/"><img src="../../assets/icons/ops-gitlab-ci.svg" width="17" height="17" alt="">GitLab CI/CD</a><a href="../grafana/"><img src="../../assets/icons/ops-grafana.svg" width="17" height="17" alt="">Grafana</a><a href="../helm/"><img src="../../assets/icons/ops-helm.svg" width="17" height="17" alt="">Helm</a><a href="../jenkins/"><img src="../../assets/icons/ops-jenkins.svg" width="17" height="17" alt="">Jenkins</a><a href="../kubernetes/"><img src="../../assets/icons/ops-kubernetes.svg" width="17" height="17" alt="">Kubernetes</a><a href="../nginx/"><img src="../../assets/icons/ops-nginx.svg" width="17" height="17" alt="">NGINX</a><a href="../opentelemetry/"><img src="../../assets/icons/ops-opentelemetry.svg" width="17" height="17" alt="">OpenTelemetry</a><a href="../opentofu/"><img src="../../assets/icons/ops-opentofu.svg" width="17" height="17" alt="">OpenTofu</a><a href="../podman/"><img src="../../assets/icons/ops-podman.svg" width="17" height="17" alt="">Podman</a><a href="../prometheus/"><img src="../../assets/icons/ops-prometheus.svg" width="17" height="17" alt="">Prometheus</a><a href="../pulumi/"><img src="../../assets/icons/ops-pulumi.svg" width="17" height="17" alt="">Pulumi</a><a href="../terraform/"><img src="../../assets/icons/ops-terraform.svg" width="17" height="17" alt="">Terraform</a><a href="../traefik/"><img src="../../assets/icons/ops-traefik.svg" width="17" height="17" alt="">Traefik</a></details><details data-category="Cloud"><summary>Cloud<span>20</span></summary><a href="../linode/"><img src="../../assets/icons/cl-linode.svg" width="17" height="17" alt="">Akamai Linode</a><a href="../alibaba-cloud/"><img src="../../assets/icons/cl-alibaba-cloud.svg" width="17" height="17" alt="">Alibaba Cloud</a><a href="../aws/"><img src="../../assets/icons/cl-aws.svg" width="17" height="17" alt="">AWS</a><a href="../backblaze/"><img src="../../assets/icons/cl-backblaze.svg" width="17" height="17" alt="">Backblaze B2</a><a href="../cloudflare/"><img src="../../assets/icons/cl-cloudflare.svg" width="17" height="17" alt="">Cloudflare Workers</a><a href="../digitalocean/"><img src="../../assets/icons/cl-digitalocean.svg" width="17" height="17" alt="">DigitalOcean</a><a href="../firebase/"><img src="../../assets/icons/cl-firebase.svg" width="17" height="17" alt="">Firebase Hosting</a><a href="../google-cloud/"><img src="../../assets/icons/cl-google-cloud.svg" width="17" height="17" alt="">Google Cloud</a><a href="../hetzner/"><img src="../../assets/icons/cl-hetzner.svg" width="17" height="17" alt="">Hetzner Cloud</a><a href="../ibm-cloud/"><img src="../../assets/icons/cl-ibm-cloud.svg" width="17" height="17" alt="">IBM Cloud</a><a href="../azure/"><img src="../../assets/icons/cl-azure.svg" width="17" height="17" alt="">Microsoft Azure</a><a href="../netlify/"><img src="../../assets/icons/cl-netlify.svg" width="17" height="17" alt="">Netlify</a><a href="../openstack/"><img src="../../assets/icons/cl-openstack.svg" width="17" height="17" alt="">OpenStack</a><a href="../oracle-cloud/"><img src="../../assets/icons/cl-oracle-cloud.svg" width="17" height="17" alt="">Oracle Cloud Infrastructure</a><a href="../railway/"><img src="../../assets/icons/cl-railway.svg" width="17" height="17" alt="">Railway</a><a href="../render/"><img src="../../assets/icons/cl-render.svg" width="17" height="17" alt="">Render</a><a href="../snowflake/"><img src="../../assets/icons/cl-snowflake.svg" width="17" height="17" alt="">Snowflake</a><a href="../supabase/"><img src="../../assets/icons/cl-supabase.svg" width="17" height="17" alt="">Supabase</a><a href="../vercel/"><img src="../../assets/icons/cl-vercel.svg" width="17" height="17" alt="">Vercel</a><a href="../vultr/"><img src="../../assets/icons/cl-vultr.svg" width="17" height="17" alt="">Vultr</a></details><details data-category="AI Development" open><summary>AI Development<span>25</span></summary><a href="../ai-agents/"><img src="../../assets/icons/cl-ai-agents.svg" width="17" height="17" alt="">AI Agents</a><a href="../ai-coding/"><img src="../../assets/icons/cl-ai-coding.svg" width="17" height="17" alt="">AI-Assisted Coding</a><a href="../claude/"><img src="../../assets/icons/ai-claude.svg" width="17" height="17" alt="">Claude API</a><a href="../claude-code/"><img src="../../assets/icons/ai-claude-code.svg" width="17" height="17" alt="">Claude Code</a><a href="../cursor/"><img src="../../assets/icons/ai-cursor.svg" width="17" height="17" alt="">Cursor</a><a href="../gemini/"><img src="../../assets/icons/ai-gemini.svg" width="17" height="17" alt="">Google Gemini API</a><a href="../gradio/"><img src="../../assets/icons/ai-gradio.svg" width="17" height="17" alt="">Gradio</a><a href="../hugging-face/"><img src="../../assets/icons/ai-hugging-face.svg" width="17" height="17" alt="">Hugging Face Transformers</a><a href="../keras/"><img src="../../assets/icons/ai-keras.svg" width="17" height="17" alt="">Keras</a><a href="../langchain/" aria-current="page" class="current"><img src="../../assets/icons/ai-langchain.svg" width="17" height="17" alt="">LangChain</a><a href="../langgraph/"><img src="../../assets/icons/ai-langgraph.svg" width="17" height="17" alt="">LangGraph</a><a href="../mlflow/"><img src="../../assets/icons/ai-mlflow.svg" width="17" height="17" alt="">MLflow</a><a href="../mcp/"><img src="../../assets/icons/cl-mcp.svg" width="17" height="17" alt="">Model Context Protocol</a><a href="../n8n/"><img src="../../assets/icons/ai-n8n.svg" width="17" height="17" alt="">n8n</a><a href="../ollama/"><img src="../../assets/icons/ai-ollama.svg" width="17" height="17" alt="">Ollama</a><a href="../onnx/"><img src="../../assets/icons/ai-onnx.svg" width="17" height="17" alt="">ONNX Runtime</a><a href="../openai/"><img src="../../assets/icons/ai-openai.svg" width="17" height="17" alt="">OpenAI Responses API</a><a href="../opencv/"><img src="../../assets/icons/ai-opencv.svg" width="17" height="17" alt="">OpenCV</a><a href="../pytorch/"><img src="../../assets/icons/ai-pytorch.svg" width="17" height="17" alt="">PyTorch</a><a href="../qdrant/"><img src="../../assets/icons/ai-qdrant.svg" width="17" height="17" alt="">Qdrant</a><a href="../rag/"><img src="../../assets/icons/cl-rag.svg" width="17" height="17" alt="">Retrieval-Augmented Generation</a><a href="../scikit-learn/"><img src="../../assets/icons/ai-scikit-learn.svg" width="17" height="17" alt="">scikit-learn</a><a href="../streamlit/"><img src="../../assets/icons/ai-streamlit.svg" width="17" height="17" alt="">Streamlit</a><a href="../tensorflow/"><img src="../../assets/icons/ai-tensorflow.svg" width="17" height="17" alt="">TensorFlow</a><a href="../token-efficiency/"><img src="../../assets/icons/cl-token-efficiency.svg" width="17" height="17" alt="">Token Efficiency</a></details></div><div id="topiclinks" hidden><a href="#command-guide">LangChain commands</a><a href="#working-examples">Working examples</a><a href="#requirementstxt">requirements.txt</a><a href="#routepy">route.py</a><a href="#checkpy">check.py</a><a href="#ref-1-practice-lab">Practice lab</a><a href="#ref-3-langchain-reference">LangChain reference</a><a href="#ref-4-chat">Chat</a><a href="#ref-5-prompt">Prompt</a><a href="#ref-6-runnables-base">Runnables · Base</a><a href="#ref-7-passthrough">Passthrough</a><a href="#ref-8-chat-models">Chat models</a><a href="#ref-9-json">JSON</a><a href="#ref-10-pydantic">Pydantic</a><a href="#ref-11-messages-base">Messages · Base</a><a href="#ref-12-tools-base">Tools · Base</a><a href="#ref-13-documents-base">Documents · Base</a><a href="#ref-14-vectorstores-base">Vectorstores · Base</a><a href="#ref-15-retrievers">Retrievers</a><a href="#ref-16-output-parsers-base">Output parsers · Base</a><a href="#ref-17-structured">Structured</a><a href="#ref-18-prompts-base">Prompts · Base</a><a href="#ref-19-config">Config</a><a href="#ref-20-callbacks-base">Callbacks · Base</a><a href="#ref-21-sources-and-reuse">Sources and reuse</a></div><small role="status" id="none" hidden data-i="noMatches">No matches.</small></aside>
+<div id="paper"><div class="banner">
+<a class="eyebrow" href="../../#cat-10"><img src="../../assets/icons/ai-langchain.svg" alt="">AI Development</a><h1>LangChain Cheat Sheet<span>.</span></h1>
+<p>Compose a prompt, a local test model and a parser with the Runnable API, then validate batch responses.</p>
+<div class="controls"><span class="filetag">HTML</span><a href="README.md"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M10 12.5 8 15l2 2.5" />
+  <path d="m14 12.5 2 2.5-2 2.5" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z" />
+</svg><span data-i="viewSource">View source</span></a><a href="langchain-cheat-sheet.pdf" download><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <polyline points="7 10 12 15 17 10" />
+  <line x1="12" x2="12" y1="15" y2="3" />
+</svg>PDF</a><a download="langchain-starter.zip" href="starter.zip">Starter ZIP</a><a href="reference-sources.zip" download>Sources</a><button id="share" data-i="copyLink">Copy link</button><button id="mark">Bookmark</button></div></div>
+
+<div id="docbody" class="markdown-body">
+<!-- POST BODY START -->
+<p>Compose a prompt, a local test model and a parser with the Runnable API, then validate batch responses.</p>
+<p>Route support tickets to billing or technical. Use an in-memory test double that reads the rendered messages. This lets you test prompt variables, parsing and error behavior without a provider key.</p>
+<section id="cli-reference"><h2 id="command-guide">LangChain commands</h2><p>These commands use langchain-core directly. Keep remote tracing disabled for local examples. No provider token is required.</p><p>Start in the examples folder from Starter ZIP. Follow the setup steps once, then choose individual Bash commands by task. Check covers diagnostics. Change includes local writes, service actions and inference requests. Remove marks cleanup. Review file paths, permissions and usage costs before running a command.</p><p><a href="https://docs.langchain.com/oss/python/langchain/overview">Official reference</a> · 30 commands</p><div class="cli-jump"><a href="#working-examples">3 code examples ↓</a><a href="#cli-group-0">Prepare the workspace</a><a href="#cli-group-1">Run the three included examples</a><a href="#cli-group-2">Runnable composition</a><a href="#cli-group-3">Prompts and parsing</a></div><div class="cli-group"><h3 id="cli-group-0">Prepare the workspace</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Use Python 3.12 for the included fixtures. Confirm the interpreter before installing dependencies.</p><pre><code class="language-bash">python --version</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Create a clean environment in the extracted examples folder to avoid dependency conflicts.</p><pre><code class="language-bash">python -m venv .venv</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Select the environment in Bash. Run the remaining Python commands in this shell.</p><pre><code class="language-bash">source .venv/bin/activate</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Verify that the shell resolves Python to the intended virtual environment.</p><pre><code class="language-bash">python -c &#x27;import sys; print(sys.executable)&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Install the direct dependency versions supplied with the examples. Resolve any platform-specific wheel differences before continuing.</p><pre><code class="language-bash">python -m pip install -r requirements.txt</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect the main distribution version, installation path and dependencies.</p><pre><code class="language-bash">python -m pip show langchain</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Detect inconsistent installed package requirements before importing the library.</p><pre><code class="language-bash">python -m pip check</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Smoke-test the import without making an inference request.</p><pre><code class="language-bash">python -c &#x27;from langchain_core.runnables import RunnableLambda as R; print(&quot;Import OK&quot;)&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Record the full resolved environment in a new file. Review private package URLs before sharing.</p><pre><code class="language-bash">python -m pip freeze &gt; lab-lock.txt</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Compare installed packages with the environment used to reproduce an issue.</p><pre><code class="language-bash">python -m pip list --format=columns</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-1">Run the three included examples</h3><div class="cli-item" data-effect="Change"><p><strong>Change</strong> Check syntax before running the prompt.py example. This does not execute application logic.</p><pre><code class="language-bash">python -m py_compile prompt.py</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Inspect a prompt before calling a model. The second message contains the supplied ticket.</p><pre><code class="language-bash">python prompt.py</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Check syntax before running the chain.py example. This does not execute application logic.</p><pre><code class="language-bash">python -m py_compile chain.py</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Batch a deterministic chain. The labels are billing and support.</p><pre><code class="language-bash">python chain.py</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Check syntax before running the parse.py example. This does not execute application logic.</p><pre><code class="language-bash">python -m py_compile parse.py</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Validate structured output. A validated object with confidence 0.9 is printed.</p><pre><code class="language-bash">python parse.py</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-2">Runnable composition</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Turn a Python callable into a runnable and invoke it on one string.</p><pre><code class="language-bash">python -c &#x27;from langchain_core.runnables import RunnableLambda as R; print(R(str.upper).invoke(&quot;lab&quot;))&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Measure two inputs and preserve their original order.</p><pre><code class="language-bash">python -c &#x27;from langchain_core.runnables import RunnableLambda as R; print(R(len).batch([&quot;a&quot;,&quot;abcd&quot;]))&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Normalize whitespace before changing case.</p><pre><code class="language-bash">python -c &#x27;from langchain_core.runnables import RunnableLambda as R; print((R(str.strip) | R(str.lower)).invoke(&quot;  DEMO &quot;))&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Cap concurrent calls when a downstream resource is limited.</p><pre><code class="language-bash">python -c &#x27;from langchain_core.runnables import RunnableLambda as R; print(R(lambda x:x*2).batch([1,2,3],config={&quot;max_concurrency&quot;:2}))&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Run an asynchronous invocation from a terminal event loop.</p><pre><code class="language-bash">python -c &#x27;from langchain_core.runnables import RunnableLambda as R; import asyncio; print(asyncio.run(R(str.upper).ainvoke(&quot;hello&quot;)))&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Observe that an ordinary callable emits a single result.</p><pre><code class="language-bash">python -c &#x27;from langchain_core.runnables import RunnableLambda as R; print(list(R(str.upper).stream(&quot;data&quot;)))&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Demonstrate fallback selection after conversion fails. Avoid silently masking production errors.</p><pre><code class="language-bash">python -c &#x27;from langchain_core.runnables import RunnableLambda as R; print(R(int).with_fallbacks([R(lambda x:0)]).invoke(&quot;bad&quot;))&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Give an operation a stable diagnostic label.</p><pre><code class="language-bash">python -c &#x27;from langchain_core.runnables import RunnableLambda as R; print(R(str.strip).with_config(run_name=&quot;clean&quot;).invoke(&quot; a &quot;))&#x27;</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-3">Prompts and parsing</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Render a named template locally to catch variable mismatches.</p><pre><code class="language-bash">python -c &#x27;from langchain_core.runnables import RunnableLambda as R; from langchain_core.prompts import PromptTemplate as P; print(P.from_template(&quot;Hello {name}&quot;).format(name=&quot;Ada&quot;))&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check required fields before building an input form.</p><pre><code class="language-bash">python -c &#x27;from langchain_core.runnables import RunnableLambda as R; from langchain_core.prompts import PromptTemplate as P; print(P.from_template(&quot;{a} versus {b}&quot;).input_variables)&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Parse a simple list without a model call.</p><pre><code class="language-bash">python -c &#x27;from langchain_core.runnables import RunnableLambda as R; from langchain_core.output_parsers import CommaSeparatedListOutputParser as P; print(P().invoke(&quot;red, blue&quot;))&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Decode a JSON fixture before adding strict schema validation.</p><pre><code class="language-bash">python -c &#x27;from langchain_core.runnables import RunnableLambda as R; from langchain_core.output_parsers import JsonOutputParser as P; print(P().invoke(&quot;[1,2]&quot;))&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check the role attached to a human turn.</p><pre><code class="language-bash">python -c &#x27;from langchain_core.runnables import RunnableLambda as R; from langchain_core.messages import HumanMessage; print(HumanMessage(content=&quot;Hi&quot;).type)&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Fan one value into two independent transforms and return named results.</p><pre><code class="language-bash">python -c &#x27;from langchain_core.runnables import RunnableLambda as R; from langchain_core.runnables import RunnableParallel; print(RunnableParallel(size=R(len),caps=R(str.upper)).invoke(&quot;abc&quot;))&#x27;</code></pre></div>
+</div></section>
+<section class="workshop"><h2 id="working-examples">Working examples</h2><p>Extract Starter ZIP and open the examples directory in a terminal. Each file runs independently with the dependencies described here. Use a fresh folder for scripts that write files. Leave RUN_LIVE and RUN_UI unset for the local tests.</p><p><strong>Install in an isolated Python 3.12 environment</strong></p><pre><code class="language-bash">python -m pip install langchain==1.7.1 langchain-core==1.9.8 pydantic==2.14.4</code></pre><h3 id="recipe-1">1. Inspect a prompt before calling a model</h3><p>Render a system message and user message separately. Inspect their roles and formatted content locally before paying for an inference call.</p><p>Save as <code>prompt.py</code> and run <code>python prompt.py</code>.</p><pre><code class="language-python">from langchain_core.prompts import ChatPromptTemplate
+
+prompt = ChatPromptTemplate.from_messages([
+    (&quot;system&quot;, &quot;Classify the ticket as billing or support.&quot;),
+    (&quot;human&quot;, &quot;{ticket}&quot;),
+])
+messages = prompt.invoke({&quot;ticket&quot;: &quot;Invoice missing&quot;}).to_messages()
+assert messages[1].content == &quot;Invoice missing&quot;
+for msg in messages:
+    print(msg.type, msg.content)</code></pre><blockquote><p><strong>Expected result</strong> · The second message contains the supplied ticket.</p></blockquote><h3 id="recipe-2">2. Batch a deterministic chain</h3><p>Compose two local runnables using the pipe operator. A batch returns results in input order even if tasks finish at different times. This isolates orchestration from model variability.</p><p>Save as <code>chain.py</code> and run <code>python chain.py</code>.</p><pre><code class="language-python">from langchain_core.runnables import RunnableLambda
+
+normalize = RunnableLambda(lambda x: x.strip().lower())
+route = RunnableLambda(lambda x: &quot;billing&quot; if &quot;invoice&quot; in x else &quot;support&quot;)
+chain = normalize | route
+labels = chain.batch([&quot;  Invoice missing&quot;, &quot;Cannot sign in&quot;])
+assert labels == [&quot;billing&quot;, &quot;support&quot;]
+print(labels)</code></pre><blockquote><p><strong>Expected result</strong> · The labels are billing and support.</p></blockquote><h3 id="recipe-3">3. Validate structured output</h3><p>Parse a sample model response against a literal set of labels and a bounded score. Keep parsing separate from side effects so invalid input can be rejected before routing a ticket.</p><p>Save as <code>parse.py</code> and run <code>python parse.py</code>.</p><pre><code class="language-python">from typing import Literal
+from pydantic import BaseModel, Field
+from langchain_core.output_parsers import PydanticOutputParser
+
+class Ticket(BaseModel):
+    queue: Literal[&quot;support&quot;, &quot;billing&quot;]
+    confidence: float = Field(ge=0, le=1)
+
+parser = PydanticOutputParser(pydantic_object=Ticket)
+item = parser.invoke(&#x27;{&quot;queue&quot;:&quot;support&quot;,&quot;confidence&quot;:0.9}&#x27;)
+assert item.queue == &quot;support&quot;
+print(item.model_dump())</code></pre><blockquote><p><strong>Expected result</strong> · A validated object with confidence 0.9 is printed.</p></blockquote></section>
+<h2 id="quick-reference">Quick reference</h2>
+<table>
+<thead>
+<tr>
+<th>API or concept</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>ChatPromptTemplate</code></td>
+<td>Render role-based messages</td>
+</tr>
+<tr>
+<td><code>RunnableLambda</code></td>
+<td>Turn a function into a chain step</td>
+</tr>
+<tr>
+<td><code>invoke</code></td>
+<td>Process one input</td>
+</tr>
+<tr>
+<td><code>batch</code></td>
+<td>Process a list of inputs</td>
+</tr>
+<tr>
+<td><code>StrOutputParser</code></td>
+<td>Extract message text</td>
+</tr>
+</tbody></table>
+<h2 id="set-up-the-example">Set up the example</h2>
+<p>Extract the Starter ZIP into a new folder. It contains the files shown below and GUIDE.md. Use Python 3.12 and a separate virtual environment. The activation command below uses a POSIX shell. On Windows PowerShell use <code>.\.venv\Scripts\Activate.ps1</code>.</p>
+<pre><code class="language-bash">python -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+</code></pre>
+<h3 id="requirementstxt">requirements.txt</h3>
+<pre><code class="language-text">langchain-core&gt;=1,&lt;2
+</code></pre>
+<h2 id="worked-example">Worked example</h2>
+<h3 id="routepy"><code>route.py</code></h3>
+<pre><code class="language-python">from langchain_core.prompts import ChatPromptTemplate
+from langchain_core.messages import AIMessage
+from langchain_core.runnables import RunnableLambda
+from langchain_core.output_parsers import StrOutputParser
+
+prompt = ChatPromptTemplate.from_messages([
+    ("system", "Return one label only: billing or technical."),
+    ("human", "{ticket}")
+])
+
+def fake_model(value):
+    text = value.to_messages()[-1].content.lower()
+    label = "billing" if "invoice" in text else "technical"
+    return AIMessage(content=label)
+
+def validate(text):
+    result = text.strip().lower()
+    if result not in {"billing", "technical"}:
+        raise ValueError("Unexpected category")
+    return result
+
+chain = prompt | RunnableLambda(fake_model) | StrOutputParser() | RunnableLambda(validate)
+if __name__ == "__main__":
+    print(chain.invoke({"ticket": "Please resend my invoice"}))
+</code></pre>
+<pre><code class="language-bash">python route.py
+</code></pre>
+<p>The prompt produces a chat prompt value. The test double returns an AIMessage and the parser extracts its content. The final step accepts only a known label. Expect billing.</p>
+<h2 id="verify-the-result">Verify the result</h2>
+<h3 id="checkpy"><code>check.py</code></h3>
+<pre><code class="language-python">from route import chain, validate
+
+rows = [{"ticket": "Page fails"}, {"ticket": "Invoice missing"}]
+labels = chain.batch(rows, config={"max_concurrency": 2})
+assert labels == ["technical", "billing"]
+print(list(zip(rows, labels)))
+try:
+    validate("unknown")
+except ValueError:
+    print("Rejected unsupported output")
+else:
+    raise AssertionError("Expected rejection")
+</code></pre>
+<pre><code class="language-bash">python check.py
+</code></pre>
+<p>Results retain the input order. The negative test feeds the parser an unsupported label to exercise the failure path separately from the test model.</p>
+<h2 id="practice-exercise">Practice exercise</h2>
+<p>Replace RunnableLambda(fake_model) with a configured LangChain chat model. Keep the validator and add ambiguous tickets to the evaluation set. Measure routing quality separately from schema compliance.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<p><strong>Missing ticket</strong> — Supply a dictionary with the exact template variable. Inspect prompt.input_variables before invoking the chain.</p>
+<p><strong>Explanatory prose in output</strong> — Use structured output if the provider supports it. Route an invalid answer to review.</p>
+<h2 id="official-documentation">Official documentation</h2>
+<p><a href="https://docs.langchain.com/oss/python/langchain/models">LangChain reference</a></p>
+
+<h2 id="ref-1-practice-lab">Practice lab</h2>
+<h3 id="ref-2-a-chain-passes-mocks-but-fails-on-live-data">A chain passes mocks but fails on live data</h3>
+<p>Capture a sanitized response with an extra explanation and feed it directly into the parser. Compare schema compliance with routing accuracy. Add a separate outcome for an unsupported label and limit retries to failures that may change on another attempt.</p>
+<h2 id="ref-3-langchain-reference">LangChain reference</h2>
+<p>The API notes below are grouped by resource or module. The source links identify the library and version behind each excerpt. Check that version against the dependencies in your project.</p>
+<p>The following sections adapt project documentation. Examples are independent excerpts and may require the surrounding setup in their linked sources.</p>
+<h2 id="ref-4-chat">Chat</h2>
+<p><a href="https://pypi.org/project/langchain-core/1.9.8/">Source · langchain-core 1.9.8</a></p>
+<p>Module file · <code>langchain_core/prompts/chat.py</code></p>
+<p><strong><code>MessagesPlaceholder</code></strong></p>
+<p>Prompt template that assumes variable is already list of messages.</p>
+<p>A placeholder which can be used to pass in a list of messages.</p>
+<p>``python from langchain_core.prompts import MessagesPlaceholder</p>
+<p>prompt.format_messages( history=[ ("system", "You are an AI assistant."), ("human", "Hello!"), ] ) # -&gt; [ # SystemMessage(content="You are an AI assistant."), # HumanMessage(content="Hello!"), # ] ``</p>
+<p>``python from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder</p>
+<p>prompt.format_messages( history=[ ("system", "You are an AI assistant."), ("human", "Hello!"), ] ) # -&gt; [ # HumanMessage(content="Hello!"), # ] ``</p>
+<p>Create a messages placeholder.</p>
+<p><code>variable_name</code> — Name of variable to use as messages.</p>
+<p><code>optional</code> — Whether <code>format_messages</code> must be provided.</p>
+<p>If <code>True</code> format_messages can be called with no arguments and will return an empty list.</p>
+<p>If <code>False</code> then a named argument with name <code>variable_name</code> must be passed in, even if the value is an empty list.</p>
+<p><strong><code>MessagesPlaceholder.format_messages</code></strong></p>
+<p>Format messages from kwargs.</p>
+<p>Args: kwargs: Keyword arguments to use for formatting.</p>
+<p><strong><code>MessagesPlaceholder.input_variables</code></strong></p>
+<p>Input variables for this prompt template.</p>
+<p><strong><code>MessagesPlaceholder.pretty_repr</code></strong></p>
+<p><code>html</code> — Whether to format as HTML.</p>
+<p><strong><code>BaseStringMessagePromptTemplate</code></strong></p>
+<p>Base class for message prompt templates that use a string prompt template.</p>
+<p><strong><code>BaseStringMessagePromptTemplate.from_template</code></strong></p>
+<p>Create a class from a string template.</p>
+<p><code>template_format</code> — format of the template.</p>
+<p><code>partial_variables</code> — A dictionary of variables that can be used to partially fill in the template.</p>
+<p>kwargs: Keyword arguments to pass to the constructor.</p>
+<p><strong><code>BaseStringMessagePromptTemplate.from_template_file</code></strong></p>
+<p>Create a class from a template file.</p>
+<p><code>Args</code> — kwargs: Keyword arguments to pass to the constructor.</p>
+<p><strong><code>BaseStringMessagePromptTemplate.format</code></strong></p>
+<p>Format the prompt template.</p>
+<p><strong><code>BaseStringMessagePromptTemplate.aformat</code></strong></p>
+<p>Async format the prompt template.</p>
+<p><strong><code>BaseStringMessagePromptTemplate.aformat_messages</code></strong></p>
+<p>Async format messages from kwargs.</p>
+<p><strong><code>ChatMessagePromptTemplate</code></strong></p>
+<p>Chat message prompt template.</p>
+<p><strong><code>HumanMessagePromptTemplate</code></strong></p>
+<p>Human message prompt template.</p>
+<p>This is a message sent from the user.</p>
+<p><strong><code>AIMessagePromptTemplate</code></strong></p>
+<p>AI message prompt template.</p>
+<p>This is a message sent from the AI.</p>
+<p><strong><code>SystemMessagePromptTemplate</code></strong></p>
+<p>System message prompt template.</p>
+<p>This is a message that is not sent to the user.</p>
+<p><strong><code>BaseChatPromptTemplate</code></strong></p>
+<p>Base class for chat prompt templates.</p>
+<p><strong><code>BaseChatPromptTemplate.format</code></strong></p>
+<p>Format the chat template into a string.</p>
+<p><code>Args</code> — the template messages in this chat template.</p>
+<p><strong><code>BaseChatPromptTemplate.aformat</code></strong></p>
+<p>Async format the chat template into a string.</p>
+<p><strong><code>BaseChatPromptTemplate.format_messages</code></strong></p>
+<p>Format kwargs into a list of messages.</p>
+<p><strong><code>BaseChatPromptTemplate.aformat_messages</code></strong></p>
+<p>Async format kwargs into a list of messages.</p>
+<p><strong><code>BaseChatPromptTemplate.pretty_print</code></strong></p>
+<p>Print a human-readable representation.</p>
+<p><strong><code>ChatPromptTemplate</code></strong></p>
+<p>Prompt template for chat models.</p>
+<p>Use to create flexible templated prompts for chat models.</p>
+<p>``python from langchain_core.prompts import ChatPromptTemplate</p>
+<p>Create a chat prompt template from a variety of message formats.</p>
+<p>These variables are auto inferred from the prompt and user need not provide them.</p>
+<p>Partial variables populate the template so that you don't need to pass them in every time you call the prompt.</p>
+<p>If not provided, all variables are assumed to be strings.</p>
+<p><strong><code>ChatPromptTemplate.get_lc_namespace</code></strong></p>
+<p>Get the namespace of the LangChain object.</p>
+<p><strong><code>ChatPromptTemplate.validate_input_variables</code></strong></p>
+<p>If <code>input_variables</code> is not set, it will be set to the union of all input variables in the messages.</p>
+<p><strong><code>ChatPromptTemplate.from_template</code></strong></p>
+<p>Create a chat prompt template from a template string.</p>
+<p>Creates a chat template consisting of a single message assumed to be from the human.</p>
+<p><strong><code>ChatPromptTemplate.format_messages</code></strong></p>
+<p>Format the chat template into a list of finalized messages.</p>
+<p><code>Args</code> — in all the template messages in this chat template.</p>
+<p><strong><code>ChatPromptTemplate.aformat_messages</code></strong></p>
+<p>Async format the chat template into a list of finalized messages.</p>
+<p><strong><code>ChatPromptTemplate.partial</code></strong></p>
+<p><code>Args</code> — Ought to be a subset of the input variables.</p>
+<p><strong><code>ChatPromptTemplate.append</code></strong></p>
+<p>Append a message to the end of the chat template.</p>
+<p><code>message</code> — representation of a message to append.</p>
+<p><strong><code>ChatPromptTemplate.extend</code></strong></p>
+<p>Extend the chat template with a sequence of messages.</p>
+<p><code>messages</code> — Sequence of message representations to append.</p>
+<p><strong><code>ChatPromptTemplate.save</code></strong></p>
+<p>Save prompt to file.</p>
+<h2 id="ref-5-prompt">Prompt</h2>
+<p><a href="https://pypi.org/project/langchain-core/1.9.8/">Source · langchain-core 1.9.8</a></p>
+<p>Module file · <code>langchain_core/prompts/prompt.py</code></p>
+<p><strong><code>PromptTemplate</code></strong></p>
+<p>Prompt template for a language model.</p>
+<p>A prompt template consists of a string template. It accepts a set of parameters from the user that can be used to generate a prompt for a language model.</p>
+<p>The template can be formatted using either f-strings (default), jinja2, or mustache syntax.</p>
+<p>Prefer using <code>template_format='f-string'</code> instead of <code>template_format='jinja2'</code>, or make sure to NEVER accept jinja2 templates from untrusted sources as they may lead to arbitrary Python code execution.</p>
+<p>As of LangChain 0.0.329, Jinja2 templates will be rendered using Jinja2's SandboxedEnvironment by default. This sand-boxing should be treated as a best-effort approach rather than a guarantee of security, as it is an opt-out rather than opt-in approach.</p>
+<p>Despite the sandboxing, we recommend to never use jinja2 templates from untrusted sources.</p>
+<p><strong><code>PromptTemplate.pre_init_validation</code></strong></p>
+<p>Check that template and input variables are consistent.</p>
+<p><strong><code>PromptTemplate.get_input_schema</code></strong></p>
+<p>Get the input schema for the prompt.</p>
+<p><strong><code>PromptTemplate.format</code></strong></p>
+<p>Format the prompt with the inputs.</p>
+<p>Args: kwargs: Any arguments to be passed to the prompt template.</p>
+<p><strong><code>PromptTemplate.from_examples</code></strong></p>
+<p>Take examples in list format with prefix and suffix to create a prompt.</p>
+<p>Intended to be used as a way to dynamically create a prompt from examples.</p>
+<p><code>examples</code> — List of examples to use in the prompt.</p>
+<p><code>suffix</code> — String to go after the list of examples.</p>
+<p>Should generally set up the user's input.</p>
+<p><code>input_variables</code> — A list of variable names the final prompt template will expect.</p>
+<p><code>example_separator</code> — The separator to use in between examples.</p>
+<p><code>prefix</code> — String that should go before any examples.</p>
+<p><strong><code>PromptTemplate.from_file</code></strong></p>
+<p>Load a prompt from a file.</p>
+<p><code>template_file</code> — The path to the file containing the prompt template.</p>
+<p><code>encoding</code> — The encoding system for opening the template file.</p>
+<p>If not provided, will use the OS default.</p>
+<p><strong><code>PromptTemplate.from_template</code></strong></p>
+<p>Load a prompt template from a template.</p>
+<p><code>template</code> — The template to load.</p>
+<p><code>template_format</code> — The format of the template.</p>
+<p>Use <code>jinja2</code> for jinja2, <code>mustache</code> for mustache, and <code>f-string</code> for f-strings.</p>
+<h2 id="ref-6-runnables-base">Runnables · Base</h2>
+<p><a href="https://pypi.org/project/langchain-core/1.9.8/">Source · langchain-core 1.9.8</a></p>
+<p>Module file · <code>langchain_core/runnables/base.py</code></p>
+<p><strong><code>Runnable</code></strong></p>
+<p>A unit of work that can be invoked, batched, streamed, transformed and composed.</p>
+<p>All methods accept an optional config argument, which can be used to configure execution, add tags and metadata for tracing and debugging etc.</p>
+<p>Runnables expose schematic information about their input, output and config via the <code>input_schema</code> property, the <code>output_schema</code> property and <code>config_schema</code> method.</p>
+<p>Runnable objects can be composed together to create chains in a declarative way.</p>
+<p>Any chain constructed this way will automatically have sync, async, batch, and streaming support.</p>
+<p>The main composition primitives are <code>RunnableSequence</code> and <code>RunnableParallel</code>.</p>
+<p><code>RunnableSequence</code> invokes a series of runnables sequentially, with one Runnable's output serving as the next's input. Construct using the <code>|</code> operator or by passing a list of runnables to <code>RunnableSequence</code>.</p>
+<p><code>RunnableParallel</code> invokes runnables concurrently, providing the same input to each. Construct it using a dict literal within a sequence or by passing a dict to <code>RunnableParallel</code>.</p>
+<p>All <code>Runnable</code>s expose additional methods that can be used to modify their behavior (e.g., add a retry policy, add lifecycle listeners, make them configurable, etc.).</p>
+<p>These methods will work on any <code>Runnable</code>, including <code>Runnable</code> chains constructed by composing other <code>Runnable</code>s. See the individual methods for details.</p>
+<p>As the chains get longer, it can be useful to be able to see intermediate results to debug and trace the chain.</p>
+<p>For a UI (and much more) checkout LangSmith.</p>
+<p><strong><code>Runnable.get_name</code></strong></p>
+<p>Get the name of the <code>Runnable</code>.</p>
+<p><code>suffix</code> — An optional suffix to append to the name.</p>
+<p><code>name</code> — An optional name to use instead of the <code>Runnable</code>'s name.</p>
+<p><strong><code>Runnable.InputType</code></strong></p>
+<p>The type of input this <code>Runnable</code> accepts specified as a type annotation.</p>
+<p><strong><code>Runnable.OutputType</code></strong></p>
+<p>The type of output this <code>Runnable</code> produces specified as a type annotation.</p>
+<p><strong><code>Runnable.input_schema</code></strong></p>
+<p>The type of input this <code>Runnable</code> accepts specified as a Pydantic model.</p>
+<p><strong><code>Runnable.get_input_schema</code></strong></p>
+<p>Get a Pydantic model that can be used to validate input to the <code>Runnable</code>.</p>
+<p><code>Runnable</code> objects that leverage the <code>configurable_fields</code> and <code>configurable_alternatives</code> methods will have a dynamic input schema that depends on which configuration the <code>Runnable</code> is invoked with.</p>
+<p>This method allows to get an input schema for a specific configuration.</p>
+<p><code>config</code> — A config to use when generating the schema.</p>
+<p><strong><code>Runnable.get_input_jsonschema</code></strong></p>
+<p>Get a JSON schema that represents the input to the <code>Runnable</code>.</p>
+<p><strong><code>Runnable.output_schema</code></strong></p>
+<p>The type of output this <code>Runnable</code> produces specified as a Pydantic model.</p>
+<p><strong><code>Runnable.get_output_schema</code></strong></p>
+<p>Get a Pydantic model that can be used to validate output to the <code>Runnable</code>.</p>
+<p><code>Runnable</code> objects that leverage the <code>configurable_fields</code> and <code>configurable_alternatives</code> methods will have a dynamic output schema that depends on which configuration the <code>Runnable</code> is invoked with.</p>
+<p>This method allows to get an output schema for a specific configuration.</p>
+<p><strong><code>Runnable.get_output_jsonschema</code></strong></p>
+<p>Get a JSON schema that represents the output of the <code>Runnable</code>.</p>
+<p><strong><code>Runnable.config_specs</code></strong></p>
+<p>List configurable fields for this <code>Runnable</code>.</p>
+<p><strong><code>Runnable.config_schema</code></strong></p>
+<p>The type of config this <code>Runnable</code> accepts specified as a Pydantic model.</p>
+<p>To mark a field as configurable, see the <code>configurable_fields</code> and <code>configurable_alternatives</code> methods.</p>
+<p><code>include</code> — A list of fields to include in the config schema.</p>
+<p><strong><code>Runnable.get_config_jsonschema</code></strong></p>
+<p>Get a JSON schema that represents the config of the <code>Runnable</code>.</p>
+<p><strong><code>Runnable.get_graph</code></strong></p>
+<p>Return a graph representation of this <code>Runnable</code>.</p>
+<p><strong><code>Runnable.get_prompts</code></strong></p>
+<p>Return a list of prompts used by this <code>Runnable</code>.</p>
+<p><strong><code>Runnable.pipe</code></strong></p>
+<p>Compose this <code>Runnable</code> with <code>Runnable</code>-like objects to make a <code>RunnableSequence</code>.</p>
+<p><strong><code>Runnable.pick</code></strong></p>
+<p>Pick keys from the output <code>dict</code> of this <code>Runnable</code>.</p>
+<p>from langchain_core.runnables import RunnableLambda, RunnableMap</p>
+<p>chain.invoke("[1, 2, 3]") # -&gt; {"str": "[1, 2, 3]", "json": [1, 2, 3]}</p>
+<p>``python from typing import Any</p>
+<p><code>keys</code> — A key or list of keys to pick from the output dict.</p>
+<p><strong><code>Runnable.assign</code></strong></p>
+<p>Assigns new fields to the <code>dict</code> output of this <code>Runnable</code>.</p>
+<p><code>Args</code> — that will be invoked with the entire output dict of this <code>Runnable</code>.</p>
+<p><strong><code>Runnable.invoke</code></strong></p>
+<p>Transform a single input into an output.</p>
+<p><code>input</code> — The input to the <code>Runnable</code>.</p>
+<p><code>config</code> — A config to use when invoking the <code>Runnable</code>.</p>
+<p>The config supports standard keys like <code>'tags'</code>, <code>'metadata'</code> for tracing purposes, <code>'max_concurrency'</code> for controlling how much work to do in parallel, and other keys.</p>
+<p>Please refer to <code>RunnableConfig</code> for more details.</p>
+<p><strong><code>Runnable.batch</code></strong></p>
+<p>Default implementation runs invoke in parallel using a thread pool executor.</p>
+<p>The default implementation of batch works well for IO bound runnables.</p>
+<p>Subclasses must override this method if they can batch more efficiently; e.g., if the underlying <code>Runnable</code> uses an API which supports a batch mode.</p>
+<p><code>inputs</code> — A list of inputs to the <code>Runnable</code>.</p>
+<p><code>config</code> — A config to use when invoking the <code>Runnable</code>. The config supports standard keys like <code>'tags'</code>, <code>'metadata'</code> for tracing purposes, <code>'max_concurrency'</code> for controlling how much work to do in parallel, and other keys.</p>
+<p><code>return_exceptions</code> — Whether to return exceptions instead of raising them. kwargs: Additional keyword arguments to pass to the <code>Runnable</code>.</p>
+<p><strong><code>Runnable.batch_as_completed</code></strong></p>
+<p>Run <code>invoke</code> in parallel on a list of inputs.</p>
+<p>Yields results as they complete.</p>
+<p>Yields: Tuples of the index of the input and the output from the <code>Runnable</code>.</p>
+<p><strong><code>Runnable.abatch</code></strong></p>
+<p>Default implementation runs <code>ainvoke</code> in parallel using <code>asyncio.gather</code>.</p>
+<p><strong><code>Runnable.abatch_as_completed</code></strong></p>
+<p>Run <code>ainvoke</code> in parallel on a list of inputs.</p>
+<p>Yields: A tuple of the index of the input and the output from the <code>Runnable</code>.</p>
+<p><strong><code>Runnable.stream</code></strong></p>
+<p>Default implementation of <code>stream</code>, which calls <code>invoke</code>.</p>
+<p>Subclasses must override this method if they support streaming output.</p>
+<p><code>config</code> — The config to use for the <code>Runnable</code>. kwargs: Additional keyword arguments to pass to the <code>Runnable</code>.</p>
+<p>Yields: The output of the <code>Runnable</code>.</p>
+<p><strong><code>Runnable.astream</code></strong></p>
+<p>Default implementation of <code>astream</code>, which calls <code>ainvoke</code>.</p>
+<p><strong><code>Runnable.astream_log</code></strong></p>
+<p>Stream all output from a <code>Runnable</code>, as reported to the callback system.</p>
+<p>This includes all inner runs of LLMs, Retrievers, Tools, etc.</p>
+<p>Output is streamed as Log objects, which include a list of Jsonpatch ops that describe how the state of the run has changed in each step, and the final state of the run.</p>
+<p>The Jsonpatch ops can be applied in order to construct state.</p>
+<p><code>config</code> — The config to use for the <code>Runnable</code>.</p>
+<p><code>diff</code> — Whether to yield diffs between each step or the current state.</p>
+<p><code>with_streamed_output_list</code> — Whether to yield the <code>streamed_output</code> list.</p>
+<p><code>include_names</code> — Only include logs with these names.</p>
+<p><code>include_types</code> — Only include logs with these types.</p>
+<p><code>include_tags</code> — Only include logs with these tags.</p>
+<p><code>exclude_names</code> — Exclude logs with these names.</p>
+<p><code>exclude_types</code> — Exclude logs with these types.</p>
+<p><code>exclude_tags</code> — Exclude logs with these tags. kwargs: Additional keyword arguments to pass to the <code>Runnable</code>.</p>
+<p>Yields: A <code>RunLogPatch</code> or <code>RunLog</code> object.</p>
+<p><strong><code>Runnable.astream_events</code></strong></p>
+<p>Generate a stream of events.</p>
+<p>Use to create an iterator over <code>StreamEvent</code> that provide real-time information about the progress of the <code>Runnable</code>, including <code>StreamEvent</code> from intermediate results.</p>
+<p>Below is a table that illustrates some events that might be emitted by various chains. Metadata fields have been omitted from the table for brevity. Chain definitions have been included after the table.</p>
+<p>This reference table is for the v2 version of the schema.</p>
+<p>Custom events will be only be surfaced with in the v2 version of the API!</p>
+<p>``python from langchain_core.runnables import RunnableLambda</p>
+<p><code>version</code> — The version of the schema to use. One of <code>'v1'</code>, <code>'v2'</code>, or <code>'v3'</code>.</p>
+<p>Most callers should use <code>'v2'</code> (the default), which yields <code>StreamEvent</code> dicts and supports custom events.</p>
+<p><code>'v3'</code> selects the typed, content-block-centric streaming protocol and is only supported on <code>Runnable</code> subclasses that implement it (currently <code>BaseChatModel</code> and <code>langgraph.CompiledGraph</code>); on a generic <code>Runnable</code> it raises <code>NotImplementedError</code>. The <code>'v3'</code> API is in beta and may change. See the subclass override (e.g. <code>BaseChatModel.astream_events</code>) for the v3 return shape.</p>
+<p><code>'v1'</code> is retained for backwards compatibility and will be deprecated in <code>0.4.0</code>. Custom events are only surfaced in <code>'v2'</code> / <code>'v3'</code>.</p>
+<p><code>include_names</code> — Only include events from <code>Runnable</code> objects with matching names.</p>
+<p><code>include_types</code> — Only include events from <code>Runnable</code> objects with matching types.</p>
+<p><code>include_tags</code> — Only include events from <code>Runnable</code> objects with matching tags.</p>
+<p><code>exclude_names</code> — Exclude events from <code>Runnable</code> objects with matching names.</p>
+<p><code>exclude_types</code> — Exclude events from <code>Runnable</code> objects with matching types.</p>
+<p><code>exclude_tags</code> — Exclude events from <code>Runnable</code> objects with matching tags. kwargs: Additional keyword arguments to pass to the <code>Runnable</code>.</p>
+<p>Yields: An async stream of <code>StreamEvent</code>.</p>
+<p><strong><code>Runnable.stream_events</code></strong></p>
+<p>Generate a stream of events synchronously.</p>
+<p>Synchronous counterpart to <code>astream_events</code>. For <code>version='v3'</code>, subclasses that implement the v3 streaming protocol (<code>BaseChatModel</code>, <code>CompiledGraph</code>) override this method. All other versions and base-class calls raise <code>NotImplementedError</code>.</p>
+<p><code>version</code> — The version of the schema to use. <code>'v3'</code> requires a subclass that implements the v3 streaming protocol. <code>'v1'</code> and <code>'v2'</code> are not supported on the sync path.</p>
+<p><strong><code>Runnable.transform</code></strong></p>
+<p>Transform inputs to outputs.</p>
+<p>Default implementation of transform, which buffers input and calls <code>astream</code>.</p>
+<p>Subclasses must override this method if they can start producing output while input is still being generated.</p>
+<p><code>input</code> — An iterator of inputs to the <code>Runnable</code>.</p>
+<p><strong><code>Runnable.atransform</code></strong></p>
+<p>Default implementation of atransform, which buffers input and calls <code>astream</code>.</p>
+<p><code>input</code> — An async iterator of inputs to the <code>Runnable</code>.</p>
+<p><strong><code>Runnable.bind</code></strong></p>
+<p>Bind arguments to a <code>Runnable</code>, returning a new <code>Runnable</code>.</p>
+<p>Useful when a <code>Runnable</code> in a chain requires an argument that is not in the output of the previous <code>Runnable</code> or included in the user input.</p>
+<p>Args: kwargs: The arguments to bind to the <code>Runnable</code>.</p>
+<p><strong><code>Runnable.with_config</code></strong></p>
+<p>Bind config to a <code>Runnable</code>, returning a new <code>Runnable</code>.</p>
+<p><code>Args</code> — kwargs: Additional keyword arguments to pass to the <code>Runnable</code>.</p>
+<p><strong><code>Runnable.with_listeners</code></strong></p>
+<p>Bind lifecycle listeners to a <code>Runnable</code>, returning a new <code>Runnable</code>.</p>
+<p>The Run object contains information about the run, including its <code>id</code>, <code>type</code>, <code>input</code>, <code>output</code>, <code>error</code>, <code>start_time</code>, <code>end_time</code>, and any tags or metadata added to the run.</p>
+<p><code>on_end</code> — Called after the <code>Runnable</code> finishes running, with the <code>Run</code> object.</p>
+<p><code>on_error</code> — Called if the <code>Runnable</code> throws an error, with the <code>Run</code> object.</p>
+<p><strong><code>Runnable.with_alisteners</code></strong></p>
+<p>Bind async lifecycle listeners to a <code>Runnable</code>.</p>
+<p><code>on_end</code> — Called asynchronously after the <code>Runnable</code> finishes running, with the <code>Run</code> object.</p>
+<p><code>on_error</code> — Called asynchronously if the <code>Runnable</code> throws an error, with the <code>Run</code> object.</p>
+<p><strong><code>Runnable.with_types</code></strong></p>
+<p>Bind input and output types to a <code>Runnable</code>, returning a new <code>Runnable</code>.</p>
+<p><code>input_type</code> — The input type to bind to the <code>Runnable</code>.</p>
+<p><code>output_type</code> — The output type to bind to the <code>Runnable</code>.</p>
+<p><strong><code>Runnable.with_retry</code></strong></p>
+<p>Create a new <code>Runnable</code> that retries the original <code>Runnable</code> on exceptions.</p>
+<p><code>Args</code> — callable that receives the raised exception and returns whether to retry it.</p>
+<p><code>wait_exponential_jitter</code> — Whether to add jitter to the wait time between retries.</p>
+<p><code>stop_after_attempt</code> — The maximum number of attempts to make before giving up.</p>
+<p><code>exponential_jitter_params</code> — Parameters for <code>tenacity.wait_exponential_jitter</code>. Namely: <code>initial</code>, <code>max</code>, <code>exp_base</code>, and <code>jitter</code> (all <code>float</code> values).</p>
+<p><strong><code>Runnable.map</code></strong></p>
+<p>Return a new <code>Runnable</code> that maps a list of inputs to a list of outputs.</p>
+<p>Calls <code>invoke</code> with each input.</p>
+<p><strong><code>Runnable.with_fallbacks</code></strong></p>
+<p>Add fallbacks to a <code>Runnable</code>, returning a new <code>Runnable</code>.</p>
+<p>The new <code>Runnable</code> will try the original <code>Runnable</code>, and then each fallback in order, upon failures.</p>
+<p><code>exceptions_to_handle</code> — A tuple of exception types to handle.</p>
+<p><code>exception_key</code> — If <code>string</code> is specified then handled exceptions will be passed to fallbacks as part of the input under the specified key.</p>
+<p>If <code>None</code>, exceptions will not be passed to fallbacks.</p>
+<p>If used, the base <code>Runnable</code> and its fallbacks must accept a dictionary as input.</p>
+<p><code>Returns</code> — Fallback in order, upon failures.</p>
+<p><strong><code>Runnable.as_tool</code></strong></p>
+<p>Create a <code>BaseTool</code> from a <code>Runnable</code>.</p>
+<p><code>as_tool</code> will instantiate a <code>BaseTool</code> with a name, description, and <code>args_schema</code> from a <code>Runnable</code>. Where possible, schemas are inferred from <code>runnable.get_input_schema</code>.</p>
+<p>Alternatively (e.g., if the <code>Runnable</code> takes a dict as input and the specific <code>dict</code> keys are not typed), the schema can be specified directly with <code>args_schema</code>.</p>
+<p>You can also pass <code>arg_types</code> to just specify the required arguments and their types.</p>
+<p><code>args_schema</code> — The schema for the tool.</p>
+<p><code>name</code> — The name of the tool.</p>
+<p><code>description</code> — The description of the tool.</p>
+<p><code>arg_types</code> — A dictionary of argument names to types.</p>
+<p><code>a</code> — int = Field(..., description="Integer")</p>
+<p><code>b</code> — list[int] = Field(..., description="List of ints")</p>
+<p><strong><code>RunnableSerializable</code></strong></p>
+<p>Runnable that can be serialized to JSON.</p>
+<p><strong><code>RunnableSerializable.to_json</code></strong></p>
+<p>Serialize the <code>Runnable</code> to JSON.</p>
+<p><strong><code>RunnableSerializable.configurable_fields</code></strong></p>
+<p>Configure particular <code>Runnable</code> fields at runtime.</p>
+<p>Args: kwargs: A dictionary of <code>ConfigurableField</code> instances to configure.</p>
+<p><strong><code>RunnableSerializable.configurable_alternatives</code></strong></p>
+<p>Configure alternatives for <code>Runnable</code> objects that can be set at runtime.</p>
+<p><code>default_key</code> — The default key to use if no alternative is selected.</p>
+<p><code>prefix_keys</code> — Whether to prefix the keys with the <code>ConfigurableField</code> id. kwargs: A dictionary of keys to <code>Runnable</code> instances or callables that return <code>Runnable</code> instances.</p>
+<p><strong><code>RunnableSequence</code></strong></p>
+<p>Sequence of <code>Runnable</code> objects, where the output of one is the input of the next.</p>
+<p><code>RunnableSequence</code> is the most important composition operator in LangChain as it is used in virtually every chain.</p>
+<p>A <code>RunnableSequence</code> can be instantiated directly or more commonly by using the <code>|</code> operator where either the left or right operands (or both) must be a <code>Runnable</code>.</p>
+<p>Any <code>RunnableSequence</code> automatically supports sync, async, batch.</p>
+<p>The default implementations of <code>batch</code> and <code>abatch</code> utilize threadpools and asyncio gather and will be faster than naive invocation of <code>invoke</code> or <code>ainvoke</code> for IO bound <code>Runnable</code>s.</p>
+<p>Batching is implemented by invoking the batch method on each component of the <code>RunnableSequence</code> in order.</p>
+<p>A <code>RunnableSequence</code> preserves the streaming properties of its components, so if all components of the sequence implement a <code>transform</code> method -- which is the method that implements the logic to map a streaming input to a streaming output -- then the sequence will be able to stream input to output!</p>
+<p>If any component of the sequence does not implement transform then the streaming will only begin after this component is run. If there are multiple blocking components, streaming begins after the last one.</p>
+<p><code>RunnableLambdas</code> do not support <code>transform</code> by default! So if you need to use a <code>RunnableLambdas</code> be careful about where you place them in a <code>RunnableSequence</code> (if you need to use the <code>stream</code>/<code>astream</code> methods).</p>
+<p>If you need arbitrary logic and need streaming, you can subclass Runnable, and implement <code>transform</code> for whatever logic you need.</p>
+<p>sequence.batch([1, 2, 3]) await sequence.abatch([1, 2, 3]) ``</p>
+<p>async for chunk in chain.astream({"topic": "colors"}): print("-") # noqa: T201 print(chunk, sep="", flush=True) # noqa: T201 ``</p>
+<p><code>steps</code> — The steps to include in the sequence.</p>
+<p><code>name</code> — The name of the <code>Runnable</code>.</p>
+<p><code>first</code> — The first <code>Runnable</code> in the sequence.</p>
+<p><code>middle</code> — The middle <code>Runnable</code> objects in the sequence.</p>
+<p><code>last</code> — The last <code>Runnable</code> in the sequence.</p>
+<p><strong><code>RunnableSequence.steps</code></strong></p>
+<p>All the <code>Runnable</code>s that make up the sequence in order.</p>
+<p><strong><code>RunnableSequence.is_lc_serializable</code></strong></p>
+<p>Return <code>True</code> as this class is serializable.</p>
+<p><strong><code>RunnableSequence.InputType</code></strong></p>
+<p>The type of the input to the <code>Runnable</code>.</p>
+<p><strong><code>RunnableSequence.OutputType</code></strong></p>
+<p>The type of the output of the <code>Runnable</code>.</p>
+<p><strong><code>RunnableSequence.get_input_schema</code></strong></p>
+<p>Get the input schema of the <code>Runnable</code>.</p>
+<p><code>config</code> — The config to use.</p>
+<p><strong><code>RunnableSequence.get_output_schema</code></strong></p>
+<p>Get the output schema of the <code>Runnable</code>.</p>
+<p><strong><code>RunnableSequence.config_specs</code></strong></p>
+<p>Get the config specs of the <code>Runnable</code>.</p>
+<p><strong><code>RunnableSequence.get_graph</code></strong></p>
+<p>Get the graph representation of the <code>Runnable</code>.</p>
+<p><strong><code>RunnableParallel</code></strong></p>
+<p>Runnable that runs a mapping of <code>Runnable</code>s in parallel.</p>
+<p>Returns a mapping of their outputs.</p>
+<p><code>RunnableParallel</code> is one of the two main composition primitives, alongside <code>RunnableSequence</code>. It invokes <code>Runnable</code>s concurrently, providing the same input to each.</p>
+<p>A <code>RunnableParallel</code> can be instantiated directly or by using a dict literal within a sequence.</p>
+<p>sequence.invoke(1) await sequence.ainvoke(1)</p>
+<p><code>Args</code> — kwargs: Additional steps to include.</p>
+<p><strong><code>RunnableParallel.get_name</code></strong></p>
+<p><code>suffix</code> — The suffix to use.</p>
+<p><code>name</code> — The name to use.</p>
+<p><strong><code>RunnableGenerator</code></strong></p>
+<p><code>Runnable</code> that runs a generator function.</p>
+<p><code>RunnableGenerator</code>s can be instantiated directly or by using a generator within a sequence.</p>
+<p><code>RunnableGenerator</code>s can be used to implement custom behavior, such as custom output parsers, while preserving streaming capabilities. Given a generator function with a signature <code>Iterator[A] -&amp;gt; Iterator[B]</code>, wrapping it in a <code>RunnableGenerator</code> allows it to emit output chunks as soon as they are streamed in from the previous step.</p>
+<p>If a generator function has a <code>signature A -&amp;gt; Iterator[B]</code>, such that it requires its input from the previous step to be completed before emitting chunks (e.g., most LLMs need the entire prompt available to start generating), it can instead be wrapped in a <code>RunnableLambda</code>.</p>
+<p>``python from typing import Any, AsyncIterator, Iterator</p>
+<p>from langchain_core.runnables import RunnableGenerator</p>
+<p><code>else</code> — runnable = chant_chain | character_generator assert type(runnable.last) is RunnableGenerator "".join(runnable.stream({"topic": "waste"})) # Reduce👏, Reuse👏, Recycle👏.</p>
+<p><code>atransform</code> — The async transform function.</p>
+<p><strong><code>RunnableLambda</code></strong></p>
+<p><code>RunnableLambda</code> converts a python callable into a <code>Runnable</code>.</p>
+<p>Wrapping a callable in a <code>RunnableLambda</code> makes the callable usable within either a sync or async context.</p>
+<p><code>RunnableLambda</code> can be composed as any other <code>Runnable</code> and provides seamless integration with LangChain tracing.</p>
+<p><code>RunnableLambda</code> is best suited for code that does not need to support streaming. If you need to support streaming (i.e., be able to operate on chunks of inputs and yield chunks of outputs), use <code>RunnableGenerator</code> instead.</p>
+<p>Note that if a <code>RunnableLambda</code> returns an instance of <code>Runnable</code>, that instance is invoked (or streamed) during execution.</p>
+<p>Create a <code>RunnableLambda</code> from a callable, and async callable or both.</p>
+<p>Accepts both sync and async variants to allow providing efficient implementations for sync and async execution.</p>
+<p><code>func</code> — Either sync or async callable</p>
+<p><code>afunc</code> — An async callable that takes an input and returns an output.</p>
+<p><strong><code>RunnableLambda.InputType</code></strong></p>
+<p>The type of the input to this <code>Runnable</code>.</p>
+<p><strong><code>RunnableLambda.get_input_schema</code></strong></p>
+<p>The Pydantic schema for the input to this <code>Runnable</code>.</p>
+<p><strong><code>RunnableLambda.OutputType</code></strong></p>
+<p>The type of the output of this <code>Runnable</code> as a type annotation.</p>
+<p><strong><code>RunnableLambda.deps</code></strong></p>
+<p>The dependencies of this <code>Runnable</code>.</p>
+<p><code>Returns</code> — variables that are <code>Runnable</code>s, they are considered dependencies.</p>
+<p><strong><code>RunnableLambda.invoke</code></strong></p>
+<p><code>input</code> — The input to this <code>Runnable</code>.</p>
+<p><code>config</code> — The config to use. kwargs: Additional keyword arguments.</p>
+<p><strong><code>RunnableEachBase</code></strong></p>
+<p><code>Runnable</code> that calls another <code>Runnable</code> for each element of the input sequence.</p>
+<p>Use only if creating a new <code>RunnableEach</code> subclass with different <code>init</code> args.</p>
+<p><strong><code>RunnableEach</code></strong></p>
+<p>It allows you to call multiple inputs with the bounded <code>Runnable</code>.</p>
+<p><strong><code>RunnableBindingBase</code></strong></p>
+<p><code>Runnable</code> that delegates calls to another <code>Runnable</code> with a set of <code>kwargs</code>.</p>
+<p>Use only if creating a new <code>RunnableBinding</code> subclass with different <code>init</code> args.</p>
+<p>Create a <code>RunnableBinding</code> from a <code>Runnable</code> and kwargs.</p>
+<p><code>kwargs</code> — optional kwargs to pass to the underlying <code>Runnable</code>, when running the underlying <code>Runnable</code> (e.g., via <code>invoke</code>, <code>batch</code>, <code>transform</code>, or <code>stream</code> or async variants)</p>
+<p><code>config</code> — optional config to bind to the underlying <code>Runnable</code>.</p>
+<p><code>config_factories</code> — optional list of config factories to apply to the config before binding to the underlying <code>Runnable</code>.</p>
+<p><code>custom_input_type</code> — Specify to override the input type of the underlying <code>Runnable</code> with a custom type.</p>
+<p><code>custom_output_type</code> — Specify to override the output type of the underlying <code>Runnable</code> with a custom type. other_kwargs: Unpacked into the base class.</p>
+<p><strong><code>RunnableBindingBase.stream_events</code></strong></p>
+<p>Forward <code>stream_events</code> to the bound runnable with bound kwargs merged.</p>
+<p>For <code>version="v3"</code>, the bound runnable's typed stream object (e.g. <code>ChatModelStream</code>) is returned. For <code>version="v1"</code> / <code>"v2"</code>, dispatches to the base <code>Runnable.stream_events</code>.</p>
+<p><strong><code>RunnableBindingBase.astream_events</code></strong></p>
+<p>Forward <code>astream_events</code> to the bound runnable with bound kwargs merged.</p>
+<p>For <code>version="v3"</code>, returns an awaitable that resolves to the bound runnable's typed stream object (e.g. <code>AsyncChatModelStream</code>). For <code>version="v1"</code> / <code>"v2"</code>, returns an async iterator over <code>StreamEvent</code> items.</p>
+<p><strong><code>RunnableBinding</code></strong></p>
+<p>Wrap a <code>Runnable</code> with additional functionality.</p>
+<p>A <code>RunnableBinding</code> can be thought of as a "runnable decorator" that preserves the essential features of <code>Runnable</code>; i.e., batching, streaming, and async support, while adding additional functionality.</p>
+<p>Any class that inherits from <code>Runnable</code> can be bound to a <code>RunnableBinding</code>. Runnables expose a standard set of methods for creating <code>RunnableBindings</code> or sub-classes of <code>RunnableBindings</code> (e.g., <code>RunnableRetry</code>, <code>RunnableWithFallbacks</code>) that add additional functionality.</p>
+<p><strong><code>RunnableBinding.bind</code></strong></p>
+<p>Bind additional kwargs to a <code>Runnable</code>, returning a new <code>Runnable</code>.</p>
+<p>Args: kwargs: The kwargs to bind to the <code>Runnable</code>.</p>
+<p><code>Returns</code> — but with the additional kwargs bound.</p>
+<p><strong><code>coerce_to_runnable</code></strong></p>
+<p>Coerce a <code>Runnable</code>-like object into a <code>Runnable</code>.</p>
+<p><strong><code>chain</code></strong></p>
+<p>Decorate a function to make it a <code>Runnable</code>.</p>
+<p>Sets the name of the <code>Runnable</code> to the name of the function. Any runnables called by the function will be traced as dependencies.</p>
+<h2 id="ref-7-passthrough">Passthrough</h2>
+<p><a href="https://pypi.org/project/langchain-core/1.9.8/">Source · langchain-core 1.9.8</a></p>
+<p>Module file · <code>langchain_core/runnables/passthrough.py</code></p>
+<p><strong><code>RunnablePassthrough</code></strong></p>
+<p>Runnable to passthrough inputs unchanged or with additional keys.</p>
+<p>This <code>Runnable</code> behaves almost like the identity function, except that it can be configured to add additional keys to the output, if the input is a dict.</p>
+<p>The examples below demonstrate this <code>Runnable</code> works using a few simple chains. The chains rely on simple lambdas to make the examples easy to execute and experiment with.</p>
+<p><code>func</code> — Function to be called with the input.</p>
+<p><code>afunc</code> — Async function to be called with the input.</p>
+<p><code>input_type</code> — Type of the input.</p>
+<p><strong><code>RunnablePassthrough.assign</code></strong></p>
+<p>Merge the Dict input with the output produced by the mapping argument.</p>
+<p><strong><code>RunnableAssign</code></strong></p>
+<p>Runnable that assigns key-value pairs to <code>dict[str, Any]</code> inputs.</p>
+<p>The <code>RunnableAssign</code> class takes input dictionaries and, through a <code>RunnableParallel</code> instance, applies transformations, then combines these with the original data, introducing new key-value pairs based on the mapper's logic.</p>
+<p><strong><code>RunnablePick</code></strong></p>
+<p><code>Runnable</code> that picks keys from <code>dict[str, Any]</code> inputs.</p>
+<p><code>RunnablePick</code> class represents a <code>Runnable</code> that selectively picks keys from a dictionary input. It allows you to specify one or more keys to extract from the input dictionary.</p>
+<p><code>keys</code> — A single key or a list of keys to pick from the input dictionary.</p>
+<h2 id="ref-8-chat-models">Chat models</h2>
+<p><a href="https://pypi.org/project/langchain-core/1.9.8/">Source · langchain-core 1.9.8</a></p>
+<p>Module file · <code>langchain_core/language_models/chat_models.py</code></p>
+<p><strong><code>generate_from_stream</code></strong></p>
+<p>Generate from a stream.</p>
+<p><strong><code>agenerate_from_stream</code></strong></p>
+<p>Async generate from a stream.</p>
+<p><strong><code>BaseChatModel</code></strong></p>
+<p>Base class for chat models.</p>
+<p>Key imperative methods: Methods that actually call the underlying model.</p>
+<p>This table provides a brief overview of the main imperative methods. Please see the base <code>Runnable</code> reference for full documentation.</p>
+<p>Key declarative methods: Methods for creating another <code>Runnable</code> using the chat model.</p>
+<p>This table provides a brief overview of the main declarative methods. Please see the reference for each method for full documentation.</p>
+<p>Creating custom chat model: Custom chat model implementations should inherit from this class. Please reference the table below for information about which methods and properties are required or optional for implementations.</p>
+<p><strong><code>BaseChatModel.OutputType</code></strong></p>
+<p>Get the output type for this <code>Runnable</code>.</p>
+<p><strong><code>BaseChatModel.stream_events</code></strong></p>
+<p>Stream events from this chat model.</p>
+<p>For <code>version="v1"</code> / <code>"v2"</code>, yields <code>StreamEvent</code> dicts (see <code>Runnable.stream_events</code>). For <code>version="v3"</code>, returns a <code>ChatModelStream</code> exposing typed projections (<code>.text</code>, <code>.reasoning</code>, <code>.tool_calls</code>, <code>.output</code>).</p>
+<p><code>version="v3"</code> is in beta. The protocol shape, return type, and surface area may change in future releases. Calling it emits a <code>LangChainBetaWarning</code> at runtime.</p>
+<p><code>ChatModelStream.output.content</code> is always a list of v1 content blocks (text / reasoning / tool_call / image / …), regardless of the model's <code>output_version</code> attribute. The setting only affects the <code>stream()</code> / <code>astream()</code> / <code>invoke()</code> paths. If you're mixing <code>stream_events(version="v3")</code> with those paths in the same pipeline and need a consistent output shape across them, set <code>output_version="v1"</code> on the model.</p>
+<p><code>version</code> — Streaming-event schema version. <code>"v3"</code> selects the content-block-centric streaming protocol.</p>
+<p><code>stop</code> — Optional stop sequences. Only used for <code>version="v3"</code>; ignored otherwise. kwargs: Additional keyword arguments. For <code>version="v3"</code>, forwarded to the model.</p>
+<p><strong><code>BaseChatModel.astream_events</code></strong></p>
+<p>Async variant of <code>stream_events</code>. See <code>stream_events</code> for full docs.</p>
+<p><strong><code>BaseChatModel.generate</code></strong></p>
+<p>Pass a sequence of prompts to the model and return model generations.</p>
+<p>This method should make use of batched calls for models that expose a batched API.</p>
+<p>Take advantage of batched calls, 2. Need more output from the model than just the top generated value, 3. Are building chains that are agnostic to the underlying language model type (e.g., pure text completion models vs chat models).</p>
+<p><code>messages</code> — List of list of messages.</p>
+<p><code>stop</code> — Stop words to use when generating.</p>
+<p>Model output is cut off at the first occurrence of any of these substrings.</p>
+<p>Used for executing additional functionality, such as logging or streaming, throughout generation.</p>
+<p><code>tags</code> — The tags to apply.</p>
+<p><code>metadata</code> — The metadata to apply.</p>
+<p><code>run_name</code> — The name of the run.</p>
+<p><code>run_id</code> — The ID of the run. kwargs: Arbitrary additional keyword arguments.</p>
+<p>These are usually passed to the model provider API call.</p>
+<p><code>Returns</code> — input prompt and additional model provider-specific output.</p>
+<p><strong><code>BaseChatModel.agenerate</code></strong></p>
+<p>Asynchronously pass a sequence of prompts to a model and return generations.</p>
+<p><strong><code>BaseChatModel.dict</code></strong></p>
+<p>Return a dictionary representation of the chat model.</p>
+<p><strong><code>BaseChatModel.bind</code></strong></p>
+<p>Bind kwargs to this chat model, returning a typed <code>_ChatModelBinding</code>.</p>
+<p>Overrides <code>Runnable.bind</code> so the result preserves chat-model-specific <code>stream_events</code> / <code>astream_events</code> overloads. Without this override, <code>model.bind(...).stream_events(version="v3")</code> would type as <code>Iterator[Any]</code> and <code>await model.bind(...).astream_events(version="v3")</code> as <code>Any</code>, forcing callers to <code>cast</code>.</p>
+<p><strong><code>BaseChatModel.bind_tools</code></strong></p>
+<p>Bind tools to the model.</p>
+<p><code>tools</code> — Sequence of tools to bind to the model.</p>
+<p><code>tool_choice</code> — The tool to use. If "any" then any tool can be used.</p>
+<p><strong><code>BaseChatModel.with_structured_output</code></strong></p>
+<p>Model wrapper that returns outputs formatted to match the given schema.</p>
+<p><code>Args</code> — - An OpenAI function/tool schema, - A JSON Schema, - A <code>TypedDict</code> class, - Or a Pydantic class.</p>
+<p>If <code>schema</code> is a Pydantic class then the model output will be a Pydantic instance of that class, and the model-generated fields will be validated by the Pydantic class. Otherwise the model output will be a dict and will not be validated.</p>
+<p><code>include_raw</code> — If an error occurs during model output parsing it will be raised.</p>
+<p>If <code>True</code> then both the raw model response (a <code>BaseMessage</code>) and the parsed model response will be returned.</p>
+<p>If an error occurs during output parsing it will be caught and returned as well.</p>
+<p>The final output is always a <code>dict</code> with keys <code>'raw'</code>, <code>'parsed'</code>, and <code>'parsing_error'</code>.</p>
+<p>If the model refuses, <code>ModelRefusalError</code> is raised, or returned as <code>'parsing_error'</code> when <code>include_raw</code> is <code>True</code>.</p>
+<p><strong><code>SimpleChatModel</code></strong></p>
+<p>Simplified implementation for a chat model to inherit from.</p>
+<p>This implementation is primarily here for backwards compatibility. For new implementations, please use <code>BaseChatModel</code> directly.</p>
+<h2 id="ref-9-json">JSON</h2>
+<p><a href="https://pypi.org/project/langchain-core/1.9.8/">Source · langchain-core 1.9.8</a></p>
+<p>Module file · <code>langchain_core/output_parsers/json.py</code></p>
+<p><strong><code>JsonOutputParser</code></strong></p>
+<p>Parse the output of an LLM call to a JSON object.</p>
+<p>Probably the most reliable output parser for getting structured data that does <em>not</em> use function calling.</p>
+<p>When used in streaming mode, it will yield partial JSON objects containing all the keys that have been returned so far.</p>
+<p>In streaming, if <code>diff</code> is set to <code>True</code>, yields <code>JSONPatch</code> operations describing the difference between the previous and the current object.</p>
+<p><strong><code>JsonOutputParser.parse_result</code></strong></p>
+<p>Parse the result of an LLM call to a JSON object.</p>
+<p><code>result</code> — The result of the LLM call.</p>
+<p><code>partial</code> — Whether to parse partial JSON objects.</p>
+<p>If <code>True</code>, the output will be a JSON object containing all the keys that have been returned so far.</p>
+<p>If <code>False</code>, the output will be the full JSON object.</p>
+<p><strong><code>JsonOutputParser.parse</code></strong></p>
+<p><code>text</code> — The output of the LLM call.</p>
+<p><strong><code>JsonOutputParser.get_format_instructions</code></strong></p>
+<p>Return the format instructions for the JSON output.</p>
+<h2 id="ref-10-pydantic">Pydantic</h2>
+<p><a href="https://pypi.org/project/langchain-core/1.9.8/">Source · langchain-core 1.9.8</a></p>
+<p>Module file · <code>langchain_core/output_parsers/pydantic.py</code></p>
+<p><strong><code>PydanticOutputParser</code></strong></p>
+<p>Parse an output using a Pydantic model.</p>
+<p><strong><code>PydanticOutputParser.parse_result</code></strong></p>
+<p>Parse the result of an LLM call to a Pydantic object.</p>
+<p><strong><code>PydanticOutputParser.parse</code></strong></p>
+<p>Parse the output of an LLM call to a Pydantic object.</p>
+<p><strong><code>PydanticOutputParser.OutputType</code></strong></p>
+<p>Return the Pydantic model.</p>
+<h2 id="ref-11-messages-base">Messages · Base</h2>
+<p><a href="https://pypi.org/project/langchain-core/1.9.8/">Source · langchain-core 1.9.8</a></p>
+<p>Module file · <code>langchain_core/messages/base.py</code></p>
+<p><strong><code>TextAccessor</code></strong></p>
+<p>String-like object that supports both property and method access patterns.</p>
+<p>Exists to maintain backward compatibility while transitioning from method-based to property-based text access in message objects. In LangChain &lt;v1.0, message text was accessed via <code>.text()</code> method calls. In v1.0=&lt;, the preferred pattern is property access via <code>.text</code>.</p>
+<p>Rather than breaking existing code immediately, <code>TextAccessor</code> allows both patterns: - Modern property access: <code>message.text</code> (returns string directly) - Legacy method access: <code>message.text()</code> (callable, emits deprecation warning)</p>
+<p><strong><code>BaseMessage</code></strong></p>
+<p>Base abstract message class.</p>
+<p>Messages are the inputs and outputs of a chat model.</p>
+<p>Specify <code>content</code> as positional arg or <code>content_blocks</code> for typing.</p>
+<p><code>content</code> — The contents of the message.</p>
+<p><code>content_blocks</code> — Typed standard content. kwargs: Additional arguments to pass to the parent class.</p>
+<p><strong><code>BaseMessage.content_blocks</code></strong></p>
+<p>Load content blocks from the message content.</p>
+<p><strong><code>BaseMessage.text</code></strong></p>
+<p>Get the text content of the message as a string.</p>
+<p>Can be used as both property (<code>message.text</code>) and method (<code>message.text()</code>).</p>
+<p>Handles both string and list content types (e.g. for content blocks). Only extracts blocks with <code>type: 'text'</code>; other block types are ignored.</p>
+<p>As of <code>langchain-core</code> 1.0.0, calling <code>.text()</code> as a method is deprecated. Use <code>.text</code> as a property instead. This method will be removed in 2.0.0.</p>
+<p><strong><code>BaseMessage.pretty_repr</code></strong></p>
+<p>Get a pretty representation of the message.</p>
+<p><code>Args</code> — formatted with HTML tags.</p>
+<p><strong><code>BaseMessage.pretty_print</code></strong></p>
+<p>Print a pretty representation of the message.</p>
+<p><strong><code>merge_content</code></strong></p>
+<p>Merge multiple message contents.</p>
+<p><code>first_content</code> — The first <code>content</code>. Can be a string or a list.</p>
+<p><code>contents</code> — The other <code>content</code>s. Can be a string or a list.</p>
+<p><strong><code>BaseMessageChunk</code></strong></p>
+<p>Message chunk, which can be concatenated with other Message chunks.</p>
+<p><strong><code>message_to_dict</code></strong></p>
+<p>Convert a Message to a dictionary.</p>
+<p><code>Returns</code> — and a <code>data</code> key with the message data as a dict.</p>
+<p><strong><code>messages_to_dict</code></strong></p>
+<p>Convert a sequence of Messages to a list of dictionaries.</p>
+<p><code>messages</code> — Sequence of messages (as <code>BaseMessage</code>s) to convert.</p>
+<p><strong><code>get_msg_title_repr</code></strong></p>
+<p>Get a title representation for a message.</p>
+<p><code>bold</code> — Whether to bold the title.</p>
+<h2 id="ref-12-tools-base">Tools · Base</h2>
+<p><a href="https://pypi.org/project/langchain-core/1.9.8/">Source · langchain-core 1.9.8</a></p>
+<p>Module file · <code>langchain_core/tools/base.py</code></p>
+<p><strong><code>SchemaAnnotationError</code></strong></p>
+<p>Raised when <code>args_schema</code> is missing or has an incorrect type annotation.</p>
+<p><strong><code>create_schema_from_function</code></strong></p>
+<p>Create a Pydantic schema from a function's signature.</p>
+<p><code>model_name</code> — Name to assign to the generated Pydantic schema.</p>
+<p><code>func</code> — Function to generate the schema from.</p>
+<p><code>filter_args</code> — Optional list of arguments to exclude from the schema.</p>
+<p><code>parse_docstring</code> — Whether to parse the function's docstring for descriptions for each argument.</p>
+<p><code>error_on_invalid_docstring</code> — If <code>parse_docstring</code> is provided, configure whether to raise <code>ValueError</code> on invalid Google Style docstrings.</p>
+<p><code>include_injected</code> — Whether to include injected arguments in the schema.</p>
+<p>Defaults to <code>True</code>, since we want to include them in the schema when <em>validating</em> tool inputs.</p>
+<p><strong><code>ToolException</code></strong></p>
+<p>Exception thrown when a tool execution error occurs.</p>
+<p>This exception allows tools to signal errors without stopping the agent.</p>
+<p>The error is handled according to the tool's <code>handle_tool_error</code> setting, and the result is returned as an observation to the agent.</p>
+<p><strong><code>BaseTool</code></strong></p>
+<p>Base class for all LangChain tools.</p>
+<p>This abstract class defines the interface that all LangChain tools must implement.</p>
+<p>Tools are components that can be called by agents to perform specific actions.</p>
+<p><strong><code>BaseTool.is_single_input</code></strong></p>
+<p>Check if the tool accepts only a single input argument.</p>
+<p><strong><code>BaseTool.args</code></strong></p>
+<p>Get the tool's input arguments schema.</p>
+<p><strong><code>BaseTool.model_copy</code></strong></p>
+<p>Copy the tool, clearing the schema memo if <code>update</code> affects it.</p>
+<p><code>model_copy</code> writes <code>update</code> directly to the copy's <code>dict</code> without going through <code>setattr</code>, and private attributes (including the memo) carry over to the copy, so the memo is cleared here when the update touches one of the fields the schema is built from.</p>
+<p><strong><code>BaseTool.tool_call_schema</code></strong></p>
+<p>Get the schema for tool calls, excluding injected arguments.</p>
+<p><code>Returns</code> — The returned model class is memoized per tool instance (invalidated when <code>name</code>, <code>description</code>, or <code>args_schema</code> is reassigned) so repeated access does not regenerate the class. The class's <code>model_json_schema</code> method is also patched to cache the generated schema dict, since pydantic does not cache it per class.</p>
+<p><strong><code>BaseTool.get_input_schema</code></strong></p>
+<p>The tool's input schema.</p>
+<p><code>config</code> — The configuration for the tool.</p>
+<p><strong><code>BaseTool.run</code></strong></p>
+<p><code>tool_input</code> — The input to the tool.</p>
+<p><code>verbose</code> — Whether to log the tool's progress.</p>
+<p><code>start_color</code> — The color to use when starting the tool.</p>
+<p><code>color</code> — The color to use when ending the tool.</p>
+<p><code>callbacks</code> — Callbacks to be called during tool execution.</p>
+<p><code>tags</code> — Optional list of tags associated with the tool.</p>
+<p><code>metadata</code> — Optional metadata associated with the tool.</p>
+<p><code>run_id</code> — The id of the run.</p>
+<p><code>tool_call_id</code> — The id of the tool call. kwargs: Keyword arguments to be passed to tool callbacks (event handler)</p>
+<p><strong><code>BaseTool.arun</code></strong></p>
+<p>Run the tool asynchronously.</p>
+<p><code>tool_call_id</code> — The id of the tool call. kwargs: Keyword arguments to be passed to tool callbacks</p>
+<p><strong><code>InjectedToolArg</code></strong></p>
+<p>Annotation for tool arguments that are injected at runtime.</p>
+<p>Tool arguments annotated with this class are not included in the tool schema sent to language models and are instead injected during execution.</p>
+<p><strong><code>InjectedToolCallId</code></strong></p>
+<p>Annotation for injecting the tool call ID.</p>
+<p>This annotation is used to mark a tool parameter that should receive the tool call ID at runtime.</p>
+<p><strong><code>get_all_basemodel_annotations</code></strong></p>
+<p>Get all annotations from a Pydantic <code>BaseModel</code> and its parents.</p>
+<p><code>default_to_bound</code> — Whether to default to the bound of a <code>TypeVar</code> if it exists.</p>
+<p><strong><code>BaseToolkit</code></strong></p>
+<p>Base class for toolkits containing related tools.</p>
+<p>A toolkit is a collection of related tools that can be used together to accomplish a specific task or work with a particular system.</p>
+<p><strong><code>BaseToolkit.get_tools</code></strong></p>
+<p>Get all tools in the toolkit.</p>
+<h2 id="ref-13-documents-base">Documents · Base</h2>
+<p><a href="https://pypi.org/project/langchain-core/1.9.8/">Source · langchain-core 1.9.8</a></p>
+<p>Module file · <code>langchain_core/documents/base.py</code></p>
+<p><strong><code>BaseMedia</code></strong></p>
+<p>Base class for content used in retrieval and data processing workflows.</p>
+<p>Provides common fields for content that needs to be stored, indexed, or searched.</p>
+<p>For multimodal content in chat messages (images, audio sent to/from LLMs), use <code>langchain.messages</code> content blocks instead.</p>
+<p><strong><code>Blob</code></strong></p>
+<p>Raw data abstraction for document loading and file processing.</p>
+<p>Represents raw bytes or text, either in-memory or by file reference. Used primarily by document loaders to decouple data loading from parsing.</p>
+<p>``python from langchain_core.documents import Blob</p>
+<p><strong><code>Blob.source</code></strong></p>
+<p>The source location of the blob as string if known otherwise none.</p>
+<p>If a path is associated with the <code>Blob</code>, it will default to the path location.</p>
+<p>Unless explicitly set via a metadata field called <code>'source'</code>, in which case that value will be used instead.</p>
+<p><strong><code>Blob.check_blob_is_valid</code></strong></p>
+<p>Verify that either data or path is provided.</p>
+<p><strong><code>Blob.as_string</code></strong></p>
+<p>Read data as a string.</p>
+<p><strong><code>Blob.as_bytes</code></strong></p>
+<p>Read data as bytes.</p>
+<p><strong><code>Blob.as_bytes_io</code></strong></p>
+<p>Read data as a byte stream.</p>
+<p><strong><code>Blob.from_path</code></strong></p>
+<p>Load the blob from a path like object.</p>
+<p><code>path</code> — Path-like object to file to be read</p>
+<p><code>encoding</code> — Encoding to use if decoding the bytes into a string</p>
+<p><code>mime_type</code> — If provided, will be set as the MIME type of the data</p>
+<p><code>guess_type</code> — If <code>True</code>, the MIME type will be guessed from the file extension, if a MIME type was not provided</p>
+<p><code>metadata</code> — Metadata to associate with the <code>Blob</code></p>
+<p><strong><code>Blob.from_data</code></strong></p>
+<p>Initialize the <code>Blob</code> from in-memory data.</p>
+<p><code>data</code> — The in-memory data associated with the <code>Blob</code></p>
+<p><code>path</code> — If provided, will be set as the source from which the data came</p>
+<p><strong><code>Document</code></strong></p>
+<p><code>Document</code> is for retrieval workflows, not chat I/O. For sending text to an LLM in a conversation, use message types from <code>langchain.messages</code>.</p>
+<p>Pass page_content in as positional or named arg.</p>
+<h2 id="ref-14-vectorstores-base">Vectorstores · Base</h2>
+<p><a href="https://pypi.org/project/langchain-core/1.9.8/">Source · langchain-core 1.9.8</a></p>
+<p>Module file · <code>langchain_core/vectorstores/base.py</code></p>
+<p><strong><code>VectorStore</code></strong></p>
+<p>Interface for vector store.</p>
+<p><strong><code>VectorStore.add_texts</code></strong></p>
+<p>Run more texts through the embeddings and add to the <code>VectorStore</code>.</p>
+<p><code>texts</code> — Iterable of strings to add to the <code>VectorStore</code>.</p>
+<p><code>metadatas</code> — Optional list of metadatas associated with the texts.</p>
+<p><code>ids</code> — Optional list of IDs associated with the texts. kwargs: <code>VectorStore</code> specific parameters.</p>
+<p>One of the kwargs should be <code>ids</code> which is a list of ids associated with the texts.</p>
+<p><strong><code>VectorStore.embeddings</code></strong></p>
+<p>Access the query embedding object if available.</p>
+<p><strong><code>VectorStore.get_by_ids</code></strong></p>
+<p>Get documents by their IDs.</p>
+<p>The returned documents are expected to have the ID field set to the ID of the document in the vector store.</p>
+<p>Fewer documents may be returned than requested if some IDs are not found or if there are duplicated IDs.</p>
+<p>Users should not assume that the order of the returned documents matches the order of the input IDs. Instead, users should rely on the ID field of the returned documents.</p>
+<p>This method should NOT raise exceptions if no documents are found for some IDs.</p>
+<p><code>ids</code> — List of IDs to retrieve.</p>
+<p><strong><code>VectorStore.aget_by_ids</code></strong></p>
+<p>Async get documents by their IDs.</p>
+<p><strong><code>VectorStore.adelete</code></strong></p>
+<p>Async delete by vector ID or other criteria.</p>
+<p><code>Args</code> — kwargs: Other keyword arguments that subclasses might use.</p>
+<p><strong><code>VectorStore.aadd_texts</code></strong></p>
+<p>Async run more texts through the embeddings and add to the <code>VectorStore</code>.</p>
+<p><code>ids</code> — Optional list kwargs: <code>VectorStore</code> specific parameters.</p>
+<p><strong><code>VectorStore.add_documents</code></strong></p>
+<p>Add or update documents in the <code>VectorStore</code>.</p>
+<p><code>Args</code> — kwargs: Additional keyword arguments.</p>
+<p>If kwargs contains IDs and documents contain ids, the IDs in the kwargs will receive precedence.</p>
+<p><strong><code>VectorStore.aadd_documents</code></strong></p>
+<p>Async run more documents through the embeddings and add to the <code>VectorStore</code>.</p>
+<p><strong><code>VectorStore.search</code></strong></p>
+<p>Return docs most similar to query using a specified search type.</p>
+<p><code>search_type</code> — Type of search to perform.</p>
+<p>Can be <code>'similarity'</code>, <code>'mmr'</code>, or <code>'similarity_score_threshold'</code>. kwargs: Arguments to pass to the search method.</p>
+<p><strong><code>VectorStore.asearch</code></strong></p>
+<p>Async return docs most similar to query using a specified search type.</p>
+<p><strong><code>VectorStore.similarity_search</code></strong></p>
+<p>Return docs most similar to query.</p>
+<p><code>k</code> — Number of <code>Document</code> objects to return. kwargs: Arguments to pass to the search method.</p>
+<p><strong><code>VectorStore.similarity_search_with_score</code></strong></p>
+<p>Run similarity search with distance.</p>
+<p><code>Args</code> — kwargs: Arguments to pass to the search method.</p>
+<p><strong><code>VectorStore.asimilarity_search_with_score</code></strong></p>
+<p>Async run similarity search with distance.</p>
+<p><strong><code>VectorStore.similarity_search_with_relevance_scores</code></strong></p>
+<p>Return docs and relevance scores in the range <code>[0, 1]</code>.</p>
+<p><code>0</code> is dissimilar, <code>1</code> is most similar.</p>
+<p><code>k</code> — Number of <code>Document</code> objects to return. kwargs: Kwargs to be passed to similarity search.</p>
+<p>Should include <code>score_threshold</code>, an optional floating point value between <code>0</code> to <code>1</code> to filter the resulting set of retrieved docs.</p>
+<p><strong><code>VectorStore.asimilarity_search_with_relevance_scores</code></strong></p>
+<p>Async return docs and relevance scores in the range <code>[0, 1]</code>.</p>
+<p><strong><code>VectorStore.asimilarity_search</code></strong></p>
+<p>Async return docs most similar to query.</p>
+<p><strong><code>VectorStore.similarity_search_by_vector</code></strong></p>
+<p>Return docs most similar to embedding vector.</p>
+<p><strong><code>VectorStore.asimilarity_search_by_vector</code></strong></p>
+<p>Async return docs most similar to embedding vector.</p>
+<p><strong><code>VectorStore.max_marginal_relevance_search</code></strong></p>
+<p>Return docs selected using the maximal marginal relevance.</p>
+<p>Maximal marginal relevance optimizes for similarity to query AND diversity among selected documents.</p>
+<p><code>k</code> — Number of <code>Document</code> objects to return.</p>
+<p><code>fetch_k</code> — Number of <code>Document</code> objects to fetch to pass to MMR algorithm.</p>
+<p><code>lambda_mult</code> — Number between <code>0</code> and <code>1</code> that determines the degree of diversity among the results with <code>0</code> corresponding to maximum diversity and <code>1</code> to minimum diversity. kwargs: Arguments to pass to the search method.</p>
+<p><strong><code>VectorStore.amax_marginal_relevance_search</code></strong></p>
+<p>Async return docs selected using the maximal marginal relevance.</p>
+<p><strong><code>VectorStore.from_documents</code></strong></p>
+<p>Return <code>VectorStore</code> initialized from documents and embeddings.</p>
+<p><code>documents</code> — List of <code>Document</code> objects to add to the <code>VectorStore</code>.</p>
+<p><code>embedding</code> — Embedding function to use. kwargs: Additional keyword arguments.</p>
+<p><strong><code>VectorStore.afrom_documents</code></strong></p>
+<p>Async return <code>VectorStore</code> initialized from documents and embeddings.</p>
+<p><strong><code>VectorStore.from_texts</code></strong></p>
+<p>Return <code>VectorStore</code> initialized from texts and embeddings.</p>
+<p><code>texts</code> — Texts to add to the <code>VectorStore</code>.</p>
+<p><code>embedding</code> — Embedding function to use.</p>
+<p><code>ids</code> — Optional list of IDs associated with the texts. kwargs: Additional keyword arguments.</p>
+<p><strong><code>VectorStore.afrom_texts</code></strong></p>
+<p>Async return <code>VectorStore</code> initialized from texts and embeddings.</p>
+<p><strong><code>VectorStore.as_retriever</code></strong></p>
+<p>Return <code>VectorStoreRetriever</code> initialized from this <code>VectorStore</code>.</p>
+<p><strong><code>VectorStoreRetriever</code></strong></p>
+<p>Base Retriever class for VectorStore.</p>
+<p><strong><code>VectorStoreRetriever.add_documents</code></strong></p>
+<p>Add documents to the <code>VectorStore</code>.</p>
+<p><strong><code>VectorStoreRetriever.aadd_documents</code></strong></p>
+<p>Async add documents to the <code>VectorStore</code>.</p>
+<h2 id="ref-15-retrievers">Retrievers</h2>
+<p><a href="https://pypi.org/project/langchain-core/1.9.8/">Source · langchain-core 1.9.8</a></p>
+<p>Module file · <code>langchain_core/retrievers.py</code></p>
+<p><strong><code>LangSmithRetrieverParams</code></strong></p>
+<p>LangSmith parameters for tracing.</p>
+<p><strong><code>BaseRetriever</code></strong></p>
+<p>Abstract base class for a document retrieval system.</p>
+<p>A retrieval system is defined as something that can take string queries and return the most 'relevant' documents from some source.</p>
+<p><strong><code>BaseRetriever.invoke</code></strong></p>
+<p>Invoke the retriever to get relevant documents.</p>
+<p>Main entry point for synchronous retriever invocations.</p>
+<p><code>config</code> — Configuration for the retriever. kwargs: Additional arguments to pass to the retriever.</p>
+<p><strong><code>BaseRetriever.ainvoke</code></strong></p>
+<p>Asynchronously invoke the retriever to get relevant documents.</p>
+<p>Main entry point for asynchronous retriever invocations.</p>
+<h2 id="ref-16-output-parsers-base">Output parsers · Base</h2>
+<p><a href="https://pypi.org/project/langchain-core/1.9.8/">Source · langchain-core 1.9.8</a></p>
+<p>Module file · <code>langchain_core/output_parsers/base.py</code></p>
+<p><strong><code>BaseLLMOutputParser</code></strong></p>
+<p>Abstract base class for parsing the outputs of a model.</p>
+<p><strong><code>BaseLLMOutputParser.parse_result</code></strong></p>
+<p>Parse a list of candidate model <code>Generation</code> objects into a specific format.</p>
+<p><code>Args</code> — The <code>Generation</code> objects are assumed to be different candidate outputs for a single model input.</p>
+<p><code>partial</code> — Whether to parse the output as a partial result.</p>
+<p>This is useful for parsers that can parse partial results.</p>
+<p><strong><code>BaseLLMOutputParser.aparse_result</code></strong></p>
+<p><code>Args</code> — The Generations are assumed to be different candidate outputs for a single model input.</p>
+<p><strong><code>BaseGenerationOutputParser</code></strong></p>
+<p>Base class to parse the output of an LLM call.</p>
+<p><strong><code>BaseGenerationOutputParser.InputType</code></strong></p>
+<p>Return the input type for the parser.</p>
+<p><strong><code>BaseGenerationOutputParser.OutputType</code></strong></p>
+<p>Return the output type for the parser.</p>
+<p><strong><code>BaseOutputParser</code></strong></p>
+<p>Output parsers help structure language model responses.</p>
+<p><strong><code>BaseOutputParser.OutputType</code></strong></p>
+<p>This property is inferred from the first type argument of the class.</p>
+<p><strong><code>BaseOutputParser.parse_result</code></strong></p>
+<p>The return value is parsed from only the first <code>Generation</code> in the result, which is assumed to be the highest-likelihood <code>Generation</code>.</p>
+<p><strong><code>BaseOutputParser.parse</code></strong></p>
+<p>Parse a single string model output into some structure.</p>
+<p><code>text</code> — String output of a language model.</p>
+<p><strong><code>BaseOutputParser.aparse_result</code></strong></p>
+<p>This method is used by <code>ainvoke</code> and <code>abatch</code>. The default implementation runs <code>parse_result</code> in an executor; it does not call <code>aparse</code>. Override this method to provide native async parsing, for example when using async I/O or clients bound to the caller's event loop. Synchronous parsers can use the default implementation.</p>
+<p><strong><code>BaseOutputParser.aparse</code></strong></p>
+<p>Async parse a single string model output into some structure.</p>
+<p>The default implementation runs <code>parse</code> in an executor. To use native async parsing through <code>ainvoke</code> or <code>abatch</code>, override <code>aparse_result</code> instead; those entry points do not call this method by default.</p>
+<p><strong><code>BaseOutputParser.parse_with_prompt</code></strong></p>
+<p>Parse the output of an LLM call with the input prompt for context.</p>
+<p>The prompt is largely provided in the event the <code>OutputParser</code> wants to retry or fix the output in some way, and needs information from the prompt to do so.</p>
+<p><code>completion</code> — String output of a language model.</p>
+<p><strong><code>BaseOutputParser.get_format_instructions</code></strong></p>
+<p>Instructions on how the LLM output should be formatted.</p>
+<p><strong><code>BaseOutputParser.dict</code></strong></p>
+<p>Return a dictionary representation of the output parser.</p>
+<h2 id="ref-17-structured">Structured</h2>
+<p><a href="https://pypi.org/project/langchain-core/1.9.8/">Source · langchain-core 1.9.8</a></p>
+<p>Module file · <code>langchain_core/tools/structured.py</code></p>
+<p><strong><code>StructuredTool</code></strong></p>
+<p>Tool that can operate on any number of inputs.</p>
+<p><strong><code>StructuredTool.from_function</code></strong></p>
+<p>Create tool from a given function.</p>
+<p>A classmethod that helps to create a tool from a function.</p>
+<p><code>func</code> — The function from which to create a tool.</p>
+<p><code>coroutine</code> — The async function from which to create a tool.</p>
+<p>Defaults to the function name.</p>
+<p>Defaults to the function docstring.</p>
+<p><code>return_direct</code> — Whether to return the result directly or as a callback.</p>
+<p><code>args_schema</code> — The schema of the tool's input arguments.</p>
+<p><code>infer_schema</code> — Whether to infer the schema from the function's signature.</p>
+<p><code>response_format</code> — The tool response format.</p>
+<p>If <code>'content'</code> then the output of the tool is interpreted as the contents of a <code>ToolMessage</code>. If <code>'content_and_artifact'</code> then the output is expected to be a two-tuple corresponding to the <code>(content, artifact)</code> of a <code>ToolMessage</code>.</p>
+<p><code>parse_docstring</code> — If <code>infer_schema</code> and <code>parse_docstring</code>, will attempt to parse parameter descriptions from Google Style function docstrings.</p>
+<p><code>error_on_invalid_docstring</code> — if <code>parse_docstring</code> is provided, configure whether to raise <code>ValueError</code> on invalid Google Style docstrings. kwargs: Additional arguments to pass to the tool</p>
+<h2 id="ref-18-prompts-base">Prompts · Base</h2>
+<p><a href="https://pypi.org/project/langchain-core/1.9.8/">Source · langchain-core 1.9.8</a></p>
+<p>Module file · <code>langchain_core/prompts/base.py</code></p>
+<p><strong><code>BasePromptTemplate</code></strong></p>
+<p>Base class for all prompt templates, returning a prompt.</p>
+<p><strong><code>BasePromptTemplate.validate_variable_names</code></strong></p>
+<p>Validate variable names do not include restricted names.</p>
+<p><strong><code>BasePromptTemplate.OutputType</code></strong></p>
+<p>Return the output type of the prompt.</p>
+<p><strong><code>BasePromptTemplate.get_input_schema</code></strong></p>
+<p><code>config</code> — Configuration for the prompt.</p>
+<p><strong><code>BasePromptTemplate.invoke</code></strong></p>
+<p><code>input</code> — Input to the prompt.</p>
+<p><strong><code>BasePromptTemplate.ainvoke</code></strong></p>
+<p>Async invoke the prompt.</p>
+<p><strong><code>BasePromptTemplate.partial</code></strong></p>
+<p>Return a partial of the prompt template.</p>
+<p>Args: kwargs: Partial variables to set.</p>
+<p><strong><code>BasePromptTemplate.aformat</code></strong></p>
+<p>Async format the prompt with the inputs.</p>
+<p><strong><code>BasePromptTemplate.dict</code></strong></p>
+<p>Return a dictionary representation of the prompt.</p>
+<p><strong><code>BasePromptTemplate.asdict</code></strong></p>
+<p>Args: kwargs: Any additional arguments to pass to the dictionary.</p>
+<p><strong><code>format_document</code></strong></p>
+<p>Format a document into a string based on a prompt template.</p>
+<p><code>page_content</code>: This takes the information from the <code>document.page_content</code> and assigns it to a variable named <code>page_content</code>. 2. <code>metadata</code>: This takes information from <code>document.metadata</code> and assigns it to variables of the same name.</p>
+<p>Those variables are then passed into the <code>prompt</code> to produce a formatted string.</p>
+<p><code>prompt</code> — <code>BasePromptTemplate</code>, will be used to format the <code>page_content</code> and <code>metadata</code> into the final string.</p>
+<p><strong><code>aformat_document</code></strong></p>
+<p>Async format a document into a string based on a prompt template.</p>
+<h2 id="ref-19-config">Config</h2>
+<p><a href="https://pypi.org/project/langchain-core/1.9.8/">Source · langchain-core 1.9.8</a></p>
+<p>Module file · <code>langchain_core/runnables/config.py</code></p>
+<p><strong><code>set_config_context</code></strong></p>
+<p>Set the child Runnable config + tracing context.</p>
+<p><code>config</code> — The config to set.</p>
+<p>Yields: The config context.</p>
+<p><strong><code>ensure_config</code></strong></p>
+<p>Ensure that a config is a dict with all keys present.</p>
+<p><code>config</code> — The config to ensure.</p>
+<p><strong><code>get_config_list</code></strong></p>
+<p>Get a list of configs from a single config or a list of configs.</p>
+<p>It is useful for subclasses overriding batch() or abatch().</p>
+<p><code>config</code> — The config or list of configs.</p>
+<p><code>length</code> — The length of the list.</p>
+<p><strong><code>patch_config</code></strong></p>
+<p>Patch a config with new values.</p>
+<p><code>config</code> — The config to patch.</p>
+<p><code>callbacks</code> — The callbacks to set.</p>
+<p><code>recursion_limit</code> — The recursion limit to set.</p>
+<p><code>max_concurrency</code> — The max concurrency to set.</p>
+<p><code>run_name</code> — The run name to set.</p>
+<p><code>configurable</code> — The configurable to set.</p>
+<p><strong><code>merge_configs</code></strong></p>
+<p>Merge multiple configs into one.</p>
+<p>Args: *configs: The configs to merge.</p>
+<p><strong><code>call_func_with_variable_args</code></strong></p>
+<p>Call function that may optionally accept a run_manager and/or config.</p>
+<p><code>func</code> — The function to call.</p>
+<p><code>input</code> — The input to the function.</p>
+<p><code>config</code> — The config to pass to the function.</p>
+<p><code>run_manager</code> — The run manager to pass to the function. kwargs: The keyword arguments to pass to the function.</p>
+<p><strong><code>acall_func_with_variable_args</code></strong></p>
+<p>Async call function that may optionally accept a run_manager and/or config.</p>
+<p><strong><code>get_callback_manager_for_config</code></strong></p>
+<p>Get a callback manager for a config.</p>
+<p><strong><code>get_async_callback_manager_for_config</code></strong></p>
+<p>Get an async callback manager for a config.</p>
+<p><strong><code>ContextThreadPoolExecutor</code></strong></p>
+<p>ThreadPoolExecutor that copies the context to the child thread.</p>
+<p><strong><code>ContextThreadPoolExecutor.submit</code></strong></p>
+<p>Submit a function to the executor.</p>
+<p><code>Args</code> — *args: The positional arguments to the function. kwargs: The keyword arguments to the function.</p>
+<p><strong><code>ContextThreadPoolExecutor.map</code></strong></p>
+<p>Map a function to multiple iterables.</p>
+<p><code>Args</code> — *iterables: The iterables to map over.</p>
+<p><code>timeout</code> — The timeout for the map.</p>
+<p><code>chunksize</code> — The chunksize for the map.</p>
+<p><strong><code>get_executor_for_config</code></strong></p>
+<p>Get an executor for a config.</p>
+<p><strong><code>run_in_executor</code></strong></p>
+<p>Run a function in an executor.</p>
+<p><code>func</code> — The function. *args: The positional arguments to the function. kwargs: The keyword arguments to the function.</p>
+<h2 id="ref-20-callbacks-base">Callbacks · Base</h2>
+<p><a href="https://pypi.org/project/langchain-core/1.9.8/">Source · langchain-core 1.9.8</a></p>
+<p>Module file · <code>langchain_core/callbacks/base.py</code></p>
+<p><strong><code>RetrieverManagerMixin.on_retriever_error</code></strong></p>
+<p><code>error</code> — The error that occurred.</p>
+<p><code>run_id</code> — The ID of the current run.</p>
+<p><code>parent_run_id</code> — The ID of the parent run. kwargs: Additional keyword arguments.</p>
+<p><strong><code>RetrieverManagerMixin.on_retriever_end</code></strong></p>
+<p>Run when <code>Retriever</code> ends running.</p>
+<p><strong><code>LLMManagerMixin</code></strong></p>
+<p>Mixin for LLM callbacks.</p>
+<p><strong><code>LLMManagerMixin.on_llm_new_token</code></strong></p>
+<p>Run on new output token.</p>
+<p>Only available when streaming is enabled.</p>
+<p>For both chat models and non-chat models (legacy text completion LLMs).</p>
+<p><code>token</code> — The new token, or a list of content blocks.</p>
+<p><code>chunk</code> — The new generated chunk, containing content and other information.</p>
+<p><code>parent_run_id</code> — The ID of the parent run.</p>
+<p><code>tags</code> — The tags. kwargs: Additional keyword arguments.</p>
+<p><strong><code>LLMManagerMixin.on_llm_end</code></strong></p>
+<p>Run when LLM ends running.</p>
+<p><code>response</code> — The response which was generated.</p>
+<p><strong><code>LLMManagerMixin.on_llm_error</code></strong></p>
+<p>Run when LLM errors.</p>
+<p><strong><code>LLMManagerMixin.on_stream_event</code></strong></p>
+<p>Run on each protocol event from <code>stream_events(version="v3")</code>.</p>
+<p>Also fires for the async equivalent (<code>astream_events(version="v3")</code>).</p>
+<p>Fires once per <code>MessagesData</code> event — <code>message-start</code>, per-block <code>content-block-start</code> / <code>content-block-delta</code> / <code>content-block-finish</code>, and <code>message-finish</code>. Analogous to <code>on_llm_new_token</code> in v1 streaming, but at event granularity rather than chunk: a single chunk can map to multiple events (e.g. a <code>content-block-start</code> plus its first <code>content-block-delta</code>), and lifecycle boundaries are explicit.</p>
+<p>Fires uniformly whether the provider emits events natively via <code>_stream_chat_model_events</code> or goes through the chunk-to-event compat bridge. Observers see the same event stream regardless of how the underlying model produces output.</p>
+<p>Not fired from v1 <code>stream()</code> / <code>astream()</code>; for those, keep using <code>on_llm_new_token</code>. Purely additive — <code>on_chat_model_start</code>, <code>on_llm_end</code>, and <code>on_llm_error</code> still fire around a v2 call as they do around a v1 call.</p>
+<p><strong><code>ChainManagerMixin</code></strong></p>
+<p>Mixin for chain callbacks.</p>
+<p><strong><code>ChainManagerMixin.on_chain_end</code></strong></p>
+<p>Run when chain ends running.</p>
+<p><code>outputs</code> — The outputs of the chain.</p>
+<p><strong><code>ChainManagerMixin.on_chain_error</code></strong></p>
+<p>Run when chain errors.</p>
+<p><strong><code>ChainManagerMixin.on_agent_action</code></strong></p>
+<p>Run on agent action.</p>
+<p><strong><code>ChainManagerMixin.on_agent_finish</code></strong></p>
+<p>Run on the agent end.</p>
+<p><strong><code>ToolManagerMixin</code></strong></p>
+<p>Mixin for tool callbacks.</p>
+<p><strong><code>ToolManagerMixin.on_tool_end</code></strong></p>
+<p>Run when the tool ends running.</p>
+<p><code>output</code> — The output of the tool.</p>
+<p><strong><code>ToolManagerMixin.on_tool_error</code></strong></p>
+<p>Run when tool errors.</p>
+<p><strong><code>CallbackManagerMixin</code></strong></p>
+<p>Mixin for callback manager.</p>
+<p><strong><code>CallbackManagerMixin.on_llm_start</code></strong></p>
+<p>Run when LLM starts running.</p>
+<p>This method is called for non-chat models (regular text completion LLMs). If you're implementing a handler for a chat model, you should use <code>on_chat_model_start</code> instead.</p>
+<p><code>metadata</code> — The metadata. kwargs: Additional keyword arguments.</p>
+<p><strong><code>CallbackManagerMixin.on_chat_model_start</code></strong></p>
+<p>Run when a chat model starts running.</p>
+<p>This method is called for chat models. If you're implementing a handler for a non-chat model, you should use <code>on_llm_start</code> instead.</p>
+<p><code>serialized</code> — The serialized chat model.</p>
+<p><code>messages</code> — The messages. Must be a list of message lists — this is a required positional argument and must be present in any override.</p>
+<p><strong><code>CallbackManagerMixin.on_retriever_start</code></strong></p>
+<p>Run when the <code>Retriever</code> starts running.</p>
+<p><strong><code>CallbackManagerMixin.on_chain_start</code></strong></p>
+<p>Run when a chain starts running.</p>
+<p><strong><code>CallbackManagerMixin.on_tool_start</code></strong></p>
+<p>Run when the tool starts running.</p>
+<p><code>inputs</code> — The inputs. kwargs: Additional keyword arguments.</p>
+<p><strong><code>RunManagerMixin</code></strong></p>
+<p>Mixin for run manager.</p>
+<p><strong><code>RunManagerMixin.on_text</code></strong></p>
+<p>Run on an arbitrary text.</p>
+<p><strong><code>RunManagerMixin.on_retry</code></strong></p>
+<p>Run on a retry event.</p>
+<p><strong><code>RunManagerMixin.on_custom_event</code></strong></p>
+<p>Override to define a handler for a custom event.</p>
+<p><code>name</code> — The name of the custom event.</p>
+<p><code>data</code> — The data for the custom event.</p>
+<p>Format will match the format specified by the user.</p>
+<p><code>tags</code> — The tags associated with the custom event (includes inherited tags).</p>
+<p><code>metadata</code> — The metadata associated with the custom event (includes inherited metadata).</p>
+<p><strong><code>BaseCallbackHandler.ignore_llm</code></strong></p>
+<p>Whether to ignore LLM callbacks.</p>
+<p><strong><code>BaseCallbackHandler.ignore_retry</code></strong></p>
+<p>Whether to ignore retry callbacks.</p>
+<p><strong><code>BaseCallbackHandler.ignore_chain</code></strong></p>
+<p>Whether to ignore chain callbacks.</p>
+<p><strong><code>BaseCallbackHandler.ignore_agent</code></strong></p>
+<p>Whether to ignore agent callbacks.</p>
+<p><strong><code>BaseCallbackHandler.ignore_retriever</code></strong></p>
+<p>Whether to ignore retriever callbacks.</p>
+<p><strong><code>BaseCallbackHandler.ignore_chat_model</code></strong></p>
+<p>Whether to ignore chat model callbacks.</p>
+<p><strong><code>AsyncCallbackHandler</code></strong></p>
+<p>Base async callback handler.</p>
+<p><strong><code>AsyncCallbackHandler.on_llm_start</code></strong></p>
+<p>Run when the model starts running.</p>
+<p><strong><code>AsyncCallbackHandler.on_llm_new_token</code></strong></p>
+<p>Run on new output token. Only available when streaming is enabled.</p>
+<p><strong><code>AsyncCallbackHandler.on_llm_end</code></strong></p>
+<p>Run when the model ends running.</p>
+<p><strong><code>AsyncCallbackHandler.on_stream_event</code></strong></p>
+<p>Run on each protocol event produced by <code>astream_events(version="v3")</code>.</p>
+<p><strong><code>AsyncCallbackHandler.on_chain_end</code></strong></p>
+<p>Run when a chain ends running.</p>
+<p><strong><code>AsyncCallbackHandler.on_retriever_start</code></strong></p>
+<p>Run on the retriever start.</p>
+<p><strong><code>AsyncCallbackHandler.on_retriever_end</code></strong></p>
+<p>Run on the retriever end.</p>
+<p><strong><code>AsyncCallbackHandler.on_retriever_error</code></strong></p>
+<p>Run on retriever error.</p>
+<p><strong><code>AsyncCallbackHandler.on_custom_event</code></strong></p>
+<p>Override to define a handler for custom events.</p>
+<p><strong><code>BaseCallbackManager</code></strong></p>
+<p><code>parent_run_id</code> — The parent run ID.</p>
+<p><strong><code>BaseCallbackManager.copy</code></strong></p>
+<p>Return a copy of the callback manager.</p>
+<p><strong><code>BaseCallbackManager.merge</code></strong></p>
+<p>Merge the callback manager with another callback manager.</p>
+<p>May be overwritten in subclasses.</p>
+<p>Primarily used internally within <code>merge_configs</code>.</p>
+<p><strong><code>BaseCallbackManager.is_async</code></strong></p>
+<p>Whether the callback manager is async.</p>
+<p><strong><code>BaseCallbackManager.add_handler</code></strong></p>
+<p>Add a handler to the callback manager.</p>
+<p><code>handler</code> — The handler to add.</p>
+<p><code>inherit</code> — Whether to inherit the handler.</p>
+<p><strong><code>BaseCallbackManager.set_handlers</code></strong></p>
+<p>Set handlers as the only handlers on the callback manager.</p>
+<p><code>handlers</code> — The handlers to set.</p>
+<p><code>inherit</code> — Whether to inherit the handlers.</p>
+<p><strong><code>BaseCallbackManager.set_handler</code></strong></p>
+<p>Set handler as the only handler on the callback manager.</p>
+<p><code>handler</code> — The handler to set.</p>
+<p><strong><code>BaseCallbackManager.add_tags</code></strong></p>
+<p>Add tags to the callback manager.</p>
+<p><code>tags</code> — The tags to add.</p>
+<p><code>inherit</code> — Whether to inherit the tags.</p>
+<p><strong><code>BaseCallbackManager.add_metadata</code></strong></p>
+<p>Add metadata to the callback manager.</p>
+<p><code>metadata</code> — The metadata to add.</p>
+<p><code>inherit</code> — Whether to inherit the metadata.</p>
+<h2 id="ref-21-sources-and-reuse">Sources and reuse</h2>
+<p>The extended reference contains selected passages from the projects below. The excerpts have been reorganized, shortened and reformatted for CheatNotes. Their original authors retain copyright. Each adapted portion follows the license listed for its source. The starter examples and practice exercise are separate from those excerpts.</p>
+<ul>
+<li>langchain-core 1.9.8 contributors — MIT</li>
+</ul>
+<p><a href="SOURCES.txt">Source list</a> · <a href="reference-sources.zip">License notices and source materials</a></p>
+
+<!-- POST BODY END -->
+</div>
+<nav class="more-guides" aria-label="Related guides"><strong>More in AI Development</strong><div><a href="../keras/">Keras ↗</a><a href="../scikit-learn/">scikit-learn ↗</a><a href="../opencv/">OpenCV ↗</a><a href="../../#cat-10">View all 25</a></div></nav><div class="neighbors" role="navigation" aria-label="Adjacent cheat sheets"><a rel="prev" href="../keras/"><small>← Previous</small><strong>Keras</strong><span>AI Development</span></a><a rel="next" href="../langgraph/"><small>Next →</small><strong>LangGraph</strong><span>AI Development</span></a></div><a class="back" href="../../#library">← All cheat sheets</a></div>
+<aside id="outline"><b data-i="onThisPage">On this page</b><a href="#command-guide">LangChain commands</a><a href="#working-examples">Working examples</a><a href="#quick-reference">Quick reference</a><a href="#set-up-the-example">Set up the example</a><a href="#worked-example">Worked example</a><a href="#verify-the-result">Verify the result</a><a href="#practice-exercise">Practice exercise</a><a href="#troubleshooting">Troubleshooting</a><a href="#official-documentation">Official documentation</a><a href="#ref-1-practice-lab">Practice lab</a><a href="#ref-3-langchain-reference">LangChain reference</a><a href="#ref-4-chat">Chat</a><a href="#ref-5-prompt">Prompt</a><a href="#ref-6-runnables-base">Runnables · Base</a><a href="#ref-7-passthrough">Passthrough</a><a href="#ref-8-chat-models">Chat models</a><a href="#ref-9-json">JSON</a><a href="#ref-10-pydantic">Pydantic</a><a href="#ref-11-messages-base">Messages · Base</a><a href="#ref-12-tools-base">Tools · Base</a><a href="#ref-13-documents-base">Documents · Base</a><a href="#ref-14-vectorstores-base">Vectorstores · Base</a><a href="#ref-15-retrievers">Retrievers</a><a href="#ref-16-output-parsers-base">Output parsers · Base</a><a href="#ref-17-structured">Structured</a><a href="#ref-18-prompts-base">Prompts · Base</a><a href="#ref-19-config">Config</a><a href="#ref-20-callbacks-base">Callbacks · Base</a><a href="#ref-21-sources-and-reuse">Sources and reuse</a></aside></div>
+<div class="floats"><button class="settings" aria-label="Reading settings" title="Settings"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 7h5m4 0h11M2 17h11m4 0h5"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg></button><a href="#top" aria-label="Back to top">↑</a></div>
+<dialog id="prefs"><div class="cap"><strong data-i="settings">Settings</strong><button data-close aria-label="Close">✕</button></div><div id="options"></div></dialog>
+<dialog id="zoom"><button data-close aria-label="Close">✕</button><img alt="Expanded diagram"></dialog>
+</main>
+<footer><div class="wrap"><div class="columns"><div><a class="brand" href="../../"><img src="../../assets/mark.svg" width="36" height="36" alt="">CheatNotes</a><p>Open-source references for programming, databases, and security.</p><a href="mailto:awjunaid@proton.me">awjunaid@proton.me</a></div><div><h2>Explore</h2><a href="../../#library">Cheat sheets</a><a href="../../#bookmarks">Bookmarks</a><a href="../../about/">About us</a></div><div><h2>Community</h2><a href="../../contribution/">Contribute</a><a href="../../contact/">Contact</a><a href="https://github.com/cheatnotes/cheatnotes">GitHub ↗</a></div><div><h2>Policies</h2><a href="../../privacy-policy/">Privacy policy</a><a href="../../terms-and-conditions/">Terms and conditions</a><a href="https://github.com/cheatnotes/cheatnotes/blob/main/SECURITY.md">Security policy ↗</a></div></div><div class="bottom"><span>© <span id="year">2026</span> Cheat Notes For Dummies</span><div><button id="sharelink">Copy page link</button><a href="#top">Back to top ↑</a></div></div></div></footer><div role="status" id="toast"></div><script defer src="../../assets/common.js"></script>
+<script src="../../assets/vendor/purify.js"></script>
+<script src="../../assets/vendor/marked.js"></script>
+<script src="../../assets/markdown.js"></script>
+<script src="../../assets/reader.js"></script><script>if(location.protocol==='file:')for(const a of document.links){const h=a.getAttribute('href');if(h && /^\.\.?\/[^#]*\/(?:#.*)?$|^\.\.?\/?(?:#.*)?$/.test(h))a.href=h.replace(/\/(?=#|$)/,'/index.html')}</script><script src="../../assets/header.js"></script><script src="../../assets/commands.js"></script><a class="support-fallback" href="https://www.buymeacoffee.com/awjunaid" target="_blank" rel="noopener noreferrer">Buy me a coffee ↗</a>
+<script defer data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="awjunaid" data-description="Support me on Buy me a coffee!" data-message="Support my work and help me create more free cybersecurity, programming, and technical resources." data-color="#FF5F5F" data-position="Right" data-x_margin="18" data-y_margin="18"></script></body></html>

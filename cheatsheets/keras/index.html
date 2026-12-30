@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="tR05lOekMlvyW2aQhkb6RSHb5uMJy-KS9ENMnnBA7nk" />
+<meta name="msvalidate.01" content="C478675322B3A175B29EBD6032D910E5" />
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TB678975"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keras Cheat Sheet | CheatNotes</title>
+<meta name="description" content="Keras cheat sheet. Train a compact regression network, save a .keras archive and compare restored predictions.">
+<link rel="canonical" href="https://cheatnotes.github.io/cheatsheets/keras/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="theme-color" content="#f2fcf6">
+<meta name="application-name" content="CheatNotes">
+<meta name="author" content="CheatNotes">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="CheatNotes">
+<meta property="og:url" content="https://cheatnotes.github.io/cheatsheets/keras/">
+<meta property="og:title" content="Keras Cheat Sheet | CheatNotes">
+<meta property="og:description" content="Keras cheat sheet. Train a compact regression network, save a .keras archive and compare restored predictions.">
+<meta property="og:image" content="https://cheatnotes.github.io/social-images/keras.png">
+<meta property="og:image:secure_url" content="https://cheatnotes.github.io/social-images/keras.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Keras Cheat Sheet by CheatNotes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Keras Cheat Sheet | CheatNotes">
+<meta name="twitter:description" content="Keras cheat sheet. Train a compact regression network, save a .keras archive and compare restored predictions.">
+<meta name="twitter:image" content="https://cheatnotes.github.io/social-images/keras-twitter.png">
+<meta name="twitter:image:alt" content="Keras Cheat Sheet by CheatNotes">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Keras Cheat Sheet", "description": "Keras cheat sheet. Train a compact regression network, save a .keras archive and compare restored predictions.", "url": "https://cheatnotes.github.io/cheatsheets/keras/", "mainEntityOfPage": "https://cheatnotes.github.io/cheatsheets/keras/", "author": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/"}, "image": "https://cheatnotes.github.io/social-images/keras.png", "inLanguage": "en", "keywords": ["Keras Cheat Sheet", "AI Development", "Keras examples", "Keras reference"], "articleSection": "AI Development", "publisher": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/", "logo": "https://cheatnotes.github.io/assets/apple-touch-icon.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CheatNotes", "item": "https://cheatnotes.github.io/"}, {"@type": "ListItem", "position": 2, "name": "AI Development", "item": "https://cheatnotes.github.io/#cat-10"}, {"@type": "ListItem", "position": 3, "name": "Keras Cheat Sheet", "item": "https://cheatnotes.github.io/cheatsheets/keras/"}]}]}</script>
+<link rel="stylesheet" href="../../assets/site.css"><meta name="keywords" content="Keras Cheat Sheet, AI Development, Keras examples, Keras reference"><link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/markdown.css">
+<link rel="stylesheet" href="../../assets/header.css">
+<link rel="stylesheet" href="../../assets/commands.css"></head>
+<body id="top">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TB678975" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<header class="mast"><div class="wrap">
+<a class="brand" href="../../" aria-label="CheatNotes home"><img src="../../assets/mark.svg" width="36" height="36" alt=""><span>Cheat<b>Notes</b></span></a>
+<nav aria-label="Main" id="main-nav"><a id="browse" aria-current="true" href="../../#library"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m16 6 4 14" />
+  <path d="M12 6v14" />
+  <path d="M8 8v12" />
+  <path d="M4 4v16" />
+</svg>Cheat sheets</a><a id="saved" href="../../#bookmarks"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+</svg>Bookmarks<span id="count"></span></a><a  href="../../contribution/">Contribute</a><a id="about" href="../../about/">About</a><a class="reach" href="../../contact/">Contact</a></nav>
+<div class="head-tools"><a class="head-find" aria-label="Search cheat sheets" title="Search cheat sheets" href="../../#find-"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" />
+</svg></a>
+<a class="github" href="https://github.com/cheatnotes/cheatnotes.github.io" target="_blank" rel="noopener" aria-label="GitHub repository"><img src="../../assets/github.svg" width="19" height="19" alt=""><span>GitHub</span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg></a>
+<button class="menu-btn" aria-controls="main-nav" aria-expanded="false" aria-label="Open navigation"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <line x1="4" x2="20" y1="12" y2="12" />
+  <line x1="4" x2="20" y1="6" y2="6" />
+  <line x1="4" x2="20" y1="18" y2="18" />
+</svg></button></div>
+</div></header>
+<main id="reader" data-slug="keras">
+<div id="progressline"></div>
+<div class="strip"><div class="crumbs"><a href="../../">Home</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><a href="../../#cat-10">AI Development</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><strong>Keras</strong></div>
+<div class="controls"><button id="sides" data-i="docsBtn">Docs</button><button id="tocToggle" data-i="onThisPage">On this page</button><button id="theme">Light</button><button class="settings" data-i="settings">Settings</button></div></div>
+<div class="columns3">
+<aside id="libraryside" aria-label="Cheat sheet navigation"><div class="libhead"><div class="tabbar"><button id="libtab" aria-pressed="true">Library · 182</button><button id="topictab" aria-pressed="false">Topics</button></div><label class="libsearch"><i class="glyph search-icon"></i><input type="search" id="filtertopic" autocomplete="off" aria-label="Search cheat sheets" placeholder="Search sheets…"></label></div><div id="directory"><details data-category="Programming"><summary>Programming<span>27</span></summary><a href="../assembly-language/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../c/"><img src="../../assets/c.svg" width="17" height="17" alt="">C</a><a href="../csharp/"><img src="../../assets/csharp.svg" width="17" height="17" alt="">C#</a><a href="../cpp/"><img src="../../assets/cplusplus.svg" width="17" height="17" alt="">C++</a><a href="../dart/"><img src="../../assets/dart.svg" width="17" height="17" alt="">Dart</a><a href="../erlang/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Erlang</a><a href="../fortran/"><img src="../../assets/icons/sigma.svg" width="17" height="17" alt="">Fortran</a><a href="../go/"><img src="../../assets/go.svg" width="17" height="17" alt="">Go</a><a href="../java/"><img src="../../assets/java.svg" width="17" height="17" alt="">Java</a><a href="../javascript/"><img src="../../assets/javascript.svg" width="17" height="17" alt="">JavaScript</a><a href="../json/"><img src="../../assets/icons/braces.svg" width="17" height="17" alt="">JSON</a><a href="../julia/"><img src="../../assets/icons/orbit.svg" width="17" height="17" alt="">Julia</a><a href="../kotlin/"><img src="../../assets/kotlin.svg" width="17" height="17" alt="">Kotlin</a><a href="../mastering-python/"><img src="../../assets/icons/book-marked.svg" width="17" height="17" alt="">Mastering Python</a><a href="../matlab/"><img src="../../assets/icons/chart-spline.svg" width="17" height="17" alt="">MATLAB</a><a href="../perl/"><img src="../../assets/perl.svg" width="17" height="17" alt="">Perl</a><a href="../php/"><img src="../../assets/php.svg" width="17" height="17" alt="">PHP</a><a href="../powershell-reference/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">PowerShell Essentials</a><a href="../python/"><img src="../../assets/python.svg" width="17" height="17" alt="">Python</a><a href="../r/"><img src="../../assets/icons/chart-scatter.svg" width="17" height="17" alt="">R</a><a href="../ruby/"><img src="../../assets/ruby.svg" width="17" height="17" alt="">Ruby</a><a href="../rust/"><img src="../../assets/rust.svg" width="17" height="17" alt="">Rust</a><a href="../secure-scripting/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">Secure Scripting</a><a href="../swift/"><img src="../../assets/swift.svg" width="17" height="17" alt="">Swift</a><a href="../typescript/"><img src="../../assets/typescript.svg" width="17" height="17" alt="">TypeScript</a><a href="../webassembly/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">WebAssembly</a><a href="../windows-batch/"><img src="../../assets/icons/file-code.svg" width="17" height="17" alt="">Windows Batch</a></details><details data-category="Databases"><summary>Databases<span>13</span></summary><a href="../database-controls/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Hardening</a><a href="../elasticsearch/"><img src="../../assets/elasticsearch.svg" width="17" height="17" alt="">Elasticsearch</a><a href="../mariadb/"><img src="../../assets/mariadb.svg" width="17" height="17" alt="">MariaDB</a><a href="../mongodb/"><img src="../../assets/mongodb.svg" width="17" height="17" alt="">MongoDB</a><a href="../mysql/"><img src="../../assets/mysql.svg" width="17" height="17" alt="">MySQL</a><a href="../nosql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">NoSQL</a><a href="../oracledb/"><img src="../../assets/oracle.svg" width="17" height="17" alt="">Oracle Database</a><a href="../postgresql/"><img src="../../assets/postgresql.svg" width="17" height="17" alt="">PostgreSQL</a><a href="../redis/"><img src="../../assets/redis.svg" width="17" height="17" alt="">Redis</a><a href="../query-design/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">Secure Query Design</a><a href="../sql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">SQL</a><a href="../mssql/"><img src="../../assets/microsoftsqlserver.svg" width="17" height="17" alt="">SQL Server</a><a href="../sqlite/"><img src="../../assets/sqlite.svg" width="17" height="17" alt="">SQLite</a></details><details data-category="Security"><summary>Security<span>25</span></summary><a href="../access-models/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Access Control Models</a><a href="../cryptography/"><img src="../../assets/icons/lock-keyhole.svg" width="17" height="17" alt="">Applied Cryptography</a><a href="../assessment-scope/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Assessment Scope</a><a href="../defensive-tools/"><img src="../../assets/icons/shield-plus.svg" width="17" height="17" alt="">Defensive Security Tools</a><a href="../dependency-audits/"><img src="../../assets/icons/package-check.svg" width="17" height="17" alt="">Dependency Audits</a><a href="../forensic-response/"><img src="../../assets/icons/fingerprint.svg" width="17" height="17" alt="">Forensic Response</a><a href="../framework-controls/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">Framework Security</a><a href="../hardware-controls/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Hardware Protection</a><a href="../js-sql-injection/"><img src="../../assets/icons/file-lock-2.svg" width="17" height="17" alt="">JavaScript SQL Safety</a><a href="../layer-2-security/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Layer 2 Security</a><a href="../layered-controls/"><img src="../../assets/icons/shield.svg" width="17" height="17" alt="">Layered Defenses</a><a href="../osint-ethics/"><img src="../../assets/icons/scale.svg" width="17" height="17" alt="">OSINT Ethics</a><a href="../owasp-checklist/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">OWASP Review Checklist</a><a href="../owasp-concepts/"><img src="../../assets/icons/book-open.svg" width="17" height="17" alt="">OWASP Risk Concepts</a><a href="../owasp-top-10/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">OWASP Top 10</a><a href="../privilege-review/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Privilege Review</a><a href="../responsible-reporting/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Responsible Disclosure</a><a href="../tool-governance/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Security Tool Controls</a><a href="../session-security/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Session Security</a><a href="../startup-audit/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">Startup Auditing</a><a href="../stored-sqli/"><img src="../../assets/icons/database-backup.svg" width="17" height="17" alt="">Stored SQL Injection Prevention</a><a href="../union-sql-injection-attack/"><img src="../../assets/icons/combine.svg" width="17" height="17" alt="">UNION SQL Injection Prevention</a><a href="../web-ctf/"><img src="../../assets/icons/flag.svg" width="17" height="17" alt="">Web CTF Defense</a><a href="../web-assessment/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Web Security Reviews</a><a href="../browser-security/"><img src="../../assets/icons/panels-top-left.svg" width="17" height="17" alt="">XSS Prevention</a></details><details data-category="Computer Science"><summary>Computer Science<span>11</span></summary><a href="../algorithms/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Algorithms &amp; Data Structures</a><a href="../assembly/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../binary-foundations/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Binary Foundations</a><a href="../computer-circuits/"><img src="../../assets/icons/circuit-board.svg" width="17" height="17" alt="">Computer Circuits</a><a href="../hardware/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Hardware</a><a href="../computer-organization/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Organization</a><a href="../computer-vision/"><img src="../../assets/icons/scan-eye.svg" width="17" height="17" alt="">Computer Vision</a><a href="../deep-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Deep Learning</a><a href="../large-language-models/"><img src="../../assets/icons/messages-square.svg" width="17" height="17" alt="">Large Language Models</a><a href="../local-mac/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Local MAC Addresses</a><a href="../machine-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Machine Learning</a></details><details data-category="Infrastructure"><summary>Infrastructure<span>13</span></summary><a href="../cisco-ios/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">Cisco IOS</a><a href="../cloud-systems/"><img src="../../assets/icons/cloud.svg" width="17" height="17" alt="">Cloud Systems</a><a href="../networking/"><img src="../../assets/icons/globe.svg" width="17" height="17" alt="">Computer Networking</a><a href="../container-controls/"><img src="../../assets/icons/container.svg" width="17" height="17" alt="">Container Security</a><a href="../devops/"><img src="../../assets/icons/infinity.svg" width="17" height="17" alt="">DevOps Engineering</a><a href="../industrial-security/"><img src="../../assets/icons/factory.svg" width="17" height="17" alt="">Industrial Security</a><a href="../ip-headers/"><img src="../../assets/icons/layers.svg" width="17" height="17" alt="">IP Packet Headers</a><a href="../network-boundaries/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Network Boundaries</a><a href="../service-ports/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Network Service Ports</a><a href="../tcp-ip/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">TCP/IP</a><a href="../tcpdump/"><img src="../../assets/icons/cable.svg" width="17" height="17" alt="">tcpdump</a><a href="../windows-cmd/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Windows CMD</a><a href="../wireshark/"><img src="../../assets/icons/activity.svg" width="17" height="17" alt="">Wireshark Filters</a></details><details data-category="Further Reading"><summary>Further Reading<span>8</span></summary><a href="../arp-defense/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">ARP Defense</a><a href="../database-systems/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Systems</a><a href="../kali-administration/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Kali Linux Administration</a><a href="../quantum-foundations/"><img src="../../assets/icons/atom.svg" width="17" height="17" alt="">Quantum Mechanics</a><a href="../search-operators/"><img src="../../assets/icons/search.svg" width="17" height="17" alt="">Search Operators</a><a href="../security-reporting/"><img src="../../assets/icons/file-check-2.svg" width="17" height="17" alt="">Security Assessment Reporting</a><a href="../social-engineering-defense/"><img src="../../assets/icons/users-round.svg" width="17" height="17" alt="">Social Engineering Defense</a><a href="../human-brain/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">The Human Brain</a></details><details data-category="Frameworks"><summary>Frameworks<span>20</span></summary><a href="../angular/"><img src="../../assets/icons/fw-angular.svg" width="17" height="17" alt="">Angular</a><a href="../aspnet-core/"><img src="../../assets/icons/fw-aspnet-core.svg" width="17" height="17" alt="">ASP.NET Core</a><a href="../astro/"><img src="../../assets/icons/fw-astro.svg" width="17" height="17" alt="">Astro</a><a href="../django/"><img src="../../assets/icons/fw-django.svg" width="17" height="17" alt="">Django</a><a href="../express/"><img src="../../assets/icons/fw-express.svg" width="17" height="17" alt="">Express.js</a><a href="../fastapi/"><img src="../../assets/icons/fw-fastapi.svg" width="17" height="17" alt="">FastAPI</a><a href="../fastify/"><img src="../../assets/icons/fw-fastify.svg" width="17" height="17" alt="">Fastify</a><a href="../flask/"><img src="../../assets/icons/fw-flask.svg" width="17" height="17" alt="">Flask</a><a href="../flutter/"><img src="../../assets/icons/fw-flutter.svg" width="17" height="17" alt="">Flutter</a><a href="../laravel/"><img src="../../assets/icons/fw-laravel.svg" width="17" height="17" alt="">Laravel</a><a href="../nestjs/"><img src="../../assets/icons/fw-nestjs.svg" width="17" height="17" alt="">NestJS</a><a href="../nextjs/"><img src="../../assets/icons/fw-nextjs.svg" width="17" height="17" alt="">Next.js</a><a href="../nuxt/"><img src="../../assets/icons/fw-nuxt.svg" width="17" height="17" alt="">Nuxt</a><a href="../react/"><img src="../../assets/icons/fw-react.svg" width="17" height="17" alt="">React</a><a href="../rails/"><img src="../../assets/icons/fw-rails.svg" width="17" height="17" alt="">Ruby on Rails</a><a href="../solidjs/"><img src="../../assets/icons/fw-solidjs.svg" width="17" height="17" alt="">SolidJS</a><a href="../spring-boot/"><img src="../../assets/icons/fw-spring-boot.svg" width="17" height="17" alt="">Spring Boot</a><a href="../svelte/"><img src="../../assets/icons/fw-svelte.svg" width="17" height="17" alt="">Svelte</a><a href="../sveltekit/"><img src="../../assets/icons/fw-sveltekit.svg" width="17" height="17" alt="">SvelteKit</a><a href="../vue/"><img src="../../assets/icons/fw-vue.svg" width="17" height="17" alt="">Vue.js</a></details><details data-category="DevOps Tools"><summary>DevOps Tools<span>20</span></summary><a href="../ansible/"><img src="../../assets/icons/ops-ansible.svg" width="17" height="17" alt="">Ansible</a><a href="../argo-cd/"><img src="../../assets/icons/ops-argo-cd.svg" width="17" height="17" alt="">Argo CD</a><a href="../caddy/"><img src="../../assets/icons/ops-caddy.svg" width="17" height="17" alt="">Caddy</a><a href="../circleci/"><img src="../../assets/icons/ops-circleci.svg" width="17" height="17" alt="">CircleCI</a><a href="../docker/"><img src="../../assets/icons/ops-docker.svg" width="17" height="17" alt="">Docker</a><a href="../git/"><img src="../../assets/icons/ops-git.svg" width="17" height="17" alt="">Git</a><a href="../github-actions/"><img src="../../assets/icons/ops-github-actions.svg" width="17" height="17" alt="">GitHub Actions</a><a href="../gitlab-ci/"><img src="../../assets/icons/ops-gitlab-ci.svg" width="17" height="17" alt="">GitLab CI/CD</a><a href="../grafana/"><img src="../../assets/icons/ops-grafana.svg" width="17" height="17" alt="">Grafana</a><a href="../helm/"><img src="../../assets/icons/ops-helm.svg" width="17" height="17" alt="">Helm</a><a href="../jenkins/"><img src="../../assets/icons/ops-jenkins.svg" width="17" height="17" alt="">Jenkins</a><a href="../kubernetes/"><img src="../../assets/icons/ops-kubernetes.svg" width="17" height="17" alt="">Kubernetes</a><a href="../nginx/"><img src="../../assets/icons/ops-nginx.svg" width="17" height="17" alt="">NGINX</a><a href="../opentelemetry/"><img src="../../assets/icons/ops-opentelemetry.svg" width="17" height="17" alt="">OpenTelemetry</a><a href="../opentofu/"><img src="../../assets/icons/ops-opentofu.svg" width="17" height="17" alt="">OpenTofu</a><a href="../podman/"><img src="../../assets/icons/ops-podman.svg" width="17" height="17" alt="">Podman</a><a href="../prometheus/"><img src="../../assets/icons/ops-prometheus.svg" width="17" height="17" alt="">Prometheus</a><a href="../pulumi/"><img src="../../assets/icons/ops-pulumi.svg" width="17" height="17" alt="">Pulumi</a><a href="../terraform/"><img src="../../assets/icons/ops-terraform.svg" width="17" height="17" alt="">Terraform</a><a href="../traefik/"><img src="../../assets/icons/ops-traefik.svg" width="17" height="17" alt="">Traefik</a></details><details data-category="Cloud"><summary>Cloud<span>20</span></summary><a href="../linode/"><img src="../../assets/icons/cl-linode.svg" width="17" height="17" alt="">Akamai Linode</a><a href="../alibaba-cloud/"><img src="../../assets/icons/cl-alibaba-cloud.svg" width="17" height="17" alt="">Alibaba Cloud</a><a href="../aws/"><img src="../../assets/icons/cl-aws.svg" width="17" height="17" alt="">AWS</a><a href="../backblaze/"><img src="../../assets/icons/cl-backblaze.svg" width="17" height="17" alt="">Backblaze B2</a><a href="../cloudflare/"><img src="../../assets/icons/cl-cloudflare.svg" width="17" height="17" alt="">Cloudflare Workers</a><a href="../digitalocean/"><img src="../../assets/icons/cl-digitalocean.svg" width="17" height="17" alt="">DigitalOcean</a><a href="../firebase/"><img src="../../assets/icons/cl-firebase.svg" width="17" height="17" alt="">Firebase Hosting</a><a href="../google-cloud/"><img src="../../assets/icons/cl-google-cloud.svg" width="17" height="17" alt="">Google Cloud</a><a href="../hetzner/"><img src="../../assets/icons/cl-hetzner.svg" width="17" height="17" alt="">Hetzner Cloud</a><a href="../ibm-cloud/"><img src="../../assets/icons/cl-ibm-cloud.svg" width="17" height="17" alt="">IBM Cloud</a><a href="../azure/"><img src="../../assets/icons/cl-azure.svg" width="17" height="17" alt="">Microsoft Azure</a><a href="../netlify/"><img src="../../assets/icons/cl-netlify.svg" width="17" height="17" alt="">Netlify</a><a href="../openstack/"><img src="../../assets/icons/cl-openstack.svg" width="17" height="17" alt="">OpenStack</a><a href="../oracle-cloud/"><img src="../../assets/icons/cl-oracle-cloud.svg" width="17" height="17" alt="">Oracle Cloud Infrastructure</a><a href="../railway/"><img src="../../assets/icons/cl-railway.svg" width="17" height="17" alt="">Railway</a><a href="../render/"><img src="../../assets/icons/cl-render.svg" width="17" height="17" alt="">Render</a><a href="../snowflake/"><img src="../../assets/icons/cl-snowflake.svg" width="17" height="17" alt="">Snowflake</a><a href="../supabase/"><img src="../../assets/icons/cl-supabase.svg" width="17" height="17" alt="">Supabase</a><a href="../vercel/"><img src="../../assets/icons/cl-vercel.svg" width="17" height="17" alt="">Vercel</a><a href="../vultr/"><img src="../../assets/icons/cl-vultr.svg" width="17" height="17" alt="">Vultr</a></details><details data-category="AI Development" open><summary>AI Development<span>25</span></summary><a href="../ai-agents/"><img src="../../assets/icons/cl-ai-agents.svg" width="17" height="17" alt="">AI Agents</a><a href="../ai-coding/"><img src="../../assets/icons/cl-ai-coding.svg" width="17" height="17" alt="">AI-Assisted Coding</a><a href="../claude/"><img src="../../assets/icons/ai-claude.svg" width="17" height="17" alt="">Claude API</a><a href="../claude-code/"><img src="../../assets/icons/ai-claude-code.svg" width="17" height="17" alt="">Claude Code</a><a href="../cursor/"><img src="../../assets/icons/ai-cursor.svg" width="17" height="17" alt="">Cursor</a><a href="../gemini/"><img src="../../assets/icons/ai-gemini.svg" width="17" height="17" alt="">Google Gemini API</a><a href="../gradio/"><img src="../../assets/icons/ai-gradio.svg" width="17" height="17" alt="">Gradio</a><a href="../hugging-face/"><img src="../../assets/icons/ai-hugging-face.svg" width="17" height="17" alt="">Hugging Face Transformers</a><a href="../keras/" aria-current="page" class="current"><img src="../../assets/icons/ai-keras.svg" width="17" height="17" alt="">Keras</a><a href="../langchain/"><img src="../../assets/icons/ai-langchain.svg" width="17" height="17" alt="">LangChain</a><a href="../langgraph/"><img src="../../assets/icons/ai-langgraph.svg" width="17" height="17" alt="">LangGraph</a><a href="../mlflow/"><img src="../../assets/icons/ai-mlflow.svg" width="17" height="17" alt="">MLflow</a><a href="../mcp/"><img src="../../assets/icons/cl-mcp.svg" width="17" height="17" alt="">Model Context Protocol</a><a href="../n8n/"><img src="../../assets/icons/ai-n8n.svg" width="17" height="17" alt="">n8n</a><a href="../ollama/"><img src="../../assets/icons/ai-ollama.svg" width="17" height="17" alt="">Ollama</a><a href="../onnx/"><img src="../../assets/icons/ai-onnx.svg" width="17" height="17" alt="">ONNX Runtime</a><a href="../openai/"><img src="../../assets/icons/ai-openai.svg" width="17" height="17" alt="">OpenAI Responses API</a><a href="../opencv/"><img src="../../assets/icons/ai-opencv.svg" width="17" height="17" alt="">OpenCV</a><a href="../pytorch/"><img src="../../assets/icons/ai-pytorch.svg" width="17" height="17" alt="">PyTorch</a><a href="../qdrant/"><img src="../../assets/icons/ai-qdrant.svg" width="17" height="17" alt="">Qdrant</a><a href="../rag/"><img src="../../assets/icons/cl-rag.svg" width="17" height="17" alt="">Retrieval-Augmented Generation</a><a href="../scikit-learn/"><img src="../../assets/icons/ai-scikit-learn.svg" width="17" height="17" alt="">scikit-learn</a><a href="../streamlit/"><img src="../../assets/icons/ai-streamlit.svg" width="17" height="17" alt="">Streamlit</a><a href="../tensorflow/"><img src="../../assets/icons/ai-tensorflow.svg" width="17" height="17" alt="">TensorFlow</a><a href="../token-efficiency/"><img src="../../assets/icons/cl-token-efficiency.svg" width="17" height="17" alt="">Token Efficiency</a></details></div><div id="topiclinks" hidden><a href="#command-guide">Keras commands</a><a href="#working-examples">Working examples</a><a href="#requirementstxt">requirements.txt</a><a href="#trainpy">train.py</a><a href="#checkpy">check.py</a><a href="#ref-1-practice-lab">Practice lab</a><a href="#ref-3-keras-reference">Keras reference</a><a href="#ref-4-sequential">Sequential</a><a href="#ref-5-model">Model</a><a href="#ref-6-dense">Dense</a><a href="#ref-7-conv2d">Conv2d</a><a href="#ref-8-dropout">Dropout</a><a href="#ref-9-batch-normalization">Batch normalization</a><a href="#ref-10-trainer">Trainer</a><a href="#ref-11-adam">Adam</a><a href="#ref-12-early-stopping">Early stopping</a><a href="#ref-13-model-checkpoint">Model checkpoint</a><a href="#ref-14-losses">Losses</a><a href="#ref-15-saving-api">Saving API</a><a href="#ref-16-sources-and-reuse">Sources and reuse</a></div><small role="status" id="none" hidden data-i="noMatches">No matches.</small></aside>
+<div id="paper"><div class="banner">
+<a class="eyebrow" href="../../#cat-10"><img src="../../assets/icons/ai-keras.svg" alt="">AI Development</a><h1>Keras Cheat Sheet<span>.</span></h1>
+<p>Train a compact regression network, save a .keras archive and compare restored predictions.</p>
+<div class="controls"><span class="filetag">HTML</span><a href="README.md"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M10 12.5 8 15l2 2.5" />
+  <path d="m14 12.5 2 2.5-2 2.5" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z" />
+</svg><span data-i="viewSource">View source</span></a><a href="keras-cheat-sheet.pdf" download><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <polyline points="7 10 12 15 17 10" />
+  <line x1="12" x2="12" y1="15" y2="3" />
+</svg>PDF</a><a download="keras-starter.zip" href="starter.zip">Starter ZIP</a><a href="reference-sources.zip" download>Sources</a><button id="share" data-i="copyLink">Copy link</button><button id="mark">Bookmark</button></div></div>
+
+<div id="docbody" class="markdown-body">
+<!-- POST BODY START -->
+<p>Train a compact regression network, save a .keras archive and compare restored predictions.</p>
+<p>Fit a one-feature regression using the TensorFlow backend. The synthetic response is twice the input plus one. Save the full model and check numerical equality across a fresh Python process.</p>
+<section id="cli-reference"><h2 id="command-guide">Keras commands</h2><p>The examples target Keras 3 with TensorFlow as the backend. Select a backend before importing Keras. For the optional PyTorch command install torch separately.</p><p>Start in the examples folder from Starter ZIP. Follow the setup steps once, then choose individual Bash commands by task. Check covers diagnostics. Change includes local writes, service actions and inference requests. Remove marks cleanup. Review file paths, permissions and usage costs before running a command.</p><p><a href="https://keras.io/api/">Official reference</a> · 30 commands</p><div class="cli-jump"><a href="#working-examples">3 code examples ↓</a><a href="#cli-group-0">Prepare the workspace</a><a href="#cli-group-1">Run the three included examples</a><a href="#cli-group-2">Model structure</a><a href="#cli-group-3">Optimization and portability</a></div><div class="cli-group"><h3 id="cli-group-0">Prepare the workspace</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Use Python 3.12 for the included fixtures. Confirm the interpreter before installing dependencies.</p><pre><code class="language-bash">python --version</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Create a clean environment in the extracted examples folder to avoid dependency conflicts.</p><pre><code class="language-bash">python -m venv .venv</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Select the environment in Bash. Run the remaining Python commands in this shell.</p><pre><code class="language-bash">source .venv/bin/activate</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Verify that the shell resolves Python to the intended virtual environment.</p><pre><code class="language-bash">python -c &#x27;import sys; print(sys.executable)&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Install the direct dependency versions supplied with the examples. Resolve any platform-specific wheel differences before continuing.</p><pre><code class="language-bash">python -m pip install -r requirements.txt</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect the main distribution version, installation path and dependencies.</p><pre><code class="language-bash">python -m pip show keras</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Detect inconsistent installed package requirements before importing the library.</p><pre><code class="language-bash">python -m pip check</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Smoke-test the import without making an inference request.</p><pre><code class="language-bash">python -c &#x27;import keras; print(&quot;Import OK&quot;)&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Record the full resolved environment in a new file. Review private package URLs before sharing.</p><pre><code class="language-bash">python -m pip freeze &gt; lab-lock.txt</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Compare installed packages with the environment used to reproduce an issue.</p><pre><code class="language-bash">python -m pip list --format=columns</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-1">Run the three included examples</h3><div class="cli-item" data-effect="Change"><p><strong>Change</strong> Check syntax before running the shape.py example. This does not execute application logic.</p><pre><code class="language-bash">python -m py_compile shape.py</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Inspect a functional model. The model reports nine trainable parameters.</p><pre><code class="language-bash">python shape.py</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Check syntax before running the optimize.py example. This does not execute application logic.</p><pre><code class="language-bash">python -m py_compile optimize.py</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Learn a scalar with one batch. The slope approaches two and an input of three yields approximately six.</p><pre><code class="language-bash">python optimize.py</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Check syntax before running the restore.py example. This does not execute application logic.</p><pre><code class="language-bash">python -m py_compile restore.py</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Verify a native Keras archive. The prediction check passes and temporary files are removed.</p><pre><code class="language-bash">python restore.py</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-2">Model structure</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Confirm the selected computational backend.</p><pre><code class="language-bash">python -c &#x27;import keras; print(keras.backend.backend())&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check the default floating-point precision.</p><pre><code class="language-bash">python -c &#x27;import keras; print(keras.backend.floatx())&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect the active layer precision policy before training.</p><pre><code class="language-bash">python -c &#x27;import keras; print(keras.mixed_precision.global_policy())&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Verify that the symbolic batch dimension remains variable.</p><pre><code class="language-bash">python -c &#x27;import keras; print(keras.Input(shape=(8,)).shape)&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Read a layer configuration without allocating weights.</p><pre><code class="language-bash">python -c &#x27;import keras; print(keras.layers.Dense(4).get_config()[&quot;units&quot;])&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Predict the valid convolution output dimensions.</p><pre><code class="language-bash">python -c &#x27;import keras; print(keras.layers.Conv2D(8,3).compute_output_shape((None,32,32,3)))&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Trace sequence length and embedding width.</p><pre><code class="language-bash">python -c &#x27;import keras; print(keras.layers.Embedding(12,4).compute_output_shape((None,5)))&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Count ten weights plus two bias terms.</p><pre><code class="language-bash">python -c &#x27;import keras; print(keras.Sequential([keras.Input((5,)),keras.layers.Dense(2)]).count_params())&#x27;</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-3">Optimization and portability</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Read the default learning rate from optimizer metadata.</p><pre><code class="language-bash">python -c &#x27;import keras; print(keras.optimizers.Adam().get_config()[&quot;learning_rate&quot;])&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Compute squared error on one labeled prediction.</p><pre><code class="language-bash">python -c &#x27;import keras; print(keras.losses.MeanSquaredError()([[1.]],[[3.]]))&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Normalize scores using the backend-neutral operations interface.</p><pre><code class="language-bash">python -c &#x27;import keras; print(keras.ops.softmax(keras.ops.convert_to_tensor([1.,2.])))&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect the activation name persisted by serialization.</p><pre><code class="language-bash">python -c &#x27;import keras; print(keras.activations.serialize(keras.activations.relu))&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Build the example with the explicitly selected TensorFlow backend.</p><pre><code class="language-bash">KERAS_BACKEND=tensorflow python shape.py</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Compare the same model summary using an installed torch backend.</p><pre><code class="language-bash">KERAS_BACKEND=torch python shape.py</code></pre></div>
+</div></section>
+<section class="workshop"><h2 id="working-examples">Working examples</h2><p>Extract Starter ZIP and open the examples directory in a terminal. Each file runs independently with the dependencies described here. Use a fresh folder for scripts that write files. Leave RUN_LIVE and RUN_UI unset for the local tests.</p><p><strong>Install in an isolated Python 3.12 environment</strong></p><pre><code class="language-bash">python -m pip install keras==3.16.0 tensorflow-cpu==2.22.1 numpy==2.2.6</code></pre><h3 id="recipe-1">1. Inspect a functional model</h3><p>Connect layers explicitly so the input width is known before training. A dense layer with two inputs and three units holds six weights and three bias terms.</p><p>Save as <code>shape.py</code> and run <code>python shape.py</code>.</p><pre><code class="language-python">import keras
+
+inputs = keras.Input(shape=(2,))
+outputs = keras.layers.Dense(3, activation=&quot;relu&quot;)(inputs)
+model = keras.Model(inputs, outputs)
+assert model.count_params() == 9
+model.summary()</code></pre><blockquote><p><strong>Expected result</strong> · The model reports nine trainable parameters.</p></blockquote><h3 id="recipe-2">2. Learn a scalar with one batch</h3><p>Initialize the kernel to zero and remove the bias to isolate one parameter. Repeated train_on_batch calls avoid a separate input pipeline for this tiny fixture.</p><p>Save as <code>optimize.py</code> and run <code>python optimize.py</code>.</p><pre><code class="language-python">import numpy as np
+import keras
+
+m = keras.Sequential([keras.Input((1,)),
+    keras.layers.Dense(1, use_bias=False, kernel_initializer=&quot;zeros&quot;)])
+m.compile(optimizer=keras.optimizers.SGD(0.1), loss=&quot;mse&quot;)
+x = np.array([[1.], [2.]], dtype=&quot;float32&quot;)
+for _ in range(20):
+    m.train_on_batch(x, 2 * x)
+y = keras.ops.convert_to_numpy(m(x * 3, training=False))
+np.testing.assert_allclose(y[0], [6.], atol=0.001)
+print(y[0])</code></pre><blockquote><p><strong>Expected result</strong> · The slope approaches two and an input of three yields approximately six.</p></blockquote><h3 id="recipe-3">3. Verify a native Keras archive</h3><p>Store architecture and weights in a temporary .keras file. Compare predictions on identical inputs to detect changes during serialization.</p><p>Save as <code>restore.py</code> and run <code>python restore.py</code>.</p><pre><code class="language-python">import tempfile
+from pathlib import Path
+import numpy as np
+import keras
+
+m = keras.Sequential([keras.Input((2,)), keras.layers.Dense(1)])
+x = np.ones((2, 2), dtype=&quot;float32&quot;)
+with tempfile.TemporaryDirectory() as folder:
+    path = Path(folder) / &quot;tiny.keras&quot;
+    m.save(path)
+    restored = keras.models.load_model(path)
+    as_array = keras.ops.convert_to_numpy
+    np.testing.assert_allclose(as_array(m(x)), as_array(restored(x)))
+print(&quot;Archive verified&quot;)</code></pre><blockquote><p><strong>Expected result</strong> · The prediction check passes and temporary files are removed.</p></blockquote></section>
+<h2 id="quick-reference">Quick reference</h2>
+<table>
+<thead>
+<tr>
+<th>API or concept</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Input</code></td>
+<td>Declare feature dimensions</td>
+</tr>
+<tr>
+<td><code>Dense</code></td>
+<td>Trainable affine transform</td>
+</tr>
+<tr>
+<td><code>compile</code></td>
+<td>Set optimizer and objective</td>
+</tr>
+<tr>
+<td><code>train_on_batch</code></td>
+<td>One optimizer update</td>
+</tr>
+<tr>
+<td><code>load_model</code></td>
+<td>Restore a saved network</td>
+</tr>
+</tbody></table>
+<h2 id="set-up-the-example">Set up the example</h2>
+<p>Extract the Starter ZIP into a new folder. It contains the files shown below and GUIDE.md. Use Python 3.12 and a separate virtual environment. The activation command below uses a POSIX shell. On Windows PowerShell use <code>.\.venv\Scripts\Activate.ps1</code>.</p>
+<pre><code class="language-bash">python -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+</code></pre>
+<h3 id="requirementstxt">requirements.txt</h3>
+<pre><code class="language-text">tensorflow-cpu==2.20.0
+numpy==2.2.6
+</code></pre>
+<h2 id="worked-example">Worked example</h2>
+<h3 id="trainpy"><code>train.py</code></h3>
+<pre><code class="language-python">import numpy as np
+import keras
+
+keras.utils.set_random_seed(9)
+x = np.array([[-2], [-1], [0], [1], [2]], dtype="float32")
+y = 2 * x + 1
+model = keras.Sequential([
+    keras.Input(shape=(1,)),
+    keras.layers.Dense(1, kernel_initializer="zeros")
+])
+model.compile(optimizer=keras.optimizers.SGD(0.1), loss="mse")
+for step in range(60):
+    model.train_on_batch(x, y)
+pred = model(x, training=False).numpy()
+print("Final MSE", float(np.mean((pred - y) ** 2)))
+model.save("line.keras")
+np.save("expected.npy", pred)
+</code></pre>
+<pre><code class="language-bash">python train.py
+</code></pre>
+<p>Expect a final mean squared error close to zero. Computing it from a fresh forward pass avoids confusing an accumulated training metric with the final error.</p>
+<h2 id="verify-the-result">Verify the result</h2>
+<h3 id="checkpy"><code>check.py</code></h3>
+<pre><code class="language-python">import keras
+import numpy as np
+
+loaded = keras.models.load_model("line.keras")
+x = np.arange(-2, 3, dtype="float32")[:, None]
+actual = loaded(x, training=False).numpy()
+np.testing.assert_allclose(actual, np.load("expected.npy"), atol=1e-6)
+print(loaded(np.array([[3.]], dtype="float32")).numpy())
+</code></pre>
+<pre><code class="language-bash">python check.py
+</code></pre>
+<p>The archive restores the layer structure and learned weights. The new input 3 should produce a value near 7. Run both files from the same directory.</p>
+<h2 id="practice-exercise">Practice exercise</h2>
+<p>Remove the bias by passing use_bias=False to Dense. The best slope still approaches 2, but the residual offset leaves an error near one.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<p><strong>Backend import fails</strong> — Use a fresh environment with the listed TensorFlow package and set KERAS_BACKEND=tensorflow before importing Keras.</p>
+<p><strong>Load fails on a custom layer</strong> — Register the custom class with Keras serialization and import that registration before loading.</p>
+<h2 id="official-documentation">Official documentation</h2>
+<p><a href="https://keras.io/guides/serialization_and_saving/">Keras reference</a></p>
+
+<h2 id="ref-1-practice-lab">Practice lab</h2>
+<h3 id="ref-2-validation-improves-after-the-final-epoch-is-discarded">Validation improves after the final epoch is discarded</h3>
+<p>Track validation loss and the exact checkpoint selected by a callback. Reload it in a new process and repeat predictions on fixed rows. Check whether the restored model contains optimizer state before resuming training and compare the first resumed update.</p>
+<h2 id="ref-3-keras-reference">Keras reference</h2>
+<p>The API notes below are grouped by resource or module. The source links identify the library and version behind each excerpt. Check that version against the dependencies in your project.</p>
+<p>The following sections adapt project documentation. Examples are independent excerpts and may require the surrounding setup in their linked sources.</p>
+<h2 id="ref-4-sequential">Sequential</h2>
+<p><a href="https://pypi.org/project/keras/3.16.0/">Source · keras 3.16.0</a></p>
+<p>Module file · <code>keras/src/models/sequential.py</code></p>
+<p><code>Sequential</code> groups a linear stack of layers into a <code>Model</code>.</p>
+<p><strong><code>Sequential.add</code></strong></p>
+<p>Adds a layer instance on top of the layer stack.</p>
+<p><strong><code>Sequential.pop</code></strong></p>
+<p>Removes the last layer in the model.</p>
+<p><code>Args</code> — the layer. Defaults to <code>True</code>.</p>
+<h2 id="ref-5-model">Model</h2>
+<p><a href="https://pypi.org/project/keras/3.16.0/">Source · keras 3.16.0</a></p>
+<p>Module file · <code>keras/src/models/model.py</code></p>
+<p>A model grouping layers into an object with training/inference features.</p>
+<p><code>Note</code> — Only dicts, lists, and tuples of input tensors are supported. Nested inputs are not supported (e.g. lists of list or dicts of dict).</p>
+<p>A new Functional API model can also be created by using the intermediate tensors. This enables you to quickly extract sub-components of the model.</p>
+<p><strong><code>Model.get_layer</code></strong></p>
+<p>Retrieves a layer based on either its name (unique) or index.</p>
+<p>If <code>name</code> and <code>index</code> are both provided, <code>index</code> will take precedence. Indices are based on order of horizontal graph traversal (bottom-up).</p>
+<p><code>name</code> — String, name of layer.</p>
+<p><code>index</code> — Integer, index of layer.</p>
+<p><strong><code>Model.summary</code></strong></p>
+<p>Prints a string summary of the network.</p>
+<p><code>Args</code> — (e.g. set this to adapt the display to different terminal window sizes).</p>
+<p><code>positions</code> — Relative or absolute positions of log elements in each line. If not provided, becomes <code>[0.3, 0.6, 0.70, 1.]</code>. Defaults to <code>None</code>.</p>
+<p><code>print_fn</code> — Print function to use. By default, prints to <code>stdout</code>. If <code>stdout</code> doesn't work in your environment, change to <code>print</code>. It will be called on each line of the summary. You can set it to a custom function in order to capture the string summary.</p>
+<p><code>expand_nested</code> — Whether to expand the nested models. Defaults to <code>False</code>.</p>
+<p><code>show_trainable</code> — Whether to show if a layer is trainable. Defaults to <code>False</code>.</p>
+<p><code>layer_range</code> — a list or tuple of 2 strings, which is the starting layer name and ending layer name (both inclusive) indicating the range of layers to be printed in summary. It also accepts regex patterns instead of exact names. In this case, the start predicate will be the first element that matches <code>layer_range[0]</code> and the end predicate will be the last element that matches <code>layer_range[1]</code>. By default <code>None</code> considers all layers of the model.</p>
+<p><strong><code>Model.save</code></strong></p>
+<p>Saves a model as a <code>.keras</code> file.</p>
+<p>Note that <code>model.save()</code> is an alias for <code>keras.saving.save_model()</code>.</p>
+<p>Thus models can be reinstantiated in the exact same state.</p>
+<p><code>Args</code> — The path where to save the model. Must end in <code>.keras</code> (unless saving the model as an unzipped directory via <code>zipped=False</code>).</p>
+<p><code>overwrite</code> — Whether we should overwrite any existing model at the target location, or instead ask the user via an interactive prompt.</p>
+<p><code>zipped</code> — Whether to save the model as a zipped <code>.keras</code> archive (default when saving locally), or as an unzipped directory (default when saving on the Hugging Face Hub).</p>
+<p><strong><code>Model.save_weights</code></strong></p>
+<p>Saves all weights to a single file or sharded files.</p>
+<p>By default, the weights will be saved in a single <code>.weights.h5</code> file. If sharding is enabled (<code>max_shard_size</code> is not <code>None</code>), the weights will be saved in multiple files, each with a size at most <code>max_shard_size</code> (in GB). Additionally, a configuration file <code>.weights.json</code> will contain the metadata for the sharded files.</p>
+<p><code>Args</code> — will be saved. When sharding, the filepath must end in <code>.weights.json</code>. If <code>.weights.h5</code> is provided, it will be overridden.</p>
+<p><code>overwrite</code> — Whether to overwrite any existing weights at the target location or instead ask the user via an interactive prompt.</p>
+<p><code>max_shard_size</code> — <code>int</code> or <code>float</code>. Maximum size in GB for each sharded file. If <code>None</code>, no sharding will be done. Defaults to <code>None</code>.</p>
+<p><strong><code>Model.load_weights</code></strong></p>
+<p>Load the weights from a single file or sharded files.</p>
+<p>Weights are loaded based on the network's topology. This means the architecture should be the same as when the weights were saved. Note that layers that don't have weights are not taken into account in the topological ordering, so adding or removing layers is fine as long as they don't have weights.</p>
+<p>If you have modified your model, for instance by adding a new layer (with weights) or by changing the shape of the weights of a layer, you can choose to ignore errors and continue loading by setting <code>skip_mismatch=True</code>. In this case any layer with mismatching weights will be skipped. A warning will be displayed for each skipped layer.</p>
+<p>When loading sharded weights, it is important to specify <code>filepath</code> that ends with <code>*.weights.json</code> which is used as the configuration file. Additionally, the sharded files <code>*_xxxxx.weights.h5</code> must be in the same directory as the configuration file.</p>
+<p><code>Args</code> — will be saved. When sharding, the filepath must end in <code>.weights.json</code>.</p>
+<p><code>skip_mismatch</code> — Boolean, whether to skip loading of layers where there is a mismatch in the number of weights, or a mismatch in the shape of the weights.</p>
+<p><strong><code>Model.get_quantization_layer_structure</code></strong></p>
+<p>Returns the quantization structure for the model.</p>
+<p>This method is intended to be overridden by model authors to provide topology information required for structure-aware quantization modes like 'gptq'.</p>
+<p><code>Returns</code> — <code>{'pre_block_layers': [list], 'sequential_blocks': [list]}</code> or <code>None</code> if the mode does not require structure or is not supported. <code>'pre_block_layers'</code> is a list of layers that the inputs should be passed through, before being passed to the sequential blocks. For example, inputs to an LLM must first be passed through an embedding layer, followed by the transformer. <code>'pre_block_layers'</code> may be left out, and each value is a list or a tuple. A structure with any other key is refused with a <code>ValueError</code>.</p>
+<p><strong><code>Model.quantize</code></strong></p>
+<p>Quantize the weights of the model.</p>
+<p>Note that the model must be built first before calling this method. <code>quantize</code> will recursively call <code>quantize(...)</code> in all layers and will be skipped if the layer doesn't implement the function.</p>
+<p>This method can be called by passing a <code>mode</code> string, which uses the default configuration for that mode. Alternatively, a <code>config</code> object can be passed to customize the behavior of the quantization (e.g. to use specific quantizers for weights or activations).</p>
+<p>For the <code>"gptq"</code> and <code>"awq"</code> modes, quantization is restricted to the layers inside the structure's <code>"sequential_blocks"</code> (provided via <code>config.quantization_layer_structure</code> or the model's <code>get_quantization_layer_structure(mode)</code> hook) that list the mode in their <code>variable_serialization_spec</code>: <code>Dense</code>, <code>EinsumDense</code> and custom layers that opt in (a custom layer also needs a <code>kernel</code> property, which the calibrator reads the float weight through). All other layers are left in their original precision. These modes are run only here: each layer stays float until the calibration has its statistics, and is then quantized in one step.</p>
+<p>The call collects a <code>QuantizationReport</code> describing which layers were quantized and which were skipped (and why). The report is returned and also stored on the model as <code>model._quantization_report</code>. A single summary warning is emitted if any layers could not be quantized because they do not support quantization. For a per-layer view of storage sizes, call <code>model.quantization_summary()</code>.</p>
+<p>An error other than <code>NotImplementedError</code> from <code>layer.quantize</code>, <code>run.add</code> or the calibration stops the call. The layers quantized before it stay quantized, <code>model._quantization_report</code> lists them, and the compiled functions are reset when at least one layer changed.</p>
+<p><code>config</code> — The configuration object specifying additional quantization options. This argument allows to configure the weight and activation quantizers. It must be an instance of <code>keras.quantizers.QuantizationConfig</code>.</p>
+<p><code>filters</code> — Optional filters to apply to the quantization. Can be a regex string, a list of regex strings, or a callable. Only the layers which match the filter conditions will be quantized.</p>
+<p><code>verbose</code> — Whether to print the quantization report. Defaults to <code>True</code>. kwargs: Additional keyword arguments.</p>
+<p><strong><code>Model.quantization_summary</code></strong></p>
+<p>Print a per-quantized-layer summary of the model.</p>
+<p>For every quantized layer this reports the layer path, its own dtype policy (its entry, for a layer that holds a <code>DTypePolicyMap</code>), the storage dtype of its quantized weight, and the bytes the weight</p>
+<p><code>stores</code> — codes, scale, zero point, group index and input scales. A mode that keeps the float weight (float8) reports that weight and says so. It also prints totals comparing the quantized weight storage against a float32 baseline.</p>
+<p><code>Args</code> — summary string is always returned.</p>
+<p><strong><code>Model.to_json</code></strong></p>
+<p>Returns a JSON string containing the network configuration.</p>
+<p><strong><code>Model.export</code></strong></p>
+<p>Export the model as an artifact for inference.</p>
+<p><code>format</code> — <code>str</code>. The export format. Supported values: <code>"tf_saved_model"</code>, <code>"xla_saved_model"</code>, <code>"onnx"</code>, <code>"openvino"</code>, <code>"litert"</code>, and <code>"torch"</code>. Defaults to <code>"tf_saved_model"</code>.</p>
+<p><code>verbose</code> — <code>bool</code>. Whether to print a message during export. Defaults to <code>None</code>, which uses the default value set by different backends and formats.</p>
+<p><code>input_signature</code> — Optional. Specifies the shape and dtype of the model inputs. Can be a structure of <code>keras.InputSpec</code>, <code>tf.TensorSpec</code>, <code>KerasTensor</code>, or backend tensor. If not provided, it will be automatically computed. Defaults to <code>None</code>.</p>
+<p>Note on LiteRT (TFLite) Export with PyTorch Backend: With the PyTorch backend, LiteRT export (<code>format="litert"</code>) does not support dynamic input shapes. If no static signature is provided, any dynamic dimensions (represented as <code>None</code>) are automatically replaced with <code>1</code> during export. This can lead to runtime failures for other shapes. You must explicitly specify a fixed static <code>input_signature</code> (matching your maximum runtime dimensions) and pad your inputs to this static shape at runtime.</p>
+<p>This feature is currently supported only with TensorFlow, JAX and Torch backends.</p>
+<p>Be aware that the exported artifact may contain information from the local file system when using <code>format="onnx"</code>, <code>verbose=True</code> and Torch backend.</p>
+<p><strong><code>Model.get_state_tree</code></strong></p>
+<p>Retrieves tree-like structure of model variables.</p>
+<p>This method allows retrieval of different model variables (trainable, non-trainable, optimizer, and metrics). The variables are returned in a nested dictionary format, where the keys correspond to the variable names and the values are the nested representations of the variables.</p>
+<p><code>Returns</code> — requested variables. The keys are the variable names, and the values are the corresponding nested dictionaries.</p>
+<p><code>value_format</code> — One of <code>"backend_tensor"</code>, <code>"numpy_array"</code>. The kind of array to return as the leaves of the nested state tree.</p>
+<p><strong><code>Model.set_state_tree</code></strong></p>
+<p>Assigns values to variables of the model.</p>
+<p>This method takes a dictionary of nested variable values, which represents the state tree of the model, and assigns them to the corresponding variables of the model. The dictionary keys represent the variable names (e.g., <code>'trainable_variables'</code>, <code>'optimizer_variables'</code>), and the values are nested dictionaries containing the variable paths and their corresponding values.</p>
+<p><code>Args</code> — The keys are the variable names, and the values are nested dictionaries representing the variable paths and their values.</p>
+<p><strong><code>model_from_json</code></strong></p>
+<p>Parses a JSON model configuration string and returns a model instance.</p>
+<p><strong><code>inject_functional_model_class</code></strong></p>
+<p>Inject <code>Functional</code> into the hierarchy of this class if needed.</p>
+<h2 id="ref-6-dense">Dense</h2>
+<p><a href="https://pypi.org/project/keras/3.16.0/">Source · keras 3.16.0</a></p>
+<p>Module file · <code>keras/src/layers/core/dense.py</code></p>
+<p>Just your regular densely-connected NN layer.</p>
+<p><code>Dense</code> implements the operation: <code>output = activation(dot(input, kernel) + bias)</code> where <code>activation</code> is the element-wise activation function passed as the <code>activation</code> argument, <code>kernel</code> is a weights matrix created by the layer, and <code>bias</code> is a bias vector created by the layer (only applicable if <code>use_bias</code> is <code>True</code>). When this layer is followed by a <code>BatchNormalization</code> layer, it is recommended to set <code>use_bias=False</code> as <code>BatchNormalization</code> has its own bias term.</p>
+<p><code>Note</code> — If the input to the layer has a rank greater than 2, <code>Dense</code> computes the dot product between the <code>inputs</code> and the <code>kernel</code> along the last axis of the <code>inputs</code> and axis 0 of the <code>kernel</code> (using <code>tf.tensordot</code>). For example, if input has dimensions <code>(batch_size, d0, d1)</code>, then we create a <code>kernel</code> with shape <code>(d1, units)</code>, and the <code>kernel</code> operates along axis 2 of the <code>input</code>, on every sub-tensor of shape <code>(1, 1, d1)</code> (there are <code>batch_size * d0</code> such sub-tensors). The output in this case will have shape <code>(batch_size, d0, units)</code>.</p>
+<p><code>units</code> — Positive integer, dimensionality of the output space.</p>
+<p><code>activation</code> — Activation function to use. If you don't specify anything, no activation is applied (ie. "linear" activation: <code>a(x) = x</code>).</p>
+<p><code>use_bias</code> — Boolean, whether the layer uses a bias vector.</p>
+<p><code>kernel_initializer</code> — Initializer for the <code>kernel</code> weights matrix.</p>
+<p><code>bias_initializer</code> — Initializer for the bias vector.</p>
+<p><code>kernel_regularizer</code> — Regularizer function applied to the <code>kernel</code> weights matrix.</p>
+<p><code>bias_regularizer</code> — Regularizer function applied to the bias vector.</p>
+<p><code>activity_regularizer</code> — Regularizer function applied to the output of the layer (its "activation").</p>
+<p><code>kernel_constraint</code> — Constraint function applied to the <code>kernel</code> weights matrix.</p>
+<p><code>bias_constraint</code> — Constraint function applied to the bias vector.</p>
+<p><code>lora_rank</code> — Optional integer. If set, the layer's forward pass will implement LoRA (Low-Rank Adaptation) with the provided rank. LoRA sets the layer's kernel to non-trainable and replaces it with a delta over the original kernel, obtained via multiplying two lower-rank trainable matrices. This can be useful to reduce the computation cost of fine-tuning large dense layers. You can also enable LoRA on an existing <code>Dense</code> layer by calling <code>layer.enable_lora(rank)</code>.</p>
+<p><code>lora_alpha</code> — Optional integer. If set, this parameter scales the low-rank adaptation delta (computed as the product of two lower-rank trainable matrices) during the forward pass. The delta is scaled by <code>lora_alpha / lora_rank</code>, allowing you to fine-tune the strength of the LoRA adjustment independently of <code>lora_rank</code>.</p>
+<p>Input shape: N-D tensor with shape: <code>(batch_size,..., input_dim)</code>. The most common situation would be a 2D input with shape <code>(batch_size, input_dim)</code>.</p>
+<p>Output shape: N-D tensor with shape: <code>(batch_size,..., units)</code>. For instance, for a 2D input with shape <code>(batch_size, input_dim)</code>, the output would have shape <code>(batch_size, units)</code>.</p>
+<p><strong><code>Dense.variable_serialization_spec</code></strong></p>
+<p>Returns a dict mapping quantization modes to variable names in order.</p>
+<p>This spec is used by <code>save_own_variables</code> and <code>load_own_variables</code> to determine the correct ordering of variables during serialization for each quantization mode. <code>None</code> means no quantization.</p>
+<h2 id="ref-7-conv2d">Conv2d</h2>
+<p><a href="https://pypi.org/project/keras/3.16.0/">Source · keras 3.16.0</a></p>
+<p>Module file · <code>keras/src/layers/convolutional/conv2d.py</code></p>
+<p>This layer creates a convolution kernel that is convolved with the layer input over a 2D spatial (or temporal) dimension (height and width) to produce a tensor of outputs. If <code>use_bias</code> is True, a bias vector is created and added to the outputs. Finally, if <code>activation</code> is not <code>None</code>, it is applied to the outputs as well.</p>
+<p>Note on numerical precision: While in general Keras operation execution results are identical across backends up to 1e-7 precision in float32, <code>Conv2D</code> operations may show larger variations. Due to the large number of element-wise multiplications and additions in convolution operations, especially with large inputs or kernel sizes, accumulated floating-point differences can exceed this 1e-7 threshold. These variations are particularly noticeable when using different backends (e.g., TensorFlow vs JAX) or different hardware.</p>
+<p><code>kernel_size</code> — int or tuple/list of 2 integer, specifying the size of the convolution window.</p>
+<p><code>strides</code> — int or tuple/list of 2 integer, specifying the stride length of the convolution. <code>strides &amp;gt; 1</code> is incompatible with <code>dilation_rate &amp;gt; 1</code>.</p>
+<p><code>padding</code> — string, either <code>"valid"</code> or <code>"same"</code> (case-insensitive). <code>"valid"</code> means no padding. <code>"same"</code> results in padding evenly to the left/right or up/down of the input. When <code>padding="same"</code> and <code>strides=1</code>, the output has the same size as the input.</p>
+<p><code>data_format</code> — string, either <code>"channels_last"</code> or <code>"channels_first"</code>. The ordering of the dimensions in the inputs. <code>"channels_last"</code> corresponds to inputs with shape <code>(batch_size, height, width, channels)</code> while <code>"channels_first"</code> corresponds to inputs with shape <code>(batch_size, channels, height, width)</code>. It defaults to the <code>image_data_format</code> value found in your Keras config file at <code>/.keras/keras.json</code>. If you never set it, then it will be <code>"channels_last"</code>.</p>
+<p><code>dilation_rate</code> — int or tuple/list of 2 integers, specifying the dilation rate to use for dilated convolution.</p>
+<p><code>groups</code> — A positive int specifying the number of groups in which the input is split along the channel axis. Each group is convolved separately with <code>filters // groups</code> filters. The output is the concatenation of all the <code>groups</code> results along the channel axis. Input channels and <code>filters</code> must both be divisible by <code>groups</code>.</p>
+<p><code>activation</code> — Activation function. If <code>None</code>, no activation is applied.</p>
+<p><code>use_bias</code> — bool, if <code>True</code>, bias will be added to the output.</p>
+<p><code>kernel_initializer</code> — Initializer for the convolution kernel. If <code>None</code>, the default initializer (<code>"glorot_uniform"</code>) will be used.</p>
+<p><code>bias_initializer</code> — Initializer for the bias vector. If <code>None</code>, the default initializer (<code>"zeros"</code>) will be used.</p>
+<p><code>kernel_regularizer</code> — Optional regularizer for the convolution kernel.</p>
+<p><code>bias_regularizer</code> — Optional regularizer for the bias vector.</p>
+<p><code>activity_regularizer</code> — Optional regularizer function for the output.</p>
+<p><code>kernel_constraint</code> — Optional projection function to be applied to the kernel after being updated by an <code>Optimizer</code> (e.g. used to implement norm constraints or value constraints for layer weights). The function must take as input the unprojected variable and must return the projected variable (which must have the same shape). Constraints are not safe to use when doing asynchronous distributed training.</p>
+<p><code>bias_constraint</code> — Optional projection function to be applied to the bias after being updated by an <code>Optimizer</code>.</p>
+<h2 id="ref-8-dropout">Dropout</h2>
+<p><a href="https://pypi.org/project/keras/3.16.0/">Source · keras 3.16.0</a></p>
+<p>Module file · <code>keras/src/layers/regularization/dropout.py</code></p>
+<p>Applies dropout to the input.</p>
+<p>The <code>Dropout</code> layer randomly sets input units to 0 with a frequency of <code>rate</code> at each step during training time, which helps prevent overfitting. Inputs not set to 0 are scaled up by <code>1 / (1 - rate)</code> such that the sum over all inputs is unchanged.</p>
+<p>Note that the <code>Dropout</code> layer only applies when <code>training</code> is set to <code>True</code> in <code>call()</code>, such that no values are dropped during inference. When using <code>model.fit</code>, <code>training</code> will be appropriately set to <code>True</code> automatically. In other contexts, you can set the argument explicitly to <code>True</code> when calling the layer.</p>
+<p>(This is in contrast to setting <code>trainable=False</code> for a <code>Dropout</code> layer. <code>trainable</code> does not affect the layer's behavior, as <code>Dropout</code> does not have any variables/weights that can be frozen during training.)</p>
+<p><code>rate</code> — Float between 0 and 1. Fraction of the input units to drop.</p>
+<p><code>noise_shape</code> — 1D integer tensor representing the shape of the binary dropout mask that will be multiplied with the input. For instance, if your inputs have shape <code>(batch_size, timesteps, features)</code> and you want the dropout mask to be the same for all timesteps, you can use <code>noise_shape=(batch_size, 1, features)</code>.</p>
+<p><code>seed</code> — A Python integer to use as random seed.</p>
+<p><code>inputs</code> — Input tensor (of any rank).</p>
+<p><code>training</code> — Python boolean indicating whether the layer should behave in training mode (adding dropout) or in inference mode (doing nothing).</p>
+<h2 id="ref-9-batch-normalization">Batch normalization</h2>
+<p><a href="https://pypi.org/project/keras/3.16.0/">Source · keras 3.16.0</a></p>
+<p>Module file · <code>keras/src/layers/normalization/batch_normalization.py</code></p>
+<p><strong><code>BatchNormalization</code></strong></p>
+<p>Layer that normalizes its inputs.</p>
+<p>Batch normalization applies a transformation that maintains the mean output close to 0 and the output standard deviation close to 1.</p>
+<p>Importantly, batch normalization works differently during training and during inference.</p>
+<p>As such, the layer will only normalize its inputs during inference <em>after having been trained on data that has similar statistics as the inference data</em>.</p>
+<p><code>Args</code> — (typically the features axis). For instance, after a <code>Conv2D</code> layer with <code>data_format="channels_first"</code>, use <code>axis=1</code>.</p>
+<p><code>momentum</code> — Momentum for the moving average.</p>
+<p><code>epsilon</code> — Small float added to variance to avoid dividing by zero.</p>
+<p><code>center</code> — If <code>True</code>, add offset of <code>beta</code> to normalized tensor. If <code>False</code>, <code>beta</code> is ignored.</p>
+<p><code>scale</code> — If <code>True</code>, multiply by <code>gamma</code>. If <code>False</code>, <code>gamma</code> is not used. When the next layer is linear this can be disabled since the scaling will be done by the next layer.</p>
+<p><code>beta_initializer</code> — Initializer for the beta weight.</p>
+<p><code>gamma_initializer</code> — Initializer for the gamma weight.</p>
+<p><code>moving_mean_initializer</code> — Initializer for the moving mean.</p>
+<p><code>moving_variance_initializer</code> — Initializer for the moving variance.</p>
+<p><code>beta_regularizer</code> — Optional regularizer for the beta weight.</p>
+<p><code>gamma_regularizer</code> — Optional regularizer for the gamma weight.</p>
+<p><code>beta_constraint</code> — Optional constraint for the beta weight.</p>
+<p><code>gamma_constraint</code> — Optional constraint for the gamma weight.</p>
+<p><code>synchronized</code> — Only applicable with the TensorFlow backend. If <code>True</code>, synchronizes the global batch statistics (mean and variance) for the layer across all devices at each training step in a distributed training strategy. If <code>False</code>, each replica uses its own local batch statistics.</p>
+<p><code>renorm</code> — Whether to use Batch Renormalization. This adds extra variables during training. The inference is the same for either value of this parameter.</p>
+<p><code>renorm_clipping</code> — Dictionary, valid only if <code>renorm = True</code>. Maps optional keys <code>"rmax"</code>, <code>"rmin"</code>, <code>"dmax"</code> to floats used to clip the renorm correction. The correction <code>(r, d)</code> is used as <code>corrected_value = normalized_value * r + d</code>, with <code>r</code> clipped to <code>[rmin, rmax]</code>, and <code>d</code> to <code>[-dmax, dmax]</code>. Missing <code>rmax</code>, <code>rmin</code>, <code>dmax</code> are set to <code>inf</code>, <code>0</code>, <code>inf</code>, respectively.</p>
+<p><code>renorm_momentum</code> — Momentum used to update the moving means and standard deviations with renorm. Valid only if <code>renorm= True</code>. Unlike <code>momentum</code>, this affects training and should be neither too small (which would add noise) nor too large (which would give stale estimates). Note that <code>momentum</code> is still applied to get the means and variances for inference. kwargs: Base layer keyword arguments (e.g. <code>name</code> and <code>dtype</code>).</p>
+<p><code>training</code> — Python boolean indicating whether the layer should behave in training mode or in inference mode. - <code>training=True</code>: The layer will normalize its inputs using the mean and variance of the current batch of inputs. - <code>training=False</code>: The layer will normalize its inputs using the mean and variance of its moving statistics, learned during training.</p>
+<p><code>mask</code> — Binary tensor of shape broadcastable to <code>inputs</code> tensor, with <code>True</code> values indicating the positions for which mean and variance should be computed. Masked elements of the current inputs are not taken into account for mean and variance computation during training. Any prior unmasked element values will be taken into account until their momentum expires.</p>
+<p>The meaning of setting <code>layer.trainable = False</code> is to freeze the layer, i.e. its internal state will not change during training: its trainable weights will not be updated during <code>fit()</code> or <code>train_on_batch()</code>, and its state updates will not be run.</p>
+<p>Usually, this does not necessarily mean that the layer is run in inference mode (which is normally controlled by the <code>training</code> argument that can be passed when calling a layer). "Frozen state" and "inference mode" are two separate concepts.</p>
+<p>However, in the case of the <code>BatchNormalization</code> layer, setting <code>trainable = False</code> on the layer means that the layer will be subsequently run in inference mode (meaning that it will use the moving mean and the moving variance to normalize the current batch, rather than using the mean and variance of the current batch).</p>
+<h2 id="ref-10-trainer">Trainer</h2>
+<p><a href="https://pypi.org/project/keras/3.16.0/">Source · keras 3.16.0</a></p>
+<p>Module file · <code>keras/src/trainers/trainer.py</code></p>
+<p><strong><code>BaseTrainer.compile</code></strong></p>
+<p>Configures the model for training.</p>
+<p><strong><code>BaseTrainer.compute_loss</code></strong></p>
+<p>Compute the total loss, validate it, and return it.</p>
+<p>Subclasses can optionally override this method to provide custom loss computation logic.</p>
+<p><strong><code>BaseTrainer.compute_metrics</code></strong></p>
+<p>Update metric states and collect all metrics to be returned.</p>
+<p><strong><code>BaseTrainer.get_metrics_result</code></strong></p>
+<p>Returns the model's metrics values as a dict.</p>
+<p>If any of the metric result is a dict (containing multiple metrics), each of them gets added to the top level returned dict of this method.</p>
+<p><strong><code>BaseTrainer.fit</code></strong></p>
+<p>Trains the model for a fixed number of epochs (dataset iterations).</p>
+<p><code>Args</code> — - A NumPy array (or array-like), or a list of arrays (in case the model has multiple inputs). - A backend-native tensor, or a list of tensors (in case the model has multiple inputs). - A dict mapping input names to the corresponding array/tensors, if the model has named inputs. - A <code>keras.utils.PyDataset</code> returning <code>(inputs, targets)</code> or <code>(inputs, targets, sample_weights)</code>. - A <code>tf.data.Dataset</code> yielding <code>(inputs, targets)</code> or <code>(inputs, targets, sample_weights)</code>. - A <code>torch.utils.data.DataLoader</code> yielding <code>(inputs, targets)</code> or <code>(inputs, targets, sample_weights)</code>. - A Python generator function yielding <code>(inputs, targets)</code> or <code>(inputs, targets, sample_weights)</code>.</p>
+<p><code>y</code> — Target data. Like the input data <code>x</code>, it can be either NumPy array(s) or backend-native tensor(s). If <code>x</code> is a <code>keras.utils.PyDataset</code>, <code>tf.data.Dataset</code>, <code>torch.utils.data.DataLoader</code> or a Python generator function, <code>y</code> should not be specified since targets will be obtained from <code>x</code>.</p>
+<p><code>batch_size</code> — Integer or <code>None</code>. Number of samples per gradient update. If unspecified, <code>batch_size</code> will default to 32. Do not specify the <code>batch_size</code> if your input data <code>x</code> is a <code>keras.utils.PyDataset</code>, <code>tf.data.Dataset</code>, <code>torch.utils.data.DataLoader</code> or Python generator function since they generate batches.</p>
+<p><code>epochs</code> — Integer. Number of epochs to train the model. An epoch is an iteration over the entire <code>x</code> and <code>y</code> data provided (unless the <code>steps_per_epoch</code> flag is set to something other than None). Note that in conjunction with <code>initial_epoch</code>, <code>epochs</code> is to be understood as "final epoch". The model is not trained for a number of iterations given by <code>epochs</code>, but merely until the epoch of index <code>epochs</code> is reached.</p>
+<p><code>callbacks</code> — List of <code>keras.callbacks.Callback</code> instances. List of callbacks to apply during training. See <code>keras.callbacks</code>. Note <code>keras.callbacks.ProgbarLogger</code> and <code>keras.callbacks.History</code> callbacks are created automatically and need not be passed to <code>model.fit()</code>. <code>keras.callbacks.ProgbarLogger</code> is created or not based on the <code>verbose</code> argument in <code>model.fit()</code>.</p>
+<p><code>validation_split</code> — Float between 0 and 1. Fraction of the training data to be used as validation data. The model will set apart this fraction of the training data, will not train on it, and will evaluate the loss and any model metrics on this data at the end of each epoch. The validation data is selected from the last samples in the <code>x</code> and <code>y</code> data provided, before shuffling. This argument is only supported when <code>x</code> and <code>y</code> are made of NumPy arrays or tensors. If both <code>validation_data</code> and <code>validation_split</code> are provided, <code>validation_data</code> will override <code>validation_split</code>.</p>
+<p><code>validation_data</code> — Data on which to evaluate the loss and any model metrics at the end of each epoch. The model will not be trained on this data. Thus, note the fact that the validation loss of data provided using <code>validation_split</code> or <code>validation_data</code> is not affected by regularization layers like noise and dropout. <code>validation_data</code> will override <code>validation_split</code>. It can be: - A tuple <code>(x_val, y_val)</code> of NumPy arrays or tensors. - A tuple <code>(x_val, y_val, val_sample_weights)</code> of NumPy arrays. - A <code>keras.utils.PyDataset</code>, a <code>tf.data.Dataset</code>, a <code>torch.utils.data.DataLoader</code> yielding <code>(inputs, targets)</code> or a Python generator function yielding <code>(x_val, y_val)</code> or <code>(inputs, targets, sample_weights)</code>.</p>
+<p><code>shuffle</code> — Boolean, whether to shuffle the training data before each epoch. This argument is ignored when <code>x</code> is a <code>keras.utils.PyDataset</code>, <code>tf.data.Dataset</code>, <code>torch.utils.data.DataLoader</code> or Python generator function.</p>
+<p><code>class_weight</code> — Optional dictionary mapping class indices (integers) to a weight (float) value, used for weighting the loss function (during training only). This can be useful to tell the model to "pay more attention" to samples from an under-represented class. When <code>class_weight</code> is specified and targets have a rank of 2 or greater, either <code>y</code> must be one-hot encoded, or an explicit final dimension of <code>1</code> must be included for sparse class labels.</p>
+<p><code>sample_weight</code> — Optional NumPy array or tensor of weights for the training samples, used for weighting the loss function (during training only). You can either pass a flat (1D) NumPy array or tensor with the same length as the input samples (1:1 mapping between weights and samples), or in the case of temporal data, you can pass a 2D NumPy array or tensor with shape <code>(samples, sequence_length)</code> to apply a different weight to every timestep of every sample. This argument is not supported when <code>x</code> is a <code>keras.utils.PyDataset</code>, <code>tf.data.Dataset</code>, <code>torch.utils.data.DataLoader</code> or Python generator function. Instead, provide <code>sample_weights</code> as the third element of <code>x</code>. Note that sample weighting does not apply to metrics specified via the <code>metrics</code> argument in <code>compile()</code>. To apply sample weighting to your metrics, you can specify them via the <code>weighted_metrics</code> in <code>compile()</code> instead.</p>
+<p><code>initial_epoch</code> — Integer. Epoch at which to start training (useful for resuming a previous training run).</p>
+<p><code>steps_per_epoch</code> — Integer or <code>None</code>. Total number of steps (batches of samples) before declaring one epoch finished and starting the next epoch. When training with input tensors or NumPy arrays, the default <code>None</code> means that the value used is the number of samples in your dataset divided by the batch size, or 1 if that cannot be determined. If <code>x</code> is a <code>keras.utils.PyDataset</code>, <code>tf.data.Dataset</code>, <code>torch.utils.data.DataLoader</code> or Python generator function, the epoch will run until the input dataset is exhausted. When passing an infinitely repeating dataset, you must specify the <code>steps_per_epoch</code> argument, otherwise the training will run indefinitely.</p>
+<p><code>validation_steps</code> — Integer or <code>None</code>. Only relevant if <code>validation_data</code> is provided. Total number of steps (batches of samples) to draw before stopping when performing validation at the end of every epoch. If <code>validation_steps</code> is <code>None</code>, validation will run until the <code>validation_data</code> dataset is exhausted. In the case of an infinitely repeating dataset, it will run indefinitely. If <code>validation_steps</code> is specified and only part of the dataset is consumed, the evaluation will start from the beginning of the dataset at each epoch. This ensures that the same validation samples are used every time.</p>
+<p><code>validation_batch_size</code> — Integer or <code>None</code>. Number of samples per validation batch. If unspecified, will default to <code>batch_size</code>. Do not specify the <code>validation_batch_size</code> if your data is a <code>keras.utils.PyDataset</code>, <code>tf.data.Dataset</code>, <code>torch.utils.data.DataLoader</code> or Python generator function since they generate batches.</p>
+<p><code>validation_freq</code> — Only relevant if validation data is provided. Specifies how many training epochs to run before a new validation run is performed, e.g. <code>validation_freq=2</code> runs validation every 2 epochs.</p>
+<p>Unpacking behavior for iterator-like inputs: A common pattern is to pass an iterator like object such as a <code>tf.data.Dataset</code> or a <code>keras.utils.PyDataset</code> to <code>fit()</code>, which will in fact yield not only features (<code>x</code>) but optionally targets (<code>y</code>) and sample weights (<code>sample_weight</code>). Keras requires that the output of such iterator-likes be unambiguous. The iterator should return a tuple of length 1, 2, or 3, where the optional second and third elements will be used for <code>y</code> and <code>sample_weight</code> respectively. Any other type provided will be wrapped in a length-one tuple, effectively treating everything as <code>x</code>. When yielding dicts, they should still adhere to the top-level tuple structure, e.g. <code>({"x0": x0, "x1": x1}, y)</code>. Keras will not attempt to separate features, targets, and weights from the keys of a single dict. A notable unsupported data type is the <code>namedtuple</code>. The reason is that it behaves like both an ordered datatype (tuple) and a mapping datatype (dict). So given a namedtuple of the form: <code>namedtuple("example_tuple", ["y", "x"])</code> it is ambiguous whether to reverse the order of the elements when interpreting the value. Even worse is a tuple of the form: <code>namedtuple("other_tuple", ["x", "y", "z"])</code> where it is unclear if the tuple was intended to be unpacked into <code>x</code>, <code>y</code>, and <code>sample_weight</code> or passed through as a single element to <code>x</code>.</p>
+<p><code>Returns</code> — a record of training loss values and metrics values at successive epochs, as well as validation loss values and validation metrics values (if applicable).</p>
+<p><strong><code>BaseTrainer.evaluate</code></strong></p>
+<p>Returns the loss value &amp; metrics values for the model in test mode.</p>
+<p>Computation is done in batches (see the <code>batch_size</code> arg.)</p>
+<p><code>batch_size</code> — Integer or <code>None</code>. Number of samples per batch of computation. If unspecified, <code>batch_size</code> will default to 32. Do not specify the <code>batch_size</code> if your input data <code>x</code> is a <code>keras.utils.PyDataset</code>, <code>tf.data.Dataset</code>, <code>torch.utils.data.DataLoader</code> or Python generator function since they generate batches.</p>
+<p><code>steps</code> — Integer or <code>None</code>. Total number of steps (batches of samples) to draw before declaring the evaluation round finished. If <code>steps</code> is <code>None</code>, it will run until <code>x</code> is exhausted. In the case of an infinitely repeating dataset, it will run indefinitely.</p>
+<p><code>callbacks</code> — List of <code>keras.callbacks.Callback</code> instances. List of callbacks to apply during evaluation.</p>
+<p><code>return_dict</code> — If <code>True</code>, loss and metric results are returned as a dict, with each key being the name of the metric. If <code>False</code>, they are returned as a list.</p>
+<p><code>Returns</code> — or list of scalars (if the model has multiple outputs and/or metrics).</p>
+<p><code>Note</code> — When using compiled metrics, <code>evaluate()</code> may return multiple submetric values, while <code>model.metrics_names</code> often lists only top-level names (e.g., 'loss', 'compile_metrics'), leading to a length mismatch. The order of the <code>evaluate()</code> output corresponds to the order of metrics specified during <code>model.compile()</code>. You can use this order to map the <code>evaluate()</code> results to the intended metric. <code>model.metrics_names</code> itself will still return only the top-level names.</p>
+<p><strong><code>BaseTrainer.predict</code></strong></p>
+<p>Generates output predictions for the input samples.</p>
+<p>Computation is done in batches. This method is designed for batch processing of large numbers of inputs. It is not intended for use inside of loops that iterate over your data and process small numbers of inputs at a time.</p>
+<p>For small numbers of inputs that fit in one batch, directly use <code>call()</code> for faster execution, e.g., <code>model(x)</code>, or <code>model(x, training=False)</code> if you have layers such as <code>BatchNormalization</code> that behave differently during inference.</p>
+<p><code>Note</code> — See this FAQ entry</p>
+<p><code>Args</code> — - A NumPy array (or array-like), or a list of arrays (in case the model has multiple inputs). - A backend-native tensor, or a list of tensors (in case the model has multiple inputs). - A dict mapping input names to the corresponding array/tensors, if the model has named inputs. - A <code>keras.utils.PyDataset</code>. - A <code>tf.data.Dataset</code>. - A <code>torch.utils.data.DataLoader</code>. - A Python generator function.</p>
+<p><code>steps</code> — Total number of steps (batches of samples) to draw before declaring the prediction round finished. If <code>steps</code> is <code>None</code>, it will run until <code>x</code> is exhausted. In the case of an infinitely repeating dataset, it will run indefinitely.</p>
+<p><code>callbacks</code> — List of <code>keras.callbacks.Callback</code> instances. List of callbacks to apply during prediction.</p>
+<p><strong><code>BaseTrainer.train_on_batch</code></strong></p>
+<p>Runs a single gradient update on a single batch of data.</p>
+<p><code>x</code> — Input data. Must be array-like.</p>
+<p><code>y</code> — Target data. Must be array-like.</p>
+<p><code>sample_weight</code> — Optional array of the same length as x, containing weights to apply to the model's loss for each sample. In the case of temporal data, you can pass a 2D array with shape <code>(samples, sequence_length)</code>, to apply a different weight to every timestep of every sample.</p>
+<p><code>class_weight</code> — Optional dictionary mapping class indices (integers) to a weight (float) to apply to the model's loss for the samples from this class during training. This can be useful to tell the model to "pay more attention" to samples from an under-represented class. When <code>class_weight</code> is specified and targets have a rank of 2 or greater, either <code>y</code> must be one-hot encoded, or an explicit final dimension of 1 must be included for sparse class labels.</p>
+<p><code>Returns</code> — a list of loss and metric values (if there are metrics and <code>return_dict=False</code>), or a dict of metric and loss values (if <code>return_dict=True</code>).</p>
+<p><strong><code>BaseTrainer.test_on_batch</code></strong></p>
+<p>Test the model on a single batch of samples.</p>
+<p><strong><code>BaseTrainer.predict_on_batch</code></strong></p>
+<p>Returns predictions for a single batch of samples.</p>
+<p><code>x</code> — Input data. It must be array-like.</p>
+<p><strong><code>BaseTrainer.get_compile_config</code></strong></p>
+<p>Returns a serialized config with information for compiling the model.</p>
+<p>This method returns a config dictionary containing all the information (optimizer, loss, metrics, etc.) with which the model was compiled.</p>
+<p><strong><code>BaseTrainer.compile_from_config</code></strong></p>
+<p>Compiles the model with the information given in config.</p>
+<p>This method uses the information in the config (optimizer, loss, metrics, etc.) to compile the model.</p>
+<p><code>config</code> — Dict containing information for compiling the model.</p>
+<h2 id="ref-11-adam">Adam</h2>
+<p><a href="https://pypi.org/project/keras/3.16.0/">Source · keras 3.16.0</a></p>
+<p>Module file · <code>keras/src/optimizers/adam.py</code></p>
+<p>Optimizer that implements the Adam algorithm.</p>
+<p>Adam optimization is a stochastic gradient descent method that is based on adaptive estimation of first-order and second-order moments.</p>
+<p>According to Kingma et al., 2014, the method is "<em>computationally efficient, has little memory requirement, invariant to diagonal rescaling of gradients, and is well suited for problems that are large in terms of data/parameters</em>".</p>
+<p><code>Args</code> — <code>keras.optimizers.schedules.LearningRateSchedule</code> instance, or a callable that takes no arguments and returns the actual value to use. The learning rate. Defaults to <code>0.001</code>.</p>
+<p><code>beta_1</code> — A float value or a constant float tensor, or a callable that takes no arguments and returns the actual value to use. The exponential decay rate for the 1st moment estimates. Defaults to <code>0.9</code>.</p>
+<p><code>beta_2</code> — A float value or a constant float tensor, or a callable that takes no arguments and returns the actual value to use. The exponential decay rate for the 2nd moment estimates. Defaults to <code>0.999</code>.</p>
+<p><code>epsilon</code> — A small constant for numerical stability. This epsilon is "epsilon hat" in the Kingma and Ba paper (in the formula just before Section 2.1), not the epsilon in Algorithm 1 of the paper. Defaults to <code>1e-7</code>.</p>
+<p><code>amsgrad</code> — Boolean. Whether to apply AMSGrad variant of this algorithm from the paper "On the Convergence of Adam and beyond". Defaults to <code>False</code>.</p>
+<p><strong><code>Adam.build</code></strong></p>
+<p><code>var_list</code> — list of model variables to build Adam variables on.</p>
+<p><strong><code>Adam.update_step</code></strong></p>
+<p>Update step given gradient and the associated model variable.</p>
+<h2 id="ref-12-early-stopping">Early stopping</h2>
+<p><a href="https://pypi.org/project/keras/3.16.0/">Source · keras 3.16.0</a></p>
+<p>Module file · <code>keras/src/callbacks/early_stopping.py</code></p>
+<p><strong><code>EarlyStopping</code></strong></p>
+<p>Stop training when a monitored metric has stopped improving.</p>
+<p>Assuming the goal of a training is to minimize the loss. With this, the metric to be monitored would be <code>'loss'</code>, and mode would be <code>'min'</code>. A <code>model.fit()</code> training loop will check at end of every epoch whether the loss is no longer decreasing, considering the <code>min_delta</code> and <code>patience</code> if applicable. Once it's found no longer decreasing, <code>model.stop_training</code> is marked True and the training terminates.</p>
+<p>The quantity to be monitored needs to be available in <code>logs</code> dict. To make it so, pass the loss or metrics at <code>model.compile()</code>.</p>
+<p><code>monitor</code> — Quantity to be monitored. Defaults to <code>"val_loss"</code>.</p>
+<p><code>min_delta</code> — Minimum change in the monitored quantity to qualify as an improvement, i.e. an absolute change of less than min_delta, will count as no improvement. Defaults to <code>0</code>.</p>
+<p><code>patience</code> — Number of epochs with no improvement after which training will be stopped. Defaults to <code>0</code>.</p>
+<p><code>verbose</code> — Verbosity mode, 0 or 1. Mode 0 is silent, and mode 1 displays messages when the callback takes an action. Defaults to <code>0</code>.</p>
+<p><code>mode</code> — One of <code>{"auto", "min", "max"}</code>. In <code>min</code> mode, training will stop when the quantity monitored has stopped decreasing; in <code>"max"</code> mode it will stop when the quantity monitored has stopped increasing; in <code>"auto"</code> mode, the direction is automatically inferred from the name of the monitored quantity. Defaults to <code>"auto"</code>.</p>
+<p><code>baseline</code> — Baseline value for the monitored quantity. If not <code>None</code>, training will stop if the model doesn't show improvement over the baseline. Defaults to <code>None</code>.</p>
+<p><code>restore_best_weights</code> — Whether to restore model weights from the epoch with the best value of the monitored quantity. If <code>False</code>, the model weights obtained at the last step of training are used. An epoch will be restored regardless of the performance relative to the <code>baseline</code>. If no epoch improves on <code>baseline</code>, training will run for <code>patience</code> epochs and restore weights from the best epoch in that set. Defaults to <code>False</code>.</p>
+<p><code>start_from_epoch</code> — Number of epochs to wait before starting to monitor improvement. This allows for a warm-up period in which no improvement is expected and thus training will not be stopped. Defaults to <code>0</code>.</p>
+<h2 id="ref-13-model-checkpoint">Model checkpoint</h2>
+<p><a href="https://pypi.org/project/keras/3.16.0/">Source · keras 3.16.0</a></p>
+<p>Module file · <code>keras/src/callbacks/model_checkpoint.py</code></p>
+<p><strong><code>ModelCheckpoint</code></strong></p>
+<p>Callback to save the Keras model or model weights at some frequency.</p>
+<p><code>ModelCheckpoint</code> callback is used in conjunction with training using <code>model.fit()</code> to save a model or weights (in a checkpoint file) at some interval, so the model or weights can be loaded later to continue the training from the state saved.</p>
+<h2 id="ref-14-losses">Losses</h2>
+<p><a href="https://pypi.org/project/keras/3.16.0/">Source · keras 3.16.0</a></p>
+<p>Module file · <code>keras/src/losses/losses.py</code></p>
+<p><strong><code>MeanSquaredError</code></strong></p>
+<p>Computes the mean of squares of errors between labels and predictions.</p>
+<p><code>Args</code> — this should be <code>"sum_over_batch_size"</code>. Supported options are <code>"sum"</code>, <code>"sum_over_batch_size"</code>, <code>"mean"</code>, <code>"mean_with_sample_weight"</code> or <code>None</code>. <code>"sum"</code> sums the loss, <code>"sum_over_batch_size"</code> and <code>"mean"</code> sum the loss and divide by the sample size, and <code>"mean_with_sample_weight"</code> sums the loss and divides by the sum of the sample weights. <code>"none"</code> and <code>None</code> perform no aggregation. Defaults to <code>"sum_over_batch_size"</code>.</p>
+<p><code>name</code> — Optional name for the loss instance.</p>
+<p><code>dtype</code> — The dtype of the loss's computations. Defaults to <code>None</code>, which means using <code>keras.config.floatx()</code>. <code>keras.config.floatx()</code> is a <code>"float32"</code> unless set to different value (via <code>keras.config.set_floatx()</code>). If a <code>keras.DTypePolicy</code> is provided, then the <code>compute_dtype</code> will be utilized.</p>
+<p><strong><code>MeanAbsoluteError</code></strong></p>
+<p>Computes the mean of absolute difference between labels and predictions.</p>
+<p><strong><code>MeanAbsolutePercentageError</code></strong></p>
+<p>Computes the mean absolute percentage error between <code>y_true</code> &amp; <code>y_pred</code>.</p>
+<p><strong><code>MeanSquaredLogarithmicError</code></strong></p>
+<p>Computes the mean squared logarithmic error between <code>y_true</code> &amp; <code>y_pred</code>.</p>
+<p><strong><code>CosineSimilarity</code></strong></p>
+<p>Computes the cosine similarity between <code>y_true</code> &amp; <code>y_pred</code>.</p>
+<p>Note that it is a number between -1 and 1. When it is a negative number between -1 and 0, 0 indicates orthogonality and values closer to -1 indicate greater similarity. This makes it usable as a loss function in a setting where you try to maximize the proximity between predictions and targets. If either <code>y_true</code> or <code>y_pred</code> is a zero vector, cosine similarity will be 0 regardless of the proximity between predictions and targets.</p>
+<p><code>Args</code> — (the features axis). Defaults to <code>-1</code>.</p>
+<p><code>reduction</code> — Type of reduction to apply to the loss. In almost all cases this should be <code>"sum_over_batch_size"</code>. Supported options are <code>"sum"</code>, <code>"sum_over_batch_size"</code>, <code>"mean"</code>, <code>"mean_with_sample_weight"</code> or <code>None</code>. <code>"sum"</code> sums the loss, <code>"sum_over_batch_size"</code> and <code>"mean"</code> sum the loss and divide by the sample size, and <code>"mean_with_sample_weight"</code> sums the loss and divides by the sum of the sample weights. <code>"none"</code> and <code>None</code> perform no aggregation. Defaults to <code>"sum_over_batch_size"</code>.</p>
+<p><strong><code>Huber</code></strong></p>
+<p>Computes the Huber loss between <code>y_true</code> &amp; <code>y_pred</code>.</p>
+<p><code>name</code> — Optional name for the instance.</p>
+<p><strong><code>LogCosh</code></strong></p>
+<p>Computes the logarithm of the hyperbolic cosine of the prediction error.</p>
+<p>where x is the error <code>y_pred - y_true</code>.</p>
+<p><strong><code>Hinge</code></strong></p>
+<p>Computes the hinge loss between <code>y_true</code> &amp; <code>y_pred</code>.</p>
+<p><code>y_true</code> values are expected to be -1 or 1. If binary (0 or 1) labels are provided we will convert them to -1 or 1.</p>
+<p><strong><code>SquaredHinge</code></strong></p>
+<p>Computes the squared hinge loss between <code>y_true</code> &amp; <code>y_pred</code>.</p>
+<p><strong><code>CategoricalHinge</code></strong></p>
+<p>Computes the categorical hinge loss between <code>y_true</code> &amp; <code>y_pred</code>.</p>
+<p><strong><code>KLDivergence</code></strong></p>
+<p>Computes Kullback-Leibler divergence loss between <code>y_true</code> &amp; <code>y_pred</code>.</p>
+<p><code>y_true</code> and <code>y_pred</code> are expected to be probability distributions, with values between 0 and 1. They will get clipped to the <code>[0, 1]</code> range.</p>
+<p><strong><code>Poisson</code></strong></p>
+<p>Computes the Poisson loss between <code>y_true</code> &amp; <code>y_pred</code>.</p>
+<p><strong><code>BinaryCrossentropy</code></strong></p>
+<p>Computes the cross-entropy loss between true labels and predicted labels.</p>
+<p><code>Args</code> — logit values. By default, we assume that <code>y_pred</code> is probabilities (i.e., values in [0, 1]).</p>
+<p><code>label_smoothing</code> — Float in range [0, 1]. When 0, no smoothing occurs. When &gt; 0, we compute the loss between the predicted labels and a smoothed version of the true labels, where the smoothing squeezes the labels towards 0.5. Larger values of <code>label_smoothing</code> correspond to heavier smoothing.</p>
+<p><code>axis</code> — The axis along which to compute crossentropy (the features axis). Defaults to <code>-1</code>.</p>
+<p><strong><code>BinaryFocalCrossentropy</code></strong></p>
+<p>Computes focal cross-entropy loss between true labels and predictions.</p>
+<p><code>focal_factor = (1 - output) gamma</code> for class 1 <code>focal_factor = output gamma</code> for class 0 where <code>gamma</code> is a focusing parameter. When <code>gamma=0</code>, this function is equivalent to the binary crossentropy loss.</p>
+<p><code>gamma</code> — A focusing parameter used to compute the focal factor, default is <code>2.0</code> as mentioned in the reference Lin et al., 2018.</p>
+<p><code>from_logits</code> — Whether to interpret <code>y_pred</code> as a tensor of logit values. By default, we assume that <code>y_pred</code> are probabilities (i.e., values in <code>[0, 1]</code>).</p>
+<p><code>label_smoothing</code> — Float in <code>[0, 1]</code>. When <code>0</code>, no smoothing occurs. When &gt; <code>0</code>, we compute the loss between the predicted labels and a smoothed version of the true labels, where the smoothing squeezes the labels towards <code>0.5</code>. Larger values of <code>label_smoothing</code> correspond to heavier smoothing.</p>
+<p><strong><code>CategoricalCrossentropy</code></strong></p>
+<p>Computes the crossentropy loss between the labels and predictions.</p>
+<p>Use this crossentropy loss function when there are two or more label classes. We expect labels to be provided in a <code>one_hot</code> representation. If you want to provide labels as integers, please use <code>SparseCategoricalCrossentropy</code> loss. There should be <code>num_classes</code> floating point values per feature, i.e., the shape of both <code>y_pred</code> and <code>y_true</code> are <code>[batch_size, num_classes]</code>.</p>
+<p><code>Args</code> — default, we assume that <code>y_pred</code> encodes a probability distribution.</p>
+<p><code>label_smoothing</code> — Float in [0, 1]. When &gt; 0, label values are smoothed, meaning the confidence on label values are relaxed. For example, if <code>0.1</code>, use <code>0.1 / num_classes</code> for non-target labels and <code>0.9 + 0.1 / num_classes</code> for target labels.</p>
+<p><strong><code>CategoricalFocalCrossentropy</code></strong></p>
+<p>Computes the alpha balanced focal crossentropy loss.</p>
+<p>Use this crossentropy loss function when there are two or more label classes and if you want to handle class imbalance without using <code>class_weights</code>. We expect labels to be provided in a <code>one_hot</code> representation.</p>
+<p>where <code>p_t</code> is defined as follows: <code>p_t = output if y_true == 1, else 1 - output</code></p>
+<p><code>(1 - p_t) gamma</code> is the <code>modulating_factor</code>, where <code>gamma</code> is a focusing parameter. When <code>gamma</code> = 0, there is no focal effect on the cross entropy. <code>gamma</code> reduces the importance given to simple examples in a smooth manner.</p>
+<p>The authors use alpha-balanced variant of focal loss (FL) in the paper: <code>FL(p_t) = -alpha * (1 - p_t) gamma * log(p_t)</code></p>
+<p>where <code>alpha</code> is the weight factor for the classes. If <code>alpha</code> = 1, the loss won't be able to handle class imbalance properly as all classes will have the same weight. This can be a constant or a list of constants. If alpha is a list, it must have the same length as the number of classes.</p>
+<p>The formula above can be generalized to: <code>FL(p_t) = alpha * (1 - p_t) gamma * CrossEntropy(y_true, y_pred)</code></p>
+<p>where minus comes from <code>CrossEntropy(y_true, y_pred)</code> (CE).</p>
+<p>Extending this to multi-class case is straightforward: <code>FL(p_t) = alpha * (1 - p_t) gamma * CategoricalCE(y_true, y_pred)</code></p>
+<p><code>Args</code> — mentioned in the reference. It can be a list of floats or a scalar. In the multi-class case, alpha may be set by inverse class frequency by using <code>compute_class_weight</code> from <code>sklearn.utils</code>.</p>
+<p><code>gamma</code> — A focusing parameter, default is <code>2.0</code> as mentioned in the reference. It helps to gradually reduce the importance given to simple (easy) examples in a smooth manner.</p>
+<p><code>from_logits</code> — Whether <code>output</code> is expected to be a logits tensor. By default, we consider that <code>output</code> encodes a probability distribution.</p>
+<p><strong><code>SparseCategoricalFocalCrossentropy</code></strong></p>
+<p>Computes the sparse categorical focal crossentropy loss.</p>
+<p>Use this crossentropy loss function when there are two or more label classes and labels are provided as integers. If you want to provide labels using a <code>one-hot</code> representation, please use <code>CategoricalFocalCrossentropy</code> loss.</p>
+<p>where <code>p_t</code> is the predicted probability of the true class, <code>gamma</code> is the focusing parameter, and <code>alpha_t</code> is the weight for the true class. When <code>gamma=0</code>, there is no focal effect on the crossentropy loss.</p>
+<p><code>Args</code> — It can be a list of floats or a scalar. If a list is provided, it must have the same length as the number of classes.</p>
+<p><code>gamma</code> — A focusing parameter. Defaults to <code>2.0</code>. It gradually reduces the importance given to easy examples.</p>
+<p><code>from_logits</code> — Whether <code>y_pred</code> is expected to be a logits tensor. By default, <code>y_pred</code> is expected to encode a probability distribution.</p>
+<p><code>ignore_class</code> — Optional integer. The ID of a class to be ignored during loss computation. This is useful, for example, in segmentation problems featuring a "void" class (commonly -1 or 255). By default (<code>ignore_class=None</code>), all classes are considered.</p>
+<p><code>dtype</code> — The dtype of the loss's computations. Defaults to <code>None</code>, which means using <code>keras.config.floatx()</code>. <code>keras.config.floatx()</code> is a <code>"float32"</code> unless set to a different value (via <code>keras.config.set_floatx()</code>). If a <code>keras.DTypePolicy</code> is provided, then the <code>compute_dtype</code> will be utilized.</p>
+<p><strong><code>SparseCategoricalCrossentropy</code></strong></p>
+<p>Use this crossentropy loss function when there are two or more label classes. We expect labels to be provided as integers. If you want to provide labels using <code>one-hot</code> representation, please use <code>CategoricalCrossentropy</code> loss. There should be <code># classes</code> floating point values per feature for <code>y_pred</code> and a single floating point value per feature for <code>y_true</code>.</p>
+<p><code>ignore_class</code> — Optional integer. The ID of a class to be ignored during loss computation. This is useful, for example, in segmentation problems featuring a "void" class (commonly -1 or 255) in segmentation maps. By default (<code>ignore_class=None</code>), all classes are considered.</p>
+<p><code>label_smoothing</code> — Float in [0, 1]. When &gt; 0, label values are smoothed, meaning the confidence on label values are relaxed. For example, if <code>0.1</code>, use <code>0.1 / num_classes</code> for non-target labels and <code>0.9 + 0.1 / num_classes</code> for target labels. Defaults to <code>0.0</code>.</p>
+<p><strong><code>CTC</code></strong></p>
+<p>CTC (Connectionist Temporal Classification) loss.</p>
+<p><strong><code>Dice</code></strong></p>
+<p>Computes the Dice loss value between <code>y_true</code> and <code>y_pred</code>.</p>
+<p><code>axis</code> — Tuple for which dimensions the loss is calculated. Defaults to <code>None</code>.</p>
+<p><strong><code>Tversky</code></strong></p>
+<p>Computes the Tversky loss value between <code>y_true</code> and <code>y_pred</code>.</p>
+<p>This loss function is weighted by the alpha and beta coefficients that penalize false positives and false negatives.</p>
+<p>With <code>alpha=0.5</code> and <code>beta=0.5</code>, the loss value becomes equivalent to Dice Loss.</p>
+<p><code>beta</code> — The coefficient controlling incidence of false negatives. Defaults to <code>0.5</code>.</p>
+<p><strong><code>Circle</code></strong></p>
+<p>Computes Circle Loss between integer labels and L2-normalized embeddings.</p>
+<p>This is a metric learning loss designed to minimize within-class distance and maximize between-class distance in a flexible manner by dynamically adjusting the penalty strength based on optimization status of each similarity score.</p>
+<p>To use Circle Loss effectively, the model should output embeddings without an activation function (such as a <code>Dense</code> layer with <code>activation=None</code>) followed by UnitNormalization layer to ensure unit-norm embeddings.</p>
+<p><code>Args</code> — similarity score. Defaults to <code>80</code>.</p>
+<p><code>margin</code> — The relaxation factor, below this distance, negatives are up weighted and positives are down weighted. Similarly, above this distance negatives are down weighted and positive are up weighted. Defaults to <code>0.4</code>.</p>
+<p><code>remove_diagonal</code> — Boolean, whether to remove self-similarities from the positive mask. Defaults to <code>True</code>.</p>
+<p><strong><code>CategoricalGeneralizedCrossEntropy</code></strong></p>
+<p>Computes the Generalized Cross Entropy loss between <code>y_true</code> &amp; <code>y_pred</code>.</p>
+<p>Generalized Cross Entropy (GCE) is a noise-robust loss function that provides better robustness against noisy labels than standard cross entropy. It generalizes both cross entropy and mean absolute error through the parameter q, where values closer to 1 make the loss more robust to noisy labels.</p>
+<p>where <code>p</code> is the predicted probability for the true class and <code>q</code> is the noise parameter.</p>
+<p><code>Args</code> — Controls the behavior of the loss: - As <code>q</code> approaches 0: Behaves more like cross entropy - As <code>q</code> approaches 1: Behaves more like mean absolute error Defaults to <code>0.5</code></p>
+<p><strong><code>convert_binary_labels_to_hinge</code></strong></p>
+<p>Converts binary labels into -1/1 for hinge loss/metric calculation.</p>
+<p><strong><code>mean_squared_error</code></strong></p>
+<p>Computes the mean squared error between labels and predictions.</p>
+<p><strong><code>mean_absolute_error</code></strong></p>
+<p>Computes the mean absolute error between labels and predictions.</p>
+<p><strong><code>mean_absolute_percentage_error</code></strong></p>
+<p>Division by zero is prevented by dividing by <code>maximum(y_true, epsilon)</code> where <code>epsilon = keras.config.epsilon()</code> (default to <code>1e-7</code>).</p>
+<p><strong><code>mean_squared_logarithmic_error</code></strong></p>
+<p>Note that <code>y_pred</code> and <code>y_true</code> cannot be less or equal to 0. Negative values and 0 values will be replaced with <code>keras.config.epsilon()</code> (default to <code>1e-7</code>).</p>
+<p><strong><code>cosine_similarity</code></strong></p>
+<p>Computes the cosine similarity between labels and predictions.</p>
+<p><code>y_true</code> — Tensor of true targets.</p>
+<p><code>y_pred</code> — Tensor of predicted targets.</p>
+<p><code>axis</code> — Axis along which to determine similarity. Defaults to <code>-1</code>.</p>
+<p><strong><code>huber</code></strong></p>
+<p>Computes Huber loss value.</p>
+<p><strong><code>log_cosh</code></strong></p>
+<p>Logarithm of the hyperbolic cosine of the prediction error.</p>
+<p>Note that <code>log(cosh(x))</code> is approximately equal to <code>(x 2) / 2</code> for small <code>x</code> and to <code>abs(x) - log(2)</code> for large <code>x</code>. This means that 'logcosh' works mostly like the mean squared error, but will not be so strongly affected by the occasional wildly incorrect prediction.</p>
+<p><strong><code>poisson</code></strong></p>
+<p>Computes the Poisson loss between y_true and y_pred.</p>
+<p><strong><code>categorical_crossentropy</code></strong></p>
+<p>Computes the categorical crossentropy loss.</p>
+<p><code>y_true</code> — Tensor of one-hot true targets.</p>
+<p><code>from_logits</code> — Whether <code>y_pred</code> is expected to be a logits tensor. By default, we assume that <code>y_pred</code> encodes a probability distribution.</p>
+<p><code>label_smoothing</code> — Float in [0, 1]. If &gt; <code>0</code> then smooth the labels. For example, if <code>0.1</code>, use <code>0.1 / num_classes</code> for non-target labels and <code>0.9 + 0.1 / num_classes</code> for target labels.</p>
+<p><code>axis</code> — Defaults to <code>-1</code>. The dimension along which the entropy is computed.</p>
+<p><strong><code>categorical_focal_crossentropy</code></strong></p>
+<p>Computes the categorical focal crossentropy loss.</p>
+<p><code>alpha</code> — A weight balancing factor for all classes, default is <code>0.25</code> as mentioned in the reference. It can be a list of floats or a scalar. In the multi-class case, alpha may be set by inverse class frequency by using <code>compute_class_weight</code> from <code>sklearn.utils</code>.</p>
+<p><code>gamma</code> — A focusing parameter, default is <code>2.0</code> as mentioned in the reference. It helps to gradually reduce the importance given to simple examples in a smooth manner. When <code>gamma</code> = 0, there is no focal effect on the categorical crossentropy.</p>
+<p><strong><code>sparse_categorical_focal_crossentropy</code></strong></p>
+<p><code>y_true</code> — Tensor of integer true targets.</p>
+<p><code>alpha</code> — A weight balancing factor for all classes. Defaults to <code>0.25</code>. It can be a list of floats or a scalar. If a list is provided, it must have the same length as the number of classes.</p>
+<p><code>gamma</code> — A focusing parameter. Defaults to <code>2.0</code>. It gradually reduces the importance given to easy examples. When <code>gamma=0</code>, there is no focal effect on the crossentropy loss.</p>
+<p><code>Returns</code> — An out-of-range, non-ignored label produces a <code>NaN</code> loss value. An <code>alpha</code> vector with a statically known wrong length raises <code>ValueError</code>; if its length or the class dimension is only known at runtime, a mismatch produces <code>NaN</code> loss values. This prevents backend-dependent index selection in compiled and symbolic execution, where Keras does not have a portable runtime assertion primitive.</p>
+<p><strong><code>sparse_categorical_crossentropy</code></strong></p>
+<p>Computes the sparse categorical crossentropy loss.</p>
+<p><code>label_smoothing</code> — Float in [0, 1]. If &gt; <code>0</code> then smooth the labels. For example, if <code>0.1</code>, use <code>0.1 / num_classes</code> for non-target labels and <code>0.9 + 0.1 / num_classes</code> for target labels. Defaults to <code>0.0</code>.</p>
+<p><strong><code>binary_crossentropy</code></strong></p>
+<p>Computes the binary crossentropy loss.</p>
+<p><code>label_smoothing</code> — Float in <code>[0, 1]</code>. If &gt; <code>0</code> then smooth the labels by squeezing them towards 0.5, that is, using <code>1. - 0.5 * label_smoothing</code> for the target class and <code>0.5 * label_smoothing</code> for the non-target class.</p>
+<p><code>axis</code> — The axis along which the mean is computed. Defaults to <code>-1</code>.</p>
+<p><strong><code>binary_focal_crossentropy</code></strong></p>
+<p>Computes the binary focal crossentropy loss.</p>
+<p><code>focal_factor = (1 - output) gamma</code> for class 1 <code>focal_factor = output gamma</code> for class 0 where <code>gamma</code> is a focusing parameter. When <code>gamma</code> = 0, there is no focal effect on the binary crossentropy loss.</p>
+<p><code>apply_class_balancing</code> — A bool, whether to apply weight balancing on the binary classes 0 and 1.</p>
+<p><code>alpha</code> — A weight balancing factor for class 1, default is <code>0.25</code> as mentioned in the reference. The weight for class 0 is <code>1.0 - alpha</code>.</p>
+<p><code>gamma</code> — A focusing parameter, default is <code>2.0</code> as mentioned in the reference.</p>
+<p><strong><code>ctc</code></strong></p>
+<p><code>Args</code> — the true labels in integer format. <code>0</code> always represents the blank/mask index and should not be used for classes.</p>
+<p><code>y_pred</code> — A tensor of shape <code>(batch_size, max_length, num_classes)</code> containing logits (the output of your model). They should <em>not</em> be normalized via softmax.</p>
+<p><strong><code>dice</code></strong></p>
+<p><code>axis</code> — tuple for which dimensions the loss is calculated</p>
+<p><strong><code>tversky</code></strong></p>
+<p><code>alpha</code> — coefficient controlling incidence of false positives.</p>
+<p><code>beta</code> — coefficient controlling incidence of false negatives.</p>
+<p><strong><code>circle</code></strong></p>
+<p>Computes the Circle loss.</p>
+<p>It is designed to minimize within-class distances and maximize between-class distances in L2 normalized embedding space.</p>
+<p><code>y_true</code> — Tensor with ground truth labels in integer format.</p>
+<p><code>y_pred</code> — Tensor with predicted L2 normalized embeddings.</p>
+<p><code>ref_labels</code> — Optional integer tensor with labels for reference embeddings. If <code>None</code>, defaults to <code>y_true</code>.</p>
+<p><code>ref_embeddings</code> — Optional tensor with L2 normalized reference embeddings. If <code>None</code>, defaults to <code>y_pred</code>.</p>
+<p><code>remove_diagonal</code> — Boolean, whether to remove self-similarities from positive mask. Defaults to <code>True</code>.</p>
+<p><code>gamma</code> — Float, scaling factor for the loss. Defaults to <code>80</code>.</p>
+<p><code>margin</code> — Float, relaxation factor for the loss. Defaults to <code>0.4</code>.</p>
+<p><strong><code>categorical_generalized_cross_entropy</code></strong></p>
+<p>Computes the Generalized Cross Entropy loss.</p>
+<p><code>y_pred</code> — The predicted class probabilities, with shape <code>[batch_size, num_classes]</code>.</p>
+<p><code>q</code> — Float in range <code>(0, 1)</code>. It is the noise parameter. Controls the behavior of the loss: - As <code>q</code> approaches 0: Behaves more like cross entropy - As <code>q</code> approaches 1: Behaves more like mean absolute error</p>
+<h2 id="ref-15-saving-api">Saving API</h2>
+<p><a href="https://pypi.org/project/keras/3.16.0/">Source · keras 3.16.0</a></p>
+<p>Module file · <code>keras/src/saving/saving_api.py</code></p>
+<p><strong><code>save_model</code></strong></p>
+<p><code>model</code> — Keras model instance to be saved.</p>
+<p><code>filepath</code> — <code>str</code> or <code>pathlib.Path</code> object. Path where to save the model.</p>
+<p><strong><code>load_model</code></strong></p>
+<p>Loads a model saved via <code>model.save()</code> or from an Orbax checkpoint.</p>
+<p><code>Args</code> — saved model file or Orbax checkpoint directory, or a file-like object (e.g. <code>io.BytesIO</code>) from which to load the <code>.keras</code> model.</p>
+<p><code>custom_objects</code> — Optional dictionary mapping names (strings) to custom classes or functions to be considered during deserialization.</p>
+<p><code>compile</code> — Boolean, whether to compile the model after loading.</p>
+<p><code>safe_mode</code> — Boolean, whether to disallow unsafe <code>lambda</code> deserialization. When <code>safe_mode=False</code>, loading an object has the potential to trigger arbitrary code execution. This argument is only applicable to the Keras v3 model format. Defaults to <code>True</code>.</p>
+<p><code>Returns</code> — and the argument <code>compile=True</code> is set, then the returned model will be compiled. Otherwise, the model will be left uncompiled.</p>
+<h2 id="ref-16-sources-and-reuse">Sources and reuse</h2>
+<p>The extended reference contains selected passages from the projects below. The excerpts have been reorganized, shortened and reformatted for CheatNotes. Their original authors retain copyright. Each adapted portion follows the license listed for its source. The starter examples and practice exercise are separate from those excerpts.</p>
+<ul>
+<li>keras 3.16.0 contributors — Apache 2.0</li>
+</ul>
+<p><a href="SOURCES.txt">Source list</a> · <a href="reference-sources.zip">License notices and source materials</a></p>
+
+<!-- POST BODY END -->
+</div>
+<nav class="more-guides" aria-label="Related guides"><strong>More in AI Development</strong><div><a href="../opencv/">OpenCV ↗</a><a href="../langgraph/">LangGraph ↗</a><a href="../qdrant/">Qdrant ↗</a><a href="../../#cat-10">View all 25</a></div></nav><div class="neighbors" role="navigation" aria-label="Adjacent cheat sheets"><a rel="prev" href="../hugging-face/"><small>← Previous</small><strong>Hugging Face Transformers</strong><span>AI Development</span></a><a rel="next" href="../langchain/"><small>Next →</small><strong>LangChain</strong><span>AI Development</span></a></div><a class="back" href="../../#library">← All cheat sheets</a></div>
+<aside id="outline"><b data-i="onThisPage">On this page</b><a href="#command-guide">Keras commands</a><a href="#working-examples">Working examples</a><a href="#quick-reference">Quick reference</a><a href="#set-up-the-example">Set up the example</a><a href="#worked-example">Worked example</a><a href="#verify-the-result">Verify the result</a><a href="#practice-exercise">Practice exercise</a><a href="#troubleshooting">Troubleshooting</a><a href="#official-documentation">Official documentation</a><a href="#ref-1-practice-lab">Practice lab</a><a href="#ref-3-keras-reference">Keras reference</a><a href="#ref-4-sequential">Sequential</a><a href="#ref-5-model">Model</a><a href="#ref-6-dense">Dense</a><a href="#ref-7-conv2d">Conv2d</a><a href="#ref-8-dropout">Dropout</a><a href="#ref-9-batch-normalization">Batch normalization</a><a href="#ref-10-trainer">Trainer</a><a href="#ref-11-adam">Adam</a><a href="#ref-12-early-stopping">Early stopping</a><a href="#ref-13-model-checkpoint">Model checkpoint</a><a href="#ref-14-losses">Losses</a><a href="#ref-15-saving-api">Saving API</a><a href="#ref-16-sources-and-reuse">Sources and reuse</a></aside></div>
+<div class="floats"><button class="settings" aria-label="Reading settings" title="Settings"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 7h5m4 0h11M2 17h11m4 0h5"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg></button><a href="#top" aria-label="Back to top">↑</a></div>
+<dialog id="prefs"><div class="cap"><strong data-i="settings">Settings</strong><button data-close aria-label="Close">✕</button></div><div id="options"></div></dialog>
+<dialog id="zoom"><button data-close aria-label="Close">✕</button><img alt="Expanded diagram"></dialog>
+</main>
+<footer><div class="wrap"><div class="columns"><div><a class="brand" href="../../"><img src="../../assets/mark.svg" width="36" height="36" alt="">CheatNotes</a><p>Open-source references for programming, databases, and security.</p><a href="mailto:awjunaid@proton.me">awjunaid@proton.me</a></div><div><h2>Explore</h2><a href="../../#library">Cheat sheets</a><a href="../../#bookmarks">Bookmarks</a><a href="../../about/">About us</a></div><div><h2>Community</h2><a href="../../contribution/">Contribute</a><a href="../../contact/">Contact</a><a href="https://github.com/cheatnotes/cheatnotes">GitHub ↗</a></div><div><h2>Policies</h2><a href="../../privacy-policy/">Privacy policy</a><a href="../../terms-and-conditions/">Terms and conditions</a><a href="https://github.com/cheatnotes/cheatnotes/blob/main/SECURITY.md">Security policy ↗</a></div></div><div class="bottom"><span>© <span id="year">2026</span> Cheat Notes For Dummies</span><div><button id="sharelink">Copy page link</button><a href="#top">Back to top ↑</a></div></div></div></footer><div role="status" id="toast"></div><script defer src="../../assets/common.js"></script>
+<script src="../../assets/vendor/purify.js"></script>
+<script src="../../assets/vendor/marked.js"></script>
+<script src="../../assets/markdown.js"></script>
+<script src="../../assets/reader.js"></script><script>if(location.protocol==='file:')for(const a of document.links){const h=a.getAttribute('href');if(h && /^\.\.?\/[^#]*\/(?:#.*)?$|^\.\.?\/?(?:#.*)?$/.test(h))a.href=h.replace(/\/(?=#|$)/,'/index.html')}</script><script src="../../assets/header.js"></script><script src="../../assets/commands.js"></script><a class="support-fallback" href="https://www.buymeacoffee.com/awjunaid" target="_blank" rel="noopener noreferrer">Buy me a coffee ↗</a>
+<script defer data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="awjunaid" data-description="Support me on Buy me a coffee!" data-message="Support my work and help me create more free cybersecurity, programming, and technical resources." data-color="#FF5F5F" data-position="Right" data-x_margin="18" data-y_margin="18"></script></body></html>
