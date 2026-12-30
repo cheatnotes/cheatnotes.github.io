@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="tR05lOekMlvyW2aQhkb6RSHb5uMJy-KS9ENMnnBA7nk" />
+<meta name="msvalidate.01" content="C478675322B3A175B29EBD6032D910E5" />
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TB678975"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Applied Cryptography Cheat Sheet | CheatNotes</title>
+<meta name="description" content="Applied Cryptography cheat sheet. Explore authentication protocols, key management, secure hardware, and engineering practices.">
+<link rel="canonical" href="https://cheatnotes.github.io/cheatsheets/cryptography/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="theme-color" content="#f2fcf6">
+<meta name="application-name" content="CheatNotes">
+<meta name="author" content="CheatNotes">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="CheatNotes">
+<meta property="og:url" content="https://cheatnotes.github.io/cheatsheets/cryptography/">
+<meta property="og:title" content="Applied Cryptography Cheat Sheet | CheatNotes">
+<meta property="og:description" content="Applied Cryptography cheat sheet. Explore authentication protocols, key management, secure hardware, and engineering practices.">
+<meta property="og:image" content="https://cheatnotes.github.io/social-images/cryptography.png">
+<meta property="og:image:secure_url" content="https://cheatnotes.github.io/social-images/cryptography.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Applied Cryptography Cheat Sheet by CheatNotes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Applied Cryptography Cheat Sheet | CheatNotes">
+<meta name="twitter:description" content="Applied Cryptography cheat sheet. Explore authentication protocols, key management, secure hardware, and engineering practices.">
+<meta name="twitter:image" content="https://cheatnotes.github.io/social-images/cryptography-twitter.png">
+<meta name="twitter:image:alt" content="Applied Cryptography Cheat Sheet by CheatNotes">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Applied Cryptography Cheat Sheet", "description": "Applied Cryptography cheat sheet. Explore authentication protocols, key management, secure hardware, and engineering practices.", "url": "https://cheatnotes.github.io/cheatsheets/cryptography/", "mainEntityOfPage": "https://cheatnotes.github.io/cheatsheets/cryptography/", "author": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/"}, "image": "https://cheatnotes.github.io/social-images/cryptography.png", "inLanguage": "en", "keywords": ["Applied Cryptography Cheat Sheet", "Security", "Applied Cryptography examples", "Authentication", "CHAPTER 19: SECURE COMMUNICATION PROTOCOLS", "CHAPTER 20: KEY MANAGEMENT", "CHAPTER 29: SECURE HARDWARE", "CHAPTER 38: CRYPTOGRAPHIC ENGINEERING"], "articleSection": "Security", "publisher": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/", "logo": "https://cheatnotes.github.io/assets/apple-touch-icon.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CheatNotes", "item": "https://cheatnotes.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Security", "item": "https://cheatnotes.github.io/#cat-3"}, {"@type": "ListItem", "position": 3, "name": "Applied Cryptography Cheat Sheet", "item": "https://cheatnotes.github.io/cheatsheets/cryptography/"}]}]}</script>
+<link rel="stylesheet" href="../../assets/site.css"><meta name="keywords" content="Applied Cryptography Cheat Sheet, Security, Applied Cryptography examples, Authentication, CHAPTER 19: SECURE COMMUNICATION PROTOCOLS, CHAPTER 20: KEY MANAGEMENT, CHAPTER 29: SECURE HARDWARE, CHAPTER 38: CRYPTOGRAPHIC ENGINEERING"><link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/markdown.css">
+<link rel="stylesheet" href="../../assets/header.css">
+</head>
+<body id="top">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TB678975" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<header class="mast"><div class="wrap">
+<a class="brand" href="../../" aria-label="CheatNotes home"><img src="../../assets/mark.svg" width="36" height="36" alt=""><span>Cheat<b>Notes</b></span></a>
+<nav aria-label="Main" id="main-nav"><a id="browse" aria-current="true" href="../../#library"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m16 6 4 14" />
+  <path d="M12 6v14" />
+  <path d="M8 8v12" />
+  <path d="M4 4v16" />
+</svg>Cheat sheets</a><a id="saved" href="../../#bookmarks"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+</svg>Bookmarks<span id="count"></span></a><a  href="../../contribution/">Contribute</a><a id="about" href="../../about/">About</a><a class="reach" href="../../contact/">Contact</a></nav>
+<div class="head-tools"><a class="head-find" aria-label="Search cheat sheets" title="Search cheat sheets" href="../../#find-"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" />
+</svg></a>
+<a class="github" href="https://github.com/cheatnotes/cheatnotes.github.io" target="_blank" rel="noopener" aria-label="GitHub repository"><img src="../../assets/github.svg" width="19" height="19" alt=""><span>GitHub</span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg></a>
+<button class="menu-btn" aria-controls="main-nav" aria-expanded="false" aria-label="Open navigation"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <line x1="4" x2="20" y1="12" y2="12" />
+  <line x1="4" x2="20" y1="6" y2="6" />
+  <line x1="4" x2="20" y1="18" y2="18" />
+</svg></button></div>
+</div></header>
+<main id="reader" data-slug="cryptography">
+<div id="progressline"></div>
+<div class="strip"><div class="crumbs"><a href="../../">Home</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><a href="../../#cat-3">Security</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><strong>Applied Cryptography</strong></div>
+<div class="controls"><button id="sides" data-i="docsBtn">Docs</button><button id="tocToggle" data-i="onThisPage">On this page</button><button id="theme">Light</button><button class="settings" data-i="settings">Settings</button></div></div>
+<div class="columns3">
+<aside id="libraryside" aria-label="Cheat sheet navigation"><div class="libhead"><div class="tabbar"><button id="libtab" aria-pressed="true">Library · 182</button><button id="topictab" aria-pressed="false">Topics</button></div><label class="libsearch"><i class="glyph search-icon"></i><input type="search" id="filtertopic" autocomplete="off" aria-label="Search cheat sheets" placeholder="Search sheets…"></label></div><div id="directory"><details data-category="Programming"><summary>Programming<span>27</span></summary><a href="../assembly-language/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../c/"><img src="../../assets/c.svg" width="17" height="17" alt="">C</a><a href="../csharp/"><img src="../../assets/csharp.svg" width="17" height="17" alt="">C#</a><a href="../cpp/"><img src="../../assets/cplusplus.svg" width="17" height="17" alt="">C++</a><a href="../dart/"><img src="../../assets/dart.svg" width="17" height="17" alt="">Dart</a><a href="../erlang/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Erlang</a><a href="../fortran/"><img src="../../assets/icons/sigma.svg" width="17" height="17" alt="">Fortran</a><a href="../go/"><img src="../../assets/go.svg" width="17" height="17" alt="">Go</a><a href="../java/"><img src="../../assets/java.svg" width="17" height="17" alt="">Java</a><a href="../javascript/"><img src="../../assets/javascript.svg" width="17" height="17" alt="">JavaScript</a><a href="../json/"><img src="../../assets/icons/braces.svg" width="17" height="17" alt="">JSON</a><a href="../julia/"><img src="../../assets/icons/orbit.svg" width="17" height="17" alt="">Julia</a><a href="../kotlin/"><img src="../../assets/kotlin.svg" width="17" height="17" alt="">Kotlin</a><a href="../mastering-python/"><img src="../../assets/icons/book-marked.svg" width="17" height="17" alt="">Mastering Python</a><a href="../matlab/"><img src="../../assets/icons/chart-spline.svg" width="17" height="17" alt="">MATLAB</a><a href="../perl/"><img src="../../assets/perl.svg" width="17" height="17" alt="">Perl</a><a href="../php/"><img src="../../assets/php.svg" width="17" height="17" alt="">PHP</a><a href="../powershell-reference/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">PowerShell Essentials</a><a href="../python/"><img src="../../assets/python.svg" width="17" height="17" alt="">Python</a><a href="../r/"><img src="../../assets/icons/chart-scatter.svg" width="17" height="17" alt="">R</a><a href="../ruby/"><img src="../../assets/ruby.svg" width="17" height="17" alt="">Ruby</a><a href="../rust/"><img src="../../assets/rust.svg" width="17" height="17" alt="">Rust</a><a href="../secure-scripting/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">Secure Scripting</a><a href="../swift/"><img src="../../assets/swift.svg" width="17" height="17" alt="">Swift</a><a href="../typescript/"><img src="../../assets/typescript.svg" width="17" height="17" alt="">TypeScript</a><a href="../webassembly/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">WebAssembly</a><a href="../windows-batch/"><img src="../../assets/icons/file-code.svg" width="17" height="17" alt="">Windows Batch</a></details><details data-category="Databases"><summary>Databases<span>13</span></summary><a href="../database-controls/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Hardening</a><a href="../elasticsearch/"><img src="../../assets/elasticsearch.svg" width="17" height="17" alt="">Elasticsearch</a><a href="../mariadb/"><img src="../../assets/mariadb.svg" width="17" height="17" alt="">MariaDB</a><a href="../mongodb/"><img src="../../assets/mongodb.svg" width="17" height="17" alt="">MongoDB</a><a href="../mysql/"><img src="../../assets/mysql.svg" width="17" height="17" alt="">MySQL</a><a href="../nosql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">NoSQL</a><a href="../oracledb/"><img src="../../assets/oracle.svg" width="17" height="17" alt="">Oracle Database</a><a href="../postgresql/"><img src="../../assets/postgresql.svg" width="17" height="17" alt="">PostgreSQL</a><a href="../redis/"><img src="../../assets/redis.svg" width="17" height="17" alt="">Redis</a><a href="../query-design/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">Secure Query Design</a><a href="../sql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">SQL</a><a href="../mssql/"><img src="../../assets/microsoftsqlserver.svg" width="17" height="17" alt="">SQL Server</a><a href="../sqlite/"><img src="../../assets/sqlite.svg" width="17" height="17" alt="">SQLite</a></details><details data-category="Security" open><summary>Security<span>25</span></summary><a href="../access-models/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Access Control Models</a><a href="../cryptography/" aria-current="page" class="current"><img src="../../assets/icons/lock-keyhole.svg" width="17" height="17" alt="">Applied Cryptography</a><a href="../assessment-scope/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Assessment Scope</a><a href="../defensive-tools/"><img src="../../assets/icons/shield-plus.svg" width="17" height="17" alt="">Defensive Security Tools</a><a href="../dependency-audits/"><img src="../../assets/icons/package-check.svg" width="17" height="17" alt="">Dependency Audits</a><a href="../forensic-response/"><img src="../../assets/icons/fingerprint.svg" width="17" height="17" alt="">Forensic Response</a><a href="../framework-controls/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">Framework Security</a><a href="../hardware-controls/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Hardware Protection</a><a href="../js-sql-injection/"><img src="../../assets/icons/file-lock-2.svg" width="17" height="17" alt="">JavaScript SQL Safety</a><a href="../layer-2-security/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Layer 2 Security</a><a href="../layered-controls/"><img src="../../assets/icons/shield.svg" width="17" height="17" alt="">Layered Defenses</a><a href="../osint-ethics/"><img src="../../assets/icons/scale.svg" width="17" height="17" alt="">OSINT Ethics</a><a href="../owasp-checklist/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">OWASP Review Checklist</a><a href="../owasp-concepts/"><img src="../../assets/icons/book-open.svg" width="17" height="17" alt="">OWASP Risk Concepts</a><a href="../owasp-top-10/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">OWASP Top 10</a><a href="../privilege-review/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Privilege Review</a><a href="../responsible-reporting/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Responsible Disclosure</a><a href="../tool-governance/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Security Tool Controls</a><a href="../session-security/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Session Security</a><a href="../startup-audit/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">Startup Auditing</a><a href="../stored-sqli/"><img src="../../assets/icons/database-backup.svg" width="17" height="17" alt="">Stored SQL Injection Prevention</a><a href="../union-sql-injection-attack/"><img src="../../assets/icons/combine.svg" width="17" height="17" alt="">UNION SQL Injection Prevention</a><a href="../web-ctf/"><img src="../../assets/icons/flag.svg" width="17" height="17" alt="">Web CTF Defense</a><a href="../web-assessment/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Web Security Reviews</a><a href="../browser-security/"><img src="../../assets/icons/panels-top-left.svg" width="17" height="17" alt="">XSS Prevention</a></details><details data-category="Computer Science"><summary>Computer Science<span>11</span></summary><a href="../algorithms/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Algorithms &amp; Data Structures</a><a href="../assembly/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../binary-foundations/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Binary Foundations</a><a href="../computer-circuits/"><img src="../../assets/icons/circuit-board.svg" width="17" height="17" alt="">Computer Circuits</a><a href="../hardware/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Hardware</a><a href="../computer-organization/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Organization</a><a href="../computer-vision/"><img src="../../assets/icons/scan-eye.svg" width="17" height="17" alt="">Computer Vision</a><a href="../deep-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Deep Learning</a><a href="../large-language-models/"><img src="../../assets/icons/messages-square.svg" width="17" height="17" alt="">Large Language Models</a><a href="../local-mac/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Local MAC Addresses</a><a href="../machine-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Machine Learning</a></details><details data-category="Infrastructure"><summary>Infrastructure<span>13</span></summary><a href="../cisco-ios/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">Cisco IOS</a><a href="../cloud-systems/"><img src="../../assets/icons/cloud.svg" width="17" height="17" alt="">Cloud Systems</a><a href="../networking/"><img src="../../assets/icons/globe.svg" width="17" height="17" alt="">Computer Networking</a><a href="../container-controls/"><img src="../../assets/icons/container.svg" width="17" height="17" alt="">Container Security</a><a href="../devops/"><img src="../../assets/icons/infinity.svg" width="17" height="17" alt="">DevOps Engineering</a><a href="../industrial-security/"><img src="../../assets/icons/factory.svg" width="17" height="17" alt="">Industrial Security</a><a href="../ip-headers/"><img src="../../assets/icons/layers.svg" width="17" height="17" alt="">IP Packet Headers</a><a href="../network-boundaries/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Network Boundaries</a><a href="../service-ports/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Network Service Ports</a><a href="../tcp-ip/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">TCP/IP</a><a href="../tcpdump/"><img src="../../assets/icons/cable.svg" width="17" height="17" alt="">tcpdump</a><a href="../windows-cmd/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Windows CMD</a><a href="../wireshark/"><img src="../../assets/icons/activity.svg" width="17" height="17" alt="">Wireshark Filters</a></details><details data-category="Further Reading"><summary>Further Reading<span>8</span></summary><a href="../arp-defense/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">ARP Defense</a><a href="../database-systems/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Systems</a><a href="../kali-administration/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Kali Linux Administration</a><a href="../quantum-foundations/"><img src="../../assets/icons/atom.svg" width="17" height="17" alt="">Quantum Mechanics</a><a href="../search-operators/"><img src="../../assets/icons/search.svg" width="17" height="17" alt="">Search Operators</a><a href="../security-reporting/"><img src="../../assets/icons/file-check-2.svg" width="17" height="17" alt="">Security Assessment Reporting</a><a href="../social-engineering-defense/"><img src="../../assets/icons/users-round.svg" width="17" height="17" alt="">Social Engineering Defense</a><a href="../human-brain/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">The Human Brain</a></details><details data-category="Frameworks"><summary>Frameworks<span>20</span></summary><a href="../angular/"><img src="../../assets/icons/fw-angular.svg" width="17" height="17" alt="">Angular</a><a href="../aspnet-core/"><img src="../../assets/icons/fw-aspnet-core.svg" width="17" height="17" alt="">ASP.NET Core</a><a href="../astro/"><img src="../../assets/icons/fw-astro.svg" width="17" height="17" alt="">Astro</a><a href="../django/"><img src="../../assets/icons/fw-django.svg" width="17" height="17" alt="">Django</a><a href="../express/"><img src="../../assets/icons/fw-express.svg" width="17" height="17" alt="">Express.js</a><a href="../fastapi/"><img src="../../assets/icons/fw-fastapi.svg" width="17" height="17" alt="">FastAPI</a><a href="../fastify/"><img src="../../assets/icons/fw-fastify.svg" width="17" height="17" alt="">Fastify</a><a href="../flask/"><img src="../../assets/icons/fw-flask.svg" width="17" height="17" alt="">Flask</a><a href="../flutter/"><img src="../../assets/icons/fw-flutter.svg" width="17" height="17" alt="">Flutter</a><a href="../laravel/"><img src="../../assets/icons/fw-laravel.svg" width="17" height="17" alt="">Laravel</a><a href="../nestjs/"><img src="../../assets/icons/fw-nestjs.svg" width="17" height="17" alt="">NestJS</a><a href="../nextjs/"><img src="../../assets/icons/fw-nextjs.svg" width="17" height="17" alt="">Next.js</a><a href="../nuxt/"><img src="../../assets/icons/fw-nuxt.svg" width="17" height="17" alt="">Nuxt</a><a href="../react/"><img src="../../assets/icons/fw-react.svg" width="17" height="17" alt="">React</a><a href="../rails/"><img src="../../assets/icons/fw-rails.svg" width="17" height="17" alt="">Ruby on Rails</a><a href="../solidjs/"><img src="../../assets/icons/fw-solidjs.svg" width="17" height="17" alt="">SolidJS</a><a href="../spring-boot/"><img src="../../assets/icons/fw-spring-boot.svg" width="17" height="17" alt="">Spring Boot</a><a href="../svelte/"><img src="../../assets/icons/fw-svelte.svg" width="17" height="17" alt="">Svelte</a><a href="../sveltekit/"><img src="../../assets/icons/fw-sveltekit.svg" width="17" height="17" alt="">SvelteKit</a><a href="../vue/"><img src="../../assets/icons/fw-vue.svg" width="17" height="17" alt="">Vue.js</a></details><details data-category="DevOps Tools"><summary>DevOps Tools<span>20</span></summary><a href="../ansible/"><img src="../../assets/icons/ops-ansible.svg" width="17" height="17" alt="">Ansible</a><a href="../argo-cd/"><img src="../../assets/icons/ops-argo-cd.svg" width="17" height="17" alt="">Argo CD</a><a href="../caddy/"><img src="../../assets/icons/ops-caddy.svg" width="17" height="17" alt="">Caddy</a><a href="../circleci/"><img src="../../assets/icons/ops-circleci.svg" width="17" height="17" alt="">CircleCI</a><a href="../docker/"><img src="../../assets/icons/ops-docker.svg" width="17" height="17" alt="">Docker</a><a href="../git/"><img src="../../assets/icons/ops-git.svg" width="17" height="17" alt="">Git</a><a href="../github-actions/"><img src="../../assets/icons/ops-github-actions.svg" width="17" height="17" alt="">GitHub Actions</a><a href="../gitlab-ci/"><img src="../../assets/icons/ops-gitlab-ci.svg" width="17" height="17" alt="">GitLab CI/CD</a><a href="../grafana/"><img src="../../assets/icons/ops-grafana.svg" width="17" height="17" alt="">Grafana</a><a href="../helm/"><img src="../../assets/icons/ops-helm.svg" width="17" height="17" alt="">Helm</a><a href="../jenkins/"><img src="../../assets/icons/ops-jenkins.svg" width="17" height="17" alt="">Jenkins</a><a href="../kubernetes/"><img src="../../assets/icons/ops-kubernetes.svg" width="17" height="17" alt="">Kubernetes</a><a href="../nginx/"><img src="../../assets/icons/ops-nginx.svg" width="17" height="17" alt="">NGINX</a><a href="../opentelemetry/"><img src="../../assets/icons/ops-opentelemetry.svg" width="17" height="17" alt="">OpenTelemetry</a><a href="../opentofu/"><img src="../../assets/icons/ops-opentofu.svg" width="17" height="17" alt="">OpenTofu</a><a href="../podman/"><img src="../../assets/icons/ops-podman.svg" width="17" height="17" alt="">Podman</a><a href="../prometheus/"><img src="../../assets/icons/ops-prometheus.svg" width="17" height="17" alt="">Prometheus</a><a href="../pulumi/"><img src="../../assets/icons/ops-pulumi.svg" width="17" height="17" alt="">Pulumi</a><a href="../terraform/"><img src="../../assets/icons/ops-terraform.svg" width="17" height="17" alt="">Terraform</a><a href="../traefik/"><img src="../../assets/icons/ops-traefik.svg" width="17" height="17" alt="">Traefik</a></details><details data-category="Cloud"><summary>Cloud<span>20</span></summary><a href="../linode/"><img src="../../assets/icons/cl-linode.svg" width="17" height="17" alt="">Akamai Linode</a><a href="../alibaba-cloud/"><img src="../../assets/icons/cl-alibaba-cloud.svg" width="17" height="17" alt="">Alibaba Cloud</a><a href="../aws/"><img src="../../assets/icons/cl-aws.svg" width="17" height="17" alt="">AWS</a><a href="../backblaze/"><img src="../../assets/icons/cl-backblaze.svg" width="17" height="17" alt="">Backblaze B2</a><a href="../cloudflare/"><img src="../../assets/icons/cl-cloudflare.svg" width="17" height="17" alt="">Cloudflare Workers</a><a href="../digitalocean/"><img src="../../assets/icons/cl-digitalocean.svg" width="17" height="17" alt="">DigitalOcean</a><a href="../firebase/"><img src="../../assets/icons/cl-firebase.svg" width="17" height="17" alt="">Firebase Hosting</a><a href="../google-cloud/"><img src="../../assets/icons/cl-google-cloud.svg" width="17" height="17" alt="">Google Cloud</a><a href="../hetzner/"><img src="../../assets/icons/cl-hetzner.svg" width="17" height="17" alt="">Hetzner Cloud</a><a href="../ibm-cloud/"><img src="../../assets/icons/cl-ibm-cloud.svg" width="17" height="17" alt="">IBM Cloud</a><a href="../azure/"><img src="../../assets/icons/cl-azure.svg" width="17" height="17" alt="">Microsoft Azure</a><a href="../netlify/"><img src="../../assets/icons/cl-netlify.svg" width="17" height="17" alt="">Netlify</a><a href="../openstack/"><img src="../../assets/icons/cl-openstack.svg" width="17" height="17" alt="">OpenStack</a><a href="../oracle-cloud/"><img src="../../assets/icons/cl-oracle-cloud.svg" width="17" height="17" alt="">Oracle Cloud Infrastructure</a><a href="../railway/"><img src="../../assets/icons/cl-railway.svg" width="17" height="17" alt="">Railway</a><a href="../render/"><img src="../../assets/icons/cl-render.svg" width="17" height="17" alt="">Render</a><a href="../snowflake/"><img src="../../assets/icons/cl-snowflake.svg" width="17" height="17" alt="">Snowflake</a><a href="../supabase/"><img src="../../assets/icons/cl-supabase.svg" width="17" height="17" alt="">Supabase</a><a href="../vercel/"><img src="../../assets/icons/cl-vercel.svg" width="17" height="17" alt="">Vercel</a><a href="../vultr/"><img src="../../assets/icons/cl-vultr.svg" width="17" height="17" alt="">Vultr</a></details><details data-category="AI Development"><summary>AI Development<span>25</span></summary><a href="../ai-agents/"><img src="../../assets/icons/cl-ai-agents.svg" width="17" height="17" alt="">AI Agents</a><a href="../ai-coding/"><img src="../../assets/icons/cl-ai-coding.svg" width="17" height="17" alt="">AI-Assisted Coding</a><a href="../claude/"><img src="../../assets/icons/ai-claude.svg" width="17" height="17" alt="">Claude API</a><a href="../claude-code/"><img src="../../assets/icons/ai-claude-code.svg" width="17" height="17" alt="">Claude Code</a><a href="../cursor/"><img src="../../assets/icons/ai-cursor.svg" width="17" height="17" alt="">Cursor</a><a href="../gemini/"><img src="../../assets/icons/ai-gemini.svg" width="17" height="17" alt="">Google Gemini API</a><a href="../gradio/"><img src="../../assets/icons/ai-gradio.svg" width="17" height="17" alt="">Gradio</a><a href="../hugging-face/"><img src="../../assets/icons/ai-hugging-face.svg" width="17" height="17" alt="">Hugging Face Transformers</a><a href="../keras/"><img src="../../assets/icons/ai-keras.svg" width="17" height="17" alt="">Keras</a><a href="../langchain/"><img src="../../assets/icons/ai-langchain.svg" width="17" height="17" alt="">LangChain</a><a href="../langgraph/"><img src="../../assets/icons/ai-langgraph.svg" width="17" height="17" alt="">LangGraph</a><a href="../mlflow/"><img src="../../assets/icons/ai-mlflow.svg" width="17" height="17" alt="">MLflow</a><a href="../mcp/"><img src="../../assets/icons/cl-mcp.svg" width="17" height="17" alt="">Model Context Protocol</a><a href="../n8n/"><img src="../../assets/icons/ai-n8n.svg" width="17" height="17" alt="">n8n</a><a href="../ollama/"><img src="../../assets/icons/ai-ollama.svg" width="17" height="17" alt="">Ollama</a><a href="../onnx/"><img src="../../assets/icons/ai-onnx.svg" width="17" height="17" alt="">ONNX Runtime</a><a href="../openai/"><img src="../../assets/icons/ai-openai.svg" width="17" height="17" alt="">OpenAI Responses API</a><a href="../opencv/"><img src="../../assets/icons/ai-opencv.svg" width="17" height="17" alt="">OpenCV</a><a href="../pytorch/"><img src="../../assets/icons/ai-pytorch.svg" width="17" height="17" alt="">PyTorch</a><a href="../qdrant/"><img src="../../assets/icons/ai-qdrant.svg" width="17" height="17" alt="">Qdrant</a><a href="../rag/"><img src="../../assets/icons/cl-rag.svg" width="17" height="17" alt="">Retrieval-Augmented Generation</a><a href="../scikit-learn/"><img src="../../assets/icons/ai-scikit-learn.svg" width="17" height="17" alt="">scikit-learn</a><a href="../streamlit/"><img src="../../assets/icons/ai-streamlit.svg" width="17" height="17" alt="">Streamlit</a><a href="../tensorflow/"><img src="../../assets/icons/ai-tensorflow.svg" width="17" height="17" alt="">TensorFlow</a><a href="../token-efficiency/"><img src="../../assets/icons/cl-token-efficiency.svg" width="17" height="17" alt="">Token Efficiency</a></details></div><div id="topiclinks" hidden><a href="#sec-181-the-authentication-problem">18.1 The Authentication Problem</a><a href="#sec-182-challenge-response-protocols">18.2 Challenge-Response Protocols</a><a href="#sec-183-kerberos">18.3 Kerberos</a><a href="#sec-184-oauth-20-and-openid-connect">18.4 OAuth 2.0 and OpenID Connect</a><a href="#sec-186-multi-factor-authentication">18.6 Multi-Factor Authentication</a><a href="#sec-191-ssltls">19.1 SSL/TLS</a><a href="#sec-192-ipsec">19.2 IPsec</a><a href="#sec-193-ssh-secure-shell">19.3 SSH (Secure Shell)</a><a href="#sec-194-signal-protocol">19.4 Signal Protocol</a><a href="#sec-201-the-key-management-problem">20.1 The Key Management Problem</a><a href="#sec-202-key-distribution">20.2 Key Distribution</a><a href="#sec-203-key-storage">20.3 Key Storage</a><a href="#sec-204-key-rotation">20.4 Key Rotation</a><a href="#sec-205-key-escrow-and-recovery">20.5 Key Escrow and Recovery</a><a href="#sec-206-key-derivation-functions-kdfs">20.6 Key Derivation Functions (KDFs)</a><a href="#sec-291-trusted-platform-module-tpm">29.1 Trusted Platform Module (TPM)</a><a href="#sec-292-smart-cards">29.2 Smart Cards</a><a href="#sec-293-hardware-security-modules-hsms">29.3 Hardware Security Modules (HSMs)</a><a href="#sec-381-implementation-principles">38.1 Implementation Principles</a><a href="#sec-382-common-implementation-flaws">38.2 Common Implementation Flaws</a><a href="#sec-383-cryptographic-libraries">38.3 Cryptographic Libraries</a><a href="#sec-384-testing-and-verification">38.4 Testing and Verification</a><a href="#sec-385-constant-time-programming">38.5 Constant-Time Programming</a></div><small role="status" id="none" hidden data-i="noMatches">No matches.</small></aside>
+<div id="paper"><div class="banner">
+<a class="eyebrow" href="../../#cat-3"><img src="../../assets/icons/lock-keyhole.svg" alt="">Security</a><h1>Applied Cryptography Cheat Sheet<span>.</span></h1>
+<p>Explore authentication protocols, key management, secure hardware, and engineering practices. Defensive edition.</p>
+<div class="controls"><span class="filetag">HTML</span><a href="README.md"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M10 12.5 8 15l2 2.5" />
+  <path d="m14 12.5 2 2.5-2 2.5" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z" />
+</svg><span data-i="viewSource">View source</span></a><a href="cryptography-cheat-sheet.pdf" download><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <polyline points="7 10 12 15 17 10" />
+  <line x1="12" x2="12" y1="15" y2="3" />
+</svg>PDF</a><button id="share" data-i="copyLink">Copy link</button><button id="mark">Bookmark</button></div></div>
+
+<div id="docbody" class="markdown-body">
+<!-- POST BODY START -->
+<h2 id="sec-authentication">Authentication</h2>
+<h3 id="sec-181-the-authentication-problem"><strong>18.1 The Authentication Problem</strong></h3>
+<p>Authentication verifies that a party is who they claim to be. This can be based on:</p>
+<ul>
+<li>Something you know (password)</li>
+<li>Something you have (token, smart card)</li>
+<li>Something you are (biometrics)</li>
+</ul>
+<h3 id="sec-182-challenge-response-protocols"><strong>18.2 Challenge-Response Protocols</strong></h3>
+<h4 id="sec-1821-basic-concept"><strong>18.2.1 Basic Concept</strong></h4>
+<p>Verifier sends random challenge; claimant responds in a way that proves knowledge of secret.</p>
+<p><strong>Symmetric Key Version</strong>:</p>
+<ol type="1">
+<li>Verifier → Claimant: random nonce N</li>
+<li>Claimant → Verifier: MAC(K, N) or E_K(N)</li>
+</ol>
+<p><strong>Public Key Version</strong>:</p>
+<ol type="1">
+<li>Verifier → Claimant: random N</li>
+<li>Claimant → Verifier: Sign(sk, N)</li>
+</ol>
+<h4 id="sec-1822-advantages"><strong>18.2.2 Advantages</strong></h4>
+<ul>
+<li>Prevents replay attacks (fresh challenge each time)</li>
+<li>No need to store passwords</li>
+</ul>
+<h3 id="sec-183-kerberos"><strong>18.3 Kerberos</strong></h3>
+<h4 id="sec-1831-overview"><strong>18.3.1 Overview</strong></h4>
+<p>Kerberos, developed at MIT, provides authentication in distributed environments using symmetric cryptography and a trusted third party (Key Distribution Center).</p>
+<h4 id="sec-1832-components"><strong>18.3.2 Components</strong></h4>
+<ul>
+<li><strong>KDC (Key Distribution Center)</strong> :
+<ul>
+<li>Authentication Server (AS)</li>
+<li>Ticket Granting Server (TGS)</li>
+</ul></li>
+<li><strong>Clients</strong>: Users requesting services</li>
+<li><strong>Servers</strong>: Services clients want to use</li>
+</ul>
+<h4 id="sec-1833-protocol-flow"><strong>18.3.3 Protocol Flow</strong></h4>
+<p><strong>Phase 1: Authentication Service Exchange</strong></p>
+<ol type="1">
+<li>Client → AS: Request ticket-granting ticket (authenticates)</li>
+<li>AS → Client: TGT encrypted with client's password-derived key (Contains session key and TGT for TGS)</li>
+</ol>
+<p><strong>Phase 2: Ticket-Granting Service Exchange</strong></p>
+<ol type="1">
+<li>Client → TGS: TGT + authenticator + request for service ticket</li>
+<li>TGS → Client: Service ticket (encrypted with service's key)</li>
+</ol>
+<p><strong>Phase 3: Client-Server Exchange</strong></p>
+<ol type="1">
+<li>Client → Server: Service ticket + authenticator</li>
+<li>Server → Client: Optional server authentication</li>
+</ol>
+<h4 id="sec-1834-security-features"><strong>18.3.4 Security Features</strong></h4>
+<ul>
+<li><strong>Mutual authentication</strong>: Both parties verify each other</li>
+<li><strong>Replay protection</strong>: Timestamps in authenticators</li>
+<li><strong>Session keys</strong>: Separate keys per session</li>
+</ul>
+<h4 id="sec-1835-limitations"><strong>18.3.5 Limitations</strong></h4>
+<ul>
+<li>Single point of failure (KDC)</li>
+<li>Requires synchronized clocks</li>
+<li>Limited to symmetric cryptography (no non-repudiation)</li>
+</ul>
+<h3 id="sec-184-oauth-20-and-openid-connect"><strong>18.4 OAuth 2.0 and OpenID Connect</strong></h3>
+<h4 id="sec-1841-oauth-20"><strong>18.4.1 OAuth 2.0</strong></h4>
+<p>OAuth 2.0 is an authorization framework, not authentication:</p>
+<p><strong>Roles</strong>:</p>
+<ul>
+<li><strong>Resource Owner</strong>: User who owns data</li>
+<li><strong>Client</strong>: Application requesting access</li>
+<li><strong>Authorization Server</strong>: Issues tokens</li>
+<li><strong>Resource Server</strong>: Hosts protected resources</li>
+</ul>
+<p><strong>Flow</strong>:</p>
+<ol type="1">
+<li>Client requests authorization from resource owner</li>
+<li>Resource owner grants authorization</li>
+<li>Client receives authorization grant</li>
+<li>Client exchanges grant for access token</li>
+<li>Client uses token to access resources</li>
+</ol>
+<h4 id="sec-1842-openid-connect"><strong>18.4.2 OpenID Connect</strong></h4>
+<p>Adds authentication layer on top of OAuth 2.0:</p>
+<ul>
+<li><strong>ID Token</strong>: JWT containing user identity claims</li>
+<li><strong>UserInfo endpoint</strong>: Additional user information</li>
+</ul>
+<h4 id="sec-1843-security-considerations"><strong>18.4.3 Security Considerations</strong></h4>
+<ul>
+<li>Must use TLS for all communications</li>
+<li>Proper validation of redirect URIs</li>
+<li>Protect client secrets</li>
+<li>Use PKCE for public clients</li>
+</ul>
+<h3 id="sec-186-multi-factor-authentication"><strong>18.6 Multi-Factor Authentication</strong></h3>
+<p>Combine multiple factors for stronger security:</p>
+<p><strong>Common factors</strong>:</p>
+<ul>
+<li>Password (knowledge)</li>
+<li>SMS code, authenticator app (possession)</li>
+<li>Fingerprint, face (inherence)</li>
+<li>Location, behavior (context)</li>
+</ul>
+<p><strong>Protocols</strong>: TOTP (RFC 6238), U2F/WebAuthn</p>
+
+
+<h2 id="sec-chapter-19-secure-communication-protocols"><strong>CHAPTER 19: SECURE COMMUNICATION PROTOCOLS</strong></h2>
+<h3 id="sec-191-ssltls"><strong>19.1 SSL/TLS</strong></h3>
+<h4 id="sec-1911-history"><strong>19.1.1 History</strong></h4>
+<ul>
+<li>SSL 1.0: Never released (1994)</li>
+<li>SSL 2.0: 1995 (flawed)</li>
+<li>SSL 3.0: 1996 (obsoleted 2015 due to POODLE)</li>
+<li>TLS 1.0: 1999 (RFC 2246, deprecated)</li>
+<li>TLS 1.1: 2006 (RFC 4346, deprecated)</li>
+<li>TLS 1.2: 2008 (RFC 5246, current)</li>
+<li>TLS 1.3: 2018 (RFC 8446, current)</li>
+</ul>
+<h4 id="sec-1912-tls-12-handshake"><strong>19.1.2 TLS 1.2 Handshake</strong></h4>
+<ol type="1">
+<li><strong>Client Hello</strong>: Supported versions, cipher suites, random nonce</li>
+<li><strong>Server Hello</strong>: Chosen version, cipher suite, random nonce, session ID</li>
+<li><strong>Server Certificate</strong>: X.509 certificate chain</li>
+<li><strong>Server Key Exchange</strong>: (if needed) Server's DH parameters</li>
+<li><strong>Server Hello Done</strong></li>
+<li><strong>Client Key Exchange</strong>: Client's DH parameters, optionally encrypted pre-master secret</li>
+<li><strong>Change Cipher Spec</strong>: Switch to negotiated algorithms</li>
+<li><strong>Finished</strong>: Verified handshake messages</li>
+<li><strong>Change Cipher Spec</strong> (server)</li>
+<li><strong>Finished</strong> (server)</li>
+</ol>
+<h4 id="sec-1913-tls-13-improvements"><strong>19.1.3 TLS 1.3 Improvements</strong></h4>
+<ul>
+<li>Reduced handshake latency (1-RTT, 0-RTT)</li>
+<li>Removed weak algorithms (MD5, SHA-1, RC4)</li>
+<li>Encrypted handshake (most messages encrypted)</li>
+<li>Perfect forward secrecy by default (no static RSA)</li>
+<li>Simplified cipher suites (just AEAD and HKDF)</li>
+</ul>
+<p><strong>Handshake</strong>:</p>
+<ol type="1">
+<li>Client Hello (with key share)</li>
+<li>Server Hello (with key share), Certificate, Finished</li>
+<li>Client Finished</li>
+<li>Application Data</li>
+</ol>
+<h4 id="sec-1914-tls-security-considerations"><strong>19.1.4 TLS Security Considerations</strong></h4>
+<ul>
+<li>Certificate validation critical</li>
+<li>Protocol downgrade attacks (must enforce minimum versions)</li>
+<li>Side-channel attacks (Lucky 13, etc.)</li>
+<li>Implementation complexity leads to vulnerabilities</li>
+</ul>
+<h3 id="sec-192-ipsec"><strong>19.2 IPsec</strong></h3>
+<h4 id="sec-1921-overview"><strong>19.2.1 Overview</strong></h4>
+<p>IPsec provides security at IP layer, protecting all upper-layer protocols. Used in VPNs.</p>
+<p><strong>Components</strong>:</p>
+<ul>
+<li><strong>AH (Authentication Header)</strong> : Provides integrity and authentication</li>
+<li><strong>ESP (Encapsulating Security Payload)</strong> : Provides confidentiality (with optional auth)</li>
+<li><strong>IKE (Internet Key Exchange)</strong> : Key management protocol</li>
+</ul>
+<h4 id="sec-1922-modes"><strong>19.2.2 Modes</strong></h4>
+<p><strong>Transport Mode</strong>: Protects payload only (for host-to-host) <strong>Tunnel Mode</strong>: Protects entire IP packet (for VPN gateways)</p>
+<h4 id="sec-1923-ikev2"><strong>19.2.3 IKEv2</strong></h4>
+<ul>
+<li>Authenticated Diffie-Hellman key exchange</li>
+<li>Establishes Security Associations (SAs)</li>
+<li>Built on reliable transport (usually UDP 500)</li>
+</ul>
+<h3 id="sec-193-ssh-secure-shell"><strong>19.3 SSH (Secure Shell)</strong></h3>
+<h4 id="sec-1931-purpose"><strong>19.3.1 Purpose</strong></h4>
+<p>SSH provides secure remote login and command execution, replacing telnet, rlogin, etc.</p>
+<h4 id="sec-1932-architecture"><strong>19.3.2 Architecture</strong></h4>
+<p><strong>SSH Transport Layer</strong>:</p>
+<ul>
+<li>Key exchange (Diffie-Hellman)</li>
+<li>Server authentication (host keys)</li>
+<li>Encryption, integrity, compression</li>
+</ul>
+<p><strong>SSH User Authentication</strong>:</p>
+<ul>
+<li>Password</li>
+<li>Public key</li>
+<li>Keyboard-interactive</li>
+<li>GSSAPI (Kerberos)</li>
+</ul>
+<p><strong>SSH Connection Protocol</strong>:</p>
+<ul>
+<li>Multiplexes multiple channels over one connection</li>
+<li>Port forwarding, X11 forwarding, etc.</li>
+</ul>
+<h4 id="sec-1933-security-features"><strong>19.3.3 Security Features</strong></h4>
+<ul>
+<li>Host key verification (TOFU or PKI)</li>
+<li>Perfect forward secrecy</li>
+<li>Strong crypto (ChaCha20-Poly1305, Ed25519)</li>
+</ul>
+<h3 id="sec-194-signal-protocol"><strong>19.4 Signal Protocol</strong></h3>
+<h4 id="sec-1941-overview"><strong>19.4.1 Overview</strong></h4>
+<p>The Signal Protocol (formerly Axolotl) provides end-to-end encryption for messaging, used in Signal, WhatsApp, Skype.</p>
+<h4 id="sec-1942-key-features"><strong>19.4.2 Key Features</strong></h4>
+<p><strong>Double Ratchet</strong>:</p>
+<ul>
+<li>Symmetric ratchet: Derive new keys from previous for forward secrecy</li>
+<li>Diffie-Hellman ratchet: Incorporate new DH keys for future secrecy</li>
+</ul>
+<p><strong>X3DH (Extended Triple Diffie-Hellman)</strong> :</p>
+<ul>
+<li>Asynchronous key exchange</li>
+<li>Uses prekeys published to server</li>
+<li>Establishes initial shared secret</li>
+</ul>
+<p><strong>Sealed Sender</strong>:</p>
+<ul>
+<li>Encrypts sender identity</li>
+<li>Prevents server from knowing who's messaging whom</li>
+</ul>
+<h4 id="sec-1943-security-properties"><strong>19.4.3 Security Properties</strong></h4>
+<ul>
+<li>Forward secrecy: Compromise of current keys doesn't reveal past messages</li>
+<li>Future secrecy (self-healing): Compromise doesn't affect future messages after repair</li>
+<li>Deniability: No cryptographic proof of who sent message</li>
+<li>Asynchronous operation: Parties need not be online simultaneously</li>
+</ul>
+
+<h2 id="sec-chapter-20-key-management"><strong>CHAPTER 20: KEY MANAGEMENT</strong></h2>
+<h3 id="sec-201-the-key-management-problem"><strong>20.1 The Key Management Problem</strong></h3>
+<p>Keys are the secrets that protect everything else. Poor key management undermines even the strongest cryptography.</p>
+<p><strong>Key Management Lifecycle</strong>:</p>
+<ul>
+<li>Generation</li>
+<li>Distribution</li>
+<li>Storage</li>
+<li>Usage</li>
+<li>Rotation</li>
+<li>Backup</li>
+<li>Revocation</li>
+<li>Destruction</li>
+</ul>
+<h3 id="sec-202-key-distribution"><strong>20.2 Key Distribution</strong></h3>
+<h4 id="sec-2021-symmetric-key-distribution"><strong>20.2.1 Symmetric Key Distribution</strong></h4>
+<p><strong>Manual Pre-sharing</strong>: Physically deliver keys (secure but not scalable)</p>
+<p><strong>Key Distribution Center (KDC)</strong> : As in Kerberos, trusted third party distributes session keys</p>
+<p><strong>Public Key Techniques</strong>: Use asymmetric crypto to exchange symmetric keys (hybrid encryption)</p>
+<h4 id="sec-2022-asymmetric-key-distribution"><strong>20.2.2 Asymmetric Key Distribution</strong></h4>
+<p><strong>Certificates</strong>: Bind identity to public key via CA signature</p>
+<p><strong>Web of Trust</strong>: Users sign each other's keys (PGP)</p>
+<p><strong>Trust on First Use (TOFU)</strong> : Accept key on first connection, warn if changes (SSH)</p>
+<p><strong>DNS-based Authentication</strong>: DANE (RFC 6698) uses DNSSEC to publish keys</p>
+<h3 id="sec-203-key-storage"><strong>20.3 Key Storage</strong></h3>
+<h4 id="sec-2031-software-storage"><strong>20.3.1 Software Storage</strong></h4>
+<ul>
+<li>Encrypted key files (password-protected)</li>
+<li>Key derivation from passwords (PBKDF2, scrypt, Argon2)</li>
+<li>Risks: Memory scraping, file system access</li>
+</ul>
+<h4 id="sec-2032-hardware-security-modules-hsms"><strong>20.3.2 Hardware Security Modules (HSMs)</strong></h4>
+<p>Physical devices designed to protect keys:</p>
+<p><strong>Features</strong>:</p>
+<ul>
+<li>Keys never leave HSM in plaintext</li>
+<li>Tamper-resistant/evident</li>
+<li>Cryptographic operations performed inside</li>
+<li>Audit logging</li>
+<li>High-performance crypto acceleration</li>
+</ul>
+<p><strong>Use Cases</strong>:</p>
+<ul>
+<li>Certificate Authorities (root keys)</li>
+<li>Payment processing (PCI DSS)</li>
+<li>Database encryption</li>
+</ul>
+<h4 id="sec-2033-trusted-platform-module-tpm"><strong>20.3.3 Trusted Platform Module (TPM)</strong></h4>
+<p>TPM is a low-cost HSM-like chip on many computers:</p>
+<ul>
+<li>Secure storage of platform measurements</li>
+<li>Key generation and storage</li>
+<li>Platform authentication</li>
+<li>Disk encryption key protection (BitLocker)</li>
+</ul>
+<h4 id="sec-2034-secure-enclaves"><strong>20.3.4 Secure Enclaves</strong></h4>
+<p>Hardware-isolated execution environments (Intel SGX, ARM TrustZone):</p>
+<ul>
+<li>Code and data protected even from OS</li>
+<li>Remote attestation possible</li>
+<li>Use for confidential computing</li>
+</ul>
+<h3 id="sec-204-key-rotation"><strong>20.4 Key Rotation</strong></h3>
+<p><strong>Why rotate keys</strong>:</p>
+<ul>
+<li>Limit exposure if key compromised</li>
+<li>Reduce crypto-analysis material</li>
+<li>Compliance requirements</li>
+<li>Personnel changes</li>
+</ul>
+<p><strong>Rotation strategies</strong>:</p>
+<ul>
+<li>Time-based: New key every X days/months</li>
+<li>Volume-based: After encrypting certain amount of data</li>
+<li>Event-based: After personnel changes, security incidents</li>
+</ul>
+<h3 id="sec-205-key-escrow-and-recovery"><strong>20.5 Key Escrow and Recovery</strong></h3>
+<p><strong>Key Escrow</strong>: Third party holds copy of key for authorized access</p>
+<ul>
+<li><strong>Corporate</strong>: Employee keys accessible to organization</li>
+<li><strong>Government</strong>: Law enforcement access (controversial)</li>
+</ul>
+<p><strong>Key Recovery</strong>: Mechanisms to regain access when key lost</p>
+<ul>
+<li>Secret sharing: Split key among multiple parties</li>
+<li>Smart cards with PIN recovery</li>
+<li>Encrypted backups</li>
+</ul>
+<h3 id="sec-206-key-derivation-functions-kdfs"><strong>20.6 Key Derivation Functions (KDFs)</strong></h3>
+<p>Convert source key material (password, shared secret) into cryptographic keys:</p>
+<p><strong>Password-Based KDFs</strong>:</p>
+<ul>
+<li>PBKDF2 (RFC 8018): Iterated HMAC</li>
+<li>scrypt: Memory-hard (resists GPU/ASIC attacks)</li>
+<li>Argon2: Winner of Password Hashing Competition</li>
+</ul>
+<p><strong>HKDF (RFC 5869)</strong> : Extract-then-expand for Diffie-Hellman output</p>
+
+<h2 id="sec-chapter-29-secure-hardware"><strong>CHAPTER 29: SECURE HARDWARE</strong></h2>
+<h3 id="sec-291-trusted-platform-module-tpm"><strong>29.1 Trusted Platform Module (TPM)</strong></h3>
+<h4 id="sec-2911-overview"><strong>29.1.1 Overview</strong></h4>
+<p>TPM is a dedicated microcontroller designed to secure hardware through integrated cryptographic keys.</p>
+<p><strong>Specifications</strong>:</p>
+<ul>
+<li>TPM 1.2 (2003)</li>
+<li>TPM 2.0 (2014, current)</li>
+</ul>
+<h4 id="sec-2912-capabilities"><strong>29.1.2 Capabilities</strong></h4>
+<ul>
+<li><strong>Secure generation and storage of keys</strong> (never leave TPM)</li>
+<li><strong>Platform integrity measurement</strong>: Record boot process measurements in PCRs</li>
+<li><strong>Remote attestation</strong>: Prove platform state to remote party</li>
+<li><strong>Sealing</strong>: Bind data to specific platform state</li>
+<li><strong>Random number generation</strong></li>
+<li><strong>Limited cryptographic operations</strong> (RSA, ECC, SHA, AES)</li>
+</ul>
+<h4 id="sec-2913-applications"><strong>29.1.3 Applications</strong></h4>
+<ul>
+<li><strong>BitLocker</strong>: Full disk encryption keys protected by TPM</li>
+<li><strong>Secure Boot</strong>: Verify bootloader signatures</li>
+<li><strong>TPM-based smart cards</strong></li>
+<li><strong>VPN authentication</strong></li>
+</ul>
+<h3 id="sec-292-smart-cards"><strong>29.2 Smart Cards</strong></h3>
+<h4 id="sec-2921-description"><strong>29.2.1 Description</strong></h4>
+<p>Credit-card sized devices with embedded chip:</p>
+<ul>
+<li>Secure microcontroller</li>
+<li>Tamper-resistant</li>
+<li>Runs Java Card or native OS</li>
+</ul>
+<h4 id="sec-2922-security-features"><strong>29.2.2 Security Features</strong></h4>
+<ul>
+<li>Physical tamper protection (mesh sensors, gluing)</li>
+<li>Logical security (access conditions, secure channels)</li>
+<li>Limited interface (reduces attack surface)</li>
+<li>PIN verification on-card</li>
+</ul>
+<h4 id="sec-2923-applications"><strong>29.2.3 Applications</strong></h4>
+<ul>
+<li>EMV payment cards</li>
+<li>SIM cards (mobile authentication)</li>
+<li>PIV/CAC (US government IDs)</li>
+<li>ePassports</li>
+</ul>
+<h3 id="sec-293-hardware-security-modules-hsms"><strong>29.3 Hardware Security Modules (HSMs)</strong></h3>
+<h4 id="sec-2931-overview"><strong>29.3.1 Overview</strong></h4>
+<p>High-end secure devices for enterprise key management:</p>
+<ul>
+<li>Network-attached (or PCIe card)</li>
+<li>FIPS 140-2/3 Level 3 or 4 certified</li>
+<li>Tamper-responsive (zeroize keys on tamper)</li>
+<li>High performance (hardware acceleration)</li>
+</ul>
+<h4 id="sec-2932-capabilities"><strong>29.3.2 Capabilities</strong></h4>
+<ul>
+<li>Generate, store, manage keys throughout lifecycle</li>
+<li>Perform crypto operations inside HSM</li>
+<li>Audit logging</li>
+<li>Key backup and replication</li>
+<li>Multi-party authorization for sensitive operations</li>
+</ul>
+<h4 id="sec-2933-use-cases"><strong>29.3.3 Use Cases</strong></h4>
+<ul>
+<li><strong>Certificate Authorities</strong>: Protect root and intermediate keys</li>
+<li><strong>Payment HSMs</strong>: PIN processing, transaction signing (PCI HSM)</li>
+<li><strong>Database encryption</strong>: Master key protection</li>
+<li><strong>Code signing</strong>: Protect software signing keys</li>
+</ul>
+<h2 id="sec-chapter-38-cryptographic-engineering"><strong>CHAPTER 38: CRYPTOGRAPHIC ENGINEERING</strong></h2>
+<h3 id="sec-381-implementation-principles"><strong>38.1 Implementation Principles</strong></h3>
+<p><strong>Correctness</strong>: Implement specification exactly <strong>Security</strong>: Constant-time, no side channels <strong>Performance</strong>: Optimize for target platform <strong>Usability</strong>: Safe APIs that are hard to misuse</p>
+<h3 id="sec-382-common-implementation-flaws"><strong>38.2 Common Implementation Flaws</strong></h3>
+<ul>
+<li><strong>Insufficient randomness</strong>: Weak PRNG, predictable seeds</li>
+<li><strong>Timing leaks</strong>: Branches on secrets, cache-timing</li>
+<li><strong>Padding oracle</strong>: Leaking padding validity</li>
+<li><strong>Protocol downgrade</strong>: Allowing weaker parameters</li>
+<li><strong>Certificate validation</strong>: Skipping checks</li>
+<li><strong>Error handling</strong>: Revealing too much</li>
+</ul>
+<h3 id="sec-383-cryptographic-libraries"><strong>38.3 Cryptographic Libraries</strong></h3>
+<p><strong>High-level</strong> (harder to misuse):</p>
+<ul>
+<li>libsodium (C)</li>
+<li>Google Tink (multi-language)</li>
+<li>NaCl (C)</li>
+</ul>
+<p><strong>Low-level</strong> (more flexibility):</p>
+<ul>
+<li>OpenSSL/LibreSSL</li>
+<li>BoringSSL</li>
+<li>mbedTLS</li>
+</ul>
+<p><strong>Language-specific</strong>:</p>
+<ul>
+<li>Java JCE</li>
+<li>.NET Cryptography</li>
+<li>Python cryptography, PyCryptodome</li>
+</ul>
+<h3 id="sec-384-testing-and-verification"><strong>38.4 Testing and Verification</strong></h3>
+<ul>
+<li><strong>Known-answer tests</strong>: Verify against standard test vectors</li>
+<li><strong>Statistical tests</strong>: Validate RNG output</li>
+<li><strong>Fuzzing</strong>: Test with random inputs</li>
+<li><strong>Formal verification</strong>: Prove implementation matches spec (HACL*, EverCrypt)</li>
+<li><strong>Side-channel analysis</strong>: Test for timing leaks</li>
+</ul>
+<h3 id="sec-385-constant-time-programming"><strong>38.5 Constant-Time Programming</strong></h3>
+<p><strong>Avoid</strong>:</p>
+<ul>
+<li>Conditional branches based on secrets</li>
+<li>Table lookups with secret indices</li>
+<li>Variable-time instructions (division on some CPUs)</li>
+</ul>
+<p><strong>Use</strong>:</p>
+<ul>
+<li>Bitwise operations (select via masks)</li>
+<li>Conditional moves (cmov)</li>
+<li>Fixed execution path</li>
+</ul>
+<!-- POST BODY END -->
+</div>
+<nav class="more-guides" aria-label="Related guides"><strong>More in Security</strong><div><a href="../assessment-scope/">Assessment Scope ↗</a><a href="../forensic-response/">Forensic Response ↗</a><a href="../access-models/">Access Control Models ↗</a><a href="../../#cat-3">View all 25</a></div></nav><div class="neighbors" role="navigation" aria-label="Adjacent cheat sheets"><a rel="prev" href="../access-models/"><small>← Previous</small><strong>Access Control Models</strong><span>Security</span></a><a rel="next" href="../assessment-scope/"><small>Next →</small><strong>Assessment Scope</strong><span>Security</span></a></div><a class="back" href="../../#library">← All cheat sheets</a></div>
+<aside id="outline"><b data-i="onThisPage">On this page</b><a href="#sec-authentication">Authentication</a><a href="#sec-chapter-19-secure-communication-protocols">CHAPTER 19: SECURE COMMUNICATION PROTOCOLS</a><a href="#sec-chapter-20-key-management">CHAPTER 20: KEY MANAGEMENT</a><a href="#sec-chapter-29-secure-hardware">CHAPTER 29: SECURE HARDWARE</a><a href="#sec-chapter-38-cryptographic-engineering">CHAPTER 38: CRYPTOGRAPHIC ENGINEERING</a></aside></div>
+<div class="floats"><button class="settings" aria-label="Reading settings" title="Settings"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 7h5m4 0h11M2 17h11m4 0h5"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg></button><a href="#top" aria-label="Back to top">↑</a></div>
+<dialog id="prefs"><div class="cap"><strong data-i="settings">Settings</strong><button data-close aria-label="Close">✕</button></div><div id="options"></div></dialog>
+<dialog id="zoom"><button data-close aria-label="Close">✕</button><img alt="Expanded diagram"></dialog>
+</main>
+<footer><div class="wrap"><div class="columns"><div><a class="brand" href="../../"><img src="../../assets/mark.svg" width="36" height="36" alt="">CheatNotes</a><p>Open-source references for programming, databases, and security.</p><a href="mailto:awjunaid@proton.me">awjunaid@proton.me</a></div><div><h2>Explore</h2><a href="../../#library">Cheat sheets</a><a href="../../#bookmarks">Bookmarks</a><a href="../../about/">About us</a></div><div><h2>Community</h2><a href="../../contribution/">Contribute</a><a href="../../contact/">Contact</a><a href="https://github.com/cheatnotes/cheatnotes">GitHub ↗</a></div><div><h2>Policies</h2><a href="../../privacy-policy/">Privacy policy</a><a href="../../terms-and-conditions/">Terms and conditions</a><a href="https://github.com/cheatnotes/cheatnotes/blob/main/SECURITY.md">Security policy ↗</a></div></div><div class="bottom"><span>© <span id="year">2026</span> Cheat Notes For Dummies</span><div><button id="sharelink">Copy page link</button><a href="#top">Back to top ↑</a></div></div></div></footer><div role="status" id="toast"></div><script defer src="../../assets/common.js"></script>
+<script src="../../assets/vendor/purify.js"></script>
+<script src="../../assets/vendor/marked.js"></script>
+<script src="../../assets/markdown.js"></script>
+<script src="../../assets/reader.js"></script><script>if(location.protocol==='file:')for(const a of document.links){const h=a.getAttribute('href');if(h && /^\.\.?\/[^#]*\/(?:#.*)?$|^\.\.?\/?(?:#.*)?$/.test(h))a.href=h.replace(/\/(?=#|$)/,'/index.html')}</script><script src="../../assets/header.js"></script><a class="support-fallback" href="https://www.buymeacoffee.com/awjunaid" target="_blank" rel="noopener noreferrer">Buy me a coffee ↗</a>
+<script defer data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="awjunaid" data-description="Support me on Buy me a coffee!" data-message="Support my work and help me create more free cybersecurity, programming, and technical resources." data-color="#FF5F5F" data-position="Right" data-x_margin="18" data-y_margin="18"></script></body></html>
