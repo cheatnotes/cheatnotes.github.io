@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="tR05lOekMlvyW2aQhkb6RSHb5uMJy-KS9ENMnnBA7nk" />
+<meta name="msvalidate.01" content="C478675322B3A175B29EBD6032D910E5" />
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TB678975"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CircleCI Cheat Sheet | CheatNotes</title>
+<meta name="description" content="CircleCI cheat sheet. Connect two jobs with a workflow, persist a workspace and publish a tested artifact.">
+<link rel="canonical" href="https://cheatnotes.github.io/cheatsheets/circleci/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="theme-color" content="#f2fcf6">
+<meta name="application-name" content="CheatNotes">
+<meta name="author" content="CheatNotes">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="CheatNotes">
+<meta property="og:url" content="https://cheatnotes.github.io/cheatsheets/circleci/">
+<meta property="og:title" content="CircleCI Cheat Sheet | CheatNotes">
+<meta property="og:description" content="CircleCI cheat sheet. Connect two jobs with a workflow, persist a workspace and publish a tested artifact.">
+<meta property="og:image" content="https://cheatnotes.github.io/social-images/circleci.png">
+<meta property="og:image:secure_url" content="https://cheatnotes.github.io/social-images/circleci.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CircleCI Cheat Sheet by CheatNotes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CircleCI Cheat Sheet | CheatNotes">
+<meta name="twitter:description" content="CircleCI cheat sheet. Connect two jobs with a workflow, persist a workspace and publish a tested artifact.">
+<meta name="twitter:image" content="https://cheatnotes.github.io/social-images/circleci-twitter.png">
+<meta name="twitter:image:alt" content="CircleCI Cheat Sheet by CheatNotes">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "CircleCI Cheat Sheet", "description": "CircleCI cheat sheet. Connect two jobs with a workflow, persist a workspace and publish a tested artifact.", "url": "https://cheatnotes.github.io/cheatsheets/circleci/", "mainEntityOfPage": "https://cheatnotes.github.io/cheatsheets/circleci/", "author": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/"}, "image": "https://cheatnotes.github.io/social-images/circleci.png", "inLanguage": "en", "keywords": ["CircleCI Cheat Sheet", "DevOps Tools", "CircleCI examples", "CircleCI reference"], "articleSection": "DevOps Tools", "publisher": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/", "logo": "https://cheatnotes.github.io/assets/apple-touch-icon.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CheatNotes", "item": "https://cheatnotes.github.io/"}, {"@type": "ListItem", "position": 2, "name": "DevOps Tools", "item": "https://cheatnotes.github.io/#cat-8"}, {"@type": "ListItem", "position": 3, "name": "CircleCI Cheat Sheet", "item": "https://cheatnotes.github.io/cheatsheets/circleci/"}]}]}</script>
+<link rel="stylesheet" href="../../assets/site.css"><meta name="keywords" content="CircleCI Cheat Sheet, DevOps Tools, CircleCI examples, CircleCI reference"><link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/markdown.css">
+<link rel="stylesheet" href="../../assets/header.css">
+<link rel="stylesheet" href="../../assets/commands.css"></head>
+<body id="top">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TB678975" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<header class="mast"><div class="wrap">
+<a class="brand" href="../../" aria-label="CheatNotes home"><img src="../../assets/mark.svg" width="36" height="36" alt=""><span>Cheat<b>Notes</b></span></a>
+<nav aria-label="Main" id="main-nav"><a id="browse" aria-current="true" href="../../#library"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m16 6 4 14" />
+  <path d="M12 6v14" />
+  <path d="M8 8v12" />
+  <path d="M4 4v16" />
+</svg>Cheat sheets</a><a id="saved" href="../../#bookmarks"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+</svg>Bookmarks<span id="count"></span></a><a  href="../../contribution/">Contribute</a><a id="about" href="../../about/">About</a><a class="reach" href="../../contact/">Contact</a></nav>
+<div class="head-tools"><a class="head-find" aria-label="Search cheat sheets" title="Search cheat sheets" href="../../#find-"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" />
+</svg></a>
+<a class="github" href="https://github.com/cheatnotes/cheatnotes.github.io" target="_blank" rel="noopener" aria-label="GitHub repository"><img src="../../assets/github.svg" width="19" height="19" alt=""><span>GitHub</span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg></a>
+<button class="menu-btn" aria-controls="main-nav" aria-expanded="false" aria-label="Open navigation"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <line x1="4" x2="20" y1="12" y2="12" />
+  <line x1="4" x2="20" y1="6" y2="6" />
+  <line x1="4" x2="20" y1="18" y2="18" />
+</svg></button></div>
+</div></header>
+<main id="reader" data-slug="circleci">
+<div id="progressline"></div>
+<div class="strip"><div class="crumbs"><a href="../../">Home</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><a href="../../#cat-8">DevOps Tools</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><strong>CircleCI</strong></div>
+<div class="controls"><button id="sides" data-i="docsBtn">Docs</button><button id="tocToggle" data-i="onThisPage">On this page</button><button id="theme">Light</button><button class="settings" data-i="settings">Settings</button></div></div>
+<div class="columns3">
+<aside id="libraryside" aria-label="Cheat sheet navigation"><div class="libhead"><div class="tabbar"><button id="libtab" aria-pressed="true">Library · 182</button><button id="topictab" aria-pressed="false">Topics</button></div><label class="libsearch"><i class="glyph search-icon"></i><input type="search" id="filtertopic" autocomplete="off" aria-label="Search cheat sheets" placeholder="Search sheets…"></label></div><div id="directory"><details data-category="Programming"><summary>Programming<span>27</span></summary><a href="../assembly-language/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../c/"><img src="../../assets/c.svg" width="17" height="17" alt="">C</a><a href="../csharp/"><img src="../../assets/csharp.svg" width="17" height="17" alt="">C#</a><a href="../cpp/"><img src="../../assets/cplusplus.svg" width="17" height="17" alt="">C++</a><a href="../dart/"><img src="../../assets/dart.svg" width="17" height="17" alt="">Dart</a><a href="../erlang/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Erlang</a><a href="../fortran/"><img src="../../assets/icons/sigma.svg" width="17" height="17" alt="">Fortran</a><a href="../go/"><img src="../../assets/go.svg" width="17" height="17" alt="">Go</a><a href="../java/"><img src="../../assets/java.svg" width="17" height="17" alt="">Java</a><a href="../javascript/"><img src="../../assets/javascript.svg" width="17" height="17" alt="">JavaScript</a><a href="../json/"><img src="../../assets/icons/braces.svg" width="17" height="17" alt="">JSON</a><a href="../julia/"><img src="../../assets/icons/orbit.svg" width="17" height="17" alt="">Julia</a><a href="../kotlin/"><img src="../../assets/kotlin.svg" width="17" height="17" alt="">Kotlin</a><a href="../mastering-python/"><img src="../../assets/icons/book-marked.svg" width="17" height="17" alt="">Mastering Python</a><a href="../matlab/"><img src="../../assets/icons/chart-spline.svg" width="17" height="17" alt="">MATLAB</a><a href="../perl/"><img src="../../assets/perl.svg" width="17" height="17" alt="">Perl</a><a href="../php/"><img src="../../assets/php.svg" width="17" height="17" alt="">PHP</a><a href="../powershell-reference/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">PowerShell Essentials</a><a href="../python/"><img src="../../assets/python.svg" width="17" height="17" alt="">Python</a><a href="../r/"><img src="../../assets/icons/chart-scatter.svg" width="17" height="17" alt="">R</a><a href="../ruby/"><img src="../../assets/ruby.svg" width="17" height="17" alt="">Ruby</a><a href="../rust/"><img src="../../assets/rust.svg" width="17" height="17" alt="">Rust</a><a href="../secure-scripting/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">Secure Scripting</a><a href="../swift/"><img src="../../assets/swift.svg" width="17" height="17" alt="">Swift</a><a href="../typescript/"><img src="../../assets/typescript.svg" width="17" height="17" alt="">TypeScript</a><a href="../webassembly/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">WebAssembly</a><a href="../windows-batch/"><img src="../../assets/icons/file-code.svg" width="17" height="17" alt="">Windows Batch</a></details><details data-category="Databases"><summary>Databases<span>13</span></summary><a href="../database-controls/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Hardening</a><a href="../elasticsearch/"><img src="../../assets/elasticsearch.svg" width="17" height="17" alt="">Elasticsearch</a><a href="../mariadb/"><img src="../../assets/mariadb.svg" width="17" height="17" alt="">MariaDB</a><a href="../mongodb/"><img src="../../assets/mongodb.svg" width="17" height="17" alt="">MongoDB</a><a href="../mysql/"><img src="../../assets/mysql.svg" width="17" height="17" alt="">MySQL</a><a href="../nosql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">NoSQL</a><a href="../oracledb/"><img src="../../assets/oracle.svg" width="17" height="17" alt="">Oracle Database</a><a href="../postgresql/"><img src="../../assets/postgresql.svg" width="17" height="17" alt="">PostgreSQL</a><a href="../redis/"><img src="../../assets/redis.svg" width="17" height="17" alt="">Redis</a><a href="../query-design/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">Secure Query Design</a><a href="../sql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">SQL</a><a href="../mssql/"><img src="../../assets/microsoftsqlserver.svg" width="17" height="17" alt="">SQL Server</a><a href="../sqlite/"><img src="../../assets/sqlite.svg" width="17" height="17" alt="">SQLite</a></details><details data-category="Security"><summary>Security<span>25</span></summary><a href="../access-models/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Access Control Models</a><a href="../cryptography/"><img src="../../assets/icons/lock-keyhole.svg" width="17" height="17" alt="">Applied Cryptography</a><a href="../assessment-scope/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Assessment Scope</a><a href="../defensive-tools/"><img src="../../assets/icons/shield-plus.svg" width="17" height="17" alt="">Defensive Security Tools</a><a href="../dependency-audits/"><img src="../../assets/icons/package-check.svg" width="17" height="17" alt="">Dependency Audits</a><a href="../forensic-response/"><img src="../../assets/icons/fingerprint.svg" width="17" height="17" alt="">Forensic Response</a><a href="../framework-controls/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">Framework Security</a><a href="../hardware-controls/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Hardware Protection</a><a href="../js-sql-injection/"><img src="../../assets/icons/file-lock-2.svg" width="17" height="17" alt="">JavaScript SQL Safety</a><a href="../layer-2-security/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Layer 2 Security</a><a href="../layered-controls/"><img src="../../assets/icons/shield.svg" width="17" height="17" alt="">Layered Defenses</a><a href="../osint-ethics/"><img src="../../assets/icons/scale.svg" width="17" height="17" alt="">OSINT Ethics</a><a href="../owasp-checklist/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">OWASP Review Checklist</a><a href="../owasp-concepts/"><img src="../../assets/icons/book-open.svg" width="17" height="17" alt="">OWASP Risk Concepts</a><a href="../owasp-top-10/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">OWASP Top 10</a><a href="../privilege-review/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Privilege Review</a><a href="../responsible-reporting/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Responsible Disclosure</a><a href="../tool-governance/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Security Tool Controls</a><a href="../session-security/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Session Security</a><a href="../startup-audit/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">Startup Auditing</a><a href="../stored-sqli/"><img src="../../assets/icons/database-backup.svg" width="17" height="17" alt="">Stored SQL Injection Prevention</a><a href="../union-sql-injection-attack/"><img src="../../assets/icons/combine.svg" width="17" height="17" alt="">UNION SQL Injection Prevention</a><a href="../web-ctf/"><img src="../../assets/icons/flag.svg" width="17" height="17" alt="">Web CTF Defense</a><a href="../web-assessment/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Web Security Reviews</a><a href="../browser-security/"><img src="../../assets/icons/panels-top-left.svg" width="17" height="17" alt="">XSS Prevention</a></details><details data-category="Computer Science"><summary>Computer Science<span>11</span></summary><a href="../algorithms/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Algorithms &amp; Data Structures</a><a href="../assembly/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../binary-foundations/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Binary Foundations</a><a href="../computer-circuits/"><img src="../../assets/icons/circuit-board.svg" width="17" height="17" alt="">Computer Circuits</a><a href="../hardware/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Hardware</a><a href="../computer-organization/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Organization</a><a href="../computer-vision/"><img src="../../assets/icons/scan-eye.svg" width="17" height="17" alt="">Computer Vision</a><a href="../deep-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Deep Learning</a><a href="../large-language-models/"><img src="../../assets/icons/messages-square.svg" width="17" height="17" alt="">Large Language Models</a><a href="../local-mac/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Local MAC Addresses</a><a href="../machine-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Machine Learning</a></details><details data-category="Infrastructure"><summary>Infrastructure<span>13</span></summary><a href="../cisco-ios/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">Cisco IOS</a><a href="../cloud-systems/"><img src="../../assets/icons/cloud.svg" width="17" height="17" alt="">Cloud Systems</a><a href="../networking/"><img src="../../assets/icons/globe.svg" width="17" height="17" alt="">Computer Networking</a><a href="../container-controls/"><img src="../../assets/icons/container.svg" width="17" height="17" alt="">Container Security</a><a href="../devops/"><img src="../../assets/icons/infinity.svg" width="17" height="17" alt="">DevOps Engineering</a><a href="../industrial-security/"><img src="../../assets/icons/factory.svg" width="17" height="17" alt="">Industrial Security</a><a href="../ip-headers/"><img src="../../assets/icons/layers.svg" width="17" height="17" alt="">IP Packet Headers</a><a href="../network-boundaries/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Network Boundaries</a><a href="../service-ports/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Network Service Ports</a><a href="../tcp-ip/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">TCP/IP</a><a href="../tcpdump/"><img src="../../assets/icons/cable.svg" width="17" height="17" alt="">tcpdump</a><a href="../windows-cmd/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Windows CMD</a><a href="../wireshark/"><img src="../../assets/icons/activity.svg" width="17" height="17" alt="">Wireshark Filters</a></details><details data-category="Further Reading"><summary>Further Reading<span>8</span></summary><a href="../arp-defense/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">ARP Defense</a><a href="../database-systems/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Systems</a><a href="../kali-administration/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Kali Linux Administration</a><a href="../quantum-foundations/"><img src="../../assets/icons/atom.svg" width="17" height="17" alt="">Quantum Mechanics</a><a href="../search-operators/"><img src="../../assets/icons/search.svg" width="17" height="17" alt="">Search Operators</a><a href="../security-reporting/"><img src="../../assets/icons/file-check-2.svg" width="17" height="17" alt="">Security Assessment Reporting</a><a href="../social-engineering-defense/"><img src="../../assets/icons/users-round.svg" width="17" height="17" alt="">Social Engineering Defense</a><a href="../human-brain/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">The Human Brain</a></details><details data-category="Frameworks"><summary>Frameworks<span>20</span></summary><a href="../angular/"><img src="../../assets/icons/fw-angular.svg" width="17" height="17" alt="">Angular</a><a href="../aspnet-core/"><img src="../../assets/icons/fw-aspnet-core.svg" width="17" height="17" alt="">ASP.NET Core</a><a href="../astro/"><img src="../../assets/icons/fw-astro.svg" width="17" height="17" alt="">Astro</a><a href="../django/"><img src="../../assets/icons/fw-django.svg" width="17" height="17" alt="">Django</a><a href="../express/"><img src="../../assets/icons/fw-express.svg" width="17" height="17" alt="">Express.js</a><a href="../fastapi/"><img src="../../assets/icons/fw-fastapi.svg" width="17" height="17" alt="">FastAPI</a><a href="../fastify/"><img src="../../assets/icons/fw-fastify.svg" width="17" height="17" alt="">Fastify</a><a href="../flask/"><img src="../../assets/icons/fw-flask.svg" width="17" height="17" alt="">Flask</a><a href="../flutter/"><img src="../../assets/icons/fw-flutter.svg" width="17" height="17" alt="">Flutter</a><a href="../laravel/"><img src="../../assets/icons/fw-laravel.svg" width="17" height="17" alt="">Laravel</a><a href="../nestjs/"><img src="../../assets/icons/fw-nestjs.svg" width="17" height="17" alt="">NestJS</a><a href="../nextjs/"><img src="../../assets/icons/fw-nextjs.svg" width="17" height="17" alt="">Next.js</a><a href="../nuxt/"><img src="../../assets/icons/fw-nuxt.svg" width="17" height="17" alt="">Nuxt</a><a href="../react/"><img src="../../assets/icons/fw-react.svg" width="17" height="17" alt="">React</a><a href="../rails/"><img src="../../assets/icons/fw-rails.svg" width="17" height="17" alt="">Ruby on Rails</a><a href="../solidjs/"><img src="../../assets/icons/fw-solidjs.svg" width="17" height="17" alt="">SolidJS</a><a href="../spring-boot/"><img src="../../assets/icons/fw-spring-boot.svg" width="17" height="17" alt="">Spring Boot</a><a href="../svelte/"><img src="../../assets/icons/fw-svelte.svg" width="17" height="17" alt="">Svelte</a><a href="../sveltekit/"><img src="../../assets/icons/fw-sveltekit.svg" width="17" height="17" alt="">SvelteKit</a><a href="../vue/"><img src="../../assets/icons/fw-vue.svg" width="17" height="17" alt="">Vue.js</a></details><details data-category="DevOps Tools" open><summary>DevOps Tools<span>20</span></summary><a href="../ansible/"><img src="../../assets/icons/ops-ansible.svg" width="17" height="17" alt="">Ansible</a><a href="../argo-cd/"><img src="../../assets/icons/ops-argo-cd.svg" width="17" height="17" alt="">Argo CD</a><a href="../caddy/"><img src="../../assets/icons/ops-caddy.svg" width="17" height="17" alt="">Caddy</a><a href="../circleci/" aria-current="page" class="current"><img src="../../assets/icons/ops-circleci.svg" width="17" height="17" alt="">CircleCI</a><a href="../docker/"><img src="../../assets/icons/ops-docker.svg" width="17" height="17" alt="">Docker</a><a href="../git/"><img src="../../assets/icons/ops-git.svg" width="17" height="17" alt="">Git</a><a href="../github-actions/"><img src="../../assets/icons/ops-github-actions.svg" width="17" height="17" alt="">GitHub Actions</a><a href="../gitlab-ci/"><img src="../../assets/icons/ops-gitlab-ci.svg" width="17" height="17" alt="">GitLab CI/CD</a><a href="../grafana/"><img src="../../assets/icons/ops-grafana.svg" width="17" height="17" alt="">Grafana</a><a href="../helm/"><img src="../../assets/icons/ops-helm.svg" width="17" height="17" alt="">Helm</a><a href="../jenkins/"><img src="../../assets/icons/ops-jenkins.svg" width="17" height="17" alt="">Jenkins</a><a href="../kubernetes/"><img src="../../assets/icons/ops-kubernetes.svg" width="17" height="17" alt="">Kubernetes</a><a href="../nginx/"><img src="../../assets/icons/ops-nginx.svg" width="17" height="17" alt="">NGINX</a><a href="../opentelemetry/"><img src="../../assets/icons/ops-opentelemetry.svg" width="17" height="17" alt="">OpenTelemetry</a><a href="../opentofu/"><img src="../../assets/icons/ops-opentofu.svg" width="17" height="17" alt="">OpenTofu</a><a href="../podman/"><img src="../../assets/icons/ops-podman.svg" width="17" height="17" alt="">Podman</a><a href="../prometheus/"><img src="../../assets/icons/ops-prometheus.svg" width="17" height="17" alt="">Prometheus</a><a href="../pulumi/"><img src="../../assets/icons/ops-pulumi.svg" width="17" height="17" alt="">Pulumi</a><a href="../terraform/"><img src="../../assets/icons/ops-terraform.svg" width="17" height="17" alt="">Terraform</a><a href="../traefik/"><img src="../../assets/icons/ops-traefik.svg" width="17" height="17" alt="">Traefik</a></details><details data-category="Cloud"><summary>Cloud<span>20</span></summary><a href="../linode/"><img src="../../assets/icons/cl-linode.svg" width="17" height="17" alt="">Akamai Linode</a><a href="../alibaba-cloud/"><img src="../../assets/icons/cl-alibaba-cloud.svg" width="17" height="17" alt="">Alibaba Cloud</a><a href="../aws/"><img src="../../assets/icons/cl-aws.svg" width="17" height="17" alt="">AWS</a><a href="../backblaze/"><img src="../../assets/icons/cl-backblaze.svg" width="17" height="17" alt="">Backblaze B2</a><a href="../cloudflare/"><img src="../../assets/icons/cl-cloudflare.svg" width="17" height="17" alt="">Cloudflare Workers</a><a href="../digitalocean/"><img src="../../assets/icons/cl-digitalocean.svg" width="17" height="17" alt="">DigitalOcean</a><a href="../firebase/"><img src="../../assets/icons/cl-firebase.svg" width="17" height="17" alt="">Firebase Hosting</a><a href="../google-cloud/"><img src="../../assets/icons/cl-google-cloud.svg" width="17" height="17" alt="">Google Cloud</a><a href="../hetzner/"><img src="../../assets/icons/cl-hetzner.svg" width="17" height="17" alt="">Hetzner Cloud</a><a href="../ibm-cloud/"><img src="../../assets/icons/cl-ibm-cloud.svg" width="17" height="17" alt="">IBM Cloud</a><a href="../azure/"><img src="../../assets/icons/cl-azure.svg" width="17" height="17" alt="">Microsoft Azure</a><a href="../netlify/"><img src="../../assets/icons/cl-netlify.svg" width="17" height="17" alt="">Netlify</a><a href="../openstack/"><img src="../../assets/icons/cl-openstack.svg" width="17" height="17" alt="">OpenStack</a><a href="../oracle-cloud/"><img src="../../assets/icons/cl-oracle-cloud.svg" width="17" height="17" alt="">Oracle Cloud Infrastructure</a><a href="../railway/"><img src="../../assets/icons/cl-railway.svg" width="17" height="17" alt="">Railway</a><a href="../render/"><img src="../../assets/icons/cl-render.svg" width="17" height="17" alt="">Render</a><a href="../snowflake/"><img src="../../assets/icons/cl-snowflake.svg" width="17" height="17" alt="">Snowflake</a><a href="../supabase/"><img src="../../assets/icons/cl-supabase.svg" width="17" height="17" alt="">Supabase</a><a href="../vercel/"><img src="../../assets/icons/cl-vercel.svg" width="17" height="17" alt="">Vercel</a><a href="../vultr/"><img src="../../assets/icons/cl-vultr.svg" width="17" height="17" alt="">Vultr</a></details><details data-category="AI Development"><summary>AI Development<span>25</span></summary><a href="../ai-agents/"><img src="../../assets/icons/cl-ai-agents.svg" width="17" height="17" alt="">AI Agents</a><a href="../ai-coding/"><img src="../../assets/icons/cl-ai-coding.svg" width="17" height="17" alt="">AI-Assisted Coding</a><a href="../claude/"><img src="../../assets/icons/ai-claude.svg" width="17" height="17" alt="">Claude API</a><a href="../claude-code/"><img src="../../assets/icons/ai-claude-code.svg" width="17" height="17" alt="">Claude Code</a><a href="../cursor/"><img src="../../assets/icons/ai-cursor.svg" width="17" height="17" alt="">Cursor</a><a href="../gemini/"><img src="../../assets/icons/ai-gemini.svg" width="17" height="17" alt="">Google Gemini API</a><a href="../gradio/"><img src="../../assets/icons/ai-gradio.svg" width="17" height="17" alt="">Gradio</a><a href="../hugging-face/"><img src="../../assets/icons/ai-hugging-face.svg" width="17" height="17" alt="">Hugging Face Transformers</a><a href="../keras/"><img src="../../assets/icons/ai-keras.svg" width="17" height="17" alt="">Keras</a><a href="../langchain/"><img src="../../assets/icons/ai-langchain.svg" width="17" height="17" alt="">LangChain</a><a href="../langgraph/"><img src="../../assets/icons/ai-langgraph.svg" width="17" height="17" alt="">LangGraph</a><a href="../mlflow/"><img src="../../assets/icons/ai-mlflow.svg" width="17" height="17" alt="">MLflow</a><a href="../mcp/"><img src="../../assets/icons/cl-mcp.svg" width="17" height="17" alt="">Model Context Protocol</a><a href="../n8n/"><img src="../../assets/icons/ai-n8n.svg" width="17" height="17" alt="">n8n</a><a href="../ollama/"><img src="../../assets/icons/ai-ollama.svg" width="17" height="17" alt="">Ollama</a><a href="../onnx/"><img src="../../assets/icons/ai-onnx.svg" width="17" height="17" alt="">ONNX Runtime</a><a href="../openai/"><img src="../../assets/icons/ai-openai.svg" width="17" height="17" alt="">OpenAI Responses API</a><a href="../opencv/"><img src="../../assets/icons/ai-opencv.svg" width="17" height="17" alt="">OpenCV</a><a href="../pytorch/"><img src="../../assets/icons/ai-pytorch.svg" width="17" height="17" alt="">PyTorch</a><a href="../qdrant/"><img src="../../assets/icons/ai-qdrant.svg" width="17" height="17" alt="">Qdrant</a><a href="../rag/"><img src="../../assets/icons/cl-rag.svg" width="17" height="17" alt="">Retrieval-Augmented Generation</a><a href="../scikit-learn/"><img src="../../assets/icons/ai-scikit-learn.svg" width="17" height="17" alt="">scikit-learn</a><a href="../streamlit/"><img src="../../assets/icons/ai-streamlit.svg" width="17" height="17" alt="">Streamlit</a><a href="../tensorflow/"><img src="../../assets/icons/ai-tensorflow.svg" width="17" height="17" alt="">TensorFlow</a><a href="../token-efficiency/"><img src="../../assets/icons/cl-token-efficiency.svg" width="17" height="17" alt="">Token Efficiency</a></details></div><div id="topiclinks" hidden><a href="#command-guide">CircleCI commands</a><a href="#circleciconfigyml">.circleci/config.yml</a><a href="#ref-1-practice-lab">Practice lab</a><a href="#ref-3-circleci-orb-parameters">CircleCI orb parameters</a><a href="#ref-4-node-install-bun-node-install">Node · Install bun / Node · Install</a><a href="#ref-15-node-default-python-install-packages">Node · Default / Python · Install packages</a><a href="#ref-26-python-test-docker-hadolint">Python · Test / Docker · Hadolint</a><a href="#ref-37-docker-install-docker-docker-install-dockerize">Docker · Install docker / Docker · Install dockerize</a><a href="#ref-48-docker-install-goss-docker-hadolint">Docker · Install goss / Docker · Hadolint</a><a href="#ref-59-docker-publish-aws-default">Docker · Publish / AWS · Default</a><a href="#ref-70-gcp-install-kube-get-rollout-status">Gcp · Install / Kube · Get rollout status</a><a href="#ref-81-kube-install-helm-install-helm-chart">Kube · Install / Helm · Install helm chart</a><a href="#ref-92-helm-install-helm-client-orb-continue">Helm · Install helm client / Orb · Continue</a><a href="#ref-103-orb-lint-orb-review">Orb · Lint / Orb · Review</a><a href="#ref-112-sources-and-reuse">Sources and reuse</a></div><small role="status" id="none" hidden data-i="noMatches">No matches.</small></aside>
+<div id="paper"><div class="banner">
+<a class="eyebrow" href="../../#cat-8"><img src="../../assets/icons/ops-circleci.svg" alt="">DevOps Tools</a><h1>CircleCI Cheat Sheet<span>.</span></h1>
+<p>Connect two jobs with a workflow, persist a workspace and publish a tested artifact.</p>
+<div class="controls"><span class="filetag">HTML</span><a href="README.md"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M10 12.5 8 15l2 2.5" />
+  <path d="m14 12.5 2 2.5-2 2.5" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z" />
+</svg><span data-i="viewSource">View source</span></a><a href="circleci-cheat-sheet.pdf" download><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <polyline points="7 10 12 15 17 10" />
+  <line x1="12" x2="12" y1="15" y2="3" />
+</svg>PDF</a><a download="circleci-starter.zip" href="starter.zip">Starter ZIP</a><a href="reference-sources.zip" download>Sources</a><button id="share" data-i="copyLink">Copy link</button><button id="mark">Bookmark</button></div></div>
+
+<div id="docbody" class="markdown-body">
+<!-- POST BODY START -->
+<p>Connect two jobs with a workflow, persist a workspace and publish a tested artifact.</p>
+<section id="cli-reference"><h2 id="command-guide">CircleCI commands</h2><p>Use the CircleCI CLI with Docker for local jobs. The API examples target CircleCI Cloud and use the classic GitHub project slug. Set CIRCLE_TOKEN securely outside history. Avoid shell tracing and shared terminals.</p><p>Choose individual Bash examples by task. These are independent recipes, not a script to run in order. Replace sample names and IDs before use. Check covers inspection and diagnostics. Change includes local writes, service actions and deployments. Remove marks cleanup that can delete data. Verify the target and backups first.</p><p><a href="https://circleci.com/docs/local-cli/">Official reference</a> · 31 commands</p><div class="cli-jump"><a href="#cli-group-0">Configuration and local execution</a><a href="#cli-group-1">Cloud API setup</a><a href="#cli-group-2">Artifacts and recovery</a></div><div class="cli-group"><h3 id="cli-group-0">Configuration and local execution</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check CLI version.</p><pre><code class="language-bash">circleci version</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Configure credentials interactively.</p><pre><code class="language-bash">circleci setup</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check connectivity and authentication.</p><pre><code class="language-bash">circleci diagnostic</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> List available commands.</p><pre><code class="language-bash">circleci help</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Validate .circleci/config.yml against the configured service.</p><pre><code class="language-bash">circleci config validate</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Select a configuration explicitly.</p><pre><code class="language-bash">circleci config validate .circleci/config.yml</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect expanded orbs and reusable jobs.</p><pre><code class="language-bash">circleci config process .circleci/config.yml</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Save expanded YAML to a fresh local file.</p><pre><code class="language-bash">circleci config process .circleci/config.yml &gt; processed.yml</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Run a trusted Docker executor job locally. Cloud contexts and workflows are not reproduced.</p><pre><code class="language-bash">circleci local execute -c processed.yml --job test</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> List available orbs.</p><pre><code class="language-bash">circleci orb list</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Review orb metadata.</p><pre><code class="language-bash">circleci orb info circleci/node</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect a pinned orb before adoption.</p><pre><code class="language-bash">circleci orb source circleci/node@5.2.0</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check an orb definition.</p><pre><code class="language-bash">circleci orb validate orb.yml</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Pack a local orb source tree.</p><pre><code class="language-bash">circleci orb pack src &gt; packed.yml</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-1">Cloud API setup</h3><div class="cli-item" data-effect="Change"><p><strong>Change</strong> Replace acme and web with the actual organization and repository.</p><pre><code class="language-bash">export PROJECT=gh/acme/web</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Define a Bash function that passes the authentication header through standard input.</p><pre><code class="language-bash">capi() { printf &#x27;Circle-Token: %s\n&#x27; &quot;$CIRCLE_TOKEN&quot; | curl -fsS -H @- &quot;https://circleci.com/api/v2/$1&quot; &quot;${@:2}&quot;; }</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check the current API identity.</p><pre><code class="language-bash">capi me</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect the selected project.</p><pre><code class="language-bash">capi &quot;project/$PROJECT&quot;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Find pipeline UUIDs on main.</p><pre><code class="language-bash">capi &quot;project/$PROJECT/pipeline?branch=main&quot;</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Replace the sample UUID with a pipeline ID from the response.</p><pre><code class="language-bash">export PIPELINE_ID=11111111-1111-4111-8111-111111111111</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Review trigger details.</p><pre><code class="language-bash">capi &quot;pipeline/$PIPELINE_ID&quot;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Locate workflow IDs for this pipeline.</p><pre><code class="language-bash">capi &quot;pipeline/$PIPELINE_ID/workflow&quot;</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Set a workflow UUID returned by the previous request.</p><pre><code class="language-bash">export WORKFLOW_ID=22222222-2222-4222-8222-222222222222</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Read workflow status.</p><pre><code class="language-bash">capi &quot;workflow/$WORKFLOW_ID&quot;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Map workflow jobs to job numbers and approval IDs.</p><pre><code class="language-bash">capi &quot;workflow/$WORKFLOW_ID/job&quot;</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-2">Artifacts and recovery</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> List files produced by job number 42.</p><pre><code class="language-bash">capi &quot;project/$PROJECT/42/artifacts&quot;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Review test failures and timings.</p><pre><code class="language-bash">capi &quot;project/$PROJECT/42/tests&quot;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect scheduled pipelines.</p><pre><code class="language-bash">capi &quot;project/$PROJECT/schedule&quot;</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Rerun from failed jobs after checking side effects.</p><pre><code class="language-bash">capi &quot;workflow/$WORKFLOW_ID/rerun&quot; -X POST -H &#x27;Content-Type: application/json&#x27; -d &#x27;{&quot;from_failed&quot;:true}&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Stop outstanding workflow work.</p><pre><code class="language-bash">capi &quot;workflow/$WORKFLOW_ID/cancel&quot; -X POST</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Cancel one running job.</p><pre><code class="language-bash">capi &quot;project/$PROJECT/job/42/cancel&quot; -X POST</code></pre></div>
+</div></section>
+<h2 id="quick-reference">Quick reference</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>executor</code></td>
+<td>Job environment</td>
+</tr>
+<tr>
+<td><code>requires</code></td>
+<td>Upstream workflow dependency</td>
+</tr>
+<tr>
+<td><code>workspace</code></td>
+<td>Temporary workflow files</td>
+</tr>
+<tr>
+<td><code>artifact</code></td>
+<td>Download retained after the run</td>
+</tr>
+</tbody></table>
+<h2 id="before-you-start">Before you start</h2>
+<p>A CircleCI project using a Linux Docker executor. Add this file to a sandbox repository. The jobs generate their own input.</p>
+<p>Extract the Starter ZIP or save the files below with the indicated paths. Shell examples use a POSIX terminal.</p>
+<h2 id="starter-files">Starter files</h2>
+<h3 id="circleciconfigyml"><code>.circleci/config.yml</code></h3>
+<pre><code class="language-yaml">version: 2.1
+executors:
+  base:
+    docker:
+      - image: cimg/base:stable
+jobs:
+  build:
+    executor: base
+    steps:
+      - run: mkdir -p dist &amp;&amp; echo ready &gt; dist/status
+      - persist_to_workspace:
+          root: dist
+          paths: [status]
+  check:
+    executor: base
+    steps:
+      - attach_workspace:
+          at: /tmp/notes
+      - run: grep -Fx ready /tmp/notes/status
+      - store_artifacts:
+          path: /tmp/notes/status
+workflows:
+  release:
+    jobs:
+      - build
+      - check:
+          requires: [build]
+</code></pre>
+<h2 id="validate-and-expand-configuration">Validate and expand configuration</h2>
+<pre><code class="language-bash">circleci config validate .circleci/config.yml
+circleci config process .circleci/config.yml &gt; expanded.yml
+</code></pre>
+<p>Use the CircleCI CLI before pushing. Inspect expanded.yml to confirm both jobs use the intended image. Commit the original configuration only.</p>
+<h2 id="reproduce-the-path-calculation">Reproduce the path calculation</h2>
+<pre><code class="language-bash">mkdir -p dist attached
+echo ready &gt; dist/status
+cp dist/status attached/
+grep -Fx ready attached/status
+</code></pre>
+<p>The root directory is stripped. The downstream file is directly under the attachment directory. After a remote run, open the check job’s Artifacts tab.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<p><strong>File missing</strong> — Check that the job depends on the workspace producer and uses the path relative to root.</p>
+<p><strong>Unexpected stale content</strong> — A rerun can inherit workspace data. Start a new workflow to test a completely fresh handoff.</p>
+<h2 id="further-reading">Further reading</h2>
+<p><a href="https://circleci.com/docs/configuration-reference/">CircleCI documentation</a></p>
+
+<h2 id="ref-1-practice-lab">Practice lab</h2>
+<h3 id="ref-2-a-dependency-cache-masks-a-broken-build">A dependency cache masks a broken build</h3>
+<p>Run once with a fresh cache key and once with a warm key. Pin the runtime and include the lockfile checksum in the key. Pass generated outputs through a workspace so a stale dependency cache cannot supply another run’s build artifact.</p>
+<h2 id="ref-3-circleci-orb-parameters">CircleCI orb parameters</h2>
+<p>These entries describe reusable orb commands and jobs. A parameter belongs to its named orb and operation. Check the version pinned in your workflow before using a default.</p>
+<p>The following sections adapt project documentation. Examples are independent excerpts and may require the surrounding setup in their linked sources.</p>
+<h2 id="ref-4-node-install-bun-node-install">Node · Install bun / Node · Install</h2>
+<h3 id="ref-5-node-install-bun">Node · Install bun</h3>
+<p><a href="https://github.com/CircleCI-Public/node-orb/blob/master/src/commands/install-bun.yml">Source · CircleCI-Public/node-orb</a></p>
+<h4 id="ref-6-install-bun">Install bun</h4>
+<p>Install a custom version of the Bun package manager</p>
+<h3 id="ref-7-node-install-packages">Node · Install packages</h3>
+<p><a href="https://github.com/CircleCI-Public/node-orb/blob/master/src/commands/install-packages.yml">Source · CircleCI-Public/node-orb</a></p>
+<h4 id="ref-8-install-packages">Install packages</h4>
+<p>Install your Node packages with automated caching and best practices applied. Requires lock file.</p>
+<p><code>pkg-manager</code> — Select the default node package manager to use. NPM v5+ Required. To use yarn-berry your package.json must have packageManager set to a yarn berry version, otherwise it will use old yarn.</p>
+<p><code>with-cache</code> — Cache your node packages automatically for faster install times. Cache will be ignored when using npm ci.</p>
+<p><code>check-cache</code> — Yarn berry only for Zero install support - Use 'always' to always --check-cache argument to yarn install. Use 'detect' to enable caching of yarn.lock and to only add when required.</p>
+<p><code>app-dir</code> — Path to the directory containing your package.json file. Not needed if package.json lives in the root.</p>
+<p><code>override-ci-command</code> — By default, packages will be installed with "npm ci", "yarn install --frozen-lockfile", "yarn install --immutable", "pnpm install --frozen-lockfile", or "bun install --frozen-lockfile". Optionally supply a custom package installation command, with any additional flags needed. When the command npm ci is used, no cache will be used, as the command doesn't benefit from it.</p>
+<p><code>cache-path</code> — By default, this orb will cache '/.npm' for npm, '/.bun/install/cache' for bun, and 'node_modules' for yarn/pnpm. Override which path to cache with this parameter. The cache will be ignored when using npm ci, as the command doesn't benefit from cache.</p>
+<p><code>cache-only-lockfile</code> — If true, package.json will be ignored in the cache key. Useful for projects where package.json changes do not always invalidate dependencies. Note: package.json will still be the final fallback key incase a project is not configured with a lock file.</p>
+<p><code>cache-version</code> — Change the default cache version if you need to clear the cache for any reason.</p>
+<p><code>include-branch-in-cache-key</code> — If true, this cache bucket will only apply to jobs within the same branch.</p>
+<h3 id="ref-9-node-install-pnpm">Node · Install pnpm</h3>
+<p><a href="https://github.com/CircleCI-Public/node-orb/blob/master/src/commands/install-pnpm.yml">Source · CircleCI-Public/node-orb</a></p>
+<h4 id="ref-10-install-pnpm">Install pnpm</h4>
+<p>Install a custom version of the pnpm package manager</p>
+<h3 id="ref-11-node-install-yarn">Node · Install yarn</h3>
+<p><a href="https://github.com/CircleCI-Public/node-orb/blob/master/src/commands/install-yarn.yml">Source · CircleCI-Public/node-orb</a></p>
+<h4 id="ref-12-install-yarn">Install yarn</h4>
+<p>Install a custom version of the Yarn package manager. This only works for yarn classic versions, if you want to use yarn-berry, use the install-packages directly and select yarn-berry as pkg-manager.</p>
+<h3 id="ref-13-node-install">Node · Install</h3>
+<p><a href="https://github.com/CircleCI-Public/node-orb/blob/master/src/commands/install.yml">Source · CircleCI-Public/node-orb</a></p>
+<h4 id="ref-14-install">Install</h4>
+<p>Install custom versions of Node.js, and optionally NPM/pnpm/Yarn, in any execution environment (Docker/Linux, macOS, machine) that does not have it preinstalled. Recommendation: It is highly recommended to utilize an environment such as Docker with Node preinstalled.</p>
+<p><code>use-nvm-cache</code> — Indicates if cache would be used when installing nodejs, this would reduce the amount of errors when downloading the binaries. Defaults to true.</p>
+<p><code>nvm-cache-key</code> — Cache key to use when downloading nodejs. This is only used when use-nvm-cache is set to true. Defaults to nvm-v1-cache, update this value if you need to restart the cache. The node-version is added by default at the end of the cache key. If you are using multiple executors, add the executor as part of the key.</p>
+<h2 id="ref-15-node-default-python-install-packages">Node · Default / Python · Install packages</h2>
+<h3 id="ref-16-node-default">Node · Default</h3>
+<p><a href="https://github.com/CircleCI-Public/node-orb/blob/master/src/executors/default.yml">Source · CircleCI-Public/node-orb</a></p>
+<h4 id="ref-17-default">Default</h4>
+<p><code>resource_class</code> — Configure the executor resource class</p>
+<h3 id="ref-18-node-run">Node · Run</h3>
+<p><a href="https://github.com/CircleCI-Public/node-orb/blob/master/src/jobs/run.yml">Source · CircleCI-Public/node-orb</a></p>
+<h4 id="ref-19-run">Run</h4>
+<p>Simple drop-in job to run commands for your Node.js application automatically.</p>
+<p><code>parallelism</code> — The number of parallel jobs to run. See</p>
+<p><code>pkg-manager</code> — Select the default node package manager to use.</p>
+<p><code>setup</code> — Provide any optional steps you would like to run prior to installing the node dependencies. This is a good place to install global modules.</p>
+<p><code>post_install_steps</code> — Provide any optional steps you would like to run after installing the node dependencies.</p>
+<p><code>npm-run</code> — The name of the script within your package.json which you would like to run.</p>
+<p><code>yarn-run</code> — The name of the script within your package.json which you would like to run.</p>
+<p><code>pnpm-run</code> — The name of the script within your package.json which you would like to run.</p>
+<p><code>bun-run</code> — The name of the script within your package.json which you would like to run.</p>
+<p><code>override-ci-command</code> — By default, packages will be installed with "npm ci" or "yarn install --frozen-lockfile". Optionally supply a custom package installation command, with any additional flags needed.</p>
+<p><code>artifacts-path</code> — Path to a file or directory to upload to artifacts after running the script.</p>
+<p><code>cache-path</code> — By default, this orb will utilize 'npm ci' and cache the '/.npm' directory. Override which path to cache with this parameter. The cache will be ignored when using npm ci, as the command doesn't benefit from cache.</p>
+<p><code>executor</code> — The name of executor to use.</p>
+<h3 id="ref-20-node-test">Node · Test</h3>
+<p><a href="https://github.com/CircleCI-Public/node-orb/blob/master/src/jobs/test.yml">Source · CircleCI-Public/node-orb</a></p>
+<h4 id="ref-21-test">Test</h4>
+<p>Simple drop-in job to test your Node.js application automatically.</p>
+<p><code>run-command</code> — The name of the script within your package.json which will run your tests.</p>
+<p><code>test-results-path</code> — If you use test-results-for, this will be configured automatically. If you configure test results yourself (for example in your node config files) set this to the location that you write them to, and they will be uploaded.</p>
+<p><code>test-results-for</code> — Testing framework your project uses. If this is set to jest or mocha, test results will be automatically produced. When using jest, the jest-junit package is required as a dev dependency. See for more information. When using mocha, the mocha-junit-reporter and mocha-multi packages are required as dev dependency. See and for more information. When using bun with pkg-manager: bun, Bun's native test runner will be used with built-in JUnit output.</p>
+<p><code>test-coverage-path</code> — Set this to the location where code coverage files will be placed after running tests. The code coverage files will be uploaded to artifacts for this workflow.</p>
+<h3 id="ref-22-python-dist">Python · Dist</h3>
+<p><a href="https://github.com/CircleCI-Public/python-orb/blob/master/src/commands/dist.yml">Source · CircleCI-Public/python-orb</a></p>
+<h4 id="ref-23-dist">Dist</h4>
+<p>Build a distribution package</p>
+<p><code>build-tool</code> — Choose the build command to run. Options include PEP427 wheel (default) and PEP517 build.</p>
+<p><code>app-dir</code> — Path to the directory containing your python project. Not needed if 'setup.py' lives in root project dir.</p>
+<p><code>out-dir</code> — Path where to write the output files.</p>
+<p><code>sdist-separate</code> — Opt out of default behavior and build sdist independently from wheel. Exclusive to build-tool option "build" only.</p>
+<p><code>wheel-separate</code> — Build a wheel directly from the source. Default behavior builds an sdist, then builds a wheel from that sdist. Exclusive to build-tool option "build" only.</p>
+<p><code>no-isolation</code> — Do not isolate the build in a virtual environment. Exclusive to build-tool option "build" only.</p>
+<p><code>skip-dependency-check</code> — Do not check that build dependencies are installed. Exclusive to build-tool option "build" only.</p>
+<h3 id="ref-24-python-install-packages">Python · Install packages</h3>
+<p><a href="https://github.com/CircleCI-Public/python-orb/blob/master/src/commands/install-packages.yml">Source · CircleCI-Public/python-orb</a></p>
+<h4 id="ref-25-install-packages">Install packages</h4>
+<p>Setup a python environment and install the packages for your project either globally with pip or in a virtualenv with poetry or pipenv. With pip as pkg-manager, the command will assume <code>-r requirements.txt</code>. With poetry as pkg-manager, the command will assume <code>--no-ansi</code>. For pipenv, no args are provided. Expect the default caching locations for packages and virtualenvs on a debian system with pyenv.</p>
+<p><code>cache-key-override</code> — Override the built-in cache key. If set, this value will be used as the cache key for restore_cache/save_cache steps. You can use CircleCI template functions, e.g.: cache-key-override: "pip- - " If not set, the default cache key logic will be used.</p>
+<p><code>pkg-manager</code> — Which package management tool to use, pipenv, pip or poetry with dependency file. Use <code>pip-dist</code> to install with project setup.py or PEP621 (pyproject.toml).</p>
+<p><code>path-args</code> — If using <code>pip-dist</code> these are the arguments after the command <code>pip install -e</code> that is by default set to <code>.</code>. Use of this parameter allows for multiple paths to be specified. This is important when extra paths are required to install extra packages referenced via <code>extras_requires</code>.</p>
+<p><code>args</code> — Arguments to pass to install command for pipenv and poetry. For pip, arguments are after the command, <code>pip install -r requirements.txt </code>. For poetry, args are after <code>--no-ansi</code> as output option.</p>
+<p><code>pip-dependency-file</code> — Name of the requirements file that needs to be installed with pip. Prepended with <code>app-dir</code>. If using pipenv or poetry, this is ignored. If using <code>pip-dist</code>, use this to use the cache checksum against the <code>setup.py</code> or <code>pyproject.toml</code> if desired. If <code>pip-dependency-file</code> is set to an empty string, no dependency file is used in the <code>pip install</code> command.</p>
+<p><code>app-dir</code> — Path to the directory containing your python project. Not needed if dependency file lives in the root.</p>
+<p><code>no_output_timeout</code> — Elapsed time the command can run without output. Passed to install command.</p>
+<p><code>venv-cache</code> — Use the lockfile to cache the virtualenv. Not used with pip as pkg-manager.</p>
+<p><code>pypi-cache</code> — Keep all versions of pypi and site-package caches for faster rebuilding overall.</p>
+<p><code>venv-path</code> — Override venv path. As json array - ex '[ "path", "path2" ]'</p>
+<p><code>pre-install-steps</code> — Steps needed between restoring the cache and the install step.</p>
+<p><code>include-python-in-cache-key</code> — If true, this cache bucket will checksum the pyenv python version with the cache-key.</p>
+<p><code>cache-folder-prefix</code> — A directory where you would like to save the cache files. Defaults to empty, saving the cache to project folder. If you don't want the cache in your project directory, specify the absolute path of an existing directory here.</p>
+<h2 id="ref-26-python-test-docker-hadolint">Python · Test / Docker · Hadolint</h2>
+<h3 id="ref-27-python-test">Python · Test</h3>
+<p><a href="https://github.com/CircleCI-Public/python-orb/blob/master/src/jobs/test.yml">Source · CircleCI-Public/python-orb</a></p>
+<h4 id="ref-28-test">Test</h4>
+<p>Simple drop-in job to setup a python project, run tests and store the test results if possible. If test-tool is pytest, the job assumes the project defines pytest in the dependency file. Otherwise, use the built in unittest module as the test-tool.</p>
+<p><code>pkg-manager</code> — Select the package manager to use. Default is pip</p>
+<p><code>pip-dependency-file</code> — Name of the requirements file that needs to be installed with pip. Prepended with <code>app-dir</code>. If using pipenv, poetry or uv, this is ignored.</p>
+<p><code>setup-file-path</code> — Path to the setup.py file.</p>
+<p><code>module-src-dir</code> — Path relative to app-dir which contains module source.</p>
+<p><code>args</code> — Arguments to pass to install command for pipenv, poetry or uv. Override '-r requirements.txt' for pip.</p>
+<p><code>setup</code> — Provide any optional steps you would like to run prior to install the python project.</p>
+<p><code>test-tool</code> — The tool to run the tests with.</p>
+<p><code>test-tool-args</code> — Arguments to pass to test tool, i.e. discovery settings for unittest - 'discover -s tests_dir'.</p>
+<p><code>fail-if-missing-tool</code> — If true, this job will fail if the test tool was not found. If false, it will automatically install to recover.</p>
+<p><code>ensure-test-tool</code> — If true, a step will be ran to ensure the configured test tool is installed.</p>
+<h3 id="ref-29-docker-build">Docker · Build</h3>
+<p><a href="https://github.com/CircleCI-Public/docker-orb/blob/master/src/commands/build.yml">Source · CircleCI-Public/docker-orb</a></p>
+<h4 id="ref-30-build">Build</h4>
+<p>Build and tag a Docker image</p>
+<p><code>step_name</code> — Specify a custom step name for this command, if desired</p>
+<p><code>dockerfile</code> — Name of dockerfile to use, defaults to Dockerfile</p>
+<p><code>path</code> — Path to the directory containing your Dockerfile, defaults to. (working directory)</p>
+<p><code>lint_dockerfile</code> — Lint Dockerfile before building?</p>
+<p><code>treat_warnings_as_errors</code> — If linting Dockerfile, treat linting warnings as errors? (would trigger an exit code and fail the CircleCI job)</p>
+<p><code>registry</code> — Name of registry to use, defaults to docker.io</p>
+<p><code>image</code> — Name of image to build</p>
+<p><code>tag</code> — Image tag, defaults to the value of $CIRCLE_SHA1</p>
+<p><code>attach_at</code> — Provide a path if you wish to attach a workspace. Use <code>./</code> for the working directory. <code>attach_workspace</code> attached location - where to mount folder/files that were <code>persist_to_workspace</code> in a previous step.</p>
+<p><code>docker_context</code> — Path to the directory containing your build context, defaults to. (working directory)</p>
+<p><code>no_output_timeout</code> — Pass through a default timeout if your Docker build does not output anything for more than 10 minutes.</p>
+<p><code>use_buildkit</code> — Use buildkit to build the image. Available on Docker &gt;= 18.09.0</p>
+<h3 id="ref-31-docker-check">Docker · Check</h3>
+<p><a href="https://github.com/CircleCI-Public/docker-orb/blob/master/src/commands/check.yml">Source · CircleCI-Public/docker-orb</a></p>
+<h4 id="ref-32-check">Check</h4>
+<p>Sanity check to make sure you can build a Docker image. Check that Docker username and password environment variables are set, then run docker login to ensure that you can push the built image</p>
+<p><code>arch</code> — Which architecture is being used. Values accepted are amd64 and arm64. Defaults to amd64. When running on MacOS arm64 will be used.</p>
+<p><code>docker_username</code> — Name of environment variable storing your Docker username</p>
+<p><code>docker_password</code> — Name of environment variable storing your Docker password</p>
+<p><code>use_docker_credentials_store</code> — Configure Docker to use a credentials store. This option is only supported on Ubuntu/Debian/macOS platforms.</p>
+<p><code>retries</code> — Number of times to retry docker login after a failure. The command makes up to retries + 1 attempts with an increasing delay between tries.</p>
+<h3 id="ref-33-docker-configure-docker-credentials-store">Docker · Configure docker credentials store</h3>
+<p><a href="https://github.com/CircleCI-Public/docker-orb/blob/master/src/commands/configure_docker_credentials_store.yml">Source · CircleCI-Public/docker-orb</a></p>
+<h4 id="ref-34-configure-docker-credentials-store">Configure docker credentials store</h4>
+<p>Configure a credentials store for docker to use. See: Supported platforms: Linux and macOS.</p>
+<p><code>helper_name</code> — Name of the credential helper to be used, e.g. "pass". If left blank, the orb will attempt to choose one based on the platform.</p>
+<p><code>docker_config_path</code> — Path to the Docker CLI config file.</p>
+<h3 id="ref-35-docker-hadolint">Docker · Hadolint</h3>
+<p><a href="https://github.com/CircleCI-Public/docker-orb/blob/master/src/commands/hadolint.yml">Source · CircleCI-Public/docker-orb</a></p>
+<h4 id="ref-36-hadolint">Hadolint</h4>
+<p>Lint a given Dockerfile using hadolint. If the hadolint docker image is not used, hadolint will be installed.</p>
+<p><code>dockerfiles</code> — Relative or absolute path, including name, to Dockerfile(s) to be linted, e.g., <code>/project/app/deploy.Dockerfile</code>, defaults to a Dockerfile named <code>Dockerfile</code> in the working directory. To lint multiple Dockerfiles, pass a colon-separated string, e.g., <code>/project/app/deploy.Dockerfile:/project/app/test.Dockerfile</code>.</p>
+<p><code>trusted_registries</code> — Comma-separated list of trusted registries (e.g., <code>docker.io,my-company.com:5000</code>); if set, return an error if Dockerfiles use any images from registries not included in this list</p>
+<p><code>failure_threshold</code> — Hadolint threshold level to fail on. Exit with failure code only when rules with a severity equal to or above THRESHOLD are violated</p>
+<h2 id="ref-37-docker-install-docker-docker-install-dockerize">Docker · Install docker / Docker · Install dockerize</h2>
+<h3 id="ref-38-docker-install-docker">Docker · Install docker</h3>
+<p><a href="https://github.com/CircleCI-Public/docker-orb/blob/master/src/commands/install_docker.yml">Source · CircleCI-Public/docker-orb</a></p>
+<h4 id="ref-39-install-docker">Install docker</h4>
+<p>Install the Docker CLI. Supports stable versions <code>v17.06.0-ce</code> and newer, on all platforms (Linux, macOS). Requirements: curl, grep, jq, tar</p>
+<p><code>version</code> — Version of Docker to install, defaults to the latest stable release. If specifying a version other than latest, provide a full release tag, as listed at e.g., <code>v18.09.4</code>.</p>
+<p><code>install_dir</code> — Directory in which to install Docker binaries</p>
+<h3 id="ref-40-docker-install-docker-compose">Docker · Install docker compose</h3>
+<p><a href="https://github.com/CircleCI-Public/docker-orb/blob/master/src/commands/install_docker_compose.yml">Source · CircleCI-Public/docker-orb</a></p>
+<h4 id="ref-41-install-docker-compose">Install docker compose</h4>
+<p><code>version</code> — Version of <code>docker-compose</code> to install, defaults to the latest stable release. If specifying a version other than latest, provide a full release tag, as listed at or e.g., <code>v2.10.0</code>. Only versions equal or above v2.0.1 are supported.</p>
+<p><code>install_dir</code> — Directory in which to install <code>docker-compose</code></p>
+<h3 id="ref-42-docker-install-docker-credential-helper">Docker · Install docker credential helper</h3>
+<p><a href="https://github.com/CircleCI-Public/docker-orb/blob/master/src/commands/install_docker_credential_helper.yml">Source · CircleCI-Public/docker-orb</a></p>
+<h4 id="ref-43-install-docker-credential-helper">Install docker credential helper</h4>
+<p>Install a credential helper for Docker, automatically chosen based on platform detection. See: Supported platforms: Ubuntu/Debian and macOS.</p>
+<p><code>helper_name</code> — Name of the credential helper to be installed, e.g. "pass". If left blank, the orb will attempt to choose one based on the platform.</p>
+<p><code>release_tag</code> — Use this to specify a tag to select which published release of the docker credential helper, as listed on to install. If no value is specified, the latest release will be installed. Note: Pre or alpha releases cannot be specified.</p>
+<h3 id="ref-44-docker-install-docker-tools">Docker · Install docker tools</h3>
+<p><a href="https://github.com/CircleCI-Public/docker-orb/blob/master/src/commands/install_docker_tools.yml">Source · CircleCI-Public/docker-orb</a></p>
+<h4 id="ref-45-install-docker-tools">Install docker tools</h4>
+<p>Install commonly used Docker tools (Docker, <code>docker-compose</code>, <code>dockerize</code>). Requirements: curl, grep, jq, sha256sum, tar</p>
+<p><code>install_docker</code> — Install the Docker CLI? Supports stable versions <code>v17.06.0-ce</code> and newer, on all platforms (Linux, macOS). Requirements: curl, grep, jq, tar</p>
+<p><code>docker_version</code> — Version of Docker to install, defaults to the latest stable release. If specifying a version other than latest, provide a full release tag, as listed at e.g., <code>v18.09.4</code>.</p>
+<p><code>docker_install_dir</code> — Directory in which to install Docker binaries</p>
+<p><code>install_docker_compose</code> — Install the <code>docker-compose</code> CLI? Supports stable versions. Requirements: curl, Docker, grep, jq, sha256sum</p>
+<p><code>docker_compose_version</code> — Version of <code>docker-compose</code> to install, defaults to the latest stable release. If specifying a version other than latest, provide a full release tag, as listed at or e.g., <code>1.23.1</code>.</p>
+<p><code>docker_compose_install_dir</code> — Directory in which to install <code>docker-compose</code></p>
+<p><code>install_dockerize</code> — Install <code>dockerize</code>? Supports versions <code>v.0.4.0</code> and later. Requirements: curl, Docker</p>
+<p><code>dockerize_version</code> — Version of <code>dockerize</code> to install, defaults to the latest release. If specifying a version other than latest, provide a full release tag, as listed at e.g., <code>v0.5.0</code>. Supports versions <code>v.0.4.0</code> and later.</p>
+<p><code>dockerize_install_dir</code> — Directory in which to install <code>dockerize</code></p>
+<p><code>goss_version</code> — Version of Goss and <code>dgoss</code> to install, defaults to the latest stable release. If specifying a version other than latest, provide a full release tag, as listed at or e.g., <code>v0.3.7</code>.</p>
+<p><code>goss_install_dir</code> — Directory in which to install Goss and <code>dgoss</code></p>
+<p><code>debug</code> — Extra output for orb developers</p>
+<p><code>goss_architecture</code> — Which Goss architecture to use. Supports <code>arm64</code> architecture from <code>v0.3.18</code> and newer.</p>
+<h3 id="ref-46-docker-install-dockerize">Docker · Install dockerize</h3>
+<p><a href="https://github.com/CircleCI-Public/docker-orb/blob/master/src/commands/install_dockerize.yml">Source · CircleCI-Public/docker-orb</a></p>
+<h4 id="ref-47-install-dockerize">Install dockerize</h4>
+<p>Install <code>dockerize</code>. Supports versions <code>v.0.4.0</code> and later. Requirements: curl, Docker</p>
+<p><code>version</code> — Version of <code>dockerize</code> to install, defaults to the latest release. If specifying a version other than latest, provide a full release tag, as listed at e.g., <code>v0.5.0</code>. Supports versions <code>v.0.4.0</code> and later.</p>
+<p><code>install_dir</code> — Directory in which to install <code>dockerize</code></p>
+<h2 id="ref-48-docker-install-goss-docker-hadolint">Docker · Install goss / Docker · Hadolint</h2>
+<h3 id="ref-49-docker-install-goss">Docker · Install goss</h3>
+<p><a href="https://github.com/CircleCI-Public/docker-orb/blob/master/src/commands/install_goss.yml">Source · CircleCI-Public/docker-orb</a></p>
+<h4 id="ref-50-install-goss">Install goss</h4>
+<p><code>version</code> — Version of Goss and <code>dgoss</code> to install. <code>latest</code> currently installs <code>v0.4.9</code>, the last release that ships <code>goss-linux-</code> binaries. If specifying a version other than latest, provide a full release tag, as listed at or e.g., <code>v0.3.7</code>. Supports versions <code>v0.3.1</code> and newer.</p>
+<p><code>install_dir</code> — Directory in which to install Goss and <code>dgoss</code></p>
+<p><code>architecture</code> — Which Goss architecture to use. Supports <code>arm64</code> architecture from <code>v0.3.18</code> and newer.</p>
+<h3 id="ref-51-docker-pull">Docker · Pull</h3>
+<p><a href="https://github.com/CircleCI-Public/docker-orb/blob/master/src/commands/pull.yml">Source · CircleCI-Public/docker-orb</a></p>
+<h4 id="ref-52-pull">Pull</h4>
+<p>Pull one or more Docker images from a registry</p>
+<p><code>images</code> — Comma-separated list of images to pull</p>
+<p><code>ignore_docker_pull_error</code> — Ignores errors from docker pull command</p>
+<h3 id="ref-53-docker-push">Docker · Push</h3>
+<p><a href="https://github.com/CircleCI-Public/docker-orb/blob/master/src/commands/push.yml">Source · CircleCI-Public/docker-orb</a></p>
+<h4 id="ref-54-push">Push</h4>
+<p>Push a Docker image to a registry</p>
+<p><code>image</code> — Name of image to push</p>
+<p><code>tag</code> — Comma-separated list of image tag, defaults to the value of $CIRCLE_SHA1</p>
+<p><code>digest_path</code> — The path to save the RepoDigest of the pushed image</p>
+<h3 id="ref-55-docker-update-description">Docker · Update description</h3>
+<p><a href="https://github.com/CircleCI-Public/docker-orb/blob/master/src/commands/update_description.yml">Source · CircleCI-Public/docker-orb</a></p>
+<h4 id="ref-56-update-description">Update description</h4>
+<p>Update a Docker image's description on Docker Hub</p>
+<p><code>readme</code> — Name of the file containing the image description to update, defaults to README.md</p>
+<h3 id="ref-57-docker-hadolint-src">Docker · Hadolint · Src</h3>
+<p><a href="https://github.com/CircleCI-Public/docker-orb/blob/master/src/jobs/hadolint.yml">Source · CircleCI-Public/docker-orb</a></p>
+<h4 id="ref-58-hadolint">Hadolint</h4>
+<p><code>checkout</code> — Checkout as a first step? Default is true</p>
+<p><code>attach_workspace</code> — Boolean for whether or not to attach to an existing workspace, default is false</p>
+<p><code>workspace_root</code> — Workspace root path that is either an absolute path or a path relative to the working directory</p>
+<p><code>executor_class</code> — Resource class to use for the hadolint executor</p>
+<h2 id="ref-59-docker-publish-aws-default">Docker · Publish / AWS · Default</h2>
+<h3 id="ref-60-docker-publish">Docker · Publish</h3>
+<p><a href="https://github.com/CircleCI-Public/docker-orb/blob/master/src/jobs/publish.yml">Source · CircleCI-Public/docker-orb</a></p>
+<h4 id="ref-61-publish">Publish</h4>
+<p>Build and optionally deploy a Docker image</p>
+<p><code>executor</code> — Executor to use for this job, defaults to this orb's <code>machine</code> executor</p>
+<p><code>use_remote_docker</code> — Setup a remote Docker engine for Docker commands? Only required if using a Docker-based executor</p>
+<p><code>remote_docker_version</code> — Pick remote Docker engine version. Available versions can be found at: Must be &gt;= 18.09 for BuildKit support.</p>
+<p><code>remote_docker_dlc</code> — Enable docker layer caching if using remote Docker engine. Defaults to false.</p>
+<p><code>treat_warnings_as_errors</code> — If linting Dockerfile, treat linting warnings as errors (would trigger an exist code and fail the CircleCI job)?</p>
+<p><code>tag</code> — Comma-separated list of image tags, defaults to the value of $CIRCLE_SHA1</p>
+<p><code>use_docker_credentials_store</code> — Configure Docker to use a credentials store. This option is only supported on Ubuntu/Debian platforms.</p>
+<p><code>after_checkout</code> — Optional steps to run after checking out the code</p>
+<p><code>before_build</code> — Optional steps to run before building the Docker image</p>
+<p><code>after_build</code> — Optional steps to run after building the Docker image</p>
+<p><code>deploy</code> — Push the image to a registry?</p>
+<p><code>update_description</code> — Update the image description on Docker Hub?</p>
+<h3 id="ref-62-aws-install">AWS · Install</h3>
+<p><a href="https://github.com/CircleCI-Public/aws-cli-orb/blob/master/src/commands/install.yml">Source · CircleCI-Public/aws-cli-orb</a></p>
+<h4 id="ref-63-install">Install</h4>
+<p>Install the AWS CLI via Pip if not already installed.</p>
+<p><code>version</code> — Select a specific version of the AWS v2 CLI. By default the latest version will be used. This value is ignored on Alpine, and the default version on the repositories is installed.</p>
+<p><code>override_installed</code> — By default, if the AWS CLI is detected on the system, the install will be skipped. Enable this to override the installed version and install your specified version.</p>
+<p><code>disable_aws_pager</code> — Set to false to skip forceful disabling of all AWS CLI output paging.</p>
+<p><code>install_dir</code> — Specify the installation directory of AWS CLI. Defaults to /usr/local/aws-cli</p>
+<p><code>binary_dir</code> — The main aws program in the install directory is symbolically linked to the file aws in the specified path. Defaults to /usr/local/bin</p>
+<p><code>use_brew</code> — Set to true if you want to use the Homebrew CLI to install the awscli. Only compatible with the macOS executor. Defaults to false. When using brew, only the brew version is available.</p>
+<p><code>when</code> — Allows script to run on a specific condition of a workflow. The default is 'on_success', means the script will run only if all previous steps were successful 'on_fail' means the script will run if any previous step fails 'always' means it will run regardless of the success or failure of previous steps in the workflow</p>
+<h3 id="ref-64-aws-role-arn-setup">AWS · Role arn setup</h3>
+<p><a href="https://github.com/CircleCI-Public/aws-cli-orb/blob/master/src/commands/role_arn_setup.yml">Source · CircleCI-Public/aws-cli-orb</a></p>
+<h4 id="ref-65-role-arn-setup">Role arn setup</h4>
+<p>Create a new profile with role arn and source profile</p>
+<p><code>profile_name</code> — Name of new profile associated with role arn.</p>
+<p><code>role_arn</code> — Role ARN that the profile should take.</p>
+<p><code>source_profile</code> — Source profile containing credentials to assume the role with role_arn.</p>
+<h3 id="ref-66-aws-setup">AWS · Setup</h3>
+<p><a href="https://github.com/CircleCI-Public/aws-cli-orb/blob/master/src/commands/setup.yml">Source · CircleCI-Public/aws-cli-orb</a></p>
+<h4 id="ref-67-setup">Setup</h4>
+<p>Installs aws-cli and then configure and store AWS credentials in /.aws/credentials and /.aws/config. If role_session_name and role_arn are provided, it will attempt to use OIDC auth.</p>
+<p><code>version</code> — Select a specific version of the AWS v2 CLI. By default the latest version will be used.</p>
+<p><code>profile_name</code> — Profile name to be configured.</p>
+<p><code>aws_access_key_id</code> — AWS access key. By default this will be set to the $AWS_ACCESS_KEY_ID. If you don't have these variable in your context, update the value.</p>
+<p><code>aws_secret_access_key</code> — AWS secret key. By default this will be set to the $AWS_SECRET_ACCESS_KEY. If you don't have these variable in your context, update the value.</p>
+<p><code>configure_default_region</code> — Some AWS actions don't require a region; set this to false if you do not want to store a default region in /.aws/config Any AWS CLI command will default to this region if none is specified with the --region CLI parameter.</p>
+<p><code>configure_profile_region</code> — Boolean whether to configure the region for the custom (non-default) profile. The specified region will be used for AWS CLI commands executed under that specific profile using the --profile CLI parameter.</p>
+<p><code>role_arn</code> — The Amazon Resource Name (ARN) of the role that the caller is assuming. Role ARN must be configured for web identity.</p>
+<p><code>role_session_name</code> — An identifier for the assumed role session</p>
+<p><code>session_duration</code> — The duration of the session in seconds</p>
+<p><code>oidc_token_version</code> — OIDC token version used to assume role_arn. V3 adds the config source and config ref to the sub claim, so the role's trust policy can require that both the checked-out code and the pipeline config come from a protected branch. The role's trust policy must match the V3 sub format.</p>
+<p><code>set_aws_env_vars</code> — Write AWS keys generated from OIDC to a temporary file. Set to false if generating keys for multiple profiles. By default, the keys are written to $BASH_ENV.</p>
+<p><code>use_brew</code> — Set to true if you want to use brew to install the awscli. Only compatible with MacOs executor. Default to false. When using brew, only the brew version is available.</p>
+<p><code>disable_aws_install</code> — Set to true if you want to disable the AWS CLI install step. Default to false.</p>
+<h3 id="ref-68-aws-default">AWS · Default</h3>
+<p><a href="https://github.com/CircleCI-Public/aws-cli-orb/blob/master/src/executors/default.yml">Source · CircleCI-Public/aws-cli-orb</a></p>
+<h4 id="ref-69-default">Default</h4>
+<p>A base Ubuntu Docker image built to run on CircleCI</p>
+<h2 id="ref-70-gcp-install-kube-get-rollout-status">Gcp · Install / Kube · Get rollout status</h2>
+<h3 id="ref-71-gcp-install">Gcp · Install</h3>
+<p><a href="https://github.com/CircleCI-Public/gcp-cli-orb/blob/master/src/commands/install.yml">Source · CircleCI-Public/gcp-cli-orb</a></p>
+<h4 id="ref-72-install">Install</h4>
+<p>Install the gcloud CLI. When installing within the Docker executor, the install will only occur if the CLI isn't already installed. If installing in a Linux machine image, it will remove the pre-installed version and instead install the version specified by this orb.</p>
+<p><code>components</code> — The list of gcloud components to install. Space separated. See for additional info.</p>
+<p><code>skip_installation</code> — Useful flag to use when the executor already contains a valid gcloud installation.</p>
+<h3 id="ref-73-gcp-setup">Gcp · Setup</h3>
+<p><a href="https://github.com/CircleCI-Public/gcp-cli-orb/blob/master/src/commands/setup.yml">Source · CircleCI-Public/gcp-cli-orb</a></p>
+<h4 id="ref-74-setup">Setup</h4>
+<p>Install and initialize the gcloud CLI. When installing within the Docker executor, the install will only occur if the CLI isn't already installed. If installing in a Linux machine image, it will remove the pre_installed version and instead install the version specified by this orb.</p>
+<p><code>skip_install</code> — Set to true, if want to install step</p>
+<p><code>gcloud_service_key</code> — Name of environment variable storing the full service key JSON file for the Google project.</p>
+<p><code>google_project_id</code> — Name of environment variable storing the Google project ID to set as default for the gcloud CLI.</p>
+<p><code>google_compute_zone</code> — Name of environment variable storing the Google compute zone to set as default for the gcloud CLI.</p>
+<p><code>google_compute_region</code> — Name of environment variable storing the Google compute region to set as default for the gcloud CLI.</p>
+<p><code>use_oidc</code> — Set to true to enable OIDC</p>
+<p><code>google_project_number</code> — Name of environment variable storing the Google project number used to configure OIDC.</p>
+<p><code>workload_identity_pool_id</code> — Environment variable containing OIDC configured workload identity pool is stored.</p>
+<p><code>workload_identity_pool_provider_id</code> — Environment variable containing OIDC configured workload identity pool provider ID is stored.</p>
+<p><code>service_account_email</code> — Environment variable containing OIDC service account email.</p>
+<p><code>gcp_cred_config_file_path</code> — Output location of OIDC credentials.</p>
+<h3 id="ref-75-kube-create-or-update-resource">Kube · Create or update resource</h3>
+<p><a href="https://github.com/CircleCI-Public/kubernetes-orb/blob/master/src/commands/create_or_update_resource.yml">Source · CircleCI-Public/kubernetes-orb</a></p>
+<h4 id="ref-76-create-or-update-resource">Create or update resource</h4>
+<p>Create or update a kubernetes resource. Requirements: kubeconfig should be configured to connect to the cluster.</p>
+<p><code>resource_file_path</code> — Path to file used to create/update the resource.</p>
+<p><code>action_type</code> — Specify whether to use <code>kubectl create</code> or <code>kubectl apply</code> to create/update the resource.</p>
+<p><code>namespace</code> — The kubernetes namespace that should be used.</p>
+<p><code>get_rollout_status</code> — Get the status of the rollout. This can only be used for resource types that are valid for usage with <code>kubectl rollout</code> subcommands.</p>
+<p><code>resource_name</code> — Resource name in the format TYPE/NAME e.g. deployment/nginx-deployment This is required if get_rollout_status is set to true.</p>
+<p><code>watch_rollout_status</code> — Whether to watch the status of the latest rollout until it's done. Only effective if get_rollout_status is set to true.</p>
+<p><code>pinned_revision_to_watch</code> — Pin a specific revision to be watched and abort watching if it is rolled over by another revision. Only effective if get_rollout_status is set to true.</p>
+<p><code>watch_timeout</code> — The length of time to wait before ending the watch, zero means never. Any other values should contain corresponding time unit (e.g 1s, 2m, 3h). Only effective if get_rollout_status is set to true.</p>
+<p><code>dry_run</code> — Whether the kubectl command will be executed in dry_run mode. Must be "none", "server", or "client"</p>
+<p><code>kustomize</code> — Enable it to run the kubectl command with the option -k for kustomize.</p>
+<p><code>show_kubectl_command</code> — Whether to show the kubectl command used.</p>
+<p><code>server_side_apply</code> — Whether to run apply in the server instead of the client. Only effective if action_type is set to <code>apply</code>.</p>
+<p><code>envsubst</code> — Whether to run envsubst to substitute environment variables inside the deployment.yml finalizers.</p>
+<h3 id="ref-77-kube-delete-resource">Kube · Delete resource</h3>
+<p><a href="https://github.com/CircleCI-Public/kubernetes-orb/blob/master/src/commands/delete_resource.yml">Source · CircleCI-Public/kubernetes-orb</a></p>
+<h4 id="ref-78-delete-resource">Delete resource</h4>
+<p>Delete kubernetes resource(s). Requirements: kubeconfig should be configured to connect to the cluster.</p>
+<p><code>resource_file_path</code> — Path to file used to describe the resource. Should not be set when the "resource_types" parameter is specified.</p>
+<p><code>resource_types</code> — Specify what is to be deleted in the form of resource types. This parameter is meant to be combined with either the "resource_names" or the "label_selector" parameter. e.g. use the value "pods,services" for "resource_types" and the value "name=myLabel" for "label_selector" to delete pods and services with the label name=myLabel. e.g. use the value "pods,services" for "resource_types" and the value "baz foo" for "resource_names" to delete pods and services the match the names "baz" and "foo". Should not be set when the "resource_file_path" parameter is specified.</p>
+<p><code>resource_names</code> — Specifies the names of resource(s) to be deleted. Effective only when the resource_types parameter is specified. Cannot be used together with the label_selector parameter.</p>
+<p><code>label_selector</code> — Use a label selector on the resource(s) to be deleted. Effective only when the resource_types parameter is specified. Cannot be used together with the resource_names parameter.</p>
+<p><code>all</code> — If true, deletes all resources including uninitialized ones, in the namespace of the specified resource types.</p>
+<p><code>cascade</code> — If true, cascades the deletion of the resources managed by this resource. (e.g. Pods created by a ReplicationController) Must be "background" or "foreground"</p>
+<p><code>grace_period</code> — Period of time in seconds given to the resource to terminate gracefully. A value of "-1" will be ignored.</p>
+<p><code>ignore_not_found</code> — If true, treats "resource not found" as a successful delete. (Note: unlike the kubectl command, this does not default to true when the "all" parameter value is set to true)</p>
+<p><code>now</code> — If true, resources are signaled for immediate shutdown.</p>
+<p><code>wait</code> — If true, wait for resources to be gone before returning. This waits for finalizers.</p>
+<h3 id="ref-79-kube-get-rollout-status">Kube · Get rollout status</h3>
+<p><a href="https://github.com/CircleCI-Public/kubernetes-orb/blob/master/src/commands/get_rollout_status.yml">Source · CircleCI-Public/kubernetes-orb</a></p>
+<h4 id="ref-80-get-rollout-status">Get rollout status</h4>
+<p>Gets the rollout status of a resource. This command is only valid for resource types that are valid for usage with <code>kubectl rollout</code> subcommands. Requirements: kubeconfig should be configured to connect to the cluster.</p>
+<p><code>resource_name</code> — Resource name in the format TYPE/NAME e.g. deployment/nginx-deployment</p>
+<p><code>watch_rollout_status</code> — Whether to watch the status of the latest rollout until it's done.</p>
+<p><code>pinned_revision_to_watch</code> — Pin a specific revision to be watched and abort watching if it is rolled over by another revision.</p>
+<p><code>watch_timeout</code> — The length of time to wait before ending the watch, zero means never. Any other values should contain a corresponding time unit (e.g. 1s, 2m, 3h).</p>
+<p><code>resource_file_path</code> — Path to file used to get the status of the resource.</p>
+<h2 id="ref-81-kube-install-helm-install-helm-chart">Kube · Install / Helm · Install helm chart</h2>
+<h3 id="ref-82-kube-install">Kube · Install</h3>
+<p><a href="https://github.com/CircleCI-Public/kubernetes-orb/blob/master/src/commands/install.yml">Source · CircleCI-Public/kubernetes-orb</a></p>
+<h4 id="ref-83-install">Install</h4>
+<p>Installs kubectl and kops (latest releases, by default) Requirements: curl</p>
+<p><code>kubectl_version</code> — specify version using vX.Y.Z (e.g., v1.29.0) format.</p>
+<p><code>max_time</code> — This parameter will enable the curl command to not timeout for 600 seconds</p>
+<h3 id="ref-84-kube-install-kubeconfig">Kube · Install kubeconfig</h3>
+<p><a href="https://github.com/CircleCI-Public/kubernetes-orb/blob/master/src/commands/install_kubeconfig.yml">Source · CircleCI-Public/kubernetes-orb</a></p>
+<h4 id="ref-85-install-kubeconfig">Install kubeconfig</h4>
+<p>Install kubeconfig file with the contents taken from the value of an environment variable, which should be base64-encoded.</p>
+<p><code>kubeconfig</code> — Environment variable containing base64-encoded kubeconfig data</p>
+<h3 id="ref-86-kube-update-container-image">Kube · Update container image</h3>
+<p><a href="https://github.com/CircleCI-Public/kubernetes-orb/blob/master/src/commands/update_container_image.yml">Source · CircleCI-Public/kubernetes-orb</a></p>
+<h4 id="ref-87-update-container-image">Update container image</h4>
+<p>Updates existing container image(s) of resources on the cluster using the <code>kubectl set image</code> command. Requirements: kubeconfig should be configured to connect to the cluster.</p>
+<p><code>resource_file_path</code> — Path to file used to update the resource. Either resource_file_path or resource_name need to be specified.</p>
+<p><code>resource_name</code> — Resource name in the format TYPE/NAME e.g. deployment/nginx-deployment Either resource_file_path or resource_name need to be specified. This is required if get_rollout_status is set to true.</p>
+<p><code>watch_timeout</code> — The length of time to wait before ending the watch, zero means never. Any other values should contain a corresponding time unit (e.g. 1s, 2m, 3h). Only effective if get_rollout_status is set to true.</p>
+<p><code>dry_run</code> — Whether the kubectl command will be executed in dry_run mode.</p>
+<h3 id="ref-88-helm-delete-helm-release">Helm · Delete helm release</h3>
+<p><a href="https://github.com/CircleCI-Public/helm-orb/blob/master/src/commands/delete_helm_release.yml">Source · CircleCI-Public/helm-orb</a></p>
+<h4 id="ref-89-delete-helm-release">Delete helm release</h4>
+<p>Deletes a helm release. Requirements: helm should be installed on the cluster and kubeconfig should be configured to connect to the cluster.</p>
+<p><code>release_name</code> — Specify the release to be deleted.</p>
+<p><code>purge</code> — Effective for helm 2 commands only (purging is the default in helm 3) Whether to remove the release from the store and make its name free for later use</p>
+<p><code>keep_history</code> — Effective for helm 3 commands only. Retains release history.</p>
+<p><code>timeout</code> — Specify a timeout value that will be passed as a --timeout argument to the helm command. For helm 3, the unit of the duration must be specified e.g. '300s'.</p>
+<p><code>tls</code> — Enable TLS for the request</p>
+<p><code>tls_ca_cert</code> — Path to TLS CA certificate file</p>
+<p><code>tls_cert</code> — Path to TLS certificate file</p>
+<p><code>tls_hostname</code> — The server name used to verify the hostname on the returned certificates from the server</p>
+<p><code>tls_key</code> — Path to TLS key file</p>
+<p><code>tls_verify</code> — Enable TLS for request and verify remote</p>
+<p><code>tiller_namespace</code> — Specify the namespace of Tiller</p>
+<p><code>helm_version</code> — the helm client version to install. e.g. v3.0.0.</p>
+<p><code>no_output_timeout</code> — Elapsed time that the helm command can run on CircleCI without output. The string is a decimal with unit suffix, such as “20m”, “1.25h”, “5s”</p>
+<h3 id="ref-90-helm-install-helm-chart">Helm · Install helm chart</h3>
+<p><a href="https://github.com/CircleCI-Public/helm-orb/blob/master/src/commands/install_helm_chart.yml">Source · CircleCI-Public/helm-orb</a></p>
+<h4 id="ref-91-install-helm-chart">Install helm chart</h4>
+<p>Installs a helm chart. Requirements: helm should be installed on the cluster and kubeconfig should be configured to connect to the cluster.</p>
+<p><code>add_repo</code> — The url for the helm chart repository used as part of helm repo add command. Required when update_repositories is true.</p>
+<p><code>release_name</code> — Specify a name for the release.</p>
+<p><code>values_to_override</code> — Override values in a chart using the --set flag of the helm install command. Format: key1=val1,key2=val2</p>
+<p><code>create_namespace</code> — This parameter creates the kubernetes namespace if the one provided does not exist.</p>
+<p><code>wait</code> — Whether to wait for the installation or upgrade to be complete</p>
+<p><code>wait_for_jobs</code> — Whether to wait for all jobs associated with deployment to be complete before marking the release as successful.</p>
+<p><code>update_repositories</code> — Choose to update repositories by running helm repo update.</p>
+<p><code>debug</code> — Enable debug mode by adding --debug to helm command. Defaults to false.</p>
+<h2 id="ref-92-helm-install-helm-client-orb-continue">Helm · Install helm client / Orb · Continue</h2>
+<h3 id="ref-93-helm-install-helm-client">Helm · Install helm client</h3>
+<p><a href="https://github.com/CircleCI-Public/helm-orb/blob/master/src/commands/install_helm_client.yml">Source · CircleCI-Public/helm-orb</a></p>
+<h4 id="ref-94-install-helm-client">Install helm client</h4>
+<p>Install the helm client. Defaults to the latest version of Helm 3. You can specify a specific version e.g v3.0.0. Requirements: curl</p>
+<p><code>version</code> — the helm client version to install. e.g. v3.8.0</p>
+<p><code>retries</code> — The amount of retries when downloading the helm client, in case it fails.</p>
+<h3 id="ref-95-helm-install-helm-plugin">Helm · Install helm plugin</h3>
+<p><a href="https://github.com/CircleCI-Public/helm-orb/blob/master/src/commands/install_helm_plugin.yml">Source · CircleCI-Public/helm-orb</a></p>
+<h4 id="ref-96-install-helm-plugin">Install helm plugin</h4>
+<p>Installs a helm plugin. Requirements: helm should be installed on the cluster</p>
+<p><code>plugin_version</code> — Version of the plugin to install. e.g. v4.6.5 If empty latest will be installed.</p>
+<p><code>install_helm_client</code> — Whether or not to install the helm client. Defaults to true.</p>
+<p><code>skip_verify</code> — Pass --verify=false to helm plugin install. Set to true only for plugin sources that do not provide GPG-signed provenance files. Helm 4 verifies plugins by default; prefer using gpg_key_url for plugins that support it.</p>
+<p><code>gpg_key_url</code> — URL of the GPG public key to import before installing the plugin. Use this for plugins that provide signed provenance files (e.g. set to for helm-secrets). Leave empty when skip_verify is true or when the keyring is already configured.</p>
+<h3 id="ref-97-helm-upgrade-helm-chart">Helm · Upgrade helm chart</h3>
+<p><a href="https://github.com/CircleCI-Public/helm-orb/blob/master/src/commands/upgrade_helm_chart.yml">Source · CircleCI-Public/helm-orb</a></p>
+<h4 id="ref-98-upgrade-helm-chart">Upgrade helm chart</h4>
+<p>Upgrades an existing helm chart Requirements: helm should be installed on the cluster and kubeconfig should be configured to connect to the cluster.</p>
+<p><code>add_repo</code> — The url for the helm chart repository used as part of helm repo add command</p>
+<p><code>wait</code> — Whether to wait for the installation to be complete.</p>
+<p><code>timeout</code> — If timeout is reached, the release will be marked as FAILED.</p>
+<p><code>no_hooks</code> — This skips running hooks for the command</p>
+<p><code>devel</code> — Use development versions, too. Equivalent to version '&gt;0.0.0-0'. If --version is set, this is ignored.</p>
+<p><code>force</code> — Use development versions, too. Equivalent to version '&gt;0.0.0-0'. If --version is set, this is ignored.</p>
+<p><code>reset_values</code> — when upgrading, reset the values to the ones built into the chart</p>
+<p><code>reuse_values</code> — when upgrading, reuse the last release's values and merge in any overrides from the command line via --set and -f. If '--reset_values' is specified, this is ignored.</p>
+<p><code>values</code> — specify values in a YAML file or a URL</p>
+<p><code>version</code> — specify the exact chart version to use. If this is not specified, the latest version is used</p>
+<p><code>recreate_pods</code> — performs pods restart for the resource if applicable</p>
+<p><code>values_to_override</code> — Override values in a chart using the --set flag of the helm upgrade command. Format: key1=val1,key2=val2</p>
+<p><code>history_max</code> — limit the maximum number of revisions saved per release. Use 0 for no limit (default 10)</p>
+<p><code>atomic</code> — if set, upgrade process rolls back changes made in case of failed upgrade. The --wait flag will be set automatically if --atomic is used</p>
+<h3 id="ref-99-orb-python">Orb · Python</h3>
+<p><a href="https://github.com/CircleCI-Public/orb-tools-orb/blob/master/src/executors/python.yml">Source · CircleCI-Public/orb-tools-orb</a></p>
+<h4 id="ref-100-python">Python</h4>
+<p>An Ubuntu based image built by CircleCI with CI/CD in mind. This image contains basic tools and the Python runtime.</p>
+<h3 id="ref-101-orb-continue">Orb · Continue</h3>
+<p><a href="https://github.com/CircleCI-Public/orb-tools-orb/blob/master/src/jobs/continue.yml">Source · CircleCI-Public/orb-tools-orb</a></p>
+<h4 id="ref-102-continue">Continue</h4>
+<p>Continue the pipeline for testing. This job will inject your orb source code into the provided config file prior to continuing the pipeline. With the orb injected, it will be possible to test your orbs features as if it were published.</p>
+<p><code>pipeline_number</code> — The CircleCI pipeline number. Required to be passed in as a parameter for compatibility.</p>
+<p><code>vcs_type</code> — The VCS type. Required to be passed in as a parameter for compatibility. Should be configured automatically by the Orb Development Kit.</p>
+<p><code>config_path</code> — Path to the next config file to execute. By default, this will execute the "test_deploy" workflow.</p>
+<p><code>orb_dir</code> — Directory containing packed orb source. Path must be absolute or relative to the working directory. Should match the "orb_dir" of the "pack" job.</p>
+<p><code>orb_file_name</code> — The orb output file name. The orb will be named this value in the output directory. Path must be absolute or relative to the working directory.</p>
+<p><code>orb_name</code> — The reference name of the orb to be injected in the config, no namespace or version number. e.g. "orb-tools"</p>
+<p><code>inject_orb</code> — If true, the orb will be injected into the provided config file.</p>
+<p><code>circleci_api_host</code> — Host URL of CircleCI API. If you are using CircleCI server, this value should be set.</p>
+<p><code>circleci_app_host</code> — Host URL of CircleCI Web UI. If you are using CircleCI server, this value should be set.</p>
+<p><code>attach_workspace</code> — By default, the workspace will be attached to the job at the orb_dir path. If you are implementing a custom workflow, you may want to disable this behavior.</p>
+<p><code>checkout</code> — If you do not wish to checkout the source code, you may disable this behavior. Replace the checkout and add your own command or steps via the 'pre-steps' parameter in your workflow.</p>
+<p><code>executor</code> — The executor to use for this job. By default, this will use the "default" executor provided by this orb.</p>
+<p><code>circleci_ip_ranges</code> — Enables jobs to go through a set of well-defined IP address ranges.</p>
+<h2 id="ref-103-orb-lint-orb-review">Orb · Lint / Orb · Review</h2>
+<h3 id="ref-104-orb-lint">Orb · Lint</h3>
+<p><a href="https://github.com/CircleCI-Public/orb-tools-orb/blob/master/src/jobs/lint.yml">Source · CircleCI-Public/orb-tools-orb</a></p>
+<h4 id="ref-105-lint">Lint</h4>
+<p>Lint all YAML files in the project. A ".yamllint" file will be generated for you automatically by the Orb Development Kit.</p>
+<p><code>source_dir</code> — Path to the orb source. Path must be absolute or relative to the working directory.</p>
+<p><code>executor</code> — The executor to use for this job. By default, this will use the "python" executor provided by this orb.</p>
+<p><code>pip_break</code> — Put --break-system-packages flag on pip install</p>
+<h3 id="ref-106-orb-pack">Orb · Pack</h3>
+<p><a href="https://github.com/CircleCI-Public/orb-tools-orb/blob/master/src/jobs/pack.yml">Source · CircleCI-Public/orb-tools-orb</a></p>
+<h4 id="ref-107-pack">Pack</h4>
+<p>Packs the orb source into a single YAML file and validates for orb config errors. For CircleCI server servers, please ensure you set the <code>circleci-api-host</code> job parameter and CIRCLE_TOKEN environment variable.</p>
+<p><code>orb_dir</code> — The orb output directory. The orb will be named "orb.yml" by default in this directory and persisted to the workspace. Path must be absolute or relative to the working directory.</p>
+<p><code>circleci_api_host</code> — Host URL of CircleCI API. If you are using self_hosted CircleCI, this value should be set.</p>
+<p><code>persist_to_workspace</code> — By default, the orb_dir will be persisted to a workspace so that it may be used by the "continue" job. If you are implementing a custom workflow, you may want to disable this behavior.</p>
+<p><code>org_id</code> — The organization ID. Only necessary if your orb depends on private orbs in the same namespace. You can use "orb_slug" instead if you prefer.</p>
+<p><code>org_slug</code> — The organization slug (e.g., gh/MyOrg). Only necessary if your orb depends on private orbs in the same namespace. You can use "org_id" instead if you prefer.</p>
+<h3 id="ref-108-orb-publish">Orb · Publish</h3>
+<p><a href="https://github.com/CircleCI-Public/orb-tools-orb/blob/master/src/jobs/publish.yml">Source · CircleCI-Public/orb-tools-orb</a></p>
+<h4 id="ref-109-publish">Publish</h4>
+<p>Publish a new version of your orb. This job will produce a development version of an orb by default or will produce a new production version if the $CIRCLE_TAG environment variable is set, and the "pub_type" parameter is set to "production".</p>
+<p><code>orb_name</code> — The version-less orb slug, e.g. "circleci/orb-tools"</p>
+<p><code>orb_dir</code> — Directory containing packed orb source. Path must be absolute or relative to the working directory. Should match the "output_dir" of the "pack" job.</p>
+<p><code>orb_file_name</code> — The orb output file name. The orb will be named this value in the output directory. Should match the "orb_file_name" of the "pack" job.</p>
+<p><code>tag_pattern</code> — A Regular Expression to compare against <code>$CIRCLE_TAG</code> when publishing a production version of an orb. Your tag must include a full semantic version number, which will be used to automatically version the published orb. Ensure you CircleCI config is also properly configured to trigger for this tag pattern. It is recommended to prefix or suffix around this pattern: '[0-9]+.[0-9]+.[0-9]+'.</p>
+<p><code>dev_tags</code> — A comma separated list of development version tags to create. These tags are created by default, unless a production version is being published.</p>
+<p><code>circleci_token</code> — Enter the name of the environment variable containing your CircleCI API Token. This token must have production publishing scope (organization owner). Never directly enter the value of any secret tokens in your config.</p>
+<p><code>github_token</code> — For GitHub users with "enable_pr_comment" enabled, the GitHub API token must be set. Use this parameter in the event you need to set a custom environment variable name other than the default.</p>
+<p><code>enable_pr_comment</code> — If true, a comment will be added to the PR when the orb is published for both development and production orbs. For GitHub users, a $GITHUB_TOKEN environment variable must be set.</p>
+<p><code>pr_comment_graphql_url</code> — The url used for GitHub graphql queries when adding comments to pull requests.</p>
+<p><code>pub_type</code> — Select the publishing type. Available options are "dev" and "production". If "production" is selected, the orb will be published to the orb registry only if the $CIRCLE_TAG environment variable is set. Publishing will be skipped otherwise. If "dev" is selected, two tags will be created: "dev:alpha" and "dev:".</p>
+<p><code>attach_workspace</code> — If you do not wish to attach the workspace, you may disable this behavior and add your own command or steps via the 'pre-steps' parameter in your workflow. This will attempt to attach the workspace at the path specified by the "orb_dir" parameter. It is expected that the workspace will contain 'orb_source.tar.gz' which should contain one or more orb source files. The tar file will be extracted to the "orb_dir" path.</p>
+<p><code>release_environment</code> — Enables tracking of the orb release in a defined CircleCI Release's environment. Passing in no environment name will disable tracking.</p>
+<h3 id="ref-110-orb-review">Orb · Review</h3>
+<p><a href="https://github.com/CircleCI-Public/orb-tools-orb/blob/master/src/jobs/review.yml">Source · CircleCI-Public/orb-tools-orb</a></p>
+<h4 id="ref-111-review">Review</h4>
+<p>Automatically reviews your orb for best practices and produces JUnit test reports which are natively displayed in the CircleCI UI. The "Review" job checks against a suite of "RC" review checks, and if an opportunity for improvement is found, a suggestion with links to the relevant documentation is made.</p>
+<p><code>exclude</code> — A comma separated list of "RC" review check codes to explicitly ignore. Each review check has an associated "RC" code that can be identified to skip in future tests. If a review check fails, the "RC" code will be included in the output. Example: "RC001,RC002"</p>
+<p><code>orb_name</code> — The reference name of the orb to be injected in the config, no namespace or version number. e.g. "orb-tools". This is required for RC011. RC011 will be skipped if this is not set.</p>
+<p><code>max_command_length</code> — The maximum length of a command (RC009). This is used to check for commands that are too long. Commands longer than this will fail the review.</p>
+<h2 id="ref-112-sources-and-reuse">Sources and reuse</h2>
+<p>The extended reference contains selected passages from the projects below. The excerpts have been reorganized, shortened and reformatted for CheatNotes. Their original authors retain copyright. Each adapted portion follows the license listed for its source. The starter examples and practice exercise are separate from those excerpts.</p>
+<ul>
+<li>CircleCI-Public/node-orb contributors — MIT</li>
+<li>CircleCI-Public/python-orb contributors — MIT</li>
+<li>CircleCI-Public/docker-orb contributors — MIT</li>
+<li>CircleCI-Public/aws-cli-orb contributors — MIT</li>
+<li>CircleCI-Public/gcp-cli-orb contributors — MIT</li>
+<li>CircleCI-Public/kubernetes-orb contributors — MIT</li>
+<li>CircleCI-Public/helm-orb contributors — MIT</li>
+<li>CircleCI-Public/orb-tools-orb contributors — MIT</li>
+</ul>
+<p><a href="SOURCES.txt">Source list</a> · <a href="reference-sources.zip">License notices and source materials</a></p>
+
+<!-- POST BODY END -->
+</div>
+<nav class="more-guides" aria-label="Related guides"><strong>More in DevOps Tools</strong><div><a href="../opentofu/">OpenTofu ↗</a><a href="../ansible/">Ansible ↗</a><a href="../pulumi/">Pulumi ↗</a><a href="../../#cat-8">View all 20</a></div></nav><div class="neighbors" role="navigation" aria-label="Adjacent cheat sheets"><a rel="prev" href="../caddy/"><small>← Previous</small><strong>Caddy</strong><span>DevOps Tools</span></a><a rel="next" href="../docker/"><small>Next →</small><strong>Docker</strong><span>DevOps Tools</span></a></div><a class="back" href="../../#library">← All cheat sheets</a></div>
+<aside id="outline"><b data-i="onThisPage">On this page</b><a href="#command-guide">CircleCI commands</a><a href="#quick-reference">Quick reference</a><a href="#before-you-start">Before you start</a><a href="#starter-files">Starter files</a><a href="#validate-and-expand-configuration">Validate and expand configuration</a><a href="#reproduce-the-path-calculation">Reproduce the path calculation</a><a href="#troubleshooting">Troubleshooting</a><a href="#further-reading">Further reading</a><a href="#ref-1-practice-lab">Practice lab</a><a href="#ref-3-circleci-orb-parameters">CircleCI orb parameters</a><a href="#ref-4-node-install-bun-node-install">Node · Install bun / Node · Install</a><a href="#ref-15-node-default-python-install-packages">Node · Default / Python · Install packages</a><a href="#ref-26-python-test-docker-hadolint">Python · Test / Docker · Hadolint</a><a href="#ref-37-docker-install-docker-docker-install-dockerize">Docker · Install docker / Docker · Install dockerize</a><a href="#ref-48-docker-install-goss-docker-hadolint">Docker · Install goss / Docker · Hadolint</a><a href="#ref-59-docker-publish-aws-default">Docker · Publish / AWS · Default</a><a href="#ref-70-gcp-install-kube-get-rollout-status">Gcp · Install / Kube · Get rollout status</a><a href="#ref-81-kube-install-helm-install-helm-chart">Kube · Install / Helm · Install helm chart</a><a href="#ref-92-helm-install-helm-client-orb-continue">Helm · Install helm client / Orb · Continue</a><a href="#ref-103-orb-lint-orb-review">Orb · Lint / Orb · Review</a><a href="#ref-112-sources-and-reuse">Sources and reuse</a></aside></div>
+<div class="floats"><button class="settings" aria-label="Reading settings" title="Settings"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 7h5m4 0h11M2 17h11m4 0h5"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg></button><a href="#top" aria-label="Back to top">↑</a></div>
+<dialog id="prefs"><div class="cap"><strong data-i="settings">Settings</strong><button data-close aria-label="Close">✕</button></div><div id="options"></div></dialog>
+<dialog id="zoom"><button data-close aria-label="Close">✕</button><img alt="Expanded diagram"></dialog>
+</main>
+<footer><div class="wrap"><div class="columns"><div><a class="brand" href="../../"><img src="../../assets/mark.svg" width="36" height="36" alt="">CheatNotes</a><p>Open-source references for programming, databases, and security.</p><a href="mailto:awjunaid@proton.me">awjunaid@proton.me</a></div><div><h2>Explore</h2><a href="../../#library">Cheat sheets</a><a href="../../#bookmarks">Bookmarks</a><a href="../../about/">About us</a></div><div><h2>Community</h2><a href="../../contribution/">Contribute</a><a href="../../contact/">Contact</a><a href="https://github.com/cheatnotes/cheatnotes">GitHub ↗</a></div><div><h2>Policies</h2><a href="../../privacy-policy/">Privacy policy</a><a href="../../terms-and-conditions/">Terms and conditions</a><a href="https://github.com/cheatnotes/cheatnotes/blob/main/SECURITY.md">Security policy ↗</a></div></div><div class="bottom"><span>© <span id="year">2026</span> Cheat Notes For Dummies</span><div><button id="sharelink">Copy page link</button><a href="#top">Back to top ↑</a></div></div></div></footer><div role="status" id="toast"></div><script defer src="../../assets/common.js"></script>
+<script src="../../assets/vendor/purify.js"></script>
+<script src="../../assets/vendor/marked.js"></script>
+<script src="../../assets/markdown.js"></script>
+<script src="../../assets/reader.js"></script><script>if(location.protocol==='file:')for(const a of document.links){const h=a.getAttribute('href');if(h && /^\.\.?\/[^#]*\/(?:#.*)?$|^\.\.?\/?(?:#.*)?$/.test(h))a.href=h.replace(/\/(?=#|$)/,'/index.html')}</script><script src="../../assets/header.js"></script><script src="../../assets/commands.js"></script><a class="support-fallback" href="https://www.buymeacoffee.com/awjunaid" target="_blank" rel="noopener noreferrer">Buy me a coffee ↗</a>
+<script defer data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="awjunaid" data-description="Support me on Buy me a coffee!" data-message="Support my work and help me create more free cybersecurity, programming, and technical resources." data-color="#FF5F5F" data-position="Right" data-x_margin="18" data-y_margin="18"></script></body></html>

@@ -1,0 +1,934 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="tR05lOekMlvyW2aQhkb6RSHb5uMJy-KS9ENMnnBA7nk" />
+<meta name="msvalidate.01" content="C478675322B3A175B29EBD6032D910E5" />
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TB678975"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AWS Cheat Sheet | CheatNotes</title>
+<meta name="description" content="AWS cheat sheet. Use the AWS CLI to check account identity, find running EC2 instances and summarize capacity by instance type.">
+<link rel="canonical" href="https://cheatnotes.github.io/cheatsheets/aws/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="theme-color" content="#f2fcf6">
+<meta name="application-name" content="CheatNotes">
+<meta name="author" content="CheatNotes">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="CheatNotes">
+<meta property="og:url" content="https://cheatnotes.github.io/cheatsheets/aws/">
+<meta property="og:title" content="AWS Cheat Sheet | CheatNotes">
+<meta property="og:description" content="AWS cheat sheet. Use the AWS CLI to check account identity, find running EC2 instances and summarize capacity by instance type.">
+<meta property="og:image" content="https://cheatnotes.github.io/social-images/aws.png">
+<meta property="og:image:secure_url" content="https://cheatnotes.github.io/social-images/aws.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AWS Cheat Sheet by CheatNotes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AWS Cheat Sheet | CheatNotes">
+<meta name="twitter:description" content="AWS cheat sheet. Use the AWS CLI to check account identity, find running EC2 instances and summarize capacity by instance type.">
+<meta name="twitter:image" content="https://cheatnotes.github.io/social-images/aws-twitter.png">
+<meta name="twitter:image:alt" content="AWS Cheat Sheet by CheatNotes">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "AWS Cheat Sheet", "description": "AWS cheat sheet. Use the AWS CLI to check account identity, find running EC2 instances and summarize capacity by instance type.", "url": "https://cheatnotes.github.io/cheatsheets/aws/", "mainEntityOfPage": "https://cheatnotes.github.io/cheatsheets/aws/", "author": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/"}, "image": "https://cheatnotes.github.io/social-images/aws.png", "inLanguage": "en", "keywords": ["AWS Cheat Sheet", "Cloud", "AWS examples", "AWS reference"], "articleSection": "Cloud", "publisher": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/", "logo": "https://cheatnotes.github.io/assets/apple-touch-icon.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CheatNotes", "item": "https://cheatnotes.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Cloud", "item": "https://cheatnotes.github.io/#cat-9"}, {"@type": "ListItem", "position": 3, "name": "AWS Cheat Sheet", "item": "https://cheatnotes.github.io/cheatsheets/aws/"}]}]}</script>
+<link rel="stylesheet" href="../../assets/site.css"><meta name="keywords" content="AWS Cheat Sheet, Cloud, AWS examples, AWS reference"><link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/markdown.css">
+<link rel="stylesheet" href="../../assets/header.css">
+<link rel="stylesheet" href="../../assets/commands.css"></head>
+<body id="top">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TB678975" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<header class="mast"><div class="wrap">
+<a class="brand" href="../../" aria-label="CheatNotes home"><img src="../../assets/mark.svg" width="36" height="36" alt=""><span>Cheat<b>Notes</b></span></a>
+<nav aria-label="Main" id="main-nav"><a id="browse" aria-current="true" href="../../#library"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m16 6 4 14" />
+  <path d="M12 6v14" />
+  <path d="M8 8v12" />
+  <path d="M4 4v16" />
+</svg>Cheat sheets</a><a id="saved" href="../../#bookmarks"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+</svg>Bookmarks<span id="count"></span></a><a  href="../../contribution/">Contribute</a><a id="about" href="../../about/">About</a><a class="reach" href="../../contact/">Contact</a></nav>
+<div class="head-tools"><a class="head-find" aria-label="Search cheat sheets" title="Search cheat sheets" href="../../#find-"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" />
+</svg></a>
+<a class="github" href="https://github.com/cheatnotes/cheatnotes.github.io" target="_blank" rel="noopener" aria-label="GitHub repository"><img src="../../assets/github.svg" width="19" height="19" alt=""><span>GitHub</span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg></a>
+<button class="menu-btn" aria-controls="main-nav" aria-expanded="false" aria-label="Open navigation"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <line x1="4" x2="20" y1="12" y2="12" />
+  <line x1="4" x2="20" y1="6" y2="6" />
+  <line x1="4" x2="20" y1="18" y2="18" />
+</svg></button></div>
+</div></header>
+<main id="reader" data-slug="aws">
+<div id="progressline"></div>
+<div class="strip"><div class="crumbs"><a href="../../">Home</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><a href="../../#cat-9">Cloud</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><strong>AWS</strong></div>
+<div class="controls"><button id="sides" data-i="docsBtn">Docs</button><button id="tocToggle" data-i="onThisPage">On this page</button><button id="theme">Light</button><button class="settings" data-i="settings">Settings</button></div></div>
+<div class="columns3">
+<aside id="libraryside" aria-label="Cheat sheet navigation"><div class="libhead"><div class="tabbar"><button id="libtab" aria-pressed="true">Library · 182</button><button id="topictab" aria-pressed="false">Topics</button></div><label class="libsearch"><i class="glyph search-icon"></i><input type="search" id="filtertopic" autocomplete="off" aria-label="Search cheat sheets" placeholder="Search sheets…"></label></div><div id="directory"><details data-category="Programming"><summary>Programming<span>27</span></summary><a href="../assembly-language/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../c/"><img src="../../assets/c.svg" width="17" height="17" alt="">C</a><a href="../csharp/"><img src="../../assets/csharp.svg" width="17" height="17" alt="">C#</a><a href="../cpp/"><img src="../../assets/cplusplus.svg" width="17" height="17" alt="">C++</a><a href="../dart/"><img src="../../assets/dart.svg" width="17" height="17" alt="">Dart</a><a href="../erlang/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Erlang</a><a href="../fortran/"><img src="../../assets/icons/sigma.svg" width="17" height="17" alt="">Fortran</a><a href="../go/"><img src="../../assets/go.svg" width="17" height="17" alt="">Go</a><a href="../java/"><img src="../../assets/java.svg" width="17" height="17" alt="">Java</a><a href="../javascript/"><img src="../../assets/javascript.svg" width="17" height="17" alt="">JavaScript</a><a href="../json/"><img src="../../assets/icons/braces.svg" width="17" height="17" alt="">JSON</a><a href="../julia/"><img src="../../assets/icons/orbit.svg" width="17" height="17" alt="">Julia</a><a href="../kotlin/"><img src="../../assets/kotlin.svg" width="17" height="17" alt="">Kotlin</a><a href="../mastering-python/"><img src="../../assets/icons/book-marked.svg" width="17" height="17" alt="">Mastering Python</a><a href="../matlab/"><img src="../../assets/icons/chart-spline.svg" width="17" height="17" alt="">MATLAB</a><a href="../perl/"><img src="../../assets/perl.svg" width="17" height="17" alt="">Perl</a><a href="../php/"><img src="../../assets/php.svg" width="17" height="17" alt="">PHP</a><a href="../powershell-reference/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">PowerShell Essentials</a><a href="../python/"><img src="../../assets/python.svg" width="17" height="17" alt="">Python</a><a href="../r/"><img src="../../assets/icons/chart-scatter.svg" width="17" height="17" alt="">R</a><a href="../ruby/"><img src="../../assets/ruby.svg" width="17" height="17" alt="">Ruby</a><a href="../rust/"><img src="../../assets/rust.svg" width="17" height="17" alt="">Rust</a><a href="../secure-scripting/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">Secure Scripting</a><a href="../swift/"><img src="../../assets/swift.svg" width="17" height="17" alt="">Swift</a><a href="../typescript/"><img src="../../assets/typescript.svg" width="17" height="17" alt="">TypeScript</a><a href="../webassembly/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">WebAssembly</a><a href="../windows-batch/"><img src="../../assets/icons/file-code.svg" width="17" height="17" alt="">Windows Batch</a></details><details data-category="Databases"><summary>Databases<span>13</span></summary><a href="../database-controls/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Hardening</a><a href="../elasticsearch/"><img src="../../assets/elasticsearch.svg" width="17" height="17" alt="">Elasticsearch</a><a href="../mariadb/"><img src="../../assets/mariadb.svg" width="17" height="17" alt="">MariaDB</a><a href="../mongodb/"><img src="../../assets/mongodb.svg" width="17" height="17" alt="">MongoDB</a><a href="../mysql/"><img src="../../assets/mysql.svg" width="17" height="17" alt="">MySQL</a><a href="../nosql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">NoSQL</a><a href="../oracledb/"><img src="../../assets/oracle.svg" width="17" height="17" alt="">Oracle Database</a><a href="../postgresql/"><img src="../../assets/postgresql.svg" width="17" height="17" alt="">PostgreSQL</a><a href="../redis/"><img src="../../assets/redis.svg" width="17" height="17" alt="">Redis</a><a href="../query-design/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">Secure Query Design</a><a href="../sql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">SQL</a><a href="../mssql/"><img src="../../assets/microsoftsqlserver.svg" width="17" height="17" alt="">SQL Server</a><a href="../sqlite/"><img src="../../assets/sqlite.svg" width="17" height="17" alt="">SQLite</a></details><details data-category="Security"><summary>Security<span>25</span></summary><a href="../access-models/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Access Control Models</a><a href="../cryptography/"><img src="../../assets/icons/lock-keyhole.svg" width="17" height="17" alt="">Applied Cryptography</a><a href="../assessment-scope/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Assessment Scope</a><a href="../defensive-tools/"><img src="../../assets/icons/shield-plus.svg" width="17" height="17" alt="">Defensive Security Tools</a><a href="../dependency-audits/"><img src="../../assets/icons/package-check.svg" width="17" height="17" alt="">Dependency Audits</a><a href="../forensic-response/"><img src="../../assets/icons/fingerprint.svg" width="17" height="17" alt="">Forensic Response</a><a href="../framework-controls/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">Framework Security</a><a href="../hardware-controls/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Hardware Protection</a><a href="../js-sql-injection/"><img src="../../assets/icons/file-lock-2.svg" width="17" height="17" alt="">JavaScript SQL Safety</a><a href="../layer-2-security/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Layer 2 Security</a><a href="../layered-controls/"><img src="../../assets/icons/shield.svg" width="17" height="17" alt="">Layered Defenses</a><a href="../osint-ethics/"><img src="../../assets/icons/scale.svg" width="17" height="17" alt="">OSINT Ethics</a><a href="../owasp-checklist/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">OWASP Review Checklist</a><a href="../owasp-concepts/"><img src="../../assets/icons/book-open.svg" width="17" height="17" alt="">OWASP Risk Concepts</a><a href="../owasp-top-10/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">OWASP Top 10</a><a href="../privilege-review/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Privilege Review</a><a href="../responsible-reporting/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Responsible Disclosure</a><a href="../tool-governance/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Security Tool Controls</a><a href="../session-security/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Session Security</a><a href="../startup-audit/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">Startup Auditing</a><a href="../stored-sqli/"><img src="../../assets/icons/database-backup.svg" width="17" height="17" alt="">Stored SQL Injection Prevention</a><a href="../union-sql-injection-attack/"><img src="../../assets/icons/combine.svg" width="17" height="17" alt="">UNION SQL Injection Prevention</a><a href="../web-ctf/"><img src="../../assets/icons/flag.svg" width="17" height="17" alt="">Web CTF Defense</a><a href="../web-assessment/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Web Security Reviews</a><a href="../browser-security/"><img src="../../assets/icons/panels-top-left.svg" width="17" height="17" alt="">XSS Prevention</a></details><details data-category="Computer Science"><summary>Computer Science<span>11</span></summary><a href="../algorithms/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Algorithms &amp; Data Structures</a><a href="../assembly/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../binary-foundations/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Binary Foundations</a><a href="../computer-circuits/"><img src="../../assets/icons/circuit-board.svg" width="17" height="17" alt="">Computer Circuits</a><a href="../hardware/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Hardware</a><a href="../computer-organization/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Organization</a><a href="../computer-vision/"><img src="../../assets/icons/scan-eye.svg" width="17" height="17" alt="">Computer Vision</a><a href="../deep-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Deep Learning</a><a href="../large-language-models/"><img src="../../assets/icons/messages-square.svg" width="17" height="17" alt="">Large Language Models</a><a href="../local-mac/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Local MAC Addresses</a><a href="../machine-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Machine Learning</a></details><details data-category="Infrastructure"><summary>Infrastructure<span>13</span></summary><a href="../cisco-ios/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">Cisco IOS</a><a href="../cloud-systems/"><img src="../../assets/icons/cloud.svg" width="17" height="17" alt="">Cloud Systems</a><a href="../networking/"><img src="../../assets/icons/globe.svg" width="17" height="17" alt="">Computer Networking</a><a href="../container-controls/"><img src="../../assets/icons/container.svg" width="17" height="17" alt="">Container Security</a><a href="../devops/"><img src="../../assets/icons/infinity.svg" width="17" height="17" alt="">DevOps Engineering</a><a href="../industrial-security/"><img src="../../assets/icons/factory.svg" width="17" height="17" alt="">Industrial Security</a><a href="../ip-headers/"><img src="../../assets/icons/layers.svg" width="17" height="17" alt="">IP Packet Headers</a><a href="../network-boundaries/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Network Boundaries</a><a href="../service-ports/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Network Service Ports</a><a href="../tcp-ip/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">TCP/IP</a><a href="../tcpdump/"><img src="../../assets/icons/cable.svg" width="17" height="17" alt="">tcpdump</a><a href="../windows-cmd/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Windows CMD</a><a href="../wireshark/"><img src="../../assets/icons/activity.svg" width="17" height="17" alt="">Wireshark Filters</a></details><details data-category="Further Reading"><summary>Further Reading<span>8</span></summary><a href="../arp-defense/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">ARP Defense</a><a href="../database-systems/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Systems</a><a href="../kali-administration/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Kali Linux Administration</a><a href="../quantum-foundations/"><img src="../../assets/icons/atom.svg" width="17" height="17" alt="">Quantum Mechanics</a><a href="../search-operators/"><img src="../../assets/icons/search.svg" width="17" height="17" alt="">Search Operators</a><a href="../security-reporting/"><img src="../../assets/icons/file-check-2.svg" width="17" height="17" alt="">Security Assessment Reporting</a><a href="../social-engineering-defense/"><img src="../../assets/icons/users-round.svg" width="17" height="17" alt="">Social Engineering Defense</a><a href="../human-brain/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">The Human Brain</a></details><details data-category="Frameworks"><summary>Frameworks<span>20</span></summary><a href="../angular/"><img src="../../assets/icons/fw-angular.svg" width="17" height="17" alt="">Angular</a><a href="../aspnet-core/"><img src="../../assets/icons/fw-aspnet-core.svg" width="17" height="17" alt="">ASP.NET Core</a><a href="../astro/"><img src="../../assets/icons/fw-astro.svg" width="17" height="17" alt="">Astro</a><a href="../django/"><img src="../../assets/icons/fw-django.svg" width="17" height="17" alt="">Django</a><a href="../express/"><img src="../../assets/icons/fw-express.svg" width="17" height="17" alt="">Express.js</a><a href="../fastapi/"><img src="../../assets/icons/fw-fastapi.svg" width="17" height="17" alt="">FastAPI</a><a href="../fastify/"><img src="../../assets/icons/fw-fastify.svg" width="17" height="17" alt="">Fastify</a><a href="../flask/"><img src="../../assets/icons/fw-flask.svg" width="17" height="17" alt="">Flask</a><a href="../flutter/"><img src="../../assets/icons/fw-flutter.svg" width="17" height="17" alt="">Flutter</a><a href="../laravel/"><img src="../../assets/icons/fw-laravel.svg" width="17" height="17" alt="">Laravel</a><a href="../nestjs/"><img src="../../assets/icons/fw-nestjs.svg" width="17" height="17" alt="">NestJS</a><a href="../nextjs/"><img src="../../assets/icons/fw-nextjs.svg" width="17" height="17" alt="">Next.js</a><a href="../nuxt/"><img src="../../assets/icons/fw-nuxt.svg" width="17" height="17" alt="">Nuxt</a><a href="../react/"><img src="../../assets/icons/fw-react.svg" width="17" height="17" alt="">React</a><a href="../rails/"><img src="../../assets/icons/fw-rails.svg" width="17" height="17" alt="">Ruby on Rails</a><a href="../solidjs/"><img src="../../assets/icons/fw-solidjs.svg" width="17" height="17" alt="">SolidJS</a><a href="../spring-boot/"><img src="../../assets/icons/fw-spring-boot.svg" width="17" height="17" alt="">Spring Boot</a><a href="../svelte/"><img src="../../assets/icons/fw-svelte.svg" width="17" height="17" alt="">Svelte</a><a href="../sveltekit/"><img src="../../assets/icons/fw-sveltekit.svg" width="17" height="17" alt="">SvelteKit</a><a href="../vue/"><img src="../../assets/icons/fw-vue.svg" width="17" height="17" alt="">Vue.js</a></details><details data-category="DevOps Tools"><summary>DevOps Tools<span>20</span></summary><a href="../ansible/"><img src="../../assets/icons/ops-ansible.svg" width="17" height="17" alt="">Ansible</a><a href="../argo-cd/"><img src="../../assets/icons/ops-argo-cd.svg" width="17" height="17" alt="">Argo CD</a><a href="../caddy/"><img src="../../assets/icons/ops-caddy.svg" width="17" height="17" alt="">Caddy</a><a href="../circleci/"><img src="../../assets/icons/ops-circleci.svg" width="17" height="17" alt="">CircleCI</a><a href="../docker/"><img src="../../assets/icons/ops-docker.svg" width="17" height="17" alt="">Docker</a><a href="../git/"><img src="../../assets/icons/ops-git.svg" width="17" height="17" alt="">Git</a><a href="../github-actions/"><img src="../../assets/icons/ops-github-actions.svg" width="17" height="17" alt="">GitHub Actions</a><a href="../gitlab-ci/"><img src="../../assets/icons/ops-gitlab-ci.svg" width="17" height="17" alt="">GitLab CI/CD</a><a href="../grafana/"><img src="../../assets/icons/ops-grafana.svg" width="17" height="17" alt="">Grafana</a><a href="../helm/"><img src="../../assets/icons/ops-helm.svg" width="17" height="17" alt="">Helm</a><a href="../jenkins/"><img src="../../assets/icons/ops-jenkins.svg" width="17" height="17" alt="">Jenkins</a><a href="../kubernetes/"><img src="../../assets/icons/ops-kubernetes.svg" width="17" height="17" alt="">Kubernetes</a><a href="../nginx/"><img src="../../assets/icons/ops-nginx.svg" width="17" height="17" alt="">NGINX</a><a href="../opentelemetry/"><img src="../../assets/icons/ops-opentelemetry.svg" width="17" height="17" alt="">OpenTelemetry</a><a href="../opentofu/"><img src="../../assets/icons/ops-opentofu.svg" width="17" height="17" alt="">OpenTofu</a><a href="../podman/"><img src="../../assets/icons/ops-podman.svg" width="17" height="17" alt="">Podman</a><a href="../prometheus/"><img src="../../assets/icons/ops-prometheus.svg" width="17" height="17" alt="">Prometheus</a><a href="../pulumi/"><img src="../../assets/icons/ops-pulumi.svg" width="17" height="17" alt="">Pulumi</a><a href="../terraform/"><img src="../../assets/icons/ops-terraform.svg" width="17" height="17" alt="">Terraform</a><a href="../traefik/"><img src="../../assets/icons/ops-traefik.svg" width="17" height="17" alt="">Traefik</a></details><details data-category="Cloud" open><summary>Cloud<span>20</span></summary><a href="../linode/"><img src="../../assets/icons/cl-linode.svg" width="17" height="17" alt="">Akamai Linode</a><a href="../alibaba-cloud/"><img src="../../assets/icons/cl-alibaba-cloud.svg" width="17" height="17" alt="">Alibaba Cloud</a><a href="../aws/" aria-current="page" class="current"><img src="../../assets/icons/cl-aws.svg" width="17" height="17" alt="">AWS</a><a href="../backblaze/"><img src="../../assets/icons/cl-backblaze.svg" width="17" height="17" alt="">Backblaze B2</a><a href="../cloudflare/"><img src="../../assets/icons/cl-cloudflare.svg" width="17" height="17" alt="">Cloudflare Workers</a><a href="../digitalocean/"><img src="../../assets/icons/cl-digitalocean.svg" width="17" height="17" alt="">DigitalOcean</a><a href="../firebase/"><img src="../../assets/icons/cl-firebase.svg" width="17" height="17" alt="">Firebase Hosting</a><a href="../google-cloud/"><img src="../../assets/icons/cl-google-cloud.svg" width="17" height="17" alt="">Google Cloud</a><a href="../hetzner/"><img src="../../assets/icons/cl-hetzner.svg" width="17" height="17" alt="">Hetzner Cloud</a><a href="../ibm-cloud/"><img src="../../assets/icons/cl-ibm-cloud.svg" width="17" height="17" alt="">IBM Cloud</a><a href="../azure/"><img src="../../assets/icons/cl-azure.svg" width="17" height="17" alt="">Microsoft Azure</a><a href="../netlify/"><img src="../../assets/icons/cl-netlify.svg" width="17" height="17" alt="">Netlify</a><a href="../openstack/"><img src="../../assets/icons/cl-openstack.svg" width="17" height="17" alt="">OpenStack</a><a href="../oracle-cloud/"><img src="../../assets/icons/cl-oracle-cloud.svg" width="17" height="17" alt="">Oracle Cloud Infrastructure</a><a href="../railway/"><img src="../../assets/icons/cl-railway.svg" width="17" height="17" alt="">Railway</a><a href="../render/"><img src="../../assets/icons/cl-render.svg" width="17" height="17" alt="">Render</a><a href="../snowflake/"><img src="../../assets/icons/cl-snowflake.svg" width="17" height="17" alt="">Snowflake</a><a href="../supabase/"><img src="../../assets/icons/cl-supabase.svg" width="17" height="17" alt="">Supabase</a><a href="../vercel/"><img src="../../assets/icons/cl-vercel.svg" width="17" height="17" alt="">Vercel</a><a href="../vultr/"><img src="../../assets/icons/cl-vultr.svg" width="17" height="17" alt="">Vultr</a></details><details data-category="AI Development"><summary>AI Development<span>25</span></summary><a href="../ai-agents/"><img src="../../assets/icons/cl-ai-agents.svg" width="17" height="17" alt="">AI Agents</a><a href="../ai-coding/"><img src="../../assets/icons/cl-ai-coding.svg" width="17" height="17" alt="">AI-Assisted Coding</a><a href="../claude/"><img src="../../assets/icons/ai-claude.svg" width="17" height="17" alt="">Claude API</a><a href="../claude-code/"><img src="../../assets/icons/ai-claude-code.svg" width="17" height="17" alt="">Claude Code</a><a href="../cursor/"><img src="../../assets/icons/ai-cursor.svg" width="17" height="17" alt="">Cursor</a><a href="../gemini/"><img src="../../assets/icons/ai-gemini.svg" width="17" height="17" alt="">Google Gemini API</a><a href="../gradio/"><img src="../../assets/icons/ai-gradio.svg" width="17" height="17" alt="">Gradio</a><a href="../hugging-face/"><img src="../../assets/icons/ai-hugging-face.svg" width="17" height="17" alt="">Hugging Face Transformers</a><a href="../keras/"><img src="../../assets/icons/ai-keras.svg" width="17" height="17" alt="">Keras</a><a href="../langchain/"><img src="../../assets/icons/ai-langchain.svg" width="17" height="17" alt="">LangChain</a><a href="../langgraph/"><img src="../../assets/icons/ai-langgraph.svg" width="17" height="17" alt="">LangGraph</a><a href="../mlflow/"><img src="../../assets/icons/ai-mlflow.svg" width="17" height="17" alt="">MLflow</a><a href="../mcp/"><img src="../../assets/icons/cl-mcp.svg" width="17" height="17" alt="">Model Context Protocol</a><a href="../n8n/"><img src="../../assets/icons/ai-n8n.svg" width="17" height="17" alt="">n8n</a><a href="../ollama/"><img src="../../assets/icons/ai-ollama.svg" width="17" height="17" alt="">Ollama</a><a href="../onnx/"><img src="../../assets/icons/ai-onnx.svg" width="17" height="17" alt="">ONNX Runtime</a><a href="../openai/"><img src="../../assets/icons/ai-openai.svg" width="17" height="17" alt="">OpenAI Responses API</a><a href="../opencv/"><img src="../../assets/icons/ai-opencv.svg" width="17" height="17" alt="">OpenCV</a><a href="../pytorch/"><img src="../../assets/icons/ai-pytorch.svg" width="17" height="17" alt="">PyTorch</a><a href="../qdrant/"><img src="../../assets/icons/ai-qdrant.svg" width="17" height="17" alt="">Qdrant</a><a href="../rag/"><img src="../../assets/icons/cl-rag.svg" width="17" height="17" alt="">Retrieval-Augmented Generation</a><a href="../scikit-learn/"><img src="../../assets/icons/ai-scikit-learn.svg" width="17" height="17" alt="">scikit-learn</a><a href="../streamlit/"><img src="../../assets/icons/ai-streamlit.svg" width="17" height="17" alt="">Streamlit</a><a href="../tensorflow/"><img src="../../assets/icons/ai-tensorflow.svg" width="17" height="17" alt="">TensorFlow</a><a href="../token-efficiency/"><img src="../../assets/icons/cl-token-efficiency.svg" width="17" height="17" alt="">Token Efficiency</a></details></div><div id="topiclinks" hidden><a href="#command-guide">AWS commands</a><a href="#samplejson">sample.json</a><a href="#capacitypy">capacity.py</a><a href="#ref-1-practice-lab">Practice lab</a><a href="#ref-3-aws-reference">AWS reference</a><a href="#ref-4-cli-filter">CLI · filter</a><a href="#ref-17-cli-sso">CLI · SSO</a><a href="#ref-21-cli-skeleton">CLI · skeleton</a><a href="#ref-25-cli-files">CLI · files</a><a href="#ref-30-cli-pagination">CLI · pagination</a><a href="#ref-41-cli-parameters">CLI · parameters</a><a href="#ref-43-cli-envvars">CLI · envvars</a><a href="#ref-47-cli-output-format">CLI · output format</a><a href="#ref-55-getting-started-version">Getting started version</a><a href="#ref-59-cli-troubleshooting">CLI · troubleshooting</a><a href="#ref-67-cli-s3-commands">CLI · S3 commands</a><a href="#ref-82-cli-ec2-instances">CLI · EC2 instances</a><a href="#ref-91-sources-and-reuse">Sources and reuse</a></div><small role="status" id="none" hidden data-i="noMatches">No matches.</small></aside>
+<div id="paper"><div class="banner">
+<a class="eyebrow" href="../../#cat-9"><img src="../../assets/icons/cl-aws.svg" alt="">Cloud</a><h1>AWS Cheat Sheet<span>.</span></h1>
+<p>Use the AWS CLI to check account identity, find running EC2 instances and summarize capacity by instance type.</p>
+<div class="controls"><span class="filetag">HTML</span><a href="README.md"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M10 12.5 8 15l2 2.5" />
+  <path d="m14 12.5 2 2.5-2 2.5" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z" />
+</svg><span data-i="viewSource">View source</span></a><a href="aws-cheat-sheet.pdf" download><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <polyline points="7 10 12 15 17 10" />
+  <line x1="12" x2="12" y1="15" y2="3" />
+</svg>PDF</a><a download="aws-starter.zip" href="starter.zip">Starter ZIP</a><a href="reference-sources.zip" download>Sources</a><button id="share" data-i="copyLink">Copy link</button><button id="mark">Bookmark</button></div></div>
+
+<div id="docbody" class="markdown-body">
+<!-- POST BODY START -->
+<p>Use the AWS CLI to check account identity, find running EC2 instances and summarize capacity by instance type.</p>
+<section id="cli-reference"><h2 id="command-guide">AWS commands</h2><p>Use AWS CLI v2 and an IAM Identity Center profile called lab. Set the profile and region in this terminal first. Verify the account ID against the lab account before writing. Replace example IDs, function names and globally unique bucket names. Storage, log ingestion, compute and transfers can incur charges.</p><p>Choose individual Bash examples by task. These are independent recipes, not a script to run in order. Replace sample names and IDs before use. Check covers inspection and diagnostics. Change includes local writes, service actions and deployments. Remove marks cleanup that can delete data. Verify the target and backups first. Replace sample values and set all referenced shell variables before use. Check permissions and pricing even for read operations.</p><p><a href="https://docs.aws.amazon.com/cli/latest/reference/">Official reference</a> · 41 commands</p><div class="cli-jump"><a href="#cli-group-0">Identity and region</a><a href="#cli-group-1">Compute and network</a><a href="#cli-group-2">S3 storage</a><a href="#cli-group-3">Applications and observability</a></div><div class="cli-group"><h3 id="cli-group-0">Identity and region</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Confirm that the executable on PATH is version 2 before using SSO and newer flags.</p><pre><code class="language-bash">aws --version</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Find configured profiles without opening credential files.</p><pre><code class="language-bash">aws configure list-profiles</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Register a named profile interactively using the start URL and permission set your administrator supplied.</p><pre><code class="language-bash">aws configure sso --profile lab</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Acquire a temporary browser session. Repeat when token refresh fails.</p><pre><code class="language-bash">aws sso login --profile lab</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Apply the lab defaults only to this shell. Explicit command flags can override them.</p><pre><code class="language-bash">export AWS_PROFILE=lab AWS_REGION=us-east-1 AWS_PAGER=&quot;&quot;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect the effective region and credential sources. Check for unexpected environment overrides.</p><pre><code class="language-bash">aws configure list</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Compare the returned account and role ARN with the intended deployment target.</p><pre><code class="language-bash">aws sts get-caller-identity --output table</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Read the optional friendly account alias. An empty list does not indicate authentication failure.</p><pre><code class="language-bash">aws iam list-account-aliases</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-1">Compute and network</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> List usable regions before investigating missing resources.</p><pre><code class="language-bash">aws ec2 describe-regions --query &#x27;Regions[].RegionName&#x27; --output text</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Flatten reservations into a running-instance inventory by size and zone.</p><pre><code class="language-bash">aws ec2 describe-instances --filters Name=instance-state-name,Values=running --query &#x27;Reservations[].Instances[].[InstanceId,InstanceType,Placement.AvailabilityZone]&#x27; --output table</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Separate infrastructure status checks from guest operating system health.</p><pre><code class="language-bash">aws ec2 describe-instance-status --include-all-instances</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Identify address ranges and the default network before selecting subnets.</p><pre><code class="language-bash">aws ec2 describe-vpcs --query &#x27;Vpcs[].[VpcId,CidrBlock,IsDefault]&#x27; --output table</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check subnet placement and available addresses within the chosen VPC.</p><pre><code class="language-bash">aws ec2 describe-subnets --filters Name=vpc-id,Values=vpc-0123456789abcdef0</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Review inbound and outbound rules before diagnosing a connectivity issue.</p><pre><code class="language-bash">aws ec2 describe-security-groups --group-ids sg-0123456789abcdef0</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Find unattached EBS volumes for ownership review. They may hold needed data.</p><pre><code class="language-bash">aws ec2 describe-volumes --filters Name=status,Values=available</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Start a billable snapshot after quiescing writes. Record the returned snapshot ID.</p><pre><code class="language-bash">aws ec2 create-snapshot --volume-id vol-0123456789abcdef0 --description &quot;Lab checkpoint&quot;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Wait for snapshot completion and check the exit status before relying on the backup.</p><pre><code class="language-bash">aws ec2 wait snapshot-completed --snapshot-ids snap-0123456789abcdef0</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Stop a lab EBS-backed instance after draining traffic. Instance-store data can be lost.</p><pre><code class="language-bash">aws ec2 stop-instances --instance-ids i-0123456789abcdef0</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Restart a stopped instance. Recheck its public address if no Elastic IP is attached.</p><pre><code class="language-bash">aws ec2 start-instances --instance-ids i-0123456789abcdef0</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Wait for instance checks before testing the application endpoint separately.</p><pre><code class="language-bash">aws ec2 wait instance-status-ok --instance-ids i-0123456789abcdef0</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-2">S3 storage</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Discover accessible account buckets and their creation times.</p><pre><code class="language-bash">aws s3 ls</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Resolve the storage region. A null location constraint represents us-east-1.</p><pre><code class="language-bash">aws s3api get-bucket-location --bucket example-lab-assets</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Determine whether an overwrite creates a version that you can restore.</p><pre><code class="language-bash">aws s3api get-bucket-versioning --bucket example-lab-assets</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Read bucket-level controls. Account-level settings may impose additional restrictions.</p><pre><code class="language-bash">aws s3api get-public-access-block --bucket example-lab-assets</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Count objects and total bytes under one prefix. Large inventories require multiple requests.</p><pre><code class="language-bash">aws s3 ls s3://example-lab-assets/reports/ --recursive --summarize</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Preview which local files would upload before making a release.</p><pre><code class="language-bash">aws s3 sync ./dist s3://example-lab-assets/releases/v1/ --dryrun</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Upload changed build files without deleting remote extras. Review the dist directory first.</p><pre><code class="language-bash">aws s3 sync ./dist s3://example-lab-assets/releases/v1/</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Verify content type, length and metadata without downloading the body.</p><pre><code class="language-bash">aws s3api head-object --bucket example-lab-assets --key releases/v1/index.html</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Download a single object into a fresh local path for inspection.</p><pre><code class="language-bash">aws s3 cp s3://example-lab-assets/releases/v1/index.html ./verified-index.html</code></pre></div>
+<div class="cli-item" data-effect="Remove"><p><strong>Remove</strong> Delete exactly one disposable key. Versioning determines whether recovery is possible.</p><pre><code class="language-bash">aws s3 rm s3://example-lab-assets/scratch/test.txt</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-3">Applications and observability</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Audit runtimes without printing full function configurations.</p><pre><code class="language-bash">aws lambda list-functions --query &#x27;Functions[].[FunctionName,Runtime,LastModified]&#x27; --output table</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check invocation permissions without running the function.</p><pre><code class="language-bash">aws lambda invoke --function-name lab-api --invocation-type DryRun /dev/null</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Correlate recent errors with a deployment. Treat logs as private.</p><pre><code class="language-bash">aws logs tail /aws/lambda/lab-api --since 15m --format short</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Find metric alarms currently breaching thresholds.</p><pre><code class="language-bash">aws cloudwatch describe-alarms --state-value ALARM --query &#x27;MetricAlarms[].AlarmName&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Get regional cluster ARNs before looking up service health.</p><pre><code class="language-bash">aws ecs list-clusters</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Identify services attached to a particular ECS cluster.</p><pre><code class="language-bash">aws ecs list-services --cluster lab</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> List managed Kubernetes clusters in the selected region.</p><pre><code class="language-bash">aws eks list-clusters</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Compare managed database engines and availability states.</p><pre><code class="language-bash">aws rds describe-db-instances --query &#x27;DBInstances[].[DBInstanceIdentifier,Engine,DBInstanceStatus]&#x27; --output table</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Send a trusted local template for syntax checking. This does not predict deployment success.</p><pre><code class="language-bash">aws cloudformation validate-template --template-body file://template.yaml</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect recent resource failures and work backward from rollback messages.</p><pre><code class="language-bash">aws cloudformation describe-stack-events --stack-name lab --max-items 15</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Clear cached Identity Center sessions across profiles on this device after the lab.</p><pre><code class="language-bash">aws sso logout</code></pre></div>
+</div></section>
+<h2 id="quick-reference">Quick reference</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>STS</code></td>
+<td>Confirm caller identity</td>
+</tr>
+<tr>
+<td><code>EC2</code></td>
+<td>Virtual machines</td>
+</tr>
+<tr>
+<td><code>S3</code></td>
+<td>Object storage</td>
+</tr>
+<tr>
+<td><code>--query</code></td>
+<td>Filter results with JMESPath</td>
+</tr>
+<tr>
+<td><code>--profile</code></td>
+<td>Select a named credential configuration</td>
+</tr>
+</tbody></table>
+<h2 id="before-you-start">Before you start</h2>
+<p>Use Python 3 for the local fixture. For the optional live query, configure an AWS CLI v2 profile named lab with read access to EC2. Replace the sample region as needed.</p>
+<p>Extract the Starter ZIP or save the files below with the indicated paths. Shell examples use a POSIX terminal.</p>
+<h2 id="starter-files">Starter files</h2>
+<h3 id="samplejson"><code>sample.json</code></h3>
+<pre><code class="language-json">[["i-demo1","t3.micro"],["i-demo2","t3.small"],["i-demo3","t3.micro"]]
+</code></pre>
+<h3 id="capacitypy"><code>capacity.py</code></h3>
+<pre><code class="language-python">import json, sys
+from collections import Counter
+with open(sys.argv[1]) as f:
+    rows = json.load(f)
+counts = Counter(size for instance, size in rows)
+for size, count in sorted(counts.items()):
+    print(size, count)
+print("Running instances:", len(rows))
+</code></pre>
+<h2 id="check-the-report-offline">Check the report offline</h2>
+<pre><code class="language-bash">python3 capacity.py sample.json
+</code></pre>
+<p>Expect two t3.micro instances and one t3.small. Counts describe the fleet mix. Cost also depends on runtime, region, storage and purchase options.</p>
+<h2 id="export-running-instances">Export running instances</h2>
+<pre><code class="language-bash">export AWS_PROFILE=lab AWS_REGION=us-east-1
+aws sts get-caller-identity
+aws ec2 describe-instances \
+  --filters Name=instance-state-name,Values=running \
+  --query 'Reservations[].Instances[].[InstanceId,InstanceType]' \
+  --output json &gt; fleet.json
+python3 capacity.py fleet.json
+</code></pre>
+<p>Check the account and ARN before exporting. The server filters by state. The projection flattens reservations into the pairs expected by the script. Keep the live report outside source control.</p>
+<h2 id="inspect-one-instance">Inspect one instance</h2>
+<pre><code class="language-bash">aws ec2 describe-instances --instance-ids "$INSTANCE_ID" \
+  --query 'Reservations[].Instances[].{Zone:Placement.AvailabilityZone,State:State.Name,Type:InstanceType}' --output table
+</code></pre>
+<p>Set <code>INSTANCE_ID</code> to an ID from fleet.json. Compare its zone with the region selected above. The report can change between calls if a workload scales.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<p><strong>Expired credentials</strong> — Renew the lab session through your configured sign-in method. For an SSO profile use <code>aws sso login --profile lab</code>.</p>
+<p><strong>No results</strong> — Check the account and region, then inspect the state filter. Stopped instances are excluded from this report.</p>
+<h2 id="further-reading">Further reading</h2>
+<p><a href="https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-instances.html">AWS documentation</a></p>
+
+<h2 id="ref-1-practice-lab">Practice lab</h2>
+<h3 id="ref-2-the-ec2-report-omits-a-workload">The EC2 report omits a workload</h3>
+<p>Record the caller account, region and state filter beside each export. Compare instance IDs before comparing totals. Check a stopped instance separately and trace its attached storage. A count of running machines cannot establish total billable usage.</p>
+<h2 id="ref-3-aws-reference">AWS reference</h2>
+<p>The following sections adapt project documentation. Examples are independent excerpts and may require the surrounding setup in their linked sources.</p>
+<h2 id="ref-4-cli-filter">CLI · filter</h2>
+<p><a href="https://github.com/awsdocs/aws-cli-user-guide/blob/main/doc_source/cli-usage-filter.md">Source · awsdocs/aws-cli-user-guide</a></p>
+<h3 id="ref-5-filtering-aws-cli-output">Filtering AWS CLI output</h3>
+<p>The AWS Command Line Interface (AWS CLI) has both server-side and client-side filtering that you can use individually or together to filter your AWS CLI output. Server-side filtering is processed first and returns your output for client-side filtering.</p>
+<p>Server-side filtering is supported by the API, and you usually implement it with a <code>--filter</code> parameter. The service only returns matching results which can speed up HTTP response times for large data sets.</p>
+<p>Client-side filtering is supported by the AWS CLI client using the <code>--query</code> parameter. This parameter has capabilities the server-side filtering might not have.</p>
+<p>Combining server-side and client-side filtering</p>
+<h3 id="ref-6-server-side-filtering">Server-side filtering</h3>
+<p><code>--filter</code> such as ses and ce.</p>
+<p><code>--filters</code> such as ec2, autoscaling, and rds.</p>
+<p>Names starting with the word <code>filter</code>, for example <code>--filter-expression</code> for the command.</p>
+<p>For information about whether a specific command has server-side filtering and the filtering rules, see the AWS CLI version 2 reference guide.</p>
+<h3 id="ref-7-client-side-filtering">Client-side filtering</h3>
+<p>The AWS CLI provides built-in JSON-based client-side filtering capabilities with the <code>--query</code> parameter. The <code>--query</code> parameter is a powerful tool you can use to customize the content and style of your output. The <code>--query</code> parameter takes the HTTP response that comes back from the server and filters the results before displaying them. Since the entire HTTP response is sent to the client before filtering, client-side filtering can be slower than server-side filtering for large data-sets.</p>
+<p>Querying uses JMESPath syntax to create expressions for filtering your output. To learn JMESPath syntax, see Tutorial on the <em>JMESPath website</em>.</p>
+<p>Important The output type you specify changes how the <code>--query</code> option operates: If you specify <code>--output text</code>, the output is paginated <em>before</em> the <code>--query</code> filter is applied, and the AWS CLI runs the query once on <em>each page</em> of the output. Due to this, the query includes the first matching element on each page which can result in unexpected extra output. To additionally filter the output, you can use other command line tools such as <code>head</code> or <code>tail</code>. If you specify <code>--output json</code>, <code>--output yaml</code>, or <code>--output yaml-stream</code> the output is completely processed as a single, native structure before the <code>--query</code> filter is applied. The AWS CLI runs the query only once against the entire structure, producing a filtered result that is then output.</p>
+<p>Selecting from a list</p>
+<p>Filtering for specific values</p>
+<p>Filtering for multiple identifier values</p>
+<p>Adding labels to identifier values</p>
+<h3 id="ref-8-before-you-start">Before you start</h3>
+<p>When using filter expressions used in these examples, be sure to use the correct quoting rules for your terminal shell.</p>
+<p>The following JSON output shows an example of what the <code>--query</code> parameter can produce. The output describes three Amazon EBS volumes attached to separate Amazon EC2 instances.</p>
+<h3 id="ref-9-identifiers">Identifiers</h3>
+<p>Identifier are the labels for output values. When creating filters, you use identifiers to narrow down your query results. In the following output example, all identifiers such as <code>Volumes</code>, <code>AvailabilityZone</code>, and <code>AttachTime</code> are highlighted.</p>
+<h3 id="ref-10-selecting-from-a-list">Selecting from a list</h3>
+<p>To filter through all output from an array, you can use the wildcard notation. Wildcard expressions are expressions used to return elements using the <code>*</code> notation.</p>
+<p>To view a specific volume in the array by index, you call the array index. For example, the first item in the <code>Volumes</code> array has an index of 0, resulting in the <code>Volumes[0]</code> query.</p>
+<pre><code>$ aws ec2 describe-volumes \
+    --query 'Volumes[0]'
+{
+  "AvailabilityZone": "us-west-2a",
+  "Attachments": [
+    {
+      "AttachTime": "2013-09-17T00:55:03.000Z",
+      "InstanceId": "i-a071c394",
+      "VolumeId": "vol-e11a5288",
+      "State": "attached",
+      "DeleteOnTermination": true,
+      "Device": "/dev/sda1"
+    }
+  ],
+  "VolumeType": "standard",
+  "VolumeId": "vol-e11a5288",
+  "State": "in-use",
+  "SnapshotId": "snap-f23ec1c8",
+  "CreateTime": "2013-09-17T00:55:03.000Z",
+  "Size": 30
+}
+</code></pre>
+<p>To view a specific range of volumes by index, use <code>slice</code> with the following syntax, where start is the starting array index, stop is the index where the filter stops processing, and step is the skip interval.</p>
+<pre><code>&lt;arrayName&gt;[&lt;start&gt;:&lt;stop&gt;:&lt;step&gt;]
+</code></pre>
+<p>Start – The first index in the list, 0.</p>
+<p>Stop – The last index in the list.</p>
+<p>Since this example contains default values, you can shorten the slice from <code>Volumes[0:2:1]</code> to <code>Volumes[:2]</code>.</p>
+<h3 id="ref-11-filtering-nested-data">Filtering nested data</h3>
+<p>To narrow the filtering of the <code>Volumes[*]</code> for nested values, you use subexpressions by appending a period and your filter criteria.</p>
+<pre><code>&lt;expression&gt;.&lt;expression&gt;
+</code></pre>
+<p>To filter further into the nested values, append the expression for each nested indentifier. The following example lists the <code>State</code> for all <code>Volumes</code>.</p>
+<pre><code>$ aws ec2 describe-volumes \
+    --query 'Volumes[*].Attachments[*].State'
+[
+  [
+    "attached"
+  ],
+  [
+    "attached"
+  ],
+  [
+    "attached"
+  ]
+]
+</code></pre>
+<h3 id="ref-12-filtering-for-specific-values">Filtering for specific values</h3>
+<p>To filter for specific values in a list, you use a filter expression as shown in the following syntax.</p>
+<pre><code>? &lt;expression&gt; &lt;comparator&gt; &lt;expression&gt;]
+</code></pre>
+<h3 id="ref-13-piping-expressions">Piping expressions</h3>
+<p>This example does this by first creating the array from the following expression.</p>
+<pre><code>$ aws ec2 describe-volumes \
+    --query 'Volumes[*].Attachments[].InstanceId'
+"i-a071c394",
+  "i-4b41a37c",
+  "i-1jd73kv8"
+</code></pre>
+<p>And then returns the first element in that array.</p>
+<pre><code>"i-a071c394"
+</code></pre>
+<h3 id="ref-14-filtering-for-multiple-identifier-values">Filtering for multiple identifier values</h3>
+<p>To filter for multiple identifiers, you use a multiselect list by using the following syntax:</p>
+<pre><code>&lt;listName&gt;[].[&lt;expression&gt;, &lt;expression&gt;]
+</code></pre>
+<p>To add nested data to the list, you add another multiselect list. The following example expands on the previous example by also filtering for <code>InstanceId</code> and <code>State</code> in the nested <code>Attachments</code> list. This results in the following expression.</p>
+<h3 id="ref-15-adding-labels-to-identifier-values">Adding labels to identifier values</h3>
+<p>To make this output easier to read, use a multiselect hash with the following syntax.</p>
+<p>Your identifier label does not need to be the same as the name of the identifier. The following example uses the label <code>Type</code> for the <code>VolumeType</code> values.</p>
+<h3 id="ref-16-functions">Functions</h3>
+<p>The JMESPath syntax contains many functions that you can use for your queries. For information on JMESPath functions, see Built-in Functions on the <em>JMESPath website</em>.</p>
+<h2 id="ref-17-cli-sso">CLI · SSO</h2>
+<p><a href="https://github.com/awsdocs/aws-cli-user-guide/blob/main/doc_source/cli-configure-sso.md">Source · awsdocs/aws-cli-user-guide</a></p>
+<p>If your organization uses AWS IAM Identity Center (successor to AWS Single Sign-On) (IAM Identity Center), your users can sign in to Active Directory, a built-in IAM Identity Center directory, or another IdP connected to IAM Identity Center and get mapped to an AWS Identity and Access Management (IAM) role that enables you to run AWS CLI commands. Regardless of which IdP you use, IAM Identity Center abstracts those distinctions away, and they all work with the AWS CLI as described below. For example, you can connect Microsoft Azure AD as described in the blog article The Next Evolution in AWS IAM Identity Center (successor to AWS Single Sign-On).</p>
+<p>Configuring a named profile to use IAM Identity Center - How to create and configure profiles that use IAM Identity Center for authentication and mapping to an IAM role for AWS permissions.</p>
+<p>Using an IAM Identity Center enabled named profile - how to login to IAM Identity Center from the CLI and use the provided AWS temporary credentials to run AWS CLI commands.</p>
+<h3 id="ref-18-configuring-a-named-profile-to-use-iam-identity-center">Configuring a named profile to use IAM Identity Center</h3>
+<p>You can configure one or more of your AWS CLI named profiles to use a role from IAM Identity Center.</p>
+<p>Automatically, using the command <code>aws configure sso</code></p>
+<p>Manually, by editing the.aws/config file that stores the named profiles.</p>
+<h3 id="ref-19-automatic-configuration">Automatic configuration</h3>
+<p>You can add an IAM Identity Center enabled profile to your AWS CLI by running the following command, providing your IAM Identity Center start URL and the AWS Region that hosts the Identity Center directory.</p>
+<pre><code>$ aws configure sso
+SSO start URL [None]: [None]: https://my-sso-portal.awsapps.com/start
+SSO region [None]:us-east-1
+</code></pre>
+<p>The AWS CLI attempts to open your default browser and begin the login process for your IAM Identity Center account.</p>
+<pre><code>SSO authorization page has automatically been opened in your default browser.
+Follow the instructions in the browser to complete this authorization request.
+</code></pre>
+<p>If the AWS CLI cannot open the browser, the following message appears with instructions on how to manually start the login process.</p>
+<pre><code>Using a browser, open the following URL:
+ 
+https://my-sso-portal.awsapps.com/verify
+
+and enter the following code:
+QCFK-N451
+</code></pre>
+<p>IAM Identity Center uses the code to associate the IAM Identity Center session with your current AWS CLI session. The IAM Identity Center browser page prompts you to sign in with your IAM Identity Center credentials. This enables the AWS CLI (through the permissions associated with your IAM Identity Center) to retrieve and display the AWS accounts and roles that you are authorized to use with IAM Identity Center.</p>
+<p>Next, the AWS CLI displays the AWS accounts available for you to use. If you are authorized to use only one account, the AWS CLI selects that account for you automatically and skips the prompt. The AWS accounts that are available for you to use are determined by your user configuration in IAM Identity Center.</p>
+<pre><code>There are 2 AWS accounts available to you.
+&gt; DeveloperAccount, developer-account-admin@example.com (123456789011) 
+  ProductionAccount, production-account-admin@example.com (123456789022)
+</code></pre>
+<p>Use the arrow keys to select the account you want to use with this profile. The "&gt;" character on the left points to the current choice. Press ENTER to make your selection.</p>
+<p>Next, the AWS CLI confirms your account choice, and displays the IAM roles that are available to you in the selected account. If the selected account lists only one role, the AWS CLI selects that role for you automatically and skips the prompt. The roles that are available for you to use are determined by your user configuration in IAM Identity Center.</p>
+<pre><code>Using the account ID 123456789011
+There are 2 roles available to you.
+&gt; ReadOnly
+  FullAccess
+</code></pre>
+<p>As before, use the arrow keys to select the IAM role you want to use with this profile. The "&gt;" character on the left points to the current choice. Press to make your selection.</p>
+<p>The AWS CLI confirms your role selection.</p>
+<pre><code>Using the role name "ReadOnly"
+</code></pre>
+<p>Now you can finish the configuration of your profile, by specifying the default output format, the default AWS Region to send commands to, and providing a name for the profile so you can reference this profile from among all those defined on the local computer. In the following example, the user enters a default Region, default output format, and the name of the profile. You can alternatively press  to select any default values that are shown between the square brackets. The suggested profile name is the account ID number followed by an underscore followed by the role name.</p>
+<pre><code>CLI default client Region [None]: us-west-2&lt;ENTER&gt;
+CLI default output format [None]: json&lt;ENTER&gt;
+CLI profile name [123456789011_ReadOnly]: my-dev-profile&lt;ENTER&gt;
+</code></pre>
+<p>Note If you specify <code>default</code> as the profile name, this profile becomes the one used whenever you run an AWS CLI command and do not specify a profile name.</p>
+<p>A final message describes the completed profile configuration.</p>
+<p>To use this profile, specify the profile name using --profile, as shown:</p>
+<pre><code>aws s3 ls --profile my-dev-profile
+</code></pre>
+<p>At this point, you have a profile that you can use to request temporary credentials. You must use the <code>aws sso login</code> command to actually request and retrieve the temporary credentials needed to run commands. For instructions, see Using an IAM Identity Center enabled named profile.</p>
+<p>Note You can also run an AWS CLI command using the specified profile. If you are not currently logged in to the AWS access portal, it starts the login process for you automatically, just as if you had manually ran the command <code>aws sso login</code> command.</p>
+<h3 id="ref-20-manual-configuration">Manual configuration</h3>
+<p>To manually add IAM Identity Center support to a named profile, you must add the following keys and values to the profile definition in the file <code>/.aws/config</code> (Linux or macOS) or <code>%USERPROFILE%/.aws/config</code> (Windows).</p>
+<p>Open your invitation email, the AWS access portal URL is listed.</p>
+<p>Open the AWS IAM Identity Center (successor to AWS Single Sign-On) console at The AWS access portal URL is listed in your settings.</p>
+<p>sso_region The AWS Region that contains the AWS access portal host. This is separate from, and can be a different Region than the default CLI <code>region</code> parameter.</p>
+<h2 id="ref-21-cli-skeleton">CLI · skeleton</h2>
+<p><a href="https://github.com/awsdocs/aws-cli-user-guide/blob/main/doc_source/cli-usage-skeleton.md">Source · awsdocs/aws-cli-user-guide</a></p>
+<h3 id="ref-22-aws-cli-skeletons-and-input-files">AWS CLI skeletons and input files</h3>
+<p>Most of the AWS Command Line Interface (AWS CLI) commands accept all parameter inputs from a file. These templates can be generated using the <code>generate-cli-skeleton</code> option.</p>
+<p>About AWS CLI skeletons and input files</p>
+<p>Generating a command skeleton</p>
+<h3 id="ref-23-about-aws-cli-skeletons-and-input-files">About AWS CLI skeletons and input files</h3>
+<p>Most of the AWS Command Line Interface (AWS CLI) commands support the ability to accept all parameter inputs from a file using the <code>--cli-input-json</code> and <code>--cli-input-yaml</code> parameters.</p>
+<p>Those same commands helpfully provide the <code>--generate-cli-skeleton</code> parameter to generate a file in either JSON or YAML format with all of the parameters that you can edit and fill in. Then you can run the command with the relevant <code>--cli-input-json</code> or <code>--cli-input-yaml</code> parameter and point to the filled-in file.</p>
+<p>The output includes a <code>Synopsis</code> section that shows the parameters that the specified command supports.</p>
+<p>The <code>--generate-cli-skeleton</code> parameter causes the command not to run, but instead to generate and display a parameter template that you can customize and use as input on a later command. The generated template includes all of the parameters that the command supports.</p>
+<p><code>input</code> – The generated template includes all input parameters formatted as JSON. This is the default value.</p>
+<p><code>yaml-input</code> – The generated template includes all input parameters formatted as YAML.</p>
+<p><code>output</code> – The generated template includes all output parameters formatted as JSON. You can't currently request the output parameters as YAML.</p>
+<p>Because the AWS CLI is essentially a "wrapper" around the service's API, the skeleton file expects you to reference all parameters by their underlying API parameter names. This is likely different from the AWS CLI parameter name. For example, an AWS CLI parameter named <code>user-name</code> might map to the AWS service's API parameter named <code>UserName</code> (notice the altered capitalization and missing dash). We recommend that you use the <code>--generate-cli-skeleton</code> option to generate the template with the "correct" parameter names to avoid errors. You can also reference the API Reference Guide for the service to see the expected parameter names. You can delete any parameters from the template that are not required and for which you don't want to supply a value.</p>
+<p>For example, if you run the following command, it generates the parameter template for the Amazon Elastic Compute Cloud (Amazon EC2) command run-instances.</p>
+<h3 id="ref-24-generating-a-command-skeleton">Generating a command skeleton</h3>
+<p>To generate and use a parameter skeleton file</p>
+<p>Run the command with the <code>--generate-cli-skeleton</code> parameter to produce either JSON or YAML and direct the output to a file to save it.</p>
+<pre><code>   $ aws ec2 run-instances --generate-cli-skeleton input &gt; ec2runinst.json
+</code></pre>
+<p>Open the parameter skeleton file in your text editor and remove any of the parameters that you don't need. For example, you might strip the template down to the following. Be sure that the file is still valid JSON or YAML after you remove the elements you don't need.</p>
+<pre><code>   {
+       "DryRun": true,
+       "ImageId": "",
+       "KeyName": "",
+       "SecurityGroups": [
+           ""
+       ],
+       "InstanceType": "",
+       "Monitoring": {
+           "Enabled": true
+       }
+   }
+</code></pre>
+<p>In this example, we leave the <code>DryRun</code> parameter set to <code>true</code> to use the Amazon EC2 dry run feature. This feature lets you safely test the command without actually creating or modifying any resources.</p>
+<p>Fill in the remaining values with values appropriate for your scenario. In this example, we provide the instance type, key name, security group, and identifier of the Amazon Machine Image (AMI) to use. This example assumes the default AWS Region. The AMI <code>ami-dfc39aef</code> is a 64-bit Amazon Linux image hosted in the <code>us-west-2</code> Region. If you use a different Region, you must find the correct AMI ID to use.</p>
+<pre><code>   {
+       "DryRun": true,
+       "ImageId": "ami-dfc39aef",
+       "KeyName": "mykey",
+       "SecurityGroups": [
+           "my-sg"
+       ],
+       "InstanceType": "t2.micro",
+       "Monitoring": {
+           "Enabled": true
+       }
+   }
+</code></pre>
+<p>Run the command with the completed parameters by passing the completed template file to either the <code>--cli-input-json</code> or --<code>cli-input-yaml</code> parameter by using the <code>file://</code> prefix. The AWS CLI interprets the path to be relative to your current working directory, so in the following example that displays only the file name with no path, it looks for the file directly in the current working directory.</p>
+<pre><code>   $ aws ec2 run-instances --cli-input-json file://ec2runinst.json
+</code></pre>
+<p>The dry run error indicates that the JSON or YAML is formed correctly and that the parameter values are valid. If other issues are reported in the output, fix them and repeat the previous step until the "Request would have succeeded" message is displayed.</p>
+<p>Now you can set the DryRun parameter to false to disable dry run.</p>
+<pre><code>   {
+       "DryRun": false,
+       "ImageId": "ami-dfc39aef",
+       "KeyName": "mykey",
+       "SecurityGroups": [
+           "my-sg"
+       ],
+       "InstanceType": "t2.micro",
+       "Monitoring": {
+           "Enabled": true
+       }
+   }
+</code></pre>
+<p>Run the command, and <code>run-instances</code> actually launches an Amazon EC2 instance and displays the details generated by the successful launch. The format of the output is controlled by the <code>--output</code> parameter, separately from the format of your input parameter template.</p>
+<pre><code>   $ aws ec2 run-instances --cli-input-json file://ec2runinst.json --output json
+</code></pre>
+<h2 id="ref-25-cli-files">CLI · files</h2>
+<p><a href="https://github.com/awsdocs/aws-cli-user-guide/blob/main/doc_source/cli-configure-files.md">Source · awsdocs/aws-cli-user-guide</a></p>
+<h3 id="ref-26-configuration-and-credential-file-settings">Configuration and credential file settings</h3>
+<p>You can save your frequently used configuration settings and credentials in files that are maintained by the AWS CLI.</p>
+<p>The files are divided into <code>profiles</code>. By default, the AWS CLI uses the settings found in the profile named <code>default</code>. To use alternate settings, you can create and reference additional profiles.</p>
+<p>You can override an individual setting by either setting one of the supported environment variables, or by using a command line parameter.</p>
+<p>Where are configuration settings stored?</p>
+<p>Set and view configuration settings</p>
+<p>The AWS CLI stores sensitive credential information that you specify with <code>aws configure</code> in a local file named <code>credentials</code>, in a folder named <code>.aws</code> in your home directory. The less sensitive configuration options that you specify with <code>aws configure</code> are stored in a local file named <code>config</code>, also stored in the <code>.aws</code> folder in your home directory.</p>
+<p>Storing credentials in the config file You can keep all of your profile settings in a single file as the AWS CLI can read credentials from the <code>config</code> file. If there are credentials in both files for a profile sharing the same name, the keys in the credentials file take precedence. These files are also used by the various language software development kits (SDKs). If you use one of the SDKs in addition to the AWS CLI, confirm if the credentials should be stored in their own file.</p>
+<p>Where you find your home directory location varies based on the operating system, but is referred to using the environment variables <code>%UserProfile%</code> in Windows and <code>$HOME</code> or `` (tilde) in Unix-based systems. You can specify a non-default location for the files by setting the <code>AWS_CONFIG_FILE</code> and <code>AWS_SHARED_CREDENTIALS_FILE</code> environment variables to another local path. See Environment variables to configure the AWS CLI for details.</p>
+<p>For example, the files generated by the AWS CLI for a default profile configured with <code>aws configure</code> looks similar to the following.</p>
+<pre><code>[default]
+aws_access_key_id=AKIAIOSFODNN7EXAMPLE
+aws_secret_access_key=wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY
+</code></pre>
+<p>For file examples with multiple named profiles, see Named profiles for the AWS CLI.</p>
+<p>When you use a shared profile that specifies an AWS Identity and Access Management (IAM) role, the AWS CLI calls the AWS STS <code>AssumeRole</code> operation to retrieve temporary credentials. These credentials are then stored (in <code>/.aws/cli/cache</code>). Subsequent AWS CLI commands use the cached temporary credentials until they expire, and at that point the AWS CLI automatically refreshes the credentials.</p>
+<h3 id="ref-27-set-and-view-configuration-settings">Set and view configuration settings</h3>
+<p>There are several ways to view and set your configuration settings in the files.</p>
+<p><code>Credentials</code> and <code>config</code> file View and edit your settings by directly editing the <code>config</code> and <code>credentials</code> files in a text editor. For more information see Where are configuration settings stored? To remove a setting, delete the corresponding setting in your <code>config</code> and <code>credentials</code> files.</p>
+<p><code>aws configure set</code> You can set any credentials or configuration settings using <code>aws configure set</code>. Specify the profile that you want to view or modify with the <code>--profile</code> setting. For example, the following command sets the <code>region</code> in the profile named <code>integ</code>.</p>
+<pre><code>$ aws configure set region us-west-2 --profile integ
+</code></pre>
+<p>To remove a setting, use an empty string as the value, or manually delete the setting in your <code>config</code> and <code>credentials</code> files in a text editor.</p>
+<pre><code>$ aws configure set cli_pager "" --profile integ
+</code></pre>
+<p>You can retrieve any credentials or configuration settings you've set using <code>aws configure get</code>. Specify the profile that you want to view or modify with the <code>--profile</code> setting. For example, the following command retrieves the <code>region</code> setting in the profile named <code>integ</code>.</p>
+<pre><code>$ aws configure get region --profile integ
+us-west-2
+</code></pre>
+<p>If the output is empty, the setting is not explicitly set and uses the default value.</p>
+<p>Secret access key During initial key pair creation, once you close the Download.csv file dialog box, you cannot access your secret access key after you close the dialog box. If you need a <code>.csv</code> file, you'll need to create one yourself with the required headers and your stored key pair information. If you do not have access to your key pair information, you need to create a new key pair.</p>
+<pre><code>$ aws configure import --csv file://credentials.csv
+</code></pre>
+<p>To list all configuration data, use the <code>aws configure list</code> command. This command displays the AWS CLI name of all settings you've configured, their values, and where the configuration was retrieved from.</p>
+<p>To list all your profile names, use the <code>aws configure list-profiles</code> command.</p>
+<pre><code>$ aws configure list-profiles
+default
+test
+</code></pre>
+<h3 id="ref-28-supported-config-file-settings">Supported config file settings</h3>
+<p>The following settings are supported in the <code>config</code> file. The values listed in the specified (or default) profile are used unless they are overridden by the presence of an environment variable with the same name, or a command line option with the same name.</p>
+<h3 id="ref-29-global-settings">Global settings</h3>
+<p><code>aws_access_key_id</code> * Specifies the AWS access key used as part of the credentials to authenticate the command request. Although this can be stored in the <code>config</code> file, we recommend that you store this in the <code>credentials</code> file. Can be overridden by the <code>AWS_ACCESS_KEY_ID</code> environment variable. You can't specify the access key ID as a command line option.</p>
+<pre><code>aws_access_key_id = AKIAIOSFODNN7EXAMPLE
+</code></pre>
+<p><code>aws_secret_access_key</code>* Specifies the AWS secret key used as part of the credentials to authenticate the command request. Although this can be stored in the <code>config</code> file, we recommend that you store this in the <code>credentials</code> file. Can be overridden by the <code>AWS_SECRET_ACCESS_KEY</code> environment variable. You can't specify the secret access key as a command line option.</p>
+<pre><code>aws_secret_access_key = wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY
+</code></pre>
+<p><code>aws_session_token</code>* Specifies an AWS session token. A session token is required only if you manually specify temporary security credentials. Although this can be stored in the <code>config</code> file, we recommend that you store this in the <code>credentials</code> file. Can be overridden by the <code>AWS_SESSION_TOKEN</code> environment variable. You can't specify the session token as a command line option.</p>
+<p><code>ca_bundle</code>* Specifies a CA certificate bundle (a file with the <code>.pem</code> extension) that is used to verify SSL certificates. Can be overridden by the <code>AWS_CA_BUNDLE</code> environment variable or the <code>--ca-bundle</code> command line option.</p>
+<p><code>on</code> uses the full auto-prompt mode each time you attempt to run an <code>aws</code> command. This includes pressing ENTER after both a complete command or incomplete command.</p>
+<h2 id="ref-30-cli-pagination">CLI · pagination</h2>
+<p><a href="https://github.com/awsdocs/aws-cli-user-guide/blob/main/doc_source/cli-usage-pagination.md">Source · awsdocs/aws-cli-user-guide</a></p>
+<h3 id="ref-31-using-aws-cli-pagination-options">Using AWS CLI pagination options</h3>
+<p>This topic describes the different ways to paginate output from the AWS Command Line Interface (AWS CLI).</p>
+<p>There are primarily two ways to control pagination from the AWS CLI.</p>
+<p>Using server-side pagination parameters.</p>
+<p>Using your default output client-side paging program.</p>
+<p>Server-side pagination parameters process first and any output is sent to client-side pagination.</p>
+<h3 id="ref-32-server-side-pagination">Server-side pagination</h3>
+<p>For commands that can return a large list of items, the AWS Command Line Interface (AWS CLI) has multiple options to control the number of items included in the output when the AWS CLI calls a service's API to populate the list.</p>
+<p>By default, the AWS CLI uses a page size determined by the individual service and retrieves all available items. For example, Amazon S3 has a default page size of 1000. If you run <code>aws s3api list-objects</code> on an Amazon S3 bucket that contains 3,500 objects, the AWS CLI automatically makes four calls to Amazon S3, handling the service-specific pagination logic for you in the background and returning all 3,500 objects in the final output.</p>
+<h3 id="ref-33-how-to-use-the-no-paginate-parameter">How to use the --no-paginate parameter</h3>
+<p>The <code>--no-paginate</code> option disables following pagination tokens on the client side. When using a command, by default the AWS CLI automatically makes multiple calls to return all possible results to create pagination. One call for each page. Disabling pagination has the AWS CLI only call once for the first page of command results.</p>
+<p>For example, if you run <code>aws s3api list-objects</code> on an Amazon S3 bucket that contains 3,500 objects, the AWS CLI only makes the first call to Amazon S3, returning only the first 1,000 objects in the final output.</p>
+<h3 id="ref-34-how-to-use-the-page-size-parameter">How to use the --page-size parameter</h3>
+<p>If you see issues when running list commands on a large number of resources, the default page size might be too high. This can cause calls to AWS services to exceed the maximum allowed time and generate a "timed out" error. You can use the <code>--page-size</code> option to specify that the AWS CLI request a smaller number of items from each call to the AWS service. The AWS CLI still retrieves the full list, but performs a larger number of service API calls in the background and retrieves a smaller number of items with each call. This gives the individual calls a better chance of succeeding without a timeout. Changing the page size doesn't affect the output; it affects only the number of API calls that need to be made to generate the output.</p>
+<h3 id="ref-35-how-to-use-the-max-items-parameter">How to use the --max-items parameter</h3>
+<p>To include fewer items at a time in the AWS CLI output, use the <code>--max-items</code> option. The AWS CLI still handles pagination with the service as described previously, but prints out only the number of items at a time that you specify.</p>
+<h3 id="ref-36-how-to-use-the-starting-token-parameter">How to use the --starting-token parameter</h3>
+<p>Note The parameter <code>--starting-token</code> cannot be null or empty. If the previous command does not return a <code>NextToken</code> value, there are no more items to return and you do not need to call the command again.</p>
+<p>The specified AWS service might not return items in the same order each time you call. If you specify different values for <code>--page-size</code> and <code>--max-items</code>, you can get unexpected results with missing or duplicated items. To prevent this, use the same number for <code>--page-size</code> and <code>--max-items</code> to sync the AWS CLI pagination with the pagination of the underlying service. You can also retrieve the whole list and perform any necessary paging operations locally.</p>
+<h3 id="ref-37-client-side-pager">Client-side pager</h3>
+<p>AWS CLI version 2 provides the use of a client-side pager program for output. By default, this feature returns all output through your operating system’s default pager program.</p>
+<p>Using the <code>cli_pager</code> setting in the <code>config</code> file in the <code>default</code> or named profile.</p>
+<p>Using the <code>AWS_PAGER</code> environment variable.</p>
+<p>Using the <code>PAGER</code> environment variable.</p>
+<p>Use the <code>--no-cli-pager</code> command line option to disable the pager for a single command use.</p>
+<p>Set the <code>cli_pager</code> setting or <code>AWS_PAGER</code> variable to an empty string.</p>
+<h3 id="ref-38-how-to-use-the-cli-pager-setting">How to use the cli_pager setting</h3>
+<p>You can save your frequently used configuration settings and credentials in files that are maintained by the AWS CLI. Settings in a name profile take precedence over settings in the <code>default</code> profile.</p>
+<h3 id="ref-39-how-to-use-the-no-cli-pager-option">How to use the --no-cli-pager option</h3>
+<p>To disable the use of a pager on a single command, use the <code>--no-cli-pager</code> option.</p>
+<h3 id="ref-40-how-to-use-pager-flags">How to use pager flags</h3>
+<p>You can specify flags to use automatically with your paging program. Flags are dependent on the paging program you use. The below examples are for the typical defaults of <code>less</code> and <code>more</code>.</p>
+<p>If you do not specify otherwise, the pager AWS CLI version 2 uses by default is <code>less</code>. If you don't have the <code>LESS</code> environment variable set, the AWS CLI version 2 uses the <code>FRX</code> flags. You can combine flags by specifying them when setting the AWS CLI pager.</p>
+<p>If you don't want any of the <code>FRX</code> flags, you can negate them. The following example negates the <code>F</code> flag to create a final <code>RX</code> flag.</p>
+<pre><code>$ export AWS_PAGER="less -+F"
+</code></pre>
+<p>If you do not specify otherwise, the pager AWS CLI version 2 uses by default is <code>more</code> with no additional flags.</p>
+<h2 id="ref-41-cli-parameters">CLI · parameters</h2>
+<p><a href="https://github.com/awsdocs/aws-cli-user-guide/blob/main/doc_source/cli-usage-parameters.md">Source · awsdocs/aws-cli-user-guide</a></p>
+<h3 id="ref-42-specifying-parameter-values-for-the-aws-cli">Specifying parameter values for the AWS CLI</h3>
+<p>You can surround strings that do not contain any space characters with quotation marks or not. However, you must use quotation marks around strings that include one or more space characters. For more information about using quotation marks around complex parameters, see Using quotation marks with strings in the AWS CLI.</p>
+<p>Common AWS CLI parameter types</p>
+<p>Using quotation marks with strings in the AWS CLI</p>
+<p>Loading AWS CLI parameters from a file</p>
+<p>AWS CLI skeletons and input files</p>
+<p>Using shorthand syntax with the AWS CLI</p>
+<h2 id="ref-43-cli-envvars">CLI · envvars</h2>
+<p><a href="https://github.com/awsdocs/aws-cli-user-guide/blob/main/doc_source/cli-configure-envvars.md">Source · awsdocs/aws-cli-user-guide</a></p>
+<h3 id="ref-44-environment-variables-to-configure-the-aws-cli">Environment variables to configure the AWS CLI</h3>
+<p>Environment variables provide another way to specify configuration options and credentials, and can be useful for scripting or temporarily setting a named profile as the default.</p>
+<p>If you specify an option by using one of the environment variables described in this topic, it overrides any value loaded from a profile in the configuration file.</p>
+<p>If you specify an option by using a parameter on the AWS CLI command line, it overrides any value from either the corresponding environment variable or a profile in the configuration file.</p>
+<p>How to set environment variables</p>
+<p>AWS CLI supported environment variables</p>
+<h3 id="ref-45-how-to-set-environment-variables">How to set environment variables</h3>
+<p>Setting the environment variable changes the value used until the end of your shell session, or until you set the variable to a different value. You can make the variables persistent across future sessions by setting them in your shell's startup script.</p>
+<p>To set for all sessions</p>
+<pre><code>C:\&gt; setx AWS_ACCESS_KEY_ID AKIAIOSFODNN7EXAMPLE
+C:\&gt; setx AWS_SECRET_ACCESS_KEY wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY
+C:\&gt; setx AWS_DEFAULT_REGION us-west-2
+</code></pre>
+<p>Using to set an environment variable changes the value used in both the current command prompt session and all command prompt sessions that you create after running the command. It does <em>not</em> affect other command shells that are already running at the time you run the command.</p>
+<p>To set for current session only</p>
+<p>Using <code>set</code> to set an environment variable changes the value used until the end of the current command prompt session, or until you set the variable to a different value.</p>
+<pre><code>C:\&gt; set AWS_ACCESS_KEY_ID=AKIAIOSFODNN7EXAMPLE
+C:\&gt; set AWS_SECRET_ACCESS_KEY=wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY
+C:\&gt; set AWS_DEFAULT_REGION=us-west-2
+</code></pre>
+<p>If you set an environment variable at the PowerShell prompt as shown in the previous examples, it saves the value for only the duration of the current session. To make the environment variable setting persistent across all PowerShell and Command Prompt sessions, store it by using the System application in Control Panel. Alternatively, you can set the variable for all future PowerShell sessions by adding it to your PowerShell profile. See the PowerShell documentation</p>
+<h3 id="ref-46-aws-cli-supported-environment-variables">AWS CLI supported environment variables</h3>
+<p>The AWS CLI supports the following environment variables.</p>
+<p><code>AWS_ACCESS_KEY_ID</code> Specifies an AWS access key associated with an IAM user or role. If defined, this environment variable overrides the value for the profile setting <code>aws_access_key_id</code>. You can't specify the access key ID by using a command line option.</p>
+<p><code>AWS_CA_BUNDLE</code> Specifies the path to a certificate bundle to use for HTTPS certificate validation. If defined, this environment variable overrides the value for the profile setting <code>ca_bundle</code>. You can override this environment variable by using the <code>--ca-bundle</code> command line parameter.</p>
+<p><code>AWS_CLI_AUTO_PROMPT</code> Enables the auto-prompt for the AWS CLI version 2. There are two settings that can be used:</p>
+<pre><code>  aws_cli_auto_prompt=on
+</code></pre>
+<p>If defined, this environment variable overrides the value for the <code>cli_auto_prompt</code> profile setting. You can override this environment variable by using the <code>--cli-auto-prompt</code> and <code>--no-cli-auto-prompt</code> command line parameters. For information on the AWS CLI version 2 auto-prompt feature, see Having the AWS CLI prompt you for commands.</p>
+<p><code>AWS_CLI_FILE_ENCODING</code> Specifies the encoding used for text files. By default encoding matches your locale. To set encoding different from the locale, use the <code>aws_cli_file_encoding</code> environment variable. For example, if you use Windows with default encoding <code>CP1252</code>, setting <code>aws_cli_file_encoding=UTF-8</code> sets the CLI to open text files using <code>UTF-8</code>.</p>
+<p><code>AWS_CONFIG_FILE</code> Specifies the location of the file that the AWS CLI uses to store configuration profiles. The default path is <code>/.aws/config</code>. You can't specify this value in a named profile setting or by using a command line parameter.</p>
+<p><code>AWS_DATA_PATH</code> A list of additional directories to check outside of the built-in search path of <code>/.aws/models</code> when loading AWS CLI data. Setting this environment variable indicates additional directories to check first before falling back to the built-in search path. Multiple entries should be separated with the <code>os.pathsep</code> character, which is <code>:</code> on Linux or macOS and <code>;</code> on Windows.</p>
+<p><code>AWS_DEFAULT_OUTPUT</code> Specifies the output format to use. If defined, this environment variable overrides the value for the profile setting <code>output</code>. You can override this environment variable by using the <code>--output</code> command line parameter.</p>
+<p><code>AWS_DEFAULT_REGION</code> Specifies the AWS Region to send the request to. If defined, this environment variable overrides the value for the profile setting <code>region</code> and. You can override this environment variable by using the <code>--region</code> command line parameter and the AWS SDK compatible <code>AWS_REGION</code> environment variable.</p>
+<p><code>AWS_EC2_METADATA_DISABLED</code> Disables the use of the Amazon EC2 instance metadata service (IMDS). If set to true, user credentials or configuration (like the Region) are not requested from IMDS.</p>
+<p><code>AWS_MAX_ATTEMPTS</code> Specifies a value of maximum retry attempts the AWS CLI retry handler uses, where the initial call counts toward the value that you provide. For more information on retries, see AWS CLI retries. If defined, this environment variable overrides the value for the profiles setting <code>max_attempts</code>.</p>
+<p><code>AWS_METADATA_SERVICE_NUM_ATTEMPTS</code> When attempting to retrieve credentials on an Amazon EC2 instance that has been configured with an IAM role, the AWS CLI attempts to retrieve credentials once from the instance metadata service before stopping. If you know your commands will run on an Amazon EC2 instance, you can increase this value to make AWS CLI retry multiple times before giving up.</p>
+<p><code>AWS_METADATA_SERVICE_TIMEOUT</code> The number of seconds before a connection to the instance metadata service should time out. When attempting to retrieve credentials on an Amazon EC2 instance that is configured with an IAM role, a connection to the instance metadata service times out after 1 second by default. If you know you're running on an Amazon EC2 instance with an IAM role configured, you can increase this value if needed.</p>
+<p><code>AWS_PAGER</code> Specifies the pager program used for output. By default, AWS CLI version 2 returns all output through your operating system’s default pager program. To disable all use of an external paging program, set the variable to an empty string. If defined, this environment variable overrides the value for the profile setting <code>cli_pager</code>.</p>
+<p><code>AWS_PROFILE</code> Specifies the name of the AWS CLI profile with the credentials and options to use. This can be the name of a profile stored in a <code>credentials</code> or <code>config</code> file, or the value <code>default</code> to use the default profile. If defined, this environment variable overrides the behavior of using the profile named <code>[default]</code> in the configuration file. You can override this environment variable by using the <code>--profile</code> command line parameter.</p>
+<h2 id="ref-47-cli-output-format">CLI · output format</h2>
+<p><a href="https://github.com/awsdocs/aws-cli-user-guide/blob/main/doc_source/cli-usage-output-format.md">Source · awsdocs/aws-cli-user-guide</a></p>
+<h3 id="ref-48-setting-the-aws-cli-output-format">Setting the AWS CLI output format</h3>
+<p><code>table</code> – The output is formatted as a table using the characters +|- to form the cell borders. It typically presents the information in a "human-friendly" format that is much easier to read than the others, but not as programmatically useful.</p>
+<h3 id="ref-49-how-to-select-the-output-format">How to select the output format</h3>
+<p>Using the <code>output</code> option in a named profile in the <code>config</code> file – The following example sets the default output format to <code>text</code>.</p>
+<pre><code>  [default]
+  output=text
+</code></pre>
+<p>Using the <code>AWS_DEFAULT_OUTPUT</code> environment variable – The following output sets the format to <code>table</code> for the commands in this command line session until the variable is changed or the session ends. Using this environment variable overrides any value set in the <code>config</code> file.</p>
+<pre><code>  $ export AWS_DEFAULT_OUTPUT="table"
+</code></pre>
+<p>Using the <code>--output</code> option on the command line – The following example sets the output of only this one command to <code>json</code>. Using this option on the command overrides any currently set environment variable or the value in the <code>config</code> file.</p>
+<pre><code>  $ aws swf list-domains --registration-status REGISTERED --output json
+</code></pre>
+<h3 id="ref-50-json-output-format">JSON output format</h3>
+<p>JSON is the default output format of the AWS CLI. Most programming languages can easily decode JSON strings using built-in functions or with publicly available libraries. You can combine JSON output with the --query option in powerful ways to filter and format the AWS CLI JSON-formatted output.</p>
+<p>The following is an example of JSON output.</p>
+<pre><code>$ aws iam list-users --output json
+</code></pre>
+<h3 id="ref-51-yaml-output-format">YAML output format</h3>
+<p>YAML is a good choice for handling the output programmatically with services and tools that emit or consume YAML-formatted strings, such as AWS CloudFormation with its support for YAML-formatted templates.</p>
+<p>The following is an example of YAML output.</p>
+<pre><code>$ aws iam list-users --output yaml
+</code></pre>
+<h3 id="ref-52-yaml-stream-output-format">YAML stream output format</h3>
+<p>The <code>yaml-stream</code> format takes advantage of the YAML format while providing more responsive/faster viewing of large data sets by streaming the data to you. You can start viewing and using YAML data before the entire query downloads.</p>
+<p>The following is an example of <code>yaml-stream</code> output.</p>
+<pre><code>$ aws iam list-users --output yaml-stream
+</code></pre>
+<p>The following is an example of <code>yaml-stream</code> output in conjunction with using the <code>--page-size</code> parameter to paginate the streamed YAML content.</p>
+<pre><code>$ aws iam list-users --output yaml-stream --page-size 2
+</code></pre>
+<h3 id="ref-53-text-output-format">Text output format</h3>
+<p>The <code>text</code> format organizes the AWS CLI output into tab-delimited lines. It works well with traditional Unix text tools such as <code>grep</code>, <code>sed</code>, and <code>awk</code>, and the text processing performed by PowerShell.</p>
+<p>The <code>text</code> output format follows the basic structure shown below. The columns are sorted alphabetically by the corresponding key names of the underlying JSON object.</p>
+<pre><code>IDENTIFIER  sorted-column1 sorted-column2
+IDENTIFIER2 sorted-column1 sorted-column2
+</code></pre>
+<p>The following is an example of <code>text</code> output. Each field is tab separated from the others, with an extra tab where there is an empty field.</p>
+<p>The fourth column is the <code>PasswordLastUsed</code> field, and is empty for the last two entries because those users never sign in to the AWS Management Console.</p>
+<p>Important <em>We strongly recommend that if you specify <code>text</code> output, you also always use the <code>--query</code> option to ensure consistent behavior</em>. This is because the text format alphabetically orders output columns by the key name of the underlying JSON object returned by the AWS service, and similar resources might not have the same key names. For example, the JSON representation of a Linux-based Amazon EC2 instance might have elements that are not present in the JSON representation of a Windows-based instance, or vice versa. Also, resources might have key-value elements added or removed in future updates, altering the column ordering. This is where <code>--query</code> augments the functionality of the <code>text</code> output to provide you with complete control over the output format. In the following example, the command specifies which elements to display and <em>defines the ordering</em> of the columns with the list notation <code>[key1, key2,...]</code>. This gives you full confidence that the correct key values are always displayed in the expected column. Finally, notice how the AWS CLI outputs None as the value for keys that don't exist.</p>
+<p>The <code>text</code> output can also be useful in PowerShell. Because the columns in <code>text</code> output are tab delimited, you can easily split the output into an array by using PowerShell's <code>t</code> delimiter. The following command displays the value of the third column (<code>InstanceId</code>) if the first column (<code>AvailabilityZone</code>) matches the string <code>us-west-2a</code>.</p>
+<p>Notice that although the previous example does show how to use the <code>--query</code> parameter to parse the underlying JSON objects and pull out the desired column, PowerShell has its own ability to handle JSON, if cross-platform compatibility isn't a concern. Instead of handling the output as text, as most command shells require, PowerShell lets you use the <code>ConvertFrom-JSON</code> cmdlet to produce a hierarchically structured object. You can then directly access the member you want from that object.</p>
+<h3 id="ref-54-table-output-format">Table output format</h3>
+<p>The <code>table</code> format produces human-readable representations of complex AWS CLI output in a tabular form.</p>
+<p>You can combine the <code>--query</code> option with the <code>table</code> format to display a set of elements preselected from the raw output. Notice the output differences between dictionary and list notations: in the first example, column names are ordered alphabetically, and in the second example, unnamed columns are ordered as defined by the user.</p>
+<h2 id="ref-55-getting-started-version">Getting started version</h2>
+<p><a href="https://github.com/awsdocs/aws-cli-user-guide/blob/main/doc_source/getting-started-version.md">Source · awsdocs/aws-cli-user-guide</a></p>
+<h3 id="ref-56-installing-past-releases-of-the-aws-cli-version-2">Installing past releases of the AWS CLI version 2</h3>
+<p>This topic describes how to install the past releases of the AWS Command Line Interface version 2 (AWS CLI) on supported operating systems. For information on the AWS CLI version 2 releases, see the AWS CLI version 2 Changelog on GitHub.</p>
+<h3 id="ref-57-installation-requirements">Installation requirements</h3>
+<p>You know which release of the AWS CLI version 2 you'd like to install. For a list of versions, see the AWS CLI version 2 Changelog on <em>GitHub</em>.</p>
+<p>You must be able to extract or "unzip" the downloaded package. If your operating system doesn't have the built-in <code>unzip</code> command, use an equivalent.</p>
+<p>The AWS CLI version 2 uses <code>glibc</code>, <code>groff</code>, and <code>less</code>. These are included by default in most major distributions of Linux.</p>
+<p>We support the AWS CLI version 2 on 64-bit versions of recent distributions of CentOS, Fedora, Ubuntu, Amazon Linux 1, Amazon Linux 2 and Linux ARM.</p>
+<p>Because AWS doesn't maintain third-party repositories, we can’t guarantee that they contain the latest version of the AWS CLI.</p>
+<h3 id="ref-58-installation-instructions">Installation instructions</h3>
+<p>We provide the steps in one easy to copy and paste group based on whether you use 64-bit Linux or Linux ARM. See the descriptions of each line in the steps that follow.</p>
+<p>To specify a version, append a hyphen and the version number to the filename. For this example the filename for version <em>2.0.30</em> would be <code>awscli-exe-linux-x86_64-2.0.30.zip</code> resulting in the following command:</p>
+<pre><code>$ curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64-2.0.30.zip" -o "awscliv2.zip"
+</code></pre>
+<p>For a list of versions, see the AWS CLI version 2 Changelog on <em>GitHub</em>.</p>
+<p>To specify a version, append a hyphen and the version number to the filename. For this example the filename for version <em>2.0.30</em> would be <code>awscli-exe-linux-aarch64-2.0.30.zip</code> resulting in the following command:</p>
+<pre><code>$ curl "https://awscli.amazonaws.com/awscli-exe-linux-aarch64-2.0.30.zip" -o "awscliv2.zip"
+</code></pre>
+<p>Use the <code>curl</code> command – The <code>-o</code> option specifies the file name that the downloaded package is written to. The options on the following example command write the downloaded file to the current directory with the local name <code>awscliv2.zip</code>.</p>
+<p>Downloading from the URL –</p>
+<p>In your browser, download your specific version of the AWS CLI by appending a hyphen and the version number to the filename.</p>
+<pre><code>     https://awscli.amazonaws.com/awscli-exe-linux-x86_64-version.number.zip
+</code></pre>
+<p>For this example the filename for version <em>2.0.30</em> would be <code>awscli-exe-linux-aarch64-2.0.30.zip</code> resulting in the following link: awscli-exe-linux-aarch64-2.0.30.zip</p>
+<pre><code>     https://awscli.amazonaws.com/awscli-exe-linux-aarch64-version.number.zip
+</code></pre>
+<p>(Optional) Verifying the integrity of your downloaded zip file</p>
+<p>If you chose to manually download the AWS CLI installer package <code>.zip</code> in the above steps, you can use the following steps to verify the signatures by using the <code>GnuPG</code> tool.</p>
+<p>The AWS CLI installer package <code>.zip</code> files are cryptographically signed using PGP signatures. If there is any damage or alteration of the files, this verification fails and you should not proceed with installation.</p>
+<p>Download and install the <code>gpg</code> command using your package manager.</p>
+<p>To create the public key file, create a text file and paste in the following text.</p>
+<p>For reference, the following are the details of the public key.</p>
+<pre><code>      Key ID:           A6310ACC4672
+      Type:             RSA
+      Size:             4096/4096
+      Created:          2019-09-18
+      Expires:          2023-09-17
+      User ID:          AWS CLI Team &lt;aws-cli@amazon.com&gt;
+      Key fingerprint:  FB5D B77F D5C1 18B8 0511  ADA8 A631 0ACC 4672 475C
+</code></pre>
+<p>Download the AWS CLI signature file for the package you downloaded. It has the same path and name as the <code>.zip</code> file it corresponds to, but has the extension <code>.sig</code>. In the following examples, we save it to the current directory as a file named <code>awscliv2.sig</code>.</p>
+<p>For the latest version of the AWS CLI, use the following command block:</p>
+<pre><code>      $ curl -o awscliv2.sig https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip.sig
+</code></pre>
+<p>For a specific version of the AWS CLI, append a hyphen and the version number to the filename. For this example the filename for version <em>2.0.30</em> would be <code>awscli-exe-linux-x86_64-2.0.30.zip.sig</code> resulting in the following command:</p>
+<pre><code>      $ curl -o awscliv2.sig https://awscli.amazonaws.com/awscli-exe-linux-x86_64-2.0.30.zip.sig
+</code></pre>
+<p>For a specific version of the AWS CLI, append a hyphen and the version number to the filename. For this example the filename for version <em>2.0.30</em> would be <code>awscli-exe-linux-aarch64-2.0.30.zip.sig</code> resulting in the following command:</p>
+<pre><code>      $ curl -o awscliv2.sig https://awscli.amazonaws.com/awscli-exe-linux-aarch64-2.0.30.zip.sig
+</code></pre>
+<p>Verify the signature, passing both the downloaded <code>.sig</code> and <code>.zip</code> file names as parameters to the <code>gpg</code> command.</p>
+<p>The output should look similar to the following.</p>
+<p>Important The warning in the output is expected and doesn't indicate a problem. It occurs because there isn't a chain of trust between your personal PGP key (if you have one) and the AWS CLI PGP key.</p>
+<p>Unzip the installer. If your Linux distribution doesn't have a built-in <code>unzip</code> command, use an equivalent to unzip it. The following example command unzips the package and creates a directory named <code>aws</code> under the current directory.</p>
+<p>Run the install program. The installation command uses a file named <code>install</code> in the newly unzipped <code>aws</code> directory. By default, the files are all installed to <code>/usr/local/aws-cli</code>, and a symbolic link is created in <code>/usr/local/bin</code>. The command includes <code>sudo</code> to grant write permissions to those directories.</p>
+<p>Ensure that the paths you provide to the <code>-i</code> and <code>-b</code> parameters contain no volume name or directory names that contain any space characters or other white space characters. If there is a space, the installation fails.</p>
+<p>The default value is <code>/usr/local/aws-cli</code>.</p>
+<p><code>--bin-dir</code> or <code>-b</code> – This option specifies that the main <code>aws</code> program in the install directory is symbolically linked to the file <code>aws</code> in the specified path. You must have write permissions to the specified directory. Creating a symlink to a directory that is already in your path eliminates the need to add the install directory to the user's <code>$PATH</code> variable.</p>
+<p>The default value is <code>/usr/local/bin</code>.</p>
+<p>Note To update your current installation of the AWS CLI version 2 to a newer version, add your existing symlink and installer information to construct the <code>install</code> command with the <code>--update</code> parameter.</p>
+<p>To locate the existing symlink and installation directory, use the following steps: Use the <code>which</code> command to find your symlink. This gives you the path to use with the <code>--bin-dir</code> parameter.</p>
+<p>Use the <code>ls</code> command to find the directory that your symlink points to. This gives you the path to use with the <code>--install-dir</code> parameter.</p>
+<h2 id="ref-59-cli-troubleshooting">CLI · troubleshooting</h2>
+<p><a href="https://github.com/awsdocs/aws-cli-user-guide/blob/main/doc_source/cli-chap-troubleshooting.md">Source · awsdocs/aws-cli-user-guide</a></p>
+<h3 id="ref-60-troubleshooting-aws-cli-errors">Troubleshooting AWS CLI errors</h3>
+<p>This section covers common errors and troubleshooting steps to follow to resolve your issue. We suggest following the general troubleshooting first.</p>
+<p>General troubleshooting to try first</p>
+<p>Check your AWS CLI command formatting</p>
+<p>Confirm that you're running a recent version of the AWS CLI</p>
+<p>Enable and review the AWS CLI command history logs</p>
+<p>Confirm that your AWS CLI is configured</p>
+<p>Command not found errors</p>
+<p>The "<code>aws --version</code>" command returns a different version than you installed</p>
+<p>The "<code>aws --version</code>" command returns a version after uninstalling the AWS CLI</p>
+<p>Invalid credentials and key errors</p>
+<p>Signature does not match errors</p>
+<h3 id="ref-61-general-troubleshooting-to-try-first">General troubleshooting to try first</h3>
+<p>If you receive an error or encounter an issue with the AWS CLI, we suggest the following general tips to help you troubleshoot.</p>
+<h3 id="ref-62-check-your-aws-cli-command-formatting">Check your AWS CLI command formatting</h3>
+<p>Check your command for spelling and formatting errors.</p>
+<p>Confirm all quotes and escaping appropriate for your terminal is correct in your command.</p>
+<p>Generate an AWS CLI skeleton to confirm your command structure.</p>
+<p>For JSON, see the additional troubleshooting for JSON values. If you're having issues with your terminal processing JSON formatting, we suggest skipping past the terminal's quoting rules by using Blobs to pass JSON data directly to the AWS CLI.</p>
+<p>If you receive an error that indicates that a command doesn't exist, or that it doesn't recognize a parameter that the AWS CLI version 2 reference guide says is available, first confirm that your command is correctly formatted. If the formatting is correct, then we recommend that you upgrade to the most recent version of the AWS CLI. Updated versions of the AWS CLI are released almost every business day. New AWS services, features, and parameters are introduced in those new versions of the AWS CLI. The only way to get access to those new services, features, or parameters is to upgrade to a version that was released after that element was first introduced.</p>
+<p>How you update your version of the AWS CLI depends on how you originally installed it as described in Installing or updating the latest version of the AWS CLI.</p>
+<p>If you used one of the bundled installers, you might need to remove the existing installation before you download and install the latest version for your operating system.</p>
+<h3 id="ref-63-use-the-debug-option">Use the --debug option</h3>
+<p>When the AWS CLI reports an error that you don't immediately understand, or produces results that you don't expect, you can get more detail about the error by running the command again with the <code>--debug</code> option. With this option, the AWS CLI outputs details about every step it takes to process your command. The details in the output can help you to determine when the error occurs and provides clues about where it started.</p>
+<p>You can send the output to a text file for later review, or to send to AWS Support when asked for it.</p>
+<p>Parsing the provided parameters</p>
+<p>Constructing the request sent to AWS servers</p>
+<p>The contents of the request sent to AWS</p>
+<p>The contents of the raw response</p>
+<p>Here's an example of a command run with and without the <code>--debug</code> option.</p>
+<pre><code>$ aws iam list-groups --profile MyTestProfile
+{
+    "Groups": [
+        {
+            "Path": "/",
+            "GroupName": "MyTestGroup",
+            "GroupId": "AGPA0123456789EXAMPLE",
+            "Arn": "arn:aws:iam::123456789012:group/MyTestGroup",
+            "CreateDate": "2019-08-12T19:34:04Z"
+        }
+    ]
+}
+</code></pre>
+<h3 id="ref-64-enable-and-review-the-aws-cli-command-history-logs">Enable and review the AWS CLI command history logs</h3>
+<p>You can enable the AWS CLI command history logs using the <code>cli_history</code> file setting. After enabling this setting, the AWS CLI records the history of <code>aws</code> commands.</p>
+<p>You can this list your history using the <code>aws history list</code> command, and use the resulting command_ids in the <code>aws history show</code> command for details.</p>
+<p>API calls made to botocore</p>
+<p>You can use this information to confirm paramater data and API calls are behaving in the way you expect, and can then deduce at what step in the process your command is failing.</p>
+<h3 id="ref-65-confirm-that-your-aws-cli-is-configured">Confirm that your AWS CLI is configured</h3>
+<p>Various errors can occur if your <code>config</code> and <code>credentials</code> files or your IAM user or roles are not configured correctly. For more information on resolving errors with <code>config</code> and <code>credentials</code> files or your IAM user or roles, see Access denied errors and Invalid credentials and key errors.</p>
+<h3 id="ref-66-command-not-found-errors">Command not found errors</h3>
+<p>This error means that the operating system can't find the AWS CLI command. The installation might be incomplete or requires updating.</p>
+<p>Possible cause: You're trying to use an AWS CLI feature newer than your installed version, or have incorrect formatting <em>Example error text:</em></p>
+<pre><code>$ aws s3 copy
+usage: aws [options] &lt;command&gt; &lt;subcommand&gt; [&lt;subcommand&gt; ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws &lt;command&gt; help
+  aws &lt;command&gt; &lt;subcommand&gt; help
+aws: error: argument subcommand: Invalid choice, valid choices are:
+
+ls                                       | website                                 
+cp                                       | mv                                      
+....
+</code></pre>
+<p>Various errors can occur if your command is formatted incorrectly or you are using an earlier version from before the feature was released. For more information on resolving errors around these two issues, see Check your AWS CLI command formatting and Confirm that you're running a recent version of the AWS CLI. Back to top</p>
+<p>Possible cause: The terminal needs to be restarted after installation <em>Example error text:</em></p>
+<pre><code>$ aws --version
+command not found: aws
+</code></pre>
+<p>If the <code>aws</code> command cannot be found after first installing or updating the AWS CLI, you might need to restart your terminal for it to recognize any <code>PATH</code> updates. Back to top</p>
+<p>Possible cause: The AWS CLI did not fully install <em>Example error text:</em></p>
+<p>If the <code>aws</code> command cannot be found after first installing or updating the AWS CLI, it might not have been fully installed. Try reinstalling by following the steps for your platform in Installing or updating the latest version of the AWS CLI. Back to top</p>
+<h2 id="ref-67-cli-s3-commands">CLI · S3 commands</h2>
+<p><a href="https://github.com/awsdocs/aws-cli-user-guide/blob/main/doc_source/cli-services-s3-commands.md">Source · awsdocs/aws-cli-user-guide</a></p>
+<h3 id="ref-68-using-high-level-s3-commands-with-the-aws-cli">Using high-level (s3) commands with the AWS CLI</h3>
+<p>This topic describes some of the commands you can use to manage Amazon S3 buckets and objects using the commands in the AWS CLI. For commands not covered in this topic and additional command examples, see the commands in the <em>AWS CLI Reference</em>.</p>
+<p>The high-level <code>aws s3</code> commands simplify managing Amazon S3 objects. These commands enable you to manage the contents of Amazon S3 within itself and with local directories.</p>
+<p>List buckets and objects</p>
+<p>Frequently used options for s3 commands</p>
+<h3 id="ref-69-prerequisites">Prerequisites</h3>
+<p>AWS CLI installed, see Installing or updating the latest version of the AWS CLI for more information.</p>
+<p>AWS CLI configured, see Configuration basics for more information. The profile that you use must have permissions that allow the AWS operations performed by the examples.</p>
+<p>Bucket – A top-level Amazon S3 folder.</p>
+<p>Prefix – An Amazon S3 folder in a bucket.</p>
+<p>Object – Any item that's hosted in an Amazon S3 bucket.</p>
+<h3 id="ref-70-before-you-start">Before you start</h3>
+<p>This section describes a few things to note before you use <code>aws s3</code> commands.</p>
+<h3 id="ref-71-large-object-uploads">Large object uploads</h3>
+<p>When you use <code>aws s3</code> commands to upload large objects to an Amazon S3 bucket, the AWS CLI automatically performs a multipart upload. You can't resume a failed upload when using these <code>aws s3</code> commands.</p>
+<p>If the multipart upload fails due to a timeout, or if you manually canceled in the AWS CLI, the AWS CLI stops the upload and cleans up any files that were created. This process can take several minutes.</p>
+<p>If the multipart upload or cleanup process is canceled by a kill command or system failure, the created files remain in the Amazon S3 bucket. To clean up the multipart upload, use the s3api abort-multipart-upload command.</p>
+<h3 id="ref-72-file-properties-and-tags-in-multipart-copies">File properties and tags in multipart copies</h3>
+<p>When you use the AWS CLI version 1 version of commands in the <code>aws s3</code> namespace to copy a file from one Amazon S3 bucket location to another Amazon S3 bucket location, and that operation uses multipart copy, no file properties from the source object are copied to the destination object.</p>
+<p>By default, the AWS CLI version 2 commands in the <code>s3</code> namespace that perform multipart copies transfers all tags and the following set of properties from the source to the destination copy: <code>content-type</code>, <code>content-language</code>, <code>content-encoding</code>, <code>content-disposition</code>, <code>cache-control</code>, <code>expires</code>, and <code>metadata</code>.</p>
+<p>This can result in additional AWS API calls to the Amazon S3 endpoint that would not have been made if you used AWS CLI version 1. These can include: <code>HeadObject</code>, <code>GetObjectTagging</code>, and <code>PutObjectTagging</code>.</p>
+<p>default – The default value. Specifies that the copy includes all tags attached to the source object and the properties encompassed by the <code>--metadata-directive</code> parameter used for non-multipart copies: <code>content-type</code>, <code>content-language</code>, <code>content-encoding</code>, <code>content-disposition</code>, <code>cache-control</code>, <code>expires</code>, and <code>metadata</code>.</p>
+<p>metadata-directive – Specifies that the copy includes only the properties that are encompassed by the <code>--metadata-directive</code> parameter used for non-multipart copies. It doesn't copy any tags.</p>
+<p>none – Specifies that the copy includes none of the properties from the source object.</p>
+<h3 id="ref-73-create-a-bucket">Create a bucket</h3>
+<p>Use the command to make a bucket. Bucket names must be <em>globally</em> unique (unique across all of Amazon S3) and should be DNS compliant.</p>
+<p>Bucket names can contain lowercase letters, numbers, hyphens, and periods. Bucket names can start and end only with a letter or number, and cannot contain a period next to a hyphen or another period.</p>
+<pre><code>$ aws s3 mb &lt;target&gt; [--options]
+</code></pre>
+<h3 id="ref-74-list-buckets-and-objects">List buckets and objects</h3>
+<p>To list your buckets, folders, or objects, use the command. Using the command without a target or options lists all buckets.</p>
+<pre><code>$ aws s3 ls &lt;target&gt; [--options]
+</code></pre>
+<p>For a few common options to use with this command, and examples, see Frequently used options for s3 commands. For a complete list of available options, see in the <em>AWS CLI Command Reference</em>.</p>
+<h3 id="ref-75-s3-ls-examples">s3 ls examples</h3>
+<p>The following command lists all objects and prefixes in a bucket. In this example output, the prefix <code>example/</code> has one file named <code>MyFile1.txt</code>.</p>
+<pre><code>$ aws s3 ls s3://bucket-name
+                           PRE example/
+2018-12-04 19:05:48          3 MyFile1.txt
+</code></pre>
+<p>You can filter the output to a specific prefix by including it in the command. The following command lists the objects in <em>bucket-name/example/</em> (that is, objects in <em>bucket-name</em> filtered by the prefix <em>example/</em>).</p>
+<pre><code>$ aws s3 ls s3://bucket-name/example/
+2018-12-06 18:59:32          3 MyFile1.txt
+</code></pre>
+<h3 id="ref-76-delete-buckets">Delete buckets</h3>
+<p>To delete a bucket, use the command.</p>
+<pre><code>$ aws s3 rb &lt;target&gt; [--options]
+</code></pre>
+<h3 id="ref-77-s3-rb-examples">s3 rb examples</h3>
+<p>By default, the bucket must be empty for the operation to succeed. To remove a bucket that's not empty, you need to include the <code>--force</code> option. If you're using a versioned bucket that contains previously deleted—but retained—objects, this command does <em>not</em> allow you to remove the bucket. You must first remove all of the content.</p>
+<h3 id="ref-78-delete-objects">Delete objects</h3>
+<p>To delete objects in a bucket or your local directory, use the command.</p>
+<pre><code>$ aws s3 rm  &lt;target&gt; [--options]
+</code></pre>
+<p>For a few common options to use with this command, and examples, see Frequently used options for s3 commands. For a complete list of options, see in the <em>AWS CLI Command Reference</em>.</p>
+<h3 id="ref-79-move-objects">Move objects</h3>
+<p>Use the command to move objects from a bucket or a local directory.</p>
+<pre><code>$ aws s3 mv &lt;source&gt; &lt;target&gt; [--options]
+</code></pre>
+<h3 id="ref-80-copy-objects">Copy objects</h3>
+<p>Use the command to copy objects from a bucket or a local directory.</p>
+<pre><code>$ aws s3 cp &lt;source&gt; &lt;target&gt; [--options]
+</code></pre>
+<p>You can use the dash parameter for file streaming to standard input (<code>stdin</code>) or standard output (<code>stdout</code>).</p>
+<p>Warning If you're using PowerShell, the shell might alter the encoding of a CRLF or add a CRLF to piped input or output, or redirected output.</p>
+<p>The <code>s3 cp</code> command uses the following syntax to upload a file stream from <code>stdin</code> to a specified bucket.</p>
+<p>The <code>s3 cp</code> command uses the following syntax to download an Amazon S3 file stream for <code>stdout</code>.</p>
+<p>For a few common options to use with this command, and examples, see Frequently used options for s3 commands. For the complete list of options, see in the <em>AWS CLI Command Reference</em>.</p>
+<h3 id="ref-81-sync-objects">Sync objects</h3>
+<p>The command synchronizes the contents of a bucket and a directory, or the contents of two buckets. Typically, <code>s3 sync</code> copies missing or outdated files or objects between the source and target. However, you can also supply the <code>--delete</code> option to remove files or objects from the target that are not present in the source.</p>
+<h2 id="ref-82-cli-ec2-instances">CLI · EC2 instances</h2>
+<p><a href="https://github.com/awsdocs/aws-cli-user-guide/blob/main/doc_source/cli-services-ec2-instances.md">Source · awsdocs/aws-cli-user-guide</a></p>
+<h3 id="ref-83-launching-listing-and-terminating-amazon-ec2-instances">Launching, listing, and terminating Amazon EC2 instances</h3>
+<p>You can use the AWS Command Line Interface (AWS CLI) to launch, list, and terminate Amazon Elastic Compute Cloud (Amazon EC2) instances. If you launch an instance that isn't within the AWS Free Tier, you are billed after you launch the instance and charged for the time that the instance is running, even if it remains idle.</p>
+<p>Note For additional command examples, see the AWS CLI reference guide.</p>
+<p>Add a block device to your instance</p>
+<p>Add a tag to your instance</p>
+<p>Connect to your instance</p>
+<h3 id="ref-84-prerequisites">Prerequisites</h3>
+<p>Install and configure the AWS CLI.</p>
+<p>Set your IAM permissions to allow for Amazon EC2 access. For more information about IAM permissions for Amazon EC2, see IAM policies for Amazon EC2 in the <em>Amazon EC2 User Guide for Linux Instances</em>.</p>
+<p>Create a key pair and a security group.</p>
+<p>Select an Amazon Machine Image (AMI) and note the AMI ID.</p>
+<h3 id="ref-85-launch-your-instance">Launch your instance</h3>
+<p>To launch an Amazon EC2 instance using the AMI you selected, use the <code>aws ec2 run-instances</code> command. You can launch the instance into a virtual private cloud (VPC).</p>
+<p>Initially, your instance appears in the <code>pending</code> state, but changes to the <code>running</code> state after a few minutes.</p>
+<h3 id="ref-86-add-a-block-device-to-your-instance">Add a block device to your instance</h3>
+<p>Each instance that you launch has an associated root device volume. You can use block device mapping to specify additional Amazon Elastic Block Store (Amazon EBS) volumes or instance store volumes to attach to an instance when it's launched.</p>
+<p>To add a block device to your instance, specify the <code>--block-device-mappings</code> option when you use <code>run-instances</code>.</p>
+<h3 id="ref-87-add-a-tag-to-your-instance">Add a tag to your instance</h3>
+<p>A tag is a label that you assign to an AWS resource. It enables you to add metadata to your resources that you can use for a variety of purposes.</p>
+<h3 id="ref-88-connect-to-your-instance">Connect to your instance</h3>
+<p>When your instance is running, you can connect to it and use it just as you'd use a computer sitting in front of you.</p>
+<h3 id="ref-89-list-your-instances">List your instances</h3>
+<p>The following command lists all your instances.</p>
+<pre><code>$ aws ec2 describe-instances
+</code></pre>
+<p>The following command filters the list to only your <code>t2.micro</code> instances and outputs only the <code>InstanceId</code> values for each match.</p>
+<pre><code>$ aws ec2 describe-instances --filters "Name=instance-type,Values=t2.micro" --query "Reservations[].Instances[].InstanceId"
+[
+    "i-05e998023d9c69f9a"
+]
+</code></pre>
+<p>The following command lists any of your instances that have the tag Name=MyInstance.</p>
+<pre><code>$ aws ec2 describe-instances --filters "Name=tag:Name,Values=MyInstance"
+</code></pre>
+<p>The following command lists your instances that were launched using any of the following AMIs: <code>ami-x0123456</code>, <code>ami-y0123456</code>, and <code>ami-z0123456</code>.</p>
+<pre><code>$ aws ec2 describe-instances --filters "Name=image-id,Values=ami-x0123456,ami-y0123456,ami-z0123456"
+</code></pre>
+<h3 id="ref-90-terminate-your-instance">Terminate your instance</h3>
+<p>Terminating an instance deletes it. You can't reconnect to an instance after you've terminated it.</p>
+<p>As soon as the state of the instance changes to <code>shutting-down</code> or <code>terminated</code>, you stop incurring charges for that instance. If you want to reconnect to an instance later, use stop-instances instead of <code>terminate-instances</code>.</p>
+<p>To delete an instance, you use the command <code>aws ec2 terminate-instances</code> to delete it.</p>
+<pre><code>$ aws ec2 terminate-instances --instance-ids i-5203422c
+{
+    "TerminatingInstances": [
+        {
+            "InstanceId": "i-5203422c",
+            "CurrentState": {
+                "Code": 32,
+                "Name": "shutting-down"
+            },
+            "PreviousState": {
+                "Code": 16,
+                "Name": "running"
+            }
+        }
+    ]
+}
+</code></pre>
+<p>Amazon Elastic Compute Cloud Documentation</p>
+<p>To view and contribute to AWS SDK and AWS CLI code examples, see the AWS Code Examples Repository on <em>GitHub</em>.</p>
+<h2 id="ref-91-sources-and-reuse">Sources and reuse</h2>
+<p>The extended reference contains selected passages from the projects below. The excerpts have been reorganized, shortened and reformatted for CheatNotes. Their original authors retain copyright. Each adapted portion follows the license listed for its source. The starter examples and practice exercise are separate from those excerpts.</p>
+<ul>
+<li>awsdocs/aws-cli-user-guide contributors — CC BY-SA 4.0</li>
+</ul>
+<p>The adapted guide extracts are available under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+<p><a href="SOURCES.txt">Source list</a> · <a href="reference-sources.zip">License notices and source materials</a></p>
+
+<!-- POST BODY END -->
+</div>
+<nav class="more-guides" aria-label="Related guides"><strong>More in Cloud</strong><div><a href="../google-cloud/">Google Cloud ↗</a><a href="../oracle-cloud/">Oracle Cloud Infrastructure ↗</a><a href="../ibm-cloud/">IBM Cloud ↗</a><a href="../../#cat-9">View all 20</a></div></nav><div class="neighbors" role="navigation" aria-label="Adjacent cheat sheets"><a rel="prev" href="../alibaba-cloud/"><small>← Previous</small><strong>Alibaba Cloud</strong><span>Cloud</span></a><a rel="next" href="../backblaze/"><small>Next →</small><strong>Backblaze B2</strong><span>Cloud</span></a></div><a class="back" href="../../#library">← All cheat sheets</a></div>
+<aside id="outline"><b data-i="onThisPage">On this page</b><a href="#command-guide">AWS commands</a><a href="#quick-reference">Quick reference</a><a href="#before-you-start">Before you start</a><a href="#starter-files">Starter files</a><a href="#check-the-report-offline">Check the report offline</a><a href="#export-running-instances">Export running instances</a><a href="#inspect-one-instance">Inspect one instance</a><a href="#troubleshooting">Troubleshooting</a><a href="#further-reading">Further reading</a><a href="#ref-1-practice-lab">Practice lab</a><a href="#ref-3-aws-reference">AWS reference</a><a href="#ref-4-cli-filter">CLI · filter</a><a href="#ref-17-cli-sso">CLI · SSO</a><a href="#ref-21-cli-skeleton">CLI · skeleton</a><a href="#ref-25-cli-files">CLI · files</a><a href="#ref-30-cli-pagination">CLI · pagination</a><a href="#ref-41-cli-parameters">CLI · parameters</a><a href="#ref-43-cli-envvars">CLI · envvars</a><a href="#ref-47-cli-output-format">CLI · output format</a><a href="#ref-55-getting-started-version">Getting started version</a><a href="#ref-59-cli-troubleshooting">CLI · troubleshooting</a><a href="#ref-67-cli-s3-commands">CLI · S3 commands</a><a href="#ref-82-cli-ec2-instances">CLI · EC2 instances</a><a href="#ref-91-sources-and-reuse">Sources and reuse</a></aside></div>
+<div class="floats"><button class="settings" aria-label="Reading settings" title="Settings"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 7h5m4 0h11M2 17h11m4 0h5"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg></button><a href="#top" aria-label="Back to top">↑</a></div>
+<dialog id="prefs"><div class="cap"><strong data-i="settings">Settings</strong><button data-close aria-label="Close">✕</button></div><div id="options"></div></dialog>
+<dialog id="zoom"><button data-close aria-label="Close">✕</button><img alt="Expanded diagram"></dialog>
+</main>
+<footer><div class="wrap"><div class="columns"><div><a class="brand" href="../../"><img src="../../assets/mark.svg" width="36" height="36" alt="">CheatNotes</a><p>Open-source references for programming, databases, and security.</p><a href="mailto:awjunaid@proton.me">awjunaid@proton.me</a></div><div><h2>Explore</h2><a href="../../#library">Cheat sheets</a><a href="../../#bookmarks">Bookmarks</a><a href="../../about/">About us</a></div><div><h2>Community</h2><a href="../../contribution/">Contribute</a><a href="../../contact/">Contact</a><a href="https://github.com/cheatnotes/cheatnotes">GitHub ↗</a></div><div><h2>Policies</h2><a href="../../privacy-policy/">Privacy policy</a><a href="../../terms-and-conditions/">Terms and conditions</a><a href="https://github.com/cheatnotes/cheatnotes/blob/main/SECURITY.md">Security policy ↗</a></div></div><div class="bottom"><span>© <span id="year">2026</span> Cheat Notes For Dummies</span><div><button id="sharelink">Copy page link</button><a href="#top">Back to top ↑</a></div></div></div></footer><div role="status" id="toast"></div><script defer src="../../assets/common.js"></script>
+<script src="../../assets/vendor/purify.js"></script>
+<script src="../../assets/vendor/marked.js"></script>
+<script src="../../assets/markdown.js"></script>
+<script src="../../assets/reader.js"></script><script>if(location.protocol==='file:')for(const a of document.links){const h=a.getAttribute('href');if(h && /^\.\.?\/[^#]*\/(?:#.*)?$|^\.\.?\/?(?:#.*)?$/.test(h))a.href=h.replace(/\/(?=#|$)/,'/index.html')}</script><script src="../../assets/header.js"></script><script src="../../assets/commands.js"></script><a class="support-fallback" href="https://www.buymeacoffee.com/awjunaid" target="_blank" rel="noopener noreferrer">Buy me a coffee ↗</a>
+<script defer data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="awjunaid" data-description="Support me on Buy me a coffee!" data-message="Support my work and help me create more free cybersecurity, programming, and technical resources." data-color="#FF5F5F" data-position="Right" data-x_margin="18" data-y_margin="18"></script></body></html>
