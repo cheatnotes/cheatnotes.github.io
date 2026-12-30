@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="tR05lOekMlvyW2aQhkb6RSHb5uMJy-KS9ENMnnBA7nk" />
+<meta name="msvalidate.01" content="C478675322B3A175B29EBD6032D910E5" />
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TB678975"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grafana Cheat Sheet | CheatNotes</title>
+<meta name="description" content="Grafana cheat sheet. Provision a Prometheus data source and build a dashboard panel with a measurable health check.">
+<link rel="canonical" href="https://cheatnotes.github.io/cheatsheets/grafana/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="theme-color" content="#f2fcf6">
+<meta name="application-name" content="CheatNotes">
+<meta name="author" content="CheatNotes">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="CheatNotes">
+<meta property="og:url" content="https://cheatnotes.github.io/cheatsheets/grafana/">
+<meta property="og:title" content="Grafana Cheat Sheet | CheatNotes">
+<meta property="og:description" content="Grafana cheat sheet. Provision a Prometheus data source and build a dashboard panel with a measurable health check.">
+<meta property="og:image" content="https://cheatnotes.github.io/social-images/grafana.png">
+<meta property="og:image:secure_url" content="https://cheatnotes.github.io/social-images/grafana.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Grafana Cheat Sheet by CheatNotes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Grafana Cheat Sheet | CheatNotes">
+<meta name="twitter:description" content="Grafana cheat sheet. Provision a Prometheus data source and build a dashboard panel with a measurable health check.">
+<meta name="twitter:image" content="https://cheatnotes.github.io/social-images/grafana-twitter.png">
+<meta name="twitter:image:alt" content="Grafana Cheat Sheet by CheatNotes">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Grafana Cheat Sheet", "description": "Grafana cheat sheet. Provision a Prometheus data source and build a dashboard panel with a measurable health check.", "url": "https://cheatnotes.github.io/cheatsheets/grafana/", "mainEntityOfPage": "https://cheatnotes.github.io/cheatsheets/grafana/", "author": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/"}, "image": "https://cheatnotes.github.io/social-images/grafana.png", "inLanguage": "en", "keywords": ["Grafana Cheat Sheet", "DevOps Tools", "Grafana examples", "Grafana reference"], "articleSection": "DevOps Tools", "publisher": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/", "logo": "https://cheatnotes.github.io/assets/apple-touch-icon.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CheatNotes", "item": "https://cheatnotes.github.io/"}, {"@type": "ListItem", "position": 2, "name": "DevOps Tools", "item": "https://cheatnotes.github.io/#cat-8"}, {"@type": "ListItem", "position": 3, "name": "Grafana Cheat Sheet", "item": "https://cheatnotes.github.io/cheatsheets/grafana/"}]}]}</script>
+<link rel="stylesheet" href="../../assets/site.css"><meta name="keywords" content="Grafana Cheat Sheet, DevOps Tools, Grafana examples, Grafana reference"><link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/markdown.css">
+<link rel="stylesheet" href="../../assets/header.css">
+<link rel="stylesheet" href="../../assets/commands.css"></head>
+<body id="top">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TB678975" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<header class="mast"><div class="wrap">
+<a class="brand" href="../../" aria-label="CheatNotes home"><img src="../../assets/mark.svg" width="36" height="36" alt=""><span>Cheat<b>Notes</b></span></a>
+<nav aria-label="Main" id="main-nav"><a id="browse" aria-current="true" href="../../#library"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m16 6 4 14" />
+  <path d="M12 6v14" />
+  <path d="M8 8v12" />
+  <path d="M4 4v16" />
+</svg>Cheat sheets</a><a id="saved" href="../../#bookmarks"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+</svg>Bookmarks<span id="count"></span></a><a  href="../../contribution/">Contribute</a><a id="about" href="../../about/">About</a><a class="reach" href="../../contact/">Contact</a></nav>
+<div class="head-tools"><a class="head-find" aria-label="Search cheat sheets" title="Search cheat sheets" href="../../#find-"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" />
+</svg></a>
+<a class="github" href="https://github.com/cheatnotes/cheatnotes.github.io" target="_blank" rel="noopener" aria-label="GitHub repository"><img src="../../assets/github.svg" width="19" height="19" alt=""><span>GitHub</span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg></a>
+<button class="menu-btn" aria-controls="main-nav" aria-expanded="false" aria-label="Open navigation"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <line x1="4" x2="20" y1="12" y2="12" />
+  <line x1="4" x2="20" y1="6" y2="6" />
+  <line x1="4" x2="20" y1="18" y2="18" />
+</svg></button></div>
+</div></header>
+<main id="reader" data-slug="grafana">
+<div id="progressline"></div>
+<div class="strip"><div class="crumbs"><a href="../../">Home</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><a href="../../#cat-8">DevOps Tools</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><strong>Grafana</strong></div>
+<div class="controls"><button id="sides" data-i="docsBtn">Docs</button><button id="tocToggle" data-i="onThisPage">On this page</button><button id="theme">Light</button><button class="settings" data-i="settings">Settings</button></div></div>
+<div class="columns3">
+<aside id="libraryside" aria-label="Cheat sheet navigation"><div class="libhead"><div class="tabbar"><button id="libtab" aria-pressed="true">Library · 182</button><button id="topictab" aria-pressed="false">Topics</button></div><label class="libsearch"><i class="glyph search-icon"></i><input type="search" id="filtertopic" autocomplete="off" aria-label="Search cheat sheets" placeholder="Search sheets…"></label></div><div id="directory"><details data-category="Programming"><summary>Programming<span>27</span></summary><a href="../assembly-language/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../c/"><img src="../../assets/c.svg" width="17" height="17" alt="">C</a><a href="../csharp/"><img src="../../assets/csharp.svg" width="17" height="17" alt="">C#</a><a href="../cpp/"><img src="../../assets/cplusplus.svg" width="17" height="17" alt="">C++</a><a href="../dart/"><img src="../../assets/dart.svg" width="17" height="17" alt="">Dart</a><a href="../erlang/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Erlang</a><a href="../fortran/"><img src="../../assets/icons/sigma.svg" width="17" height="17" alt="">Fortran</a><a href="../go/"><img src="../../assets/go.svg" width="17" height="17" alt="">Go</a><a href="../java/"><img src="../../assets/java.svg" width="17" height="17" alt="">Java</a><a href="../javascript/"><img src="../../assets/javascript.svg" width="17" height="17" alt="">JavaScript</a><a href="../json/"><img src="../../assets/icons/braces.svg" width="17" height="17" alt="">JSON</a><a href="../julia/"><img src="../../assets/icons/orbit.svg" width="17" height="17" alt="">Julia</a><a href="../kotlin/"><img src="../../assets/kotlin.svg" width="17" height="17" alt="">Kotlin</a><a href="../mastering-python/"><img src="../../assets/icons/book-marked.svg" width="17" height="17" alt="">Mastering Python</a><a href="../matlab/"><img src="../../assets/icons/chart-spline.svg" width="17" height="17" alt="">MATLAB</a><a href="../perl/"><img src="../../assets/perl.svg" width="17" height="17" alt="">Perl</a><a href="../php/"><img src="../../assets/php.svg" width="17" height="17" alt="">PHP</a><a href="../powershell-reference/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">PowerShell Essentials</a><a href="../python/"><img src="../../assets/python.svg" width="17" height="17" alt="">Python</a><a href="../r/"><img src="../../assets/icons/chart-scatter.svg" width="17" height="17" alt="">R</a><a href="../ruby/"><img src="../../assets/ruby.svg" width="17" height="17" alt="">Ruby</a><a href="../rust/"><img src="../../assets/rust.svg" width="17" height="17" alt="">Rust</a><a href="../secure-scripting/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">Secure Scripting</a><a href="../swift/"><img src="../../assets/swift.svg" width="17" height="17" alt="">Swift</a><a href="../typescript/"><img src="../../assets/typescript.svg" width="17" height="17" alt="">TypeScript</a><a href="../webassembly/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">WebAssembly</a><a href="../windows-batch/"><img src="../../assets/icons/file-code.svg" width="17" height="17" alt="">Windows Batch</a></details><details data-category="Databases"><summary>Databases<span>13</span></summary><a href="../database-controls/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Hardening</a><a href="../elasticsearch/"><img src="../../assets/elasticsearch.svg" width="17" height="17" alt="">Elasticsearch</a><a href="../mariadb/"><img src="../../assets/mariadb.svg" width="17" height="17" alt="">MariaDB</a><a href="../mongodb/"><img src="../../assets/mongodb.svg" width="17" height="17" alt="">MongoDB</a><a href="../mysql/"><img src="../../assets/mysql.svg" width="17" height="17" alt="">MySQL</a><a href="../nosql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">NoSQL</a><a href="../oracledb/"><img src="../../assets/oracle.svg" width="17" height="17" alt="">Oracle Database</a><a href="../postgresql/"><img src="../../assets/postgresql.svg" width="17" height="17" alt="">PostgreSQL</a><a href="../redis/"><img src="../../assets/redis.svg" width="17" height="17" alt="">Redis</a><a href="../query-design/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">Secure Query Design</a><a href="../sql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">SQL</a><a href="../mssql/"><img src="../../assets/microsoftsqlserver.svg" width="17" height="17" alt="">SQL Server</a><a href="../sqlite/"><img src="../../assets/sqlite.svg" width="17" height="17" alt="">SQLite</a></details><details data-category="Security"><summary>Security<span>25</span></summary><a href="../access-models/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Access Control Models</a><a href="../cryptography/"><img src="../../assets/icons/lock-keyhole.svg" width="17" height="17" alt="">Applied Cryptography</a><a href="../assessment-scope/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Assessment Scope</a><a href="../defensive-tools/"><img src="../../assets/icons/shield-plus.svg" width="17" height="17" alt="">Defensive Security Tools</a><a href="../dependency-audits/"><img src="../../assets/icons/package-check.svg" width="17" height="17" alt="">Dependency Audits</a><a href="../forensic-response/"><img src="../../assets/icons/fingerprint.svg" width="17" height="17" alt="">Forensic Response</a><a href="../framework-controls/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">Framework Security</a><a href="../hardware-controls/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Hardware Protection</a><a href="../js-sql-injection/"><img src="../../assets/icons/file-lock-2.svg" width="17" height="17" alt="">JavaScript SQL Safety</a><a href="../layer-2-security/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Layer 2 Security</a><a href="../layered-controls/"><img src="../../assets/icons/shield.svg" width="17" height="17" alt="">Layered Defenses</a><a href="../osint-ethics/"><img src="../../assets/icons/scale.svg" width="17" height="17" alt="">OSINT Ethics</a><a href="../owasp-checklist/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">OWASP Review Checklist</a><a href="../owasp-concepts/"><img src="../../assets/icons/book-open.svg" width="17" height="17" alt="">OWASP Risk Concepts</a><a href="../owasp-top-10/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">OWASP Top 10</a><a href="../privilege-review/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Privilege Review</a><a href="../responsible-reporting/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Responsible Disclosure</a><a href="../tool-governance/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Security Tool Controls</a><a href="../session-security/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Session Security</a><a href="../startup-audit/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">Startup Auditing</a><a href="../stored-sqli/"><img src="../../assets/icons/database-backup.svg" width="17" height="17" alt="">Stored SQL Injection Prevention</a><a href="../union-sql-injection-attack/"><img src="../../assets/icons/combine.svg" width="17" height="17" alt="">UNION SQL Injection Prevention</a><a href="../web-ctf/"><img src="../../assets/icons/flag.svg" width="17" height="17" alt="">Web CTF Defense</a><a href="../web-assessment/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Web Security Reviews</a><a href="../browser-security/"><img src="../../assets/icons/panels-top-left.svg" width="17" height="17" alt="">XSS Prevention</a></details><details data-category="Computer Science"><summary>Computer Science<span>11</span></summary><a href="../algorithms/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Algorithms &amp; Data Structures</a><a href="../assembly/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../binary-foundations/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Binary Foundations</a><a href="../computer-circuits/"><img src="../../assets/icons/circuit-board.svg" width="17" height="17" alt="">Computer Circuits</a><a href="../hardware/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Hardware</a><a href="../computer-organization/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Organization</a><a href="../computer-vision/"><img src="../../assets/icons/scan-eye.svg" width="17" height="17" alt="">Computer Vision</a><a href="../deep-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Deep Learning</a><a href="../large-language-models/"><img src="../../assets/icons/messages-square.svg" width="17" height="17" alt="">Large Language Models</a><a href="../local-mac/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Local MAC Addresses</a><a href="../machine-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Machine Learning</a></details><details data-category="Infrastructure"><summary>Infrastructure<span>13</span></summary><a href="../cisco-ios/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">Cisco IOS</a><a href="../cloud-systems/"><img src="../../assets/icons/cloud.svg" width="17" height="17" alt="">Cloud Systems</a><a href="../networking/"><img src="../../assets/icons/globe.svg" width="17" height="17" alt="">Computer Networking</a><a href="../container-controls/"><img src="../../assets/icons/container.svg" width="17" height="17" alt="">Container Security</a><a href="../devops/"><img src="../../assets/icons/infinity.svg" width="17" height="17" alt="">DevOps Engineering</a><a href="../industrial-security/"><img src="../../assets/icons/factory.svg" width="17" height="17" alt="">Industrial Security</a><a href="../ip-headers/"><img src="../../assets/icons/layers.svg" width="17" height="17" alt="">IP Packet Headers</a><a href="../network-boundaries/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Network Boundaries</a><a href="../service-ports/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Network Service Ports</a><a href="../tcp-ip/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">TCP/IP</a><a href="../tcpdump/"><img src="../../assets/icons/cable.svg" width="17" height="17" alt="">tcpdump</a><a href="../windows-cmd/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Windows CMD</a><a href="../wireshark/"><img src="../../assets/icons/activity.svg" width="17" height="17" alt="">Wireshark Filters</a></details><details data-category="Further Reading"><summary>Further Reading<span>8</span></summary><a href="../arp-defense/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">ARP Defense</a><a href="../database-systems/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Systems</a><a href="../kali-administration/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Kali Linux Administration</a><a href="../quantum-foundations/"><img src="../../assets/icons/atom.svg" width="17" height="17" alt="">Quantum Mechanics</a><a href="../search-operators/"><img src="../../assets/icons/search.svg" width="17" height="17" alt="">Search Operators</a><a href="../security-reporting/"><img src="../../assets/icons/file-check-2.svg" width="17" height="17" alt="">Security Assessment Reporting</a><a href="../social-engineering-defense/"><img src="../../assets/icons/users-round.svg" width="17" height="17" alt="">Social Engineering Defense</a><a href="../human-brain/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">The Human Brain</a></details><details data-category="Frameworks"><summary>Frameworks<span>20</span></summary><a href="../angular/"><img src="../../assets/icons/fw-angular.svg" width="17" height="17" alt="">Angular</a><a href="../aspnet-core/"><img src="../../assets/icons/fw-aspnet-core.svg" width="17" height="17" alt="">ASP.NET Core</a><a href="../astro/"><img src="../../assets/icons/fw-astro.svg" width="17" height="17" alt="">Astro</a><a href="../django/"><img src="../../assets/icons/fw-django.svg" width="17" height="17" alt="">Django</a><a href="../express/"><img src="../../assets/icons/fw-express.svg" width="17" height="17" alt="">Express.js</a><a href="../fastapi/"><img src="../../assets/icons/fw-fastapi.svg" width="17" height="17" alt="">FastAPI</a><a href="../fastify/"><img src="../../assets/icons/fw-fastify.svg" width="17" height="17" alt="">Fastify</a><a href="../flask/"><img src="../../assets/icons/fw-flask.svg" width="17" height="17" alt="">Flask</a><a href="../flutter/"><img src="../../assets/icons/fw-flutter.svg" width="17" height="17" alt="">Flutter</a><a href="../laravel/"><img src="../../assets/icons/fw-laravel.svg" width="17" height="17" alt="">Laravel</a><a href="../nestjs/"><img src="../../assets/icons/fw-nestjs.svg" width="17" height="17" alt="">NestJS</a><a href="../nextjs/"><img src="../../assets/icons/fw-nextjs.svg" width="17" height="17" alt="">Next.js</a><a href="../nuxt/"><img src="../../assets/icons/fw-nuxt.svg" width="17" height="17" alt="">Nuxt</a><a href="../react/"><img src="../../assets/icons/fw-react.svg" width="17" height="17" alt="">React</a><a href="../rails/"><img src="../../assets/icons/fw-rails.svg" width="17" height="17" alt="">Ruby on Rails</a><a href="../solidjs/"><img src="../../assets/icons/fw-solidjs.svg" width="17" height="17" alt="">SolidJS</a><a href="../spring-boot/"><img src="../../assets/icons/fw-spring-boot.svg" width="17" height="17" alt="">Spring Boot</a><a href="../svelte/"><img src="../../assets/icons/fw-svelte.svg" width="17" height="17" alt="">Svelte</a><a href="../sveltekit/"><img src="../../assets/icons/fw-sveltekit.svg" width="17" height="17" alt="">SvelteKit</a><a href="../vue/"><img src="../../assets/icons/fw-vue.svg" width="17" height="17" alt="">Vue.js</a></details><details data-category="DevOps Tools" open><summary>DevOps Tools<span>20</span></summary><a href="../ansible/"><img src="../../assets/icons/ops-ansible.svg" width="17" height="17" alt="">Ansible</a><a href="../argo-cd/"><img src="../../assets/icons/ops-argo-cd.svg" width="17" height="17" alt="">Argo CD</a><a href="../caddy/"><img src="../../assets/icons/ops-caddy.svg" width="17" height="17" alt="">Caddy</a><a href="../circleci/"><img src="../../assets/icons/ops-circleci.svg" width="17" height="17" alt="">CircleCI</a><a href="../docker/"><img src="../../assets/icons/ops-docker.svg" width="17" height="17" alt="">Docker</a><a href="../git/"><img src="../../assets/icons/ops-git.svg" width="17" height="17" alt="">Git</a><a href="../github-actions/"><img src="../../assets/icons/ops-github-actions.svg" width="17" height="17" alt="">GitHub Actions</a><a href="../gitlab-ci/"><img src="../../assets/icons/ops-gitlab-ci.svg" width="17" height="17" alt="">GitLab CI/CD</a><a href="../grafana/" aria-current="page" class="current"><img src="../../assets/icons/ops-grafana.svg" width="17" height="17" alt="">Grafana</a><a href="../helm/"><img src="../../assets/icons/ops-helm.svg" width="17" height="17" alt="">Helm</a><a href="../jenkins/"><img src="../../assets/icons/ops-jenkins.svg" width="17" height="17" alt="">Jenkins</a><a href="../kubernetes/"><img src="../../assets/icons/ops-kubernetes.svg" width="17" height="17" alt="">Kubernetes</a><a href="../nginx/"><img src="../../assets/icons/ops-nginx.svg" width="17" height="17" alt="">NGINX</a><a href="../opentelemetry/"><img src="../../assets/icons/ops-opentelemetry.svg" width="17" height="17" alt="">OpenTelemetry</a><a href="../opentofu/"><img src="../../assets/icons/ops-opentofu.svg" width="17" height="17" alt="">OpenTofu</a><a href="../podman/"><img src="../../assets/icons/ops-podman.svg" width="17" height="17" alt="">Podman</a><a href="../prometheus/"><img src="../../assets/icons/ops-prometheus.svg" width="17" height="17" alt="">Prometheus</a><a href="../pulumi/"><img src="../../assets/icons/ops-pulumi.svg" width="17" height="17" alt="">Pulumi</a><a href="../terraform/"><img src="../../assets/icons/ops-terraform.svg" width="17" height="17" alt="">Terraform</a><a href="../traefik/"><img src="../../assets/icons/ops-traefik.svg" width="17" height="17" alt="">Traefik</a></details><details data-category="Cloud"><summary>Cloud<span>20</span></summary><a href="../linode/"><img src="../../assets/icons/cl-linode.svg" width="17" height="17" alt="">Akamai Linode</a><a href="../alibaba-cloud/"><img src="../../assets/icons/cl-alibaba-cloud.svg" width="17" height="17" alt="">Alibaba Cloud</a><a href="../aws/"><img src="../../assets/icons/cl-aws.svg" width="17" height="17" alt="">AWS</a><a href="../backblaze/"><img src="../../assets/icons/cl-backblaze.svg" width="17" height="17" alt="">Backblaze B2</a><a href="../cloudflare/"><img src="../../assets/icons/cl-cloudflare.svg" width="17" height="17" alt="">Cloudflare Workers</a><a href="../digitalocean/"><img src="../../assets/icons/cl-digitalocean.svg" width="17" height="17" alt="">DigitalOcean</a><a href="../firebase/"><img src="../../assets/icons/cl-firebase.svg" width="17" height="17" alt="">Firebase Hosting</a><a href="../google-cloud/"><img src="../../assets/icons/cl-google-cloud.svg" width="17" height="17" alt="">Google Cloud</a><a href="../hetzner/"><img src="../../assets/icons/cl-hetzner.svg" width="17" height="17" alt="">Hetzner Cloud</a><a href="../ibm-cloud/"><img src="../../assets/icons/cl-ibm-cloud.svg" width="17" height="17" alt="">IBM Cloud</a><a href="../azure/"><img src="../../assets/icons/cl-azure.svg" width="17" height="17" alt="">Microsoft Azure</a><a href="../netlify/"><img src="../../assets/icons/cl-netlify.svg" width="17" height="17" alt="">Netlify</a><a href="../openstack/"><img src="../../assets/icons/cl-openstack.svg" width="17" height="17" alt="">OpenStack</a><a href="../oracle-cloud/"><img src="../../assets/icons/cl-oracle-cloud.svg" width="17" height="17" alt="">Oracle Cloud Infrastructure</a><a href="../railway/"><img src="../../assets/icons/cl-railway.svg" width="17" height="17" alt="">Railway</a><a href="../render/"><img src="../../assets/icons/cl-render.svg" width="17" height="17" alt="">Render</a><a href="../snowflake/"><img src="../../assets/icons/cl-snowflake.svg" width="17" height="17" alt="">Snowflake</a><a href="../supabase/"><img src="../../assets/icons/cl-supabase.svg" width="17" height="17" alt="">Supabase</a><a href="../vercel/"><img src="../../assets/icons/cl-vercel.svg" width="17" height="17" alt="">Vercel</a><a href="../vultr/"><img src="../../assets/icons/cl-vultr.svg" width="17" height="17" alt="">Vultr</a></details><details data-category="AI Development"><summary>AI Development<span>25</span></summary><a href="../ai-agents/"><img src="../../assets/icons/cl-ai-agents.svg" width="17" height="17" alt="">AI Agents</a><a href="../ai-coding/"><img src="../../assets/icons/cl-ai-coding.svg" width="17" height="17" alt="">AI-Assisted Coding</a><a href="../claude/"><img src="../../assets/icons/ai-claude.svg" width="17" height="17" alt="">Claude API</a><a href="../claude-code/"><img src="../../assets/icons/ai-claude-code.svg" width="17" height="17" alt="">Claude Code</a><a href="../cursor/"><img src="../../assets/icons/ai-cursor.svg" width="17" height="17" alt="">Cursor</a><a href="../gemini/"><img src="../../assets/icons/ai-gemini.svg" width="17" height="17" alt="">Google Gemini API</a><a href="../gradio/"><img src="../../assets/icons/ai-gradio.svg" width="17" height="17" alt="">Gradio</a><a href="../hugging-face/"><img src="../../assets/icons/ai-hugging-face.svg" width="17" height="17" alt="">Hugging Face Transformers</a><a href="../keras/"><img src="../../assets/icons/ai-keras.svg" width="17" height="17" alt="">Keras</a><a href="../langchain/"><img src="../../assets/icons/ai-langchain.svg" width="17" height="17" alt="">LangChain</a><a href="../langgraph/"><img src="../../assets/icons/ai-langgraph.svg" width="17" height="17" alt="">LangGraph</a><a href="../mlflow/"><img src="../../assets/icons/ai-mlflow.svg" width="17" height="17" alt="">MLflow</a><a href="../mcp/"><img src="../../assets/icons/cl-mcp.svg" width="17" height="17" alt="">Model Context Protocol</a><a href="../n8n/"><img src="../../assets/icons/ai-n8n.svg" width="17" height="17" alt="">n8n</a><a href="../ollama/"><img src="../../assets/icons/ai-ollama.svg" width="17" height="17" alt="">Ollama</a><a href="../onnx/"><img src="../../assets/icons/ai-onnx.svg" width="17" height="17" alt="">ONNX Runtime</a><a href="../openai/"><img src="../../assets/icons/ai-openai.svg" width="17" height="17" alt="">OpenAI Responses API</a><a href="../opencv/"><img src="../../assets/icons/ai-opencv.svg" width="17" height="17" alt="">OpenCV</a><a href="../pytorch/"><img src="../../assets/icons/ai-pytorch.svg" width="17" height="17" alt="">PyTorch</a><a href="../qdrant/"><img src="../../assets/icons/ai-qdrant.svg" width="17" height="17" alt="">Qdrant</a><a href="../rag/"><img src="../../assets/icons/cl-rag.svg" width="17" height="17" alt="">Retrieval-Augmented Generation</a><a href="../scikit-learn/"><img src="../../assets/icons/ai-scikit-learn.svg" width="17" height="17" alt="">scikit-learn</a><a href="../streamlit/"><img src="../../assets/icons/ai-streamlit.svg" width="17" height="17" alt="">Streamlit</a><a href="../tensorflow/"><img src="../../assets/icons/ai-tensorflow.svg" width="17" height="17" alt="">TensorFlow</a><a href="../token-efficiency/"><img src="../../assets/icons/cl-token-efficiency.svg" width="17" height="17" alt="">Token Efficiency</a></details></div><div id="topiclinks" hidden><a href="#command-guide">Grafana commands</a><a href="#provisioningdatasourcesnotesyaml">provisioning/datasources/notes.yaml</a><a href="#ref-1-practice-lab">Practice lab</a><a href="#ref-3-grafana-reference">Grafana reference</a><a href="#ref-4-fundamentals-templates-provisioning">Fundamentals · Templates · Provisioning</a><a href="#ref-30-configure-notifications-query-editor">Configure · Notifications · Query editor</a><a href="#ref-51-variables-use-dashboards-alert-rule-evaluation">Variables · Use dashboards · Alert rule evaluation</a><a href="#ref-71-annotation-label-queries-conditions-advanced-variables">Annotation label · Queries conditions · Advanced variables</a><a href="#ref-91-built-in-variables-notification-policies-add-template-variab">Built in variables · Notification policies · Add template variables</a><a href="#ref-109-group-alert-notifications-cross-dashboard-variables-best-pra">Group alert notifications · Cross dashboard variables · Best practices</a><a href="#ref-132-sources-and-reuse">Sources and reuse</a></div><small role="status" id="none" hidden data-i="noMatches">No matches.</small></aside>
+<div id="paper"><div class="banner">
+<a class="eyebrow" href="../../#cat-8"><img src="../../assets/icons/ops-grafana.svg" alt="">DevOps Tools</a><h1>Grafana Cheat Sheet<span>.</span></h1>
+<p>Provision a Prometheus data source and build a dashboard panel with a measurable health check.</p>
+<div class="controls"><span class="filetag">HTML</span><a href="README.md"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M10 12.5 8 15l2 2.5" />
+  <path d="m14 12.5 2 2.5-2 2.5" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z" />
+</svg><span data-i="viewSource">View source</span></a><a href="grafana-cheat-sheet.pdf" download><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <polyline points="7 10 12 15 17 10" />
+  <line x1="12" x2="12" y1="15" y2="3" />
+</svg>PDF</a><a download="grafana-starter.zip" href="starter.zip">Starter ZIP</a><a href="reference-sources.zip" download>Sources</a><button id="share" data-i="copyLink">Copy link</button><button id="mark">Bookmark</button></div></div>
+
+<div id="docbody" class="markdown-body">
+<!-- POST BODY START -->
+<p>Provision a Prometheus data source and build a dashboard panel with a measurable health check.</p>
+<section id="cli-reference"><h2 id="command-guide">Grafana commands</h2><p>Use the combined grafana binary on a Linux package installation. Set GRAFANA_TOKEN privately to a least-privilege service account token. The HTTP examples target installations retaining the classic /api routes. Use an isolated organization for dashboard changes. Keep backups private.</p><p>Choose individual Bash examples by task. These are independent recipes, not a script to run in order. Replace sample names and IDs before use. Check covers inspection and diagnostics. Change includes local writes, service actions and deployments. Remove marks cleanup that can delete data. Verify the target and backups first.</p><p><a href="https://grafana.com/docs/grafana/latest/cli/">Official reference</a> · 30 commands</p><div class="cli-jump"><a href="#cli-group-0">Server and plugins</a><a href="#cli-group-1">Authenticated inspection</a><a href="#cli-group-2">Dashboard backup and restore</a></div><div class="cli-group"><h3 id="cli-group-0">Server and plugins</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Identify the installed CLI version.</p><pre><code class="language-bash">grafana cli -v</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect server options.</p><pre><code class="language-bash">grafana server --help</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Confirm supported commands for this release.</p><pre><code class="language-bash">grafana cli plugins --help</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> List installed plugins in the default directory.</p><pre><code class="language-bash">grafana cli plugins ls</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Browse published plugin identifiers.</p><pre><code class="language-bash">grafana cli plugins list-remote</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check available versions before choosing one.</p><pre><code class="language-bash">grafana cli plugins list-versions grafana-clock-panel</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Install a compatible signed panel under the service account.</p><pre><code class="language-bash">grafana cli --pluginsDir /var/lib/grafana/plugins plugins install grafana-clock-panel</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Update only the reviewed plugin.</p><pre><code class="language-bash">grafana cli --pluginsDir /var/lib/grafana/plugins plugins update grafana-clock-panel</code></pre></div>
+<div class="cli-item" data-effect="Remove"><p><strong>Remove</strong> Remove a panel plugin after checking dashboard dependencies.</p><pre><code class="language-bash">grafana cli --pluginsDir /var/lib/grafana/plugins plugins remove grafana-clock-panel</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Read current service status.</p><pre><code class="language-bash">systemctl status grafana-server --no-pager</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Look for provisioning and plugin failures.</p><pre><code class="language-bash">journalctl -u grafana-server -n 100 --no-pager</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Restart during maintenance to load changed plugins.</p><pre><code class="language-bash">systemctl restart grafana-server</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-1">Authenticated inspection</h3><div class="cli-item" data-effect="Change"><p><strong>Change</strong> Use loopback locally or trusted HTTPS for a remote server.</p><pre><code class="language-bash">export GF=http://127.0.0.1:3000</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check database health and server version.</p><pre><code class="language-bash">curl -fsS &quot;$GF/api/health&quot;</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Define a Bash helper that reads the header from standard input.</p><pre><code class="language-bash">gfapi() { printf &#x27;Authorization: Bearer %s\n&#x27; &quot;$GRAFANA_TOKEN&quot; | curl -fsS -H @- &quot;$GF/api/$1&quot; &quot;${@:2}&quot;; }</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Confirm organization identity.</p><pre><code class="language-bash">gfapi org</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Find dashboard UIDs.</p><pre><code class="language-bash">gfapi &#x27;search?type=dash-db&amp;limit=50&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Identify destination folders.</p><pre><code class="language-bash">gfapi &#x27;search?type=dash-folder&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect configured data source metadata privately.</p><pre><code class="language-bash">gfapi datasources</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Request the plugin health check for a real data source UID.</p><pre><code class="language-bash">gfapi datasources/uid/prom-main/health</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Correlate recent annotations with incidents.</p><pre><code class="language-bash">gfapi &#x27;annotations?limit=20&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect provisioned alert rules with authorized access.</p><pre><code class="language-bash">gfapi v1/provisioning/alert-rules</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-2">Dashboard backup and restore</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Read the dashboard and metadata by UID.</p><pre><code class="language-bash">gfapi dashboards/uid/web-lab</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Save the original response before editing.</p><pre><code class="language-bash">gfapi dashboards/uid/web-lab &gt; web-backup.json</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check identity and optimistic version.</p><pre><code class="language-bash">jq &#x27;.dashboard | {uid,title,version}&#x27; web-backup.json</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inventory top-level panel titles.</p><pre><code class="language-bash">jq -r &#x27;.dashboard.panels[]?.title&#x27; web-backup.json</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Prepare a new dashboard without overwriting the original.</p><pre><code class="language-bash">jq &#x27;{dashboard:(.dashboard | .id=null | .uid=null | .title=&quot;Web lab copy&quot;),overwrite:false}&#x27; web-backup.json &gt; copy.json</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Create the reviewed copy and record its returned UID.</p><pre><code class="language-bash">gfapi dashboards/db -X POST -H &#x27;Content-Type: application/json&#x27; --data-binary @copy.json</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Confirm the copy appears in search.</p><pre><code class="language-bash">gfapi &#x27;search?query=Web%20lab%20copy&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Clear the session token from the current shell.</p><pre><code class="language-bash">unset GRAFANA_TOKEN</code></pre></div>
+</div></section>
+<h2 id="quick-reference">Quick reference</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>uid</code></td>
+<td>Stable data source identifier</td>
+</tr>
+<tr>
+<td><code>access proxy</code></td>
+<td>Grafana server sends queries</td>
+</tr>
+<tr>
+<td><code>instant</code></td>
+<td>One evaluation per series</td>
+</tr>
+<tr>
+<td><code>range</code></td>
+<td>Repeated evaluations over time</td>
+</tr>
+</tbody></table>
+<h2 id="before-you-start">Before you start</h2>
+<p>A disposable local Grafana installation and the Prometheus guide’s notes job on the same host. Use the configured provisioning directory and a Grafana account with dashboard edit access.</p>
+<p>Extract the Starter ZIP or save the files below with the indicated paths. Shell examples use a POSIX terminal.</p>
+<h2 id="starter-files">Starter files</h2>
+<h3 id="provisioningdatasourcesnotesyaml"><code>provisioning/datasources/notes.yaml</code></h3>
+<pre><code class="language-yaml">apiVersion: 1
+datasources:
+  - name: Notes Prometheus
+    uid: notes-prom
+    type: prometheus
+    access: proxy
+    url: http://127.0.0.1:9090
+    editable: false
+    jsonData:
+      timeInterval: 5s
+</code></pre>
+<h2 id="verify-both-services">Verify both services</h2>
+<pre><code class="language-bash">curl -fsS http://127.0.0.1:9090/-/ready
+curl -fsS http://127.0.0.1:3000/api/health
+</code></pre>
+<p>Copy the YAML into the test instance’s provisioning/datasources folder and restart Grafana. In Explore choose Notes Prometheus and query <code>up{job="notes"}</code>.</p>
+<h2 id="create-a-scrape-success-panel">Create a scrape success panel</h2>
+<pre><code class="language-promql"># Enter this expression in the Grafana PromQL editor
+100 * avg_over_time(up{job="notes"}[5m])
+</code></pre>
+<p>Choose a time series panel, a 15-minute time range and Percent (0–100). Use <code>{{instance}}</code> for the legend. A steady 100 means every recorded scrape succeeded. Missing samples require separate checks.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<p><strong>No data</strong> — Widen the time range and compare the job label in Explore. A missing series differs from a measured zero.</p>
+<p><strong>Connection refused</strong> — The proxy resolves the URL from the Grafana server. For separate containers use a shared network service name.</p>
+<h2 id="further-reading">Further reading</h2>
+<p><a href="https://grafana.com/docs/grafana/latest/administration/provisioning/">Grafana documentation</a></p>
+
+<h2 id="ref-1-practice-lab">Practice lab</h2>
+<h3 id="ref-2-a-panel-and-an-alert-disagree">A panel and an alert disagree</h3>
+<p>Record the data source UID, exact expression, evaluation interval and reduction method. Reproduce the query at the alert timestamp. Check for dashboard variables, transformations or time overrides that the alert rule does not share. Test a missing series separately.</p>
+<h2 id="ref-3-grafana-reference">Grafana reference</h2>
+<p>The following sections adapt project documentation. Examples are independent excerpts and may require the surrounding setup in their linked sources.</p>
+<h2 id="ref-4-fundamentals-templates-provisioning">Fundamentals · Templates · Provisioning</h2>
+<h3 id="ref-5-fundamentals">Fundamentals</h3>
+<p><a href="https://github.com/grafana/grafana/blob/main/docs/sources/alerting/fundamentals/_index.md">Source · grafana/grafana</a></p>
+<h4 id="ref-6-introduction-to-grafana-alerting">Introduction to Grafana Alerting</h4>
+<p>Grafana Alerting lets you define alert rules across multiple data sources and manage notifications with flexible routing.</p>
+<p>Built on the Prometheus alerting model, it integrates with the Grafana stack to provide a scalable and effective alerting setup across a wide range of environments.</p>
+<p>For a hands-on introduction, refer to Getting started with Grafana Alerting tutorials.</p>
+<h4 id="ref-7-how-it-works-at-a-glance">How it works at a glance</h4>
+<p>Grafana Alerting periodically evaluates alert rules by executing their data source queries and checking their conditions.</p>
+<p>Each alert rule can produce multiple alert instances—one per time series or dimension.</p>
+<p>If a condition is breached, an alert instance fires.</p>
+<p>Firing (and resolved) alert instances are sent for notifications, either directly to a contact point or through notification policies for more flexibility.</p>
+<h4 id="ref-8-fundamentals">Fundamentals</h4>
+<p>The following concepts are key to your understanding of how Grafana Alerting works.</p>
+<h4 id="ref-9-alert-rules">Alert rules</h4>
+<p>An alert rule consists of one or more queries and expressions that select the data you want to measure. It also contains a condition, which is the threshold that an alert rule must meet or exceed to fire.</p>
+<p>In the alert rule, choose the contact point or notification policies to determine how to receive the alert notifications.</p>
+<h4 id="ref-10-alert-rule-evaluation">Alert rule evaluation</h4>
+<p>Alert rules are frequently evaluated and the state of their alert instances is updated accordingly. Only alert instances that are in a firing or resolved state are sent in notifications.</p>
+<h4 id="ref-11-alert-instances">Alert instances</h4>
+<p>Each alert rule can produce multiple alert instances (also known as alerts) - one alert instance for each time series or dimension. This allows you to observe multiple resources in a single expression.</p>
+<pre><code class="language-promql">sum by(cpu) (
+  rate(node_cpu_seconds_total{mode!="idle"}[1m])
+)
+</code></pre>
+<p>A rule using the PromQL expression above creates as many alert instances as the amount of CPUs after the first evaluation, enabling a single rule to report the status of each CPU.</p>
+<p><em>For a demo, see the multi-dimensional alerts example.</em></p>
+<h4 id="ref-12-contact-points">Contact points</h4>
+<p>Contact points determine the notification message and where notifications are sent. For example, you might have a contact point that sends notifications to an email address, to Slack, to an incident management system (IRM) such as Grafana IRM or PagerDuty, or to a webhook.</p>
+<h4 id="ref-13-notification-messages">Notification messages</h4>
+<p>By default, notification messages include alert details, such as the number of alerts, their status, and annotations to help responders address alert issues. Notification messages can also be customized.</p>
+<p>In the alert rule, you can choose a contact point to receive the alert notifications or use notification policies instead.</p>
+<h4 id="ref-14-notification-policies">Notification policies</h4>
+<p>Notification policies are an advanced option for handling alert notifications by distinct scopes, such as by team or service—ideal for managing large alerting systems.</p>
+<p>Notification policies routes alerts to contact points via label matching. They are defined in a tree structure, where the root of the notification policy tree is the Default notification policy, which ensures all alert instances are handled.</p>
+<p>Each notification policy decides where to send the alert (contact point) and when to send the notification (timing options).</p>
+<h4 id="ref-15-notification-grouping">Notification grouping</h4>
+<p>To reduce alert noise, Grafana Alerting groups related firing alerts into a single notification by default. You can customize this behavior in the alert rule or notification policy settings.</p>
+<h4 id="ref-16-silences-and-mute-timings">Silences and mute timings</h4>
+<p>Silences and mute timings allow you to pause notifications without interrupting alert rule evaluation. Use a silence to pause notifications on a one-time basis, such as during a maintenance window; and use mute timings to pause notifications at regular intervals, such as evenings and weekends.</p>
+<h3 id="ref-17-templates">Templates</h3>
+<p><a href="https://github.com/grafana/grafana/blob/main/docs/sources/alerting/fundamentals/templates.md">Source · grafana/grafana</a></p>
+<p>Use templating to customize, format, and reuse alert notification messages. Create more flexible and informative alert notification messages by incorporating dynamic content, such as metric values, labels, and other contextual information.</p>
+<p>Annotations add extra information, like <code>summary</code> and <code>description</code>, to alert instances for notification messages.</p>
+<p>Template annotations to display query values that are meaningful to the alert, for example, the server name or the threshold query value.</p>
+<p>Labels are used to differentiate an alert instance from all other alert instances.</p>
+<p>Template labels to add an additional label based on a query value, or when the labels from the query are incomplete or not descriptive enough.</p>
+<p>Avoid displaying query values in labels as this can create numerous alert instances—use annotations instead.</p>
+<p>Notification templates are used by contact points for consistent messaging in notification titles and descriptions.</p>
+<p>Template notifications when you want to customize the appearance and information of your notifications.</p>
+<p>Avoid using notification templates to add extra information to alert instances—use annotations instead.</p>
+<p>For a practical example of templating, refer to our Getting Started with Templating tutorial.</p>
+<p>This diagram illustrates the entire templating process, from querying labels and templating the alert summary and notification to the final alert notification message.</p>
+<p>The alert rule query returns <code>12345</code>, along with the values of the <code>instance</code> and <code>job</code> labels.</p>
+<p>This query result breaches the alert rule condition, firing the alert instance.</p>
+<p>The alert instance generates an annotation summary, defined by the template used in the alert rule summary. In this case, it displays the value of the <code>instance</code> label: <code>server1</code>.</p>
+<p>The Alertmanager receives the firing alert instance, including the final annotation summary, and determines the contact point that will process the alert.</p>
+<p>The Alertmanager uses the contact point's notification template to format the message, then sends the notification to the configured destination(s)—an email address.</p>
+<h4 id="ref-18-template-annotations">Template annotations</h4>
+<p>Annotations can be defined in the alert rule to add extra information to alert instances.</p>
+<p>When creating an alert rule, Grafana suggests several optional annotations, such as <code>description</code>, <code>summary</code>, and <code>runbook_url</code>, which help identify and respond to alerts. You can also create custom annotations.</p>
+<p>Annotations are key-value pairs, and their values can contain a combination of text and template code that is evaluated when the alert fires.</p>
+<p>Show the query value that triggers the alert.</p>
+<p>Include labels returned by the query that identify the alert.</p>
+<p>Format the annotation message depending on a query value.</p>
+<p>Here’s an example of templating an annotation, which explains where and why the alert was triggered. In this case, the alert triggers when CPU usage exceeds a threshold, and the <code>summary</code> annotation provides the relevant details.</p>
+<p>The outcome of this template would be:</p>
+<pre><code>CPU usage for Instance 1 has exceeded 80% (81.2345) for the last 5 minutes.
+</code></pre>
+<p>Implement annotations that provide meaningful information to respond to your alerts. Annotations are displayed in the Grafana alert detail view and are included by default in notifications.</p>
+<h4 id="ref-19-template-labels">Template labels</h4>
+<p>Labels are used to differentiate one alert instance from all other alert instances, as the set of labels uniquely identifies an alert instance. Notification policies and silences use labels to handle alert instances.</p>
+<h3 id="ref-20-provisioning">Provisioning</h3>
+<p><a href="https://github.com/grafana/grafana/blob/main/docs/sources/administration/provisioning/index.md">Source · grafana/grafana</a></p>
+<h4 id="ref-21-provision-grafana">Provision Grafana</h4>
+<p>Grafana has an active provisioning system that uses configuration files. You can define data sources and dashboards using files that can be version controlled, making GitOps more natural.</p>
+<p>For advanced as code options such as Infrastructure as code, Git Sync or on-prem file provisioning refer to Deploy, configure and provision Grafana with as-code workflows.</p>
+<h4 id="ref-22-configuration-file">Configuration file</h4>
+<p>Refer to Configuration</p>
+<h4 id="ref-23-configuration-file-locations">Configuration file locations</h4>
+<p>Grafana reads its default configuration from <code>/conf/defaults.ini</code>.</p>
+<p>Grafana reads custom configuration from <code>/conf/custom.ini</code>. You can override the custom configuration path with the <code>--config</code> option.</p>
+<p>The Deb and RPM packages install the configuration file at <code>/etc/grafana/grafana.ini</code>. The Grafana init.d script sets the <code>--config</code> option to that path.</p>
+<h4 id="ref-24-use-environment-variables">Use environment variables</h4>
+<p>You can use environment variable lookups in all provisioning configuration. The syntax for an environment variable is <code>$ENV_VAR_NAME</code> or <code>${ENV_VAR_NAME}</code>.</p>
+<p>Only use environment variables for configuration values. Do not use it for keys or bigger parts of the configuration file structure.</p>
+<p>Use environment variables in dashboard provisioning configuration, but not in the dashboard definition files themselves.</p>
+<h4 id="ref-25-use-of-the-special-character">Use of the special character $</h4>
+<p>Grafana's provisioning system considers any set of characters after an <code>$</code> a variable name.</p>
+<p>Replaces the variables that use the syntax <code>${ENV_VAR_NAME}</code>.</p>
+<p>Next, it replaces the variables that use the syntax <code>$ENV_VAR_NAME</code>.</p>
+<p>If your data contains the character <code>$</code>, for example <code>Pa$sw0rd</code>, and you're using an environment variable, use the <code>$ENV_VAR_NAME</code> syntax to avoid double expansion. If you use the <code>${ENV_VAR_NAME}</code> syntax, the value will be first replaced as <code>Pa$sw0rd</code> and then again as <code>Pa</code> since <code>$sw0rd</code> will be considered another variable.</p>
+<h4 id="ref-26-data-sources">Data sources</h4>
+<p>You can manage data sources in Grafana by adding YAML configuration files in the <code>provisioning/datasources</code> directory. Each configuration file contains a list of data sources, under the <code>datasources</code> key, to add or update during startup. If the data source already exists, Grafana reconfigures it to match the provisioned configuration file.</p>
+<p>You can also list data sources to automatically delete, using the key <code>deleteDatasources</code>. Grafana deletes the data sources listed in <code>deleteDatasources</code> <em>before</em> adding or updating those in the <code>datasources</code> list.</p>
+<p>You can configure Grafana to automatically delete provisioned data sources when they're removed from the provisioning file. To do so, add <code>prune: true</code> to the root of your data source provisioning file. With this configuration, Grafana also removes the provisioned data sources if you remove the provisioning file entirely.</p>
+<h4 id="ref-27-run-multiple-grafana-instances">Run multiple Grafana instances</h4>
+<p>If you run multiple instances of Grafana, add a version number to each data source in the configuration and increase it when you update the configuration. Grafana only updates data sources with the same or lower version number than the one set in the configuration file. This prevents old configurations from overwriting newer ones if you have different versions of the <code>datasource.yaml</code> file that don't define version numbers, and then restart instances at the same time.</p>
+<h4 id="ref-28-example-data-source-configuration-file">Example data source configuration file</h4>
+<p>For provisioning examples of specific data sources, refer to that data source's documentation.</p>
+<h4 id="ref-29-json-data">JSON data</h4>
+<p>Not all data sources have the same configuration settings, only the most common ones are fields in the data source provisioning file. To provision the rest of a data source's settings, include them as JSON in the <code>jsonData</code> field.</p>
+<p>Data sources tagged with <em>HTTP*</em> communicate using the HTTP protocol, which includes all core data source plugins except MySQL, PostgreSQL, and MSSQL.</p>
+<h2 id="ref-30-configure-notifications-query-editor">Configure · Notifications · Query editor</h2>
+<h3 id="ref-31-configure">Configure</h3>
+<p><a href="https://github.com/grafana/grafana/blob/main/docs/sources/datasources/prometheus/configure/_index.md">Source · grafana/grafana</a></p>
+<h4 id="ref-32-configure-the-prometheus-data-source">Configure the Prometheus data source</h4>
+<p>This document provides instructions for configuring the Prometheus data source and explains the available configuration options. The Prometheus data source is preinstalled in Grafana, so you don't need to install it manually. For general information on adding a data source to Grafana, refer to Add a data source.</p>
+<h4 id="ref-33-before-you-begin">Before you begin</h4>
+<p>You need the <code>Organization administrator</code> role to configure the data source. You can also configure it via YAML using Grafana provisioning or using Terraform.</p>
+<p>Know which type of Prometheus-compatible database you're connecting to (Prometheus, Mimir, Cortex, or Thanos), as the configuration options vary by type.</p>
+<p>Have your Prometheus server URL ready. If using TLS/SSL, gather any necessary security certificates and client keys.</p>
+<p>If using Basic authentication, have your username and password ready.</p>
+<h4 id="ref-34-add-the-data-source">Add the data source</h4>
+<p>Under Connections, click Add new connection.</p>
+<p>Enter <code>Prometheus</code> in the search bar.</p>
+<p>Grafana takes you to the Settings tab where you set up your Prometheus configuration.</p>
+<h4 id="ref-35-name-and-default">Name and default</h4>
+<p>Name - The data source name. Sets the name you use to refer to the data source in panels and queries. Examples: <code>prometheus-1</code>, <code>prom-metrics</code>.</p>
+<p>Default - Toggle to select as the default data source in dashboard panels.</p>
+<h4 id="ref-36-connection">Connection</h4>
+<p>Prometheus server URL - The URL of your Prometheus server. If Prometheus is running locally, use <code>If it's hosted on a networked server, provide the server's URL along with the port where Prometheus is running. Example:</code></p>
+<p>When running Grafana and Prometheus in separate containers, localhost refers to each container's own network namespace. This means that <code>localhost:9090</code> points to port 9090 inside the Grafana container, not on the host machine.</p>
+<p>Use the IP address of the Prometheus container, or the hostname if you are using Docker Compose. Alternatively, you can use  to reference the host machine.</p>
+<h4 id="ref-37-authentication">Authentication</h4>
+<p>There are three authentication options for the Prometheus data source.</p>
+<p>Basic authentication - The most common authentication method.</p>
+<p>User - The username you use to connect to the data source.</p>
+<p>Password - The password you use to connect to the data source.</p>
+<p>Forward OAuth identity - Forward the OAuth access token (and also the OIDC ID token if available) of the user querying the data source.</p>
+<p>No authentication - Allows access to the data source without any authentication.</p>
+<p>Azure AD and SigV4 authentication on the core Prometheus data source are deprecated in Grafana 13. Existing data sources using these methods are automatically migrated to dedicated plugins on startup. For new setups, use the Azure Monitor Managed Service for Prometheus or Amazon Managed Service for Prometheus plugins instead. For migration details, refer to Azure authentication (deprecated) or AWS authentication (deprecated).</p>
+<p>Azure AD authentication - Available in Grafana Enterprise and self-managed instances where <code>azure_auth_enabled = true</code> is configured. On Grafana Cloud, this option requires a server-side feature flag that isn't enabled by default. Contact Grafana Support to request it be enabled for your stack. Refer to Azure authentication settings for configuration details.</p>
+<p>AWS SigV4 authentication - Available in self-managed Grafana instances where <code>sigv4_auth_enabled = true</code> is configured. On Grafana Cloud, this option isn't available by default. Contact Grafana Support to request it be enabled for your stack.</p>
+<p>If Azure AD or SigV4 options don't appear in the authentication drop-down, the required feature flag isn't enabled on your instance. For Grafana Cloud, submit a support request. For self-managed instances, update the Grafana configuration file.</p>
+<h3 id="ref-38-notifications">Notifications</h3>
+<p><a href="https://github.com/grafana/grafana/blob/main/docs/sources/alerting/fundamentals/notifications/_index.md">Source · grafana/grafana</a></p>
+<p>Choosing how, when, and where to send your alert notifications is an important part of setting up your alerting system. These decisions have a direct impact on your team’s ability to receive the necessary information to resolve issues quickly and minimize alert noise.</p>
+<p>Start defining your contact points to specify how to receive your alert notifications. Then, configure your alert rules to send their alerts to either a contact point or use the Notification Policy Tree to flexibly route alerts to contact points.</p>
+<h4 id="ref-39-how-it-works-at-a-glance">How it works at a glance</h4>
+<p>Grafana alerting periodically evaluates your alert rules.</p>
+<p>It triggers notifications for alert instances that are firing or resolved.</p>
+<p>You can configure an alert rule to send notifications to a contact point or route them through notification policies for greater flexibility.</p>
+<p>To reduce the number of notifications, you can group related alerts into a single notification by using label grouping and notification timings.</p>
+<h4 id="ref-40-contact-points">Contact points</h4>
+<p>Contact points contain the configuration for sending alert notifications, specifying destinations like email, Slack, IRM, webhooks, and their notification messages.</p>
+<p>A contact point is a list of integrations, each sending a message to a specific destination.</p>
+<p>By default, notification messages include common alert details, such as the number of alerts, alert names, labels, annotations, and other alert information. You can also customize notification messages and use notification templates.</p>
+<p>First, create the contact point and test the notifications. Then, configure the alert rule to send its notifications to either a contact point or through Notification Policies.</p>
+<h4 id="ref-41-notification-policies">Notification policies</h4>
+<p>Notification policies are the backbone of a comprehensive alerting system. They provide a flexible and effective method to route alerts to distinct contact points, helping reduce alert noise while ensuring no alerts are missed.</p>
+<p>Defining nested policies that can inherit or overwrite parent notification settings.</p>
+<p>Routing alerts by matching alert labels to the appropriate notification policy.</p>
+<p>Deciding which contact point receives the alert notification.</p>
+<p>Controlling when to send notifications based on its notification timing options.</p>
+<p>Grouping multiple alerts into a single notification to reduce alert noise.</p>
+<h4 id="ref-42-group-alert-notifications">Group alert notifications</h4>
+<p>When something fails in our system, our alerting setup can easily trigger hundreds or even thousands of alert instances (notifications). Several alert rules often fail simultaneously. Additionally, each alert rule may generate multiple alert instances.</p>
+<p>Grouping alert notifications is commonly necessary to avoid bombarding our alert inbox. Grouping combines similar alert instances in a given period into one single notification.</p>
+<p>Labels: Group alert instances of the same type by using labels.</p>
+<p>Timing options: Wait for a specified period before sending the notification, allowing for the grouping of incoming alert instances.</p>
+<h4 id="ref-43-templates-silences-and-mute-timings">Templates, silences and mute timings</h4>
+<p>Grafana Alerting provides advanced notification capabilities that you’ll find useful as you and your team refine your initial alerting system.</p>
+<p>For instance, you can customize notifications with shared templates that provide actionable alert information and can be reused for multiple notifications.</p>
+<p>Additionally, you can use silences and mute timings to pause or suppress notifications without interrupting alert evaluation.</p>
+<h3 id="ref-44-query-editor">Query editor</h3>
+<p><a href="https://github.com/grafana/grafana/blob/main/docs/sources/datasources/prometheus/query-editor/_index.md">Source · grafana/grafana</a></p>
+<h4 id="ref-45-prometheus-query-editor">Prometheus query editor</h4>
+<p>The Prometheus query editor lets you write PromQL queries against your Prometheus-compatible data sources. It includes a visual query builder for constructing queries without writing PromQL, a code editor with autocomplete and syntax highlighting, and configurable output formats for different visualization types.</p>
+<p>You can access the query editor from the Explore page or from any dashboard panel by hovering over the panel and clicking the Edit visualization icon in the actions tooltip. For general documentation on querying data sources in Grafana, refer to Query and transform data.</p>
+<p>Builder mode: Visual interface for constructing queries without writing PromQL directly.</p>
+<p>Code mode: Text editor with autocomplete for writing PromQL directly.</p>
+<p>Grafana synchronizes both modes, allowing you to switch between them. Grafana also displays a warning message if it detects an issue with the query while switching modes.</p>
+<h4 id="ref-46-query-options">Query options</h4>
+<p>The following options are available in both Builder and Code modes. They control how the query is executed and how results are displayed.</p>
+<h4 id="ref-47-legend">Legend</h4>
+<p>Controls the display name for time series in the panel legend.</p>
+<p>Auto: Displays unique labels only, hiding labels that are common across all returned series. This produces cleaner legends when many series share the same labels.</p>
+<p>Verbose: Displays all label names for every series.</p>
+<p>Custom: Lets you define the legend using label templates. For example, <code> </code> is replaced with the value of the <code>hostname</code> label. To switch to a different legend mode, clear the input and click outside the field.</p>
+<h4 id="ref-48-min-step">Min step</h4>
+<p>Sets the minimum interval between data points returned by the query. For example, setting this to <code>1h</code> means data is returned at hourly intervals at minimum. This setting supports the <code>$interval</code> and <code>$rate_interval</code> macros.</p>
+<p>The time range of the query is aligned to the step size, which may adjust the actual start and end times of the returned data.</p>
+<h4 id="ref-49-format">Format</h4>
+<p>Determines how query results are interpreted and displayed in a panel.</p>
+<p>Time series: The default format. Returns data as time-indexed series suitable for graph panels.</p>
+<p>Table: Displays data in a tabular format. Works only in a Table panel.</p>
+<p>Heatmap: Displays histogram-type metrics in a Heatmap panel by converting cumulative histograms to regular ones and sorting the series by bucket boundary.</p>
+<h4 id="ref-50-type">Type</h4>
+<p>Determines the query type.</p>
+<p>Both: The default. Runs both a Range query and an Instant query and returns combined results.</p>
+<p>Range: Returns a set of time series where each series includes multiple data points over the selected time range. Use this for graph visualizations (lines, bars, points, stacked).</p>
+<p>Instant: Returns a single data point per series (the most recent value within the selected time range). Use this for stat panels, tables, or gauges. To visualize instant query results in a time series panel, add a field override with the <code>Transform</code> property set to <code>Constant</code>. For more information, refer to Time Series Transform option.</p>
+<p>An Instant query evaluates the expression once, at the end of the selected time range, and returns a single value per series.</p>
+<h2 id="ref-51-variables-use-dashboards-alert-rule-evaluation">Variables · Use dashboards · Alert rule evaluation</h2>
+<h3 id="ref-52-variables">Variables</h3>
+<p><a href="https://github.com/grafana/grafana/blob/main/docs/sources/visualizations/dashboards/variables/_index.md">Source · grafana/grafana</a></p>
+<p>A variable is a placeholder for a value that you can use in dashboard queries, panel titles, links, and other dashboard elements. When you change the value of a variable, Grafana updates every dashboard element that uses that variable.</p>
+<p>Variables display as drop-down lists—or in some cases text fields—at the top of the dashboard. These controls let viewers change what the dashboard displays without editing the dashboard.</p>
+<p>Variables help you create interactive dashboards that adapt to different contexts. Instead of hard-coding values such as server, application, region, or sensor names, you can define a variable once and reuse it throughout the dashboard.</p>
+<p>Using variables also allows you to single-source dashboards. If you have multiple identical data sources or servers, you can make one dashboard and use variables to change what you are viewing. This reduces dashboard duplication and maintenance.</p>
+<p>Dashboard and panel links</p>
+<p>Some panel options, such as Min, Max, Unit, and thresholds</p>
+<p>Choose the type of variable that matches the value you want viewers to control.</p>
+<p>Add the variable to the dashboard.</p>
+<p>Use the variable in queries, titles, links, panel options, or other dashboard fields.</p>
+<p>Manage the variable order, dependencies, and URL behavior as the dashboard grows.</p>
+<p>To see variable settings, select Editing in the dashboard mode drop-down list, click the Dashboard options icon in the toolbar, and expand the Variables section.</p>
+<h4 id="ref-53-variables-you-create-and-built-in-variables">Variables you create and built-in variables</h4>
+<p>Dashboard-scoped variables: Variables that you create within a dashboard. For configuration steps, refer to Add variables.</p>
+<p>Cross-dashboard variables: Variables already defined by your organization that you can use across dashboards either globally or by folder. For configuration steps, refer to Cross-dashboard variables.</p>
+<p>Built-in variables: Built-in variables that Grafana provides automatically, such as the current time range, dashboard name, organization, or signed-in user. For the full reference, refer to Built-in variables.</p>
+<h4 id="ref-54-variable-types">Variable types</h4>
+<p>Choose a variable type based on how you want Grafana to get the value and how users interact with it.</p>
+<p>For the complete list of variable settings and type-specific steps, refer to Add variables.</p>
+<h4 id="ref-55-variables-in-panel-options">Variables in panel options</h4>
+<p>You can use variables in field options that have a number field, and in the text options listed in this section. Field options are the options in Standard options and the options that a visualization applies to each field, such as axis settings. Most panel-wide options, such as legend, tooltip, and text size settings, don't accept variables, even if they have a number field. Some visualizations support variables in specific options, which their documentation describes. Options that you set with a drop-down list, radio buttons, a switch, or a slider don't accept variables either.</p>
+<h3 id="ref-56-use-dashboards">Use dashboards</h3>
+<p><a href="https://github.com/grafana/grafana/blob/main/docs/sources/visualizations/dashboards/use-dashboards/index.md">Source · grafana/grafana</a></p>
+<p>This topic provides an overview of dashboard features and shortcuts, and describes how to use dashboard search.</p>
+<h4 id="ref-57-dashboard-feature-overview">Dashboard feature overview</h4>
+<p>The dashboard user interface provides a number of features that you can use to customize the presentation of your data.</p>
+<p>The following image and descriptions highlight all dashboard features. Hover your cursor over a number to display information about the dashboard element.</p>
+<h4 id="ref-58-keyboard-shortcuts">Keyboard shortcuts</h4>
+<p>Grafana has a number of keyboard shortcuts available. Press <code>?</code> on your keyboard to display all keyboard shortcuts available in your version of Grafana.</p>
+<p><code>Ctrl+S</code>: Saves the current dashboard.</p>
+<p><code>f</code>: Opens the dashboard finder / search.</p>
+<p><code>d+k</code>: Toggle kiosk mode (hides the menu).</p>
+<p><code>Ctrl+K</code>: Opens the command palette.</p>
+<p><code>Esc</code>: Exits panel when in full screen view or edit mode. Also returns you to the dashboard from dashboard settings.</p>
+<h4 id="ref-59-focused-panel">Focused panel</h4>
+<p>By hovering over a panel with the mouse you can use some shortcuts that will target that panel.</p>
+<p><code>e</code>: Toggle panel edit view</p>
+<p><code>v</code>: Toggle panel full screen view</p>
+<p><code>pu</code>: Copy panel share link</p>
+<p><code>pe</code>: Open share panel embed configuration</p>
+<p><code>ps</code>: Open share panel snapshot configuration</p>
+<h4 id="ref-60-kiosk-mode">Kiosk mode</h4>
+<p>In kiosk mode, the main menu and top navigation bar of a dashboard are hidden. This can be useful if you want to display as much information as possible on the screen or use the dashboard to present information to a wider audience.</p>
+<p>Turn on kiosk mode: Click your user icon and select Enable kiosk mode.</p>
+<p>Turn off kiosk mode: Press <code>Esc</code>.</p>
+<p>To also hide the time picker, variables, links, and other dashboard controls in kiosk mode, turn on Hide controls in kiosk mode in the dashboard settings. For steps on how to update this setting, refer to Hide controls in kiosk mode.</p>
+<h4 id="ref-61-set-dashboard-time-range">Set dashboard time range</h4>
+<p>Grafana provides several ways to manage the time ranges of the data being visualized, for dashboard, panels and also for alerting.</p>
+<p>This section describes supported time units and relative ranges, the common time controls, dashboard-wide time settings, and panel-specific time settings.</p>
+<h4 id="ref-62-time-units-and-relative-ranges">Time units and relative ranges</h4>
+<p>Grafana supports the following time units: <code>s (seconds)</code>, <code>m (minutes)</code>, <code>h (hours)</code>, <code>d (days)</code>, <code>w (weeks)</code>, <code>M (months)</code>, <code>Q (quarters)</code> and <code>y (years)</code>.</p>
+<p>The minus operator enables you to step back in time, relative to the current date and time, or <code>now</code>. If you want to display the full period of the unit (day, week, month, etc...), append <code>/</code> to the end. To view fiscal periods, use <code>fQ (fiscal quarter)</code> and <code>fy (fiscal year)</code> time units.</p>
+<p>The plus operator enables you to step forward in time, relative to now. For example, you can use this feature to look at predicted data in the future.</p>
+<p>now+n for future timestamps.</p>
+<p>now-1n/n for "start of n until end of n" because this is an absolute timestamp.</p>
+<h4 id="ref-63-common-time-range-controls">Common time range controls</h4>
+<p>The dashboard and panel time controls have a common UI.</p>
+<h4 id="ref-64-current-time-range">Current time range</h4>
+<p>The current time range, also called the <em>time picker</em>, shows the time range currently displayed in the dashboard or panel you are viewing.</p>
+<p>Hover your cursor over the field to see the exact time stamps in the range and their source (such as the local browser).</p>
+<h3 id="ref-65-alert-rule-evaluation">Alert rule evaluation</h3>
+<p><a href="https://github.com/grafana/grafana/blob/main/docs/sources/alerting/fundamentals/alert-rule-evaluation/_index.md">Source · grafana/grafana</a></p>
+<p>Evaluation group: how frequently the alert rule is evaluated.</p>
+<p>Pending period: how long the condition must be met to start firing.</p>
+<p>Keep firing for: how long the alert continues to fire after the condition is no longer met.</p>
+<p>These settings affect how alert instances progress through their lifecycle.</p>
+<h4 id="ref-66-alerting-lifecycle">Alerting lifecycle</h4>
+<p>Each alert rule can generate one or more alert instances.</p>
+<p>Annotations: for example, the summary or description shown with the alert.</p>
+<p>Evaluation interval: how often the evaluation group the rule belongs to is evaluated.</p>
+<p>Evaluation group: the name of the evaluation group a rule belongs to, and its position among the other rules in that group. Moving a rule to a different folder still resets its instances.</p>
+<p>Pending period: how long the condition must be met before the alert starts firing.</p>
+<p>Keep firing for: how long the alert keeps firing after the condition is no longer met.</p>
+<p>Missing series evaluations to resolve: how many consecutive evaluations a series can be missing before its alert instance resolves.</p>
+<p>Threshold value, comparison function, or recovery threshold: this applies only when a Threshold expression is the alert condition. For example, changing Is above to Is below doesn't reset the state either. Refer to that section for details.</p>
+<p>The No Data and Error states are supported only for Grafana-managed alert rules. Refer to No Data and Error states to customize their default behavior for triggering a dedicated alert.</p>
+<h4 id="ref-67-notification-routing">Notification routing</h4>
+<p>When they transition to the Alerting state.</p>
+<p>When they transition to Normal state and marked as <code>Resolved</code>, either from the Alerting or Recovering state.</p>
+<h4 id="ref-68-evaluation-group">Evaluation group</h4>
+<p>Every alert rule and recording rule is assigned to an evaluation group. Each evaluation group contains an evaluation interval that determines how frequently the rule is checked. For instance, the evaluation may occur every <code>10s</code>, <code>30s</code>, <code>1m</code>, <code>10m</code>, etc.</p>
+<p>Rules can be evaluated concurrently or sequentially. For details, see How rules are evaluated within a group.</p>
+<h4 id="ref-69-pending-period">Pending period</h4>
+<p>You can set a Pending period to prevent unnecessary notifications caused by temporary issues.</p>
+<p>When an alerting condition is met, the alert instance enters the Pending state. It remains in this state while any alerting condition is met during the configured pending period. After the pending period has elapsed, the alert transitions to the state corresponding to the last evaluation.</p>
+<p>This ensures the condition breach is stable before the alert transitions to the Alerting state and routed for notification.</p>
+<p>You can also set the Pending period to zero to skip the Pending state entirely and transition immediately to the Alerting, No Data, or Error state.</p>
+<h4 id="ref-70-keep-firing-for">Keep firing for</h4>
+<p>You can set a Keep firing for period to avoid repeated firing-resolving-firing notifications caused by flapping conditions.</p>
+<h2 id="ref-71-annotation-label-queries-conditions-advanced-variables">Annotation label · Queries conditions · Advanced variables</h2>
+<h3 id="ref-72-annotation-label">Annotation label</h3>
+<p><a href="https://github.com/grafana/grafana/blob/main/docs/sources/alerting/fundamentals/alert-rules/annotation-label.md">Source · grafana/grafana</a></p>
+<h4 id="ref-73-labels-and-annotations">Labels and annotations</h4>
+<p>Labels are used to differentiate an alert from all other alerts and decide how to manage them.</p>
+<p>Annotations provide extra details for alert responders to help them understand and address potential issues.</p>
+<h4 id="ref-74-labels">Labels</h4>
+<p>Labels are unique identifiers of an alert instance. You can use them for searching, silencing, and routing notifications.</p>
+<p>Examples of labels are <code>server=server1</code> or <code>team=backend</code>. Each alert rule can have more than one label and the complete set of labels for an alert rule is called its label set. It is this label set that identifies the alert.</p>
+<p>The complete set of labels for an alert is what uniquely identifies an alert instance.</p>
+<p>The alerting UI shows labels for every alert instance generated during evaluation of that rule.</p>
+<p>Notification policies and silences use labels to match alert instances and route them to contact points or stop their notifications.</p>
+<p>Contact points can include information from labels in notification messages.</p>
+<h4 id="ref-75-label-types">Label types</h4>
+<p>Labels that you manually configure in the alert rule to identify the generated alert instances and manage the alerts. Common custom labels, depending on the use case, are: <code>severity</code>, <code>priority</code>, <code>team</code>, and <code>service</code>.</p>
+<p>Additionally, you can use a template to customize the label value and generate dynamic values from query data.</p>
+<p>Query labels are labels returned by the data source query.</p>
+<p>Query labels can generate multiple alert instances from the same alert rule, helping to distinguish alerts from different data. In this example, the <code>instance</code> label generates an alert instance for each server.</p>
+<p><code>alertname</code>: the name of the alert rule.</p>
+<p><code>grafana_folder</code>: the title of the folder containing the alert.</p>
+<p>Labels prefixed with <code>grafana_</code> are reserved by Grafana for special use. You can disable reserved labels via the <code>unified_alerting.reserved_labels</code> option.</p>
+<p>Ensure the label set for an alert does not have two or more labels with the same name.</p>
+<p>If a configured label has the same name as a data source query label, it replaces the data source label.</p>
+<p>If a configured label has the same name as a reserved label, it is omitted.</p>
+<p>ASCII characters are replaced with <code>_</code>.</p>
+<p>All other characters are replaced with their lower-case hex representation. If this is the first character, it's prefixed with <code>_</code>.</p>
+<p>If multiple label keys are sanitized to the same value, the duplicates have a short hash of the original label appended as a suffix.</p>
+<h4 id="ref-76-annotations">Annotations</h4>
+<p>Annotations add additional information to alert instances, helping responders identify and address potential issues.</p>
+<h3 id="ref-77-queries-conditions">Queries conditions</h3>
+<p><a href="https://github.com/grafana/grafana/blob/main/docs/sources/alerting/fundamentals/alert-rules/queries-conditions.md">Source · grafana/grafana</a></p>
+<h4 id="ref-78-queries-and-conditions">Queries and conditions</h4>
+<p>In Grafana, queries fetch and transform data from data sources, which include databases like MySQL or PostgreSQL, time series databases like Prometheus or InfluxDB, and services like Amazon CloudWatch or Azure Monitor.</p>
+<p>A query that specifies the data to retrieve from a data source, with the syntax depending on the type of data source used.</p>
+<p>A condition that must be met before the alert rule fires.</p>
+<p>Optional expressions to perform transformations on the retrieved data.</p>
+<p>Alerting periodically runs the queries and expressions, evaluating the condition. If the condition is breached, an alert instance is triggered for each time series.</p>
+<h4 id="ref-79-data-source-queries">Data source queries</h4>
+<p>Alerting queries are the same as the queries used in Grafana panels, but Grafana-managed alerts are limited to querying data sources that have Alerting enabled.</p>
+<p>Queries in Grafana can be applied in various ways, depending on the data source and query language being used. Each data source’s query editor provides a customized user interface to help you write queries that take advantage of its unique capabilities. For details about query editors and syntax in Grafana, refer to Query and transform data.</p>
+<p>Time series data — The query returns a collection of time series, where each series must be reduced to a single numeric value for evaluating the alert condition.</p>
+<p>Tabular data — The query must return data in a table format with only one numeric column. Each row must have a value in that column, used to evaluate the alert condition. See a tabular data example.</p>
+<p>Each time series or table row is evaluated as a separate alert instance.</p>
+<h4 id="ref-80-alert-condition">Alert condition</h4>
+<p>The alert condition is the query or expression that determines whether the alert fires or not depending whether the value satisfies the specified comparison. There can be only one condition which determines the triggering of the alert.</p>
+<p>If the queried data meets the defined condition, Grafana fires the alert.</p>
+<p>When using Default options, the <code>When</code> input reduces the query data, and the last input defines the threshold condition.</p>
+<p>When using Advanced options, you have to choose one of your queries or expressions as the alert condition.</p>
+<p>Expressions are only available for Grafana-managed alerts and when the Advanced options are enabled.</p>
+<p>In Grafana, expressions allow you to perform calculations, transformations, or aggregations on queried data. They modify existing metrics through mathematical operations, functions, or logical expressions.</p>
+<p>With expression queries, you can perform tasks such as calculating the percentage change between two values, applying functions like logarithmic or trigonometric functions, aggregating data over specific time ranges or dimensions, and implementing conditional logic to handle different scenarios.</p>
+<h4 id="ref-81-reduce">Reduce</h4>
+<p>Aggregates time series values within the selected time range into a single number.</p>
+<p>Reduce takes one or more time series and transforms each series into a single number, which can then be compared in the alert condition.</p>
+<p>The following aggregations functions are included: <code>Min</code>, <code>Max</code>, <code>Mean</code>, <code>Median</code>, <code>Sum</code>, <code>Count</code>, and <code>Last</code>. For more details, refer to the Reduce documentation.</p>
+<h4 id="ref-82-math">Math</h4>
+<p>Performs free-form math functions/operations on time series data and numbers. For example, <code>$A + 1</code> or <code>$A * 100</code>.</p>
+<h3 id="ref-83-advanced-variables">Advanced variables</h3>
+<p><a href="https://github.com/grafana/grafana/blob/main/docs/sources/visualizations/dashboards/variables/advanced-variables.md">Source · grafana/grafana</a></p>
+<h4 id="ref-84-advanced-variable-configurations">Advanced variable configurations</h4>
+<p>Multi-property variables: Map one logical value to multiple source-specific values.</p>
+<p>Chained variables: Update the options in one variable based on the selections in another.</p>
+<p>Regular expression filtering: Filter the values returned by a variable query.</p>
+<p>These configurations are useful for dashboards that span multiple environments, data sources, regions, clusters, namespaces, or other hierarchical data.</p>
+<h4 id="ref-85-multi-property-variables">Multi-property variables</h4>
+<p>If a multi-source dashboard uses multiple values for the same logical concept, such as an environment identified as <code>dev</code> in one source and <code>development</code> in another, use a multi-property variable to reference those values from one variable. This lets you map related identifiers together and reference the property you need in panels and queries.</p>
+<p>To do so, configure a JSON array in which each object can have any number of properties. Then, you can reference any of the properties as you use those variables.</p>
+<h4 id="ref-86-multi-property-custom-variables">Multi-property custom variables</h4>
+<p>To create a custom variable with multiple properties, define a JSON array, like this:</p>
+<pre><code class="language-json">[
+  { "value": "1", "text": "Development", "aws": "dev", "azure": "development", "google": "googledev" },
+  { "value": "2", "text": "Staging", "aws": "stag", "azure": "staging", "google": "googlestag" },
+  { "value": "3", "text": "Production", "aws": "prod", "azure": "production", "google": "googleprod" }
+]
+</code></pre>
+<h4 id="ref-87-multi-property-query-variables">Multi-property query variables</h4>
+<p>Because query configuration is different for each data source, there's no one way to set up a JSON array to create a multi-property query variable. For PostgreSQL, refer to PostgreSQL template variables. For other data sources, refer to the relevant Data sources documentation for preinstalled data source plugins. For configuration information on all other data source plugins, refer to the Plugins documentation.</p>
+<h4 id="ref-88-chained-variables">Chained variables</h4>
+<p><em>Chained variables</em>, also called <em>linked variables</em> or <em>nested variables</em>, are query variables with one or more other variables in their variable query.</p>
+<p>Chained variables create dependent relationships where the options available in one variable depend on the selections made in another. This pattern enables cascading filters that help users drill down through hierarchical data structures.</p>
+<p>Cascading filter patterns are common in multi-tier filtering scenarios such as region &gt; cluster &gt; namespace &gt; pod. Each level narrows the available options based on the previous selection, creating an intuitive navigation experience through your infrastructure or data hierarchy.</p>
+<p>Technically, there is no limit to how many variables you can chain together, but the more links you have, the greater the query load.</p>
+<h4 id="ref-89-grafana-play-dashboard-examples">Grafana Play dashboard examples</h4>
+<p>The following Grafana Play dashboards contain chained variables. To view the variables and their settings, select Editing in the dashboard mode drop-down list, click the Dashboard options icon in the toolbar, and expand the Variables section. Both examples are expanded in the following section.</p>
+<p>Templating - Nested Variables Drilldown</p>
+<p>While the examples are data source-specific, the concepts can be applied broadly.</p>
+<h4 id="ref-90-templating-nested-variables-drilldown-example-explained">Templating - Nested Variables Drilldown example explained</h4>
+<p>In this example, there are several data centers. Each data center has a different set of servers, and each server has a different set of pods. The example uses the TestData data source, whose variable queries use dot-separated paths with <code>*</code> wildcards, similar to Graphite metric paths.</p>
+<p>You could make separate variables for data centers, servers, and pods, but then you have to know which server belongs to which data center, and which pod runs on which server. A better solution is to use one variable to filter the next. In this example, when you change the value of the <code>datacenter</code> variable, it changes the drop-down options returned by the <code>server</code> variable. When you change the value of the <code>server</code> variable, it changes the drop-down options returned by the <code>pod</code> variable. All three variables use the Multi-value option and Include all option, so you can select some or all options at any time.</p>
+<h2 id="ref-91-built-in-variables-notification-policies-add-template-variab">Built in variables · Notification policies · Add template variables</h2>
+<h3 id="ref-92-built-in-variables">Built in variables</h3>
+<p><a href="https://github.com/grafana/grafana/blob/main/docs/sources/visualizations/dashboards/variables/built-in-variables.md">Source · grafana/grafana</a></p>
+<h4 id="ref-93-built-in-variables">Built-in variables</h4>
+<p>Grafana has built-in variables that you can use in expressions in the query editor. These variables are globally-scoped so you can use them in any dashboard. This page lists them in alphabetical order and defines them. Most variables are useful in queries, dashboard links, panel links, and data links—but some, like <code>$__url_time_range</code>, are only intended for use in links, not query editors.</p>
+<h4 id="ref-94-dashboard">$__dashboard</h4>
+<p>This variable is the name of the current dashboard.</p>
+<h4 id="ref-95-from-and-to">$__from and $__to</h4>
+<p>Grafana has built-in time range variables: <code>$from</code> and <code>$to</code>. They're always interpolated as epoch milliseconds by default, but you can control date formatting.</p>
+<p>The syntax above also works with <code>${__to}</code>.</p>
+<h4 id="ref-96-interval">$__interval</h4>
+<p>You can use the <code>$__interval</code> variable as a parameter to group by time for InfluxDB, MySQL, Postgres, and MSSQL; as a Date histogram interval for Elasticsearch; or as a <em>summarize</em> function parameter for Graphite.</p>
+<p>Grafana automatically calculates an interval that you can use to group by time in queries. When there are more data points than a graph can show, grouping by a larger interval makes queries more efficient. Grouping by 1 day is more efficient than grouping by 10s when you look at 3 months of data. The graph looks the same, and the query is faster. Grafana calculates <code>$__interval</code> from the time range and the graph width in pixels.</p>
+<p>For example, when the time range is 1 hour and the graph is full screen, then the interval might be calculated to <code>2m</code> - points are grouped in 2 minute intervals. If the time range is 6 months and the graph is full screen, then the interval might be <code>1d</code> (1 day) - points are grouped by day.</p>
+<p>In the InfluxDB data source, the legacy variable <code>$interval</code> is the same variable. You should use <code>$__interval</code> instead.</p>
+<p>The InfluxDB and Elasticsearch data sources have <code>Group by time interval</code> fields that are used to hard code the interval or set the minimum limit for the <code>$__interval</code> variable by using the <code>&amp;gt;</code> syntax, for example <code>&amp;gt;10m</code>.</p>
+<h4 id="ref-97-interval-ms">$__interval_ms</h4>
+<p>This variable is the <code>$interval</code> variable in milliseconds, not a time interval formatted string. For example, if the <code>$interval</code> is <code>20m</code> then the <code>$__interval_ms</code> is <code>1200000</code>.</p>
+<h4 id="ref-98-name">$__name</h4>
+<p>This variable is only available in the Singlestat panel and you can use it in the prefix or suffix fields on the Options tab. Grafana replaces the variable with the series name or alias.</p>
+<p>The Singlestat panel is no longer available from Grafana 8.0.</p>
+<h4 id="ref-99-namespace">$__namespace</h4>
+<p>This variable is the Kubernetes namespace that Grafana uses internally to identify the current organization. In Grafana Cloud, the value might be <code>stacks-123</code>. In self-managed Grafana, it's <code>default</code> for the default organization and <code>org-</code> for other organizations. Use the variable in API URLs that require an organization namespace, such as <code>/apis///namespaces/${__namespace}/</code>.</p>
+<p>This variable is only interpolated in dashboards. In Explore, alert rule query editors, and other views outside a dashboard, it's left as written.</p>
+<h4 id="ref-100-org">$__org</h4>
+<p>This variable is the ID of the current organization. <code>${__org.name}</code> is the name of the current organization.</p>
+<h4 id="ref-101-range">$__range</h4>
+<p>Currently only supported for Prometheus and Loki data sources. This variable represents the range for the current dashboard. It's calculated by <code>to - from</code>. It has a millisecond and a second representation called <code>$range_ms</code> and <code>$range_s</code>.</p>
+<h3 id="ref-102-notification-policies">Notification policies</h3>
+<p><a href="https://github.com/grafana/grafana/blob/main/docs/sources/alerting/fundamentals/notifications/notification-policies.md">Source · grafana/grafana</a></p>
+<p>Notification policies provide you with a flexible way of designing how to handle notifications and minimize alert noise.</p>
+<p>Using label matchers, alert instances are routed to notification policies. The notification policy can then group multiple alert instances into a single notification and deliver it to the contact point.</p>
+<p>The root of the notification policy tree is the Default notification policy.</p>
+<p>Each policy can have child policies.</p>
+<p>Each policy can have sibling policies, sharing the same parent and hierarchical level.</p>
+<p>Each policy consists of a set of label matchers (0 or more) that specify which alerts they are or aren't interested in handling. A matching policy refers to a notification policy with label matchers that match the alert instance’s labels.</p>
+<p>Use labels and label matchers to link alert rules to notification policies and silences. This allows for a flexible way to manage your alert instances, specify which policy should handle them, and which alerts to silence.</p>
+<p>A label matcher consists of 3 distinct parts, the label, the value and the operator.</p>
+<p>The Label field is the name of the label to match. It must exactly match the label name.</p>
+<p>The Value field matches against the corresponding value for the specified Label name. How it matches depends on the Operator value.</p>
+<p>If you are using multiple label matchers, they are combined using the AND logical operator. This means that all matchers must match to link a rule to a policy.</p>
+<p>By default, Grafana uses a single notification policy tree for all alert routing. You can also create multiple notification policy trees to split routing logic into separate, independently managed trees.</p>
+<p>A label matcher defined as <code>foo=bar</code> matches this alert rule.</p>
+<p>A label matcher defined as <code>foo!=bar</code> does <em>not</em> match this alert rule.</p>
+<p>A label matcher defined as <code>id=[0-9]+</code> matches this alert rule.</p>
+<p>A label matcher defined as <code>baz![0-9]+</code> matches this alert rule.</p>
+<p>Two label matchers defined as <code>foo=bar</code> and <code>id=[0-9]+</code> match this alert rule.</p>
+<p>You can also write label matchers to exclude labels.</p>
+<p>Here is an example that shows how to exclude the label <code>Team</code>. You can choose between any of the values below to exclude labels.</p>
+<p>For a practical example of routing with notification policies, refer to our Getting Started with Alert Instances and Notification Routing tutorial.</p>
+<h4 id="ref-103-routing">Routing</h4>
+<p>To determine which notification policies handle an alert instance, the system looks for matching policies starting from the top of the tree—beginning with the default notification policy.</p>
+<p>If a matching policy is found, the system continues to evaluate its child policies in the order they are displayed. If a child policy matches the alert, the system then evaluates its child policies recursively until no more matching child policies are found. In this case, only the deepest matching child policy handles the alert instance.</p>
+<p>By default, once a matching policy is found, the system does not continue to look for sibling policies. If you want sibling policies of one matching policy to handle the alert instance as well, then enable Continue matching siblings on the particular matching policy.</p>
+<h3 id="ref-104-add-template-variables">Add template variables</h3>
+<p><a href="https://github.com/grafana/grafana/blob/main/docs/sources/visualizations/dashboards/variables/add-template-variables.md">Source · grafana/grafana</a></p>
+<h4 id="ref-105-add-variables">Add variables</h4>
+<p>You can create your own variables within any dashboard, and these variables are specific to the dashboard in which you create them. For information on variables that you can use across dashboards, refer to the Cross-dashboard variables documentation.</p>
+<p>In Grafana 13.1, Ad hoc filters were renamed Filter and Group by and extended by adding grouping for Prometheus and Loki data sources. However, in the dashboard schema, they're still referred to as <code>"kind": "AdhocVariable"</code>.</p>
+<p>For information on the Filter and Group by feature, refer to the documentation.</p>
+<h4 id="ref-106-enter-general-options-for-any-variable">Enter general options for any variable</h4>
+<p>Navigate to the dashboard you want to update.</p>
+<p>Select Editing in the dashboard mode drop-down list.</p>
+<p>You can also click the Add variable plus sign icon at the top of the dashboard.</p>
+<p>Choose a variable type from the list.</p>
+<p>You can update the variable type by clicking Change type in the sidebar.</p>
+<p>(Optional) To share the variable with other dashboards, select Folder or Global under Scope.</p>
+<p>The Scope option appears only if you have permission to create cross-dashboard variables. For more information, refer to Create cross-dashboard variables from a dashboard.</p>
+<p>Enter a Name for the variable.</p>
+<p>(Optional) In the Label field, enter the display name for the variable drop-down list.</p>
+<p>If you leave this empty, then Grafana uses the variable name.</p>
+<p>(Optional) In the Description field, enter a description of the variable. The description appears as an info icon tooltip next to the variable name on the dashboard.</p>
+<p>Descriptions support links. You can use Markdown-style links like link text, or paste bare URLs like  Only http and https URLs render as clickable links—other protocols display as plain text.</p>
+<p>Above dashboard - The variable drop-down list displays above the dashboard with the variable Name or Label value. This is the default.</p>
+<p>Above dashboard, label hidden - The variable drop-down list displays above the dashboard, but without showing the name of the variable.</p>
+<p>Controls menu - The variable displays in the dashboard controls menu instead of above the dashboard. The dashboard controls menu appears as a button in the dashboard toolbar.</p>
+<p>Hidden - No variable drop-down list displays on the dashboard.</p>
+<h4 id="ref-107-variable-best-practices">Variable best practices</h4>
+<p>Variable drop-down lists display in the order in which they're listed in the Variables section of the sidebar, so put the variables that you change often at the top, so they're shown first.</p>
+<p>Select the Include All Option checkbox.</p>
+<p>In the Custom all value field, enter a value like <code>.+</code>.</p>
+<h4 id="ref-108-add-a-query-variable">Add a query variable</h4>
+<p>Query variables enable you to write a data source query that can return a list of metric names, tag values, or keys. For example, a query variable might return a list of server names, sensor IDs, or data centers. The variable values change as they dynamically fetch options with a data source query.</p>
+<h2 id="ref-109-group-alert-notifications-cross-dashboard-variables-best-pra">Group alert notifications · Cross dashboard variables · Best practices</h2>
+<h3 id="ref-110-group-alert-notifications">Group alert notifications</h3>
+<p><a href="https://github.com/grafana/grafana/blob/main/docs/sources/alerting/fundamentals/notifications/group-alert-notifications.md">Source · grafana/grafana</a></p>
+<p>Grouping in Grafana Alerting allows you to batch relevant alerts together into a smaller number of notifications. This is particularly important if notifications are delivered to first-responders, such as engineers on-call, where receiving lots of notifications in a short period of time can be overwhelming. In some cases, it can negatively impact a first-responder's ability to respond to an incident. For example, consider a large outage where many of your systems are down. In this case, grouping can be the difference between receiving 1 phone call and 100 phone calls.</p>
+<p>For a practical example of grouping, refer to our Getting Started with Grouping tutorial.</p>
+<h4 id="ref-111-group-notifications">Group notifications</h4>
+<p>Grouping combines similar alert instances within a specific period into a single notification, reducing alert noise.</p>
+<p>Grafana Alerting uses alert group for this temporary notification batch. In Grafana IRM, the same term refers to a persistent object with a status, responders, and an escalation chain.</p>
+<p>The <code>Group by</code> option specifies the criteria for grouping incoming alerts within the policy. The default is by alert rule.</p>
+<p>Timing options determine when and how often to send the notification.</p>
+<p>Alert instances are grouped together if they have the same exact label values for the labels configured in the <code>Group by</code> option.</p>
+<p><code>alertname:foo, team=frontend</code>, and <code>alertname:bar, team=frontend</code> are in one group.</p>
+<p><code>alertname:foo, team=frontend</code>, and <code>alertname:qux, team=backend</code> are in another group.</p>
+<h4 id="ref-112-group-by-alert-rule-or-labels">Group by alert rule or labels</h4>
+<p>By default, notification policies in Grafana group alerts by the alert rule. Specifically, they are grouped using the <code>alertname</code> and <code>grafana_folder</code> labels, as alert rule names are not unique across folders.</p>
+<p>If you want to group alerts by other labels, something other than the alert rule, change the <code>Group by</code> option to any other combination of labels.</p>
+<h4 id="ref-113-a-single-group-for-all-alerts">A single group for all alerts</h4>
+<p>If you want to group all alerts handled by the notification policy in a single group (without grouping notifications by alert rule or other labels), leave <code>Group by</code> empty in the Default policy.</p>
+<h4 id="ref-114-disable-grouping">Disable grouping</h4>
+<p>If you want to receive every alert as a separate notification, you can do so by grouping by a special label called <code>...</code>, ensuring that other labels are not present.</p>
+<h4 id="ref-115-timing-options">Timing options</h4>
+<p>Group wait: the time to wait before sending the first notification for a new group of alerts.</p>
+<p>Group interval: the time to wait before sending a notification about changes in the alert group.</p>
+<p>Repeat interval: the time to wait before sending a notification if the group has not changed since the last notification.</p>
+<p>These timers reduce the number of notifications sent. By delaying the delivery of notifications, incoming alerts can be grouped into just one notification instead of many.</p>
+<h4 id="ref-116-group-wait">Group wait</h4>
+<p>Group wait is the duration Grafana waits before sending the first notification for a new group of alerts.</p>
+<p>This option helps reduce the number of notifications sent for related alerts occurring within a short time frame. The longer the group wait, the more time other alerts have to be included in the initial notification of the new group. The shorter the group wait, the earlier the first notification is sent, but at the risk of not including some alerts.</p>
+<h3 id="ref-117-cross-dashboard-variables">Cross dashboard variables</h3>
+<p><a href="https://github.com/grafana/grafana/blob/main/docs/sources/visualizations/dashboards/variables/cross-dashboard-variables.md">Source · grafana/grafana</a></p>
+<h4 id="ref-118-cross-dashboard-variables">Cross-dashboard variables</h4>
+<p>Unlike variables that are specific to the dashboard in which you build them, you can create <em>cross-dashboard variables</em> for use across multiple dashboards. These variables help ensure consistent naming across your organization and eliminate the need to re-create the same variables every time you add a new dashboard.</p>
+<p>Globally: Available to all dashboards in the organization.</p>
+<p>By folder: Available only to the dashboards in the same folder as the variable.</p>
+<p>When you add cross-dashboard variables to a dashboard, only the ones that share the same scope as your dashboard are available for you to select.</p>
+<p>Variables in other folders aren't available to that dashboard.</p>
+<h4 id="ref-119-create-cross-dashboard-variables">Create cross-dashboard variables</h4>
+<p>The Variables page: Create a variable without leaving the list of cross-dashboard variables.</p>
+<p>A dashboard: Create a variable while you're editing a dashboard, so you can build its query with the dashboard's time range and data sources. The dashboard starts using the variable right away.</p>
+<h4 id="ref-120-create-cross-dashboard-variables-on-the-variables-page">Create cross-dashboard variables on the Variables page</h4>
+<p>Navigate to Dashboards &gt; Variables.</p>
+<h4 id="ref-121-create-cross-dashboard-variables-from-a-dashboard">Create cross-dashboard variables from a dashboard</h4>
+<p>When you add a new variable to a dashboard, you can set its scope to Folder or Global instead of keeping it on the dashboard. Grafana creates the cross-dashboard variable from the settings you entered, replaces the dashboard's own copy with it, and adds it to the dashboard.</p>
+<p>Permission to create variables (<code>variables:create</code>) and to save the dashboard.</p>
+<p>To create a global variable, the Admin role.</p>
+<p>To create a folder variable, permission to edit the dashboard's folder. The dashboard must already be saved in that folder, not in the root Dashboards folder.</p>
+<p>If you don't meet any of these requirements, the Scope option doesn't appear, and options you can't use are hidden.</p>
+<p>You can also click the Add (plus sign) icon at the top of the dashboard and select Variable.</p>
+<p>Folder: Dashboards in the same folder as this dashboard can use the variable.</p>
+<p>Global: Any dashboard in the organization can use the variable.</p>
+<p>Enter a Name for the variable and configure the rest of its options.</p>
+<p>The name must not already be used by a variable in the scope you chose. For a global variable, the name also must not be used by a variable in the dashboard's folder, because the dashboard would use the folder variable instead.</p>
+<h3 id="ref-122-best-practices">Best practices</h3>
+<p><a href="https://github.com/grafana/grafana/blob/main/docs/sources/visualizations/dashboards/build-dashboards/best-practices/index.md">Source · grafana/grafana</a></p>
+<h4 id="ref-123-grafana-dashboard-best-practices">Grafana dashboard best practices</h4>
+<p>This section provides information about best practices for intermediate Grafana administrators and users about how to build and maintain Grafana dashboards.</p>
+<h4 id="ref-124-common-observability-strategies">Common observability strategies</h4>
+<p>When you have a lot to monitor, like a server farm, you need a strategy to decide what is important enough to monitor. This page describes several common methods for choosing what to monitor.</p>
+<p>A logical strategy allows you to make uniform dashboards and scale your observability platform more easily.</p>
+<h4 id="ref-125-guidelines-for-usage">Guidelines for usage</h4>
+<p>The USE method tells you how happy your machines are, the RED method tells you how happy your users are.</p>
+<p>USE reports on causes of issues.</p>
+<p>RED reports on user experience and is more likely to report symptoms of problems.</p>
+<p>The best practice of alerting is to alert on symptoms rather than causes, so alerting should be done on RED dashboards.</p>
+<h4 id="ref-126-use-method">USE method</h4>
+<p>Utilization - Percent time the resource is busy, such as node CPU usage</p>
+<p>Saturation - Amount of work a resource has to do, often queue length or node load</p>
+<p>Errors - Count of error events</p>
+<p>This method is best for hardware resources in infrastructure, such as CPU, memory, and network devices. For more information, refer to The USE Method.</p>
+<h4 id="ref-127-red-method">RED method</h4>
+<p>Rate - Requests per second</p>
+<p>Errors - Number of requests that are failing</p>
+<p>Duration - Amount of time these requests take, distribution of latency measurements</p>
+<p>This method is most applicable to services, especially a microservices environment. For each of your services, instrument the code to expose these metrics for each component. RED dashboards are good for alerting and SLAs. A well-designed RED dashboard is a proxy for user experience.</p>
+<h4 id="ref-128-the-four-golden-signals">The Four Golden Signals</h4>
+<p>According to the Google SRE handbook, if you can only measure four metrics of your user-facing system, focus on these four.</p>
+<p>This method is similar to the RED method, but it includes saturation.</p>
+<p>Latency - Time taken to serve a request</p>
+<p>Traffic - How much demand is placed on your system</p>
+<p>Errors - Rate of requests that are failing</p>
+<p>Saturation - How "full" your system is</p>
+<h4 id="ref-129-dashboard-management-maturity-model">Dashboard management maturity model</h4>
+<p><em>Dashboard management maturity</em> refers to how well-designed and efficient your dashboard ecosystem is. It's recommended that you periodically review your dashboard setup to gauge where you are and how you can improve.</p>
+<p>Broadly speaking, dashboard maturity can be defined as low, medium, or high.</p>
+<p>Much of the content for this topic was taken from the KubeCon 2019 talk Fool-Proof Kubernetes Dashboards for Sleep-Deprived Oncalls.</p>
+<h4 id="ref-130-low-default-state">Low - default state</h4>
+<p>At this stage, you have no coherent dashboard management strategy. Almost everyone starts here.</p>
+<p>How can you tell you are here?</p>
+<p>Everyone can modify your dashboards.</p>
+<p>Lots of copied dashboards, little to no dashboard reuse.</p>
+<p>One-off dashboards that hang around forever.</p>
+<p>No version control (dashboard JSON in version control).</p>
+<p>Lots of browsing for dashboards, searching for the right dashboard. This means lots of wasted time trying to find the dashboard you need.</p>
+<p>Not having any alerts to direct you to the right dashboard.</p>
+<h4 id="ref-131-medium-methodical-dashboards">Medium - methodical dashboards</h4>
+<p>At this stage, you are starting to manage your dashboard use with methodical dashboards. You might have laid out a strategy, but there are some things you could improve.</p>
+<p>Prevent sprawl by using template variables. For example, you don't need a separate dashboard for each node, you can use query variables. Even better, you can make the data source a template variable too, so you can reuse the same dashboard across different clusters and monitoring backends.</p>
+<h2 id="ref-132-sources-and-reuse">Sources and reuse</h2>
+<p>The extended reference contains selected passages from the projects below. The excerpts have been reorganized, shortened and reformatted for CheatNotes. Their original authors retain copyright. Each adapted portion follows the license listed for its source. The starter examples and practice exercise are separate from those excerpts.</p>
+<ul>
+<li>grafana/grafana contributors — AGPL-3.0</li>
+</ul>
+<p><a href="SOURCES.txt">Source list</a> · <a href="reference-sources.zip">License notices and source materials</a></p>
+
+<!-- POST BODY END -->
+</div>
+<nav class="more-guides" aria-label="Related guides"><strong>More in DevOps Tools</strong><div><a href="../caddy/">Caddy ↗</a><a href="../opentelemetry/">OpenTelemetry ↗</a><a href="../traefik/">Traefik ↗</a><a href="../../#cat-8">View all 20</a></div></nav><div class="neighbors" role="navigation" aria-label="Adjacent cheat sheets"><a rel="prev" href="../gitlab-ci/"><small>← Previous</small><strong>GitLab CI/CD</strong><span>DevOps Tools</span></a><a rel="next" href="../helm/"><small>Next →</small><strong>Helm</strong><span>DevOps Tools</span></a></div><a class="back" href="../../#library">← All cheat sheets</a></div>
+<aside id="outline"><b data-i="onThisPage">On this page</b><a href="#command-guide">Grafana commands</a><a href="#quick-reference">Quick reference</a><a href="#before-you-start">Before you start</a><a href="#starter-files">Starter files</a><a href="#verify-both-services">Verify both services</a><a href="#create-a-scrape-success-panel">Create a scrape success panel</a><a href="#troubleshooting">Troubleshooting</a><a href="#further-reading">Further reading</a><a href="#ref-1-practice-lab">Practice lab</a><a href="#ref-3-grafana-reference">Grafana reference</a><a href="#ref-4-fundamentals-templates-provisioning">Fundamentals · Templates · Provisioning</a><a href="#ref-30-configure-notifications-query-editor">Configure · Notifications · Query editor</a><a href="#ref-51-variables-use-dashboards-alert-rule-evaluation">Variables · Use dashboards · Alert rule evaluation</a><a href="#ref-71-annotation-label-queries-conditions-advanced-variables">Annotation label · Queries conditions · Advanced variables</a><a href="#ref-91-built-in-variables-notification-policies-add-template-variab">Built in variables · Notification policies · Add template variables</a><a href="#ref-109-group-alert-notifications-cross-dashboard-variables-best-pra">Group alert notifications · Cross dashboard variables · Best practices</a><a href="#ref-132-sources-and-reuse">Sources and reuse</a></aside></div>
+<div class="floats"><button class="settings" aria-label="Reading settings" title="Settings"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 7h5m4 0h11M2 17h11m4 0h5"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg></button><a href="#top" aria-label="Back to top">↑</a></div>
+<dialog id="prefs"><div class="cap"><strong data-i="settings">Settings</strong><button data-close aria-label="Close">✕</button></div><div id="options"></div></dialog>
+<dialog id="zoom"><button data-close aria-label="Close">✕</button><img alt="Expanded diagram"></dialog>
+</main>
+<footer><div class="wrap"><div class="columns"><div><a class="brand" href="../../"><img src="../../assets/mark.svg" width="36" height="36" alt="">CheatNotes</a><p>Open-source references for programming, databases, and security.</p><a href="mailto:awjunaid@proton.me">awjunaid@proton.me</a></div><div><h2>Explore</h2><a href="../../#library">Cheat sheets</a><a href="../../#bookmarks">Bookmarks</a><a href="../../about/">About us</a></div><div><h2>Community</h2><a href="../../contribution/">Contribute</a><a href="../../contact/">Contact</a><a href="https://github.com/cheatnotes/cheatnotes">GitHub ↗</a></div><div><h2>Policies</h2><a href="../../privacy-policy/">Privacy policy</a><a href="../../terms-and-conditions/">Terms and conditions</a><a href="https://github.com/cheatnotes/cheatnotes/blob/main/SECURITY.md">Security policy ↗</a></div></div><div class="bottom"><span>© <span id="year">2026</span> Cheat Notes For Dummies</span><div><button id="sharelink">Copy page link</button><a href="#top">Back to top ↑</a></div></div></div></footer><div role="status" id="toast"></div><script defer src="../../assets/common.js"></script>
+<script src="../../assets/vendor/purify.js"></script>
+<script src="../../assets/vendor/marked.js"></script>
+<script src="../../assets/markdown.js"></script>
+<script src="../../assets/reader.js"></script><script>if(location.protocol==='file:')for(const a of document.links){const h=a.getAttribute('href');if(h && /^\.\.?\/[^#]*\/(?:#.*)?$|^\.\.?\/?(?:#.*)?$/.test(h))a.href=h.replace(/\/(?=#|$)/,'/index.html')}</script><script src="../../assets/header.js"></script><script src="../../assets/commands.js"></script><a class="support-fallback" href="https://www.buymeacoffee.com/awjunaid" target="_blank" rel="noopener noreferrer">Buy me a coffee ↗</a>
+<script defer data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="awjunaid" data-description="Support me on Buy me a coffee!" data-message="Support my work and help me create more free cybersecurity, programming, and technical resources." data-color="#FF5F5F" data-position="Right" data-x_margin="18" data-y_margin="18"></script></body></html>

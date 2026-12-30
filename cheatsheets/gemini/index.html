@@ -1,0 +1,1861 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="tR05lOekMlvyW2aQhkb6RSHb5uMJy-KS9ENMnnBA7nk" />
+<meta name="msvalidate.01" content="C478675322B3A175B29EBD6032D910E5" />
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TB678975"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google Gemini API Cheat Sheet | CheatNotes</title>
+<meta name="description" content="Google Gemini API cheat sheet. Generate a JSON task list, validate fields and handle empty Gemini responses with the Google Gen AI SDK.">
+<link rel="canonical" href="https://cheatnotes.github.io/cheatsheets/gemini/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="theme-color" content="#f2fcf6">
+<meta name="application-name" content="CheatNotes">
+<meta name="author" content="CheatNotes">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="CheatNotes">
+<meta property="og:url" content="https://cheatnotes.github.io/cheatsheets/gemini/">
+<meta property="og:title" content="Google Gemini API Cheat Sheet | CheatNotes">
+<meta property="og:description" content="Google Gemini API cheat sheet. Generate a JSON task list, validate fields and handle empty Gemini responses with the Google Gen AI SDK.">
+<meta property="og:image" content="https://cheatnotes.github.io/social-images/gemini.png">
+<meta property="og:image:secure_url" content="https://cheatnotes.github.io/social-images/gemini.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Google Gemini API Cheat Sheet by CheatNotes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Google Gemini API Cheat Sheet | CheatNotes">
+<meta name="twitter:description" content="Google Gemini API cheat sheet. Generate a JSON task list, validate fields and handle empty Gemini responses with the Google Gen AI SDK.">
+<meta name="twitter:image" content="https://cheatnotes.github.io/social-images/gemini-twitter.png">
+<meta name="twitter:image:alt" content="Google Gemini API Cheat Sheet by CheatNotes">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Google Gemini API Cheat Sheet", "description": "Google Gemini API cheat sheet. Generate a JSON task list, validate fields and handle empty Gemini responses with the Google Gen AI SDK.", "url": "https://cheatnotes.github.io/cheatsheets/gemini/", "mainEntityOfPage": "https://cheatnotes.github.io/cheatsheets/gemini/", "author": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/"}, "image": "https://cheatnotes.github.io/social-images/gemini.png", "inLanguage": "en", "keywords": ["Google Gemini API Cheat Sheet", "AI Development", "Google Gemini API examples", "Google Gemini API reference"], "articleSection": "AI Development", "publisher": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/", "logo": "https://cheatnotes.github.io/assets/apple-touch-icon.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CheatNotes", "item": "https://cheatnotes.github.io/"}, {"@type": "ListItem", "position": 2, "name": "AI Development", "item": "https://cheatnotes.github.io/#cat-10"}, {"@type": "ListItem", "position": 3, "name": "Google Gemini API Cheat Sheet", "item": "https://cheatnotes.github.io/cheatsheets/gemini/"}]}]}</script>
+<link rel="stylesheet" href="../../assets/site.css"><meta name="keywords" content="Google Gemini API Cheat Sheet, AI Development, Google Gemini API examples, Google Gemini API reference"><link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/markdown.css">
+<link rel="stylesheet" href="../../assets/header.css">
+<link rel="stylesheet" href="../../assets/commands.css"></head>
+<body id="top">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TB678975" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<header class="mast"><div class="wrap">
+<a class="brand" href="../../" aria-label="CheatNotes home"><img src="../../assets/mark.svg" width="36" height="36" alt=""><span>Cheat<b>Notes</b></span></a>
+<nav aria-label="Main" id="main-nav"><a id="browse" aria-current="true" href="../../#library"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m16 6 4 14" />
+  <path d="M12 6v14" />
+  <path d="M8 8v12" />
+  <path d="M4 4v16" />
+</svg>Cheat sheets</a><a id="saved" href="../../#bookmarks"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+</svg>Bookmarks<span id="count"></span></a><a  href="../../contribution/">Contribute</a><a id="about" href="../../about/">About</a><a class="reach" href="../../contact/">Contact</a></nav>
+<div class="head-tools"><a class="head-find" aria-label="Search cheat sheets" title="Search cheat sheets" href="../../#find-"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" />
+</svg></a>
+<a class="github" href="https://github.com/cheatnotes/cheatnotes.github.io" target="_blank" rel="noopener" aria-label="GitHub repository"><img src="../../assets/github.svg" width="19" height="19" alt=""><span>GitHub</span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg></a>
+<button class="menu-btn" aria-controls="main-nav" aria-expanded="false" aria-label="Open navigation"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <line x1="4" x2="20" y1="12" y2="12" />
+  <line x1="4" x2="20" y1="6" y2="6" />
+  <line x1="4" x2="20" y1="18" y2="18" />
+</svg></button></div>
+</div></header>
+<main id="reader" data-slug="gemini">
+<div id="progressline"></div>
+<div class="strip"><div class="crumbs"><a href="../../">Home</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><a href="../../#cat-10">AI Development</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><strong>Google Gemini API</strong></div>
+<div class="controls"><button id="sides" data-i="docsBtn">Docs</button><button id="tocToggle" data-i="onThisPage">On this page</button><button id="theme">Light</button><button class="settings" data-i="settings">Settings</button></div></div>
+<div class="columns3">
+<aside id="libraryside" aria-label="Cheat sheet navigation"><div class="libhead"><div class="tabbar"><button id="libtab" aria-pressed="true">Library · 182</button><button id="topictab" aria-pressed="false">Topics</button></div><label class="libsearch"><i class="glyph search-icon"></i><input type="search" id="filtertopic" autocomplete="off" aria-label="Search cheat sheets" placeholder="Search sheets…"></label></div><div id="directory"><details data-category="Programming"><summary>Programming<span>27</span></summary><a href="../assembly-language/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../c/"><img src="../../assets/c.svg" width="17" height="17" alt="">C</a><a href="../csharp/"><img src="../../assets/csharp.svg" width="17" height="17" alt="">C#</a><a href="../cpp/"><img src="../../assets/cplusplus.svg" width="17" height="17" alt="">C++</a><a href="../dart/"><img src="../../assets/dart.svg" width="17" height="17" alt="">Dart</a><a href="../erlang/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Erlang</a><a href="../fortran/"><img src="../../assets/icons/sigma.svg" width="17" height="17" alt="">Fortran</a><a href="../go/"><img src="../../assets/go.svg" width="17" height="17" alt="">Go</a><a href="../java/"><img src="../../assets/java.svg" width="17" height="17" alt="">Java</a><a href="../javascript/"><img src="../../assets/javascript.svg" width="17" height="17" alt="">JavaScript</a><a href="../json/"><img src="../../assets/icons/braces.svg" width="17" height="17" alt="">JSON</a><a href="../julia/"><img src="../../assets/icons/orbit.svg" width="17" height="17" alt="">Julia</a><a href="../kotlin/"><img src="../../assets/kotlin.svg" width="17" height="17" alt="">Kotlin</a><a href="../mastering-python/"><img src="../../assets/icons/book-marked.svg" width="17" height="17" alt="">Mastering Python</a><a href="../matlab/"><img src="../../assets/icons/chart-spline.svg" width="17" height="17" alt="">MATLAB</a><a href="../perl/"><img src="../../assets/perl.svg" width="17" height="17" alt="">Perl</a><a href="../php/"><img src="../../assets/php.svg" width="17" height="17" alt="">PHP</a><a href="../powershell-reference/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">PowerShell Essentials</a><a href="../python/"><img src="../../assets/python.svg" width="17" height="17" alt="">Python</a><a href="../r/"><img src="../../assets/icons/chart-scatter.svg" width="17" height="17" alt="">R</a><a href="../ruby/"><img src="../../assets/ruby.svg" width="17" height="17" alt="">Ruby</a><a href="../rust/"><img src="../../assets/rust.svg" width="17" height="17" alt="">Rust</a><a href="../secure-scripting/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">Secure Scripting</a><a href="../swift/"><img src="../../assets/swift.svg" width="17" height="17" alt="">Swift</a><a href="../typescript/"><img src="../../assets/typescript.svg" width="17" height="17" alt="">TypeScript</a><a href="../webassembly/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">WebAssembly</a><a href="../windows-batch/"><img src="../../assets/icons/file-code.svg" width="17" height="17" alt="">Windows Batch</a></details><details data-category="Databases"><summary>Databases<span>13</span></summary><a href="../database-controls/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Hardening</a><a href="../elasticsearch/"><img src="../../assets/elasticsearch.svg" width="17" height="17" alt="">Elasticsearch</a><a href="../mariadb/"><img src="../../assets/mariadb.svg" width="17" height="17" alt="">MariaDB</a><a href="../mongodb/"><img src="../../assets/mongodb.svg" width="17" height="17" alt="">MongoDB</a><a href="../mysql/"><img src="../../assets/mysql.svg" width="17" height="17" alt="">MySQL</a><a href="../nosql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">NoSQL</a><a href="../oracledb/"><img src="../../assets/oracle.svg" width="17" height="17" alt="">Oracle Database</a><a href="../postgresql/"><img src="../../assets/postgresql.svg" width="17" height="17" alt="">PostgreSQL</a><a href="../redis/"><img src="../../assets/redis.svg" width="17" height="17" alt="">Redis</a><a href="../query-design/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">Secure Query Design</a><a href="../sql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">SQL</a><a href="../mssql/"><img src="../../assets/microsoftsqlserver.svg" width="17" height="17" alt="">SQL Server</a><a href="../sqlite/"><img src="../../assets/sqlite.svg" width="17" height="17" alt="">SQLite</a></details><details data-category="Security"><summary>Security<span>25</span></summary><a href="../access-models/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Access Control Models</a><a href="../cryptography/"><img src="../../assets/icons/lock-keyhole.svg" width="17" height="17" alt="">Applied Cryptography</a><a href="../assessment-scope/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Assessment Scope</a><a href="../defensive-tools/"><img src="../../assets/icons/shield-plus.svg" width="17" height="17" alt="">Defensive Security Tools</a><a href="../dependency-audits/"><img src="../../assets/icons/package-check.svg" width="17" height="17" alt="">Dependency Audits</a><a href="../forensic-response/"><img src="../../assets/icons/fingerprint.svg" width="17" height="17" alt="">Forensic Response</a><a href="../framework-controls/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">Framework Security</a><a href="../hardware-controls/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Hardware Protection</a><a href="../js-sql-injection/"><img src="../../assets/icons/file-lock-2.svg" width="17" height="17" alt="">JavaScript SQL Safety</a><a href="../layer-2-security/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Layer 2 Security</a><a href="../layered-controls/"><img src="../../assets/icons/shield.svg" width="17" height="17" alt="">Layered Defenses</a><a href="../osint-ethics/"><img src="../../assets/icons/scale.svg" width="17" height="17" alt="">OSINT Ethics</a><a href="../owasp-checklist/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">OWASP Review Checklist</a><a href="../owasp-concepts/"><img src="../../assets/icons/book-open.svg" width="17" height="17" alt="">OWASP Risk Concepts</a><a href="../owasp-top-10/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">OWASP Top 10</a><a href="../privilege-review/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Privilege Review</a><a href="../responsible-reporting/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Responsible Disclosure</a><a href="../tool-governance/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Security Tool Controls</a><a href="../session-security/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Session Security</a><a href="../startup-audit/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">Startup Auditing</a><a href="../stored-sqli/"><img src="../../assets/icons/database-backup.svg" width="17" height="17" alt="">Stored SQL Injection Prevention</a><a href="../union-sql-injection-attack/"><img src="../../assets/icons/combine.svg" width="17" height="17" alt="">UNION SQL Injection Prevention</a><a href="../web-ctf/"><img src="../../assets/icons/flag.svg" width="17" height="17" alt="">Web CTF Defense</a><a href="../web-assessment/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Web Security Reviews</a><a href="../browser-security/"><img src="../../assets/icons/panels-top-left.svg" width="17" height="17" alt="">XSS Prevention</a></details><details data-category="Computer Science"><summary>Computer Science<span>11</span></summary><a href="../algorithms/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Algorithms &amp; Data Structures</a><a href="../assembly/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../binary-foundations/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Binary Foundations</a><a href="../computer-circuits/"><img src="../../assets/icons/circuit-board.svg" width="17" height="17" alt="">Computer Circuits</a><a href="../hardware/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Hardware</a><a href="../computer-organization/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Organization</a><a href="../computer-vision/"><img src="../../assets/icons/scan-eye.svg" width="17" height="17" alt="">Computer Vision</a><a href="../deep-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Deep Learning</a><a href="../large-language-models/"><img src="../../assets/icons/messages-square.svg" width="17" height="17" alt="">Large Language Models</a><a href="../local-mac/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Local MAC Addresses</a><a href="../machine-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Machine Learning</a></details><details data-category="Infrastructure"><summary>Infrastructure<span>13</span></summary><a href="../cisco-ios/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">Cisco IOS</a><a href="../cloud-systems/"><img src="../../assets/icons/cloud.svg" width="17" height="17" alt="">Cloud Systems</a><a href="../networking/"><img src="../../assets/icons/globe.svg" width="17" height="17" alt="">Computer Networking</a><a href="../container-controls/"><img src="../../assets/icons/container.svg" width="17" height="17" alt="">Container Security</a><a href="../devops/"><img src="../../assets/icons/infinity.svg" width="17" height="17" alt="">DevOps Engineering</a><a href="../industrial-security/"><img src="../../assets/icons/factory.svg" width="17" height="17" alt="">Industrial Security</a><a href="../ip-headers/"><img src="../../assets/icons/layers.svg" width="17" height="17" alt="">IP Packet Headers</a><a href="../network-boundaries/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Network Boundaries</a><a href="../service-ports/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Network Service Ports</a><a href="../tcp-ip/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">TCP/IP</a><a href="../tcpdump/"><img src="../../assets/icons/cable.svg" width="17" height="17" alt="">tcpdump</a><a href="../windows-cmd/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Windows CMD</a><a href="../wireshark/"><img src="../../assets/icons/activity.svg" width="17" height="17" alt="">Wireshark Filters</a></details><details data-category="Further Reading"><summary>Further Reading<span>8</span></summary><a href="../arp-defense/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">ARP Defense</a><a href="../database-systems/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Systems</a><a href="../kali-administration/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Kali Linux Administration</a><a href="../quantum-foundations/"><img src="../../assets/icons/atom.svg" width="17" height="17" alt="">Quantum Mechanics</a><a href="../search-operators/"><img src="../../assets/icons/search.svg" width="17" height="17" alt="">Search Operators</a><a href="../security-reporting/"><img src="../../assets/icons/file-check-2.svg" width="17" height="17" alt="">Security Assessment Reporting</a><a href="../social-engineering-defense/"><img src="../../assets/icons/users-round.svg" width="17" height="17" alt="">Social Engineering Defense</a><a href="../human-brain/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">The Human Brain</a></details><details data-category="Frameworks"><summary>Frameworks<span>20</span></summary><a href="../angular/"><img src="../../assets/icons/fw-angular.svg" width="17" height="17" alt="">Angular</a><a href="../aspnet-core/"><img src="../../assets/icons/fw-aspnet-core.svg" width="17" height="17" alt="">ASP.NET Core</a><a href="../astro/"><img src="../../assets/icons/fw-astro.svg" width="17" height="17" alt="">Astro</a><a href="../django/"><img src="../../assets/icons/fw-django.svg" width="17" height="17" alt="">Django</a><a href="../express/"><img src="../../assets/icons/fw-express.svg" width="17" height="17" alt="">Express.js</a><a href="../fastapi/"><img src="../../assets/icons/fw-fastapi.svg" width="17" height="17" alt="">FastAPI</a><a href="../fastify/"><img src="../../assets/icons/fw-fastify.svg" width="17" height="17" alt="">Fastify</a><a href="../flask/"><img src="../../assets/icons/fw-flask.svg" width="17" height="17" alt="">Flask</a><a href="../flutter/"><img src="../../assets/icons/fw-flutter.svg" width="17" height="17" alt="">Flutter</a><a href="../laravel/"><img src="../../assets/icons/fw-laravel.svg" width="17" height="17" alt="">Laravel</a><a href="../nestjs/"><img src="../../assets/icons/fw-nestjs.svg" width="17" height="17" alt="">NestJS</a><a href="../nextjs/"><img src="../../assets/icons/fw-nextjs.svg" width="17" height="17" alt="">Next.js</a><a href="../nuxt/"><img src="../../assets/icons/fw-nuxt.svg" width="17" height="17" alt="">Nuxt</a><a href="../react/"><img src="../../assets/icons/fw-react.svg" width="17" height="17" alt="">React</a><a href="../rails/"><img src="../../assets/icons/fw-rails.svg" width="17" height="17" alt="">Ruby on Rails</a><a href="../solidjs/"><img src="../../assets/icons/fw-solidjs.svg" width="17" height="17" alt="">SolidJS</a><a href="../spring-boot/"><img src="../../assets/icons/fw-spring-boot.svg" width="17" height="17" alt="">Spring Boot</a><a href="../svelte/"><img src="../../assets/icons/fw-svelte.svg" width="17" height="17" alt="">Svelte</a><a href="../sveltekit/"><img src="../../assets/icons/fw-sveltekit.svg" width="17" height="17" alt="">SvelteKit</a><a href="../vue/"><img src="../../assets/icons/fw-vue.svg" width="17" height="17" alt="">Vue.js</a></details><details data-category="DevOps Tools"><summary>DevOps Tools<span>20</span></summary><a href="../ansible/"><img src="../../assets/icons/ops-ansible.svg" width="17" height="17" alt="">Ansible</a><a href="../argo-cd/"><img src="../../assets/icons/ops-argo-cd.svg" width="17" height="17" alt="">Argo CD</a><a href="../caddy/"><img src="../../assets/icons/ops-caddy.svg" width="17" height="17" alt="">Caddy</a><a href="../circleci/"><img src="../../assets/icons/ops-circleci.svg" width="17" height="17" alt="">CircleCI</a><a href="../docker/"><img src="../../assets/icons/ops-docker.svg" width="17" height="17" alt="">Docker</a><a href="../git/"><img src="../../assets/icons/ops-git.svg" width="17" height="17" alt="">Git</a><a href="../github-actions/"><img src="../../assets/icons/ops-github-actions.svg" width="17" height="17" alt="">GitHub Actions</a><a href="../gitlab-ci/"><img src="../../assets/icons/ops-gitlab-ci.svg" width="17" height="17" alt="">GitLab CI/CD</a><a href="../grafana/"><img src="../../assets/icons/ops-grafana.svg" width="17" height="17" alt="">Grafana</a><a href="../helm/"><img src="../../assets/icons/ops-helm.svg" width="17" height="17" alt="">Helm</a><a href="../jenkins/"><img src="../../assets/icons/ops-jenkins.svg" width="17" height="17" alt="">Jenkins</a><a href="../kubernetes/"><img src="../../assets/icons/ops-kubernetes.svg" width="17" height="17" alt="">Kubernetes</a><a href="../nginx/"><img src="../../assets/icons/ops-nginx.svg" width="17" height="17" alt="">NGINX</a><a href="../opentelemetry/"><img src="../../assets/icons/ops-opentelemetry.svg" width="17" height="17" alt="">OpenTelemetry</a><a href="../opentofu/"><img src="../../assets/icons/ops-opentofu.svg" width="17" height="17" alt="">OpenTofu</a><a href="../podman/"><img src="../../assets/icons/ops-podman.svg" width="17" height="17" alt="">Podman</a><a href="../prometheus/"><img src="../../assets/icons/ops-prometheus.svg" width="17" height="17" alt="">Prometheus</a><a href="../pulumi/"><img src="../../assets/icons/ops-pulumi.svg" width="17" height="17" alt="">Pulumi</a><a href="../terraform/"><img src="../../assets/icons/ops-terraform.svg" width="17" height="17" alt="">Terraform</a><a href="../traefik/"><img src="../../assets/icons/ops-traefik.svg" width="17" height="17" alt="">Traefik</a></details><details data-category="Cloud"><summary>Cloud<span>20</span></summary><a href="../linode/"><img src="../../assets/icons/cl-linode.svg" width="17" height="17" alt="">Akamai Linode</a><a href="../alibaba-cloud/"><img src="../../assets/icons/cl-alibaba-cloud.svg" width="17" height="17" alt="">Alibaba Cloud</a><a href="../aws/"><img src="../../assets/icons/cl-aws.svg" width="17" height="17" alt="">AWS</a><a href="../backblaze/"><img src="../../assets/icons/cl-backblaze.svg" width="17" height="17" alt="">Backblaze B2</a><a href="../cloudflare/"><img src="../../assets/icons/cl-cloudflare.svg" width="17" height="17" alt="">Cloudflare Workers</a><a href="../digitalocean/"><img src="../../assets/icons/cl-digitalocean.svg" width="17" height="17" alt="">DigitalOcean</a><a href="../firebase/"><img src="../../assets/icons/cl-firebase.svg" width="17" height="17" alt="">Firebase Hosting</a><a href="../google-cloud/"><img src="../../assets/icons/cl-google-cloud.svg" width="17" height="17" alt="">Google Cloud</a><a href="../hetzner/"><img src="../../assets/icons/cl-hetzner.svg" width="17" height="17" alt="">Hetzner Cloud</a><a href="../ibm-cloud/"><img src="../../assets/icons/cl-ibm-cloud.svg" width="17" height="17" alt="">IBM Cloud</a><a href="../azure/"><img src="../../assets/icons/cl-azure.svg" width="17" height="17" alt="">Microsoft Azure</a><a href="../netlify/"><img src="../../assets/icons/cl-netlify.svg" width="17" height="17" alt="">Netlify</a><a href="../openstack/"><img src="../../assets/icons/cl-openstack.svg" width="17" height="17" alt="">OpenStack</a><a href="../oracle-cloud/"><img src="../../assets/icons/cl-oracle-cloud.svg" width="17" height="17" alt="">Oracle Cloud Infrastructure</a><a href="../railway/"><img src="../../assets/icons/cl-railway.svg" width="17" height="17" alt="">Railway</a><a href="../render/"><img src="../../assets/icons/cl-render.svg" width="17" height="17" alt="">Render</a><a href="../snowflake/"><img src="../../assets/icons/cl-snowflake.svg" width="17" height="17" alt="">Snowflake</a><a href="../supabase/"><img src="../../assets/icons/cl-supabase.svg" width="17" height="17" alt="">Supabase</a><a href="../vercel/"><img src="../../assets/icons/cl-vercel.svg" width="17" height="17" alt="">Vercel</a><a href="../vultr/"><img src="../../assets/icons/cl-vultr.svg" width="17" height="17" alt="">Vultr</a></details><details data-category="AI Development" open><summary>AI Development<span>25</span></summary><a href="../ai-agents/"><img src="../../assets/icons/cl-ai-agents.svg" width="17" height="17" alt="">AI Agents</a><a href="../ai-coding/"><img src="../../assets/icons/cl-ai-coding.svg" width="17" height="17" alt="">AI-Assisted Coding</a><a href="../claude/"><img src="../../assets/icons/ai-claude.svg" width="17" height="17" alt="">Claude API</a><a href="../claude-code/"><img src="../../assets/icons/ai-claude-code.svg" width="17" height="17" alt="">Claude Code</a><a href="../cursor/"><img src="../../assets/icons/ai-cursor.svg" width="17" height="17" alt="">Cursor</a><a href="../gemini/" aria-current="page" class="current"><img src="../../assets/icons/ai-gemini.svg" width="17" height="17" alt="">Google Gemini API</a><a href="../gradio/"><img src="../../assets/icons/ai-gradio.svg" width="17" height="17" alt="">Gradio</a><a href="../hugging-face/"><img src="../../assets/icons/ai-hugging-face.svg" width="17" height="17" alt="">Hugging Face Transformers</a><a href="../keras/"><img src="../../assets/icons/ai-keras.svg" width="17" height="17" alt="">Keras</a><a href="../langchain/"><img src="../../assets/icons/ai-langchain.svg" width="17" height="17" alt="">LangChain</a><a href="../langgraph/"><img src="../../assets/icons/ai-langgraph.svg" width="17" height="17" alt="">LangGraph</a><a href="../mlflow/"><img src="../../assets/icons/ai-mlflow.svg" width="17" height="17" alt="">MLflow</a><a href="../mcp/"><img src="../../assets/icons/cl-mcp.svg" width="17" height="17" alt="">Model Context Protocol</a><a href="../n8n/"><img src="../../assets/icons/ai-n8n.svg" width="17" height="17" alt="">n8n</a><a href="../ollama/"><img src="../../assets/icons/ai-ollama.svg" width="17" height="17" alt="">Ollama</a><a href="../onnx/"><img src="../../assets/icons/ai-onnx.svg" width="17" height="17" alt="">ONNX Runtime</a><a href="../openai/"><img src="../../assets/icons/ai-openai.svg" width="17" height="17" alt="">OpenAI Responses API</a><a href="../opencv/"><img src="../../assets/icons/ai-opencv.svg" width="17" height="17" alt="">OpenCV</a><a href="../pytorch/"><img src="../../assets/icons/ai-pytorch.svg" width="17" height="17" alt="">PyTorch</a><a href="../qdrant/"><img src="../../assets/icons/ai-qdrant.svg" width="17" height="17" alt="">Qdrant</a><a href="../rag/"><img src="../../assets/icons/cl-rag.svg" width="17" height="17" alt="">Retrieval-Augmented Generation</a><a href="../scikit-learn/"><img src="../../assets/icons/ai-scikit-learn.svg" width="17" height="17" alt="">scikit-learn</a><a href="../streamlit/"><img src="../../assets/icons/ai-streamlit.svg" width="17" height="17" alt="">Streamlit</a><a href="../tensorflow/"><img src="../../assets/icons/ai-tensorflow.svg" width="17" height="17" alt="">TensorFlow</a><a href="../token-efficiency/"><img src="../../assets/icons/cl-token-efficiency.svg" width="17" height="17" alt="">Token Efficiency</a></details></div><div id="topiclinks" hidden><a href="#command-guide">Google Gemini API commands</a><a href="#working-examples">Working examples</a><a href="#requirementstxt">requirements.txt</a><a href="#taskspy">tasks.py</a><a href="#checkpy">check.py</a><a href="#livepy">live.py</a><a href="#ref-1-practice-lab">Practice lab</a><a href="#ref-3-google-gemini-api-reference">Google Gemini API reference</a><a href="#ref-4-python-genai-overview-asynchronous-requests-audio">python-genai overview · Asynchronous requests · Audio</a><a href="#ref-30-batch-mode-caching-counting-tokens">Batch mode · Caching · Counting tokens</a><a href="#ref-64-embeddings-error-handling-function-calling">Embeddings · Error handling · Function calling</a><a href="#ref-95-grounding-json-mode-quickstarts-models">Grounding · JSON mode · Quickstarts · Models</a><a href="#ref-112-prompting-quickstarts-safety">Prompting · Quickstarts · Safety</a><a href="#ref-125-search-grounding-streaming-system-instructions">Search grounding · Streaming · System instructions</a><a href="#ref-142-video-understanding-file-api-rest">Video understanding · File API · Rest</a><a href="#ref-161-websockets-genai-models-chats">Websockets · Genai · Models · Chats</a><a href="#ref-166-files-batches">Files · Batches</a><a href="#ref-169-sources-and-reuse">Sources and reuse</a></div><small role="status" id="none" hidden data-i="noMatches">No matches.</small></aside>
+<div id="paper"><div class="banner">
+<a class="eyebrow" href="../../#cat-10"><img src="../../assets/icons/ai-gemini.svg" alt="">AI Development</a><h1>Google Gemini API Cheat Sheet<span>.</span></h1>
+<p>Generate a JSON task list, validate fields and handle empty Gemini responses with the Google Gen AI SDK.</p>
+<div class="controls"><span class="filetag">HTML</span><a href="README.md"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M10 12.5 8 15l2 2.5" />
+  <path d="m14 12.5 2 2.5-2 2.5" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z" />
+</svg><span data-i="viewSource">View source</span></a><a href="gemini-cheat-sheet.pdf" download><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <polyline points="7 10 12 15 17 10" />
+  <line x1="12" x2="12" y1="15" y2="3" />
+</svg>PDF</a><a download="gemini-starter.zip" href="starter.zip">Starter ZIP</a><a href="reference-sources.zip" download>Sources</a><button id="share" data-i="copyLink">Copy link</button><button id="mark">Bookmark</button></div></div>
+
+<div id="docbody" class="markdown-body">
+<!-- POST BODY START -->
+<p>Generate a JSON task list, validate fields and handle empty Gemini responses with the Google Gen AI SDK.</p>
+<p>Extract action items from meeting notes. Test the response contract with local examples first. Only live.py contacts Google. Set GEMINI_API_KEY and GEMINI_MODEL in your environment for that optional step. Use a model that supports JSON responses. API usage may incur charges.</p>
+<section id="cli-reference"><h2 id="command-guide">Google Gemini API commands</h2><p>Use the Google Gen AI SDK from Bash. Set GEMINI_API_KEY and GEMINI_MODEL using a private environment. Keep RUN_LIVE unset for offline testing. Live requests can transmit prompts and consume quota.</p><p>Start in the examples folder from Starter ZIP. Follow the setup steps once, then choose individual Bash commands by task. Check covers diagnostics. Change includes local writes, service actions and inference requests. Remove marks cleanup. Review file paths, permissions and usage costs before running a command.</p><p><a href="https://ai.google.dev/gemini-api/docs/quickstart">Official reference</a> · 30 commands</p><div class="cli-jump"><a href="#working-examples">3 code examples ↓</a><a href="#cli-group-0">Prepare the workspace</a><a href="#cli-group-1">Run the three included examples</a><a href="#cli-group-2">Request configuration</a><a href="#cli-group-3">Authentication and live calls</a></div><div class="cli-group"><h3 id="cli-group-0">Prepare the workspace</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Use Python 3.12 for the included fixtures. Confirm the interpreter before installing dependencies.</p><pre><code class="language-bash">python --version</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Create a clean environment in the extracted examples folder to avoid dependency conflicts.</p><pre><code class="language-bash">python -m venv .venv</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Select the environment in Bash. Run the remaining Python commands in this shell.</p><pre><code class="language-bash">source .venv/bin/activate</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Verify that the shell resolves Python to the intended virtual environment.</p><pre><code class="language-bash">python -c &#x27;import sys; print(sys.executable)&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Install the direct dependency versions supplied with the examples. Resolve any platform-specific wheel differences before continuing.</p><pre><code class="language-bash">python -m pip install -r requirements.txt</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect the main distribution version, installation path and dependencies.</p><pre><code class="language-bash">python -m pip show google-genai</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Detect inconsistent installed package requirements before importing the library.</p><pre><code class="language-bash">python -m pip check</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Smoke-test the import without making an inference request.</p><pre><code class="language-bash">python -c &#x27;from google.genai import types as T; print(&quot;Import OK&quot;)&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Record the full resolved environment in a new file. Review private package URLs before sharing.</p><pre><code class="language-bash">python -m pip freeze &gt; lab-lock.txt</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Compare installed packages with the environment used to reproduce an issue.</p><pre><code class="language-bash">python -m pip list --format=columns</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-1">Run the three included examples</h3><div class="cli-item" data-effect="Change"><p><strong>Change</strong> Check syntax before running the generate.py example. This does not execute application logic.</p><pre><code class="language-bash">python -m py_compile generate.py</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Generate text with an explicit opt-in. Offline mode prints the configured token limit. Live output depends on the selected model.</p><pre><code class="language-bash">python generate.py</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Check syntax before running the schema.py example. This does not execute application logic.</p><pre><code class="language-bash">python -m py_compile schema.py</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Define a structured response. The sample validates as a city with a two-letter country code.</p><pre><code class="language-bash">python schema.py</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Check syntax before running the parts.py example. This does not execute application logic.</p><pre><code class="language-bash">python -m py_compile parts.py</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Read a multipart response. Both fragments become one sentence.</p><pre><code class="language-bash">python parts.py</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-2">Request configuration</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect only supplied generation fields before issuing a request.</p><pre><code class="language-bash">python -c &#x27;from google.genai import types as T; print(T.GenerateContentConfig(temperature=0.2).model_dump(exclude_none=True))&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check an explicit output budget. Model-specific restrictions still apply.</p><pre><code class="language-bash">python -c &#x27;from google.genai import types as T; print(T.GenerateContentConfig(max_output_tokens=512).max_output_tokens)&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Build a typed text fragment instead of concatenating raw JSON.</p><pre><code class="language-bash">python -c &#x27;from google.genai import types as T; print(T.Part.from_text(text=&quot;Review this&quot;).model_dump(exclude_none=True))&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Verify the user role on a constructed message.</p><pre><code class="language-bash">python -c &#x27;from google.genai import types as T; print(T.Content(role=&quot;user&quot;,parts=[T.Part.from_text(text=&quot;Hi&quot;)]).role)&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check JSON mode before adding a schema.</p><pre><code class="language-bash">python -c &#x27;from google.genai import types as T; print(T.GenerateContentConfig(response_mime_type=&quot;application/json&quot;).response_mime_type)&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Review the SDK timeout value in milliseconds.</p><pre><code class="language-bash">python -c &#x27;from google.genai import types as T; print(T.HttpOptions(timeout=30000).timeout)&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Confirm that only one candidate is being requested.</p><pre><code class="language-bash">python -c &#x27;from google.genai import types as T; print(T.GenerateContentConfig(candidate_count=1).candidate_count)&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Identify the normal completion enum used by response handlers.</p><pre><code class="language-bash">python -c &#x27;from google.genai import types as T; print(T.FinishReason.STOP.value)&#x27;</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-3">Authentication and live calls</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check presence without displaying the credential. This does not verify access.</p><pre><code class="language-bash">test -n &quot;$GEMINI_API_KEY&quot; &amp;&amp; echo &quot;Key is set&quot;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Avoid submitting a request with an empty model name.</p><pre><code class="language-bash">test -n &quot;$GEMINI_MODEL&quot; &amp;&amp; echo &quot;Model is set&quot;</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> List accessible model names to help select a supported model.</p><pre><code class="language-bash">python -c &#x27;from google import genai; import os; c=genai.Client(api_key=os.environ[&quot;GEMINI_API_KEY&quot;]); print([m.name for m in c.models.list()][:10])&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Send a short test input for token counting before estimating a larger request.</p><pre><code class="language-bash">python -c &#x27;from google import genai; import os; c=genai.Client(api_key=os.environ[&quot;GEMINI_API_KEY&quot;]); print(c.models.count_tokens(model=os.environ[&quot;GEMINI_MODEL&quot;],contents=&quot;Test&quot;).total_tokens)&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Opt in to a real generation using the bounded example and your selected model.</p><pre><code class="language-bash">RUN_LIVE=1 python generate.py</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Remove session variables from the current shell. This does not revoke credentials.</p><pre><code class="language-bash">unset GEMINI_API_KEY GEMINI_MODEL</code></pre></div>
+</div></section>
+<section class="workshop"><h2 id="working-examples">Working examples</h2><p>Extract Starter ZIP and open the examples directory in a terminal. Each file runs independently with the dependencies described here. Use a fresh folder for scripts that write files. Leave RUN_LIVE and RUN_UI unset for the local tests.</p><p><strong>Install in an isolated Python 3.12 environment</strong></p><pre><code class="language-bash">python -m pip install google-genai==3.12.0 pydantic==2.14.4</code></pre><h3 id="recipe-1">1. Generate text with an explicit opt-in</h3><p>Construct the SDK configuration locally. For a real call, supply GEMINI_API_KEY and GEMINI_MODEL privately and set RUN_LIVE=1. Live inference can incur costs. Check for an empty response before processing text.</p><p>Save as <code>generate.py</code> and run <code>python generate.py</code>.</p><pre><code class="language-python">import os
+from google import genai
+from google.genai import types
+
+config = types.GenerateContentConfig(max_output_tokens=512)
+if os.getenv(&quot;RUN_LIVE&quot;) == &quot;1&quot;:
+    with genai.Client(api_key=os.environ[&quot;GEMINI_API_KEY&quot;]) as client:
+        response = client.models.generate_content(
+            model=os.environ[&quot;GEMINI_MODEL&quot;],
+            contents=&quot;Give one example of renewable energy.&quot;,
+            config=config)
+        if not response.text:
+            raise RuntimeError(&quot;Inspect the finish reason and safety metadata&quot;)
+        print(response.text)
+else:
+    print(config.max_output_tokens)</code></pre><blockquote><p><strong>Expected result</strong> · Offline mode prints the configured token limit. Live output depends on the selected model.</p></blockquote><h3 id="recipe-2">2. Define a structured response</h3><p>Use a Pydantic model for both the response schema and local validation. Pass the resulting config to a compatible model. Keep fixtures in your test suite to verify constraints without an API call.</p><p>Save as <code>schema.py</code> and run <code>python schema.py</code>.</p><pre><code class="language-python">from google.genai import types
+from pydantic import BaseModel, Field
+
+class City(BaseModel):
+    name: str
+    country: str = Field(pattern=&quot;^[A-Z]{2}$&quot;)
+
+cfg = types.GenerateContentConfig(
+    response_mime_type=&quot;application/json&quot;, response_schema=City)
+item = City.model_validate_json(&#x27;{&quot;name&quot;:&quot;Lahore&quot;,&quot;country&quot;:&quot;PK&quot;}&#x27;)
+print(cfg.response_mime_type, item.model_dump())</code></pre><blockquote><p><strong>Expected result</strong> · The sample validates as a city with a two-letter country code.</p></blockquote><h3 id="recipe-3">3. Read a multipart response</h3><p>Create an SDK response fixture containing two text parts. Filter empty parts so a nontext payload does not cause a concatenation failure.</p><p>Save as <code>parts.py</code> and run <code>python parts.py</code>.</p><pre><code class="language-python">from google.genai import types
+
+parts = [types.Part.from_text(text=t) for t in [&quot;Solar &quot;, &quot;power.&quot;]]
+content = types.Content(role=&quot;model&quot;, parts=parts)
+reply = types.GenerateContentResponse(candidates=[types.Candidate(content=content)])
+text = &quot;&quot;.join(p.text for p in reply.candidates[0].content.parts if p.text)
+assert text == &quot;Solar power.&quot;
+print(text)</code></pre><blockquote><p><strong>Expected result</strong> · Both fragments become one sentence.</p></blockquote></section>
+<h2 id="quick-reference">Quick reference</h2>
+<table>
+<thead>
+<tr>
+<th>API or concept</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>genai.Client</code></td>
+<td>Create a Gemini client</td>
+</tr>
+<tr>
+<td><code>generate_content</code></td>
+<td>Submit a prompt</td>
+</tr>
+<tr>
+<td><code>response_mime_type</code></td>
+<td>Request a JSON response</td>
+</tr>
+<tr>
+<td><code>response.text</code></td>
+<td>Read generated text</td>
+</tr>
+<tr>
+<td><code>usage_metadata</code></td>
+<td>Inspect token counts</td>
+</tr>
+</tbody></table>
+<h2 id="set-up-the-example">Set up the example</h2>
+<p>Extract the Starter ZIP into a new folder. It contains the files shown below and GUIDE.md. Use Python 3.12 and a separate virtual environment. The activation command below uses a POSIX shell. On Windows PowerShell use <code>.\.venv\Scripts\Activate.ps1</code>.</p>
+<pre><code class="language-bash">python -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+</code></pre>
+<h3 id="requirementstxt">requirements.txt</h3>
+<pre><code class="language-text">google-genai&gt;=1.30,&lt;2
+</code></pre>
+<h2 id="worked-example">Worked example</h2>
+<h3 id="taskspy"><code>tasks.py</code></h3>
+<pre><code class="language-python">import json
+
+def parse(text):
+    if not text:
+        raise ValueError("No output text")
+    data = json.loads(text)
+    if not isinstance(data, list):
+        raise ValueError("Expected a list")
+    for item in data:
+        if not isinstance(item, dict) or set(item) != {"owner", "task"}:
+            raise ValueError("Unexpected task fields")
+        for value in item.values():
+            if not isinstance(value, str) or not value.strip():
+                raise ValueError("Expected nonempty text")
+    return data
+
+if __name__ == "__main__":
+    print(parse('[{"owner":"Ada","task":"Check release"}]'))
+</code></pre>
+<pre><code class="language-bash">python tasks.py
+</code></pre>
+<p>The parser accepts a list of objects with exactly two nonempty string fields. An empty list is valid when the notes contain no tasks. An empty response is a distinct error.</p>
+<h2 id="verify-the-result">Verify the result</h2>
+<h3 id="checkpy"><code>check.py</code></h3>
+<pre><code class="language-python">from tasks import parse
+assert parse("[]") == []
+for bad in [None, "{}", "[null]", '[{"task":"Ship","owner":""}]']:
+    try:
+        parse(bad)
+    except ValueError as e:
+        print(e)
+    else:
+        raise AssertionError(bad)
+</code></pre>
+<pre><code class="language-bash">python check.py
+</code></pre>
+<p>The four cases cover missing output, a wrong container, a malformed item and an empty owner. Keep these checks in place when changing models.</p>
+<h2 id="run-the-final-check">Run the final check</h2>
+<h3 id="livepy"><code>live.py</code></h3>
+<pre><code class="language-python">import os
+from google import genai
+from google.genai import types
+from tasks import parse
+
+client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+response = client.models.generate_content(
+    model=os.environ["GEMINI_MODEL"],
+    contents=("Return a JSON array. Each item has only owner and task "
+              "as strings. Notes: Ada will check the release. Lee will test it."),
+    config=types.GenerateContentConfig(response_mime_type="application/json")
+)
+print(parse(response.text))
+print(response.usage_metadata)
+</code></pre>
+<pre><code class="language-bash">python live.py
+</code></pre>
+<p>Expect two owners and two tasks. Compare names against the source before accepting the result. JSON syntax alone does not establish that the extracted facts are correct.</p>
+<h2 id="practice-exercise">Practice exercise</h2>
+<p>Add a deadline field that may be null. Update the local examples and validator first, then change the prompt and compare outputs.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<p><strong>No text</strong> — Inspect candidate finish reasons before repeating the request. A filtered or incomplete response needs separate handling.</p>
+<p><strong>Model ID rejected</strong> — Choose an available model for the configured account and verify it supports the selected response format.</p>
+<h2 id="official-documentation">Official documentation</h2>
+<p><a href="https://ai.google.dev/gemini-api/docs/text-generation">Google Gemini API reference</a></p>
+
+<h2 id="ref-1-practice-lab">Practice lab</h2>
+<h3 id="ref-2-a-valid-json-response-contains-the-wrong-task">A valid JSON response contains the wrong task</h3>
+<p>Preserve the source sentence for each action item in the evaluation fixture. Check that owner and task appear together in the note. Measure unsupported assignments separately from malformed JSON and record empty responses as a distinct failure class.</p>
+<h2 id="ref-3-google-gemini-api-reference">Google Gemini API reference</h2>
+<p>The API notes below are grouped by resource or module. The source links identify the library and version behind each excerpt. Check that version against the dependencies in your project.</p>
+<p>The following sections adapt project documentation. Examples are independent excerpts and may require the surrounding setup in their linked sources.</p>
+<h2 id="ref-4-python-genai-overview-asynchronous-requests-audio">python-genai overview · Asynchronous requests · Audio</h2>
+<h3 id="ref-5-python-genai-overview">python-genai overview</h3>
+<p><a href="https://github.com/googleapis/python-genai/blob/main/README.md">Source · googleapis/python-genai</a></p>
+<h4 id="ref-6-documentation">Documentation</h4>
+<p>Google Gen AI Python SDK provides an interface for developers to integrate Google's generative models into their Python applications. It supports the Gemini Developer API and Gemini platform APIs.</p>
+<p>Use the Interactions API for new code. <code>client.interactions.create()</code> is &gt; the standard interface for Gemini models and agents. It covers text, &gt; streaming, multi-turn state, tools, structured output, thinking, and &gt; multimodal input and output. <code>client.models.generate_content()</code> is the legacy &gt; API and remains fully supported for existing code. Start with the &gt; Quickstart below.</p>
+<h4 id="ref-7-agent-skills">Agent Skills</h4>
+<p>Large Language Models (LLMs) and generative AI coding assistants are often trained on static datasets. As a result, they may be unaware of recent updates and suggest outdated or legacy libraries.</p>
+<p>To ensure your AI coding helper (such as Antigravity, Claude Code, Cursor, or other IDE extensions) generates up-to-date code using the correct SDK syntax and best practices, we recommend equipping your assistant with Gemini API Skills. Loading these skills injects the correct patterns and guidelines directly into your AI assistant's context.</p>
+<p>Gemini Developer API: Use the google-gemini/gemini-skills repository.</p>
+<p>Gemini platform (formerly Vertex AI): Use the google/skills repository.</p>
+<h4 id="ref-8-create-a-client">Create a client</h4>
+<p>Please run one of the following code blocks to create a client for different services (Gemini Developer API or Gemini platform).</p>
+<pre><code class="language-python">from google import genai
+
+# Only run this block for Gemini platform
+client = genai.Client(
+    enterprise=True, project='your-project-id', location='global'
+)
+</code></pre>
+<h4 id="ref-9-quickstart-interactions-api">Quickstart (Interactions API)</h4>
+<p>The examples in this section use the Gemini Developer API (AI Studio). <code>genai.Client()</code> reads your API key from <code>GEMINI_API_KEY</code>.</p>
+<p>For Gemini platform (formerly Vertex AI), set the environment variables described in "(Optional) Using environment variables" under Using types instead, or pass a client from Create a client.</p>
+<h4 id="ref-10-multi-turn-conversation">Multi-turn conversation</h4>
+<p>You can keep the conversation history yourself (client-side) or let the server keep it (server-side).</p>
+<p>Client-side history. Keep a list of steps, append the model's response steps after each turn, add the next <code>user_input</code> step, and send the whole list as <code>input</code>. With <code>store=False</code>, nothing is stored on the server. If the model thinks or calls tools, resend all returned steps unchanged.</p>
+<p>Server-side history. Pass <code>previous_interaction_id</code> to continue from an earlier turn without resending the history. Re-send <code>tools</code>, <code>system_instruction</code>, and <code>generation_config</code> on each turn if you need them.</p>
+<pre><code class="language-python">from google import genai
+
+client = genai.Client()
+
+first = client.interactions.create(
+    model='gemini-4-hydrogen',
+    input='Hi, my name is Amir.',
+)
+second = client.interactions.create(
+    model='gemini-4-hydrogen',
+    input='What is my name?',
+    previous_interaction_id=first.id,
+)
+print(second.output_text)
+</code></pre>
+<h4 id="ref-11-pdf-audio-and-video-input">PDF, audio, and video input</h4>
+<p>Upload the file with the Files API (Gemini Developer API only), then pass its URI. Use <code>'document'</code> for PDFs, <code>'audio'</code> for audio, and <code>'video'</code> for video.</p>
+<pre><code class="language-python">from google import genai
+
+client = genai.Client()
+
+pdf = client.files.upload(file='document.pdf')
+audio = client.files.upload(file='audio.mp3')
+
+interaction = client.interactions.create(
+    model='gemini-4-hydrogen',
+    input=[
+        {'type': 'text', 'text': 'Summarize the PDF, then list action items from the audio.'},
+        {'type': 'document', 'uri': pdf.uri, 'mime_type': pdf.mime_type},
+        {'type': 'audio', 'uri': audio.uri, 'mime_type': audio.mime_type},
+    ],
+)
+print(interaction.output_text)
+</code></pre>
+<h4 id="ref-12-context-caching">Context caching</h4>
+<p>Requests that repeat the same long prefix (system instruction, tools, and the start of <code>input</code>) reuse it through implicit caching. Keep the shared part first and identical across calls, then check <code>usage.total_cached_tokens</code>. Implicit caching is best effort, so the first call (and sometimes later ones) reports 0.</p>
+<pre><code class="language-python">from google import genai
+
+client = genai.Client()
+
+manual = '\n'.join(
+    f'Policy {i}: Standard response time is 4 hours for tier {i % 3 + 1}.'
+    for i in range(1, 801)
+)
+system_instruction = 'Answer questions using only the policy manual.'
+
+for question in ['What is policy 7?', 'What is policy 42?']:
+    interaction = client.interactions.create(
+        model='gemini-4-hydrogen',
+        system_instruction=system_instruction,
+        input=f'{manual}\n\nQuestion: {question}',
+    )
+    print(interaction.output_text)
+    print('Cached tokens:', interaction.usage.total_cached_tokens or 0)
+</code></pre>
+<h4 id="ref-13-using-types">Using types</h4>
+<p>All API methods support Pydantic types and dictionaries, which you can access from <code>google.genai.types</code>. You can import the types module with the following:</p>
+<pre><code class="language-python">from google.genai import types
+</code></pre>
+<p>Below is an example <code>generate_content()</code> call using <code>Part</code> from the <code>types</code> module:</p>
+<pre><code class="language-python">response = client.models.generate_content(
+    model='gemini-4-hydrogen',
+    contents=types.Part.from_text(text='Why is the sky blue?')
+)
+</code></pre>
+<p>Alternatively, you can accomplish the same request using dictionaries instead of types:</p>
+<pre><code class="language-python">response = client.models.generate_content(
+    model='gemini-4-hydrogen',
+    contents={'text': 'Why is the sky blue?'}
+)
+</code></pre>
+<p>You can create a client by configuring the necessary environment variables. Configuration setup instructions depends on whether you're using the Gemini Developer API or the Gemini API in Gemini platform.</p>
+<p>Gemini Developer API: Set the <code>GEMINI_API_KEY</code> or <code>GOOGLE_API_KEY</code>. It will automatically be picked up by the client. It's recommended that you set only one of those variables, but if both are set, <code>GOOGLE_API_KEY</code> takes precedence.</p>
+<h4 id="ref-14-close-a-client">Close a client</h4>
+<p>Explicitly close the sync client to ensure that resources, such as the underlying HTTP connections, are properly cleaned up and closed.</p>
+<pre><code class="language-python">from google.genai import Client
+
+client = Client()
+response_1 = client.models.generate_content(
+    model=MODEL_ID,
+    contents='Hello',
+)
+response_2 = client.models.generate_content(
+    model=MODEL_ID,
+    contents='Ask a question',
+)
+# Close the sync client to release resources.
+client.close()
+</code></pre>
+<h4 id="ref-15-client-context-managers">Client context managers</h4>
+<p>By using the sync client context manager, it will close the underlying sync client when exiting the with block and avoid httpx "client has been closed" error like issues#1763.</p>
+<p>By using the async client context manager, it will close the underlying async client when exiting the with block.</p>
+<h4 id="ref-16-api-selection">API Selection</h4>
+<p>the stable <code>v1</code> API endpoints for the Gemini Developer API.</p>
+<p>and the beta <code>v1beta1</code> API endpoints for Gemini platform.</p>
+<p>A different API version (for example <code>v1beta</code> or <code>v1alpha</code>) can be selected with <code>http_options</code> or with the <code>GOOGLE_GENAI_API_VERSION</code> environment variable. An explicitly configured version in <code>http_options</code> takes precedence over the environment variable. Setting <code>GOOGLE_GENAI_API_VERSION=beta</code> selects the beta version of whichever backend is in use: <code>v1beta</code> for the Gemini Developer API and <code>v1beta1</code> for Gemini platform.</p>
+<h3 id="ref-17-asynchronous-requests">Asynchronous requests</h3>
+<p><a href="https://github.com/google-gemini/cookbook/blob/main/quickstarts/Asynchronous_requests.ipynb">Source · google-gemini/cookbook</a></p>
+<p>This notebook will show you how to make asynchronous and parallel requests using the Gemini API's Python SDK and Python 3's <code>asyncio</code> standard library.</p>
+<p>The examples here run in Google Colab and use the implicit event loop supplied in Colab. You can also run these commands interactively using the <code>asyncio</code> REPL (invoked with <code>python -m asyncio</code>), or you can manage the event loop yourself.</p>
+<p>This notebook uses the Interactions API, the latest way to interact with Gemini models. Looking for the <code>generateContent</code> version? Check the archive branch.</p>
+<pre><code class="language-python">%pip install -U -q "google-genai&gt;=2.9.0" aiohttp  # 2.0 for Interactions API
+</code></pre>
+<h4 id="ref-18-set-up-your-api-key">Set up your API key</h4>
+<p>To run the following cell, your API key must be stored in a Colab Secret named <code>GEMINI_API_KEY</code>. If you don't already have an API key, or you're not sure how to create a Colab Secret, see Authentication for a walkthrough.</p>
+<p>Select the model you want to use in this guide:</p>
+<pre><code class="language-python">MODEL_ID = "gemini-helium" # @param ["gemini-4-carbon", "gemini-4-argon", "gemini-4-neon", "gemini-helium", "gemini-4-hydrogen", "gemini-3.1-pro-preview", "gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"] {"allow-input": true, "isTemplate": true}
+</code></pre>
+<h4 id="ref-19-using-local-files">Using local files</h4>
+<p>This simple example shows how can you use local files (presumed to load quickly) with the SDK's <code>async</code> API.</p>
+<pre><code class="language-python">prompt = "Describe this image in just 3 words."
+
+img_filenames = ["firefighter.jpg", "elephants.jpeg", "jetpack.jpg"]
+img_dir = "https://storage.googleapis.com/generativeai-downloads/images/"
+</code></pre>
+<p>Start by downloading the files locally.</p>
+<pre><code class="language-python">import PIL.Image
+from IPython.display import display
+
+for img_filename in img_filenames:
+    print(img_filename)
+    display(PIL.Image.open(img_filename).resize((300, 200)))
+</code></pre>
+<p>The async code uses the <code>aio.interactions.create</code> method to invoke the API. Most async API methods can be found in the <code>aio</code> namespace.</p>
+<p>Note that this code is not run in parallel. The async call indicates that the event loop <em>can</em> yield to other tasks, but there are no other tasks scheduled in this code. This may be sufficient, e.g. if you are running this in a web server request handler as it will allow the handler to yield to other tasks while waiting for the API response.</p>
+<h4 id="ref-20-downloading-images-asynchronously-and-in-parallel">Downloading images asynchronously and in parallel</h4>
+<p>This example shows a more real-world case where an image is downloaded from an external source using the async HTTP library <code>aiohttp</code>, and each image is processed in parallel.</p>
+<pre><code class="language-python">import io, aiohttp, asyncio
+
+async def download_image(session: aiohttp.ClientSession, img_url: str) -&gt; bytes:
+  """Returns base64-encoded image data from the provided URL."""
+  async with session.get(img_url) as img_resp:
+    data = await img_resp.read()
+    return base64.b64encode(data).decode("utf-8")
+
+
+async def process_image(img_future: asyncio.Future) -&gt; str:
+  """Summarise the image using the Interactions API."""
+  img_b64 = await img_future
+  interaction = await client.aio.interactions.create(
+      model=MODEL_ID,
+      input=[
+          {"type": "image", "data": img_b64, "mime_type": "image/jpeg"},
+          {"type": "text", "text": prompt},
+      ],
+  )
+  return interaction.steps[-1].content[0].text
+</code></pre>
+<p>Check out the <code>AsyncClient</code> class in the Python SDK reference.</p>
+<h3 id="ref-21-audio">Audio</h3>
+<p><a href="https://github.com/google-gemini/cookbook/blob/main/quickstarts/Audio.ipynb">Source · google-gemini/cookbook</a></p>
+<p>This notebook provides an example of how to prompt Gemini Flash using an audio file. In this case, you'll use a sound recording of President John F. Kennedy’s 1961 State of the Union address.</p>
+<h4 id="ref-22-upload-an-audio-file-with-the-file-api">Upload an audio file with the File API</h4>
+<p>To use an audio file in your prompt, you must first upload it using the File API.</p>
+<pre><code class="language-python">URL = "https://storage.googleapis.com/generativeai-downloads/data/State_of_the_Union_Address_30_January_1961.mp3"
+</code></pre>
+<h4 id="ref-23-inline-audio">Inline Audio</h4>
+<p>For small requests you can inline the audio data into the request, like you can with images. The audio data needs to be encoded in base64 to be sent with the prompt. Use for example PyDub to trim the first 10s of the audio:</p>
+<pre><code class="language-python">%pip install -Uq pydub audioop-lts
+</code></pre>
+<p>Add it to the list of parts in the prompt:</p>
+<pre><code class="language-python">import base64
+
+audio_data = base64.b64encode(sound[:10000].export().read()).decode('utf-8')
+
+interaction = client.interactions.create(
+    model=MODEL_ID,
+    input=[
+        {"type": "text", "text": "Describe this audio clip"},
+        {"type": "audio", "data": audio_data, "mime_type": "audio/mp3"},
+    ],
+)
+
+print(interaction.steps[-1].content[0].text)
+</code></pre>
+<p>The maximum request size is 100 MB, which includes text prompts, system instructions, and files provided inline. If your file's size will make the total request size exceed 100 MB, then use the File API to upload files.</p>
+<p>If you're using an audio sample multiple times, it is more efficient to use the File API.</p>
+<h4 id="ref-24-get-a-transcript-of-the-audio-file">Get a transcript of the audio file</h4>
+<p>To get a transcript, just ask for it in the prompt. For example:</p>
+<pre><code class="language-python">prompt = "Generate a transcript of the speech."
+
+interaction = client.interactions.create(
+    model=MODEL_ID,
+    input=[
+        {"type": "text", "text": prompt},
+        {"type": "audio", "uri": your_audio_file.uri},
+    ],
+)
+
+from IPython.display import Markdown
+display(Markdown(interaction.steps[-1].content[0].text))
+</code></pre>
+<h4 id="ref-25-refer-to-timestamps-in-the-audio-file">Refer to timestamps in the audio file</h4>
+<p>A prompt can specify timestamps of the form <code>MM:SS</code> to refer to particular sections in an audio file. For example:</p>
+<pre><code class="language-python"># Create a prompt containing timestamps.
+prompt = "Provide a transcript of the speech between the timestamps 02:30 and 03:29."
+
+interaction = client.interactions.create(
+    model=MODEL_ID,
+    input=[
+        {"type": "text", "text": prompt},
+        {"type": "audio", "uri": your_audio_file.uri},
+    ],
+)
+
+display(Markdown(interaction.steps[-1].content[0].text))
+</code></pre>
+<h4 id="ref-26-count-audio-tokens">Count audio tokens</h4>
+<p>You can count the number of tokens in your audio file using the count_tokens method.</p>
+<p>Audio files have a fixed per second token rate (more details in the dedicated count token quickstart).</p>
+<pre><code class="language-python">count_tokens_response = client.models.count_tokens(
+    model=MODEL_ID,
+    contents=[your_audio_file],
+)
+
+print("Audio file tokens:",count_tokens_response.total_tokens)
+</code></pre>
+<h4 id="ref-27-useful-api-references">Useful API references</h4>
+<p>More details about Gemini API's vision capabilities in the documentation.</p>
+<p>If you want to know about the File API, check its API reference or the File API quickstart.</p>
+<h4 id="ref-28-related-examples">Related examples</h4>
+<p>Share Voice memos with Gemini API and brainstorm ideas</p>
+<h4 id="ref-29-continue-your-discovery-of-the-gemini-api">Continue your discovery of the Gemini API</h4>
+<p>Have a look at the Audio quickstart to learn about another type of media file, then learn more about prompting with media files in the docs, including the supported formats and maximum length for audio files..</p>
+<h2 id="ref-30-batch-mode-caching-counting-tokens">Batch mode · Caching · Counting tokens</h2>
+<h3 id="ref-31-batch-mode">Batch mode</h3>
+<p><a href="https://github.com/google-gemini/cookbook/blob/main/quickstarts/Batch_mode.ipynb">Source · google-gemini/cookbook</a></p>
+<h4 id="ref-32-gemini-batch-api">Gemini Batch API</h4>
+<p>The Gemini Batch API is designed for processing large volumes of non-latency-critical requests asynchronously. It's ideal for workloads that require high throughput, such as pre-processing datasets, running large-scale evaluations, or generating content in bulk.</p>
+<p>High throughput: Process millions of requests in a single job.</p>
+<p>Cost savings: Batches are priced at a 50% discount compared to the standard API.</p>
+<p>Asynchronous: Submit your job and retrieve the results later, within a 24-hour SLO.</p>
+<p>Set up your environment for Batch Mode.</p>
+<p>Create a batch job by uploading a JSONL file (recommended for large jobs).</p>
+<p>Create a batch job using inline requests (convenient for smaller jobs).</p>
+<p>Monitor the status of your job.</p>
+<p>Retrieve and parse the results for both job types.</p>
+<p>Manage your jobs (list and cancel).</p>
+<p>Generate with multimodal inputs.</p>
+<p>The Batch API is a separate endpoint that works independently from both <code>generateContent</code> and the Interactions API. This notebook works as-is.</p>
+<h4 id="ref-33-install-sdk">Install SDK</h4>
+<p>Install the SDK from PyPI.</p>
+<pre><code class="language-python">%pip install -U -q "google-genai&gt;=2.9.0" # 2.0 is needed to use the interactions API
+</code></pre>
+<h4 id="ref-34-setup-your-api-key">Setup your API key</h4>
+<p>To run the following cell, your API key must be stored in a Colab Secret named <code>GEMINI_API_KEY</code>. If you don't already have an API key, or you're not sure how to create a Colab Secret, see Authentication !image for a walkthrough.</p>
+<pre><code class="language-python">from google.colab import userdata
+
+GEMINI_API_KEY = userdata.get('GEMINI_API_KEY')
+</code></pre>
+<h4 id="ref-35-choose-a-model">Choose a model</h4>
+<p>Most Gemini models are compatible with Batch mode, but the size of the queue is not the same for each of them. Refer to the documentation for more details.</p>
+<pre><code class="language-python">MODEL_ID = "gemini-helium"  # @param ["gemini-4-carbon", "gemini-4-argon", "gemini-4-neon", "gemini-helium", "gemini-4-hydrogen", "gemini-3.1-pro-preview", "gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite", "gemini-nano-banana-2.1", "gemini-3-pro-image", "gemini-3.1-flash-lite-image", "gemini-2.5-flash-image"] {"allow-input": true, "isTemplate": true}
+</code></pre>
+<p>File-based (<code>src</code>): Upload a JSONL file containing all your requests. This is the recommended method for large datasets.</p>
+<p>Inline (<code>inlined_requests</code>): Pass a list of request objects directly in your code. This is convenient for smaller, dynamically generated jobs.</p>
+<h4 id="ref-36-create-a-job-from-a-file">Create a job from a file</h4>
+<p>This is the most common workflow. You will prepare an input file, upload it, create the job, monitor it, and retrieve the results.</p>
+<p>The input file must be a JSON file, where each line is a JSON object. Each object must contain a unique <code>key</code> to help you correlate inputs with outputs, and a <code>request</code> object matching the <code>GenerateContentRequest</code> schema.</p>
+<p>Now, pass the uploaded file's name (<code>uploaded_batch_requests.name</code>) to the <code>client.batches.create</code> function to create the batch job.</p>
+<p>Jobs can take time to complete (up to 24 hours). You can poll the API to check the status.</p>
+<p>Gemini supports Webhooks for processing completions asynchronously. Instead of continuously calling GET / operations, subscribe to <code>batch.succeeded</code> directly to allow the Gemini API to push real-time notifications to your server when asynchronous or long-running operations complete.</p>
+<p>Webhooks ('client.webhooks') are only available on the 'v1beta' version of the Gemini API, while the SDK calls the stable 'v1' version by default. Create a separate client that targets 'v1beta' with 'http_options' to register the webhook.</p>
+<p>Once a file-based job succeeds, the results are written to an output file in the Files API.</p>
+<pre><code class="language-python">if batch_job.state.name == 'JOB_STATE_SUCCEEDED':
+    # The output is in another file.
+    result_file_name = batch_job.dest.file_name
+    print(f"Results are in file: {result_file_name}")
+
+    print("\nDownloading and parsing result file content...")
+    file_content_bytes = client.files.download(file=result_file_name)
+    file_content = file_content_bytes.decode('utf-8')
+
+    # The result file is also a JSONL file. Parse and print each line.
+    for line in file_content.splitlines():
+      if line:
+        parsed_response = json.loads(line)
+        # Pretty-print the JSON for readability
+        print(json.dumps(parsed_response, indent=2))
+        print("-" * 20)
+else:
+    print(f"Job did not succeed. Final state: {batch_job.state.name}")
+</code></pre>
+<p>For smaller tasks, you can pass requests directly without creating a file. The results will be returned directly in the job object itself.</p>
+<p>Once the job has succeeded, the results are available in the inlined_responses field of the job object. You can iterate through this list to get each response.</p>
+<h4 id="ref-37-managing-jobs">Managing jobs</h4>
+<p>Here are some common operations for managing your batch jobs.</p>
+<h4 id="ref-38-cancel-a-batch-job-optional">Cancel a Batch Job (Optional)</h4>
+<p>If you need to stop a job that is still pending or running, you can cancel it.</p>
+<h4 id="ref-39-cancel-a-job">Cancel a Job</h4>
+<p>The next cell is commented out to prevent accidental cancellation.</p>
+<p>Get the name of the job you want to cancel (e.g., from the list above).</p>
+<p>Uncomment the code and replace the placeholder name.</p>
+<pre><code class="language-python"># try:
+#   job_to_cancel_name = "batches/your-job-name-here" # &lt;-- REPLACE THIS
+#   print(f"Attempting to cancel job: {job_to_cancel_name}")
+#   client.batches.cancel(name=job_to_cancel_name)
+#   print("Job cancellation request sent.")
+# except Exception as e:
+#   print(f"Error cancelling job: {e}")
+</code></pre>
+<h4 id="ref-40-batch-embeddings">Batch embeddings</h4>
+<p>You can use the Batch API to interact with the Embeddings model for higher throughput. When creating a batch job, specify the embeddings model, and set the source to either <code>inlined_requests</code> for inline requests or <code>file_name</code> for input files.</p>
+<p>Submit batch embeddings job</p>
+<p>Check batch state and wait up to 24h:</p>
+<pre><code class="language-python">while True:
+    batch_job = client.batches.get(name=batch_job.name)
+    if batch_job.state.name in (
+        'JOB_STATE_SUCCEEDED', 'JOB_STATE_FAILED',
+        'JOB_STATE_CANCELLED', 'JOB_STATE_EXPIRED'
+    ):
+        break
+    print(f"Job not finished. Current state: {batch_job.state.name}. Waiting 30 seconds...")
+    time.sleep(30)
+</code></pre>
+<p>Download and print the embeddings results:</p>
+<pre><code class="language-python">if batch_job.state.name == 'JOB_STATE_SUCCEEDED':
+    file_content_bytes = client.files.download(file=batch_job.dest.file_name)
+    file_content = file_content_bytes.decode('utf-8')
+
+    for line in file_content.splitlines():
+        print(line)
+</code></pre>
+<h4 id="ref-41-using-multimodal-input">Using multimodal input</h4>
+<p>Here's an example using multimodal input. Once again it will use the Files API to store the image you want to send along with your prompts.</p>
+<h4 id="ref-42-multimodal-output">Multimodal output</h4>
+<p>This time you're going to batch generate images using the Nano-Banana model. More details on the dedicated notebook.</p>
+<p>The output could not be saved in the notebook but here's what it could look like: !Letter A</p>
+<h4 id="ref-43-process-your-collected-log-datasets-using-the-batch-api">Process your collected log datasets using the Batch API</h4>
+<p>Check out this advanced use-case using the batch API to process log datasets.</p>
+<h4 id="ref-44-use-webhooks">Use Webhooks</h4>
+<p>You can use Webhooks to receive notifications about batch job updates. Check out the Webhooks cookbook to learn more.</p>
+<h3 id="ref-45-caching">Caching</h3>
+<p><a href="https://github.com/google-gemini/cookbook/blob/main/quickstarts/Caching.ipynb">Source · google-gemini/cookbook</a></p>
+<p>This notebook introduces context caching with the Gemini API and provides examples of interacting with the Apollo 11 transcript using the Python SDK. For a more comprehensive look, check out the caching guide.</p>
+<h4 id="ref-46-setup-your-api-key">Setup your API key</h4>
+<p>Context caching (<code>client.caches</code>) is only available on the <code>v1beta</code> version of the Gemini API, while the SDK calls the stable <code>v1</code> version by default. That is why the client below is created with <code>http_options={'api_version': 'v1beta'}</code>.</p>
+<h4 id="ref-47-upload-a-file">Upload a file</h4>
+<p>A common pattern with the Gemini API is to ask a number of questions of the same document. Context caching is designed to assist with this case, and can be more efficient by avoiding the need to pass the same tokens through the model for each new request.</p>
+<p>This example will be based on the transcript from the Apollo 11 mission.</p>
+<p>Start by downloading that transcript.</p>
+<p>Now upload the transcript using the File API.</p>
+<pre><code class="language-python">document = client.files.upload(file="a11.txt")
+</code></pre>
+<h4 id="ref-48-cache-the-prompt">Cache the prompt</h4>
+<p>Next create a <code>CachedContent</code> object specifying the prompt you want to use, including the file and other fields you wish to cache. In this example the <code>system_instruction</code> has been set, and the document was provided in the prompt.</p>
+<p>Note that caches are model specific. You cannot use a cache made with a different model as their tokenization might be slightly different.</p>
+<p>Explicit caching (<code>client.caches.create</code>) is supported on Gemini 3 models (and <code>gemini-2.5-flash-lite</code>). Gemini Helium (<code>gemini-helium</code>) and Gemini 4 models (<code>gemini-4-hydrogen</code>, <code>gemini-4-neon</code>, <code>gemini-4-carbon</code>, and <code>gemini-4-argon</code>) use automatic implicit caching (delivering a 95% discount on repeated input prefixes of 4,096 tokens or more) and do not support explicit cache creation.</p>
+<pre><code class="language-python">MODEL_ID = "gemini-3.8-flash" # @param ["gemini-3.1-pro-preview", "gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"] {"allow-input": true, "isTemplate": true}
+
+apollo_cache = client.caches.create(
+    model=MODEL_ID,
+    config={
+        'contents': [document],
+        'system_instruction': 'You are an expert at analyzing transcripts.',
+    },
+)
+
+apollo_cache
+</code></pre>
+<h4 id="ref-49-manage-the-cache-expiry">Manage the cache expiry</h4>
+<p>Once you have a <code>CachedContent</code> object, you can update the expiry time to keep it alive while you need it.</p>
+<pre><code class="language-python">from google.genai import types
+
+client.caches.update(
+    name=apollo_cache.name,
+    config=types.UpdateCachedContentConfig(ttl="7200s")  # 2 hours in seconds
+)
+
+apollo_cache = client.caches.get(name=apollo_cache.name) # Get the updated cache
+apollo_cache
+</code></pre>
+<h4 id="ref-50-use-the-cache-for-generation">Use the cache for generation</h4>
+<p>To use the cache for generation, pass the cache name in <code>GenerateContentConfig(cached_content=apollo_cache.name)</code> when calling <code>client.models.generate_content()</code>.</p>
+<pre><code class="language-python">response = client.models.generate_content(
+    model=MODEL_ID,
+    contents='Find a lighthearted moment from this transcript',
+    config=types.GenerateContentConfig(
+        cached_content=apollo_cache.name,
+    )
+)
+
+display(Markdown(response.text))
+</code></pre>
+<p>You can inspect token usage through <code>usage_metadata</code>. Note that the cached prompt tokens are included in <code>prompt_token_count</code>, but excluded from the <code>total_token_count</code>.</p>
+<pre><code class="language-python">response.usage_metadata
+</code></pre>
+<p>You can ask new questions of the model, and the cache is reused.</p>
+<pre><code class="language-python">chat = client.chats.create(
+  model=MODEL_ID,
+  config={"cached_content": apollo_cache.name}
+)
+
+response = chat.send_message(message="Give me a quote from the most important part of the transcript.")
+display(Markdown(response.text))
+</code></pre>
+<p>Since the cached tokens are cheaper than the normal ones, it means this prompt was much cheaper that if you had not used caching. Check the pricing here for the up-to-date discount on cached tokens.</p>
+<h4 id="ref-51-delete-the-cache">Delete the cache</h4>
+<p>The cache has a small recurring storage cost (cf. pricing) so by default it is only saved for an hour. In this case you even set it up for a shorter amont of time (using <code>"ttl"</code>) of 2h.</p>
+<p>Still, if you don't need you cache anymore, it is good practice to delete it proactively.</p>
+<pre><code class="language-python">print(apollo_cache.name)
+client.caches.delete(name=apollo_cache.name)
+</code></pre>
+<h4 id="ref-52-useful-api-references">Useful API references</h4>
+<p>If you want to know more about the caching API, you can check the full API specifications and the caching documentation.</p>
+<h4 id="ref-53-continue-your-discovery-of-the-gemini-api">Continue your discovery of the Gemini API</h4>
+<p>Check the File API notebook to know more about that API. The vision capabilities of the Gemini API are a good reason to use the File API and the caching. The Gemini API also has configurable safety settings that you might have to customize when dealing with big files.</p>
+<h3 id="ref-54-counting-tokens">Counting tokens</h3>
+<p><a href="https://github.com/google-gemini/cookbook/blob/main/quickstarts/Counting_Tokens.ipynb">Source · google-gemini/cookbook</a></p>
+<p>An understanding of tokens is central to using the Gemini API. This guide will provide an interactive introduction to what tokens are and how they are used in the Gemini API.</p>
+<h4 id="ref-55-about-tokens">About tokens</h4>
+<p>LLMs break up their input and produce their output at a granularity that is smaller than a word, but larger than a single character or code-point.</p>
+<p>These tokens can be single characters, like <code>z</code>, or whole words, like <code>the</code>. Long words may be broken up into several tokens. The set of all tokens used by the model is called the vocabulary, and the process of breaking down text into tokens is called tokenization.</p>
+<p>For Gemini models, a token is equivalent to about 4 characters. 100 tokens are about 60-80 English words.</p>
+<p>When billing is enabled, the price of a paid request is controlled by the number of input and output tokens, so knowing how to count your tokens is important.</p>
+<pre><code class="language-python">%pip install -U -q "google-genai&gt;=2.9.0"  # 2.0 for Interactions API
+</code></pre>
+<h4 id="ref-56-initialize-sdk-client">Initialize SDK client</h4>
+<p>With the new SDK you now only need to initialize a client with your API key (or OAuth if using Vertex AI). The model is now set in each call.</p>
+<h4 id="ref-57-context-windows">Context windows</h4>
+<p>The models available through the Gemini API have context windows that are measured in tokens. These define how much input you can provide, and how much output the model can generate, and combined are referred to as the "context window". This information is available directly through the API and in the models documentation.</p>
+<p>In this example, you can inspect the token limits of <code>gemini-helium</code>, which uses a unified 1M-token (<code>1,048,576</code>) context window shared across input, thinking, and output tokens with a <code>65,536</code>-token default synchronous output limit (and up to <code>1,048,576</code> output tokens via long decode).</p>
+<pre><code class="language-python">MODEL_ID = "gemini-helium"
+
+model_info = client.models.get(model=MODEL_ID)
+
+print("Context window:",model_info.input_token_limit, "tokens")
+print("Max output window:",model_info.output_token_limit, "tokens")
+</code></pre>
+<h4 id="ref-58-counting-tokens">Counting tokens</h4>
+<p>The API provides an endpoint for counting the number of tokens in a request: <code>client.models.count_tokens</code>. You pass the same arguments as you would to <code>client.models.interactions.create</code> and the service will return the number of tokens in that request.</p>
+<h4 id="ref-59-text-tokens">Text tokens</h4>
+<p>When you call <code>client.interactions.create</code> the response object has a <code>usage</code> field that includes the token count information.</p>
+<pre><code class="language-python">interaction = client.interactions.create(
+    model=MODEL_ID,
+    input="The quick brown fox jumps over the lazy dog."
+)
+print(interaction.steps[-1].content[0].text)
+</code></pre>
+<p>In case you are using context caching, the number of cached token will be indicated in <code>response.usage_metadata.cached_content_token_count</code>.</p>
+<h4 id="ref-60-multi-modal-tokens">Multi-modal tokens</h4>
+<p>All input to the API is tokenized, including images or other non-text modalities.</p>
+<p>Images are considered to be a fixed size, so they consume a fixed number of tokens, regardless of their display or file size.</p>
+<p>Video and audio files are converted to tokens at a fixed per second rate.</p>
+<p>The current rates and token sizes can be found on the documentation</p>
+<h4 id="ref-61-inline-content">Inline content</h4>
+<p>You can pass media directly by URL:</p>
+<pre><code class="language-python">from google.genai import types
+
+response = client.models.count_tokens(
+    model=MODEL_ID,
+    contents=[
+        types.Part(
+            file_data=types.FileData(
+                file_uri="https://storage.googleapis.com/generativeai-downloads/images/jetpack.jpg",
+                mime_type="image/jpeg",
+            )
+        )
+    ],
+)
+
+print("Prompt with image tokens:", response.total_tokens)
+</code></pre>
+<p>You can try with different images and should always get the same number of tokens, that is independent of their display or file size. Note that an extra token seems to be added, representing the empty prompt.</p>
+<h4 id="ref-62-files-api">Files API</h4>
+<p>The model sees identical tokens if you upload parts of the prompt through the files API instead:</p>
+<pre><code class="language-python">from google.genai import types
+
+response = client.models.count_tokens(
+    model=MODEL_ID,
+    contents=types.Part.from_uri(
+        file_uri="https://storage.googleapis.com/generativeai-downloads/images/jetpack.jpg",
+        mime_type="image/jpeg",
+    ),
+)
+
+print("Prompt with image tokens:", response.total_tokens)
+</code></pre>
+<p>To use an audio file, you must first upload it using the Files API. This example uses a sound recording of President John F. Kennedy's 1961 State of the Union address, which is in the public domain.</p>
+<p>Audio and video are each converted to tokens at a fixed rate of tokens per minute.</p>
+<p>As you can see this corresponds to about 26 tokens per second of audio.</p>
+<h4 id="ref-63-chat-tools-and-caching">Chat, tools and caching</h4>
+<p>Chat, tools and caching are currently not supported by the unified SDK <code>count_tokens</code> method. This notebook will be updated when that will be the case.</p>
+<p>In the meantime you can still check the token used after the call using the <code>usage_metadata</code> from the response. Check the context caching documentation for an example.</p>
+<h2 id="ref-64-embeddings-error-handling-function-calling">Embeddings · Error handling · Function calling</h2>
+<h3 id="ref-65-embeddings">Embeddings</h3>
+<p><a href="https://github.com/google-gemini/cookbook/blob/main/quickstarts/Embeddings.ipynb">Source · google-gemini/cookbook</a></p>
+<p>Embeddings are numerical representations that capture the relationships between different inputs. Text embeddings achieve this by converting text into arrays of floating-point numbers known as vectors. The primary purpose of these vectors is to encapsulate the semantic meaning of the text. The dimensionality of the vector, which is the length of the embedding array, can be quite large, with a passage of text sometimes being represented by a vector with hundreds of dimensions.</p>
+<p>The Gemini API generates state-of-the-art text embeddings. An embedding is a list of floating point numbers that represent the meaning of a word, sentence, or paragraph. You can use embeddings in many downstream applications like document search.</p>
+<p>This notebook provides quick code examples that show you how to get started generating embeddings.</p>
+<h4 id="ref-66-table-of-contents">Table of Contents</h4>
+<p>Setup: Install the SDK and set up your API key.</p>
+<p>Embed content: Generate text embeddings for single or multiple inputs.</p>
+<p>Multimodal embeddings: Generate embeddings for images, audio, video, and PDFs.</p>
+<p>Setting embeddings dimensionality: Explore how to reduce the dimensionality of embeddings.</p>
+<p>Embeddings in practice: Sentences similarity analysis using cosine similarity and heatmap visualization.</p>
+<p>Using <code>task_type</code>: Learn how to use <code>task_type</code> for various applications like Retrieval Augmented Generation (RAG).</p>
+<pre><code class="language-python">%pip install -q -U "google-genai&gt;=2.9.0"  # Minimum version 1.73 for latest embedding behavior # 2.0 is needed to use the interactions API
+</code></pre>
+<h4 id="ref-67-setup-your-api-key">Setup your API key</h4>
+<p>To run the following cell, your API key must be stored in a Colab Secret named <code>GEMINI_API_KEY</code>. If you don't already have an API key or you aren't sure how to create a Colab Secret, see Authentication !image for a walkthrough.</p>
+<h4 id="ref-68-initialize-sdk-client">Initialize SDK client</h4>
+<p>With the new SDK, now you only need to initialize a client with your API key (or OAuth if using Vertex AI). The model is now set in each call.</p>
+<h4 id="ref-69-choose-a-model">Choose a model</h4>
+<p>The latest model, <code>gemini-embedding-2</code>, is the first multimodal embedding model in the Gemini API. It maps text, images, video, audio, and PDFs into a unified embedding space, enabling cross-modal search, classification, and clustering across over 100 languages. See the multimodal embeddings section to learn more. For text-only use cases, <code>gemini-embedding-001</code> remains available.</p>
+<p>For a full overview of all Gemini models, check the documentation.</p>
+<pre><code class="language-python">MODEL_ID = "gemini-embedding-2" # @param ["gemini-embedding-2", "gemini-embedding-001"] {"allow-input": true, "isTemplate": true}
+</code></pre>
+<h4 id="ref-70-embed-content">Embed content</h4>
+<p>Call the <code>embed_content</code> method with the model to generate text embeddings.</p>
+<pre><code class="language-python">text = ["Hello world"]
+result = client.models.embed_content(model=MODEL_ID, contents=text)
+[embedding] = result.embeddings
+
+# Print just a part of the embedding to keep the output manageable
+print(str(embedding.values)[:50], '... TRIMMED]')
+</code></pre>
+<h4 id="ref-71-multimodal-embeddings">Multimodal embeddings</h4>
+<p>Text Supports up to 8,192 tokens.</p>
+<p>Image Maximum of 6 images per request. Supported formats: PNG, JPEG.</p>
+<p>PDF Maximum of 6 pages.</p>
+<p>Audio Maximum duration of 80 seconds. Supported formats: MP3, WAV.</p>
+<p>Video Maximum duration of 128 seconds. Supported formats: MP4, MOV.</p>
+<p>The overall maximum input tokens limit is 8192 tokens.</p>
+<h4 id="ref-72-embedding-aggregation">Embedding aggregation</h4>
+<p>Multiple parts (aggregated): Adding multiple inputs directly to the <code>contents</code> parameter produces one aggregated embedding for all inputs.</p>
+<p>Multiple <code>Content</code> objects (separate): Wrapping each input in a <code>Content</code> object and passing them in the <code>contents</code> parameter returns separate embeddings for each entry.</p>
+<p>Post-level representation: For complex objects like social media posts with multiple media items, consider aggregating separate embeddings (for example, by averaging) to create a coherent post-level representation.</p>
+<p>On the other hand, if you use <code>Content</code> objects inside the <code>contents</code> parameter, it returns separate embeddings.</p>
+<p>This example creates multiple embeddings in one embedding call:</p>
+<pre><code class="language-python">result = client.models.embed_content(
+    model="gemini-embedding-2",
+    contents=[
+        types.Content(parts=[types.Part.from_text(text="The jetpack is cool")]),
+        types.Content(
+            parts=[
+                types.Part.from_bytes(
+                    data=image_bytes,
+                    mime_type="image/jpeg",
+                ),
+            ]
+        ),
+    ],
+)
+
+# This produces two embeddings
+for embedding in result.embeddings:
+    print(embedding.values)
+</code></pre>
+<h4 id="ref-73-embed-audio">Embed audio</h4>
+<p>Embed an audio file. You can provide audio files as inline data or upload them through the Files API.</p>
+<pre><code class="language-python">import urllib.request
+
+URL = "https://www.gstatic.com/aistudio/starter-apps/multimodal-search/audio/trees.wav"
+urllib.request.urlretrieve(URL, "trees.wav")
+print("Downloaded: trees.wav")
+</code></pre>
+<h4 id="ref-74-embed-video">Embed video</h4>
+<p>Embed a video file. You can provide video files as inline data or upload them through the Files API.</p>
+<h4 id="ref-75-embed-pdfs">Embed PDFs</h4>
+<p>PDF documents can be embedded directly. The model processes the visual and text content of each page.</p>
+<p>PDFs can be provided as inline data or as uploaded files through the Files API.</p>
+<h4 id="ref-76-batch-embed-content">Batch embed content</h4>
+<p>You can embed a list of multiple prompts with one API call for efficiency.</p>
+<pre><code class="language-python">result = client.models.embed_content(
+    model=MODEL_ID,
+    contents=[
+      'What is the meaning of life?',
+      'How much wood would a woodchuck chuck?',
+      'How does the brain work?'])
+
+for embedding in result.embeddings:
+    # Print just a part of the embedding to keep the output manageable
+  print(str(embedding)[:50], '... TRIMMED]')
+</code></pre>
+<h4 id="ref-77-setting-embeddings-dimensionality">Setting embeddings dimensionality</h4>
+<p>The embedding models also supports lower embedding dimensions. Specify <code>output_dimensionality</code> to truncate the output.</p>
+<h4 id="ref-78-embeddings-in-practice-sentences-similarity-analysis">Embeddings in practice - Sentences similarity analysis</h4>
+<p>Sentence similarity analysis leverages embedding models to transform sentences into numerical vectors that encapsulate their semantic meaning. This allows for the comparison of sentences by measuring the distance or angle between their respective vectors in a high-dimensional space - This way, texts with similar meanings will have vectors that are closer together.</p>
+<p>For this example, you will use a Pandas dataframe to store sentences and calculate the similarity of an external sentence against them.</p>
+<p>Now you will create a new dataframe column called <code>embeddings</code> to generate the embeddings for each text using the embedding model.</p>
+<h4 id="ref-79-analyzing-the-similarity-of-text-examples-with-cosine-simila">Analyzing the similarity of text examples with cosine similarity</h4>
+<p>By converting text into embeddings, you can calculate similarity scores. There are many ways to calculate similarity scores, and a common technique is to use cosine similarity.</p>
+<h3 id="ref-80-error-handling">Error handling</h3>
+<p><a href="https://github.com/google-gemini/cookbook/blob/main/quickstarts/Error_handling.ipynb">Source · google-gemini/cookbook</a></p>
+<p>Transient Errors: Temporary failures due to network issues, server overload, etc.</p>
+<p>Rate Limits: Restrictions on the number of requests you can make within a certain timeframe.</p>
+<p>Timeouts: When an API call takes too long to complete.</p>
+<p>Automatic retries: A simple way to retry requests when they fail due to transient errors.</p>
+<p>Manual backoff and retry: A more customizable approach that provides finer control over retry behavior.</p>
+<p>The default rate limits for different Gemini models are outlined in the Gemini API model documentation. If your application requires a higher quota, consider requesting a rate limit increase.</p>
+<pre><code class="language-python">%pip install -q -U "google-genai&gt;=2.9.0"
+</code></pre>
+<h4 id="ref-81-setup-your-api-key">Setup your API key</h4>
+<p>To run the following cells, store your API key in a Colab Secret named <code>GEMINI_API_KEY</code>. If you don't have an API key or need help creating a Colab Secret, see the Authentication guide.</p>
+<h4 id="ref-82-automatic-retries">Automatic retries</h4>
+<p>When using <code>google-genai</code>, you can configure retries through <code>HttpRetryOptions</code> in <code>google.genai.types</code>. This keeps the retry behavior aligned with the exceptions the SDK actually raises.</p>
+<p>Simplicity: Requires minimal code changes for significant reliability gains.</p>
+<p>Robust: Effectively addresses most transient errors without additional logic.</p>
+<p>Use <code>HttpRetryOptions</code> to control retry attempts, delays, and which HTTP status codes should be retried.</p>
+<p><code>attempts</code>: Total number of attempts before giving up.</p>
+<p><code>initial_delay</code>: Initial delay in seconds before the first retry.</p>
+<p><code>max_delay</code>: Maximum delay in seconds between retries.</p>
+<p><code>http_status_codes</code>: HTTP status codes that should trigger a retry.</p>
+<h4 id="ref-83-manually-increase-timeout-when-responses-take-time">Manually increase timeout when responses take time</h4>
+<p>If you encounter <code>ReadTimeout</code> or <code>DeadlineExceeded</code> errors, meaning an API call exceeds the default timeout (600 seconds), you can manually adjust it by defining <code>timeout</code> in the <code>http_options</code> argument.</p>
+<p>Caution: While increasing timeouts can be helpful, be mindful of setting them too high, as this can delay error detection and potentially waste resources.</p>
+<h4 id="ref-84-manually-implement-backoff-and-retry-with-error-handling">Manually implement backoff and retry with error handling</h4>
+<p>For finer control over retry behavior and error handling, you can use the <code>retry</code> library (or similar libraries like <code>backoff</code> and <code>tenacity</code>). This gives you precise control over retry strategies and allows you to handle specific types of errors differently.</p>
+<h4 id="ref-85-test-the-error-handling-with-retry-mechanism">Test the error handling with retry mechanism</h4>
+<p>To validate that your retry mechanism works as intended, define a <code>generate_content</code> function that deliberately raises a <code>google.genai.errors.ServerError</code> on the first call. This mirrors the exception family used by <code>google-genai</code> for transient server-side failures.</p>
+<p>Check out the Gemini API documentation to learn more.</p>
+<h3 id="ref-86-function-calling">Function calling</h3>
+<p><a href="https://github.com/google-gemini/cookbook/blob/main/quickstarts/Function_calling.ipynb">Source · google-gemini/cookbook</a></p>
+<p>Function calling lets developers create a description of a function in their code, then pass that description to a language model in a request. The response from the model includes the name of a function that matches the description and the arguments to call it with. Function calling lets you use functions as tools in generative AI applications, and you can define more than one function within a single request.</p>
+<p>This notebook provides code examples to help you get started. The documentation's quickstart is also a good place to start understanding function calling.</p>
+<h4 id="ref-87-choose-a-model">Choose a model</h4>
+<p>Function calling works on all Gemini models.</p>
+<h4 id="ref-88-setting-up-functions-as-tools">Setting up Functions as Tools</h4>
+<p>To use function calling, pass a list of functions to the <code>tools</code> parameter when creating an interaction. With the Interactions API, tools are declared as dictionaries. The SDK can also auto-generate tool schemas from Python functions.</p>
+<h4 id="ref-89-basic-function-calling-with-multi-turn">Basic Function Calling with Multi-turn</h4>
+<p>Function calls naturally fit into multi-turn conversations. With the Interactions API, the model returns <code>function_call</code> outputs that you handle and respond to using <code>function_result</code> inputs.</p>
+<p>Automatic function calling (where the SDK calls your functions automatically) is a feature of <code>client.chats.create</code>. With <code>interactions.create</code>, you handle function calls manually, which gives you more control. &gt; The response from <code>interactions.create</code> exposes convenience properties. For text responses, use <code>interaction.output_text</code>. Inspect <code>steps</code> when you need function calls.</p>
+<pre><code class="language-python"># First turn: ask the model, providing tool declarations
+interaction = client.interactions.create(
+    model=MODEL_ID,
+    input="It's awful dark in here...",
+    system_instruction=instruction,
+    tools=light_controls,
+)
+
+# Check if the model wants to call a function
+for step in interaction.steps:
+    if step.type == "function_call":
+        print(f"Model wants to call: {step.name}({step.arguments})")
+        fn = light_functions[step.name]
+        result = fn(**step.arguments) if step.arguments else fn() if step.arguments else fn()
+</code></pre>
+<h4 id="ref-90-examining-function-calls-and-execution-history">Examining Function Calls and Execution History</h4>
+<p>With the Interactions API, the conversation state is managed server-side via <code>previous_interaction_id</code>. Each interaction object contains the outputs from that turn, which may include function calls, function results, or text responses.</p>
+<pre><code class="language-python">from IPython.display import Markdown, display
+
+# Show the outputs of the last interaction
+for step in interaction.steps:
+    print(f"Type: {step.type}")
+if interaction.output_text:
+    print(f"Text: {interaction.output_text}")
+</code></pre>
+<p>User: Sends the message.</p>
+<p>Model: Responds not with text, but with a <code>FunctionCall</code> requesting <code>enable_lights</code>.</p>
+<p>User (SDK): The <code>ChatSession</code> automatically executes <code>enable_lights()</code> because <code>automatic_function_calling</code> is enabled. It sends the result back as a <code>FunctionResponse</code>.</p>
+<p>Model: Uses the function's result ("Lights enabled.") to formulate the final text response.</p>
+<h4 id="ref-91-automatic-function-execution-client-chats-only">Automatic Function Execution (client.chats only)</h4>
+<p>Find the corresponding Python function in the provided <code>tools</code>.</p>
+<p>Execute the function with the arguments provided by the model.</p>
+<p>Send the function's return value back to the model in a <code>FunctionResponse</code>.</p>
+<p>Return only the model's final response (usually text) to your code.</p>
+<p>This significantly simplifies the workflow for common use cases.</p>
+<p>Automatic function execution is only available with <code>client.chats.create</code> (which uses <code>generateContent</code> under the hood). With the Interactions API (<code>client.interactions.create</code>), you handle function calls manually — see Manual function calling below.</p>
+<pre><code class="language-python"># Print interaction outputs summary
+for step in interaction.steps:
+    print(f"Type: {step.type}", end="")
+    if step.type == "function_call":
+        print(f" | {step.name}({step.arguments})")
+    else:
+        print()
+if interaction.output_text:
+    print(f"Text: {interaction.output_text[:100]}")
+</code></pre>
+<p>Automatic execution handled the <code>multiply</code> call seamlessly.</p>
+<h4 id="ref-92-automatic-function-schema-declaration">Automatic Function Schema Declaration</h4>
+<p>Docstring: Used for the function's description.</p>
+<p>Parameters: Names and type annotations (<code>int</code>, <code>str</code>, <code>float</code>, <code>bool</code>, <code>list</code>, <code>dict</code>). Docstrings for parameters (if using specific formats like Google style) can also enhance the description.</p>
+<p>Return Type Annotation: Although not strictly used by the model for deciding which function to call, it's good practice.</p>
+<p>You generally don't need to create <code>FunctionDeclaration</code> objects manually when using Python functions directly as tools.</p>
+<p>However, you can generate the schema explicitly using <code>genai.types.FunctionDeclaration.from_callable</code> if you need to inspect it, modify it, or use it in scenarios where you don't have the Python function object readily available.</p>
+<p>Use <code>.to_json_dict()</code> to get the JSON representation — this is the format you pass as tools when using <code>client.interactions.create</code>:</p>
+<pre><code class="language-python">import json
+
+set_color_declaration = types.FunctionDeclaration.from_callable(
+    callable = set_light_color,
+    client = client
+)
+
+print(json.dumps(set_color_declaration.to_json_dict(), indent=4))
+</code></pre>
+<h4 id="ref-93-manual-function-calling">Manual function calling</h4>
+<p>With the Interactions API (<code>client.interactions.create</code>), function calling is always manual — you receive function call requests from the model and handle them yourself. This gives you full control over execution, error handling, and validation.</p>
+<p>Instead of chat sessions, the Interactions API uses <code>previous_interaction_id</code> to chain requests together, maintaining conversation context across turns.</p>
+<p>Send a prompt with tool declarations to <code>client.interactions.create</code>.</p>
+<p>Check the response <code>steps</code> for <code>function_call</code> entries.</p>
+<p>Execute the corresponding functions locally.</p>
+<p>Send the results back using <code>previous_interaction_id</code> to continue the conversation.</p>
+<p>This would also be the case if you use a <code>Chat</code> with <code>"automatic_function_calling": {"disable": True}</code>.</p>
+<p>After using <code>interactions.create()</code> to ask a question, the model requests a <code>function_call</code>:</p>
+<pre><code class="language-python">interaction = client.interactions.create(
+    model=MODEL_ID,
+    input="Which theaters in Mountain View, CA show the Barbie movie?",
+    tools=theater_functions,
+)
+
+# Find the function call in the outputs
+for step in interaction.steps:
+    if step.type == "function_call":
+        print(f"Function call: {step.name}")
+        print(f"Arguments: {step.arguments}")
+        function_call_step = step
+        break
+</code></pre>
+<p>Since this is not using a <code>ChatSession</code> with automatic function calling, you have to call the function yourself.</p>
+<p>However, since you already made the <code>theater_functions</code> list, this can be simplified to:</p>
+<pre><code class="language-python">def call_function(function_call_output, functions):
+    function_name = function_call_output.name
+    function_args = function_call_output.arguments
+    return functions[function_name](**function_args)
+
+result = call_function(function_call_step, available_functions)
+print(result)
+</code></pre>
+<p>Finally, pass the function result back using <code>previous_interaction_id</code> to continue the conversation and get a final text response from the model.</p>
+<pre><code class="language-python"># Send the function result back to the model
+interaction_2 = client.interactions.create(
+    model=MODEL_ID,
+    previous_interaction_id=interaction.id,
+    input=[
+        {
+        "type": "function_result",
+        "name": function_call_step.name,
+        "call_id": function_call_step.id,
+        "result": str(result),
+        }
+    ],
+    tools=theater_functions,
+)
+
+# Get the final text response
+if interaction_2.output_text:
+    print(interaction_2.output_text)
+</code></pre>
+<p>This demonstrates the manual workflow: call, check, execute, respond, call again.</p>
+<h4 id="ref-94-parallel-function-calls">Parallel function calls</h4>
+<p>The Gemini API can call multiple functions in a single turn. This caters for scenarios where there are multiple function calls that can take place independently to complete a task.</p>
+<h2 id="ref-95-grounding-json-mode-quickstarts-models">Grounding · JSON mode · Quickstarts · Models</h2>
+<h3 id="ref-96-grounding">Grounding</h3>
+<p><a href="https://github.com/google-gemini/cookbook/blob/main/quickstarts/Grounding.ipynb">Source · google-gemini/cookbook</a></p>
+<p>In this notebook you will learn how to use information grounding with Gemini models.</p>
+<p>Information grounding is the process of connecting these models to specific, verifiable information sources to enhance the accuracy, relevance, and factual correctness of their responses. While LLMs are trained on vast amounts of data, this knowledge can be general, outdated, or lack specific context for particular tasks or domains. Grounding helps to bridge this gap by providing the LLM with access to curated, up-to-date information.</p>
+<p>Grounding information using Google Search grounding</p>
+<p>Grounding real-world information using Google Maps grounding</p>
+<p>Adding YouTube videos using direct URI</p>
+<p>Using URL context to include website, pdf or image URLs as context to your prompt</p>
+<h4 id="ref-97-install-sdk">Install SDK</h4>
+<p>This guide uses the <code>google-genai</code> Python SDK to connect to the Gemini models.</p>
+<h4 id="ref-98-use-google-search-grounding">Use Google Search grounding</h4>
+<p>Google Search grounding is particularly useful for queries that require current information or external knowledge. Using Google Search, Gemini can access nearly real-time information and better responses.</p>
+<p>To enable Google Search, simply add the <code>google_search</code> tool in <code>interactions.create</code> like this:</p>
+<pre><code>    config={
+      "tools": [
+        {
+          "google_search": {}
+        }
+      ]
+    },
+</code></pre>
+<p>The response from <code>interactions.create</code> exposes convenience properties. For text responses, use <code>interaction.output_text</code>.</p>
+<pre><code class="language-python">from IPython.display import display, HTML, Markdown
+
+interaction = client.interactions.create(
+    model=MODEL_ID,
+    input="What was the latest Indian Premier League match and who won?",
+    tools=[{"type": "google_search"}],
+)
+
+# Print the text response
+if interaction.output_text:
+    display(Markdown(f"**Response**:\n {interaction.output_text}"))
+</code></pre>
+<p>You can see that running the same prompt without search grounding gives you outdated information:</p>
+<pre><code class="language-python">from IPython.display import display, Markdown
+
+interaction = client.interactions.create(
+    model=MODEL_ID,
+    input="What was the latest Indian Premier League match and who won?",
+)
+
+if interaction.output_text:
+    display(Markdown(interaction.output_text))
+</code></pre>
+<p>For more examples, please refer to the dedicated notebook !image.</p>
+<h4 id="ref-99-use-google-maps-grounding">Use Google Maps grounding</h4>
+<p>Google Maps grounding allows you to easily incorporate location-aware functionality into your applications. When a prompt has context related to Maps data, the Gemini model uses Google Maps to provide factually accurate and fresh answers that are relevant to the specified location or general area.</p>
+<p>To enable grounding with Google Maps, add the <code>google_maps</code> tool in the <code>tools</code> argument of <code>interactions.create</code>, and optionally provide a structured location in the <code>tool_config</code>.</p>
+<pre><code class="language-python">client.models.interactions.create(
+    ...,
+    config=types.GenerateContentConfig(
+      # Enable the tool.
+      tools=[types.Tool(google_maps=types.GoogleMaps())],
+      # Provide structured location.
+      tool_config=types.ToolConfig(retrieval_config=types.RetrievalConfig(
+            lat_lng=types.LatLng(
+                latitude=34.050481, longitude=-118.248526))),
+    )
+)
+</code></pre>
+<p>All grounded outputs require sources to be displayed after the response text. This code snippet will display the sources.</p>
+<p>The response also includes data you can use to assemble in-line links. See the Grounding with Google Search docs for an example of this.</p>
+<h4 id="ref-100-render-the-contextual-google-maps-widget">Render the contextual Google Maps widget</h4>
+<p>If you are building a web-based application, you can add an interactive widget that includes a map view, the contextual location, the places Gemini considered in the query, and review snippets.</p>
+<p>To load the widget, perform all of the following steps.</p>
+<p>Render the  element, setting context-token to the value of the google_maps_widget_context_token returned in the Gemini API response.</p>
+<p>Note that generating a widget can add additional latency to the response, so it is recommended that you do not enable the widget if you are not displaying it.</p>
+<p>Assuming you have a Google Maps API key with both APIs enabled, the following code shows one way to render the widget.</p>
+<pre><code class="language-python">from IPython.display import display, HTML
+
+# Load or set your Maps API key here.
+MAPS_API_KEY = userdata.get("MAPS_API_KEY")
+
+# Google Maps widget rendering requires the Content-based API
+# as the Interactions API does not yet return Maps widget data.
+# This is for display purposes only.
+interaction = client.interactions.create(
+    model=MODEL_ID,
+    input="Do any cafes around here do a good flat white? I will walk up to 20 minutes away",
+    tools=[{"type": "google_maps"}],
+)
+
+if interaction.output_text:
+    display(Markdown(interaction.output_text))
+</code></pre>
+<h4 id="ref-101-grounding-with-youtube-links">Grounding with YouTube links</h4>
+<p>You can directly include a public YouTube URL in your prompt. The Gemini models will process the video content to perform tasks like summarization and answering questions about the content.</p>
+<p>This capability leverages Gemini's multimodal understanding, allowing it to analyze and interpret video data alongside any text prompts provided.</p>
+<p>Pass the YouTube URL as a <code>video</code> input type:</p>
+<pre><code class="language-python">yt_link = "https://www.youtube.com/watch?v=XV1kOFo1C8M"
+
+interaction = client.interactions.create(
+    model=MODEL_ID,
+    input=[
+        {
+            "type": "video",
+            "uri": yt_link,
+        },
+        {"type": "text", "text": "Summarize this video"},
+    ],
+)
+
+Markdown(interaction.output_text)
+</code></pre>
+<h4 id="ref-102-custom-frame-rate">Custom frame rate</h4>
+<p>By default, the model samples one frame per second (FPS) from the video. You can override this sampling rate by providing a custom <code>fps</code> (frames per second) value in the <code>video_metadata</code> parameter.</p>
+<p>Setting a higher FPS can be beneficial for videos with rapid motion or when very fine-grained temporal analysis is required. Conversely, a lower FPS can be used for long, relatively static videos (like lectures or security footage) to reduce token consumption.</p>
+<pre><code class="language-python">yt_link = "https://www.youtube.com/watch?v=XV1kOFo1C8M"
+
+interaction = client.interactions.create(
+    model=MODEL_ID,
+    input=[
+        {
+            "type": "video",
+            "uri": yt_link,
+            "fps": 2, # Set custom FPS to 2
+        },
+        {"type": "text", "text": "Describe the action in this video with high detail."},
+    ],
+)
+
+Markdown(interaction.output_text)
+</code></pre>
+<p>But you can also use the link as the source of truth for your request. In this example, you will first ask how Gemma models can help on chess games:</p>
+<pre><code class="language-python">yt_link = "https://www.youtube.com/watch?v=XV1kOFo1C8M"
+
+interaction = client.interactions.create(
+    model=MODEL_ID,
+    input=[
+        {
+            "type": "video",
+            "uri": yt_link,
+        },
+        {"type": "text", "text": "In 2 paragraphs, how can Gemma models help with chess games?"},
+    ],
+)
+
+Markdown(interaction.output_text)
+</code></pre>
+<p>Now your answer is more insightful for the topic you want, using the knowledge shared on the video and not necessarily available on the model knowledge.</p>
+<h4 id="ref-103-grounding-information-using-url-context">Grounding information using URL context</h4>
+<p>The URL Context tool empowers Gemini models to directly access and process content from specific web page URLs you provide within your API requests. This is incredibly interesting because it allows your applications to dynamically interact with live web information without needing you to manually pre-process and feed that content to the model.</p>
+<p>URL Context is effective because it allows the models to base their responses and analysis directly on the content of the designated web pages. Instead of relying solely on its general training data or broad web searches (which are also valuable grounding tools), URL Context anchors the model's understanding to the specific information present at those URLs.</p>
+<h3 id="ref-104-json-mode">JSON mode</h3>
+<p><a href="https://github.com/google-gemini/cookbook/blob/main/quickstarts/JSON_mode.ipynb">Source · google-gemini/cookbook</a></p>
+<p>The Gemini API can be used to generate a JSON output if you set the schema that you would like to use.</p>
+<p>Two methods are available. You can either set the desired output in the prompt or supply a schema to the model separately.</p>
+<h4 id="ref-105-set-your-constrained-output-in-the-prompt">Set your constrained output in the prompt</h4>
+<p>For this first example just describe the schema you want in the prompt itself, and ask the model to return JSON using <code>response_format</code>.</p>
+<p>The <code>response_format</code> parameter with <code>{"type": "text", "mime_type": "application/json"}</code> tells the model to output only valid JSON — without it, the model might wrap the JSON in markdown code blocks or add explanatory text around it.</p>
+<pre><code class="language-python">prompt = """
+    List a few popular cookie recipes using this JSON schema:
+
+    Recipe = {'recipe_name': str}
+    Return: list[Recipe]
+"""
+</code></pre>
+<p>Parse the string to JSON: &gt; The response from <code>interactions.create</code> provides convenient properties. For text responses, access the output directly via <code>interaction.output_text</code>.</p>
+<pre><code class="language-python">import json
+
+response = json.loads(raw_interaction.output_text)
+print(response)
+</code></pre>
+<p>For readability serialize and print it:</p>
+<pre><code class="language-python">print(json.dumps(response, indent=4))
+</code></pre>
+<h4 id="ref-106-supply-the-schema-to-the-model-directly">Supply the schema to the model directly</h4>
+<p>Another option is to pass a schema directly via the <code>response_format</code> parameter. The model output will then follow that schema exactly.</p>
+<p>You can define your schema as a Python class using Pydantic (or <code>typing_extensions.TypedDict</code>) and use <code>.model_json_schema()</code> to generate the JSON Schema automatically. This is much cleaner than writing raw JSON Schema by hand:</p>
+<pre><code class="language-python">from pydantic import BaseModel, Field
+from typing import List, Optional
+
+class Ingredient(BaseModel):
+    """A single ingredient in a recipe."""
+    name: str = Field(description="Name of the ingredient.")
+    quantity: str = Field(description="Quantity of the ingredient, including units.")
+
+class Recipe(BaseModel):
+    """A recipe with name, description, ingredients, and instructions."""
+    recipe_name: str = Field(description="The name of the recipe.")
+    recipe_description: str = Field(description="A one-sentence description of the recipe.")
+    ingredients: List[Ingredient]
+</code></pre>
+<p>Use <code>.model_json_schema()</code> to automatically generate the JSON Schema from your Pydantic model. This is the recommended approach — it avoids writing long JSON Schema dictionaries by hand:</p>
+<pre><code class="language-python"># Preview the generated schema
+import json
+print(json.dumps(Recipe.model_json_schema(), indent=2))
+</code></pre>
+<p>You can also validate the response directly into your Pydantic model using <code>model_validate_json()</code> for type safety:</p>
+<pre><code class="language-python"># Validate into Pydantic model
+recipe = Recipe.model_validate_json(result.output_text)
+print(f"🍪 {recipe.recipe_name}: {recipe.recipe_description}")
+for ing in recipe.ingredients:
+    print(f"   - {ing.quantity} {ing.name}")
+</code></pre>
+<p>The Pydantic approach with <code>model_json_schema()</code> is the recommended method — it keeps your schema in sync with your code, provides built-in validation, and avoids manual JSON Schema errors.</p>
+<h4 id="ref-107-useful-api-references">Useful API references</h4>
+<p>Check the structured output documentation</p>
+<p>Structured outputs with tools (Google Search, Code Execution, etc.) — available with Gemini 3 models</p>
+<p>JSON Schema support — supported types and properties</p>
+<p>Structured outputs vs function calling — when to use which</p>
+<h4 id="ref-108-related-examples">Related examples</h4>
+<p>The Spatial understanding example shows how to detect the position of specific objects in an image</p>
+<p>Check all the JSON examples.</p>
+<h3 id="ref-109-quickstarts-models">Quickstarts · Models</h3>
+<p><a href="https://github.com/google-gemini/cookbook/blob/main/quickstarts/Models.ipynb">Source · google-gemini/cookbook</a></p>
+<p>This notebook demonstrates how to list the models that are available for you to use in the Gemini API, and how to find details about a model.</p>
+<h4 id="ref-110-list-models">List models</h4>
+<p>These models support <code>embedContent</code>, used for embeddings:</p>
+<pre><code class="language-python">for model in client.models.list():
+    if "embedContent" in model.supported_actions:
+        print(model.name)
+</code></pre>
+<h4 id="ref-111-find-details-about-a-model">Find details about a model</h4>
+<p>Use <code>client.models.get()</code> to see more details about a specific model, including its <code>input_token_limit</code> and <code>output_token_limit</code>:</p>
+<pre><code class="language-python">model = client.models.get(model="gemini-3.8-flash")
+
+print(f"Display name: {model.display_name}")
+print(f"Description: {model.description}")
+print(f"Input token limit: {model.input_token_limit}")
+print(f"Output token limit: {model.output_token_limit}")
+</code></pre>
+<p>To learn how to use a model for prompting, see the Prompting quickstart.</p>
+<p>To learn how to use a model for embedding, see the Embedding quickstart.</p>
+<h2 id="ref-112-prompting-quickstarts-safety">Prompting · Quickstarts · Safety</h2>
+<h3 id="ref-113-prompting">Prompting</h3>
+<p><a href="https://github.com/google-gemini/cookbook/blob/main/quickstarts/Prompting.ipynb">Source · google-gemini/cookbook</a></p>
+<p>This notebook contains examples of how to write and run your first prompts with the Gemini API.</p>
+<h4 id="ref-114-run-your-first-prompt">Run your first prompt</h4>
+<p>Use <code>interactions.create</code> to generate responses to your prompts. You provide an <code>input</code> string, and access the response via <code>interaction.output_text</code>.</p>
+<pre><code class="language-python">from IPython.display import Markdown, display
+
+interaction = client.interactions.create(
+    model=MODEL_ID,
+    input="Give me python code to sort a list"
+)
+
+display(Markdown(interaction.output_text))
+</code></pre>
+<h4 id="ref-115-use-images-in-your-prompt">Use images in your prompt</h4>
+<p>You can pass images to the model in multiple ways. One of the most reliable ways is to upload the image using the File API:</p>
+<p>You can also pass local images directly as base64-encoded data. This is useful for small files or when you need to preprocess the image:</p>
+<pre><code class="language-python">import base64
+from IPython.display import Image
+
+# Load and display the image
+display(Image(filename="jetpack.jpg"))
+
+# Prepare base64 encoding for the API
+with open("jetpack.jpg", "rb") as f:
+    image_data = base64.b64encode(f.read()).decode("utf-8")
+</code></pre>
+<p>Then you can include the image in your prompt by passing a list of input items to <code>interactions.create</code>.</p>
+<pre><code class="language-python">interaction = client.interactions.create(
+    model=MODEL_ID,
+    input=[
+        {"type": "text", "text": prompt},
+        {"type": "image", "data": image_data, "mime_type": "image/jpeg"},
+    ],
+)
+
+print(interaction.output_text)
+</code></pre>
+<h4 id="ref-116-multi-turn-conversations">Multi-turn conversations</h4>
+<p>The Interactions API enables you to have freeform conversations across multiple turns.</p>
+<p>Instead of managing a chat session, you simply chain interactions using <code>previous_interaction_id</code>. Each new interaction automatically gets the context from the previous ones.</p>
+<pre><code class="language-python">turn_1 = client.interactions.create(
+    model=MODEL_ID,
+    input="In one sentence, explain how a computer works to a young child."
+)
+
+print(turn_1.output_text)
+</code></pre>
+<p>With the Interactions API, conversation state is managed server-side. You can retrieve previous interactions if needed, but for basic multi-turn, you just pass the <code>previous_interaction_id</code>.</p>
+<pre><code class="language-python"># Each interaction stores its own history via previous_interaction_id
+print(f"Turn 1 text: {turn_1.output_text}")
+</code></pre>
+<p>You can keep sending messages to continue the conversation by referencing the previous turn's ID:</p>
+<pre><code class="language-python">turn_2 = client.interactions.create(
+    model=MODEL_ID,
+    input="Okay, how about a more detailed explanation to a high schooler?",
+    previous_interaction_id=turn_1.id,
+)
+
+print(turn_2.output_text)
+</code></pre>
+<h4 id="ref-117-configure-generation-parameters">Configure generation parameters</h4>
+<p>Every prompt you send to the model includes parameters that control how the model generates responses. Use a <code>generation_config</code> dictionary to set these, or omit it to use the defaults.</p>
+<p>Although you can set the <code>candidate_count</code> in the generation_config, 2.0 and later models will only return 1 result.</p>
+<pre><code class="language-python">interaction = client.interactions.create(
+    model=MODEL_ID,
+    input='Give me a numbered list of cat facts.',
+    generation_config={
+        "max_output_tokens": 8192,
+        "stop_sequences": ['\n6'],  # Limit to 5 facts.
+    },
+)
+
+display(Markdown(interaction.output_text))
+</code></pre>
+<h4 id="ref-118-learn-more">Learn more</h4>
+<p>There's lots more to learn!</p>
+<p>For more fun prompts, check out Market a Jetpack.</p>
+<p>Check out the safety quickstart next to learn about the Gemini API's configurable safety settings, and what to do if your prompt is blocked.</p>
+<p>For lots more details on using the Python SDK, check out the get started notebook or the documentation's quickstart.</p>
+<h3 id="ref-119-quickstarts">Quickstarts</h3>
+<p><a href="https://github.com/google-gemini/cookbook/blob/main/quickstarts/README.md">Source · google-gemini/cookbook</a></p>
+<h4 id="ref-120-gemini-api-tutorials">Gemini API Tutorials</h4>
+<p>This folder contains guides to help you explore all Gemini API features using complete end-to-end code examples.</p>
+<p>When you're confident in your Gemini capabilities, the examples folder will be an endless source of inspiration on how to mix those capabilities together.</p>
+<h3 id="ref-121-safety">Safety</h3>
+<p><a href="https://github.com/google-gemini/cookbook/blob/main/quickstarts/Safety.ipynb">Source · google-gemini/cookbook</a></p>
+<h4 id="ref-122-safety-settings-in-the-interactions-api">Safety settings in the Interactions API</h4>
+<p>With the Interactions API, safety is handled by the model internally using built-in protections. You do not need to configure safety settings per-request — the model automatically applies appropriate safety filtering.</p>
+<p>The Gemini API has built-in protections against core harms, such as content that endangers child safety. These types of harm are always blocked and cannot be adjusted.</p>
+<p>For the <code>generateContent</code> API, you can still configure per-request safety thresholds using <code>safety_settings</code> in <code>GenerateContentConfig</code>. See the archived version for code examples.</p>
+<h4 id="ref-123-safety-filtering-categories">Safety filtering categories</h4>
+<p>In addition to these adjustable categories (available via <code>generateContent</code>), the API has built-in protections against core harms that are always blocked.</p>
+<h4 id="ref-124-adjusting-safety-with-generatecontent">Adjusting safety with generateContent</h4>
+<p>Due to the model's inherent safety, additional filters are Off by default. You should only adjust these settings if consistently needed for your application.</p>
+<p>Safety settings documentation — full reference for safety filters and thresholds</p>
+<p>Safety guidance — general considerations when developing with LLMs</p>
+<p>generateContent archive — runnable code examples using <code>generateContent</code> safety settings</p>
+<h2 id="ref-125-search-grounding-streaming-system-instructions">Search grounding · Streaming · System instructions</h2>
+<h3 id="ref-126-search-grounding">Search grounding</h3>
+<p><a href="https://github.com/google-gemini/cookbook/blob/main/quickstarts/Search_Grounding.ipynb">Source · google-gemini/cookbook</a></p>
+<h4 id="ref-127-grounding-using-search-as-a-tool">Grounding using Search as a tool</h4>
+<p>In this notebook you will learn how to use the new Google Search tool available in the Gemini models, using both the unary API and the Multimodal Live API. Check out the docs to learn more about using Search as a tool.</p>
+<p>Note that the previous version of this guide using Gemini models priori to 2.0 and the legacy SDK can still be found here.</p>
+<h4 id="ref-128-install-sdk">Install SDK</h4>
+<p>You'll find more details about the SDK on the documentation or in the Getting started notebook.</p>
+<pre><code class="language-python">import os
+from google.colab import userdata
+
+os.environ['GEMINI_API_KEY'] = userdata.get('GEMINI_API_KEY')
+</code></pre>
+<h4 id="ref-129-use-google-search">Use Google Search</h4>
+<p>Search grounding is particularly useful for queries that require current information or external knowledge. Using Google Search, Gemini can access nearly real-time information and better responses. &gt; The response from <code>interactions.create</code> contains a list of <code>steps</code>. For text responses, access the output via <code>interaction.steps[-1].content[0].text</code>.</p>
+<pre><code class="language-python">from IPython.display import display, HTML, Markdown
+
+interaction = client.interactions.create(
+    model=MODEL_ID,
+    input='What was the latest Indian Premier League match and who won?',
+    tools=[{"type": "google_search"}],
+)
+
+# Print the text response
+model_step = next((s for s in interaction.steps if s.type == "model_output"), None)
+if model_step:
+    display(Markdown(model_step.content[0].text))
+</code></pre>
+<p>The information provided may be outdated, as it is based on a knowledge cutoff. For the most current and authoritative details, please refer to the official Model documentation, which includes the latest knowledge cutoff date.</p>
+<pre><code class="language-python">from IPython.display import display, Markdown
+
+interaction = client.interactions.create(
+    model=MODEL_ID,
+    input='What was the latest Indian Premier League match and who won?',
+)
+
+# Print the response
+text_output = next((o for o in interaction.steps if o.type == "model_output"), None)
+if text_output:
+    display(Markdown(text_output.content[0].text))
+</code></pre>
+<h4 id="ref-130-use-search-in-chat">Use search in chat</h4>
+<p>Start by defining a helper function that you will use to display each part of the returned response.</p>
+<p>First try a query that needs realtime information, so you can see how the model performs <em>without</em> Google Search.</p>
+<pre><code class="language-python">turn_1 = client.interactions.create(
+    model=MODEL_ID,
+    input='Who won the most recent Australian Open?',
+)
+
+text_output = next((o for o in turn_1.steps if o.type == "model_output"), None)
+if text_output:
+    display(Markdown(text_output.content[0].text))
+</code></pre>
+<p>Now set up a new chat session that uses the <code>google_search</code> tool. The <code>show_parts</code> helper will display the text output as well as any Google Search queries used in the results.</p>
+<pre><code class="language-python">search_turn_1 = client.interactions.create(
+    model=MODEL_ID,
+    input='Who won the most recent Australian Open?',
+    tools=[{"type": "google_search"}],
+)
+
+for step in search_turn_1.steps:
+    if step.type == "model_output":
+        display(Markdown(step.content[0].text))
+</code></pre>
+<p>As you are using a <code>chat</code> session, you can ask the model follow-up questions too.</p>
+<pre><code class="language-python">search_turn_2 = client.interactions.create(
+    model=MODEL_ID,
+    input='Who scored the goals?',
+    previous_interaction_id=search_turn_1.id,
+    tools=[{"type": "google_search"}],
+)
+
+for step in search_turn_2.steps:
+    if step.type == "model_output":
+        display(Markdown(step.content[0].text))
+</code></pre>
+<h4 id="ref-131-plot-search-results">Plot search results</h4>
+<p>In this example you can see how to use the Google Search tool with code generation in order to plot results.</p>
+<pre><code class="language-python">movie_turn_1 = client.interactions.create(
+    model=MODEL_ID,
+    input='Search the web and list the top 5 grossing movies in 2024 and their worldwide revenue in USD? Also provide the code to plot this as a bar chart using matplotlib.',
+    tools=[{"type": "google_search"}],
+)
+
+for step in movie_turn_1.steps:
+    if step.type == "model_output":
+        display(Markdown(step.content[0].text))
+</code></pre>
+<p>First review the supplied code to make sure it does what you expect, then copy it here to try out the chart.</p>
+<p>One feature of using a chat conversation to do this is that you can now ask the model to make changes.</p>
+<pre><code class="language-python">movie_turn_2 = client.interactions.create(
+    model=MODEL_ID,
+    input='Looks great! Can you give the chart a dark theme instead?',
+    previous_interaction_id=movie_turn_1.id,
+    tools=[{"type": "google_search"}],
+)
+
+for step in movie_turn_2.steps:
+    if step.type == "model_output":
+        display(Markdown(step.content[0].text))
+</code></pre>
+<p>Again, always be sure to review code generated by the model before running it.</p>
+<h4 id="ref-132-use-search-in-the-multimodal-live-api">Use search in the Multimodal Live API</h4>
+<p>The Search tool can be used in a live streaming context to have the model formulate grounded responses during the conversation. The Live API requires the <code>v1beta</code> version of the Gemini API while <code>google-genai</code> 3.0+ defaults to <code>v1</code>, so this section creates a dedicated <code>live_client</code> initialized with <code>http_options={"api_version": "v1beta"}</code>.</p>
+<h4 id="ref-133-define-some-helpers">Define some helpers</h4>
+<p>To use the bi-directional streaming API in Colab, you will buffer the audio stream. Define a <code>play_response</code> helper function to do the buffering, and once the audio for the current turn has completed, display an IPython audio widget.</p>
+<p>As each of the following examples only use a single prompt, also define a <code>run</code> helper to wrap the setup and prompt execution steps into a single function call. This helper takes a <code>config</code> argument that will be added to the <code>generation_config</code>, so that you can toggle the Search tool between examples.</p>
+<h4 id="ref-134-stream-with-the-search-tool">Stream with the Search tool</h4>
+<p>First, execute a query <em>without</em> the Search tool to observe the model's response to a time-sensitive query.</p>
+<p>Note that the Multimodal Live API is a 2-way streaming API, but to simplify running in a notebook, each audio response is buffered and played once it has been fully streamed, so you will need to wait a few seconds before the response starts to play.</p>
+<p>Now re-run with the Search tool enabled.</p>
+<p>If you wish to see the full output that was returned, you can enable <code>show_output</code> here and run this cell. It includes the complete audio binary data, so it is off by default.</p>
+<h4 id="ref-135-search-with-custom-tools">Search with custom tools</h4>
+<p>In the Multimodal Live API, the Search tool can be used in conjunction with other tools, including function calls that you provide to the model.</p>
+<p>In this example, you define a function <code>set_climate</code> that takes 2 parameters, <code>mode</code> (<code>hot</code>, <code>cold</code>, etc) and <code>strength</code> (0-10), and ask the model to set the climate control based on the live weather in the location you specify.</p>
+<p>Now inspect the <code>tool_call</code> response(s) you received during the conversation.</p>
+<p>Search grounding is not the only way to ground your requests, you can also use YouTube links and URL context. Check the Grounding guide for more info on those capabilities.</p>
+<p>For more demos showcasing multi-tool use in the Multimodal Live API, check out the Plotting and Mapping cookbook.</p>
+<p>To get started with the Live API with the Python SDK, check out the starter guide.</p>
+<p>Also check the other Gemini advanced capabilities (like spatial understanding) that you can find in the Gemini Cookbook.</p>
+<h3 id="ref-136-streaming">Streaming</h3>
+<p><a href="https://github.com/google-gemini/cookbook/blob/main/quickstarts/Streaming.ipynb">Source · google-gemini/cookbook</a></p>
+<p>This notebook demonstrates streaming in the Python SDK. By default, the Python SDK returns a response after the model completes the entire generation process. You can also stream the response as it is being generated, and the model will return chunks of the response as soon as they are generated.</p>
+<p>You'll need an API key stored in an environment variable to run this notebook. See the Authentication quickstart for a walkthrough.</p>
+<h4 id="ref-137-handle-streaming-responses">Handle streaming responses</h4>
+<p>To stream responses, use <code>stream=True</code> when calling <code>interactions.create</code>. The response will be an iterator that yields chunks as they are generated.</p>
+<pre><code class="language-python">response = client.interactions.create(
+    model=MODEL_ID,
+    input='Tell me a story in 300 words about a lonely robot who finds friendship in a most unexpected place.',
+    stream=True,
+)
+
+for event in response:
+    # ContentDelta events contain the streamed text
+    if hasattr(event, 'delta') and hasattr(event.delta, 'text') and event.delta.text:
+        print(event.delta.text, end="")
+</code></pre>
+<h4 id="ref-138-handle-streaming-responses-asynchronously">Handle streaming responses asynchronously</h4>
+<p>To stream responses asynchronously, use <code>stream=True</code> with the asynchronous client <code>client.aio</code>.</p>
+<p>The <code>client.aio</code> object provides the exact same API structure as the standard synchronous <code>client</code> (e.g., <code>client.aio.interactions.create</code> instead of <code>client.interactions.create</code>), but uses <code>async</code>/<code>await</code> to perform non-blocking network requests. This is especially useful in web servers or concurrent applications where you want to process chunks as they arrive without blocking the main execution thread.</p>
+<pre><code class="language-python">response = await client.aio.interactions.create(
+    model=MODEL_ID,
+    input="Write a cute story about cats and dogs in 200 words",
+    stream=True,
+)
+
+async for event in response:
+    if hasattr(event, 'delta') and hasattr(event.delta, 'text') and event.delta.text:
+        print(event.delta.text, end="")
+</code></pre>
+<p>Here's a simple example of using the async streaming API:</p>
+<pre><code class="language-python">import asyncio
+
+
+async def get_response():
+    response = await client.aio.interactions.create(
+        model=MODEL_ID,
+        input="Tell me about the history of the internet in 200 words.",
+        stream=True,
+    )
+    async for event in response:
+        if hasattr(event, 'delta') and hasattr(event.delta, 'text') and event.delta.text:
+            print(event.delta.text, end="")
+
+await get_response()
+</code></pre>
+<p>Asynchronous requests — learn how to make multiple requests concurrently using <code>client.aio</code>.</p>
+<p>Counting tokens — see how to check token usage for your prompts and files.</p>
+<p>Interactions API documentation — explore the full capabilities of multi-turn interactions.</p>
+<h3 id="ref-139-system-instructions">System instructions</h3>
+<p><a href="https://github.com/google-gemini/cookbook/blob/main/quickstarts/System_instructions.ipynb">Source · google-gemini/cookbook</a></p>
+<p>System instructions allow you to steer the behavior of the model. By setting the system instruction, you are giving the model additional context to understand the task, provide more customized responses, and adhere to guidelines over the user interaction. Product-level behavior can be specified here, separate from prompts provided by end users.</p>
+<p>This notebook shows you how to provide a system instruction when generating content.</p>
+<h4 id="ref-140-multi-turn-conversations">Multi-turn conversations</h4>
+<p>Multi-turn conversations work naturally with the Interactions API. You chain interactions using <code>previous_interaction_id</code>, and the system instruction is carried through automatically.</p>
+<pre><code class="language-python">turn_1 = client.interactions.create(
+    model=MODEL_ID,
+    input="Good day fine chatbot",
+    system_instruction=system_prompt,
+)
+
+print(turn_1.steps[-1].content[0].text)
+</code></pre>
+<h4 id="ref-141-code-generation">Code generation</h4>
+<p>Below is an example of setting the system instruction when generating code.</p>
+<pre><code class="language-python">system_prompt = """
+    You are a coding expert that specializes in front end interfaces. When I describe a component
+    of a website I want to build, please return the HTML with any CSS inline. Do not give an
+    explanation for this code."
+"""
+</code></pre>
+<p>Please note that system instructions can help guide the model to follow instructions, but they do not fully prevent jailbreaks or leaks. At this time, it is recommended exercising caution around putting any sensitive information in system instructions.</p>
+<h2 id="ref-142-video-understanding-file-api-rest">Video understanding · File API · Rest</h2>
+<h3 id="ref-143-video-understanding">Video understanding</h3>
+<p><a href="https://github.com/google-gemini/cookbook/blob/main/quickstarts/Video_understanding.ipynb">Source · google-gemini/cookbook</a></p>
+<h4 id="ref-144-video-understanding-with-gemini">Video understanding with Gemini</h4>
+<p>Gemini has from the beginning been a multimodal model, capable of analyzing all sorts of medias using its long context window.</p>
+<p>Gemini models bring video analysis to a whole new level as illustrated in this video.</p>
+<p>This notebook will show you how to easily use Gemini to perform the same kind of video analysis. Each of them has different prompts that you can select using the dropdown, also feel free to experiment with your own.</p>
+<p>You can also check the live demo and try it on your own videos on AI Studio.</p>
+<h4 id="ref-145-setup">Setup</h4>
+<p>Expand the section if you are curious, but you can also just run it (it should take a couple of minutes since there are large files) and go straight to the examples.</p>
+<h4 id="ref-146-select-the-gemini-model">Select the Gemini model</h4>
+<p>Select the Gemini model you want to use for video understanding.</p>
+<pre><code class="language-python">MODEL_ID = "gemini-helium"  # @param ["gemini-4-carbon", "gemini-4-argon", "gemini-4-neon", "gemini-helium", "gemini-4-hydrogen", "gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"] {"allow-input": true, "isTemplate": true}
+</code></pre>
+<h4 id="ref-147-get-sample-videos">Get sample videos</h4>
+<p>You will start with uploaded videos, as it's a more common use-case, but you will also see later that you can also use YouTube videos.</p>
+<h4 id="ref-148-upload-the-videos">Upload the videos</h4>
+<p>Upload all the videos using the File API. You can find more details about how to use it in the Get Started notebook.</p>
+<p>This can take a couple of minutes as the videos will need to be processed and tokenized.</p>
+<pre><code class="language-python">import time
+
+def upload_video(video_file_name):
+  video_file = client.files.upload(file=video_file_name)
+
+  while video_file.state == "PROCESSING":
+      print('Waiting for video to be processed.')
+      time.sleep(10)
+      video_file = client.files.get(name=video_file.name)
+
+  if video_file.state == "FAILED":
+    raise ValueError(video_file.state)
+  print(f'Video processing complete: ' + video_file.uri)
+
+  return video_file
+
+pottery_video = upload_video('Pottery.mp4')
+trailcam_video = upload_video('Trailcam.mp4')
+post_its_video = upload_video('Post_its.mp4')
+user_study_video = upload_video('User_study.mp4')
+</code></pre>
+<h4 id="ref-149-search-within-videos">Search within videos</h4>
+<p>Enable agentic video understanding which allows the model to dynamically navigate the video timeline. This capability can improve accuracy while dramatically reducing token usage and costs for video analysis. Find the details in the section below.</p>
+<p>First, try using the model to search within your videos and describe all the animal sightings in the trailcam video.</p>
+<pre><code class="language-python">prompt = "For each scene in this video, generate captions that describe the scene along with any spoken text placed in quotation marks. Place each caption into an object with the timecode of the caption in the video."  # @param ["For each scene in this video, generate captions that describe the scene along with any spoken text placed in quotation marks. Place each caption into an object with the timecode of the caption in the video.", "Organize all scenes from this video in a table, along with timecode, a short description, a list of objects visible in the scene (with representative emojis) and an estimation of the level of excitement on a scale of 1 to 10"] {"allow-input":true}
+
+video = trailcam_video # @param ["trailcam_video", "pottery_video", "post_its_video", "user_study_video"] {"type":"raw","allow-input":true}
+
+interaction = client.interactions.create(
+    model=MODEL_ID,
+    input=[
+        {"type": "video", "uri": video.uri, "mime_type": video.mime_type},
+        {"type": "text", "text": prompt},
+    ],
+)
+
+Markdown(interaction.output_text)
+</code></pre>
+<p>The prompt used is quite a generic one, but you can get even better results if you customize it to your needs (like asking specifically for foxes).</p>
+<p>The live demo on AI Studio shows how you can postprocess this output to jump directly to the specific part of the video by clicking on the timecodes. If you are interested, you can check the code of that demo on Github.</p>
+<h4 id="ref-150-extract-and-organize-text">Extract and organize text</h4>
+<p>Gemini models can also read what's in the video and extract it in an organized way. You can even use Gemini reasoning capabilities to generate new ideas for you.</p>
+<pre><code class="language-python">prompt = "Transcribe the sticky notes, organize them and put it in a table. Can you come up with a few additional user stories of your own?"
+
+interaction = client.interactions.create(
+    model=MODEL_ID,
+    input=[
+        {"type": "video", "uri": post_its_video.uri, "mime_type": post_its_video.mime_type},
+        {"type": "text", "text": prompt},
+    ],
+)
+
+Markdown(interaction.output_text)
+</code></pre>
+<h4 id="ref-151-structure-information">Structure information</h4>
+<p>Gemini is not only able to read text but also to reason and structure about real world objects. Like in this video about a display of ceramics with handwritten prices and notes.</p>
+<pre><code class="language-python">prompt = "Give me a table of my items and notes" # @param ["Give me a table of my items and notes", "Is this a house or an office?", "Give me a list of all the items you can see there, with their descriptions"] {"allow-input":true}
+
+interaction = client.interactions.create(
+    model=MODEL_ID,
+    input=[
+        {"type": "video", "uri": user_study_video.uri, "mime_type": user_study_video.mime_type},
+        {"type": "text", "text": prompt},
+    ],
+)
+
+Markdown(interaction.output_text)
+</code></pre>
+<p>As you can see, Gemini is able to grasp to with item corresponds each note, including the last one.</p>
+<h4 id="ref-152-analyze-screen-recordings-for-key-moments">Analyze screen recordings for key moments</h4>
+<p>You can also use the model to analyze screen recordings. Let's say you're doing user studies on how people use your product, so you end up with lots of screen recordings, like this one, that you have to manually comb through. With just one prompt, the model can describe all the actions in your video.</p>
+<pre><code class="language-python">prompt = "Generate a paragraph that summarizes this video. Keep it to 3 to 5 sentences with corresponding timestamps"
+
+interaction = client.interactions.create(
+    model=MODEL_ID,
+    input=[
+        {"type": "video", "uri": pottery_video.uri, "mime_type": pottery_video.mime_type},
+        {"type": "text", "text": prompt},
+    ],
+)
+
+Markdown(interaction.output_text)
+</code></pre>
+<h4 id="ref-153-analyze-youtube-videos">Analyze youtube videos</h4>
+<p>On top of using your own videos you can also ask Gemini to get a video from YouTube and analyze it. He's an example using the keynote from Google IO 2023. Guess what the main theme was?</p>
+<pre><code class="language-python">interaction = client.interactions.create(
+    model=MODEL_ID,
+    input=[
+        {"type": "text", "text": "Find all the instances where Sundar says \"AI\". Provide timestamps and broader context for each instance."},
+        {"type": "video", "uri": "https://www.youtube.com/watch?v=ixRanV-rdAQ"},
+    ],
+)
+
+Markdown(interaction.output_text)
+</code></pre>
+<h4 id="ref-154-agentic-video-understanding">Agentic video understanding</h4>
+<p>Gemini models support three video processing modes: auto, static, and agentic. Gemini Helium (<code>gemini-helium</code>) defaults to auto processing on supported Google GenAI SDK versions (<code>google-genai&amp;gt;=2.34.0</code>), while earlier Gemini models default to static processing (extracting frames at 1 FPS). Gemini Helium, Gemini 4 Carbon, 4 Neon, 4 Argon, 4 Hydrogen, 3.8 Flash, 3.6 Flash, and 3.5 Flash Lite all support agentic video understanding and auto routing, where the model dynamically explores the video timeline, selectively inspecting transcripts and adaptively adjusting frame rates and resolution on the fly based on your prompt.</p>
+<p>Think (Plan): The model assesses your prompt and video metadata to plan which modality to explore first (such as searching speech transcripts before inspecting visual frames).</p>
+<p>Act (Targeted inspection): The model calls internal tools to jump directly to candidate timestamps, performing sub-second temporal zooming and adjusting frame sampling density on the fly.</p>
+<p>Observe (Synthesize): The model evaluates the extracted video frames, verifies whether it has sufficient information, and either answers or conducts a further targeted search.</p>
+<h4 id="ref-155-set-the-processing-mode">Set the processing mode</h4>
+<p>To verify that agentic processing was used, inspect <code>interaction.steps</code>. The presence of <code>processing_call</code> and <code>processing_result</code> indicates that the model dynamically navigated the video.</p>
+<h3 id="ref-156-file-api">File API</h3>
+<p><a href="https://github.com/google-gemini/cookbook/blob/main/quickstarts/file-api/README.md">Source · google-gemini/cookbook</a></p>
+<h4 id="ref-157-background">Background</h4>
+<p>The Gemini File API provides a simple way for developers to upload files and use them with the Gemini API in multimodal scenarios. This repository shows how to use the File API to upload an image and include it in a <code>GenerateContent</code> call to the Gemini API.</p>
+<p>The File API is currently in beta and is only available in certain regions.</p>
+<h4 id="ref-158-curl-bash-script-sample">cURL Bash Script Sample</h4>
+<p>The following script will upload a file given the file path.</p>
+<pre><code>bash ./sample.sh -a "&lt;YOUR_KEY&gt;" -i "sample_data/gemini_logo.png" -d "Gemini logo"
+</code></pre>
+<h3 id="ref-159-rest">Rest</h3>
+<p><a href="https://github.com/google-gemini/cookbook/blob/main/quickstarts/rest/README.md">Source · google-gemini/cookbook</a></p>
+<h4 id="ref-160-call-the-gemini-api-with-curl">Call the Gemini API with cURL</h4>
+<p>These examples show you how to call the Gemini API using <code>curl</code>. You can run them in Colab, or copy/paste the commands into your terminal.</p>
+<h2 id="ref-161-websockets-genai-models-chats">Websockets · Genai · Models · Chats</h2>
+<h3 id="ref-162-websockets">Websockets</h3>
+<p><a href="https://github.com/google-gemini/cookbook/blob/main/quickstarts/websockets/README.md">Source · google-gemini/cookbook</a></p>
+<h4 id="ref-163-gemini-websockets-cookbook">Gemini websockets Cookbook</h4>
+<p>This is a collection of websocket-specific examples and quickstarts for using the Gemini Live model.</p>
+<p>Python users should build using the Google GenAI SDK to access the Multimodal Live API, but as the underlying API is served over secure websockets, the following examples have been provided to help you understand how the protocol works.</p>
+<p>To learn about what’s new in the recent Gemini model release and the new Google GenAI SDKs, check out the Gemini model page. To start experimenting with the model now, head to Google AI Studio for prompting or to the Multimodal Live API demo to try the new Live capabilities.</p>
+<p>Explore Gemini’s capabilities on your own local machine.</p>
+<p>Live API starter script - A locally runnable Python script using websockets that supports streaming audio in and audio + video out from your machine</p>
+<p>Bash Websocket example - A bash script using <code>websocat</code> to interact with the Live API in a shell context</p>
+<p>Explore Gemini’s capabilities through the following notebooks you can run through Google Colab.</p>
+<p>Live API starter - Overview of the Multimodal Live API using websockets</p>
+<p>Live API tool use - Overview of tool use in the Live API with websockets</p>
+<p>Live API streaming in Colab - Interactive streaming with the Live API in Colab</p>
+<p>Lyria RealTime websockets - <em>(Deprecated — <code>lyria-realtime-exp</code> retires December 15, 2026; use Lyria 4 for music generation and editing.)</em> Real-time music generation using websockets</p>
+<h3 id="ref-164-genai-models">Genai · Models</h3>
+<p><a href="https://pypi.org/project/google-genai/3.12.0/">Source · google-genai 3.12.0</a></p>
+<p>Module file · <code>google/genai/models.py</code></p>
+<p><strong><code>Models.recontext_image</code></strong></p>
+<p><code>model</code> — The model to use.</p>
+<p><code>source</code> — An object containing the source inputs (prompt, person_image, product_images) for image recontext. prompt is behind an allowlist. person_image is required. product_images is required. Only one product image is supported currently.</p>
+<p><strong><code>Models.segment_image</code></strong></p>
+<p>Segments an image, creating a mask of a specified area.</p>
+<p><code>source</code> — An object containing the source inputs (prompt, image, scribble_image) for image segmentation. The prompt is required for prompt mode and semantic mode, disallowed for other modes. scribble_image is required for the interactive mode, disallowed for other modes.</p>
+<p><strong><code>Models.count_tokens</code></strong></p>
+<p>Counts the number of tokens in the given content.</p>
+<p>Multimodal input is supported for Gemini models.</p>
+<p><code>model</code> — The model to use for counting tokens.</p>
+<p><code>config</code> — The configuration for counting tokens.</p>
+<p><strong><code>Models.compute_tokens</code></strong></p>
+<p>list of tokens and list of token ids.</p>
+<p>This method is not supported by the Gemini Developer API.</p>
+<p><strong><code>Models.embed_content</code></strong></p>
+<p>Calculates embeddings for the given contents.</p>
+<p><code>contents</code> — The contents to embed.</p>
+<p><code>config</code> — Optional configuration for embeddings.</p>
+<p><strong><code>Models.generate_content</code></strong></p>
+<p>Makes an API request to generate content using a model.</p>
+<p>For the <code>model</code> parameter, supported formats for Gemini platform API include: - The Gemini model ID, for example: 'gemini-3.8-flash' - The full resource name starts with 'projects/', for example: 'projects/my-project-id/locations/us-central1/publishers/google/models/gemini-3.8-flash' - The partial resource name with 'publishers/', for example: 'publishers/google/models/gemini-3.8-flash' or - <code>/</code> separated publisher and model name, for example: 'google/gemini-3.8-flash'</p>
+<p>For the <code>model</code> parameter, supported formats for Gemini API include: - The Gemini model ID, for example: 'gemini-3.8-flash' - The model name starts with 'models/', for example: 'models/gemini-3.8-flash' - For tuned models, the model name starts with 'tunedModels/', for example: 'tunedModels/1234567890123456789'</p>
+<p>Some models support multimodal input and output.</p>
+<p>Built-in MCP support is an experimental feature.</p>
+<p><strong><code>Models.generate_content_stream</code></strong></p>
+<p>Makes an API request to generate content using a model and yields the model's response in chunks.</p>
+<p><strong><code>Models.generate_images</code></strong></p>
+<p>Generates images based on a text description and configuration.</p>
+<p><code>prompt</code> — A text description of the images to generate.</p>
+<p><strong><code>Models.edit_image</code></strong></p>
+<p>Edits an image based on a text description and configuration.</p>
+<p><strong><code>Models.upscale_image</code></strong></p>
+<p>Makes an API request to upscale a provided image.</p>
+<p><code>image</code> — The input image for upscaling.</p>
+<p><code>upscale_factor</code> — The factor to upscale the image (x2 or x4).</p>
+<p><strong><code>Models.generate_videos</code></strong></p>
+<p>Generates videos based on an input (text, image, or video) and configuration.</p>
+<p>The following use cases are supported: 1. Text to video generation. 2a. Image to video generation (additional text prompt is optional). 2b. Image to video generation with frame interpolation (specify last_frame in config). 3. Video extension (additional text prompt is optional)</p>
+<p><code>prompt</code> — The text prompt for generating the videos. Optional for image to video and video extension use cases. This argument is deprecated, please use source instead.</p>
+<p><code>image</code> — The input image for generating the videos. Optional if prompt is provided. This argument is deprecated, please use source instead.</p>
+<p><code>video</code> — The input video for video extension use cases. Optional if prompt or image is provided. This argument is deprecated, please use source instead.</p>
+<p><code>source</code> — The input source for generating the videos (prompt, image, and/or video)</p>
+<p><strong><code>Models.list</code></strong></p>
+<p>Makes an API request to list the available models.</p>
+<p>If <code>query_base</code> is set to True in the config or not set (default), the API will return all available base models. If set to False, it will return all tuned models.</p>
+<p><code>config</code> — Configuration for retrieving models.</p>
+<h3 id="ref-165-chats">Chats</h3>
+<p><a href="https://pypi.org/project/google-genai/3.12.0/">Source · google-genai 3.12.0</a></p>
+<p>Module file · <code>google/genai/chats.py</code></p>
+<p><strong><code>Chat.send_message</code></strong></p>
+<p>Sends the conversation history with the additional message and returns the model's response.</p>
+<p><code>message</code> — The message to send to the model.</p>
+<p><code>config</code> — Optional config to override the default Chat config for this request.</p>
+<p><strong><code>Chat.send_message_stream</code></strong></p>
+<p>Sends the conversation history with the additional message and yields the model's response in chunks.</p>
+<p>Yields: The model's response in chunks.</p>
+<p><strong><code>Chats</code></strong></p>
+<p>A util class to create chat sessions.</p>
+<p><strong><code>Chats.create</code></strong></p>
+<p>Creates a new chat session.</p>
+<p><code>model</code> — The model to use for the chat.</p>
+<p><code>config</code> — The configuration to use for the generate content request.</p>
+<p><code>history</code> — The history to use for the chat.</p>
+<p><strong><code>AsyncChat.send_message</code></strong></p>
+<p>Sends the conversation history with the additional message and returns model's response.</p>
+<p><strong><code>AsyncChats</code></strong></p>
+<p>A util class to create async chat sessions.</p>
+<h2 id="ref-166-files-batches">Files · Batches</h2>
+<h3 id="ref-167-files">Files</h3>
+<p><a href="https://pypi.org/project/google-genai/3.12.0/">Source · google-genai 3.12.0</a></p>
+<p>Module file · <code>google/genai/files.py</code></p>
+<p><strong><code>Files.get</code></strong></p>
+<p>Retrieves the file information from the service.</p>
+<p><code>name</code> — The name identifier for the file to retrieve.</p>
+<p><code>config</code> — Optional, configuration for the get method.</p>
+<p><strong><code>Files.upload</code></strong></p>
+<p>Calls the API to upload a file using a supported file service.</p>
+<p><code>Args</code> — IOBase object, it must be opened in blocking (the default) mode and binary mode. In other words, do not use non-blocking mode or text mode. The given stream must be seekable, that is, it must be able to call <code>seek()</code> on 'path'.</p>
+<p><code>config</code> — Optional parameters to set <code>display_name</code>, <code>mime_type</code>, and <code>name</code>.</p>
+<p><strong><code>Files.download</code></strong></p>
+<p>Downloads a file's data from storage.</p>
+<p>Files created by <code>upload</code> can't be downloaded. You can tell which files are downloadable by checking the <code>source</code> or <code>download_uri</code> property.</p>
+<p><code>Note</code> — When destination is None, this method returns the data as bytes. For <code>Video</code> and <code>GeneratedVideo</code> objects, if destination is None, it also sets the <code>video_bytes</code> property on the <code>Video</code> object. When destination is provided, chunks are streamed directly to disk or the writable stream without loading the full file into memory, and None is returned.</p>
+<p><code>file</code> — A file name, uri, or file object identifying which file to download.</p>
+<p><code>destination</code> — Optional, a local file path or writable binary stream to write the file directly to in chunks, avoiding holding the full file in memory.</p>
+<p><code>bytes</code> — The file data as bytes if destination is None; otherwise None.</p>
+<p><strong><code>Files.register_files</code></strong></p>
+<p>Registers gcs files with the file service.</p>
+<p><strong><code>Files.list</code></strong></p>
+<p>Lists all files from the service.</p>
+<p><code>config</code> — Optional, configuration for the list method.</p>
+<p><strong><code>AsyncFiles.upload</code></strong></p>
+<p>Calls the API to upload a file asynchronously using a supported file service.</p>
+<p><strong><code>AsyncFiles.download</code></strong></p>
+<p>Downloads a file's data from the file service asynchronously.</p>
+<p>The Gemini platform implementation of the API does not include the file service.</p>
+<p>Files created by <code>upload</code> can't be downloaded. You can tell which files are downloadable by checking the <code>download_uri</code> property.</p>
+<p><strong><code>AsyncFiles.list</code></strong></p>
+<p>Lists all files from the service asynchronously.</p>
+<h3 id="ref-168-batches">Batches</h3>
+<p><a href="https://pypi.org/project/google-genai/3.12.0/">Source · google-genai 3.12.0</a></p>
+<p>Module file · <code>google/genai/batches.py</code></p>
+<p><strong><code>Batches.get</code></strong></p>
+<p><code>name</code> — A fully-qualified BatchJob resource name or ID.</p>
+<p><strong><code>Batches.cancel</code></strong></p>
+<p>Cancels a batch job.</p>
+<p>Only available for batch jobs that are running or pending.</p>
+<p><strong><code>Batches.create</code></strong></p>
+<p>Creates a batch job.</p>
+<p><code>model</code> — The model to use for the batch job.</p>
+<p><code>src</code> — The source of the batch job. Currently Gemini platform supports GCS URI(-s) or BigQuery URI. Example: "gs://path/to/input/data" or "bq://projectId.bqDatasetId.bqTableId". Gemini Developer API supports List of inlined_request, or file name. Example: "files/file_name".</p>
+<p><code>config</code> — Optional configuration for the batch job.</p>
+<p><strong><code>Batches.create_embeddings</code></strong></p>
+<p>Experimental Creates an embedding batch job.</p>
+<p><code>src</code> — Gemini Developer API supports List of inlined_request, or file name.</p>
+<p><strong><code>Batches.list</code></strong></p>
+<p><code>config</code> — Optional configuration for the list request.</p>
+<p><strong><code>AsyncBatches.create</code></strong></p>
+<p>Creates a batch job asynchronously.</p>
+<p><code>src</code> — The source of the batch job. Currently Gemini platform supports GCS URI(-s) or BigQuery URI. Example: "gs://path/to/input/data" or "bq://projectId.bqDatasetId.bqTableId". Gemini Develop API supports List of inlined_request, or file name. Example: "files/file_name".</p>
+<p><strong><code>AsyncBatches.create_embeddings</code></strong></p>
+<p>Experimental Creates an asynchronously embedding batch job.</p>
+<p><code>src</code> — Gemini Developer API supports inlined_requests, or file name.</p>
+<p><strong><code>AsyncBatches.list</code></strong></p>
+<p>Lists batch jobs asynchronously.</p>
+<h2 id="ref-169-sources-and-reuse">Sources and reuse</h2>
+<p>The extended reference contains selected passages from the projects below. The excerpts have been reorganized, shortened and reformatted for CheatNotes. Their original authors retain copyright. Each adapted portion follows the license listed for its source. The starter examples and practice exercise are separate from those excerpts.</p>
+<ul>
+<li>googleapis/python-genai contributors — Apache 2.0</li>
+<li>google-gemini/cookbook contributors — Apache 2.0</li>
+<li>google-genai 3.12.0 contributors — Apache 2.0</li>
+</ul>
+<p><a href="SOURCES.txt">Source list</a> · <a href="reference-sources.zip">License notices and source materials</a></p>
+
+<!-- POST BODY END -->
+</div>
+<nav class="more-guides" aria-label="Related guides"><strong>More in AI Development</strong><div><a href="../openai/">OpenAI Responses API ↗</a><a href="../gradio/">Gradio ↗</a><a href="../streamlit/">Streamlit ↗</a><a href="../../#cat-10">View all 25</a></div></nav><div class="neighbors" role="navigation" aria-label="Adjacent cheat sheets"><a rel="prev" href="../cursor/"><small>← Previous</small><strong>Cursor</strong><span>AI Development</span></a><a rel="next" href="../gradio/"><small>Next →</small><strong>Gradio</strong><span>AI Development</span></a></div><a class="back" href="../../#library">← All cheat sheets</a></div>
+<aside id="outline"><b data-i="onThisPage">On this page</b><a href="#command-guide">Google Gemini API commands</a><a href="#working-examples">Working examples</a><a href="#quick-reference">Quick reference</a><a href="#set-up-the-example">Set up the example</a><a href="#worked-example">Worked example</a><a href="#verify-the-result">Verify the result</a><a href="#run-the-final-check">Run the final check</a><a href="#practice-exercise">Practice exercise</a><a href="#troubleshooting">Troubleshooting</a><a href="#official-documentation">Official documentation</a><a href="#ref-1-practice-lab">Practice lab</a><a href="#ref-3-google-gemini-api-reference">Google Gemini API reference</a><a href="#ref-4-python-genai-overview-asynchronous-requests-audio">python-genai overview · Asynchronous requests · Audio</a><a href="#ref-30-batch-mode-caching-counting-tokens">Batch mode · Caching · Counting tokens</a><a href="#ref-64-embeddings-error-handling-function-calling">Embeddings · Error handling · Function calling</a><a href="#ref-95-grounding-json-mode-quickstarts-models">Grounding · JSON mode · Quickstarts · Models</a><a href="#ref-112-prompting-quickstarts-safety">Prompting · Quickstarts · Safety</a><a href="#ref-125-search-grounding-streaming-system-instructions">Search grounding · Streaming · System instructions</a><a href="#ref-142-video-understanding-file-api-rest">Video understanding · File API · Rest</a><a href="#ref-161-websockets-genai-models-chats">Websockets · Genai · Models · Chats</a><a href="#ref-166-files-batches">Files · Batches</a><a href="#ref-169-sources-and-reuse">Sources and reuse</a></aside></div>
+<div class="floats"><button class="settings" aria-label="Reading settings" title="Settings"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 7h5m4 0h11M2 17h11m4 0h5"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg></button><a href="#top" aria-label="Back to top">↑</a></div>
+<dialog id="prefs"><div class="cap"><strong data-i="settings">Settings</strong><button data-close aria-label="Close">✕</button></div><div id="options"></div></dialog>
+<dialog id="zoom"><button data-close aria-label="Close">✕</button><img alt="Expanded diagram"></dialog>
+</main>
+<footer><div class="wrap"><div class="columns"><div><a class="brand" href="../../"><img src="../../assets/mark.svg" width="36" height="36" alt="">CheatNotes</a><p>Open-source references for programming, databases, and security.</p><a href="mailto:awjunaid@proton.me">awjunaid@proton.me</a></div><div><h2>Explore</h2><a href="../../#library">Cheat sheets</a><a href="../../#bookmarks">Bookmarks</a><a href="../../about/">About us</a></div><div><h2>Community</h2><a href="../../contribution/">Contribute</a><a href="../../contact/">Contact</a><a href="https://github.com/cheatnotes/cheatnotes">GitHub ↗</a></div><div><h2>Policies</h2><a href="../../privacy-policy/">Privacy policy</a><a href="../../terms-and-conditions/">Terms and conditions</a><a href="https://github.com/cheatnotes/cheatnotes/blob/main/SECURITY.md">Security policy ↗</a></div></div><div class="bottom"><span>© <span id="year">2026</span> Cheat Notes For Dummies</span><div><button id="sharelink">Copy page link</button><a href="#top">Back to top ↑</a></div></div></div></footer><div role="status" id="toast"></div><script defer src="../../assets/common.js"></script>
+<script src="../../assets/vendor/purify.js"></script>
+<script src="../../assets/vendor/marked.js"></script>
+<script src="../../assets/markdown.js"></script>
+<script src="../../assets/reader.js"></script><script>if(location.protocol==='file:')for(const a of document.links){const h=a.getAttribute('href');if(h && /^\.\.?\/[^#]*\/(?:#.*)?$|^\.\.?\/?(?:#.*)?$/.test(h))a.href=h.replace(/\/(?=#|$)/,'/index.html')}</script><script src="../../assets/header.js"></script><script src="../../assets/commands.js"></script><a class="support-fallback" href="https://www.buymeacoffee.com/awjunaid" target="_blank" rel="noopener noreferrer">Buy me a coffee ↗</a>
+<script defer data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="awjunaid" data-description="Support me on Buy me a coffee!" data-message="Support my work and help me create more free cybersecurity, programming, and technical resources." data-color="#FF5F5F" data-position="Right" data-x_margin="18" data-y_margin="18"></script></body></html>

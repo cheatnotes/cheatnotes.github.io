@@ -1,0 +1,891 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="tR05lOekMlvyW2aQhkb6RSHb5uMJy-KS9ENMnnBA7nk" />
+<meta name="msvalidate.01" content="C478675322B3A175B29EBD6032D910E5" />
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TB678975"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitHub Actions Cheat Sheet | CheatNotes</title>
+<meta name="description" content="GitHub Actions cheat sheet. Test multiple Python versions, limit workflow permissions and diagnose individual matrix jobs.">
+<link rel="canonical" href="https://cheatnotes.github.io/cheatsheets/github-actions/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="theme-color" content="#f2fcf6">
+<meta name="application-name" content="CheatNotes">
+<meta name="author" content="CheatNotes">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="CheatNotes">
+<meta property="og:url" content="https://cheatnotes.github.io/cheatsheets/github-actions/">
+<meta property="og:title" content="GitHub Actions Cheat Sheet | CheatNotes">
+<meta property="og:description" content="GitHub Actions cheat sheet. Test multiple Python versions, limit workflow permissions and diagnose individual matrix jobs.">
+<meta property="og:image" content="https://cheatnotes.github.io/social-images/github-actions.png">
+<meta property="og:image:secure_url" content="https://cheatnotes.github.io/social-images/github-actions.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="GitHub Actions Cheat Sheet by CheatNotes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GitHub Actions Cheat Sheet | CheatNotes">
+<meta name="twitter:description" content="GitHub Actions cheat sheet. Test multiple Python versions, limit workflow permissions and diagnose individual matrix jobs.">
+<meta name="twitter:image" content="https://cheatnotes.github.io/social-images/github-actions-twitter.png">
+<meta name="twitter:image:alt" content="GitHub Actions Cheat Sheet by CheatNotes">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "GitHub Actions Cheat Sheet", "description": "GitHub Actions cheat sheet. Test multiple Python versions, limit workflow permissions and diagnose individual matrix jobs.", "url": "https://cheatnotes.github.io/cheatsheets/github-actions/", "mainEntityOfPage": "https://cheatnotes.github.io/cheatsheets/github-actions/", "author": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/"}, "image": "https://cheatnotes.github.io/social-images/github-actions.png", "inLanguage": "en", "keywords": ["GitHub Actions Cheat Sheet", "DevOps Tools", "GitHub Actions examples", "GitHub Actions reference"], "articleSection": "DevOps Tools", "publisher": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/", "logo": "https://cheatnotes.github.io/assets/apple-touch-icon.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CheatNotes", "item": "https://cheatnotes.github.io/"}, {"@type": "ListItem", "position": 2, "name": "DevOps Tools", "item": "https://cheatnotes.github.io/#cat-8"}, {"@type": "ListItem", "position": 3, "name": "GitHub Actions Cheat Sheet", "item": "https://cheatnotes.github.io/cheatsheets/github-actions/"}]}]}</script>
+<link rel="stylesheet" href="../../assets/site.css"><meta name="keywords" content="GitHub Actions Cheat Sheet, DevOps Tools, GitHub Actions examples, GitHub Actions reference"><link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/markdown.css">
+<link rel="stylesheet" href="../../assets/header.css">
+<link rel="stylesheet" href="../../assets/commands.css"></head>
+<body id="top">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TB678975" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<header class="mast"><div class="wrap">
+<a class="brand" href="../../" aria-label="CheatNotes home"><img src="../../assets/mark.svg" width="36" height="36" alt=""><span>Cheat<b>Notes</b></span></a>
+<nav aria-label="Main" id="main-nav"><a id="browse" aria-current="true" href="../../#library"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m16 6 4 14" />
+  <path d="M12 6v14" />
+  <path d="M8 8v12" />
+  <path d="M4 4v16" />
+</svg>Cheat sheets</a><a id="saved" href="../../#bookmarks"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+</svg>Bookmarks<span id="count"></span></a><a  href="../../contribution/">Contribute</a><a id="about" href="../../about/">About</a><a class="reach" href="../../contact/">Contact</a></nav>
+<div class="head-tools"><a class="head-find" aria-label="Search cheat sheets" title="Search cheat sheets" href="../../#find-"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" />
+</svg></a>
+<a class="github" href="https://github.com/cheatnotes/cheatnotes.github.io" target="_blank" rel="noopener" aria-label="GitHub repository"><img src="../../assets/github.svg" width="19" height="19" alt=""><span>GitHub</span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg></a>
+<button class="menu-btn" aria-controls="main-nav" aria-expanded="false" aria-label="Open navigation"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <line x1="4" x2="20" y1="12" y2="12" />
+  <line x1="4" x2="20" y1="6" y2="6" />
+  <line x1="4" x2="20" y1="18" y2="18" />
+</svg></button></div>
+</div></header>
+<main id="reader" data-slug="github-actions">
+<div id="progressline"></div>
+<div class="strip"><div class="crumbs"><a href="../../">Home</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><a href="../../#cat-8">DevOps Tools</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><strong>GitHub Actions</strong></div>
+<div class="controls"><button id="sides" data-i="docsBtn">Docs</button><button id="tocToggle" data-i="onThisPage">On this page</button><button id="theme">Light</button><button class="settings" data-i="settings">Settings</button></div></div>
+<div class="columns3">
+<aside id="libraryside" aria-label="Cheat sheet navigation"><div class="libhead"><div class="tabbar"><button id="libtab" aria-pressed="true">Library · 182</button><button id="topictab" aria-pressed="false">Topics</button></div><label class="libsearch"><i class="glyph search-icon"></i><input type="search" id="filtertopic" autocomplete="off" aria-label="Search cheat sheets" placeholder="Search sheets…"></label></div><div id="directory"><details data-category="Programming"><summary>Programming<span>27</span></summary><a href="../assembly-language/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../c/"><img src="../../assets/c.svg" width="17" height="17" alt="">C</a><a href="../csharp/"><img src="../../assets/csharp.svg" width="17" height="17" alt="">C#</a><a href="../cpp/"><img src="../../assets/cplusplus.svg" width="17" height="17" alt="">C++</a><a href="../dart/"><img src="../../assets/dart.svg" width="17" height="17" alt="">Dart</a><a href="../erlang/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Erlang</a><a href="../fortran/"><img src="../../assets/icons/sigma.svg" width="17" height="17" alt="">Fortran</a><a href="../go/"><img src="../../assets/go.svg" width="17" height="17" alt="">Go</a><a href="../java/"><img src="../../assets/java.svg" width="17" height="17" alt="">Java</a><a href="../javascript/"><img src="../../assets/javascript.svg" width="17" height="17" alt="">JavaScript</a><a href="../json/"><img src="../../assets/icons/braces.svg" width="17" height="17" alt="">JSON</a><a href="../julia/"><img src="../../assets/icons/orbit.svg" width="17" height="17" alt="">Julia</a><a href="../kotlin/"><img src="../../assets/kotlin.svg" width="17" height="17" alt="">Kotlin</a><a href="../mastering-python/"><img src="../../assets/icons/book-marked.svg" width="17" height="17" alt="">Mastering Python</a><a href="../matlab/"><img src="../../assets/icons/chart-spline.svg" width="17" height="17" alt="">MATLAB</a><a href="../perl/"><img src="../../assets/perl.svg" width="17" height="17" alt="">Perl</a><a href="../php/"><img src="../../assets/php.svg" width="17" height="17" alt="">PHP</a><a href="../powershell-reference/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">PowerShell Essentials</a><a href="../python/"><img src="../../assets/python.svg" width="17" height="17" alt="">Python</a><a href="../r/"><img src="../../assets/icons/chart-scatter.svg" width="17" height="17" alt="">R</a><a href="../ruby/"><img src="../../assets/ruby.svg" width="17" height="17" alt="">Ruby</a><a href="../rust/"><img src="../../assets/rust.svg" width="17" height="17" alt="">Rust</a><a href="../secure-scripting/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">Secure Scripting</a><a href="../swift/"><img src="../../assets/swift.svg" width="17" height="17" alt="">Swift</a><a href="../typescript/"><img src="../../assets/typescript.svg" width="17" height="17" alt="">TypeScript</a><a href="../webassembly/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">WebAssembly</a><a href="../windows-batch/"><img src="../../assets/icons/file-code.svg" width="17" height="17" alt="">Windows Batch</a></details><details data-category="Databases"><summary>Databases<span>13</span></summary><a href="../database-controls/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Hardening</a><a href="../elasticsearch/"><img src="../../assets/elasticsearch.svg" width="17" height="17" alt="">Elasticsearch</a><a href="../mariadb/"><img src="../../assets/mariadb.svg" width="17" height="17" alt="">MariaDB</a><a href="../mongodb/"><img src="../../assets/mongodb.svg" width="17" height="17" alt="">MongoDB</a><a href="../mysql/"><img src="../../assets/mysql.svg" width="17" height="17" alt="">MySQL</a><a href="../nosql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">NoSQL</a><a href="../oracledb/"><img src="../../assets/oracle.svg" width="17" height="17" alt="">Oracle Database</a><a href="../postgresql/"><img src="../../assets/postgresql.svg" width="17" height="17" alt="">PostgreSQL</a><a href="../redis/"><img src="../../assets/redis.svg" width="17" height="17" alt="">Redis</a><a href="../query-design/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">Secure Query Design</a><a href="../sql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">SQL</a><a href="../mssql/"><img src="../../assets/microsoftsqlserver.svg" width="17" height="17" alt="">SQL Server</a><a href="../sqlite/"><img src="../../assets/sqlite.svg" width="17" height="17" alt="">SQLite</a></details><details data-category="Security"><summary>Security<span>25</span></summary><a href="../access-models/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Access Control Models</a><a href="../cryptography/"><img src="../../assets/icons/lock-keyhole.svg" width="17" height="17" alt="">Applied Cryptography</a><a href="../assessment-scope/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Assessment Scope</a><a href="../defensive-tools/"><img src="../../assets/icons/shield-plus.svg" width="17" height="17" alt="">Defensive Security Tools</a><a href="../dependency-audits/"><img src="../../assets/icons/package-check.svg" width="17" height="17" alt="">Dependency Audits</a><a href="../forensic-response/"><img src="../../assets/icons/fingerprint.svg" width="17" height="17" alt="">Forensic Response</a><a href="../framework-controls/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">Framework Security</a><a href="../hardware-controls/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Hardware Protection</a><a href="../js-sql-injection/"><img src="../../assets/icons/file-lock-2.svg" width="17" height="17" alt="">JavaScript SQL Safety</a><a href="../layer-2-security/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Layer 2 Security</a><a href="../layered-controls/"><img src="../../assets/icons/shield.svg" width="17" height="17" alt="">Layered Defenses</a><a href="../osint-ethics/"><img src="../../assets/icons/scale.svg" width="17" height="17" alt="">OSINT Ethics</a><a href="../owasp-checklist/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">OWASP Review Checklist</a><a href="../owasp-concepts/"><img src="../../assets/icons/book-open.svg" width="17" height="17" alt="">OWASP Risk Concepts</a><a href="../owasp-top-10/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">OWASP Top 10</a><a href="../privilege-review/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Privilege Review</a><a href="../responsible-reporting/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Responsible Disclosure</a><a href="../tool-governance/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Security Tool Controls</a><a href="../session-security/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Session Security</a><a href="../startup-audit/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">Startup Auditing</a><a href="../stored-sqli/"><img src="../../assets/icons/database-backup.svg" width="17" height="17" alt="">Stored SQL Injection Prevention</a><a href="../union-sql-injection-attack/"><img src="../../assets/icons/combine.svg" width="17" height="17" alt="">UNION SQL Injection Prevention</a><a href="../web-ctf/"><img src="../../assets/icons/flag.svg" width="17" height="17" alt="">Web CTF Defense</a><a href="../web-assessment/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Web Security Reviews</a><a href="../browser-security/"><img src="../../assets/icons/panels-top-left.svg" width="17" height="17" alt="">XSS Prevention</a></details><details data-category="Computer Science"><summary>Computer Science<span>11</span></summary><a href="../algorithms/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Algorithms &amp; Data Structures</a><a href="../assembly/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../binary-foundations/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Binary Foundations</a><a href="../computer-circuits/"><img src="../../assets/icons/circuit-board.svg" width="17" height="17" alt="">Computer Circuits</a><a href="../hardware/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Hardware</a><a href="../computer-organization/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Organization</a><a href="../computer-vision/"><img src="../../assets/icons/scan-eye.svg" width="17" height="17" alt="">Computer Vision</a><a href="../deep-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Deep Learning</a><a href="../large-language-models/"><img src="../../assets/icons/messages-square.svg" width="17" height="17" alt="">Large Language Models</a><a href="../local-mac/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Local MAC Addresses</a><a href="../machine-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Machine Learning</a></details><details data-category="Infrastructure"><summary>Infrastructure<span>13</span></summary><a href="../cisco-ios/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">Cisco IOS</a><a href="../cloud-systems/"><img src="../../assets/icons/cloud.svg" width="17" height="17" alt="">Cloud Systems</a><a href="../networking/"><img src="../../assets/icons/globe.svg" width="17" height="17" alt="">Computer Networking</a><a href="../container-controls/"><img src="../../assets/icons/container.svg" width="17" height="17" alt="">Container Security</a><a href="../devops/"><img src="../../assets/icons/infinity.svg" width="17" height="17" alt="">DevOps Engineering</a><a href="../industrial-security/"><img src="../../assets/icons/factory.svg" width="17" height="17" alt="">Industrial Security</a><a href="../ip-headers/"><img src="../../assets/icons/layers.svg" width="17" height="17" alt="">IP Packet Headers</a><a href="../network-boundaries/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Network Boundaries</a><a href="../service-ports/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Network Service Ports</a><a href="../tcp-ip/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">TCP/IP</a><a href="../tcpdump/"><img src="../../assets/icons/cable.svg" width="17" height="17" alt="">tcpdump</a><a href="../windows-cmd/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Windows CMD</a><a href="../wireshark/"><img src="../../assets/icons/activity.svg" width="17" height="17" alt="">Wireshark Filters</a></details><details data-category="Further Reading"><summary>Further Reading<span>8</span></summary><a href="../arp-defense/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">ARP Defense</a><a href="../database-systems/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Systems</a><a href="../kali-administration/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Kali Linux Administration</a><a href="../quantum-foundations/"><img src="../../assets/icons/atom.svg" width="17" height="17" alt="">Quantum Mechanics</a><a href="../search-operators/"><img src="../../assets/icons/search.svg" width="17" height="17" alt="">Search Operators</a><a href="../security-reporting/"><img src="../../assets/icons/file-check-2.svg" width="17" height="17" alt="">Security Assessment Reporting</a><a href="../social-engineering-defense/"><img src="../../assets/icons/users-round.svg" width="17" height="17" alt="">Social Engineering Defense</a><a href="../human-brain/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">The Human Brain</a></details><details data-category="Frameworks"><summary>Frameworks<span>20</span></summary><a href="../angular/"><img src="../../assets/icons/fw-angular.svg" width="17" height="17" alt="">Angular</a><a href="../aspnet-core/"><img src="../../assets/icons/fw-aspnet-core.svg" width="17" height="17" alt="">ASP.NET Core</a><a href="../astro/"><img src="../../assets/icons/fw-astro.svg" width="17" height="17" alt="">Astro</a><a href="../django/"><img src="../../assets/icons/fw-django.svg" width="17" height="17" alt="">Django</a><a href="../express/"><img src="../../assets/icons/fw-express.svg" width="17" height="17" alt="">Express.js</a><a href="../fastapi/"><img src="../../assets/icons/fw-fastapi.svg" width="17" height="17" alt="">FastAPI</a><a href="../fastify/"><img src="../../assets/icons/fw-fastify.svg" width="17" height="17" alt="">Fastify</a><a href="../flask/"><img src="../../assets/icons/fw-flask.svg" width="17" height="17" alt="">Flask</a><a href="../flutter/"><img src="../../assets/icons/fw-flutter.svg" width="17" height="17" alt="">Flutter</a><a href="../laravel/"><img src="../../assets/icons/fw-laravel.svg" width="17" height="17" alt="">Laravel</a><a href="../nestjs/"><img src="../../assets/icons/fw-nestjs.svg" width="17" height="17" alt="">NestJS</a><a href="../nextjs/"><img src="../../assets/icons/fw-nextjs.svg" width="17" height="17" alt="">Next.js</a><a href="../nuxt/"><img src="../../assets/icons/fw-nuxt.svg" width="17" height="17" alt="">Nuxt</a><a href="../react/"><img src="../../assets/icons/fw-react.svg" width="17" height="17" alt="">React</a><a href="../rails/"><img src="../../assets/icons/fw-rails.svg" width="17" height="17" alt="">Ruby on Rails</a><a href="../solidjs/"><img src="../../assets/icons/fw-solidjs.svg" width="17" height="17" alt="">SolidJS</a><a href="../spring-boot/"><img src="../../assets/icons/fw-spring-boot.svg" width="17" height="17" alt="">Spring Boot</a><a href="../svelte/"><img src="../../assets/icons/fw-svelte.svg" width="17" height="17" alt="">Svelte</a><a href="../sveltekit/"><img src="../../assets/icons/fw-sveltekit.svg" width="17" height="17" alt="">SvelteKit</a><a href="../vue/"><img src="../../assets/icons/fw-vue.svg" width="17" height="17" alt="">Vue.js</a></details><details data-category="DevOps Tools" open><summary>DevOps Tools<span>20</span></summary><a href="../ansible/"><img src="../../assets/icons/ops-ansible.svg" width="17" height="17" alt="">Ansible</a><a href="../argo-cd/"><img src="../../assets/icons/ops-argo-cd.svg" width="17" height="17" alt="">Argo CD</a><a href="../caddy/"><img src="../../assets/icons/ops-caddy.svg" width="17" height="17" alt="">Caddy</a><a href="../circleci/"><img src="../../assets/icons/ops-circleci.svg" width="17" height="17" alt="">CircleCI</a><a href="../docker/"><img src="../../assets/icons/ops-docker.svg" width="17" height="17" alt="">Docker</a><a href="../git/"><img src="../../assets/icons/ops-git.svg" width="17" height="17" alt="">Git</a><a href="../github-actions/" aria-current="page" class="current"><img src="../../assets/icons/ops-github-actions.svg" width="17" height="17" alt="">GitHub Actions</a><a href="../gitlab-ci/"><img src="../../assets/icons/ops-gitlab-ci.svg" width="17" height="17" alt="">GitLab CI/CD</a><a href="../grafana/"><img src="../../assets/icons/ops-grafana.svg" width="17" height="17" alt="">Grafana</a><a href="../helm/"><img src="../../assets/icons/ops-helm.svg" width="17" height="17" alt="">Helm</a><a href="../jenkins/"><img src="../../assets/icons/ops-jenkins.svg" width="17" height="17" alt="">Jenkins</a><a href="../kubernetes/"><img src="../../assets/icons/ops-kubernetes.svg" width="17" height="17" alt="">Kubernetes</a><a href="../nginx/"><img src="../../assets/icons/ops-nginx.svg" width="17" height="17" alt="">NGINX</a><a href="../opentelemetry/"><img src="../../assets/icons/ops-opentelemetry.svg" width="17" height="17" alt="">OpenTelemetry</a><a href="../opentofu/"><img src="../../assets/icons/ops-opentofu.svg" width="17" height="17" alt="">OpenTofu</a><a href="../podman/"><img src="../../assets/icons/ops-podman.svg" width="17" height="17" alt="">Podman</a><a href="../prometheus/"><img src="../../assets/icons/ops-prometheus.svg" width="17" height="17" alt="">Prometheus</a><a href="../pulumi/"><img src="../../assets/icons/ops-pulumi.svg" width="17" height="17" alt="">Pulumi</a><a href="../terraform/"><img src="../../assets/icons/ops-terraform.svg" width="17" height="17" alt="">Terraform</a><a href="../traefik/"><img src="../../assets/icons/ops-traefik.svg" width="17" height="17" alt="">Traefik</a></details><details data-category="Cloud"><summary>Cloud<span>20</span></summary><a href="../linode/"><img src="../../assets/icons/cl-linode.svg" width="17" height="17" alt="">Akamai Linode</a><a href="../alibaba-cloud/"><img src="../../assets/icons/cl-alibaba-cloud.svg" width="17" height="17" alt="">Alibaba Cloud</a><a href="../aws/"><img src="../../assets/icons/cl-aws.svg" width="17" height="17" alt="">AWS</a><a href="../backblaze/"><img src="../../assets/icons/cl-backblaze.svg" width="17" height="17" alt="">Backblaze B2</a><a href="../cloudflare/"><img src="../../assets/icons/cl-cloudflare.svg" width="17" height="17" alt="">Cloudflare Workers</a><a href="../digitalocean/"><img src="../../assets/icons/cl-digitalocean.svg" width="17" height="17" alt="">DigitalOcean</a><a href="../firebase/"><img src="../../assets/icons/cl-firebase.svg" width="17" height="17" alt="">Firebase Hosting</a><a href="../google-cloud/"><img src="../../assets/icons/cl-google-cloud.svg" width="17" height="17" alt="">Google Cloud</a><a href="../hetzner/"><img src="../../assets/icons/cl-hetzner.svg" width="17" height="17" alt="">Hetzner Cloud</a><a href="../ibm-cloud/"><img src="../../assets/icons/cl-ibm-cloud.svg" width="17" height="17" alt="">IBM Cloud</a><a href="../azure/"><img src="../../assets/icons/cl-azure.svg" width="17" height="17" alt="">Microsoft Azure</a><a href="../netlify/"><img src="../../assets/icons/cl-netlify.svg" width="17" height="17" alt="">Netlify</a><a href="../openstack/"><img src="../../assets/icons/cl-openstack.svg" width="17" height="17" alt="">OpenStack</a><a href="../oracle-cloud/"><img src="../../assets/icons/cl-oracle-cloud.svg" width="17" height="17" alt="">Oracle Cloud Infrastructure</a><a href="../railway/"><img src="../../assets/icons/cl-railway.svg" width="17" height="17" alt="">Railway</a><a href="../render/"><img src="../../assets/icons/cl-render.svg" width="17" height="17" alt="">Render</a><a href="../snowflake/"><img src="../../assets/icons/cl-snowflake.svg" width="17" height="17" alt="">Snowflake</a><a href="../supabase/"><img src="../../assets/icons/cl-supabase.svg" width="17" height="17" alt="">Supabase</a><a href="../vercel/"><img src="../../assets/icons/cl-vercel.svg" width="17" height="17" alt="">Vercel</a><a href="../vultr/"><img src="../../assets/icons/cl-vultr.svg" width="17" height="17" alt="">Vultr</a></details><details data-category="AI Development"><summary>AI Development<span>25</span></summary><a href="../ai-agents/"><img src="../../assets/icons/cl-ai-agents.svg" width="17" height="17" alt="">AI Agents</a><a href="../ai-coding/"><img src="../../assets/icons/cl-ai-coding.svg" width="17" height="17" alt="">AI-Assisted Coding</a><a href="../claude/"><img src="../../assets/icons/ai-claude.svg" width="17" height="17" alt="">Claude API</a><a href="../claude-code/"><img src="../../assets/icons/ai-claude-code.svg" width="17" height="17" alt="">Claude Code</a><a href="../cursor/"><img src="../../assets/icons/ai-cursor.svg" width="17" height="17" alt="">Cursor</a><a href="../gemini/"><img src="../../assets/icons/ai-gemini.svg" width="17" height="17" alt="">Google Gemini API</a><a href="../gradio/"><img src="../../assets/icons/ai-gradio.svg" width="17" height="17" alt="">Gradio</a><a href="../hugging-face/"><img src="../../assets/icons/ai-hugging-face.svg" width="17" height="17" alt="">Hugging Face Transformers</a><a href="../keras/"><img src="../../assets/icons/ai-keras.svg" width="17" height="17" alt="">Keras</a><a href="../langchain/"><img src="../../assets/icons/ai-langchain.svg" width="17" height="17" alt="">LangChain</a><a href="../langgraph/"><img src="../../assets/icons/ai-langgraph.svg" width="17" height="17" alt="">LangGraph</a><a href="../mlflow/"><img src="../../assets/icons/ai-mlflow.svg" width="17" height="17" alt="">MLflow</a><a href="../mcp/"><img src="../../assets/icons/cl-mcp.svg" width="17" height="17" alt="">Model Context Protocol</a><a href="../n8n/"><img src="../../assets/icons/ai-n8n.svg" width="17" height="17" alt="">n8n</a><a href="../ollama/"><img src="../../assets/icons/ai-ollama.svg" width="17" height="17" alt="">Ollama</a><a href="../onnx/"><img src="../../assets/icons/ai-onnx.svg" width="17" height="17" alt="">ONNX Runtime</a><a href="../openai/"><img src="../../assets/icons/ai-openai.svg" width="17" height="17" alt="">OpenAI Responses API</a><a href="../opencv/"><img src="../../assets/icons/ai-opencv.svg" width="17" height="17" alt="">OpenCV</a><a href="../pytorch/"><img src="../../assets/icons/ai-pytorch.svg" width="17" height="17" alt="">PyTorch</a><a href="../qdrant/"><img src="../../assets/icons/ai-qdrant.svg" width="17" height="17" alt="">Qdrant</a><a href="../rag/"><img src="../../assets/icons/cl-rag.svg" width="17" height="17" alt="">Retrieval-Augmented Generation</a><a href="../scikit-learn/"><img src="../../assets/icons/ai-scikit-learn.svg" width="17" height="17" alt="">scikit-learn</a><a href="../streamlit/"><img src="../../assets/icons/ai-streamlit.svg" width="17" height="17" alt="">Streamlit</a><a href="../tensorflow/"><img src="../../assets/icons/ai-tensorflow.svg" width="17" height="17" alt="">TensorFlow</a><a href="../token-efficiency/"><img src="../../assets/icons/cl-token-efficiency.svg" width="17" height="17" alt="">Token Efficiency</a></details></div><div id="topiclinks" hidden><a href="#command-guide">GitHub Actions commands</a><a href="#checkpy">check.py</a><a href="#githubworkflowscheckyml">.github/workflows/check.yml</a><a href="#ref-1-practice-lab">Practice lab</a><a href="#ref-3-github-actions-reference">GitHub Actions reference</a><a href="#ref-4-store-and-share-data">Store and share data</a><a href="#ref-12-contexts">Contexts</a><a href="#ref-15-contexts-reference">Contexts · Reference</a><a href="#ref-49-expressions">Expressions</a><a href="#ref-51-expressions-reference">Expressions · Reference</a><a href="#ref-80-workflow-syntax">Workflow syntax</a><a href="#ref-104-dependency-caching">Dependency caching</a><a href="#ref-107-workflow-commands">Workflow commands</a><a href="#ref-133-dependency-caching-reference">Dependency caching · Reference</a><a href="#ref-146-events-that-trigger-workflows">Events that trigger workflows</a><a href="#ref-169-sources-and-reuse">Sources and reuse</a></div><small role="status" id="none" hidden data-i="noMatches">No matches.</small></aside>
+<div id="paper"><div class="banner">
+<a class="eyebrow" href="../../#cat-8"><img src="../../assets/icons/ops-github-actions.svg" alt="">DevOps Tools</a><h1>GitHub Actions Cheat Sheet<span>.</span></h1>
+<p>Test multiple Python versions, limit workflow permissions and diagnose individual matrix jobs.</p>
+<div class="controls"><span class="filetag">HTML</span><a href="README.md"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M10 12.5 8 15l2 2.5" />
+  <path d="m14 12.5 2 2.5-2 2.5" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z" />
+</svg><span data-i="viewSource">View source</span></a><a href="github-actions-cheat-sheet.pdf" download><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <polyline points="7 10 12 15 17 10" />
+  <line x1="12" x2="12" y1="15" y2="3" />
+</svg>PDF</a><a download="github-actions-starter.zip" href="starter.zip">Starter ZIP</a><a href="reference-sources.zip" download>Sources</a><button id="share" data-i="copyLink">Copy link</button><button id="mark">Bookmark</button></div></div>
+
+<div id="docbody" class="markdown-body">
+<!-- POST BODY START -->
+<p>Test multiple Python versions, limit workflow permissions and diagnose individual matrix jobs.</p>
+<section id="cli-reference"><h2 id="command-guide">GitHub Actions commands</h2><p>Use GitHub CLI in your repository. Replace ci.yml, 12345 and 67890 with a workflow file, run ID and job ID. A workflow must support workflow_dispatch for manual runs.</p><p>Choose individual Bash examples by task. These are independent recipes, not a script to run in order. Replace sample names and IDs before use. Check covers inspection and diagnostics. Change includes local writes, service actions and deployments. Remove marks cleanup that can delete data. Verify the target and backups first.</p><p><a href="https://cli.github.com/manual/gh_help_reference">Official reference</a> · 31 commands</p><div class="cli-jump"><a href="#cli-group-0">Authentication and discovery</a><a href="#cli-group-1">Run and debug</a><a href="#cli-group-2">Artifacts and controls</a></div><div class="cli-group"><h3 id="cli-group-0">Authentication and discovery</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check the GitHub CLI build.</p><pre><code class="language-bash">gh --version</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Start browser authentication.</p><pre><code class="language-bash">gh auth login --web</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Confirm the active account and host.</p><pre><code class="language-bash">gh auth status</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Verify the destination and default branch.</p><pre><code class="language-bash">gh repo view --json nameWithOwner,defaultBranchRef</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Include disabled workflows.</p><pre><code class="language-bash">gh workflow list --all</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Review recent executions.</p><pre><code class="language-bash">gh workflow view ci.yml</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect the definition before dispatch.</p><pre><code class="language-bash">gh workflow view ci.yml --yaml</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Read the definition on a specific branch.</p><pre><code class="language-bash">gh workflow view ci.yml --ref main --yaml</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-1">Run and debug</h3><div class="cli-item" data-effect="Change"><p><strong>Change</strong> Dispatch a manual run on main.</p><pre><code class="language-bash">gh workflow run ci.yml --ref main</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Pass an input declared by the workflow.</p><pre><code class="language-bash">gh workflow run ci.yml -f environment=staging</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Identify recent run IDs.</p><pre><code class="language-bash">gh run list --workflow ci.yml --limit 10</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Find failed runs on the default branch.</p><pre><code class="language-bash">gh run list --branch main --status failure</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Collect machine-readable release evidence.</p><pre><code class="language-bash">gh run list --json databaseId,conclusion,headSha,event</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect jobs and status.</p><pre><code class="language-bash">gh run view 12345</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Read failed steps only.</p><pre><code class="language-bash">gh run view 12345 --log-failed</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect one job log.</p><pre><code class="language-bash">gh run view --job 67890 --log</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Block until completion and propagate failure.</p><pre><code class="language-bash">gh run watch 12345 --exit-status</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Follow pull request checks.</p><pre><code class="language-bash">gh pr checks 42 --watch</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Retry failed jobs and their dependents.</p><pre><code class="language-bash">gh run rerun 12345 --failed</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Retry a single job and dependent work.</p><pre><code class="language-bash">gh run rerun 12345 --job 67890</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Request cancellation. External deployments may continue.</p><pre><code class="language-bash">gh run cancel 12345</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-2">Artifacts and controls</h3><div class="cli-item" data-effect="Change"><p><strong>Change</strong> Download a named artifact into an empty folder.</p><pre><code class="language-bash">gh run download 12345 -n build -D ./artifacts</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Review cache keys before cleanup.</p><pre><code class="language-bash">gh cache list --limit 20</code></pre></div>
+<div class="cli-item" data-effect="Remove"><p><strong>Remove</strong> Remove a confirmed cache ID from the repository.</p><pre><code class="language-bash">gh cache delete 12345</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Audit secret names without retrieving values.</p><pre><code class="language-bash">gh secret list</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Enter a secret through the hidden interactive prompt.</p><pre><code class="language-bash">gh secret set DEPLOY_TOKEN</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Review repository configuration variables.</p><pre><code class="language-bash">gh variable list</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Update a nonsecret configuration value.</p><pre><code class="language-bash">gh variable set DEPLOY_REGION --body us-east-1</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Suspend future runs for this workflow.</p><pre><code class="language-bash">gh workflow disable ci.yml</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Re-enable triggers after maintenance.</p><pre><code class="language-bash">gh workflow enable ci.yml</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check self-hosted runner availability with appropriate access.</p><pre><code class="language-bash">gh api repos/{owner}/{repo}/actions/runners --jq &#x27;.runners[].status&#x27;</code></pre></div>
+</div></section>
+<h2 id="quick-reference">Quick reference</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>on</code></td>
+<td>Event trigger</td>
+</tr>
+<tr>
+<td><code>matrix</code></td>
+<td>Job variants</td>
+</tr>
+<tr>
+<td><code>needs</code></td>
+<td>Dependency between jobs</td>
+</tr>
+<tr>
+<td><code>GITHUB_STEP_SUMMARY</code></td>
+<td>Markdown summary for this run</td>
+</tr>
+</tbody></table>
+<h2 id="before-you-start">Before you start</h2>
+<p>A GitHub sandbox repository with Actions enabled and an existing default branch. Save both files at the exact paths shown. Hosted runners may consume account minutes.</p>
+<p>Extract the Starter ZIP or save the files below with the indicated paths. Shell examples use a POSIX terminal.</p>
+<h2 id="starter-files">Starter files</h2>
+<h3 id="checkpy"><code>check.py</code></h3>
+<pre><code class="language-python">def normalize(tag):
+    return tag.strip().lower()
+
+assert normalize(" RC1 ") == "rc1"
+assert normalize("") == ""
+print("Tag checks passed")
+</code></pre>
+<h3 id="githubworkflowscheckyml"><code>.github/workflows/check.yml</code></h3>
+<pre><code class="language-yaml">name: Check tags
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  tags:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python check.py
+      - run: echo "Passed on ${{ matrix.python }}" &gt;&gt; "$GITHUB_STEP_SUMMARY"
+</code></pre>
+<h2 id="check-before-pushing">Check before pushing</h2>
+<pre><code class="language-bash">python3 check.py
+git add check.py .github/workflows/check.yml
+git diff --cached
+</code></pre>
+<p>After review, commit and push to the sandbox. Two jobs should appear under Check tags. Disabling fail-fast lets the second version finish if the first fails.</p>
+<h2 id="inspect-with-github-cli">Inspect with GitHub CLI</h2>
+<pre><code class="language-bash">gh run list --workflow check.yml --limit 3
+gh run view "$RUN_ID" --log
+</code></pre>
+<p>Use an authenticated CLI and set <code>RUN_ID</code> from the list. Look for the Python version in each job summary.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<p><strong>Manual button missing</strong> — The dispatch workflow must exist on the default branch.</p>
+<p><strong>Missing module</strong> — Install dependencies in each matrix job. Files and installed packages do not automatically cross job boundaries.</p>
+<h2 id="further-reading">Further reading</h2>
+<p><a href="https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax">GitHub Actions documentation</a></p>
+
+<h2 id="ref-1-practice-lab">Practice lab</h2>
+<h3 id="ref-2-an-artifact-belongs-to-another-matrix-job">An artifact belongs to another matrix job</h3>
+<p>Include the operating system and runtime version in each artifact name. Save the tested commit ID alongside the results. Download one artifact in a downstream job and compare its revision with the triggering commit before publishing a summary.</p>
+<h2 id="ref-3-github-actions-reference">GitHub Actions reference</h2>
+<p>The following sections adapt project documentation. Examples are independent excerpts and may require the surrounding setup in their linked sources.</p>
+<h2 id="ref-4-store-and-share-data">Store and share data</h2>
+<p><a href="https://github.com/github/docs/blob/main/content/actions/tutorials/store-and-share-data.md">Source · github/docs</a></p>
+<h3 id="ref-5-prerequisites">Prerequisites</h3>
+<p>Before you can complete this tutorial, you need to understand workflow artifacts.</p>
+<h3 id="ref-6-uploading-build-and-test-artifacts">Uploading build and test artifacts</h3>
+<p>The output of building and testing your code often produces files you can use to debug test failures and production code that you can deploy. You can configure a workflow to build and test the code pushed to your repository and report a success or failure status. You can upload the build and test output to use for deployments, debugging failed tests or crashes, and viewing test suite coverage.</p>
+<p>You can use the <code>upload-artifact</code> action to upload artifacts. When uploading an artifact, you can specify a single file or directory, or multiple files or directories. You can also exclude certain files or directories, and use wildcard patterns. We recommend that you provide a name for an artifact, but if no name is provided then <code>artifact</code> will be used as the default name.</p>
+<h3 id="ref-7-example">Example</h3>
+<p>For example, your repository or a web application might contain SASS and TypeScript files that you must convert to CSS and JavaScript. Assuming your build configuration outputs the compiled files in the <code>dist</code> directory, you would deploy the files in the <code>dist</code> directory to your web application server if all tests completed successfully.</p>
+<pre><code class="language-text">|-- hello-world (repository)
+|   └── dist
+|   └── tests
+|   └── src
+|       └── sass/app.scss
+|       └── app.ts
+|   └── output
+|       └── test
+|
+</code></pre>
+<p>This example shows you how to create a workflow for a Node.js project that builds the code in the <code>src</code> directory and runs the tests in the <code>tests</code> directory. You can assume that running <code>npm test</code> produces a code coverage report named <code>code-coverage.html</code> stored in the <code>output/test/</code> directory.</p>
+<p>The workflow uploads the production artifacts in the <code>dist</code> directory, but excludes any markdown files. It also uploads the <code>code-coverage.html</code> report as another artifact.</p>
+<p>To display code coverage results directly on pull requests instead of downloading artifacts, you can upload a Cobertura XML coverage report to.</p>
+<h3 id="ref-8-configuring-a-custom-artifact-retention-period">Configuring a custom artifact retention period</h3>
+<p>The <code>retention-days</code> value cannot exceed the retention limit set by the repository, organization, or enterprise.</p>
+<h3 id="ref-9-downloading-artifacts-during-a-workflow-run">Downloading artifacts during a workflow run</h3>
+<p>You can use the <code>actions/download-artifact</code> action to download previously uploaded artifacts during a workflow run.</p>
+<p>If you want to download artifacts from a different workflow or workflow run, you need to supply a token and run identifier. See Download Artifacts from other Workflow Runs or Repositories in the documentation for the <code>download-artifact</code> action.</p>
+<p>Specify an artifact's name to download an individual artifact. If you uploaded an artifact without specifying a name, the default name is <code>artifact</code>.</p>
+<p>You can also download all artifacts in a workflow run by not specifying a name. This can be useful if you are working with lots of artifacts.</p>
+<p>If you download all workflow run's artifacts, a directory for each artifact is created using its name.</p>
+<h3 id="ref-10-passing-data-between-jobs-in-a-workflow">Passing data between jobs in a workflow</h3>
+<p>You can use the <code>upload-artifact</code> and <code>download-artifact</code> actions to share data between jobs in a workflow. This example workflow illustrates how to pass data between jobs in the same workflow. For more information, see the actions/upload-artifact and download-artifact actions <code>actions/upload-artifact</code> and <code>download-artifact</code> actions on.</p>
+<p>Jobs that are dependent on a previous job's artifacts must wait for the dependent job to complete successfully. This workflow uses the <code>needs</code> keyword to ensure that <code>job_1</code>, <code>job_2</code>, and <code>job_3</code> run sequentially. For example, <code>job_2</code> requires <code>job_1</code> using the <code>needs: job_1</code> syntax.</p>
+<p>Performs a math calculation and saves the result to a text file called <code>math-homework.txt</code>.</p>
+<p>Uses the <code>upload-artifact</code> action to upload the <code>math-homework.txt</code> file with the artifact name <code>homework_pre</code> <code>homework</code>.</p>
+<p>Downloads the <code>homework_pre</code> <code>homework</code> artifact uploaded in the previous job. By default, the <code>download-artifact</code> action downloads artifacts to the workspace directory that the step is executing in. You can use the <code>path</code> input parameter to specify a different download directory.</p>
+<p>Reads the value in the <code>math-homework.txt</code> file, performs a math calculation, and saves the result to <code>math-homework.txt</code> again, overwriting its contents.</p>
+<p>Uploads the <code>math-homework.txt</code> file. As artifacts are considered immutable in <code>v4</code>, the artifact is passed a different input, <code>homework_final</code>, as a name. This upload overwrites the previously uploaded artifact because they share the same name.</p>
+<p>Downloads the <code>homework_final</code> artifact from Job 2. <code>homework</code> artifact.</p>
+<p>Prints the result of the math equation to the log.</p>
+<p>The full math operation performed in this workflow example is <code>(3 + 7) x 9 = 90</code>.</p>
+<p>The workflow run will archive any artifacts that it generated.</p>
+<h3 id="ref-11-validating-artifacts">Validating artifacts</h3>
+<p>Every time the upload-artifact action is used it returns an output called <code>digest</code>. This is a SHA256 digest of the Artifact you uploaded during a workflow run.</p>
+<p>When the download-artifact action is then used to download that artifact, it automatically calculates the digest for that downloaded artifact and validates that it matches the output from the upload-artifact step.</p>
+<p>If the digest does not match, the run will display a warning in the UI and in the job logs.</p>
+<p>To view the SHA256 digest, open the logs for the upload-artifact job or check in the Artifact output that appears in the workflow run UI.</p>
+<h2 id="ref-12-contexts">Contexts</h2>
+<p><a href="https://github.com/github/docs/blob/main/content/actions/concepts/workflows-and-actions/contexts.md">Source · github/docs</a></p>
+<h3 id="ref-13-about-contexts">About contexts</h3>
+<p>You can access contexts using the expression syntax.</p>
+<h3 id="ref-14-determining-when-to-use-contexts">Determining when to use contexts</h3>
+<p>Default environment variables: These environment variables exist only on the runner that is executing your job.</p>
+<p>Contexts: You can use most contexts at any point in your workflow, including when <em>default variables</em> would be unavailable. For example, you can use contexts with expressions to perform initial processing before the job is routed to a runner for execution; this allows you to use a context with the conditional <code>if</code> keyword to determine whether a step should run. Once the job is running, you can also retrieve context variables from the runner that is executing the job, such as <code>runner.os</code>.</p>
+<p>In this example, the <code>if</code> statement checks the <code>github.ref</code> context to determine the current branch name; if the name is <code>refs/heads/main</code>, then the subsequent steps are executed. The <code>if</code> check is processed by, and the job is only sent to the runner if the result is <code>true</code>. Once the job is sent to the runner, the step is executed and refers to the <code>$GITHUB_REF</code> variable from the runner.</p>
+<h2 id="ref-15-contexts-reference">Contexts · Reference</h2>
+<p><a href="https://github.com/github/docs/blob/main/content/actions/reference/workflows-and-actions/contexts.md">Source · github/docs</a></p>
+<h3 id="ref-16-available-contexts">Available contexts</h3>
+<p>As part of an expression, you can access context information using one of two syntaxes.</p>
+<p>In order to use property dereference syntax, the property name must start with a letter or <code>_</code> and contain only alphanumeric characters, <code>-</code>, or <code>_</code>.</p>
+<p>If you attempt to dereference a nonexistent property, it will evaluate to an empty string.</p>
+<h3 id="ref-17-determining-when-to-use-contexts">Determining when to use contexts</h3>
+<p>Contexts: You can use most contexts at any point in your workflow, including when <em>default variables</em> would be unavailable. For example, you can use contexts with expressions to perform initial processing before the job is routed to a runner for execution; this allows you to use a context with the conditional <code>if</code> keyword to determine whether a step should run. Once the job is running, you can also retrieve context variables from the runner that is executing the job, such as <code>runner.os</code>. For details of where you can use various contexts within a workflow, see Context availability.</p>
+<h3 id="ref-18-context-availability">Context availability</h3>
+<p>Different contexts are available throughout a workflow run. For example, the <code>secrets</code> context may only be used at certain places within a job.</p>
+<p>In addition, some functions may only be used in certain places. For example, the <code>hashFiles</code> function is not available everywhere.</p>
+<p>The following table lists the restrictions on where each context and special function can be used within a workflow. The listed contexts are only available for the given workflow key, and may not be used anywhere else. Unless listed below, a function can be used anywhere.</p>
+<p>You can print the contents of contexts to the log for debugging. The <code>toJSON</code> function is required to pretty-print JSON objects to the log.</p>
+<h3 id="ref-19-github-context">github context</h3>
+<p>The <code>github</code> context contains information about the workflow run and the event that triggered the run. You can read most of the <code>github</code> context data in environment variables.</p>
+<h3 id="ref-20-example-usage-of-the-github-context">Example usage of the github context</h3>
+<p>This example workflow uses the <code>github.event_name</code> context to run a job only if the workflow run was triggered by the <code>pull_request</code> event.</p>
+<h3 id="ref-21-env-context">env context</h3>
+<p>The <code>env</code> context contains variables that have been set in a workflow, job, or step. It does not contain variables inherited by the runner process.</p>
+<p>You can retrieve the values of variables stored in <code>env</code> context and use these values in your workflow file. You can use the <code>env</code> context in any key in a workflow step except for the <code>id</code> and <code>uses</code> keys.</p>
+<p>If you want to use the value of a variable inside a runner, use the runner operating system's normal method for reading environment variables.</p>
+<h3 id="ref-22-example-contents-of-the-env-context">Example contents of the env context</h3>
+<p>The contents of the <code>env</code> context is a mapping of variable names to their values. The context's contents can change depending on where it is used in the workflow run. In this example, the <code>env</code> context contains two variables.</p>
+<pre><code class="language-json">{
+  "first_name": "Mona",
+  "super_duper_var": "totally_awesome"
+}
+</code></pre>
+<h3 id="ref-23-example-usage-of-the-env-context">Example usage of the env context</h3>
+<p>This example workflow shows variables being set in the <code>env</code> context at the workflow, job, and step levels. The <code>$</code> syntax is then used to retrieve variable values within individual steps in the workflow.</p>
+<h3 id="ref-24-vars-context">vars context</h3>
+<p>The <code>vars</code> context contains custom configuration variables set at the organization, repository, and environment levels.</p>
+<h3 id="ref-25-example-contents-of-the-vars-context">Example contents of the vars context</h3>
+<p>The contents of the <code>vars</code> context is a mapping of configuration variable names to their values.</p>
+<pre><code class="language-json">{
+  "mascot": "Mona"
+}
+</code></pre>
+<h3 id="ref-26-example-usage-of-the-vars-context">Example usage of the vars context</h3>
+<p>This example workflow shows how configuration variables set at the repository, environment, or organization levels are automatically available using the <code>vars</code> context.</p>
+<p>Configuration variables at the environment level are automatically available after their environment is declared by the runner.</p>
+<h3 id="ref-27-job-context">job context</h3>
+<p>The <code>job</code> context contains information about the currently running job.</p>
+<h3 id="ref-28-example-contents-of-the-job-context">Example contents of the job context</h3>
+<p>This example <code>job</code> context uses a PostgreSQL service container with mapped ports. If there are no containers or service containers used in a job, the <code>job</code> context only contains <code>status</code>. The <code>check_run_id</code> and workflow identity properties (<code>workflow_ref</code>, <code>workflow_sha</code>, <code>workflow_repository</code>, <code>workflow_file_path</code>) are not available on.</p>
+<pre><code class="language-json">{
+  "status": "success",
+  "check_run_id": 51725241954,
+  "workflow_ref": "octo-org/octo-repo/.github/workflows/deploy.yml@refs/heads/main",
+  "workflow_sha": "abc123def456789abc123def456789abc123def4",
+  "workflow_repository": "octo-org/octo-repo",
+  "workflow_file_path": ".github/workflows/deploy.yml",
+  "container": {
+    "network": "github_network_53269bd575974817b43f4733536b200c"
+  },
+  "services": {
+    "postgres": {
+      "id": "60972d9aa486605e66b0dad4abb638dc3d9116f566579e418166eedb8abb9105",
+      "ports": {
+        "5432": "49153"
+      },
+      "network": "github_network_53269bd575974817b43f4733536b200c"
+    }
+  }
+}
+</code></pre>
+<h3 id="ref-29-example-usage-of-the-job-context">Example usage of the job context</h3>
+<p>This example workflow configures a PostgreSQL service container, and automatically maps port 5432 in the service container to a randomly chosen available port on the host. The <code>job</code> context is used to access the number of the port that was assigned on the host.</p>
+<h3 id="ref-30-example-usage-of-job-context-workflow-identity">Example usage of job context workflow identity</h3>
+<p>The <code>job.workflow_*</code> context properties are not available on.</p>
+<p>This example reusable workflow uses <code>job.workflow_repository</code> and <code>job.workflow_sha</code> to check out its own source code, rather than the caller's repository. This is useful when a reusable workflow needs to access files co-located with the workflow definition.</p>
+<h3 id="ref-31-jobs-context">jobs context</h3>
+<p>The <code>jobs</code> context is only available in reusable workflows, and can only be used to set outputs for a reusable workflow.</p>
+<h3 id="ref-32-example-contents-of-the-jobs-context">Example contents of the jobs context</h3>
+<p>This example <code>jobs</code> context contains the result and outputs of a job from a reusable workflow run.</p>
+<pre><code class="language-json">{
+  "example_job": {
+    "result": "success",
+    "outputs": {
+      "output1": "hello",
+      "output2": "world"
+    }
+  }
+}
+</code></pre>
+<h3 id="ref-33-example-usage-of-the-jobs-context">Example usage of the jobs context</h3>
+<p>This example reusable workflow uses the <code>jobs</code> context to set outputs for the reusable workflow. Note how the outputs flow up from the steps, to the job, then to the <code>workflow_call</code> trigger.</p>
+<h3 id="ref-34-steps-context">steps context</h3>
+<p>The <code>steps</code> context contains information about the steps in the current job that have an <code>id</code> specified and have already run.</p>
+<h3 id="ref-35-example-contents-of-the-steps-context">Example contents of the steps context</h3>
+<p>This example <code>steps</code> context shows two previous steps that had an <code>id</code> specified. The first step had the <code>id</code> named <code>checkout</code>, the second <code>generate_number</code>. The <code>generate_number</code> step had an output named <code>random_number</code>.</p>
+<pre><code class="language-json">{
+  "checkout": {
+    "outputs": {},
+    "outcome": "success",
+    "conclusion": "success"
+  },
+  "generate_number": {
+    "outputs": {
+      "random_number": "1"
+    },
+    "outcome": "success",
+    "conclusion": "success"
+  }
+}
+</code></pre>
+<h3 id="ref-36-example-usage-of-the-steps-context">Example usage of the steps context</h3>
+<p>This example workflow generates a random number as an output in one step, and a later step uses the <code>steps</code> context to read the value of that output.</p>
+<h3 id="ref-37-runner-context">runner context</h3>
+<p>The <code>runner</code> context contains information about the runner that is executing the current job.</p>
+<h3 id="ref-38-example-usage-of-the-runner-context">Example usage of the runner context</h3>
+<p>This example workflow uses the <code>runner</code> context to set the path to the temporary directory to write logs, and if the workflow fails, it uploads those logs as artifact.</p>
+<h3 id="ref-39-secrets-context">secrets context</h3>
+<p>The <code>secrets</code> context contains the names and values of secrets that are available to a workflow run. The <code>secrets</code> context is not available for composite actions due to security reasons. If you want to pass a secret to a composite action, you need to do it explicitly as an input.</p>
+<p><code>GITHUB_TOKEN</code> is a secret that is automatically created for every workflow run, and is always included in the <code>secrets</code> context.</p>
+<h3 id="ref-40-strategy-context">strategy context</h3>
+<p>For workflows with a matrix, the <code>strategy</code> context contains information about the matrix execution strategy for the current job.</p>
+<h3 id="ref-41-example-usage-of-the-strategy-context">Example usage of the strategy context</h3>
+<p>This example workflow uses the <code>strategy.job-index</code> property to set a unique name for a log file for each job in a matrix.</p>
+<h3 id="ref-42-matrix-context">matrix context</h3>
+<p>For workflows with a matrix, the <code>matrix</code> context contains the matrix properties defined in the workflow file that apply to the current job. For example, if you configure a matrix with the <code>os</code> and <code>node</code> keys, the <code>matrix</code> context object includes the <code>os</code> and <code>node</code> properties with the values that are being used for the current job.</p>
+<p>There are no standard properties in the <code>matrix</code> context, only those which are defined in the workflow file.</p>
+<h3 id="ref-43-example-usage-of-the-matrix-context">Example usage of the matrix context</h3>
+<p>This example workflow creates a matrix with <code>os</code> and <code>node</code> keys. It uses the <code>matrix.os</code> property to set the runner type for each job, and uses the <code>matrix.node</code> property to set the Node.js version for each job.</p>
+<h3 id="ref-44-needs-context">needs context</h3>
+<p>The <code>needs</code> context contains outputs from all jobs that are defined as a direct dependency of the current job. Note that this doesn't include implicitly dependent jobs (for example, dependent jobs of a dependent job).</p>
+<h3 id="ref-45-example-usage-of-the-needs-context">Example usage of the needs context</h3>
+<p>This example workflow has three jobs: a <code>build</code> job that does a build, a <code>deploy</code> job that requires the <code>build</code> job, and a <code>debug</code> job that requires both the <code>build</code> and <code>deploy</code> jobs and runs only if there is a failure in the workflow. The <code>deploy</code> job also uses the <code>needs</code> context to access an output from the <code>build</code> job.</p>
+<h3 id="ref-46-inputs-context">inputs context</h3>
+<p>The <code>inputs</code> context contains input properties passed to an action, to a reusable workflow, or to a manually triggered workflow. For reusable workflows, the input names and types are defined in the <code>workflow_call</code> event configuration of a reusable workflow, and the input values are passed from <code>jobs..with</code> in an external workflow that calls the reusable workflow. For manually triggered workflows, the inputs are defined in the <code>workflow_dispatch</code> event configuration of a workflow.</p>
+<p>The properties in the <code>inputs</code> context are defined in the workflow file. They are only available in a reusable workflow or in a workflow triggered by the <code>workflow_dispatch</code> event</p>
+<h3 id="ref-47-example-usage-of-the-inputs-context-in-a-reusable-workflow">Example usage of the inputs context in a reusable workflow</h3>
+<p>This example reusable workflow uses the <code>inputs</code> context to get the values of the <code>build_id</code>, <code>deploy_target</code>, and <code>perform_deploy</code> inputs that were passed to the reusable workflow from the caller workflow.</p>
+<h3 id="ref-48-example-usage-of-the-inputs-context-in-a-manually-triggered-">Example usage of the inputs context in a manually triggered workflow</h3>
+<p>This example workflow triggered by a <code>workflow_dispatch</code> event uses the <code>inputs</code> context to get the values of the <code>build_id</code>, <code>deploy_target</code>, and <code>perform_deploy</code> inputs that were passed to the workflow.</p>
+<h2 id="ref-49-expressions">Expressions</h2>
+<p><a href="https://github.com/github/docs/blob/main/content/actions/concepts/workflows-and-actions/expressions.md">Source · github/docs</a></p>
+<h3 id="ref-50-about-expressions">About expressions</h3>
+<p>You can use expressions to programmatically set environment variables in workflow files and access contexts. An expression can be any combination of literal values, references to a context, or functions. You can combine literals, context references, and functions using operators.</p>
+<p>Expressions are commonly used with the conditional <code>if</code> keyword in a workflow file to determine whether a step should run. When an <code>if</code> conditional is <code>true</code>, the step will run.</p>
+<h2 id="ref-51-expressions-reference">Expressions · Reference</h2>
+<p><a href="https://github.com/github/docs/blob/main/content/actions/reference/workflows-and-actions/expressions.md">Source · github/docs</a></p>
+<h3 id="ref-52-literals">Literals</h3>
+<p>As part of an expression, you can use <code>boolean</code>, <code>null</code>, <code>number</code>, or <code>string</code> data types.</p>
+<p>Note that in conditionals, falsy values (<code>false</code>, <code>0</code>, <code>-0</code>, <code>""</code>, <code>''</code>, <code>null</code>) are coerced to <code>false</code> and truthy (<code>true</code> and other non-falsy values) are coerced to <code>true</code>.</p>
+<h3 id="ref-53-operators">Operators</h3>
+<p>When <code>NaN</code> is one of the operands of any relational comparison (<code>&amp;gt;</code>, <code>&amp;lt;</code>, <code>&amp;gt;=</code>, <code>&amp;lt;=</code>), the result is always <code>false</code>.</p>
+<p>ignores case when comparing strings.</p>
+<p>Objects and arrays are only considered equal when they are the same instance.</p>
+<h3 id="ref-54-contains">contains</h3>
+<p>Returns <code>true</code> if <code>search</code> contains <code>item</code>. If <code>search</code> is an array, this function returns <code>true</code> if the <code>item</code> is an element in the array. If <code>search</code> is a string, this function returns <code>true</code> if the <code>item</code> is a substring of <code>search</code>. This function is not case sensitive. Casts values to a string.</p>
+<h3 id="ref-55-example-using-an-object-filter">Example using an object filter</h3>
+<p><code>contains(github.event.issue.labels.*.name, 'bug')</code> returns <code>true</code> if the issue related to the event has a label "bug".</p>
+<h3 id="ref-56-example-matching-an-array-of-strings">Example matching an array of strings</h3>
+<p>For example, <code>contains(fromJSON('["push", "pull_request"]'), github.event_name)</code> returns <code>true</code> if <code>github.event_name</code> is "push" or "pull_request".</p>
+<h3 id="ref-57-startswith">startsWith</h3>
+<p>Returns <code>true</code> when <code>searchString</code> starts with <code>searchValue</code>. This function is not case sensitive. Casts values to a string.</p>
+<h3 id="ref-58-endswith">endsWith</h3>
+<p>Returns <code>true</code> if <code>searchString</code> ends with <code>searchValue</code>. This function is not case sensitive. Casts values to a string.</p>
+<h3 id="ref-59-format">format</h3>
+<p>Replaces values in the <code>string</code>, with the variable <code>replaceValueN</code>. Variables in the <code>string</code> are specified using the <code>{N}</code> syntax, where <code>N</code> is an integer. You must specify at least one <code>replaceValue</code> and <code>string</code>. There is no maximum for the number of variables (<code>replaceValueN</code>) you can use. Escape curly braces using double braces.</p>
+<h3 id="ref-60-example-of-format">Example of format</h3>
+<p>Returns 'Hello Mona the Octocat'.</p>
+<h3 id="ref-61-join">join</h3>
+<p>The value for <code>array</code> can be an array or a string. All values in <code>array</code> are concatenated into a string. If you provide <code>optionalSeparator</code>, it is inserted between the concatenated values. Otherwise, the default separator <code>,</code> is used. Casts values to a string.</p>
+<h3 id="ref-62-example-of-join">Example of join</h3>
+<p><code>join(github.event.issue.labels.*.name, ', ')</code> may return 'bug, help wanted'</p>
+<h3 id="ref-63-tojson">toJSON</h3>
+<p>Returns a pretty-print JSON representation of <code>value</code>. You can use this function to debug the information provided in contexts.</p>
+<h3 id="ref-64-fromjson">fromJSON</h3>
+<p>Returns a JSON object or JSON data type for <code>value</code>. You can use this function to provide a JSON object as an evaluated expression or to convert any data type that can be represented in JSON or JavaScript, such as strings, booleans, null values, arrays, and objects.</p>
+<h3 id="ref-65-example-returning-a-json-object">Example returning a JSON object</h3>
+<p>This workflow sets a JSON matrix in one job, and passes it to the next job using an output and <code>fromJSON</code>.</p>
+<h3 id="ref-66-example-returning-a-json-data-type">Example returning a JSON data type</h3>
+<p>This workflow uses <code>fromJSON</code> to convert environment variables from a string to a Boolean or integer.</p>
+<p>The workflow uses the <code>fromJSON()</code> function to convert the environment variable <code>continue</code> from a string to a boolean, allowing it to determine whether to continue-on-error or not. Similarly, it converts the <code>time</code> environment variable from a string to an integer, setting the timeout for the job in minutes.</p>
+<h3 id="ref-67-hashfiles">hashFiles</h3>
+<p>Returns a single hash for the set of files that matches the <code>path</code> pattern. You can provide a single <code>path</code> pattern or multiple <code>path</code> patterns separated by commas. The <code>path</code> is relative to the <code>GITHUB_WORKSPACE</code> directory and can only include files inside of the <code>GITHUB_WORKSPACE</code>. This function calculates an individual SHA-256 hash for each matched file, and then uses those hashes to calculate a final SHA-256 hash for the set of files. If the <code>path</code> pattern does not match any files, this returns an empty string.</p>
+<p>You can use pattern matching characters to match file names. Pattern matching for <code>hashFiles</code> follows glob pattern matching and is case-insensitive on Windows. For more information about supported pattern matching characters, see the Patterns section in the <code>@actions/glob</code> documentation.</p>
+<h3 id="ref-68-examples-with-a-single-pattern">Examples with a single pattern</h3>
+<p>Matches any <code>package-lock.json</code> file in the repository.</p>
+<p>Matches all <code>.js</code> files in the <code>src</code> directory at root level, but ignores any subdirectories of <code>src</code>.</p>
+<p>Matches all <code>.rb</code> files in the <code>lib</code> directory at root level, including any subdirectories of <code>lib</code>.</p>
+<h3 id="ref-69-examples-with-multiple-patterns">Examples with multiple patterns</h3>
+<p>Creates a hash for any <code>package-lock.json</code> and <code>Gemfile.lock</code> files in the repository.</p>
+<p>Creates a hash for all <code>.rb</code> files in the <code>lib</code> directory at root level, including any subdirectories of <code>lib</code>, but excluding <code>.rb</code> files in the <code>foo</code> subdirectory.</p>
+<h3 id="ref-70-case">case</h3>
+<p>Evaluates predicates in order and returns the value corresponding to the first predicate that evaluates to <code>true</code>. If no predicate matches, it returns the last argument as the default value.</p>
+<h3 id="ref-71-example-with-a-single-predicate">Example with a single predicate</h3>
+<p>Sets <code>MY_ENV_VAR</code> to <code>production</code> when the ref is <code>refs/heads/main</code>, otherwise sets it to <code>development</code>.</p>
+<h3 id="ref-72-example-with-multiple-predicates">Example with multiple predicates</h3>
+<p>Sets <code>MY_ENV_VAR</code> based on the branch: <code>production</code> for <code>main</code>, <code>staging</code> for <code>staging</code>, <code>development</code> for branches starting with <code>feature/</code>, or <code>unknown</code> for all other branches.</p>
+<h3 id="ref-73-status-check-functions">Status check functions</h3>
+<p>You can use the following status check functions as expressions in <code>if</code> conditionals. A default status check of <code>success()</code> is applied unless you include one of these functions.</p>
+<p>Outside <code>if</code> conditionals, you can use <code>job.status</code> to access the job status.</p>
+<h3 id="ref-74-success">success</h3>
+<p>Returns <code>true</code> when all previous steps have succeeded.</p>
+<h3 id="ref-75-always">always</h3>
+<p>Causes the step to always execute, and returns <code>true</code>, even when canceled. The <code>always</code> expression is best used at the step level or on tasks that you expect to run even when a job is canceled. For example, you can use <code>always</code> to send logs even when a job is canceled.</p>
+<p>Avoid using <code>always</code> for any task that could suffer from a critical failure, for example: getting sources, otherwise the workflow may hang until it times out. If you want to run a job or step regardless of its success or failure, use the recommended alternative: <code>if: $ </code></p>
+<h3 id="ref-76-cancelled">cancelled</h3>
+<p>Returns <code>true</code> if the workflow was canceled.</p>
+<h3 id="ref-77-failure">failure</h3>
+<p>Returns <code>true</code> when any previous step of a job fails. If you have a chain of dependent jobs, <code>failure()</code> returns <code>true</code> if any ancestor job fails.</p>
+<h3 id="ref-78-failure-with-conditions">failure with conditions</h3>
+<p>You can include extra conditions for a step to run after a failure, but you must still include <code>failure()</code> to override the default status check of <code>success()</code> that is automatically applied to <code>if</code> conditions that don't contain a status check function.</p>
+<h3 id="ref-79-object-filters">Object filters</h3>
+<p>You can use the <code>*</code> syntax to apply a filter and select matching items in a collection.</p>
+<p>For example, consider an array of objects named <code>fruits</code>.</p>
+<pre><code class="language-json">[
+  { "name": "apple", "quantity": 1 },
+  { "name": "orange", "quantity": 2 },
+  { "name": "pear", "quantity": 1 }
+]
+</code></pre>
+<p>The filter <code>fruits.*.name</code> returns the array <code>[ "apple", "orange", "pear" ]</code>.</p>
+<p>You may also use the <code>*</code> syntax on an object. For example, suppose you have an object named <code>vegetables</code>.</p>
+<pre><code class="language-json">{
+  "scallions":
+  {
+    "colors": ["green", "white", "red"],
+    "ediblePortions": ["roots", "stalks"]
+  },
+  "beets":
+  {
+    "colors": ["purple", "red", "gold", "white", "pink"],
+    "ediblePortions": ["roots", "stems", "leaves"]
+  },
+  "artichokes":
+  {
+    "colors": ["green", "purple", "red", "black"],
+    "ediblePortions": ["hearts", "stems", "leaves"]
+  }
+}
+</code></pre>
+<p>The filter <code>vegetables.*.ediblePortions</code> could evaluate to:</p>
+<pre><code class="language-json">[
+  ["roots", "stalks"],
+  ["hearts", "stems", "leaves"],
+  ["roots", "stems", "leaves"]
+]
+</code></pre>
+<p>Since objects don't preserve order, the order of the output cannot be guaranteed.</p>
+<h2 id="ref-80-workflow-syntax">Workflow syntax</h2>
+<p><a href="https://github.com/github/docs/blob/main/content/actions/reference/workflows-and-actions/workflow-syntax.md">Source · github/docs</a></p>
+<h3 id="ref-81-about-yaml-syntax-for-workflows">About YAML syntax for workflows</h3>
+<p>Workflow files use YAML syntax, and must have either a <code>.yml</code> or <code>.yaml</code> file extension.</p>
+<p>You must store workflow files in the <code>.github/workflows</code> directory of your repository.</p>
+<p>Unlike traditional workflows that require you to script every decision as YAML job steps, use YAML frontmatter for triggers and configuration, but let you describe what you want in natural-language Markdown—so you don't need to anticipate and encode every scenario in advance.</p>
+<h3 id="ref-82-run-name">run-name</h3>
+<p>The name for workflow runs generated from the workflow. displays the workflow run name in the list of workflow runs on your repository's "Actions" tab. If <code>run-name</code> is omitted or is only whitespace, then the run name is set to event-specific information for the workflow run. For example, for a workflow triggered by a <code>push</code> or <code>pull_request</code> event, it is set as the commit message or the title of the pull request.</p>
+<p>This value can include expressions and can reference the <code>github</code> and <code>inputs</code> contexts.</p>
+<p>When using the <code>merge_group</code> event, you can configure a workflow to run only for merge groups that target specific branches.</p>
+<p>Use the <code>branches</code> filter when you want to include branch name patterns or when you want to both include and exclude branch name patterns. Use <code>branches-ignore</code> when you only want to exclude branch name patterns. You cannot use both <code>branches</code> and <code>branches-ignore</code> for the same event in a workflow.</p>
+<p>The branches and branches-ignore filters accept glob patterns that use characters like *, , +, ?, ! and others to match more than one branch name. If a name contains any of these characters and you want a literal match, you need to escape each of these special characters with .</p>
+<p>A branch whose name starts with <code>releases/</code></p>
+<pre><code class="language-yaml">on:
+  merge_group:
+    types: [checks_requested]
+    branches:
+      - main
+      - 'releases/**'
+</code></pre>
+<p>A branch whose name matches <code>releases/-alpha</code>, like <code>releases/beta/3-alpha</code></p>
+<pre><code class="language-yaml">on:
+  merge_group:
+    types: [checks_requested]
+    branches-ignore:
+      - canary
+      - 'releases/**-alpha'
+</code></pre>
+<p>You cannot use <code>branches</code> and <code>branches-ignore</code> to filter the same event in a single workflow. If you want to both include and exclude branch patterns for a single event, use the <code>branches</code> filter along with the <code>!</code> character to indicate which branches should be excluded.</p>
+<p>If you define a branch with the <code>!</code> character, you must also define at least one branch without the <code>!</code> character. If you only want to exclude branches, use <code>branches-ignore</code> instead.</p>
+<p>The order that you define patterns matters.</p>
+<p>A matching negative pattern (prefixed with <code>!</code>) after a positive match will exclude the branch.</p>
+<p>A matching positive pattern after a negative match will include the branch again.</p>
+<p>The following workflow will run on <code>merge_group</code> events for merge groups that target <code>releases/10</code> or <code>releases/beta/mona</code>, but not for merge groups that target <code>releases/10-alpha</code> or <code>releases/beta/3-alpha</code> because the negative pattern <code>!releases/-alpha</code> follows the positive pattern.</p>
+<pre><code class="language-yaml">on:
+  merge_group:
+    types: [checks_requested]
+    branches:
+      - 'releases/**'
+      - '!releases/**-alpha'
+</code></pre>
+<h3 id="ref-83-on-schedule">on.schedule</h3>
+<p>You can use <code>on.schedule</code> to define a time schedule for your workflows.</p>
+<h3 id="ref-84-on-workflow-call">on.workflow_call</h3>
+<p>Use <code>on.workflow_call</code> to define the inputs and outputs for a reusable workflow. You can also map the secrets that are available to the called workflow.</p>
+<h3 id="ref-85-on-workflow-call-inputs">on.workflow_call.inputs</h3>
+<p>When using the <code>workflow_call</code> keyword, you can optionally specify inputs that are passed to the called workflow from the caller workflow.</p>
+<p>In addition to the standard input parameters that are available, <code>on.workflow_call.inputs</code> requires a <code>type</code> parameter.</p>
+<p>If a <code>default</code> parameter is not set, the default value of the input is <code>false</code> for a boolean, <code>0</code> for a number, and <code>""</code> for a string.</p>
+<p>Within the called workflow, you can use the <code>inputs</code> context to refer to an input.</p>
+<p>If a caller workflow passes an input that is not specified in the called workflow, this results in an error.</p>
+<h3 id="ref-86-on-workflow-call-inputs-type">on.workflow_call.inputs..type</h3>
+<p>Required if input is defined for the <code>on.workflow_call</code> keyword. The value of this parameter is a string specifying the data type of the input. This must be one of: <code>boolean</code>, <code>number</code>, or <code>string</code>.</p>
+<h3 id="ref-87-on-workflow-call-outputs">on.workflow_call.outputs</h3>
+<p>A map of outputs for a called workflow. Called workflow outputs are available to all downstream jobs in the caller workflow. Each output has an identifier, an optional <code>description,</code> and a <code>value.</code> The <code>value</code> must be set to the value of an output from a job within the called workflow.</p>
+<h3 id="ref-88-example-of-on-workflow-call-outputs">Example of on.workflow_call.outputs</h3>
+<p>For information on how to reference a job output, see <code>jobs..outputs</code>.</p>
+<h3 id="ref-89-on-workflow-call-secrets">on.workflow_call.secrets</h3>
+<p>A map of the secrets that can be used in the called workflow.</p>
+<p>Within the called workflow, you can use the <code>secrets</code> context to refer to a secret.</p>
+<p>If you are passing the secret to a nested reusable workflow, then you must use <code>jobs..secrets</code> again to pass the secret.</p>
+<p>If a caller workflow passes a secret that is not specified in the called workflow, this results in an error.</p>
+<h3 id="ref-90-on-workflow-call-secrets">on.workflow_call.secrets.</h3>
+<p>A string identifier to associate with the secret.</p>
+<h3 id="ref-91-on-workflow-call-secrets-required">on.workflow_call.secrets..required</h3>
+<p>A boolean specifying whether the secret must be supplied.</p>
+<h3 id="ref-92-on-workflow-dispatch-inputs-required">on.workflow_dispatch.inputs..required</h3>
+<p>A boolean specifying whether the input must be supplied.</p>
+<h3 id="ref-93-on-workflow-dispatch-inputs-type">on.workflow_dispatch.inputs..type</h3>
+<p>The value of this parameter is a string specifying the data type of the input. This must be one of: <code>boolean</code>, <code>choice</code>, <code>number</code>, <code>environment</code> or <code>string</code>.</p>
+<p>The <code>environment</code> type populates a dropdown in the Run workflow dialog with existing repository environments and supplies the selected environment name as a string. Unlike <code>choice</code>, it does not accept <code>options</code>.</p>
+<p>Selecting an environment input does not associate a job with that environment. To apply the intended preconfigured environment's deployment protection rules and control access to its secrets, set the job's environment to that name.</p>
+<h3 id="ref-94-on-workflow-dispatch-inputs-description">on.workflow_dispatch.inputs..description</h3>
+<p>A string description of the input parameter.</p>
+<h3 id="ref-95-on-workflow-dispatch-inputs-default">on.workflow_dispatch.inputs..default</h3>
+<p>The default value used when the input is not specified when the workflow is triggered manually. For inputs with <code>type: choice</code>, the default must be one of the values listed in <code>options</code>.</p>
+<h3 id="ref-96-on-workflow-dispatch-inputs-options">on.workflow_dispatch.inputs..options</h3>
+<p>A sequence of strings that sets the options of the dropdown list for an input with <code>type: choice</code>. <code>options</code> is valid only for <code>choice</code> inputs: a workflow that defines <code>options</code> on an input of any other type is invalid and fails to run.</p>
+<h3 id="ref-97-how-permissions-are-calculated-for-a-workflow-job">How permissions are calculated for a workflow job</h3>
+<p>The permissions for the <code>GITHUB_TOKEN</code> are initially set to the default setting for the enterprise, organization, or repository. If the default is set to the restricted permissions at any of these levels then this will apply to the relevant repositories. For example, if you choose the restricted default at the organization level then all repositories in that organization will use the restricted permissions as the default. The permissions are then adjusted based on any configuration within the workflow file, first at the workflow level and then at the job level. Finally, if the workflow was triggered by a pull request event other than <code>pull_request_target</code> from a forked repository, and the Send write tokens to workflows from pull requests setting is not selected, the permissions are adjusted to change any write permissions to read only.</p>
+<h3 id="ref-98-setting-the-github-token-permissions-for-all-jobs-in-a-workf">Setting the GITHUB_TOKEN permissions for all jobs in a workflow</h3>
+<p>You can specify <code>permissions</code> at the top level of a workflow, so that the setting applies to all jobs in the workflow.</p>
+<h3 id="ref-99-using-the-permissions-key-for-forked-repositories">Using the permissions key for forked repositories</h3>
+<p>You can use the <code>permissions</code> key to add and remove <code>read</code> permissions for forked repositories, but typically you can't grant <code>write</code> access. The exception to this behavior is where an admin user has selected the Send write tokens to workflows from pull requests option in the settings.</p>
+<h3 id="ref-100-env">env</h3>
+<p>Variables in the <code>env</code> map cannot be defined in terms of other variables in the map.</p>
+<h3 id="ref-101-cache-mode">cache-mode</h3>
+<p>Use <code>cache-mode</code> to control the level of cache access that jobs in the workflow are granted. Setting <code>cache-mode</code> at the top level applies to every job in the workflow, unless a job overrides it with <code>jobs..cache-mode</code>.</p>
+<p>Access is enforced with scoped cache tokens, so a job cannot restore or save caches beyond the mode it is granted. <code>cache-mode</code> accepts the following values.</p>
+<p>If you omit <code>cache-mode</code>, a <code>read</code> or <code>write</code> default is used based on the trigger type.</p>
+<p>When a cache operation is not permitted by the effective mode, the cache step logs an informational message and continues. The job and workflow do not fail. A skipped restore is treated as a cache miss; a skipped save is simply not performed.</p>
+<h3 id="ref-102-jobs-cache-mode">jobs..cache-mode</h3>
+<p>Use <code>jobs..cache-mode</code> to set the level of cache access for a single job. A value set here overrides any workflow-level <code>cache-mode</code> for this job only.</p>
+<p>The accepted values are <code>read</code>, <code>write</code>, <code>write-only</code>, and <code>none</code>, with the same meanings as the top-level key. If neither the job nor the workflow sets <code>cache-mode</code>, a trigger-based default applies.</p>
+<p>You can also set <code>cache-mode</code> on a job that calls a reusable workflow to limit the cache access granted to the called workflow.</p>
+<h3 id="ref-103-jobs-steps">jobs..steps</h3>
+<p>A job contains a sequence of tasks called <code>steps</code>. Steps can run commands, run setup tasks, or run an action in your repository, a public repository, or an action published in a Docker registry. Not all steps run actions, but all actions run as a step. Each step runs in its own process in the runner environment and has access to the workspace and filesystem. Because steps run in their own process, changes to environment variables are not preserved between steps. provides built-in steps to set up and complete a job.</p>
+<h2 id="ref-104-dependency-caching">Dependency caching</h2>
+<p><a href="https://github.com/github/docs/blob/main/content/actions/concepts/workflows-and-actions/dependency-caching.md">Source · github/docs</a></p>
+<h3 id="ref-105-about-workflow-dependency-caching">About workflow dependency caching</h3>
+<p>Workflow runs often reuse the same outputs or downloaded dependencies from one run to another. For example, package and dependency management tools such as Maven, Gradle, npm, and Yarn keep a local cache of downloaded dependencies.</p>
+<p>When using self-hosted runners, caches from workflow runs are stored on -owned cloud storage. A customer-owned storage solution is only available with.</p>
+<h3 id="ref-106-cache-security">Cache security</h3>
+<p>Caches are shared based on the branch or tag a workflow run uses, not on the identity of the workflow or job. Any run that can read a cache restores its contents as-is, so you should treat restored files as untrusted input and never store secrets or other sensitive data in a cache.</p>
+<p>Untrusted workflows can read sensitive cache contents, such as when a <code>pull_request</code> from a fork restores a cache. Poisoned caches can lead to code execution in trusted workflows. To limit the risk of cache poisoning, gives workflows that run in response to low-trust triggers read-only access to caches in the default branch's scope. A workflow or job can override this read-only restriction by explicitly declaring a write-capable <code>cache-mode</code>, which reintroduces the cache-poisoning risk for that workflow.</p>
+<h2 id="ref-107-workflow-commands">Workflow commands</h2>
+<p><a href="https://github.com/github/docs/blob/main/content/actions/reference/workflows-and-actions/workflow-commands.md">Source · github/docs</a></p>
+<h3 id="ref-108-about-workflow-commands">About workflow commands</h3>
+<p>Actions can communicate with the runner machine to set environment variables, output values used by other actions, add debug messages to the output logs, and other tasks.</p>
+<p>Most workflow commands use the <code>echo</code> command in a specific format, while others are invoked by writing to a file.</p>
+<h3 id="ref-109-example-of-a-workflow-command">Example of a workflow command</h3>
+<p>Workflow command and parameter names are case insensitive.</p>
+<p>If you are using Command Prompt, omit double quote characters (<code>"</code>) when using workflow commands.</p>
+<h3 id="ref-110-using-workflow-commands-to-access-toolkit-functions">Using workflow commands to access toolkit functions</h3>
+<p>The actions/toolkit includes a number of functions that can be executed as workflow commands. Use the <code>::</code> syntax to run the workflow commands within your YAML file; these commands are then sent to the runner over <code>stdout</code>.</p>
+<p>For example, instead of using code to create an error annotation, as below:</p>
+<p>You can use the <code>error</code> command in your workflow to create the same error annotation:</p>
+<h3 id="ref-111-setting-a-debug-message">Setting a debug message</h3>
+<p>Prints a debug message to the log. You must create a secret named <code>ACTIONS_STEP_DEBUG</code> with the value <code>true</code> to see the debug messages set by this command in the log.</p>
+<pre><code class="language-text">::debug::{message}
+</code></pre>
+<h3 id="ref-112-setting-a-notice-message">Setting a notice message</h3>
+<p>Creates a notice message and prints the message to the log.</p>
+<pre><code class="language-text">::notice file={name},line={line},endLine={endLine},title={title}::{message}
+</code></pre>
+<h3 id="ref-113-setting-a-warning-message">Setting a warning message</h3>
+<p>Creates a warning message and prints the message to the log.</p>
+<pre><code class="language-text">::warning file={name},line={line},endLine={endLine},title={title}::{message}
+</code></pre>
+<h3 id="ref-114-setting-an-error-message">Setting an error message</h3>
+<p>Creates an error message and prints the message to the log.</p>
+<pre><code class="language-text">::error file={name},line={line},endLine={endLine},title={title}::{message}
+</code></pre>
+<h3 id="ref-115-grouping-log-lines">Grouping log lines</h3>
+<p>Creates an expandable group in the log. To create a group, use the <code>group</code> command and specify a <code>title</code>. Anything you print to the log between the <code>group</code> and <code>endgroup</code> commands is nested inside an expandable entry in the log.</p>
+<pre><code class="language-text">::group::{title}
+::endgroup::
+</code></pre>
+<h3 id="ref-116-masking-a-value-in-a-log">Masking a value in a log</h3>
+<p>Masking a value prevents a string or variable from being printed in the log. Each masked word separated by whitespace is replaced with the <code>*</code> character. You can use an environment variable or string for the mask's <code>value</code>. This must be done once per value per job. When you mask a value, it is treated as a secret and will be redacted on the runner. For example, after you mask a value, you won't be able to set that value as an output.</p>
+<p>When you print <code>"Mona The Octocat"</code> in the log, you'll see <code>"*"</code>.</p>
+<pre><code class="language-bash">echo "::add-mask::Mona The Octocat"
+</code></pre>
+<p>Make sure you register the secret with 'add-mask' before outputting it in the build logs or using it in any other workflow commands.</p>
+<p>When you print the variable <code>MY_NAME</code> or the value <code>"Mona The Octocat"</code> in the log, you'll see <code>"*"</code> instead of <code>"Mona The Octocat"</code>.</p>
+<p>Generate the secret (without outputting it).</p>
+<p>Use <code>GITHUB_OUTPUT</code> to make the secret available to other steps within the job.</p>
+<p>If you want to pass a masked secret between jobs or workflows, you should store the secret in a store and then retrieve it in the subsequent job or workflow.</p>
+<h3 id="ref-117-setup">Setup</h3>
+<p>Set up a secret store to store the secret that you will generate during your workflow. For example, Vault.</p>
+<p>Generate a key for reading and writing to that secret store. Store the key as a repository secret. In the following example workflow, the secret name is <code>SECRET_STORE_CREDENTIALS</code>.</p>
+<h3 id="ref-118-workflow">Workflow</h3>
+<p>This workflow uses an imaginary secret store, <code>secret-store</code>, which has imaginary commands <code>store-secret</code> and <code>retrieve-secret</code>. <code>some/secret-store@ 27b31702a0e7fc50959f5ad993c78deac1bdfc29</code> is an imaginary action that installs the <code>secret-store</code> application and configures it to connect to an <code>instance</code> with <code>credentials</code>.</p>
+<h3 id="ref-119-stopping-and-starting-workflow-commands">Stopping and starting workflow commands</h3>
+<p>Stops processing any workflow commands. This special command allows you to log anything without accidentally running a workflow command. For example, you could stop logging to output an entire script that has comments.</p>
+<p>To stop the processing of workflow commands, pass a unique token to <code>stop-commands</code>. To resume processing workflow commands, pass the same token that you used to stop workflow commands.</p>
+<p>Make sure the token you're using is randomly generated and unique for each run.</p>
+<h3 id="ref-120-sending-values-to-the-pre-and-post-actions">Sending values to the pre and post actions</h3>
+<p>You can create environment variables for sharing with your workflow's <code>pre:</code> or <code>post:</code> actions by writing to the file located at <code>GITHUB_STATE</code>. For example, you can create a file with the <code>pre:</code> action, pass the file location to the <code>main:</code> action, and then use the <code>post:</code> action to delete the file. Alternatively, you could create a file with the <code>main:</code> action, pass the file location to the <code>post:</code> action, and also use the <code>post:</code> action to delete the file.</p>
+<p>If you have multiple <code>pre:</code> or <code>post:</code> actions, you can only access the saved value in the action where it was written to <code>GITHUB_STATE</code>.</p>
+<p>The <code>GITHUB_STATE</code> file is only available within an action. The saved value is stored as an environment value with the <code>STATE_</code> prefix.</p>
+<h3 id="ref-121-environment-files">Environment files</h3>
+<p>During the execution of a workflow, the runner generates temporary files that can be used to perform certain actions. The path to these files can be accessed and edited using GitHub's default environment variables. You will need to use UTF-8 encoding when writing to these files to ensure proper processing of the commands. Multiple commands can be written to the same file, separated by newlines. To use environment variables in a GitHub Action, you create or modify <code>.env</code> files using specific GitHub Actions commands.</p>
+<h3 id="ref-122-setting-an-environment-variable">Setting an environment variable</h3>
+<p>You can make an environment variable available to any subsequent steps in a workflow job by defining or updating the environment variable and writing this to the <code>GITHUB_ENV</code> environment file. The step that creates or updates the environment variable does not have access to the new value, but all subsequent steps in a job will have access.</p>
+<p>Due to security restrictions, <code>GITHUB_ENV</code> cannot be used to set the <code>NODE_OPTIONS</code> environment variable.</p>
+<h3 id="ref-123-multiline-strings">Multiline strings</h3>
+<p>For multiline strings, you may use a delimiter with the following syntax.</p>
+<p>Make sure the delimiter you're using won't occur on a line of its own within the value. If the value is completely arbitrary then you shouldn't use this format. Write the value to a file instead.</p>
+<h3 id="ref-124-example-of-a-multiline-string">Example of a multiline string</h3>
+<p>This example uses <code>EOF</code> as the delimiter, and sets the <code>JSON_RESPONSE</code> environment variable to the value of the <code>curl</code> response.</p>
+<h3 id="ref-125-setting-an-output-parameter">Setting an output parameter</h3>
+<p>Sets a step's output parameter. Note that the step will need an <code>id</code> to be defined to later retrieve the output value. You can set multi-line output values with the same technique used in the Multiline strings section to define multi-line environment variables.</p>
+<h3 id="ref-126-adding-a-job-summary">Adding a job summary</h3>
+<p>You can set some custom Markdown for each job so that it will be displayed on the summary page of a workflow run. You can use job summaries to display and group unique content, such as test result summaries, so that someone viewing the result of a workflow run doesn't need to go into the logs to see important information related to the run, such as failures.</p>
+<p>Job summaries support flavored Markdown, and you can add your Markdown content for a step to the <code>GITHUB_STEP_SUMMARY</code> environment file. <code>GITHUB_STEP_SUMMARY</code> is unique for each step in a job.</p>
+<p>When a job finishes, the summaries for all steps in a job are grouped together into a single job summary and are shown on the workflow run summary page. If multiple jobs generate summaries, the job summaries are ordered by job completion time.</p>
+<h3 id="ref-127-multiline-markdown-content">Multiline Markdown content</h3>
+<p>For multiline Markdown content, you can use <code>&amp;gt;&amp;gt;</code> to continuously append content for the current step. With every append operation, a newline character is automatically added.</p>
+<h3 id="ref-128-overwriting-job-summaries">Overwriting job summaries</h3>
+<p>To clear all content for the current step, you can use <code>&amp;gt;</code> to overwrite any previously added content in Bash, or remove <code>-Append</code> in PowerShell</p>
+<h3 id="ref-129-removing-job-summaries">Removing job summaries</h3>
+<p>To completely remove a summary for the current step, the file that <code>GITHUB_STEP_SUMMARY</code> references can be deleted.</p>
+<h3 id="ref-130-example-of-removing-job-summaries">Example of removing job summaries</h3>
+<p>After a step has completed, job summaries are uploaded and subsequent steps cannot modify previously uploaded Markdown content. Summaries automatically mask any secrets that might have been added accidentally. If a job summary contains sensitive information that must be deleted, you can delete the entire workflow run to remove all its job summaries.</p>
+<h3 id="ref-131-step-isolation-and-limits">Step isolation and limits</h3>
+<p>Job summaries are isolated between steps and each step is restricted to a maximum size of 1MiB. Isolation is enforced between steps so that potentially malformed Markdown from a single step cannot break Markdown rendering for subsequent steps. If more than 1MiB of content is added for a step, then the upload for the step will fail and an error annotation will be created. Upload failures for job summaries do not affect the overall status of a step or a job. A maximum of 20 job summaries from steps are displayed per job.</p>
+<h3 id="ref-132-adding-a-system-path">Adding a system path</h3>
+<p>Prepends a directory to the system <code>PATH</code> variable and automatically makes it available to all subsequent actions in the current job; the currently running action cannot access the updated path variable. To see the currently defined paths for your job, you can use <code>echo "$PATH"</code> in a step or an action.</p>
+<h2 id="ref-133-dependency-caching-reference">Dependency caching · Reference</h2>
+<p><a href="https://github.com/github/docs/blob/main/content/actions/reference/workflows-and-actions/dependency-caching.md">Source · github/docs</a></p>
+<h3 id="ref-134-cache-action-usage">cache action usage</h3>
+<p>First, it searches for an exact match to your provided <code>key</code>.</p>
+<p>If no exact match is found, it will search for partial matches of the <code>key</code>.</p>
+<p>If there is still no match found, and you've provided <code>restore-keys</code>, these keys will be checked sequentially for partial matches.</p>
+<p>If there is an exact match to the provided <code>key</code>, this is considered a cache hit. If no cache exactly matches the provided <code>key</code>, this is considered a cache miss. On a cache miss, the action automatically creates a new cache if the job completes successfully. The new cache will use the <code>key</code> you provided and contains the files you specify in <code>path</code>.</p>
+<p>You cannot change the contents of an existing cache. Instead, you can create a new cache with a new key.</p>
+<h3 id="ref-135-input-parameters-for-the-cache-action">Input parameters for the cache action</h3>
+<p><code>key</code>: Required The key created when saving a cache and the key used to search for a cache. It can be any combination of variables, context values, static strings, and functions. Keys have a maximum length of 512 characters, and keys longer than the maximum length will cause the action to fail.</p>
+<p><code>path</code>: Required The path(s) on the runner to cache or restore.</p>
+<p>You can specify either directories or single files, and glob patterns are supported.</p>
+<p>You can specify absolute paths, or paths relative to the workspace directory.</p>
+<p><code>enableCrossOsArchive</code>: Optional A boolean value that when enabled, allows Windows runners to save or restore caches independent of the operating system the cache was created on. If this parameter is not set, it defaults to <code>false</code>.</p>
+<p>We recommend that you don't store any sensitive information, such as access tokens or login credentials, in files in the cache path. Anyone with read access can create a pull request on a repository and access the contents of a cache. Additionally, forks of a repository can create pull requests on the base branch and access caches on the base branch.</p>
+<h3 id="ref-136-output-parameters-for-the-cache-action">Output parameters for the cache action</h3>
+<p><code>cache-hit</code>: A boolean value to indicate an exact match was found for the key.</p>
+<h3 id="ref-137-cache-hits-and-misses">Cache hits and misses</h3>
+<p>When <code>key</code> exactly matches an existing cache, it's called a <em>cache hit</em>, and the action restores the cached files to the <code>path</code> directory.</p>
+<p>When <code>key</code> doesn't match an existing cache, it's called a <em>cache miss</em>, and a new cache is automatically created if the job completes successfully.</p>
+<p>If you provide <code>restore-keys</code>, the <code>cache</code> action sequentially searches for any caches that match the list of <code>restore-keys</code>.</p>
+<p>When there is an exact match, the action restores the files in the cache to the <code>path</code> directory.</p>
+<p>If there are no exact matches, the action searches for partial matches of the restore keys. When the action finds a partial match, the most recent cache is restored to the <code>path</code> directory.</p>
+<p>The <code>cache</code> action completes and the next step in the job runs.</p>
+<p>If the job completes successfully, the action automatically creates a new cache with the contents of the <code>path</code> directory.</p>
+<p>For a more detailed explanation of the cache matching process, see Cache key matching.</p>
+<h3 id="ref-138-example-using-the-cache-action">Example using the cache action</h3>
+<p>This example creates a new cache when the packages in <code>package-lock.json</code> file change, or when the runner's operating system changes. The cache key uses contexts and expressions to generate a key that includes the runner's operating system and a SHA-256 hash of the <code>package-lock.json</code> file.</p>
+<h3 id="ref-139-using-contexts-to-create-cache-keys">Using contexts to create cache keys</h3>
+<p>A cache key can include any of the contexts, functions, literals, and operators supported by.</p>
+<p>Using expressions to create a <code>key</code> allows you to automatically create a new cache when dependencies change.</p>
+<p>For example, you can create a <code>key</code> using an expression that calculates the hash of an npm <code>package-lock.json</code> file. So, when the dependencies that make up the <code>package-lock.json</code> file change, the cache key changes and a new cache is automatically created.</p>
+<pre><code class="language-yaml">npm-d5ea0750
+</code></pre>
+<h3 id="ref-140-using-the-output-of-the-cache-action">Using the output of the cache action</h3>
+<p>You can use the output of the <code>cache</code> action to do something based on whether a cache hit or miss occurred. When an exact match is found for a cache for the specified <code>key</code>, the <code>cache-hit</code> output is set to <code>true</code>.</p>
+<h3 id="ref-141-cache-key-matching">Cache key matching</h3>
+<p>The <code>cache</code> action first searches for cache hits for <code>key</code> and the cache <em>version</em> in the branch containing the workflow run. If there is no hit, it searches for prefix-matches for <code>key</code>, and if there is still no hit, it searches for <code>restore-keys</code> and the <em>version</em>. If there are still no hits in the current branch, the <code>cache</code> action retries the same steps on the default branch. Please note that the scope restrictions apply during the search.</p>
+<p>Cache version is a way to stamp a cache with metadata of the <code>path</code> and the compression tool used while creating the cache. This ensures that the consuming workflow run uniquely matches a cache it can actually decompress and use.</p>
+<p><code>restore-keys</code> allows you to specify a list of alternate restore keys to use when there is a cache miss on <code>key</code>. You can create multiple restore keys ordered from the most specific to least specific. The <code>cache</code> action searches the <code>restore-keys</code> in sequential order. When a key doesn't match directly, the action searches for keys prefixed with the restore key. If there are multiple partial matches for a restore key, the action returns the most recently created cache.</p>
+<h3 id="ref-142-example-using-multiple-restore-keys">Example using multiple restore keys</h3>
+<p>The runner evaluates the expressions, which resolve to these <code>restore-keys</code>:</p>
+<pre><code class="language-yaml">restore-keys: |
+  npm-feature-d5ea0750
+  npm-feature-
+  npm-
+</code></pre>
+<p><code>npm-feature-d5ea0750</code> matches a specific hash.</p>
+<p><code>npm-feature-</code> matches cache keys prefixed with <code>npm-feature-</code>.</p>
+<p><code>npm-</code> matches any keys prefixed with <code>npm-</code>.</p>
+<h3 id="ref-143-example-of-search-priority">Example of search priority</h3>
+<p>Key <code>npm-feature-d5ea0750</code> in the <code>feature</code> branch</p>
+<p>Key <code>npm-feature-</code> in the <code>feature</code> branch</p>
+<p>Key <code>npm-</code> in the <code>feature</code> branch</p>
+<p>Key <code>npm-feature-d5ea0750</code> in the <code>main</code> branch</p>
+<p>Key <code>npm-feature-</code> in the <code>main</code> branch</p>
+<p>Key <code>npm-</code> in the <code>main</code> branch</p>
+<p>If you are caching the package managers listed below, using their respective setup-* actions requires minimal configuration and will create and restore dependency caches for you.</p>
+<h3 id="ref-144-restrictions-for-accessing-a-cache">Restrictions for accessing a cache</h3>
+<p>Access restrictions provide cache isolation and security by creating a logical boundary between different branches or tags. Workflow runs can restore caches created in either the current branch or the default branch (usually <code>main</code>). If a workflow run is triggered for a pull request, it can also restore caches created in the base branch, including base branches of forked repositories. For example, if the branch <code>feature-b</code> has the base branch <code>feature-a</code>, a workflow run triggered on a pull request would have access to caches created in the default <code>main</code> branch, the base <code>feature-a</code> branch, and the current <code>feature-b</code> branch.</p>
+<p>Workflow runs cannot restore caches created for child branches or sibling branches. For example, a cache created for the child <code>feature-b</code> branch would not be accessible to a workflow run triggered on the parent <code>main</code> branch. Similarly, a cache created for the <code>feature-a</code> branch with the base <code>main</code> would not be accessible to its sibling <code>feature-c</code> branch with the base <code>main</code>. Workflow runs also cannot restore caches created for different tag names. For example, a cache created for the tag <code>release-a</code> with the base <code>main</code> would not be accessible to a workflow run triggered for the tag <code>release-b</code> with the base <code>main</code>.</p>
+<p>Multiple workflow runs in a repository can share caches. A cache created for a branch in a workflow run can be accessed and restored from another workflow run for the same repository and branch.</p>
+<p>As objects are retrieved from or put into the cache directly from runners, Actions runners must have direct connectivity to the Actions object storage configured in, such as AWS S3 or Azure Blob Storage. Self-hosted runners authenticate with the blob storage provider using an access URL provided by the instance. This URL supplies the blob storage provider with valid temporary authentication credentials. This process is initiated by the instance itself, which mediates all requests to the object storage. &gt; &gt; This means that <code>actions/cache</code> requires an HTTPS connection to the blob storage in order to work correctly. &gt; &gt; All the metadata are managed by the artifact cache service, which is a microservice within. &gt; &gt;</p>
+<h3 id="ref-145-cache-access-for-low-trust-workflow-triggers">Cache access for low-trust workflow triggers</h3>
+<p>Some workflows run in response to events that can be initiated by people who do not have write access to the repository, such as a fork pull request or an issue comment. When these events run in the context of the default branch, they could be used to write a malicious cache that a later, more privileged workflow restores and trusts. This class of attack is known as <em>cache poisoning</em>.</p>
+<h2 id="ref-146-events-that-trigger-workflows">Events that trigger workflows</h2>
+<p><a href="https://github.com/github/docs/blob/main/content/actions/reference/workflows-and-actions/events-that-trigger-workflows.md">Source · github/docs</a></p>
+<h3 id="ref-147-about-events-that-trigger-workflows">About events that trigger workflows</h3>
+<p>Workflow triggers are events that cause a workflow to run.</p>
+<p>Some events have multiple activity types. For these events, you can specify which activity types will trigger a workflow run.</p>
+<p>Not all webhook events trigger workflows.</p>
+<p>Like workflows, can be triggered by repository events and schedules.</p>
+<h3 id="ref-148-branch-protection-rule">branch_protection_rule</h3>
+<p>Runs your workflow when branch protection rules in the workflow repository are changed.</p>
+<p>For example, you can run a workflow when a branch protection rule has been <code>created</code> or <code>deleted</code>:</p>
+<pre><code class="language-yaml">on:
+  branch_protection_rule:
+    types: [created, deleted]
+</code></pre>
+<h3 id="ref-149-check-run">check_run</h3>
+<p>Runs your workflow when activity related to a check run occurs. A check run is an individual test that is part of a check suite.</p>
+<p>For example, you can run a workflow when a check run has been <code>rerequested</code> or <code>completed</code>.</p>
+<pre><code class="language-yaml">on:
+  check_run:
+    types: [rerequested, completed]
+</code></pre>
+<h3 id="ref-150-check-suite">check_suite</h3>
+<p>Runs your workflow when check suite activity occurs. A check suite is a collection of the check runs created for a specific commit. Check suites summarize the status and conclusion of the check runs that are in the suite.</p>
+<p>For example, you can run a workflow when a check suite has been <code>completed</code>.</p>
+<pre><code class="language-yaml">on:
+  check_suite:
+    types: [completed]
+</code></pre>
+<h3 id="ref-151-create">create</h3>
+<p>An event will not be created when you create more than three tags at once.</p>
+<p>Runs your workflow when someone creates a Git reference (Git branch or tag) in the workflow's repository.</p>
+<p>For example, you can run a workflow when the <code>create</code> event occurs.</p>
+<pre><code class="language-yaml">on:
+  create
+</code></pre>
+<h3 id="ref-152-delete">delete</h3>
+<p>Runs your workflow when someone deletes a Git reference (Git branch or tag) in the workflow's repository.</p>
+<p>For example, you can run a workflow when the <code>delete</code> event occurs.</p>
+<pre><code class="language-yaml">on:
+  delete
+</code></pre>
+<h3 id="ref-153-deployment">deployment</h3>
+<p>Runs your workflow when someone creates a deployment in the workflow's repository. Deployments created with a commit SHA may not have a Git ref.</p>
+<p>For example, you can run a workflow when the <code>deployment</code> event occurs.</p>
+<pre><code class="language-yaml">on:
+  deployment
+</code></pre>
+<h3 id="ref-154-deployment-status">deployment_status</h3>
+<p>When a deployment status's state is set to <code>inactive</code>, a workflow run will not be triggered.</p>
+<p>Runs your workflow when a third party provides a deployment status. Deployments created with a commit SHA may not have a Git ref.</p>
+<p>For example, you can run a workflow when the <code>deployment_status</code> event occurs.</p>
+<pre><code class="language-yaml">on:
+  deployment_status
+</code></pre>
+<h3 id="ref-155-discussion">discussion</h3>
+<p>Runs your workflow when a discussion in the workflow's repository is created or modified. For activity related to comments on a discussion, use the <code>discussion_comment</code> event.</p>
+<p>For example, you can run a workflow when a discussion has been <code>created</code>, <code>edited</code>, or <code>answered</code>.</p>
+<pre><code class="language-yaml">on:
+  discussion:
+    types: [created, edited, answered]
+</code></pre>
+<h3 id="ref-156-discussion-comment">discussion_comment</h3>
+<p>Runs your workflow when a comment on a discussion in the workflow's repository is created or modified. For activity related to a discussion as opposed to comments on the discussion, use the <code>discussion</code> event.</p>
+<p>For example, you can run a workflow when a discussion comment has been <code>created</code> or <code>deleted</code>.</p>
+<h3 id="ref-157-fork">fork</h3>
+<p>Runs your workflow when someone forks a repository.</p>
+<p>For example, you can run a workflow when the <code>fork</code> event occurs.</p>
+<h3 id="ref-158-gollum">gollum</h3>
+<p>Runs your workflow when someone creates or updates a Wiki page.</p>
+<p>For example, you can run a workflow when the <code>gollum</code> event occurs.</p>
+<h3 id="ref-159-image-version">image_version</h3>
+<p>Runs your workflow when a new version of a specified image becomes available for use. This event is typically triggered after a successful image version creation, allowing you to automate actions such as deployment or notifications in response to new image versions.</p>
+<h3 id="ref-160-issue-comment">issue_comment</h3>
+<p>Runs your workflow when an issue or pull request comment is created, edited, or deleted.</p>
+<p>For example, you can run a workflow when an issue or pull request comment has been <code>created</code> or <code>deleted</code>.</p>
+<h3 id="ref-161-issue-comment-on-issues-only-or-pull-requests-only">issue_comment on issues only or pull requests only</h3>
+<p>The <code>issue_comment</code> event occurs for comments on both issues and pull requests. You can use the <code>github.event.issue.pull_request</code> property in a conditional to take different action depending on whether the triggering object was an issue or pull request.</p>
+<p>For example, this workflow will run the <code>pr_commented</code> job only if the <code>issue_comment</code> event originated from a pull request. It will run the <code>issue_commented</code> job only if the <code>issue_comment</code> event originated from an issue.</p>
+<h3 id="ref-162-issues">issues</h3>
+<p>Runs your workflow when an issue in the workflow's repository is created or modified. For activity related to comments in an issue, use the <code>issue_comment</code> event.</p>
+<p>For example, you can run a workflow when an issue has been <code>opened</code>, <code>edited</code>, or <code>milestoned</code>.</p>
+<p>You can also run a workflow when an issue field value is set, changed, or cleared. The <code>field_added</code> activity type fires both when a field value is initially set and when an existing value is updated. The <code>field_removed</code> activity type fires when a field value is cleared.</p>
+<p>You can also run a workflow when the status of an issue changes. A workflow that uses the <code>status_changed</code> activity type runs whenever an issue's status changes. This includes status changes caused by creating, closing, reopening, or assigning an issue, or by changes to a linked pull request. In the workflow, the following properties of the <code>github.event</code> context describe the change.</p>
+<p><code>github.event.changes.status.from</code> contains the previous status, or <code>null</code> if the issue didn't have one.</p>
+<p><code>github.event.issue.status</code> contains the status of the issue when the payload was built. Payloads for every <code>issues</code> activity type include this property.</p>
+<p>To match one status, use its ID. You can find the ID of a status in the <code>status</code> object of a <code>status_changed</code> payload. For example, if the ID of the In review status is <code>8</code>, the following workflow runs when an issue moves to In review.</p>
+<p>To match every status in a category, use the status's <code>category</code>. For example, the following workflow runs when an issue moves into the <code>started</code> category from a status in another category, or from no status. It doesn't run again when the issue moves between two statuses in the <code>started</code> category, such as from In progress to In review.</p>
+<h3 id="ref-163-label">label</h3>
+<p>Runs your workflow when a label in your workflow's repository is created or modified.</p>
+<p>If you want to run your workflow when a label is added to or removed from an issue, pull request, or discussion, use the <code>labeled</code> or <code>unlabeled</code> activity types for the <code>issues</code>, <code>pull_request</code>, <code>pull_request_target</code>, or <code>discussion</code> events instead.</p>
+<p>For example, you can run a workflow when a label has been <code>created</code> or <code>deleted</code>.</p>
+<h3 id="ref-164-merge-group">merge_group</h3>
+<p>Runs your workflow when a pull request is added to a merge queue, which adds the pull request to a merge group.</p>
+<p>You can use the <code>branches</code> or <code>branches-ignore</code> filter to configure your workflow to run only for merge groups that target specific branches.</p>
+<h3 id="ref-165-milestone">milestone</h3>
+<p>Runs your workflow when a milestone in the workflow's repository is created or modified.</p>
+<p>If you want to run your workflow when an issue is added to or removed from a milestone, use the <code>milestoned</code> or <code>demilestoned</code> activity types for the <code>issues</code> event instead.</p>
+<p>For example, you can run a workflow when a milestone has been <code>opened</code> or <code>deleted</code>.</p>
+<h3 id="ref-166-page-build">page_build</h3>
+<p>Runs your workflow when someone pushes to a branch that is the publishing source for, if is enabled for the repository.</p>
+<p>For example, you can run a workflow when the <code>page_build</code> event occurs.</p>
+<h3 id="ref-167-public">public</h3>
+<p>Runs your workflow when your workflow's repository changes from private to public.</p>
+<p>For example, you can run a workflow when the <code>public</code> event occurs.</p>
+<h3 id="ref-168-pull-request">pull_request</h3>
+<p>Runs your workflow when activity on a pull request in the workflow's repository occurs. For example, if no activity types are specified, the workflow runs when a pull request is opened or reopened or when the head branch of the pull request is updated. For activity related to pull request reviews, pull request review comments, or pull request comments, use the <code>pull_request_review</code>, <code>pull_request_review_comment</code>, or <code>issue_comment</code> events instead.</p>
+<p>Note that <code>GITHUB_SHA</code> for this event is the last merge commit of the pull request merge branch. If you want to get the commit ID for the last commit to the head branch of the pull request, use <code>github.event.pull_request.head.sha</code> instead.</p>
+<h2 id="ref-169-sources-and-reuse">Sources and reuse</h2>
+<p>The extended reference contains selected passages from the projects below. The excerpts have been reorganized, shortened and reformatted for CheatNotes. Their original authors retain copyright. Each adapted portion follows the license listed for its source. The starter examples and practice exercise are separate from those excerpts.</p>
+<ul>
+<li>github/docs contributors — CC BY 4.0</li>
+</ul>
+<p><a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0</a> applies to the indicated text. See the notices for separate code terms.</p>
+<p><a href="SOURCES.txt">Source list</a> · <a href="reference-sources.zip">License notices and source materials</a></p>
+
+<!-- POST BODY END -->
+</div>
+<nav class="more-guides" aria-label="Related guides"><strong>More in DevOps Tools</strong><div><a href="../jenkins/">Jenkins ↗</a><a href="../circleci/">CircleCI ↗</a><a href="../terraform/">Terraform ↗</a><a href="../../#cat-8">View all 20</a></div></nav><div class="neighbors" role="navigation" aria-label="Adjacent cheat sheets"><a rel="prev" href="../git/"><small>← Previous</small><strong>Git</strong><span>DevOps Tools</span></a><a rel="next" href="../gitlab-ci/"><small>Next →</small><strong>GitLab CI/CD</strong><span>DevOps Tools</span></a></div><a class="back" href="../../#library">← All cheat sheets</a></div>
+<aside id="outline"><b data-i="onThisPage">On this page</b><a href="#command-guide">GitHub Actions commands</a><a href="#quick-reference">Quick reference</a><a href="#before-you-start">Before you start</a><a href="#starter-files">Starter files</a><a href="#check-before-pushing">Check before pushing</a><a href="#inspect-with-github-cli">Inspect with GitHub CLI</a><a href="#troubleshooting">Troubleshooting</a><a href="#further-reading">Further reading</a><a href="#ref-1-practice-lab">Practice lab</a><a href="#ref-3-github-actions-reference">GitHub Actions reference</a><a href="#ref-4-store-and-share-data">Store and share data</a><a href="#ref-12-contexts">Contexts</a><a href="#ref-15-contexts-reference">Contexts · Reference</a><a href="#ref-49-expressions">Expressions</a><a href="#ref-51-expressions-reference">Expressions · Reference</a><a href="#ref-80-workflow-syntax">Workflow syntax</a><a href="#ref-104-dependency-caching">Dependency caching</a><a href="#ref-107-workflow-commands">Workflow commands</a><a href="#ref-133-dependency-caching-reference">Dependency caching · Reference</a><a href="#ref-146-events-that-trigger-workflows">Events that trigger workflows</a><a href="#ref-169-sources-and-reuse">Sources and reuse</a></aside></div>
+<div class="floats"><button class="settings" aria-label="Reading settings" title="Settings"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 7h5m4 0h11M2 17h11m4 0h5"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg></button><a href="#top" aria-label="Back to top">↑</a></div>
+<dialog id="prefs"><div class="cap"><strong data-i="settings">Settings</strong><button data-close aria-label="Close">✕</button></div><div id="options"></div></dialog>
+<dialog id="zoom"><button data-close aria-label="Close">✕</button><img alt="Expanded diagram"></dialog>
+</main>
+<footer><div class="wrap"><div class="columns"><div><a class="brand" href="../../"><img src="../../assets/mark.svg" width="36" height="36" alt="">CheatNotes</a><p>Open-source references for programming, databases, and security.</p><a href="mailto:awjunaid@proton.me">awjunaid@proton.me</a></div><div><h2>Explore</h2><a href="../../#library">Cheat sheets</a><a href="../../#bookmarks">Bookmarks</a><a href="../../about/">About us</a></div><div><h2>Community</h2><a href="../../contribution/">Contribute</a><a href="../../contact/">Contact</a><a href="https://github.com/cheatnotes/cheatnotes">GitHub ↗</a></div><div><h2>Policies</h2><a href="../../privacy-policy/">Privacy policy</a><a href="../../terms-and-conditions/">Terms and conditions</a><a href="https://github.com/cheatnotes/cheatnotes/blob/main/SECURITY.md">Security policy ↗</a></div></div><div class="bottom"><span>© <span id="year">2026</span> Cheat Notes For Dummies</span><div><button id="sharelink">Copy page link</button><a href="#top">Back to top ↑</a></div></div></div></footer><div role="status" id="toast"></div><script defer src="../../assets/common.js"></script>
+<script src="../../assets/vendor/purify.js"></script>
+<script src="../../assets/vendor/marked.js"></script>
+<script src="../../assets/markdown.js"></script>
+<script src="../../assets/reader.js"></script><script>if(location.protocol==='file:')for(const a of document.links){const h=a.getAttribute('href');if(h && /^\.\.?\/[^#]*\/(?:#.*)?$|^\.\.?\/?(?:#.*)?$/.test(h))a.href=h.replace(/\/(?=#|$)/,'/index.html')}</script><script src="../../assets/header.js"></script><script src="../../assets/commands.js"></script><a class="support-fallback" href="https://www.buymeacoffee.com/awjunaid" target="_blank" rel="noopener noreferrer">Buy me a coffee ↗</a>
+<script defer data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="awjunaid" data-description="Support me on Buy me a coffee!" data-message="Support my work and help me create more free cybersecurity, programming, and technical resources." data-color="#FF5F5F" data-position="Right" data-x_margin="18" data-y_margin="18"></script></body></html>
