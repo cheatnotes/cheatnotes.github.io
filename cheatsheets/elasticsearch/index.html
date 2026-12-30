@@ -1,0 +1,1393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="tR05lOekMlvyW2aQhkb6RSHb5uMJy-KS9ENMnnBA7nk" />
+<meta name="msvalidate.01" content="C478675322B3A175B29EBD6032D910E5" />
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TB678975"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elasticsearch Cheat Sheet | CheatNotes</title>
+<meta name="description" content="Elasticsearch cheat sheet. Index documents, define mappings, and filter results with Query DSL. Browse the guide or download the PDF.">
+<link rel="canonical" href="https://cheatnotes.github.io/cheatsheets/elasticsearch/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="theme-color" content="#f2fcf6">
+<meta name="application-name" content="CheatNotes">
+<meta name="author" content="CheatNotes">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="CheatNotes">
+<meta property="og:url" content="https://cheatnotes.github.io/cheatsheets/elasticsearch/">
+<meta property="og:title" content="Elasticsearch Cheat Sheet | CheatNotes">
+<meta property="og:description" content="Elasticsearch cheat sheet. Index documents, define mappings, and filter results with Query DSL. Browse the guide or download the PDF.">
+<meta property="og:image" content="https://cheatnotes.github.io/social-images/elasticsearch.png">
+<meta property="og:image:secure_url" content="https://cheatnotes.github.io/social-images/elasticsearch.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Elasticsearch Cheat Sheet by CheatNotes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Elasticsearch Cheat Sheet | CheatNotes">
+<meta name="twitter:description" content="Elasticsearch cheat sheet. Index documents, define mappings, and filter results with Query DSL. Browse the guide or download the PDF.">
+<meta name="twitter:image" content="https://cheatnotes.github.io/social-images/elasticsearch-twitter.png">
+<meta name="twitter:image:alt" content="Elasticsearch Cheat Sheet by CheatNotes">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Elasticsearch Cheat Sheet", "description": "Elasticsearch cheat sheet. Index documents, define mappings, and filter results with Query DSL. Browse the guide or download the PDF.", "url": "https://cheatnotes.github.io/cheatsheets/elasticsearch/", "mainEntityOfPage": "https://cheatnotes.github.io/cheatsheets/elasticsearch/", "author": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/"}, "image": "https://cheatnotes.github.io/social-images/elasticsearch.png", "inLanguage": "en", "keywords": ["Elasticsearch Cheat Sheet", "Databases", "Elasticsearch examples", "Basic Concepts", "Installation & Setup", "Index Management", "Document CRUD Operations", "Mapping & Data Types"], "articleSection": "Databases", "publisher": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/", "logo": "https://cheatnotes.github.io/assets/apple-touch-icon.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CheatNotes", "item": "https://cheatnotes.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Databases", "item": "https://cheatnotes.github.io/#cat-2"}, {"@type": "ListItem", "position": 3, "name": "Elasticsearch Cheat Sheet", "item": "https://cheatnotes.github.io/cheatsheets/elasticsearch/"}]}]}</script>
+<link rel="stylesheet" href="../../assets/site.css"><meta name="keywords" content="Elasticsearch Cheat Sheet, Databases, Elasticsearch examples, Basic Concepts, Installation &amp; Setup, Index Management, Document CRUD Operations, Mapping &amp; Data Types"><link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/markdown.css">
+<link rel="stylesheet" href="../../assets/header.css">
+<link rel="stylesheet" href="../../assets/commands.css"></head>
+<body id="top">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TB678975" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<header class="mast"><div class="wrap">
+<a class="brand" href="../../" aria-label="CheatNotes home"><img src="../../assets/mark.svg" width="36" height="36" alt=""><span>Cheat<b>Notes</b></span></a>
+<nav aria-label="Main" id="main-nav"><a id="browse" aria-current="true" href="../../#library"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m16 6 4 14" />
+  <path d="M12 6v14" />
+  <path d="M8 8v12" />
+  <path d="M4 4v16" />
+</svg>Cheat sheets</a><a id="saved" href="../../#bookmarks"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+</svg>Bookmarks<span id="count"></span></a><a  href="../../contribution/">Contribute</a><a id="about" href="../../about/">About</a><a class="reach" href="../../contact/">Contact</a></nav>
+<div class="head-tools"><a class="head-find" aria-label="Search cheat sheets" title="Search cheat sheets" href="../../#find-"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" />
+</svg></a>
+<a class="github" href="https://github.com/cheatnotes/cheatnotes.github.io" target="_blank" rel="noopener" aria-label="GitHub repository"><img src="../../assets/github.svg" width="19" height="19" alt=""><span>GitHub</span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg></a>
+<button class="menu-btn" aria-controls="main-nav" aria-expanded="false" aria-label="Open navigation"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <line x1="4" x2="20" y1="12" y2="12" />
+  <line x1="4" x2="20" y1="6" y2="6" />
+  <line x1="4" x2="20" y1="18" y2="18" />
+</svg></button></div>
+</div></header>
+<main id="reader" data-slug="elasticsearch">
+<div id="progressline"></div>
+<div class="strip"><div class="crumbs"><a href="../../">Home</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><a href="../../#cat-2">Databases</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><strong>Elasticsearch</strong></div>
+<div class="controls"><button id="sides" data-i="docsBtn">Docs</button><button id="tocToggle" data-i="onThisPage">On this page</button><button id="theme">Light</button><button class="settings" data-i="settings">Settings</button></div></div>
+<div class="columns3">
+<aside id="libraryside" aria-label="Cheat sheet navigation"><div class="libhead"><div class="tabbar"><button id="libtab" aria-pressed="true">Library · 182</button><button id="topictab" aria-pressed="false">Topics</button></div><label class="libsearch"><i class="glyph search-icon"></i><input type="search" id="filtertopic" autocomplete="off" aria-label="Search cheat sheets" placeholder="Search sheets…"></label></div><div id="directory"><details data-category="Programming"><summary>Programming<span>27</span></summary><a href="../assembly-language/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../c/"><img src="../../assets/c.svg" width="17" height="17" alt="">C</a><a href="../csharp/"><img src="../../assets/csharp.svg" width="17" height="17" alt="">C#</a><a href="../cpp/"><img src="../../assets/cplusplus.svg" width="17" height="17" alt="">C++</a><a href="../dart/"><img src="../../assets/dart.svg" width="17" height="17" alt="">Dart</a><a href="../erlang/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Erlang</a><a href="../fortran/"><img src="../../assets/icons/sigma.svg" width="17" height="17" alt="">Fortran</a><a href="../go/"><img src="../../assets/go.svg" width="17" height="17" alt="">Go</a><a href="../java/"><img src="../../assets/java.svg" width="17" height="17" alt="">Java</a><a href="../javascript/"><img src="../../assets/javascript.svg" width="17" height="17" alt="">JavaScript</a><a href="../json/"><img src="../../assets/icons/braces.svg" width="17" height="17" alt="">JSON</a><a href="../julia/"><img src="../../assets/icons/orbit.svg" width="17" height="17" alt="">Julia</a><a href="../kotlin/"><img src="../../assets/kotlin.svg" width="17" height="17" alt="">Kotlin</a><a href="../mastering-python/"><img src="../../assets/icons/book-marked.svg" width="17" height="17" alt="">Mastering Python</a><a href="../matlab/"><img src="../../assets/icons/chart-spline.svg" width="17" height="17" alt="">MATLAB</a><a href="../perl/"><img src="../../assets/perl.svg" width="17" height="17" alt="">Perl</a><a href="../php/"><img src="../../assets/php.svg" width="17" height="17" alt="">PHP</a><a href="../powershell-reference/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">PowerShell Essentials</a><a href="../python/"><img src="../../assets/python.svg" width="17" height="17" alt="">Python</a><a href="../r/"><img src="../../assets/icons/chart-scatter.svg" width="17" height="17" alt="">R</a><a href="../ruby/"><img src="../../assets/ruby.svg" width="17" height="17" alt="">Ruby</a><a href="../rust/"><img src="../../assets/rust.svg" width="17" height="17" alt="">Rust</a><a href="../secure-scripting/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">Secure Scripting</a><a href="../swift/"><img src="../../assets/swift.svg" width="17" height="17" alt="">Swift</a><a href="../typescript/"><img src="../../assets/typescript.svg" width="17" height="17" alt="">TypeScript</a><a href="../webassembly/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">WebAssembly</a><a href="../windows-batch/"><img src="../../assets/icons/file-code.svg" width="17" height="17" alt="">Windows Batch</a></details><details data-category="Databases" open><summary>Databases<span>13</span></summary><a href="../database-controls/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Hardening</a><a href="../elasticsearch/" aria-current="page" class="current"><img src="../../assets/elasticsearch.svg" width="17" height="17" alt="">Elasticsearch</a><a href="../mariadb/"><img src="../../assets/mariadb.svg" width="17" height="17" alt="">MariaDB</a><a href="../mongodb/"><img src="../../assets/mongodb.svg" width="17" height="17" alt="">MongoDB</a><a href="../mysql/"><img src="../../assets/mysql.svg" width="17" height="17" alt="">MySQL</a><a href="../nosql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">NoSQL</a><a href="../oracledb/"><img src="../../assets/oracle.svg" width="17" height="17" alt="">Oracle Database</a><a href="../postgresql/"><img src="../../assets/postgresql.svg" width="17" height="17" alt="">PostgreSQL</a><a href="../redis/"><img src="../../assets/redis.svg" width="17" height="17" alt="">Redis</a><a href="../query-design/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">Secure Query Design</a><a href="../sql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">SQL</a><a href="../mssql/"><img src="../../assets/microsoftsqlserver.svg" width="17" height="17" alt="">SQL Server</a><a href="../sqlite/"><img src="../../assets/sqlite.svg" width="17" height="17" alt="">SQLite</a></details><details data-category="Security"><summary>Security<span>25</span></summary><a href="../access-models/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Access Control Models</a><a href="../cryptography/"><img src="../../assets/icons/lock-keyhole.svg" width="17" height="17" alt="">Applied Cryptography</a><a href="../assessment-scope/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Assessment Scope</a><a href="../defensive-tools/"><img src="../../assets/icons/shield-plus.svg" width="17" height="17" alt="">Defensive Security Tools</a><a href="../dependency-audits/"><img src="../../assets/icons/package-check.svg" width="17" height="17" alt="">Dependency Audits</a><a href="../forensic-response/"><img src="../../assets/icons/fingerprint.svg" width="17" height="17" alt="">Forensic Response</a><a href="../framework-controls/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">Framework Security</a><a href="../hardware-controls/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Hardware Protection</a><a href="../js-sql-injection/"><img src="../../assets/icons/file-lock-2.svg" width="17" height="17" alt="">JavaScript SQL Safety</a><a href="../layer-2-security/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Layer 2 Security</a><a href="../layered-controls/"><img src="../../assets/icons/shield.svg" width="17" height="17" alt="">Layered Defenses</a><a href="../osint-ethics/"><img src="../../assets/icons/scale.svg" width="17" height="17" alt="">OSINT Ethics</a><a href="../owasp-checklist/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">OWASP Review Checklist</a><a href="../owasp-concepts/"><img src="../../assets/icons/book-open.svg" width="17" height="17" alt="">OWASP Risk Concepts</a><a href="../owasp-top-10/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">OWASP Top 10</a><a href="../privilege-review/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Privilege Review</a><a href="../responsible-reporting/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Responsible Disclosure</a><a href="../tool-governance/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Security Tool Controls</a><a href="../session-security/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Session Security</a><a href="../startup-audit/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">Startup Auditing</a><a href="../stored-sqli/"><img src="../../assets/icons/database-backup.svg" width="17" height="17" alt="">Stored SQL Injection Prevention</a><a href="../union-sql-injection-attack/"><img src="../../assets/icons/combine.svg" width="17" height="17" alt="">UNION SQL Injection Prevention</a><a href="../web-ctf/"><img src="../../assets/icons/flag.svg" width="17" height="17" alt="">Web CTF Defense</a><a href="../web-assessment/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Web Security Reviews</a><a href="../browser-security/"><img src="../../assets/icons/panels-top-left.svg" width="17" height="17" alt="">XSS Prevention</a></details><details data-category="Computer Science"><summary>Computer Science<span>11</span></summary><a href="../algorithms/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Algorithms &amp; Data Structures</a><a href="../assembly/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../binary-foundations/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Binary Foundations</a><a href="../computer-circuits/"><img src="../../assets/icons/circuit-board.svg" width="17" height="17" alt="">Computer Circuits</a><a href="../hardware/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Hardware</a><a href="../computer-organization/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Organization</a><a href="../computer-vision/"><img src="../../assets/icons/scan-eye.svg" width="17" height="17" alt="">Computer Vision</a><a href="../deep-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Deep Learning</a><a href="../large-language-models/"><img src="../../assets/icons/messages-square.svg" width="17" height="17" alt="">Large Language Models</a><a href="../local-mac/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Local MAC Addresses</a><a href="../machine-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Machine Learning</a></details><details data-category="Infrastructure"><summary>Infrastructure<span>13</span></summary><a href="../cisco-ios/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">Cisco IOS</a><a href="../cloud-systems/"><img src="../../assets/icons/cloud.svg" width="17" height="17" alt="">Cloud Systems</a><a href="../networking/"><img src="../../assets/icons/globe.svg" width="17" height="17" alt="">Computer Networking</a><a href="../container-controls/"><img src="../../assets/icons/container.svg" width="17" height="17" alt="">Container Security</a><a href="../devops/"><img src="../../assets/icons/infinity.svg" width="17" height="17" alt="">DevOps Engineering</a><a href="../industrial-security/"><img src="../../assets/icons/factory.svg" width="17" height="17" alt="">Industrial Security</a><a href="../ip-headers/"><img src="../../assets/icons/layers.svg" width="17" height="17" alt="">IP Packet Headers</a><a href="../network-boundaries/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Network Boundaries</a><a href="../service-ports/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Network Service Ports</a><a href="../tcp-ip/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">TCP/IP</a><a href="../tcpdump/"><img src="../../assets/icons/cable.svg" width="17" height="17" alt="">tcpdump</a><a href="../windows-cmd/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Windows CMD</a><a href="../wireshark/"><img src="../../assets/icons/activity.svg" width="17" height="17" alt="">Wireshark Filters</a></details><details data-category="Further Reading"><summary>Further Reading<span>8</span></summary><a href="../arp-defense/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">ARP Defense</a><a href="../database-systems/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Systems</a><a href="../kali-administration/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Kali Linux Administration</a><a href="../quantum-foundations/"><img src="../../assets/icons/atom.svg" width="17" height="17" alt="">Quantum Mechanics</a><a href="../search-operators/"><img src="../../assets/icons/search.svg" width="17" height="17" alt="">Search Operators</a><a href="../security-reporting/"><img src="../../assets/icons/file-check-2.svg" width="17" height="17" alt="">Security Assessment Reporting</a><a href="../social-engineering-defense/"><img src="../../assets/icons/users-round.svg" width="17" height="17" alt="">Social Engineering Defense</a><a href="../human-brain/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">The Human Brain</a></details><details data-category="Frameworks"><summary>Frameworks<span>20</span></summary><a href="../angular/"><img src="../../assets/icons/fw-angular.svg" width="17" height="17" alt="">Angular</a><a href="../aspnet-core/"><img src="../../assets/icons/fw-aspnet-core.svg" width="17" height="17" alt="">ASP.NET Core</a><a href="../astro/"><img src="../../assets/icons/fw-astro.svg" width="17" height="17" alt="">Astro</a><a href="../django/"><img src="../../assets/icons/fw-django.svg" width="17" height="17" alt="">Django</a><a href="../express/"><img src="../../assets/icons/fw-express.svg" width="17" height="17" alt="">Express.js</a><a href="../fastapi/"><img src="../../assets/icons/fw-fastapi.svg" width="17" height="17" alt="">FastAPI</a><a href="../fastify/"><img src="../../assets/icons/fw-fastify.svg" width="17" height="17" alt="">Fastify</a><a href="../flask/"><img src="../../assets/icons/fw-flask.svg" width="17" height="17" alt="">Flask</a><a href="../flutter/"><img src="../../assets/icons/fw-flutter.svg" width="17" height="17" alt="">Flutter</a><a href="../laravel/"><img src="../../assets/icons/fw-laravel.svg" width="17" height="17" alt="">Laravel</a><a href="../nestjs/"><img src="../../assets/icons/fw-nestjs.svg" width="17" height="17" alt="">NestJS</a><a href="../nextjs/"><img src="../../assets/icons/fw-nextjs.svg" width="17" height="17" alt="">Next.js</a><a href="../nuxt/"><img src="../../assets/icons/fw-nuxt.svg" width="17" height="17" alt="">Nuxt</a><a href="../react/"><img src="../../assets/icons/fw-react.svg" width="17" height="17" alt="">React</a><a href="../rails/"><img src="../../assets/icons/fw-rails.svg" width="17" height="17" alt="">Ruby on Rails</a><a href="../solidjs/"><img src="../../assets/icons/fw-solidjs.svg" width="17" height="17" alt="">SolidJS</a><a href="../spring-boot/"><img src="../../assets/icons/fw-spring-boot.svg" width="17" height="17" alt="">Spring Boot</a><a href="../svelte/"><img src="../../assets/icons/fw-svelte.svg" width="17" height="17" alt="">Svelte</a><a href="../sveltekit/"><img src="../../assets/icons/fw-sveltekit.svg" width="17" height="17" alt="">SvelteKit</a><a href="../vue/"><img src="../../assets/icons/fw-vue.svg" width="17" height="17" alt="">Vue.js</a></details><details data-category="DevOps Tools"><summary>DevOps Tools<span>20</span></summary><a href="../ansible/"><img src="../../assets/icons/ops-ansible.svg" width="17" height="17" alt="">Ansible</a><a href="../argo-cd/"><img src="../../assets/icons/ops-argo-cd.svg" width="17" height="17" alt="">Argo CD</a><a href="../caddy/"><img src="../../assets/icons/ops-caddy.svg" width="17" height="17" alt="">Caddy</a><a href="../circleci/"><img src="../../assets/icons/ops-circleci.svg" width="17" height="17" alt="">CircleCI</a><a href="../docker/"><img src="../../assets/icons/ops-docker.svg" width="17" height="17" alt="">Docker</a><a href="../git/"><img src="../../assets/icons/ops-git.svg" width="17" height="17" alt="">Git</a><a href="../github-actions/"><img src="../../assets/icons/ops-github-actions.svg" width="17" height="17" alt="">GitHub Actions</a><a href="../gitlab-ci/"><img src="../../assets/icons/ops-gitlab-ci.svg" width="17" height="17" alt="">GitLab CI/CD</a><a href="../grafana/"><img src="../../assets/icons/ops-grafana.svg" width="17" height="17" alt="">Grafana</a><a href="../helm/"><img src="../../assets/icons/ops-helm.svg" width="17" height="17" alt="">Helm</a><a href="../jenkins/"><img src="../../assets/icons/ops-jenkins.svg" width="17" height="17" alt="">Jenkins</a><a href="../kubernetes/"><img src="../../assets/icons/ops-kubernetes.svg" width="17" height="17" alt="">Kubernetes</a><a href="../nginx/"><img src="../../assets/icons/ops-nginx.svg" width="17" height="17" alt="">NGINX</a><a href="../opentelemetry/"><img src="../../assets/icons/ops-opentelemetry.svg" width="17" height="17" alt="">OpenTelemetry</a><a href="../opentofu/"><img src="../../assets/icons/ops-opentofu.svg" width="17" height="17" alt="">OpenTofu</a><a href="../podman/"><img src="../../assets/icons/ops-podman.svg" width="17" height="17" alt="">Podman</a><a href="../prometheus/"><img src="../../assets/icons/ops-prometheus.svg" width="17" height="17" alt="">Prometheus</a><a href="../pulumi/"><img src="../../assets/icons/ops-pulumi.svg" width="17" height="17" alt="">Pulumi</a><a href="../terraform/"><img src="../../assets/icons/ops-terraform.svg" width="17" height="17" alt="">Terraform</a><a href="../traefik/"><img src="../../assets/icons/ops-traefik.svg" width="17" height="17" alt="">Traefik</a></details><details data-category="Cloud"><summary>Cloud<span>20</span></summary><a href="../linode/"><img src="../../assets/icons/cl-linode.svg" width="17" height="17" alt="">Akamai Linode</a><a href="../alibaba-cloud/"><img src="../../assets/icons/cl-alibaba-cloud.svg" width="17" height="17" alt="">Alibaba Cloud</a><a href="../aws/"><img src="../../assets/icons/cl-aws.svg" width="17" height="17" alt="">AWS</a><a href="../backblaze/"><img src="../../assets/icons/cl-backblaze.svg" width="17" height="17" alt="">Backblaze B2</a><a href="../cloudflare/"><img src="../../assets/icons/cl-cloudflare.svg" width="17" height="17" alt="">Cloudflare Workers</a><a href="../digitalocean/"><img src="../../assets/icons/cl-digitalocean.svg" width="17" height="17" alt="">DigitalOcean</a><a href="../firebase/"><img src="../../assets/icons/cl-firebase.svg" width="17" height="17" alt="">Firebase Hosting</a><a href="../google-cloud/"><img src="../../assets/icons/cl-google-cloud.svg" width="17" height="17" alt="">Google Cloud</a><a href="../hetzner/"><img src="../../assets/icons/cl-hetzner.svg" width="17" height="17" alt="">Hetzner Cloud</a><a href="../ibm-cloud/"><img src="../../assets/icons/cl-ibm-cloud.svg" width="17" height="17" alt="">IBM Cloud</a><a href="../azure/"><img src="../../assets/icons/cl-azure.svg" width="17" height="17" alt="">Microsoft Azure</a><a href="../netlify/"><img src="../../assets/icons/cl-netlify.svg" width="17" height="17" alt="">Netlify</a><a href="../openstack/"><img src="../../assets/icons/cl-openstack.svg" width="17" height="17" alt="">OpenStack</a><a href="../oracle-cloud/"><img src="../../assets/icons/cl-oracle-cloud.svg" width="17" height="17" alt="">Oracle Cloud Infrastructure</a><a href="../railway/"><img src="../../assets/icons/cl-railway.svg" width="17" height="17" alt="">Railway</a><a href="../render/"><img src="../../assets/icons/cl-render.svg" width="17" height="17" alt="">Render</a><a href="../snowflake/"><img src="../../assets/icons/cl-snowflake.svg" width="17" height="17" alt="">Snowflake</a><a href="../supabase/"><img src="../../assets/icons/cl-supabase.svg" width="17" height="17" alt="">Supabase</a><a href="../vercel/"><img src="../../assets/icons/cl-vercel.svg" width="17" height="17" alt="">Vercel</a><a href="../vultr/"><img src="../../assets/icons/cl-vultr.svg" width="17" height="17" alt="">Vultr</a></details><details data-category="AI Development"><summary>AI Development<span>25</span></summary><a href="../ai-agents/"><img src="../../assets/icons/cl-ai-agents.svg" width="17" height="17" alt="">AI Agents</a><a href="../ai-coding/"><img src="../../assets/icons/cl-ai-coding.svg" width="17" height="17" alt="">AI-Assisted Coding</a><a href="../claude/"><img src="../../assets/icons/ai-claude.svg" width="17" height="17" alt="">Claude API</a><a href="../claude-code/"><img src="../../assets/icons/ai-claude-code.svg" width="17" height="17" alt="">Claude Code</a><a href="../cursor/"><img src="../../assets/icons/ai-cursor.svg" width="17" height="17" alt="">Cursor</a><a href="../gemini/"><img src="../../assets/icons/ai-gemini.svg" width="17" height="17" alt="">Google Gemini API</a><a href="../gradio/"><img src="../../assets/icons/ai-gradio.svg" width="17" height="17" alt="">Gradio</a><a href="../hugging-face/"><img src="../../assets/icons/ai-hugging-face.svg" width="17" height="17" alt="">Hugging Face Transformers</a><a href="../keras/"><img src="../../assets/icons/ai-keras.svg" width="17" height="17" alt="">Keras</a><a href="../langchain/"><img src="../../assets/icons/ai-langchain.svg" width="17" height="17" alt="">LangChain</a><a href="../langgraph/"><img src="../../assets/icons/ai-langgraph.svg" width="17" height="17" alt="">LangGraph</a><a href="../mlflow/"><img src="../../assets/icons/ai-mlflow.svg" width="17" height="17" alt="">MLflow</a><a href="../mcp/"><img src="../../assets/icons/cl-mcp.svg" width="17" height="17" alt="">Model Context Protocol</a><a href="../n8n/"><img src="../../assets/icons/ai-n8n.svg" width="17" height="17" alt="">n8n</a><a href="../ollama/"><img src="../../assets/icons/ai-ollama.svg" width="17" height="17" alt="">Ollama</a><a href="../onnx/"><img src="../../assets/icons/ai-onnx.svg" width="17" height="17" alt="">ONNX Runtime</a><a href="../openai/"><img src="../../assets/icons/ai-openai.svg" width="17" height="17" alt="">OpenAI Responses API</a><a href="../opencv/"><img src="../../assets/icons/ai-opencv.svg" width="17" height="17" alt="">OpenCV</a><a href="../pytorch/"><img src="../../assets/icons/ai-pytorch.svg" width="17" height="17" alt="">PyTorch</a><a href="../qdrant/"><img src="../../assets/icons/ai-qdrant.svg" width="17" height="17" alt="">Qdrant</a><a href="../rag/"><img src="../../assets/icons/cl-rag.svg" width="17" height="17" alt="">Retrieval-Augmented Generation</a><a href="../scikit-learn/"><img src="../../assets/icons/ai-scikit-learn.svg" width="17" height="17" alt="">scikit-learn</a><a href="../streamlit/"><img src="../../assets/icons/ai-streamlit.svg" width="17" height="17" alt="">Streamlit</a><a href="../tensorflow/"><img src="../../assets/icons/ai-tensorflow.svg" width="17" height="17" alt="">TensorFlow</a><a href="../token-efficiency/"><img src="../../assets/icons/cl-token-efficiency.svg" width="17" height="17" alt="">Token Efficiency</a></details></div><div id="topiclinks" hidden><a href="#command-guide">Elasticsearch commands</a><a href="#working-examples">Query examples</a><a href="#sec-docker">Docker</a><a href="#sec-important-settings-elasticsearchyml">Important Settings (elasticsearch.yml)</a><a href="#sec-verify-installation">Verify Installation</a><a href="#sec-create-index">Create Index</a><a href="#sec-list-indices">List Indices</a><a href="#sec-delete-index">Delete Index</a><a href="#sec-index-settings-update">Index Settings (Update)</a><a href="#sec-openclose-index">Open/Close Index</a><a href="#sec-index-stats">Index Stats</a><a href="#sec-create-index-document">Create (Index) Document</a><a href="#sec-read-document">Read Document</a><a href="#sec-update-document">Update Document</a><a href="#sec-delete-document">Delete Document</a><a href="#sec-bulk-operations">Bulk Operations</a><a href="#sec-common-data-types">Common Data Types</a><a href="#sec-create-mapping">Create Mapping</a><a href="#sec-view-mapping">View Mapping</a><a href="#sec-add-new-field-to-mapping">Add New Field to Mapping</a><a href="#sec-dynamic-mapping-control">Dynamic Mapping Control</a><a href="#sec-match-all">Match All</a><a href="#sec-pagination">Pagination</a><a href="#sec-source-filtering">Source Filtering</a><a href="#sec-search-response-fields">Search Response Fields</a><a href="#sec-match-query-standard">Match Query (Standard)</a><a href="#sec-match-phrase">Match Phrase</a><a href="#sec-multi-match">Multi-Match</a><a href="#sec-match-phrase-prefix-autocomplete">Match Phrase Prefix (Autocomplete)</a><a href="#sec-query-string">Query String</a><a href="#sec-simple-query-string">Simple Query String</a><a href="#sec-term-query-exact-match">Term Query (Exact match)</a><a href="#sec-terms-query-multiple-values">Terms Query (Multiple values)</a><a href="#sec-range-query">Range Query</a><a href="#sec-exists-query">Exists Query</a><a href="#sec-prefix-query">Prefix Query</a><a href="#sec-wildcard-query">Wildcard Query</a><a href="#sec-regexp-query">Regexp Query</a><a href="#sec-ids-query">IDs Query</a><a href="#sec-bool-query">Bool Query</a><a href="#sec-boosting-query">Boosting Query</a><a href="#sec-constant-score-wrap-filter">Constant Score (Wrap filter)</a><a href="#sec-dis-max-best-fields">Dis Max (Best fields)</a><a href="#sec-bucket-aggregations">Bucket Aggregations</a><a href="#sec-metric-aggregations">Metric Aggregations</a><a href="#sec-nested-aggregations">Nested Aggregations</a><a href="#sec-pipeline-aggregations">Pipeline Aggregations</a><a href="#sec-filter-context-example">Filter Context Example</a><a href="#sec-pure-filter-constant-score">Pure Filter (Constant Score)</a><a href="#sec-basic-sort">Basic Sort</a><a href="#sec-sort-with-missing-values">Sort with Missing Values</a><a href="#sec-multi-level-sorting">Multi-level Sorting</a><a href="#sec-search-after-deep-pagination">Search After (Deep Pagination)</a><a href="#sec-scroll-api-large-datasets">Scroll API (Large Datasets)</a><a href="#sec-pit-point-in-time---7x">Pit (Point in Time - 7.x+)</a><a href="#sec-built-in-analyzers">Built-in Analyzers</a><a href="#sec-custom-analyzer">Custom Analyzer</a><a href="#sec-common-token-filters">Common Token Filters</a><a href="#sec-test-analyzer">Test Analyzer</a><a href="#sec-important-settings">Important Settings</a><a href="#sec-update-settings">Update Settings</a><a href="#sec-read-only-index">Read-Only Index</a><a href="#sec-slow-log-settings">Slow Log Settings</a><a href="#sec-reindex-copy-data">Reindex (Copy data)</a><a href="#sec-update-by-query">Update by Query</a><a href="#sec-index-aliases">Index Aliases</a><a href="#sec-indexing-performance">Indexing Performance</a><a href="#sec-search-performance-tips">Search Performance Tips</a><a href="#sec-force-merge-segments">Force Merge Segments</a><a href="#sec-node-configuration">Node Configuration</a><a href="#sec-cluster-health">Cluster Health</a><a href="#sec-node-statistics">Node Statistics</a><a href="#sec-index-statistics">Index Statistics</a><a href="#sec-pending-tasks">Pending Tasks</a><a href="#sec-task-management">Task Management</a><a href="#sec-common-monitoring-metrics">Common Monitoring Metrics</a><a href="#sec-built-in-users-8x">Built-in Users (8.x)</a><a href="#sec-roles--privileges">Roles &amp; Privileges</a><a href="#sec-api-key-authentication">API Key Authentication</a><a href="#sec-tlsssl-configuration">TLS/SSL Configuration</a><a href="#sec-basic-operations">Basic Operations</a><a href="#sec-bulk-import">Bulk Import</a><a href="#sec-export-data">Export Data</a><a href="#sec-backup-with-snapshot">Backup with Snapshot</a><a href="#sec-node-maintenance">Node Maintenance</a><a href="#sec-clean-up">Clean Up</a></div><small role="status" id="none" hidden data-i="noMatches">No matches.</small></aside>
+<div id="paper"><div class="banner">
+<a class="eyebrow" href="../../#cat-2"><img src="../../assets/elasticsearch.svg" alt="">Databases</a><h1>Elasticsearch Cheat Sheet<span>.</span></h1>
+<p>Index documents, define mappings, and filter results with Query DSL.</p>
+<div class="controls"><span class="filetag">HTML</span><a href="README.md"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M10 12.5 8 15l2 2.5" />
+  <path d="m14 12.5 2 2.5-2 2.5" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z" />
+</svg><span data-i="viewSource">View source</span></a><a href="elasticsearch-cheat-sheet.pdf" download><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <polyline points="7 10 12 15 17 10" />
+  <line x1="12" x2="12" y1="15" y2="3" />
+</svg>PDF</a><a href="starter.zip" download>Starter ZIP</a><button id="share" data-i="copyLink">Copy link</button><button id="mark">Bookmark</button></div></div>
+
+<div id="docbody" class="markdown-body">
+<!-- POST BODY START -->
+<section id="cli-reference"><h2 id="command-guide">Elasticsearch commands</h2><p>Open the examples folder from Starter ZIP in Bash. Elasticsearch 8+ with curl and a trusted TLS connection. Set ES_URL without a trailing slash and ES_CA to the CA file. Configure a protected curl netrc file for the test account. Use mapping.json and orders.ndjson from Starter ZIP. Run the two setup commands first on an unused cn-lab-orders index. Stop if the name already exists. Run each example independently. Use practice data only.</p><p>Check covers reads and calculations. Change marks writes and exports. Each terminal command starts a new client. Use only databases you are authorized to access.</p><p><a href="https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-search">Official reference</a> · 30 commands</p><div class="cli-jump"><a href="#working-examples">3 query examples ↓</a><a href="#cli-group-0">Set up a new scratch index</a><a href="#cli-group-1">Run the examples</a><a href="#cli-group-2">Inspect the practice index</a><a href="#cli-group-3">Search and projection</a><a href="#cli-group-4">Inspect query behavior</a></div><div class="cli-group"><h3 id="cli-group-0">Set up a new scratch index</h3><div class="cli-item" data-effect="Change"><p><strong>Change</strong> Create only an unused practice index with the supplied explicit mapping. Stop on a name conflict.</p><pre><code class="language-bash">curl -fsS --netrc --cacert &quot;$ES_CA&quot; -X PUT &quot;$ES_URL/cn-lab-orders&quot; -H &#x27;Content-Type: application/json&#x27; --data-binary @mapping.json</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Create three sample orders. Inspect errors in the response even when HTTP status is 200. Run once.</p><pre><code class="language-bash">curl -fsS --netrc --cacert &quot;$ES_CA&quot; &quot;$ES_URL/cn-lab-orders/_bulk?refresh=wait_for&quot; -H &#x27;Content-Type: application/x-ndjson&#x27; --data-binary @orders.ndjson</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-1">Run the examples</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Filter paid orders by amount. One hit for Ada at 500 cents.</p><pre><code class="language-bash">curl -fsS --netrc --cacert &quot;$ES_CA&quot; -H &#x27;Content-Type: application/json&#x27; &quot;$ES_URL/cn-lab-orders/_search&quot; --data-binary @paid.json</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Aggregate cents by status. The paid bucket contains 2 orders totaling 750. Pending contains 1 totaling 900.</p><pre><code class="language-bash">curl -fsS --netrc --cacert &quot;$ES_CA&quot; -H &#x27;Content-Type: application/json&#x27; &quot;$ES_URL/cn-lab-orders/_search&quot; --data-binary @totals.json</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Read the next page of sorted hits. The next two hits are order 1 at 500 and order 3 at 900.</p><pre><code class="language-bash">curl -fsS --netrc --cacert &quot;$ES_CA&quot; -H &#x27;Content-Type: application/json&#x27; &quot;$ES_URL/cn-lab-orders/_search&quot; --data-binary @page.json</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-2">Inspect the practice index</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Confirm HTTPS support and the TLS backend available to curl.</p><pre><code class="language-bash">curl --version</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Read the connected cluster version using your configured credentials.</p><pre><code class="language-bash">curl -fsS --netrc --cacert &quot;$ES_CA&quot; &quot;$ES_URL/&quot;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check index health with monitoring permission. A single-node cluster may lack a replica.</p><pre><code class="language-bash">curl -fsS --netrc --cacert &quot;$ES_CA&quot; &quot;$ES_URL/_cluster/health/cn-lab-orders&quot;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Confirm that cents is an integer and status is a keyword before querying.</p><pre><code class="language-bash">curl -fsS --netrc --cacert &quot;$ES_CA&quot; &quot;$ES_URL/cn-lab-orders/_mapping&quot;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Review shard and replica settings in a compact representation.</p><pre><code class="language-bash">curl -fsS --netrc --cacert &quot;$ES_CA&quot; &quot;$ES_URL/cn-lab-orders/_settings?flat_settings=true&quot;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Expect exactly three indexed documents after the fixture loads.</p><pre><code class="language-bash">curl -fsS --netrc --cacert &quot;$ES_CA&quot; &quot;$ES_URL/cn-lab-orders/_count&quot;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Read the first order by document ID independently of search ranking.</p><pre><code class="language-bash">curl -fsS --netrc --cacert &quot;$ES_CA&quot; &quot;$ES_URL/cn-lab-orders/_doc/1&quot;</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-3">Search and projection</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Fetch only the original second document without metadata.</p><pre><code class="language-bash">curl -fsS --netrc --cacert &quot;$ES_CA&quot; &quot;$ES_URL/cn-lab-orders/_source/2&quot;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Count exact matches without returning individual records.</p><pre><code class="language-bash">curl -fsS --netrc --cacert &quot;$ES_CA&quot; &quot;$ES_URL/cn-lab-orders/_search?size=0&amp;track_total_hits=true&quot;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Read the cheapest record before trying search_after.</p><pre><code class="language-bash">curl -fsS --netrc --cacert &quot;$ES_CA&quot; &quot;$ES_URL/cn-lab-orders/_search?size=1&amp;sort=cents:asc&quot;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Review the two highest amounts in descending order.</p><pre><code class="language-bash">curl -fsS --netrc --cacert &quot;$ES_CA&quot; &quot;$ES_URL/cn-lab-orders/_search?sort=cents:desc&amp;size=2&quot;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Limit the returned fields to the buyer and amount.</p><pre><code class="language-bash">curl -fsS --netrc --cacert &quot;$ES_CA&quot; &quot;$ES_URL/cn-lab-orders/_search?_source=buyer,cents&quot;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Compare a simple query string with the structured paid filter.</p><pre><code class="language-bash">curl -fsS --netrc --cacert &quot;$ES_CA&quot; &quot;$ES_URL/cn-lab-orders/_search?q=status:paid&quot;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Match the exact case of the keyword stored in the fixture.</p><pre><code class="language-bash">curl -fsS --netrc --cacert &quot;$ES_CA&quot; &quot;$ES_URL/cn-lab-orders/_search?q=buyer:Ada&quot;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Reduce the response to hit-count metadata.</p><pre><code class="language-bash">curl -fsS --netrc --cacert &quot;$ES_CA&quot; &quot;$ES_URL/cn-lab-orders/_search?filter_path=hits.total&quot;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Confirm which fields are searchable and aggregatable.</p><pre><code class="language-bash">curl -fsS --netrc --cacert &quot;$ES_CA&quot; &quot;$ES_URL/cn-lab-orders/_field_caps?fields=cents,status&quot;</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-4">Inspect query behavior</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect shard routing for this practice index with appropriate privileges.</p><pre><code class="language-bash">curl -fsS --netrc --cacert &quot;$ES_CA&quot; &quot;$ES_URL/cn-lab-orders/_search_shards&quot;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Compare the document count with storage statistics.</p><pre><code class="language-bash">curl -fsS --netrc --cacert &quot;$ES_CA&quot; &quot;$ES_URL/cn-lab-orders/_stats/docs,store&quot;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Review aggregate search activity on this small index.</p><pre><code class="language-bash">curl -fsS --netrc --cacert &quot;$ES_CA&quot; &quot;$ES_URL/cn-lab-orders/_stats/search&quot;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check whether any alias is attached to the fixture index.</p><pre><code class="language-bash">curl -fsS --netrc --cacert &quot;$ES_CA&quot; &quot;$ES_URL/cn-lab-orders/_alias&quot;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Select two known IDs in one search without relying on result order.</p><pre><code class="language-bash">curl -fsS --netrc --cacert &quot;$ES_CA&quot; &quot;$ES_URL/cn-lab-orders/_search?pretty&quot; -H &#x27;Content-Type: application/json&#x27; -d &#x27;{&quot;query&quot;:{&quot;ids&quot;:{&quot;values&quot;:[&quot;1&quot;,&quot;2&quot;]}}}&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Confirm that two paid documents contribute to the paid total.</p><pre><code class="language-bash">curl -fsS --netrc --cacert &quot;$ES_CA&quot; &quot;$ES_URL/cn-lab-orders/_count&quot; -H &#x27;Content-Type: application/json&#x27; -d &#x27;{&quot;query&quot;:{&quot;term&quot;:{&quot;status&quot;:&quot;paid&quot;}}}&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Validate the numeric condition before adding it to the larger request.</p><pre><code class="language-bash">curl -fsS --netrc --cacert &quot;$ES_CA&quot; &quot;$ES_URL/cn-lab-orders/_validate/query?explain=true&quot; -H &#x27;Content-Type: application/json&#x27; -d &#x27;{&quot;query&quot;:{&quot;range&quot;:{&quot;cents&quot;:{&quot;gte&quot;:400}}}}&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect just the nested bucket summary produced by the totals example.</p><pre><code class="language-bash">curl -fsS --netrc --cacert &quot;$ES_CA&quot; &quot;$ES_URL/cn-lab-orders/_search?filter_path=aggregations&quot; -H &#x27;Content-Type: application/json&#x27; --data-binary @totals.json</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Read the cursor values returned by the second page for use in a later request.</p><pre><code class="language-bash">curl -fsS --netrc --cacert &quot;$ES_CA&quot; &quot;$ES_URL/cn-lab-orders/_search?filter_path=hits.hits.sort&quot; -H &#x27;Content-Type: application/json&#x27; --data-binary @page.json</code></pre></div>
+</div></section><section class="workshop"><h2 id="working-examples">Query examples</h2><p>Open the examples folder from Starter ZIP in Bash. Elasticsearch 8+ with curl and a trusted TLS connection. Set ES_URL without a trailing slash and ES_CA to the CA file. Configure a protected curl netrc file for the test account. Use mapping.json and orders.ndjson from Starter ZIP. Run the two setup commands first on an unused cn-lab-orders index. Stop if the name already exists. Run each example independently. Use practice data only.</p><h3 id="recipe-1">1. Filter paid orders by amount</h3><p>Use a bool filter for exact conditions that do not need relevance scoring. The status field is mapped as a keyword and cents is an integer. Restrict returned source fields to keep the response small.</p><p>Save as <code>paid.json</code></p><pre><code class="language-json">{
+  &quot;_source&quot;: [&quot;buyer&quot;, &quot;cents&quot;],
+  &quot;query&quot;: {&quot;bool&quot;: {&quot;filter&quot;: [
+    {&quot;term&quot;: {&quot;status&quot;: &quot;paid&quot;}},
+    {&quot;range&quot;: {&quot;cents&quot;: {&quot;gte&quot;: 400}}}
+  ]}}
+}</code></pre><p><strong>Run</strong></p><pre><code class="language-bash">curl -fsS --netrc --cacert &quot;$ES_CA&quot; -H &#x27;Content-Type: application/json&#x27; &quot;$ES_URL/cn-lab-orders/_search&quot; --data-binary @paid.json</code></pre><blockquote><p><strong>Expected result</strong> · One hit for Ada at 500 cents.</p></blockquote><h3 id="recipe-2">2. Aggregate cents by status</h3><p>Set size to zero to omit individual hits. The terms aggregation makes one bucket per keyword and the nested sum totals only documents in that bucket. Inspect doc_count separately from the monetary total.</p><p>Save as <code>totals.json</code></p><pre><code class="language-json">{
+  &quot;size&quot;: 0,
+  &quot;aggs&quot;: {
+    &quot;by_status&quot;: {
+      &quot;terms&quot;: {&quot;field&quot;: &quot;status&quot;, &quot;size&quot;: 10},
+      &quot;aggs&quot;: {&quot;cents_total&quot;: {&quot;sum&quot;: {&quot;field&quot;: &quot;cents&quot;}}}
+    }
+  }
+}</code></pre><p><strong>Run</strong></p><pre><code class="language-bash">curl -fsS --netrc --cacert &quot;$ES_CA&quot; -H &#x27;Content-Type: application/json&#x27; &quot;$ES_URL/cn-lab-orders/_search&quot; --data-binary @totals.json</code></pre><blockquote><p><strong>Expected result</strong> · The paid bucket contains 2 orders totaling 750. Pending contains 1 totaling 900.</p></blockquote><h3 id="recipe-3">3. Read the next page of sorted hits</h3><p>Use the price and a unique order number together as a stable sort. The search_after pair must match the previous hit’s sort values. The fixture starts with order 2 at 250 cents. Use a point in time for changing datasets.</p><p>Save as <code>page.json</code></p><pre><code class="language-json">{
+  &quot;size&quot;: 2,
+  &quot;sort&quot;: [{&quot;cents&quot;:&quot;asc&quot;}, {&quot;order_id&quot;:&quot;asc&quot;}],
+  &quot;search_after&quot;: [250, 2],
+  &quot;_source&quot;: [&quot;order_id&quot;, &quot;cents&quot;]
+}</code></pre><p><strong>Run</strong></p><pre><code class="language-bash">curl -fsS --netrc --cacert &quot;$ES_CA&quot; -H &#x27;Content-Type: application/json&#x27; &quot;$ES_URL/cn-lab-orders/_search&quot; --data-binary @page.json</code></pre><blockquote><p><strong>Expected result</strong> · The next two hits are order 1 at 500 and order 3 at 900.</p></blockquote></section>
+
+<details class="sourceintro"><summary>Original title and contents</summary>
+<p><strong>Elasticsearch Comprehensive Cheatsheet</strong></p>
+<p><strong>Table of Contents</strong></p>
+<ol type="1">
+<li>Basic Concepts</li>
+<li>Installation &amp; Setup</li>
+<li>Index Management</li>
+<li>Document CRUD Operations</li>
+<li>Mapping &amp; Data Types</li>
+<li>Query DSL Basics</li>
+<li>Full-Text Search Queries</li>
+<li>Term-Level Queries</li>
+<li>Compound Queries</li>
+<li>Aggregations</li>
+<li>Filters vs Queries</li>
+<li>Sorting &amp; Pagination</li>
+<li>Analyzers &amp; Tokenizers</li>
+<li>Index Settings</li>
+<li>Reindexing &amp; Aliases</li>
+<li>Performance Optimization</li>
+<li>Monitoring &amp; Health</li>
+<li>Security &amp; Authentication</li>
+<li>Common REST API Endpoints</li>
+<li>Useful cURL Examples</li>
+</ol>
+<hr />
+</details>
+
+<blockquote>
+<p><strong>Comprehensive Elasticsearch cheatsheet covering everything from basic concepts, CRUD operations, and query DSL to aggregations, mappings, performance tuning, security, and monitoring. Includes practical examples for indexing, searching, filtering, bulk operations, reindexing, and cluster health management. Essential commands, cURL examples, and optimization tips for developers and DBAs.</strong></p>
+</blockquote>
+<h2 id="sec-1-basic-concepts">1. Basic Concepts</h2>
+<div class="tablebox"><table>
+<thead>
+<tr class="header">
+<th>Concept</th>
+<th>Equivalent in SQL</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Index</td>
+<td>Database</td>
+<td>Collection of documents</td>
+</tr>
+<tr class="even">
+<td>Type</td>
+<td>Table</td>
+<td>(Deprecated in 7.x, removed in 8.x)</td>
+</tr>
+<tr class="odd">
+<td>Document</td>
+<td>Row</td>
+<td>JSON object stored</td>
+</tr>
+<tr class="even">
+<td>Field</td>
+<td>Column</td>
+<td>Key-value pair in document</td>
+</tr>
+<tr class="odd">
+<td>Mapping</td>
+<td>Schema</td>
+<td>Defines field types</td>
+</tr>
+<tr class="even">
+<td>Shard</td>
+<td>Partition</td>
+<td>Horizontal data split</td>
+</tr>
+<tr class="odd">
+<td>Replica</td>
+<td>Backup</td>
+<td>Copy of shard for HA</td>
+</tr>
+</tbody>
+</table>
+</div><p><strong>Cluster States:</strong></p>
+<ul>
+<li><strong>Green</strong> - All shards allocated &amp; working</li>
+<li><strong>Yellow</strong> - Replicas not allocated (still operational)</li>
+<li><strong>Red</strong> - Primary shards missing (data loss risk)</li>
+</ul>
+
+<h2 id="sec-2-installation--setup">2. Installation &amp; Setup</h2>
+<h3 id="sec-docker">Docker</h3>
+<pre><code class="language-bash"># Single node
+docker run -d --name elasticsearch \
+  -p 9200:9200 -p 9300:9300 \
+  -e "discovery.type=single-node" \
+  -e "xpack.security.enabled=false" \
+  elasticsearch:8.11.0
+
+# With security (8.x+ default)
+docker run -d --name elasticsearch \
+  -p 9200:9200 -p 9300:9300 \
+  -e "ELASTIC_PASSWORD=yourpassword" \
+  -e "xpack.security.enabled=true" \
+  elasticsearch:8.11.0</code></pre><h3 id="sec-important-settings-elasticsearchyml">Important Settings (elasticsearch.yml)</h3>
+<pre><code class="language-yaml">cluster.name: my-cluster
+node.name: node-1
+path.data: /var/lib/elasticsearch
+path.logs: /var/log/elasticsearch
+network.host: 0.0.0.0
+http.port: 9200
+discovery.seed_hosts: ["host1", "host2"]
+cluster.initial_master_nodes: ["node-1"]
+xpack.security.enabled: true</code></pre><h3 id="sec-verify-installation">Verify Installation</h3>
+<pre><code class="language-bash">curl -X GET "localhost:9200/"
+curl -X GET "localhost:9200/_cluster/health?pretty"</code></pre><h2 id="sec-3-index-management">3. Index Management</h2>
+<h3 id="sec-create-index">Create Index</h3>
+<pre><code class="language-json">PUT /products
+{
+  "settings": {
+    "number_of_shards": 3,
+    "number_of_replicas": 2
+  },
+  "mappings": {
+    "properties": {
+      "name": { "type": "text" },
+      "price": { "type": "float" },
+      "in_stock": { "type": "boolean" }
+    }
+  }
+}</code></pre><h3 id="sec-list-indices">List Indices</h3>
+<pre><code class="language-bash">GET /_cat/indices?v
+GET /_aliases?pretty</code></pre><h3 id="sec-delete-index">Delete Index</h3>
+<pre><code class="language-bash">DELETE /products
+DELETE /products,orders    # Multiple
+DELETE /_all               # Delete all (dangerous!)
+DELETE /*                  # Delete all (wildcard)</code></pre><h3 id="sec-index-settings-update">Index Settings (Update)</h3>
+<pre><code class="language-json">PUT /products/_settings
+{
+  "index": {
+    "number_of_replicas": 3,
+    "refresh_interval": "30s"
+  }
+}</code></pre><h3 id="sec-openclose-index">Open/Close Index</h3>
+<pre><code class="language-bash">POST /products/_close
+POST /products/_open</code></pre><h3 id="sec-index-stats">Index Stats</h3>
+<pre><code class="language-bash">GET /products/_stats
+GET /_nodes/stats
+GET /_cluster/stats</code></pre><h2 id="sec-4-document-crud-operations">4. Document CRUD Operations</h2>
+<h3 id="sec-create-index-document">Create (Index) Document</h3>
+<pre><code class="language-json"># Auto-generated ID
+POST /products/_doc
+{
+  "name": "Laptop",
+  "price": 999.99,
+  "in_stock": true
+}
+
+# Custom ID
+PUT /products/_doc/1
+{
+  "name": "Mouse",
+  "price": 25.50,
+  "in_stock": true
+}
+
+# Create - fails if document exists
+PUT /products/_create/1
+{ "name": "Keyboard" }</code></pre><h3 id="sec-read-document">Read Document</h3>
+<pre><code class="language-bash"># Get by ID
+GET /products/_doc/1
+GET /products/_source/1  # Returns only source
+
+# Check existence
+HEAD /products/_doc/1</code></pre><h3 id="sec-update-document">Update Document</h3>
+<pre><code class="language-json"># Partial update
+POST /products/_update/1
+{
+  "doc": {
+    "price": 29.99
+  }
+}
+
+# Update with script (increment)
+POST /products/_update/1
+{
+  "script": {
+    "source": "ctx._source.price += params.increment",
+    "params": { "increment": 5 }
+  }
+}
+
+# Upsert (update or insert)
+POST /products/_update/1
+{
+  "script": { "source": "ctx._source.price++" },
+  "upsert": { "name": "New Item", "price": 10 }
+}</code></pre><h3 id="sec-delete-document">Delete Document</h3>
+<pre><code class="language-bash">DELETE /products/_doc/1
+
+# Delete by query
+POST /products/_delete_by_query
+{
+  "query": { "term": { "in_stock": false } }
+}</code></pre><h3 id="sec-bulk-operations">Bulk Operations</h3>
+<pre><code class="language-json">POST /_bulk
+{ "index": { "_index": "products", "_id": "1" } }
+{ "name": "Laptop", "price": 1000 }
+{ "update": { "_index": "products", "_id": "2" } }
+{ "doc": { "price": 500 } }
+{ "delete": { "_index": "products", "_id": "3" } }</code></pre><h2 id="sec-5-mapping--data-types">5. Mapping &amp; Data Types</h2>
+<h3 id="sec-common-data-types">Common Data Types</h3>
+<div class="tablebox"><table>
+<thead>
+<tr class="header">
+<th>Type</th>
+<th>Description</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>text</code></td>
+<td>Analyzed full-text</td>
+<td>"The quick brown fox"</td>
+</tr>
+<tr class="even">
+<td><code>keyword</code></td>
+<td>Exact value (not analyzed)</td>
+<td>"USA", "ACTIVE"</td>
+</tr>
+<tr class="odd">
+<td><code>integer</code>, <code>long</code></td>
+<td>Whole numbers</td>
+<td>42</td>
+</tr>
+<tr class="even">
+<td><code>float</code>, <code>double</code></td>
+<td>Floating point</td>
+<td>3.14</td>
+</tr>
+<tr class="odd">
+<td><code>boolean</code></td>
+<td>True/false</td>
+<td>true</td>
+</tr>
+<tr class="even">
+<td><code>date</code></td>
+<td>ISO 8601 or epoch</td>
+<td>"2024-01-15"</td>
+</tr>
+<tr class="odd">
+<td><code>object</code></td>
+<td>Nested JSON</td>
+<td>{ "city": "NYC" }</td>
+</tr>
+<tr class="even">
+<td><code>nested</code></td>
+<td>Array of objects (independent)</td>
+<td>[ { "name": "a" }, { "name": "b" } ]</td>
+</tr>
+<tr class="odd">
+<td><code>geo_point</code></td>
+<td>Geo coordinates</td>
+<td>{ "lat": 40.71, "lon": -74.01 }</td>
+</tr>
+<tr class="even">
+<td><code>ip</code></td>
+<td>IPv4/IPv6</td>
+<td>"192.168.1.1"</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="sec-create-mapping">Create Mapping</h3>
+<pre><code class="language-json">PUT /users
+{
+  "mappings": {
+    "properties": {
+      "email": { "type": "keyword" },
+      "bio": {
+        "type": "text",
+        "analyzer": "english"
+      },
+      "age": { "type": "integer" },
+      "created_at": {
+        "type": "date",
+        "format": "yyyy-MM-dd HH:mm:ss"
+      },
+      "address": {
+        "type": "object",
+        "properties": {
+          "city": { "type": "text" },
+          "zipcode": { "type": "keyword" }
+        }
+      },
+      "tags": { "type": "keyword" },
+      "location": { "type": "geo_point" }
+    }
+  }
+}</code></pre><h3 id="sec-view-mapping">View Mapping</h3>
+<pre><code class="language-bash">GET /users/_mapping
+GET /users/_mapping/field/email</code></pre><h3 id="sec-add-new-field-to-mapping">Add New Field to Mapping</h3>
+<pre><code class="language-json">PUT /users/_mapping
+{
+  "properties": {
+    "phone": { "type": "keyword" }
+  }
+}</code></pre><h3 id="sec-dynamic-mapping-control">Dynamic Mapping Control</h3>
+<pre><code class="language-json">PUT /strict_index
+{
+  "mappings": {
+    "dynamic": "strict",  # strict, true, false
+    "properties": {
+      "name": { "type": "text" }
+    }
+  }
+}</code></pre><h2 id="sec-6-query-dsl-basics">6. Query DSL Basics</h2>
+<h3 id="sec-match-all">Match All</h3>
+<pre><code class="language-json">GET /products/_search
+{
+  "query": { "match_all": {} }
+}</code></pre><h3 id="sec-pagination">Pagination</h3>
+<pre><code class="language-json">GET /products/_search
+{
+  "from": 10,
+  "size": 20,
+  "query": { "match_all": {} }
+}</code></pre><h3 id="sec-source-filtering">Source Filtering</h3>
+<pre><code class="language-json">GET /products/_search
+{
+  "_source": ["name", "price"],
+  "query": { "match_all": {} }
+}
+
+# Exclude fields
+{
+  "_source": { "excludes": ["description"] }
+}</code></pre><h3 id="sec-search-response-fields">Search Response Fields</h3>
+<pre><code class="language-json">{
+  "took": 5,                    # Milliseconds
+  "timed_out": false,
+  "_shards": { "total": 1, "successful": 1, "skipped": 0, "failed": 0 },
+  "hits": {
+    "total": { "value": 100, "relation": "eq" },
+    "max_score": 1.0,
+    "hits": [ ... ]
+  }
+}</code></pre><h2 id="sec-7-full-text-search-queries">7. Full-Text Search Queries</h2>
+<h3 id="sec-match-query-standard">Match Query (Standard)</h3>
+<pre><code class="language-json">GET /products/_search
+{
+  "query": {
+    "match": {
+      "description": "wireless bluetooth mouse"
+    }
+  }
+}
+
+# With operator
+{
+  "match": {
+    "description": {
+      "query": "fast cheap laptop",
+      "operator": "and"  # All terms must match
+    }
+  }
+}</code></pre><h3 id="sec-match-phrase">Match Phrase</h3>
+<pre><code class="language-json">{
+  "match_phrase": {
+    "description": "high performance laptop"
+  }
+}</code></pre><h3 id="sec-multi-match">Multi-Match</h3>
+<pre><code class="language-json">{
+  "multi_match": {
+    "query": "wireless mouse",
+    "fields": ["name", "description", "tags^3"]  # ^3 boosts weight
+  }
+}</code></pre><h3 id="sec-match-phrase-prefix-autocomplete">Match Phrase Prefix (Autocomplete)</h3>
+<pre><code class="language-json">{
+  "match_phrase_prefix": {
+    "name": "wireless mou"
+  }
+}</code></pre><h3 id="sec-query-string">Query String</h3>
+<pre><code class="language-json">{
+  "query_string": {
+    "query": "(laptop OR mouse) AND price:&gt;500",
+    "fields": ["name", "description"]
+  }
+}</code></pre><h3 id="sec-simple-query-string">Simple Query String</h3>
+<pre><code class="language-json">{
+  "simple_query_string": {
+    "query": "laptop +mouse -keyboard",
+    "fields": ["name"],
+    "default_operator": "and"
+  }
+}</code></pre><h2 id="sec-8-term-level-queries">8. Term-Level Queries</h2>
+<h3 id="sec-term-query-exact-match">Term Query (Exact match)</h3>
+<pre><code class="language-json">GET /products/_search
+{
+  "query": {
+    "term": {
+      "status.keyword": "ACTIVE"  # Use .keyword for exact match
+    }
+  }
+}</code></pre><h3 id="sec-terms-query-multiple-values">Terms Query (Multiple values)</h3>
+<pre><code class="language-json">{
+  "terms": {
+    "category": ["electronics", "computers"]
+  }
+}</code></pre><h3 id="sec-range-query">Range Query</h3>
+<pre><code class="language-json">{
+  "range": {
+    "price": {
+      "gte": 100,
+      "lte": 500,
+      "boost": 2.0
+    }
+  }
+}</code></pre><h3 id="sec-exists-query">Exists Query</h3>
+<pre><code class="language-json">{
+  "exists": {
+    "field": "description"
+  }
+}</code></pre><h3 id="sec-prefix-query">Prefix Query</h3>
+<pre><code class="language-json">{
+  "prefix": {
+    "brand.keyword": "Sam"
+  }
+}</code></pre><h3 id="sec-wildcard-query">Wildcard Query</h3>
+<pre><code class="language-json">{
+  "wildcard": {
+    "name.keyword": "lapt*p"
+  }
+}</code></pre><h3 id="sec-regexp-query">Regexp Query</h3>
+<pre><code class="language-json">{
+  "regexp": {
+    "code": "A[0-9]{3}B"
+  }
+}</code></pre><h3 id="sec-ids-query">IDs Query</h3>
+<pre><code class="language-json">{
+  "ids": {
+    "values": ["1", "2", "3"]
+  }
+}</code></pre><h2 id="sec-9-compound-queries">9. Compound Queries</h2>
+<h3 id="sec-bool-query">Bool Query</h3>
+<pre><code class="language-json">GET /products/_search
+{
+  "query": {
+    "bool": {
+      "must": [                    # AND - contributes to score
+        { "match": { "name": "laptop" } }
+      ],
+      "should": [                  # OR - increases score
+        { "term": { "brand": "Dell" } },
+        { "term": { "brand": "HP" } }
+      ],
+      "must_not": [                # NOT - excludes documents
+        { "term": { "status": "discontinued" } }
+      ],
+      "filter": [                  # AND - no scoring, cacheable
+        { "range": { "price": { "lte": 1000 } } }
+      ],
+      "minimum_should_match": 1    # At least 1 should clause
+    }
+  }
+}</code></pre><h3 id="sec-boosting-query">Boosting Query</h3>
+<pre><code class="language-json">{
+  "boosting": {
+    "positive": { "match": { "name": "laptop" } },
+    "negative": { "match": { "name": "broken" } },
+    "negative_boost": 0.2
+  }
+}</code></pre><h3 id="sec-constant-score-wrap-filter">Constant Score (Wrap filter)</h3>
+<pre><code class="language-json">{
+  "constant_score": {
+    "filter": { "term": { "active": true } },
+    "boost": 1.2
+  }
+}</code></pre><h3 id="sec-dis-max-best-fields">Dis Max (Best fields)</h3>
+<pre><code class="language-json">{
+  "dis_max": {
+    "queries": [
+      { "match": { "title": "quick brown" } },
+      { "match": { "body": "quick brown" } }
+    ],
+    "tie_breaker": 0.3
+  }
+}</code></pre><h2 id="sec-10-aggregations">10. Aggregations</h2>
+<h3 id="sec-bucket-aggregations">Bucket Aggregations</h3>
+<h4 id="sec-terms-aggregation">Terms Aggregation</h4>
+<pre><code class="language-json">GET /sales/_search
+{
+  "size": 0,  # Don't return hits
+  "aggs": {
+    "popular_products": {
+      "terms": {
+        "field": "product_id.keyword",
+        "size": 10,
+        "order": { "_count": "desc" }
+      }
+    }
+  }
+}</code></pre><h4 id="sec-range-aggregation">Range Aggregation</h4>
+<pre><code class="language-json">{
+  "aggs": {
+    "price_ranges": {
+      "range": {
+        "field": "price",
+        "ranges": [
+          { "to": 50 },
+          { "from": 50, "to": 100 },
+          { "from": 100 }
+        ]
+      }
+    }
+  }
+}</code></pre><h4 id="sec-date-histogram">Date Histogram</h4>
+<pre><code class="language-json">{
+  "aggs": {
+    "sales_over_time": {
+      "date_histogram": {
+        "field": "order_date",
+        "calendar_interval": "month",
+        "format": "yyyy-MM"
+      }
+    }
+  }
+}</code></pre><h4 id="sec-missing-values">Missing Values</h4>
+<pre><code class="language-json">{
+  "aggs": {
+    "without_category": {
+      "missing": { "field": "category" }
+    }
+  }
+}</code></pre><h3 id="sec-metric-aggregations">Metric Aggregations</h3>
+<pre><code class="language-json">GET /sales/_search
+{
+  "size": 0,
+  "aggs": {
+    "avg_price": { "avg": { "field": "price" } },
+    "total_revenue": { "sum": { "field": "price" } },
+    "min_price": { "min": { "field": "price" } },
+    "max_price": { "max": { "field": "price" } },
+    "price_stats": { "stats": { "field": "price" } },
+    "cardinality": { "cardinality": { "field": "user_id.keyword" } }
+  }
+}</code></pre><h3 id="sec-nested-aggregations">Nested Aggregations</h3>
+<pre><code class="language-json">{
+  "aggs": {
+    "by_country": {
+      "terms": { "field": "country.keyword" },
+      "aggs": {
+        "avg_spending": { "avg": { "field": "amount" } },
+        "top_products": {
+          "terms": { "field": "product_id.keyword", "size": 5 }
+        }
+      }
+    }
+  }
+}</code></pre><h3 id="sec-pipeline-aggregations">Pipeline Aggregations</h3>
+<pre><code class="language-json">{
+  "aggs": {
+    "sales_per_month": {
+      "date_histogram": {
+        "field": "date",
+        "calendar_interval": "month"
+      },
+      "aggs": {
+        "total": { "sum": { "field": "amount" } }
+      }
+    },
+    "moving_avg": {
+      "moving_avg": {
+        "buckets_path": "sales_per_month&gt;total",
+        "window": 30
+      }
+    }
+  }
+}</code></pre><h2 id="sec-11-filters-vs-queries">11. Filters vs Queries</h2>
+<div class="tablebox"><table>
+<thead>
+<tr class="header">
+<th>Feature</th>
+<th>Query</th>
+<th>Filter</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Scoring</td>
+<td>Yes (calculates relevance)</td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td>Caching</td>
+<td>Not cached</td>
+<td>Automatically cached</td>
+</tr>
+<tr class="odd">
+<td>Performance</td>
+<td>Slower</td>
+<td>Faster</td>
+</tr>
+<tr class="even">
+<td>Use case</td>
+<td>Full-text search</td>
+<td>Exact matches, ranges</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="sec-filter-context-example">Filter Context Example</h3>
+<pre><code class="language-json">{
+  "query": {
+    "bool": {
+      "must": { "match": { "title": "search" } },  # Query
+      "filter": {                                  # Filter
+        "range": { "price": { "lte": 100 } }
+      }
+    }
+  }
+}</code></pre><h3 id="sec-pure-filter-constant-score">Pure Filter (Constant Score)</h3>
+<pre><code class="language-json">{
+  "query": {
+    "constant_score": {
+      "filter": { "term": { "status": "active" } }
+    }
+  }
+}</code></pre><h2 id="sec-12-sorting--pagination">12. Sorting &amp; Pagination</h2>
+<h3 id="sec-basic-sort">Basic Sort</h3>
+<pre><code class="language-json">GET /products/_search
+{
+  "sort": [
+    { "price": { "order": "asc" } },
+    { "popularity": { "order": "desc" } }
+  ],
+  "query": { "match_all": {} }
+}</code></pre><h3 id="sec-sort-with-missing-values">Sort with Missing Values</h3>
+<pre><code class="language-json">{
+  "sort": [
+    {
+      "price": {
+        "order": "asc",
+        "missing": "_last"  # or "_first"
+      }
+    }
+  ]
+}</code></pre><h3 id="sec-multi-level-sorting">Multi-level Sorting</h3>
+<pre><code class="language-json">{
+  "sort": [
+    { "category.keyword": "asc" },
+    { "price": "desc" }
+  ]
+}</code></pre><h3 id="sec-search-after-deep-pagination">Search After (Deep Pagination)</h3>
+<pre><code class="language-json"># First query
+GET /products/_search
+{
+  "size": 10,
+  "sort": [{ "price": "asc" }, { "_id": "asc" }],
+  "query": { "match_all": {} }
+}
+
+# Subsequent query using search_after
+GET /products/_search
+{
+  "size": 10,
+  "sort": [{ "price": "asc" }, { "_id": "asc" }],
+  "search_after": [99.99, "product_123"],
+  "query": { "match_all": {} }
+}</code></pre><h3 id="sec-scroll-api-large-datasets">Scroll API (Large Datasets)</h3>
+<pre><code class="language-json"># Initialize scroll
+GET /products/_search?scroll=2m
+{
+  "size": 1000,
+  "query": { "match_all": {} }
+}
+
+# Continue scrolling
+GET /_search/scroll
+{
+  "scroll": "2m",
+  "scroll_id": "DXF1ZXJ5QW5kRmV0Y2gB..."
+}
+
+# Clear scroll
+DELETE /_search/scroll
+{
+  "scroll_id": "DXF1ZXJ5..."
+}</code></pre><h3 id="sec-pit-point-in-time---7x">Pit (Point in Time - 7.x+)</h3>
+<pre><code class="language-json"># Create PIT
+POST /products/_pit?keep_alive=5m
+
+# Search with PIT
+GET /_search
+{
+  "pit": { "id": "pit_id_here", "keep_alive": "5m" },
+  "sort": [{ "price": "asc" }],
+  "search_after": [99.99]
+}</code></pre><h2 id="sec-13-analyzers--tokenizers">13. Analyzers &amp; Tokenizers</h2>
+<h3 id="sec-built-in-analyzers">Built-in Analyzers</h3>
+<pre><code class="language-json"># Standard (default)
+POST /_analyze
+{
+  "analyzer": "standard",
+  "text": "The quick brown foxes!"
+}
+
+# Simple (split on non-letters, lowercase)
+{ "analyzer": "simple", "text": "The 2 QUICK Brown-Foxes" }
+
+# Whitespace
+{ "analyzer": "whitespace", "text": "The quick brown fox" }
+
+# Keyword (single token, no change)
+{ "analyzer": "keyword", "text": "Hello World!" }
+
+# Stop (removes stop words)
+{ "analyzer": "stop", "text": "The quick brown fox" }
+
+# Language-specific (English)
+{ "analyzer": "english", "text": "running foxes" }  # "run", "fox"</code></pre><h3 id="sec-custom-analyzer">Custom Analyzer</h3>
+<pre><code class="language-json">PUT /my_index
+{
+  "settings": {
+    "analysis": {
+      "analyzer": {
+        "custom_analyzer": {
+          "type": "custom",
+          "tokenizer": "standard",
+          "filter": ["lowercase", "stop", "asciifolding"],
+          "char_filter": ["html_strip"]
+        }
+      }
+    }
+  }
+}</code></pre><h3 id="sec-common-token-filters">Common Token Filters</h3>
+<ul>
+<li><code>lowercase</code> - Convert to lowercase</li>
+<li><code>stop</code> - Remove stop words</li>
+<li><code>stemmer</code> - Reduce to word stems</li>
+<li><code>synonym</code> - Apply synonyms</li>
+<li><code>ngram</code> - Create n-grams</li>
+<li><code>edge_ngram</code> - Edge n-grams (autocomplete)</li>
+</ul>
+<h3 id="sec-test-analyzer">Test Analyzer</h3>
+<pre><code class="language-bash">POST /my_index/_analyze
+{
+  "field": "description",
+  "text": "Running in the park"
+}</code></pre><h2 id="sec-14-index-settings">14. Index Settings</h2>
+<h3 id="sec-important-settings">Important Settings</h3>
+<div class="tablebox"><table>
+<thead>
+<tr class="header">
+<th>Setting</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>number_of_shards</code></td>
+<td>1</td>
+<td>Primary shards (set at creation)</td>
+</tr>
+<tr class="even">
+<td><code>number_of_replicas</code></td>
+<td>1</td>
+<td>Copy count per shard</td>
+</tr>
+<tr class="odd">
+<td><code>refresh_interval</code></td>
+<td>1s</td>
+<td>How often index is refreshed</td>
+</tr>
+<tr class="even">
+<td><code>index.max_result_window</code></td>
+<td>10000</td>
+<td>Max from+size</td>
+</tr>
+<tr class="odd">
+<td><code>index.mapping.total_fields.limit</code></td>
+<td>1000</td>
+<td>Max fields per index</td>
+</tr>
+<tr class="even">
+<td><code>index.codec</code></td>
+<td>default</td>
+<td>best_compression for LZ4</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="sec-update-settings">Update Settings</h3>
+<pre><code class="language-json">PUT /my_index/_settings
+{
+  "index": {
+    "refresh_interval": "30s",
+    "number_of_replicas": 2,
+    "max_result_window": 50000
+  }
+}</code></pre><h3 id="sec-read-only-index">Read-Only Index</h3>
+<pre><code class="language-json">PUT /my_index/_settings
+{
+  "index.blocks.write": true
+}</code></pre><h3 id="sec-slow-log-settings">Slow Log Settings</h3>
+<pre><code class="language-json">PUT /my_index/_settings
+{
+  "index.search.slowlog.threshold.query.warn": "10s",
+  "index.search.slowlog.threshold.query.info": "5s",
+  "index.indexing.slowlog.threshold.index.warn": "10s"
+}</code></pre><h2 id="sec-15-reindexing--aliases">15. Reindexing &amp; Aliases</h2>
+<h3 id="sec-reindex-copy-data">Reindex (Copy data)</h3>
+<pre><code class="language-json">POST /_reindex
+{
+  "source": { "index": "old_products" },
+  "dest": { "index": "new_products" }
+}
+
+# With query filter
+POST /_reindex
+{
+  "source": {
+    "index": "logs",
+    "query": { "range": { "@timestamp": { "gte": "2024-01-01" } } }
+  },
+  "dest": { "index": "archive_logs" }
+}
+
+# Reindex with transformation
+POST /_reindex
+{
+  "source": { "index": "products" },
+  "dest": { "index": "new_products" },
+  "script": {
+    "source": "ctx._source.price = ctx._source.price * 1.1"
+  }
+}</code></pre><h3 id="sec-update-by-query">Update by Query</h3>
+<pre><code class="language-json">POST /products/_update_by_query
+{
+  "script": {
+    "source": "ctx._source.in_stock = false"
+  },
+  "query": {
+    "range": { "stock_count": { "lte": 0 } }
+  }
+}</code></pre><h3 id="sec-index-aliases">Index Aliases</h3>
+<pre><code class="language-json"># Create alias
+POST /_aliases
+{
+  "actions": [
+    { "add": { "index": "products_v1", "alias": "products" } }
+  ]
+}
+
+# Swap alias (zero-downtime reindex)
+POST /_aliases
+{
+  "actions": [
+    { "remove": { "index": "products_v1", "alias": "products" } },
+    { "add": { "index": "products_v2", "alias": "products" } }
+  ]
+}
+
+# Filter alias
+POST /_aliases
+{
+  "actions": [
+    {
+      "add": {
+        "index": "logs",
+        "alias": "error_logs",
+        "filter": { "term": { "level": "ERROR" } }
+      }
+    }
+  ]
+}</code></pre><h2 id="sec-16-performance-optimization">16. Performance Optimization</h2>
+<h3 id="sec-indexing-performance">Indexing Performance</h3>
+<pre><code class="language-json"># Bulk instead of individual requests
+# Increase refresh interval during large imports
+PUT /my_index/_settings
+{
+  "index": {
+    "refresh_interval": "-1",  # Disable during bulk load
+    "number_of_replicas": 0
+  }
+}
+
+# After import, revert
+PUT /my_index/_settings
+{
+  "index": {
+    "refresh_interval": "30s",
+    "number_of_replicas": 1
+  }
+}</code></pre><h3 id="sec-search-performance-tips">Search Performance Tips</h3>
+<ol type="1">
+<li>Use <strong>filters</strong> instead of queries when scoring not needed</li>
+<li>Avoid wildcard queries on large fields</li>
+<li>Set <code>_source</code> to include only needed fields</li>
+<li>Use <code>keyword</code> fields for exact matches</li>
+<li>Limit shard size (20-50GB per shard)</li>
+<li>Prefer <code>match_phrase</code> over <code>query_string</code></li>
+<li>Use <code>search_after</code> instead of deep <code>from/size</code></li>
+</ol>
+<h3 id="sec-force-merge-segments">Force Merge Segments</h3>
+<pre><code class="language-bash">POST /my_index/_forcemerge?max_num_segments=1
+
+# Only for read-only indices
+POST /logs_2023/_forcemerge?only_expunge_deletes=true</code></pre><h3 id="sec-node-configuration">Node Configuration</h3>
+<pre><code class="language-yaml"># JVM heap (set to 50% of RAM, max 32GB)
+ES_JAVA_OPTS="-Xms8g -Xmx8g"
+
+# Disable swapping
+bootstrap.memory_lock: true
+
+# File system cache (let ES manage)</code></pre><h2 id="sec-17-monitoring--health">17. Monitoring &amp; Health</h2>
+<h3 id="sec-cluster-health">Cluster Health</h3>
+<pre><code class="language-bash">GET /_cluster/health?pretty
+GET /_cluster/health?level=indices
+GET /_cluster/health?level=shards
+GET /_cluster/health/wait_for_status=yellow&amp;timeout=30s</code></pre><h3 id="sec-node-statistics">Node Statistics</h3>
+<pre><code class="language-bash">GET /_nodes/stats
+GET /_nodes/stats/indices,os,process,jvm
+GET /_nodes/hot_threads</code></pre><h3 id="sec-index-statistics">Index Statistics</h3>
+<pre><code class="language-bash">GET /_cat/indices?v&amp;s=store.size:desc
+GET /_cat/shards/my_index?v
+GET /_cat/segments/my_index?v</code></pre><h3 id="sec-pending-tasks">Pending Tasks</h3>
+<pre><code class="language-bash">GET /_cluster/pending_tasks</code></pre><h3 id="sec-task-management">Task Management</h3>
+<pre><code class="language-bash"># List tasks
+GET /_tasks?detailed=true&amp;actions=*reindex
+
+# Cancel task
+POST /_tasks/task_id:12345/_cancel</code></pre><h3 id="sec-common-monitoring-metrics">Common Monitoring Metrics</h3>
+<pre><code class="language-bash"># Disk usage
+GET /_cat/allocation?v
+
+# Node hot threads
+GET /_nodes/hot_threads?interval=500ms
+
+# JVM stats
+GET /_nodes/stats/jvm?pretty
+
+# Query/Index latency
+GET /_nodes/stats/search?pretty
+GET /_nodes/stats/indexing?pretty</code></pre><h2 id="sec-18-security--authentication">18. Security &amp; Authentication</h2>
+<h3 id="sec-built-in-users-8x">Built-in Users (8.x)</h3>
+<pre><code class="language-bash"># Reset password
+elasticsearch-reset-password -u elastic
+
+# Create new user
+POST /_security/user/johndoe
+{
+  "password": "securepassword",
+  "roles": ["superuser"],
+  "full_name": "John Doe"
+}</code></pre><h3 id="sec-roles--privileges">Roles &amp; Privileges</h3>
+<pre><code class="language-json"># Create role
+POST /_security/role/readonly_user
+{
+  "cluster": ["monitor"],
+  "indices": [
+    {
+      "names": ["logs-*"],
+      "privileges": ["read", "view_index_metadata"],
+      "field_security": { "grant": ["timestamp", "message"], "except": ["password"] }
+    }
+  ]
+}</code></pre><h3 id="sec-api-key-authentication">API Key Authentication</h3>
+<pre><code class="language-bash"># Create API key
+POST /_security/api_key
+{
+  "name": "my-api-key",
+  "role_descriptors": {
+    "read_only": {
+      "cluster": ["monitor"],
+      "indices": [{ "names": ["*"], "privileges": ["read"] }]
+    }
+  }
+}</code></pre><h3 id="sec-tlsssl-configuration">TLS/SSL Configuration</h3>
+<pre><code class="language-yaml"># elasticsearch.yml
+xpack.security.transport.ssl.enabled: true
+xpack.security.transport.ssl.keystore.path: elastic-certificates.p12
+xpack.security.transport.ssl.truststore.path: elastic-certificates.p12
+xpack.security.http.ssl.enabled: true</code></pre><h2 id="sec-19-common-rest-api-endpoints">19. Common REST API Endpoints</h2>
+<div class="tablebox"><table>
+<thead>
+<tr class="header">
+<th>Endpoint</th>
+<th>Method</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/_cat/indices</code></td>
+<td>GET</td>
+<td>List indices</td>
+</tr>
+<tr class="even">
+<td><code>/_cluster/health</code></td>
+<td>GET</td>
+<td>Cluster health</td>
+</tr>
+<tr class="odd">
+<td><code>/_cluster/state</code></td>
+<td>GET</td>
+<td>Cluster state</td>
+</tr>
+<tr class="even">
+<td><code>/_cluster/settings</code></td>
+<td>GET/PUT</td>
+<td>Cluster settings</td>
+</tr>
+<tr class="odd">
+<td><code>/_nodes/stats</code></td>
+<td>GET</td>
+<td>Node stats</td>
+</tr>
+<tr class="even">
+<td><code>/_reindex</code></td>
+<td>POST</td>
+<td>Reindex operation</td>
+</tr>
+<tr class="odd">
+<td><code>/_alias</code></td>
+<td>POST</td>
+<td>Manage aliases</td>
+</tr>
+<tr class="even">
+<td><code>/_analyze</code></td>
+<td>POST</td>
+<td>Test analyzers</td>
+</tr>
+<tr class="odd">
+<td><code>/_validate/query</code></td>
+<td>POST</td>
+<td>Validate queries</td>
+</tr>
+<tr class="even">
+<td><code>/_count</code></td>
+<td>POST</td>
+<td>Count documents</td>
+</tr>
+<tr class="odd">
+<td><code>/_search</code></td>
+<td>POST</td>
+<td>Search across indices</td>
+</tr>
+<tr class="even">
+<td><code>/_bulk</code></td>
+<td>POST</td>
+<td>Bulk operations</td>
+</tr>
+<tr class="odd">
+<td><code>/_mget</code></td>
+<td>POST</td>
+<td>Multi-get</td>
+</tr>
+<tr class="even">
+<td><code>/_refresh</code></td>
+<td>POST</td>
+<td>Refresh indices</td>
+</tr>
+<tr class="odd">
+<td><code>/_flush</code></td>
+<td>POST</td>
+<td>Flush to disk</td>
+</tr>
+<tr class="even">
+<td><code>/_snapshot</code></td>
+<td>PUT/GET</td>
+<td>Backup management</td>
+</tr>
+<tr class="odd">
+<td><code>/_enrich</code></td>
+<td>PUT</td>
+<td>Enrich policies</td>
+</tr>
+<tr class="even">
+<td><code>/_ilm/policy</code></td>
+<td>PUT</td>
+<td>Index Lifecycle Management</td>
+</tr>
+<tr class="odd">
+<td><code>/_rollover</code></td>
+<td>POST</td>
+<td>Rollover index</td>
+</tr>
+</tbody>
+</table>
+
+</div><h2 id="sec-20-useful-curl-examples">20. Useful cURL Examples</h2>
+<h3 id="sec-basic-operations">Basic Operations</h3>
+<pre><code class="language-bash"># Health check
+curl -X GET "localhost:9200/_cluster/health?pretty"
+
+# Create index
+curl -X PUT "localhost:9200/products" -H 'Content-Type: application/json' -d'
+{
+  "settings": { "number_of_shards": 3 },
+  "mappings": { "properties": { "name": { "type": "text" } } }
+}'
+
+# Index document
+curl -X POST "localhost:9200/products/_doc" -H 'Content-Type: application/json' -d'
+{"name": "Laptop", "price": 999}'
+
+# Search
+curl -X GET "localhost:9200/products/_search?q=name:laptop&amp;pretty"
+
+# Query DSL
+curl -X POST "localhost:9200/products/_search" -H 'Content-Type: application/json' -d'
+{
+  "query": { "match": { "name": "laptop" } }
+}'
+
+# Delete by query
+curl -X POST "localhost:9200/products/_delete_by_query" -H 'Content-Type: application/json' -d'
+{
+  "query": { "term": { "price": 0 } }
+}'</code></pre><h3 id="sec-bulk-import">Bulk Import</h3>
+<pre><code class="language-bash">curl -X POST "localhost:9200/_bulk" -H 'Content-Type: application/json' --data-binary "@bulk_data.json"</code></pre><h3 id="sec-export-data">Export Data</h3>
+<pre><code class="language-bash"># Export to file
+curl -X POST "localhost:9200/products/_search?size=10000" -H 'Content-Type: application/json' -d'
+{
+  "query": { "match_all": {} }
+}' &gt; products_export.json</code></pre><h3 id="sec-backup-with-snapshot">Backup with Snapshot</h3>
+<pre><code class="language-bash"># Register repository
+curl -X PUT "localhost:9200/_snapshot/my_backup" -H 'Content-Type: application/json' -d'
+{
+  "type": "fs",
+  "settings": { "location": "/mount/backups/my_backup" }
+}'
+
+# Create snapshot
+curl -X PUT "localhost:9200/_snapshot/my_backup/snapshot_1?wait_for_completion=true"
+
+# Restore snapshot
+curl -X POST "localhost:9200/_snapshot/my_backup/snapshot_1/_restore" -H 'Content-Type: application/json' -d'
+{
+  "indices": "products",
+  "ignore_unavailable": true,
+  "include_global_state": false
+}'</code></pre><h3 id="sec-node-maintenance">Node Maintenance</h3>
+<pre><code class="language-bash"># Exclude node from allocation
+curl -X PUT "localhost:9200/_cluster/settings" -H 'Content-Type: application/json' -d'
+{
+  "transient": {
+    "cluster.routing.allocation.exclude._name": "node-1"
+  }
+}'
+
+# Enable shard allocation
+curl -X PUT "localhost:9200/_cluster/settings" -H 'Content-Type: application/json' -d'
+{
+  "transient": {
+    "cluster.routing.allocation.enable": "all"
+  }
+}'</code></pre><h3 id="sec-clean-up">Clean Up</h3>
+<pre><code class="language-bash"># Delete old indices by date
+curl -X DELETE "localhost:9200/logs-2023*"
+
+# Clear cache
+curl -X POST "localhost:9200/_cache/clear"
+
+# Force merge
+curl -X POST "localhost:9200/products/_forcemerge?max_num_segments=1"</code></pre><h2 id="sec-quick-reference-card">Quick Reference Card</h2>
+<div class="tablebox"><table>
+<thead>
+<tr class="header">
+<th>Operation</th>
+<th>Command</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>View health</td>
+<td><code>GET /_cluster/health</code></td>
+</tr>
+<tr class="even">
+<td>List indices</td>
+<td><code>GET /_cat/indices</code></td>
+</tr>
+<tr class="odd">
+<td>Search all</td>
+<td><code>GET /_search</code></td>
+</tr>
+<tr class="even">
+<td>Count docs</td>
+<td><code>GET /index/_count</code></td>
+</tr>
+<tr class="odd">
+<td>Delete index</td>
+<td><code>DELETE /index</code></td>
+</tr>
+<tr class="even">
+<td>Refresh index</td>
+<td><code>POST /index/_refresh</code></td>
+</tr>
+<tr class="odd">
+<td>Clear cache</td>
+<td><code>POST /_cache/clear</code></td>
+</tr>
+<tr class="even">
+<td>Node stats</td>
+<td><code>GET /_nodes/stats</code></td>
+</tr>
+</tbody>
+</table>
+</div><p><strong>Useful Query Patterns:</strong></p>
+<pre><code class="language-json">// Full-text search
+{ "match": { "field": "text" } }
+
+// Exact match
+{ "term": { "field.keyword": "value" } }
+
+// Range
+{ "range": { "price": { "gte": 10 } } }
+
+// Bool combination
+{ "bool": { "must": [], "filter": [], "must_not": [] } }
+
+// Aggregation
+{ "aggs": { "name": { "terms": { "field": "field.keyword" } } } }</code></pre><p><strong>Pro Tips:</strong></p>
+<ol type="1">
+<li>Always use <code>?pretty</code> for readable JSON output</li>
+<li>Set <code>size=0</code> when only aggregations are needed</li>
+<li>Use <code>_source</code> filtering to reduce response size</li>
+<li>Prefer <code>keyword</code> over <code>text</code> for exact matches</li>
+<li>Monitor shard sizes - keep between 10-50GB</li>
+<li>Use ILM (Index Lifecycle Management) for time-series data</li>
+<li>Enable slow logs in production</li>
+<li>Test queries with <code>?explain</code> for debugging</li>
+</ol>
+
+<p>This cheatsheet covers the most common Elasticsearch operations. For detailed documentation, visit: [<a href="https://www.elastic.co/guide/en/elasticsearch/reference/current/index.html">https://www.elastic.co/guide/en/elasticsearch/reference/current/index.html</a></p>
+<!-- POST BODY END -->
+</div>
+<nav class="more-guides" aria-label="Related guides"><strong>More in Databases</strong><div><a href="../database-controls/">Database Hardening ↗</a><a href="../nosql/">NoSQL ↗</a><a href="../sql/">SQL ↗</a><a href="../../#cat-2">View all 13</a></div></nav><div class="neighbors" role="navigation" aria-label="Adjacent cheat sheets"><a rel="prev" href="../database-controls/"><small>← Previous</small><strong>Database Hardening</strong><span>Databases</span></a><a rel="next" href="../mariadb/"><small>Next →</small><strong>MariaDB</strong><span>Databases</span></a></div><a class="back" href="../../#library">← All cheat sheets</a></div>
+<aside id="outline"><b data-i="onThisPage">On this page</b><a href="#command-guide">Elasticsearch commands</a><a href="#working-examples">Query examples</a><a href="#sec-1-basic-concepts">1. Basic Concepts</a><a href="#sec-2-installation--setup">2. Installation &amp; Setup</a><a href="#sec-3-index-management">3. Index Management</a><a href="#sec-4-document-crud-operations">4. Document CRUD Operations</a><a href="#sec-5-mapping--data-types">5. Mapping &amp; Data Types</a><a href="#sec-6-query-dsl-basics">6. Query DSL Basics</a><a href="#sec-7-full-text-search-queries">7. Full-Text Search Queries</a><a href="#sec-8-term-level-queries">8. Term-Level Queries</a><a href="#sec-9-compound-queries">9. Compound Queries</a><a href="#sec-10-aggregations">10. Aggregations</a><a href="#sec-11-filters-vs-queries">11. Filters vs Queries</a><a href="#sec-12-sorting--pagination">12. Sorting &amp; Pagination</a><a href="#sec-13-analyzers--tokenizers">13. Analyzers &amp; Tokenizers</a><a href="#sec-14-index-settings">14. Index Settings</a><a href="#sec-15-reindexing--aliases">15. Reindexing &amp; Aliases</a><a href="#sec-16-performance-optimization">16. Performance Optimization</a><a href="#sec-17-monitoring--health">17. Monitoring &amp; Health</a><a href="#sec-18-security--authentication">18. Security &amp; Authentication</a><a href="#sec-19-common-rest-api-endpoints">19. Common REST API Endpoints</a><a href="#sec-20-useful-curl-examples">20. Useful cURL Examples</a><a href="#sec-quick-reference-card">Quick Reference Card</a></aside></div>
+<div class="floats"><button class="settings" aria-label="Reading settings" title="Settings"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 7h5m4 0h11M2 17h11m4 0h5"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg></button><a href="#top" aria-label="Back to top">↑</a></div>
+<dialog id="prefs"><div class="cap"><strong data-i="settings">Settings</strong><button data-close aria-label="Close">✕</button></div><div id="options"></div></dialog>
+<dialog id="zoom"><button data-close aria-label="Close">✕</button><img alt="Expanded diagram"></dialog>
+</main>
+<footer><div class="wrap"><div class="columns"><div><a class="brand" href="../../"><img src="../../assets/mark.svg" width="36" height="36" alt="">CheatNotes</a><p>Open-source references for programming, databases, and security.</p><a href="mailto:awjunaid@proton.me">awjunaid@proton.me</a></div><div><h2>Explore</h2><a href="../../#library">Cheat sheets</a><a href="../../#bookmarks">Bookmarks</a><a href="../../about/">About us</a></div><div><h2>Community</h2><a href="../../contribution/">Contribute</a><a href="../../contact/">Contact</a><a href="https://github.com/cheatnotes/cheatnotes">GitHub ↗</a></div><div><h2>Policies</h2><a href="../../privacy-policy/">Privacy policy</a><a href="../../terms-and-conditions/">Terms and conditions</a><a href="https://github.com/cheatnotes/cheatnotes/blob/main/SECURITY.md">Security policy ↗</a></div></div><div class="bottom"><span>© <span id="year">2026</span> Cheat Notes For Dummies</span><div><button id="sharelink">Copy page link</button><a href="#top">Back to top ↑</a></div></div></div></footer><div role="status" id="toast"></div><script defer src="../../assets/common.js"></script>
+<script src="../../assets/vendor/purify.js"></script>
+<script src="../../assets/vendor/marked.js"></script>
+<script src="../../assets/markdown.js"></script>
+<script src="../../assets/reader.js"></script><script>if(location.protocol==='file:')for(const a of document.links){const h=a.getAttribute('href');if(h && /^\.\.?\/[^#]*\/(?:#.*)?$|^\.\.?\/?(?:#.*)?$/.test(h))a.href=h.replace(/\/(?=#|$)/,'/index.html')}</script><script src="../../assets/header.js"></script><script src="../../assets/commands.js"></script><a class="support-fallback" href="https://www.buymeacoffee.com/awjunaid" target="_blank" rel="noopener noreferrer">Buy me a coffee ↗</a>
+<script defer data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="awjunaid" data-description="Support me on Buy me a coffee!" data-message="Support my work and help me create more free cybersecurity, programming, and technical resources." data-color="#FF5F5F" data-position="Right" data-x_margin="18" data-y_margin="18"></script></body></html>

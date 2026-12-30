@@ -1,0 +1,908 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="tR05lOekMlvyW2aQhkb6RSHb5uMJy-KS9ENMnnBA7nk" />
+<meta name="msvalidate.01" content="C478675322B3A175B29EBD6032D910E5" />
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TB678975"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docker Cheat Sheet | CheatNotes</title>
+<meta name="description" content="Docker cheat sheet. Build an image, publish a loopback port and inspect a running web container. Browse the guide or download the PDF.">
+<link rel="canonical" href="https://cheatnotes.github.io/cheatsheets/docker/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="theme-color" content="#f2fcf6">
+<meta name="application-name" content="CheatNotes">
+<meta name="author" content="CheatNotes">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="CheatNotes">
+<meta property="og:url" content="https://cheatnotes.github.io/cheatsheets/docker/">
+<meta property="og:title" content="Docker Cheat Sheet | CheatNotes">
+<meta property="og:description" content="Docker cheat sheet. Build an image, publish a loopback port and inspect a running web container. Browse the guide or download the PDF.">
+<meta property="og:image" content="https://cheatnotes.github.io/social-images/docker.png">
+<meta property="og:image:secure_url" content="https://cheatnotes.github.io/social-images/docker.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Docker Cheat Sheet by CheatNotes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Docker Cheat Sheet | CheatNotes">
+<meta name="twitter:description" content="Docker cheat sheet. Build an image, publish a loopback port and inspect a running web container. Browse the guide or download the PDF.">
+<meta name="twitter:image" content="https://cheatnotes.github.io/social-images/docker-twitter.png">
+<meta name="twitter:image:alt" content="Docker Cheat Sheet by CheatNotes">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Docker Cheat Sheet", "description": "Docker cheat sheet. Build an image, publish a loopback port and inspect a running web container. Browse the guide or download the PDF.", "url": "https://cheatnotes.github.io/cheatsheets/docker/", "mainEntityOfPage": "https://cheatnotes.github.io/cheatsheets/docker/", "author": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/"}, "image": "https://cheatnotes.github.io/social-images/docker.png", "inLanguage": "en", "keywords": ["Docker Cheat Sheet", "DevOps Tools", "Docker examples", "Docker reference"], "articleSection": "DevOps Tools", "publisher": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/", "logo": "https://cheatnotes.github.io/assets/apple-touch-icon.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CheatNotes", "item": "https://cheatnotes.github.io/"}, {"@type": "ListItem", "position": 2, "name": "DevOps Tools", "item": "https://cheatnotes.github.io/#cat-8"}, {"@type": "ListItem", "position": 3, "name": "Docker Cheat Sheet", "item": "https://cheatnotes.github.io/cheatsheets/docker/"}]}]}</script>
+<link rel="stylesheet" href="../../assets/site.css"><meta name="keywords" content="Docker Cheat Sheet, DevOps Tools, Docker examples, Docker reference"><link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/markdown.css">
+<link rel="stylesheet" href="../../assets/header.css">
+<link rel="stylesheet" href="../../assets/commands.css"></head>
+<body id="top">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TB678975" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<header class="mast"><div class="wrap">
+<a class="brand" href="../../" aria-label="CheatNotes home"><img src="../../assets/mark.svg" width="36" height="36" alt=""><span>Cheat<b>Notes</b></span></a>
+<nav aria-label="Main" id="main-nav"><a id="browse" aria-current="true" href="../../#library"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m16 6 4 14" />
+  <path d="M12 6v14" />
+  <path d="M8 8v12" />
+  <path d="M4 4v16" />
+</svg>Cheat sheets</a><a id="saved" href="../../#bookmarks"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+</svg>Bookmarks<span id="count"></span></a><a  href="../../contribution/">Contribute</a><a id="about" href="../../about/">About</a><a class="reach" href="../../contact/">Contact</a></nav>
+<div class="head-tools"><a class="head-find" aria-label="Search cheat sheets" title="Search cheat sheets" href="../../#find-"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" />
+</svg></a>
+<a class="github" href="https://github.com/cheatnotes/cheatnotes.github.io" target="_blank" rel="noopener" aria-label="GitHub repository"><img src="../../assets/github.svg" width="19" height="19" alt=""><span>GitHub</span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg></a>
+<button class="menu-btn" aria-controls="main-nav" aria-expanded="false" aria-label="Open navigation"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <line x1="4" x2="20" y1="12" y2="12" />
+  <line x1="4" x2="20" y1="6" y2="6" />
+  <line x1="4" x2="20" y1="18" y2="18" />
+</svg></button></div>
+</div></header>
+<main id="reader" data-slug="docker">
+<div id="progressline"></div>
+<div class="strip"><div class="crumbs"><a href="../../">Home</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><a href="../../#cat-8">DevOps Tools</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><strong>Docker</strong></div>
+<div class="controls"><button id="sides" data-i="docsBtn">Docs</button><button id="tocToggle" data-i="onThisPage">On this page</button><button id="theme">Light</button><button class="settings" data-i="settings">Settings</button></div></div>
+<div class="columns3">
+<aside id="libraryside" aria-label="Cheat sheet navigation"><div class="libhead"><div class="tabbar"><button id="libtab" aria-pressed="true">Library · 182</button><button id="topictab" aria-pressed="false">Topics</button></div><label class="libsearch"><i class="glyph search-icon"></i><input type="search" id="filtertopic" autocomplete="off" aria-label="Search cheat sheets" placeholder="Search sheets…"></label></div><div id="directory"><details data-category="Programming"><summary>Programming<span>27</span></summary><a href="../assembly-language/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../c/"><img src="../../assets/c.svg" width="17" height="17" alt="">C</a><a href="../csharp/"><img src="../../assets/csharp.svg" width="17" height="17" alt="">C#</a><a href="../cpp/"><img src="../../assets/cplusplus.svg" width="17" height="17" alt="">C++</a><a href="../dart/"><img src="../../assets/dart.svg" width="17" height="17" alt="">Dart</a><a href="../erlang/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Erlang</a><a href="../fortran/"><img src="../../assets/icons/sigma.svg" width="17" height="17" alt="">Fortran</a><a href="../go/"><img src="../../assets/go.svg" width="17" height="17" alt="">Go</a><a href="../java/"><img src="../../assets/java.svg" width="17" height="17" alt="">Java</a><a href="../javascript/"><img src="../../assets/javascript.svg" width="17" height="17" alt="">JavaScript</a><a href="../json/"><img src="../../assets/icons/braces.svg" width="17" height="17" alt="">JSON</a><a href="../julia/"><img src="../../assets/icons/orbit.svg" width="17" height="17" alt="">Julia</a><a href="../kotlin/"><img src="../../assets/kotlin.svg" width="17" height="17" alt="">Kotlin</a><a href="../mastering-python/"><img src="../../assets/icons/book-marked.svg" width="17" height="17" alt="">Mastering Python</a><a href="../matlab/"><img src="../../assets/icons/chart-spline.svg" width="17" height="17" alt="">MATLAB</a><a href="../perl/"><img src="../../assets/perl.svg" width="17" height="17" alt="">Perl</a><a href="../php/"><img src="../../assets/php.svg" width="17" height="17" alt="">PHP</a><a href="../powershell-reference/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">PowerShell Essentials</a><a href="../python/"><img src="../../assets/python.svg" width="17" height="17" alt="">Python</a><a href="../r/"><img src="../../assets/icons/chart-scatter.svg" width="17" height="17" alt="">R</a><a href="../ruby/"><img src="../../assets/ruby.svg" width="17" height="17" alt="">Ruby</a><a href="../rust/"><img src="../../assets/rust.svg" width="17" height="17" alt="">Rust</a><a href="../secure-scripting/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">Secure Scripting</a><a href="../swift/"><img src="../../assets/swift.svg" width="17" height="17" alt="">Swift</a><a href="../typescript/"><img src="../../assets/typescript.svg" width="17" height="17" alt="">TypeScript</a><a href="../webassembly/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">WebAssembly</a><a href="../windows-batch/"><img src="../../assets/icons/file-code.svg" width="17" height="17" alt="">Windows Batch</a></details><details data-category="Databases"><summary>Databases<span>13</span></summary><a href="../database-controls/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Hardening</a><a href="../elasticsearch/"><img src="../../assets/elasticsearch.svg" width="17" height="17" alt="">Elasticsearch</a><a href="../mariadb/"><img src="../../assets/mariadb.svg" width="17" height="17" alt="">MariaDB</a><a href="../mongodb/"><img src="../../assets/mongodb.svg" width="17" height="17" alt="">MongoDB</a><a href="../mysql/"><img src="../../assets/mysql.svg" width="17" height="17" alt="">MySQL</a><a href="../nosql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">NoSQL</a><a href="../oracledb/"><img src="../../assets/oracle.svg" width="17" height="17" alt="">Oracle Database</a><a href="../postgresql/"><img src="../../assets/postgresql.svg" width="17" height="17" alt="">PostgreSQL</a><a href="../redis/"><img src="../../assets/redis.svg" width="17" height="17" alt="">Redis</a><a href="../query-design/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">Secure Query Design</a><a href="../sql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">SQL</a><a href="../mssql/"><img src="../../assets/microsoftsqlserver.svg" width="17" height="17" alt="">SQL Server</a><a href="../sqlite/"><img src="../../assets/sqlite.svg" width="17" height="17" alt="">SQLite</a></details><details data-category="Security"><summary>Security<span>25</span></summary><a href="../access-models/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Access Control Models</a><a href="../cryptography/"><img src="../../assets/icons/lock-keyhole.svg" width="17" height="17" alt="">Applied Cryptography</a><a href="../assessment-scope/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Assessment Scope</a><a href="../defensive-tools/"><img src="../../assets/icons/shield-plus.svg" width="17" height="17" alt="">Defensive Security Tools</a><a href="../dependency-audits/"><img src="../../assets/icons/package-check.svg" width="17" height="17" alt="">Dependency Audits</a><a href="../forensic-response/"><img src="../../assets/icons/fingerprint.svg" width="17" height="17" alt="">Forensic Response</a><a href="../framework-controls/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">Framework Security</a><a href="../hardware-controls/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Hardware Protection</a><a href="../js-sql-injection/"><img src="../../assets/icons/file-lock-2.svg" width="17" height="17" alt="">JavaScript SQL Safety</a><a href="../layer-2-security/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Layer 2 Security</a><a href="../layered-controls/"><img src="../../assets/icons/shield.svg" width="17" height="17" alt="">Layered Defenses</a><a href="../osint-ethics/"><img src="../../assets/icons/scale.svg" width="17" height="17" alt="">OSINT Ethics</a><a href="../owasp-checklist/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">OWASP Review Checklist</a><a href="../owasp-concepts/"><img src="../../assets/icons/book-open.svg" width="17" height="17" alt="">OWASP Risk Concepts</a><a href="../owasp-top-10/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">OWASP Top 10</a><a href="../privilege-review/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Privilege Review</a><a href="../responsible-reporting/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Responsible Disclosure</a><a href="../tool-governance/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Security Tool Controls</a><a href="../session-security/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Session Security</a><a href="../startup-audit/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">Startup Auditing</a><a href="../stored-sqli/"><img src="../../assets/icons/database-backup.svg" width="17" height="17" alt="">Stored SQL Injection Prevention</a><a href="../union-sql-injection-attack/"><img src="../../assets/icons/combine.svg" width="17" height="17" alt="">UNION SQL Injection Prevention</a><a href="../web-ctf/"><img src="../../assets/icons/flag.svg" width="17" height="17" alt="">Web CTF Defense</a><a href="../web-assessment/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Web Security Reviews</a><a href="../browser-security/"><img src="../../assets/icons/panels-top-left.svg" width="17" height="17" alt="">XSS Prevention</a></details><details data-category="Computer Science"><summary>Computer Science<span>11</span></summary><a href="../algorithms/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Algorithms &amp; Data Structures</a><a href="../assembly/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../binary-foundations/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Binary Foundations</a><a href="../computer-circuits/"><img src="../../assets/icons/circuit-board.svg" width="17" height="17" alt="">Computer Circuits</a><a href="../hardware/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Hardware</a><a href="../computer-organization/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Organization</a><a href="../computer-vision/"><img src="../../assets/icons/scan-eye.svg" width="17" height="17" alt="">Computer Vision</a><a href="../deep-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Deep Learning</a><a href="../large-language-models/"><img src="../../assets/icons/messages-square.svg" width="17" height="17" alt="">Large Language Models</a><a href="../local-mac/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Local MAC Addresses</a><a href="../machine-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Machine Learning</a></details><details data-category="Infrastructure"><summary>Infrastructure<span>13</span></summary><a href="../cisco-ios/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">Cisco IOS</a><a href="../cloud-systems/"><img src="../../assets/icons/cloud.svg" width="17" height="17" alt="">Cloud Systems</a><a href="../networking/"><img src="../../assets/icons/globe.svg" width="17" height="17" alt="">Computer Networking</a><a href="../container-controls/"><img src="../../assets/icons/container.svg" width="17" height="17" alt="">Container Security</a><a href="../devops/"><img src="../../assets/icons/infinity.svg" width="17" height="17" alt="">DevOps Engineering</a><a href="../industrial-security/"><img src="../../assets/icons/factory.svg" width="17" height="17" alt="">Industrial Security</a><a href="../ip-headers/"><img src="../../assets/icons/layers.svg" width="17" height="17" alt="">IP Packet Headers</a><a href="../network-boundaries/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Network Boundaries</a><a href="../service-ports/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Network Service Ports</a><a href="../tcp-ip/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">TCP/IP</a><a href="../tcpdump/"><img src="../../assets/icons/cable.svg" width="17" height="17" alt="">tcpdump</a><a href="../windows-cmd/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Windows CMD</a><a href="../wireshark/"><img src="../../assets/icons/activity.svg" width="17" height="17" alt="">Wireshark Filters</a></details><details data-category="Further Reading"><summary>Further Reading<span>8</span></summary><a href="../arp-defense/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">ARP Defense</a><a href="../database-systems/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Systems</a><a href="../kali-administration/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Kali Linux Administration</a><a href="../quantum-foundations/"><img src="../../assets/icons/atom.svg" width="17" height="17" alt="">Quantum Mechanics</a><a href="../search-operators/"><img src="../../assets/icons/search.svg" width="17" height="17" alt="">Search Operators</a><a href="../security-reporting/"><img src="../../assets/icons/file-check-2.svg" width="17" height="17" alt="">Security Assessment Reporting</a><a href="../social-engineering-defense/"><img src="../../assets/icons/users-round.svg" width="17" height="17" alt="">Social Engineering Defense</a><a href="../human-brain/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">The Human Brain</a></details><details data-category="Frameworks"><summary>Frameworks<span>20</span></summary><a href="../angular/"><img src="../../assets/icons/fw-angular.svg" width="17" height="17" alt="">Angular</a><a href="../aspnet-core/"><img src="../../assets/icons/fw-aspnet-core.svg" width="17" height="17" alt="">ASP.NET Core</a><a href="../astro/"><img src="../../assets/icons/fw-astro.svg" width="17" height="17" alt="">Astro</a><a href="../django/"><img src="../../assets/icons/fw-django.svg" width="17" height="17" alt="">Django</a><a href="../express/"><img src="../../assets/icons/fw-express.svg" width="17" height="17" alt="">Express.js</a><a href="../fastapi/"><img src="../../assets/icons/fw-fastapi.svg" width="17" height="17" alt="">FastAPI</a><a href="../fastify/"><img src="../../assets/icons/fw-fastify.svg" width="17" height="17" alt="">Fastify</a><a href="../flask/"><img src="../../assets/icons/fw-flask.svg" width="17" height="17" alt="">Flask</a><a href="../flutter/"><img src="../../assets/icons/fw-flutter.svg" width="17" height="17" alt="">Flutter</a><a href="../laravel/"><img src="../../assets/icons/fw-laravel.svg" width="17" height="17" alt="">Laravel</a><a href="../nestjs/"><img src="../../assets/icons/fw-nestjs.svg" width="17" height="17" alt="">NestJS</a><a href="../nextjs/"><img src="../../assets/icons/fw-nextjs.svg" width="17" height="17" alt="">Next.js</a><a href="../nuxt/"><img src="../../assets/icons/fw-nuxt.svg" width="17" height="17" alt="">Nuxt</a><a href="../react/"><img src="../../assets/icons/fw-react.svg" width="17" height="17" alt="">React</a><a href="../rails/"><img src="../../assets/icons/fw-rails.svg" width="17" height="17" alt="">Ruby on Rails</a><a href="../solidjs/"><img src="../../assets/icons/fw-solidjs.svg" width="17" height="17" alt="">SolidJS</a><a href="../spring-boot/"><img src="../../assets/icons/fw-spring-boot.svg" width="17" height="17" alt="">Spring Boot</a><a href="../svelte/"><img src="../../assets/icons/fw-svelte.svg" width="17" height="17" alt="">Svelte</a><a href="../sveltekit/"><img src="../../assets/icons/fw-sveltekit.svg" width="17" height="17" alt="">SvelteKit</a><a href="../vue/"><img src="../../assets/icons/fw-vue.svg" width="17" height="17" alt="">Vue.js</a></details><details data-category="DevOps Tools" open><summary>DevOps Tools<span>20</span></summary><a href="../ansible/"><img src="../../assets/icons/ops-ansible.svg" width="17" height="17" alt="">Ansible</a><a href="../argo-cd/"><img src="../../assets/icons/ops-argo-cd.svg" width="17" height="17" alt="">Argo CD</a><a href="../caddy/"><img src="../../assets/icons/ops-caddy.svg" width="17" height="17" alt="">Caddy</a><a href="../circleci/"><img src="../../assets/icons/ops-circleci.svg" width="17" height="17" alt="">CircleCI</a><a href="../docker/" aria-current="page" class="current"><img src="../../assets/icons/ops-docker.svg" width="17" height="17" alt="">Docker</a><a href="../git/"><img src="../../assets/icons/ops-git.svg" width="17" height="17" alt="">Git</a><a href="../github-actions/"><img src="../../assets/icons/ops-github-actions.svg" width="17" height="17" alt="">GitHub Actions</a><a href="../gitlab-ci/"><img src="../../assets/icons/ops-gitlab-ci.svg" width="17" height="17" alt="">GitLab CI/CD</a><a href="../grafana/"><img src="../../assets/icons/ops-grafana.svg" width="17" height="17" alt="">Grafana</a><a href="../helm/"><img src="../../assets/icons/ops-helm.svg" width="17" height="17" alt="">Helm</a><a href="../jenkins/"><img src="../../assets/icons/ops-jenkins.svg" width="17" height="17" alt="">Jenkins</a><a href="../kubernetes/"><img src="../../assets/icons/ops-kubernetes.svg" width="17" height="17" alt="">Kubernetes</a><a href="../nginx/"><img src="../../assets/icons/ops-nginx.svg" width="17" height="17" alt="">NGINX</a><a href="../opentelemetry/"><img src="../../assets/icons/ops-opentelemetry.svg" width="17" height="17" alt="">OpenTelemetry</a><a href="../opentofu/"><img src="../../assets/icons/ops-opentofu.svg" width="17" height="17" alt="">OpenTofu</a><a href="../podman/"><img src="../../assets/icons/ops-podman.svg" width="17" height="17" alt="">Podman</a><a href="../prometheus/"><img src="../../assets/icons/ops-prometheus.svg" width="17" height="17" alt="">Prometheus</a><a href="../pulumi/"><img src="../../assets/icons/ops-pulumi.svg" width="17" height="17" alt="">Pulumi</a><a href="../terraform/"><img src="../../assets/icons/ops-terraform.svg" width="17" height="17" alt="">Terraform</a><a href="../traefik/"><img src="../../assets/icons/ops-traefik.svg" width="17" height="17" alt="">Traefik</a></details><details data-category="Cloud"><summary>Cloud<span>20</span></summary><a href="../linode/"><img src="../../assets/icons/cl-linode.svg" width="17" height="17" alt="">Akamai Linode</a><a href="../alibaba-cloud/"><img src="../../assets/icons/cl-alibaba-cloud.svg" width="17" height="17" alt="">Alibaba Cloud</a><a href="../aws/"><img src="../../assets/icons/cl-aws.svg" width="17" height="17" alt="">AWS</a><a href="../backblaze/"><img src="../../assets/icons/cl-backblaze.svg" width="17" height="17" alt="">Backblaze B2</a><a href="../cloudflare/"><img src="../../assets/icons/cl-cloudflare.svg" width="17" height="17" alt="">Cloudflare Workers</a><a href="../digitalocean/"><img src="../../assets/icons/cl-digitalocean.svg" width="17" height="17" alt="">DigitalOcean</a><a href="../firebase/"><img src="../../assets/icons/cl-firebase.svg" width="17" height="17" alt="">Firebase Hosting</a><a href="../google-cloud/"><img src="../../assets/icons/cl-google-cloud.svg" width="17" height="17" alt="">Google Cloud</a><a href="../hetzner/"><img src="../../assets/icons/cl-hetzner.svg" width="17" height="17" alt="">Hetzner Cloud</a><a href="../ibm-cloud/"><img src="../../assets/icons/cl-ibm-cloud.svg" width="17" height="17" alt="">IBM Cloud</a><a href="../azure/"><img src="../../assets/icons/cl-azure.svg" width="17" height="17" alt="">Microsoft Azure</a><a href="../netlify/"><img src="../../assets/icons/cl-netlify.svg" width="17" height="17" alt="">Netlify</a><a href="../openstack/"><img src="../../assets/icons/cl-openstack.svg" width="17" height="17" alt="">OpenStack</a><a href="../oracle-cloud/"><img src="../../assets/icons/cl-oracle-cloud.svg" width="17" height="17" alt="">Oracle Cloud Infrastructure</a><a href="../railway/"><img src="../../assets/icons/cl-railway.svg" width="17" height="17" alt="">Railway</a><a href="../render/"><img src="../../assets/icons/cl-render.svg" width="17" height="17" alt="">Render</a><a href="../snowflake/"><img src="../../assets/icons/cl-snowflake.svg" width="17" height="17" alt="">Snowflake</a><a href="../supabase/"><img src="../../assets/icons/cl-supabase.svg" width="17" height="17" alt="">Supabase</a><a href="../vercel/"><img src="../../assets/icons/cl-vercel.svg" width="17" height="17" alt="">Vercel</a><a href="../vultr/"><img src="../../assets/icons/cl-vultr.svg" width="17" height="17" alt="">Vultr</a></details><details data-category="AI Development"><summary>AI Development<span>25</span></summary><a href="../ai-agents/"><img src="../../assets/icons/cl-ai-agents.svg" width="17" height="17" alt="">AI Agents</a><a href="../ai-coding/"><img src="../../assets/icons/cl-ai-coding.svg" width="17" height="17" alt="">AI-Assisted Coding</a><a href="../claude/"><img src="../../assets/icons/ai-claude.svg" width="17" height="17" alt="">Claude API</a><a href="../claude-code/"><img src="../../assets/icons/ai-claude-code.svg" width="17" height="17" alt="">Claude Code</a><a href="../cursor/"><img src="../../assets/icons/ai-cursor.svg" width="17" height="17" alt="">Cursor</a><a href="../gemini/"><img src="../../assets/icons/ai-gemini.svg" width="17" height="17" alt="">Google Gemini API</a><a href="../gradio/"><img src="../../assets/icons/ai-gradio.svg" width="17" height="17" alt="">Gradio</a><a href="../hugging-face/"><img src="../../assets/icons/ai-hugging-face.svg" width="17" height="17" alt="">Hugging Face Transformers</a><a href="../keras/"><img src="../../assets/icons/ai-keras.svg" width="17" height="17" alt="">Keras</a><a href="../langchain/"><img src="../../assets/icons/ai-langchain.svg" width="17" height="17" alt="">LangChain</a><a href="../langgraph/"><img src="../../assets/icons/ai-langgraph.svg" width="17" height="17" alt="">LangGraph</a><a href="../mlflow/"><img src="../../assets/icons/ai-mlflow.svg" width="17" height="17" alt="">MLflow</a><a href="../mcp/"><img src="../../assets/icons/cl-mcp.svg" width="17" height="17" alt="">Model Context Protocol</a><a href="../n8n/"><img src="../../assets/icons/ai-n8n.svg" width="17" height="17" alt="">n8n</a><a href="../ollama/"><img src="../../assets/icons/ai-ollama.svg" width="17" height="17" alt="">Ollama</a><a href="../onnx/"><img src="../../assets/icons/ai-onnx.svg" width="17" height="17" alt="">ONNX Runtime</a><a href="../openai/"><img src="../../assets/icons/ai-openai.svg" width="17" height="17" alt="">OpenAI Responses API</a><a href="../opencv/"><img src="../../assets/icons/ai-opencv.svg" width="17" height="17" alt="">OpenCV</a><a href="../pytorch/"><img src="../../assets/icons/ai-pytorch.svg" width="17" height="17" alt="">PyTorch</a><a href="../qdrant/"><img src="../../assets/icons/ai-qdrant.svg" width="17" height="17" alt="">Qdrant</a><a href="../rag/"><img src="../../assets/icons/cl-rag.svg" width="17" height="17" alt="">Retrieval-Augmented Generation</a><a href="../scikit-learn/"><img src="../../assets/icons/ai-scikit-learn.svg" width="17" height="17" alt="">scikit-learn</a><a href="../streamlit/"><img src="../../assets/icons/ai-streamlit.svg" width="17" height="17" alt="">Streamlit</a><a href="../tensorflow/"><img src="../../assets/icons/ai-tensorflow.svg" width="17" height="17" alt="">TensorFlow</a><a href="../token-efficiency/"><img src="../../assets/icons/cl-token-efficiency.svg" width="17" height="17" alt="">Token Efficiency</a></details></div><div id="topiclinks" hidden><a href="#command-guide">Docker commands</a><a href="#dockerfile">Dockerfile</a><a href="#ref-1-practice-lab">Practice lab</a><a href="#ref-3-docker-reference">Docker reference</a><a href="#ref-4-optimize">Optimize</a><a href="#ref-8-network">Network</a><a href="#ref-17-gettingstarted">Gettingstarted</a><a href="#ref-19-volumes">Volumes</a><a href="#ref-25-variables">Variables</a><a href="#ref-35-multi-stage">Multi stage</a><a href="#ref-43-bind-mounts">Bind mounts</a><a href="#ref-51-runmetrics">Runmetrics</a><a href="#ref-60-best-practices">Best practices</a><a href="#ref-70-startup-order">Startup order</a><a href="#ref-73-port-publishing">Port publishing</a><a href="#ref-79-firewall-nftables">Firewall nftables</a><a href="#ref-83-environment-variables">Environment variables</a><a href="#ref-84-envvars">Envvars</a><a href="#ref-102-sources-and-reuse">Sources and reuse</a></div><small role="status" id="none" hidden data-i="noMatches">No matches.</small></aside>
+<div id="paper"><div class="banner">
+<a class="eyebrow" href="../../#cat-8"><img src="../../assets/icons/ops-docker.svg" alt="">DevOps Tools</a><h1>Docker Cheat Sheet<span>.</span></h1>
+<p>Build an image, publish a loopback port and inspect a running web container.</p>
+<div class="controls"><span class="filetag">HTML</span><a href="README.md"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M10 12.5 8 15l2 2.5" />
+  <path d="m14 12.5 2 2.5-2 2.5" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z" />
+</svg><span data-i="viewSource">View source</span></a><a href="docker-cheat-sheet.pdf" download><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <polyline points="7 10 12 15 17 10" />
+  <line x1="12" x2="12" y1="15" y2="3" />
+</svg>PDF</a><a download="docker-starter.zip" href="starter.zip">Starter ZIP</a><a href="reference-sources.zip" download>Sources</a><button id="share" data-i="copyLink">Copy link</button><button id="mark">Bookmark</button></div></div>
+
+<div id="docbody" class="markdown-body">
+<!-- POST BODY START -->
+<p>Build an image, publish a loopback port and inspect a running web container.</p>
+<section id="cli-reference"><h2 id="command-guide">Docker commands</h2><p>Use Docker Engine and Compose v2. Examples use nginx:alpine, a local Dockerfile, compose.yaml and a service named web. Check the selected daemon before making changes.</p><p>Choose individual Bash examples by task. These are independent recipes, not a script to run in order. Replace sample names and IDs before use. Check covers inspection and diagnostics. Change includes local writes, service actions and deployments. Remove marks cleanup that can delete data. Verify the target and backups first.</p><p><a href="https://docs.docker.com/reference/cli/docker/">Official reference</a> · 46 commands</p><div class="cli-jump"><a href="#cli-group-0">Engine and images</a><a href="#cli-group-1">Run and diagnose</a><a href="#cli-group-2">Storage and networking</a><a href="#cli-group-3">Compose lifecycle</a></div><div class="cli-group"><h3 id="cli-group-0">Engine and images</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Compare client and server API versions.</p><pre><code class="language-bash">docker version</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Identify the active daemon.</p><pre><code class="language-bash">docker context ls</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect storage, architecture and runtime.</p><pre><code class="language-bash">docker info</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Locate space used by layers, volumes and cache.</p><pre><code class="language-bash">docker system df -v</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Download the example image.</p><pre><code class="language-bash">docker pull nginx:alpine</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Record immutable image identifiers.</p><pre><code class="language-bash">docker image ls --digests</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check entrypoint, ports and labels.</p><pre><code class="language-bash">docker image inspect nginx:alpine</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Review layer sizes and build history.</p><pre><code class="language-bash">docker history nginx:alpine</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Build with a refreshed base image.</p><pre><code class="language-bash">docker build --pull -t demo/web:1 .</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Load a single target architecture locally.</p><pre><code class="language-bash">docker buildx build --platform linux/amd64 --load -t demo/web:amd64 .</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Assign a registry-qualified tag.</p><pre><code class="language-bash">docker tag demo/web:1 registry.example.com/team/web:1</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Authenticate interactively using a credential helper.</p><pre><code class="language-bash">docker login registry.example.com</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Publish the tagged image.</p><pre><code class="language-bash">docker push registry.example.com/team/web:1</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Export an image with its layers.</p><pre><code class="language-bash">docker save -o web.tar demo/web:1</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Import a trusted image archive.</p><pre><code class="language-bash">docker load -i web.tar</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-1">Run and diagnose</h3><div class="cli-item" data-effect="Change"><p><strong>Change</strong> Expose HTTP on loopback only.</p><pre><code class="language-bash">docker run -d --name web -p 127.0.0.1:8080:80 nginx:alpine</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Include stopped containers.</p><pre><code class="language-bash">docker ps -a --filter name=web</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check the bound host port.</p><pre><code class="language-bash">docker port web</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect recent startup messages.</p><pre><code class="language-bash">docker logs --tail 100 --timestamps web</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Follow new output until Ctrl+C.</p><pre><code class="language-bash">docker logs -f --since 5m web</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Read the most recent exit code.</p><pre><code class="language-bash">docker inspect -f &#x27;{{.State.ExitCode}}&#x27; web</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Sample resource consumption.</p><pre><code class="language-bash">docker stats --no-stream web</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> List running processes.</p><pre><code class="language-bash">docker top web</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Test the configuration inside the running container.</p><pre><code class="language-bash">docker exec web nginx -t</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Copy configuration to a local file.</p><pre><code class="language-bash">docker cp web:/etc/nginx/nginx.conf ./nginx-copy.conf</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Identify changes to the writable layer.</p><pre><code class="language-bash">docker diff web</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Watch lifecycle events until interrupted.</p><pre><code class="language-bash">docker events --filter container=web</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Restart the existing container with its current configuration.</p><pre><code class="language-bash">docker restart web</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Allow a graceful shutdown before forced termination.</p><pre><code class="language-bash">docker stop -t 20 web</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Restart a stopped container.</p><pre><code class="language-bash">docker start web</code></pre></div>
+<div class="cli-item" data-effect="Remove"><p><strong>Remove</strong> Remove a stopped container and its writable layer.</p><pre><code class="language-bash">docker rm web</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-2">Storage and networking</h3><div class="cli-item" data-effect="Change"><p><strong>Change</strong> Create a user-defined network.</p><pre><code class="language-bash">docker network create appnet</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Attach an existing container.</p><pre><code class="language-bash">docker network connect appnet web</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check members and address allocation.</p><pre><code class="language-bash">docker network inspect appnet</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Create a named volume.</p><pre><code class="language-bash">docker volume create site-data</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect the driver and mount metadata.</p><pre><code class="language-bash">docker volume inspect site-data</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Read volume contents from a disposable container.</p><pre><code class="language-bash">docker run --rm -v site-data:/data:ro alpine ls -la /data</code></pre></div>
+<div class="cli-item" data-effect="Remove"><p><strong>Remove</strong> Delete an unused volume only after confirming its contents are disposable.</p><pre><code class="language-bash">docker volume rm site-data</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-3">Compose lifecycle</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Validate the resolved project without printing secrets.</p><pre><code class="language-bash">docker compose config --quiet</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> List resolved service names.</p><pre><code class="language-bash">docker compose config --services</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Rebuild and start the stack.</p><pre><code class="language-bash">docker compose up -d --build</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check service state and health.</p><pre><code class="language-bash">docker compose ps -a</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Read one service log.</p><pre><code class="language-bash">docker compose logs --tail 80 web</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Query a running service without a TTY.</p><pre><code class="language-bash">docker compose exec -T web nginx -v</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Stop services while retaining containers.</p><pre><code class="language-bash">docker compose stop</code></pre></div>
+<div class="cli-item" data-effect="Remove"><p><strong>Remove</strong> Remove project containers and default networks. Named volumes remain by default.</p><pre><code class="language-bash">docker compose down</code></pre></div>
+</div></section>
+<h2 id="quick-reference">Quick reference</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>FROM</code></td>
+<td>Base image</td>
+</tr>
+<tr>
+<td><code>RUN</code></td>
+<td>Build-time shell command</td>
+</tr>
+<tr>
+<td><code>EXPOSE</code></td>
+<td>Documentation of the container port</td>
+</tr>
+<tr>
+<td><code>-p</code></td>
+<td>Publish a host port</td>
+</tr>
+</tbody></table>
+<h2 id="before-you-start">Before you start</h2>
+<p>Docker Engine or Docker Desktop with Linux containers, plus curl. Use an empty directory as the build context.</p>
+<p>Extract the Starter ZIP or save the files below with the indicated paths. Shell examples use a POSIX terminal.</p>
+<h2 id="starter-files">Starter files</h2>
+<h3 id="dockerfile"><code>Dockerfile</code></h3>
+<pre><code class="language-dockerfile">FROM nginx:alpine
+RUN printf '%s\n' 'CheatNotes release 1' &gt; /usr/share/nginx/html/index.html
+EXPOSE 80
+</code></pre>
+<h2 id="build-and-serve">Build and serve</h2>
+<pre><code class="language-bash">docker build -t notes-web:1 .
+docker run -d --name notes-web -p 127.0.0.1:8080:80 notes-web:1
+curl -fsS http://127.0.0.1:8080/
+</code></pre>
+<p>Look for <code>CheatNotes release 1</code>. The address before the first colon limits the published port to this host. The process listens on 80 inside the container.</p>
+<h2 id="inspect-and-release-resources">Inspect and release resources</h2>
+<pre><code class="language-bash">docker port notes-web
+docker logs --tail 10 notes-web
+docker inspect --format '{{.State.Status}}' notes-web
+docker stop notes-web
+docker rm notes-web
+</code></pre>
+<p>The access log should include your GET request. Removing the stopped container leaves the tagged image available for another run.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<p><strong>Address in use</strong> — Choose a different host port such as 8081. Keep the final 80 unchanged.</p>
+<p><strong>Old response</strong> — Rebuilding a tag does not replace a running container. Create a fresh container from the new build. Pin the base digest for repeatable releases.</p>
+<h2 id="further-reading">Further reading</h2>
+<p><a href="https://docs.docker.com/reference/dockerfile/">Docker documentation</a></p>
+
+<h2 id="ref-1-practice-lab">Practice lab</h2>
+<h3 id="ref-2-a-tiny-edit-triggers-a-long-build">A tiny edit triggers a long build</h3>
+<p>Build twice with identical inputs, then change just an application file. Inspect which layer first misses cache. Copy dependency manifests before application code and keep unrelated files outside the build context. Compare timings across equivalent warm builds.</p>
+<h2 id="ref-3-docker-reference">Docker reference</h2>
+<p>The following sections adapt project documentation. Examples are independent excerpts and may require the surrounding setup in their linked sources.</p>
+<h2 id="ref-4-optimize">Optimize</h2>
+<p><a href="https://github.com/docker/docs/blob/main/content/manuals/build/cache/optimize.md">Source · docker/docs</a></p>
+<p>When building with Docker, a layer is reused from the build cache if the instruction and the files it depends on hasn't changed since it was previously built. Reusing layers from the cache speeds up the build process because Docker doesn't have to rebuild the layer again.</p>
+<p>Order your layers: Putting the commands in your Dockerfile into a logical order can help you avoid unnecessary cache invalidation.</p>
+<p>Keep the context small: The context is the set of files and directories that are sent to the builder to process a build instruction. Keeping the context as small as possible reduces the amount of data that needs to be sent to the builder, and reduces the likelihood of cache invalidation.</p>
+<p>Use bind mounts: Bind mounts let you mount a file or directory from the host machine into the build container. Using bind mounts can help you avoid unnecessary layers in the image, which can slow down the build process.</p>
+<p>Use cache mounts: Cache mounts let you specify a persistent package cache to be used during builds. The persistent cache helps speed up build steps, especially steps that involve installing packages using a package manager. Having a persistent cache for packages means that even if you rebuild a layer, you only download new or changed packages.</p>
+<p>Use an external cache: An external cache lets you store build cache at a remote location. The external cache image can be shared between multiple builds, and across different environments.</p>
+<h3 id="ref-5-order-your-layers">Order your layers</h3>
+<p>Putting the commands in your Dockerfile into a logical order is a great place to start. Because a change causes a rebuild for steps that follow, try to make expensive steps appear near the beginning of the Dockerfile. Steps that change often should appear near the end of the Dockerfile, to avoid triggering rebuilds of layers that haven't changed.</p>
+<p>Consider the following example. A Dockerfile snippet that runs a JavaScript build from the source files in the current directory:</p>
+<pre><code class="language-dockerfile"># syntax=docker/dockerfile:1
+FROM node
+WORKDIR /app
+COPY . .          # Copy over all files in the current directory
+RUN npm install   # Install dependencies
+RUN npm build     # Run build
+</code></pre>
+<p>This Dockerfile is rather inefficient. Updating any file causes a reinstall of all dependencies every time you build the Docker image even if the dependencies didn't change since last time.</p>
+<p>Instead, the <code>COPY</code> command can be split in two. First, copy over the package management files (in this case, <code>package.json</code> and <code>yarn.lock</code>). Then, install the dependencies. Finally, copy over the project source code, which is subject to frequent change.</p>
+<pre><code class="language-dockerfile"># syntax=docker/dockerfile:1
+FROM node
+WORKDIR /app
+COPY package.json yarn.lock .    # Copy package management files
+RUN npm install                  # Install dependencies
+COPY . .                         # Copy over project files
+RUN npm build                    # Run build
+</code></pre>
+<p>By installing dependencies in earlier layers of the Dockerfile, there is no need to rebuild those layers when a project file has changed.</p>
+<h3 id="ref-6-keep-the-context-small">Keep the context small</h3>
+<p>The easiest way to make sure your context doesn't include unnecessary files is to create a <code>.dockerignore</code> file in the root of your build context. The <code>.dockerignore</code> file works similarly to <code>.gitignore</code> files, and lets you exclude files and directories from the build context.</p>
+<p>Ignore-rules specified in the <code>.dockerignore</code> file apply to the entire build context, including subdirectories. This means it's a rather coarse-grained mechanism, but it's a good way to exclude files and directories that you know you don't need in the build context, such as temporary files, log files, and build artifacts.</p>
+<h3 id="ref-7-use-bind-mounts">Use bind mounts</h3>
+<p>You might be familiar with bind mounts for when you run containers with <code>docker run</code> or Docker Compose. Bind mounts let you mount a file or directory from the host machine into a container.</p>
+<p>To use bind mounts in a build, you can use the <code>--mount</code> flag with the <code>RUN</code> instruction in your Dockerfile:</p>
+<pre><code class="language-dockerfile">FROM golang:latest
+WORKDIR /build
+RUN --mount=type=bind,target=. go build -o /app/hello
+</code></pre>
+<p>In this example, the current directory is mounted into the build container at <code>/build</code> before the <code>go build</code> command gets executed. The build output is written to <code>/app/hello</code>, which is outside the mount point. This distinction is important: the build output must be written outside the bind mount target, since the mount is read-only by default. The source code is available in the build container for the duration of that <code>RUN</code> instruction. When the instruction is done executing, the mounted files are not persisted in the final image, or in the build cache. Only the output of the <code>go build</code> command remains.</p>
+<p>The <code>COPY</code> and <code>ADD</code> instructions in a Dockerfile lets you copy files from the build context into the build container. Using bind mounts is beneficial for build cache optimization because you're not adding unnecessary layers to the cache. If you have build context that's on the larger side, and it's only used to generate an artifact, you're better off using bind mounts to temporarily mount the source code required to generate the artifact into the build. If you use <code>COPY</code> to add the files to the build container, BuildKit will include all of those files in the cache, even if the files aren't used in the final image.</p>
+<h2 id="ref-8-network">Network</h2>
+<p><a href="https://github.com/docker/docs/blob/main/content/manuals/engine/network/_index.md">Source · docker/docs</a></p>
+<p>Container networking refers to the ability for containers to connect to and communicate with each other, and with non-Docker network services.</p>
+<p>Containers have networking enabled by default, and they can make outgoing connections. A container has no information about what kind of network it's attached to, or whether its network peers are also Docker containers. A container only sees a network interface with an IP address, a gateway, a routing table, DNS services, and other networking details.</p>
+<p>When Docker Engine on Linux starts for the first time, it has a single built-in network called the "default bridge" network. When you run a container without the <code>--network</code> option, it is connected to the default bridge.</p>
+<p>Containers attached to the default bridge have access to network services outside the Docker host. They use "masquerading" which means, if the Docker host has Internet access, no additional configuration is needed for the container to have Internet access.</p>
+<h3 id="ref-9-user-defined-networks">User-defined networks</h3>
+<p>With the default configuration, containers attached to the default bridge network have unrestricted network access to each other using container IP addresses. They cannot refer to each other by name.</p>
+<p>It can be useful to separate groups of containers that should have full access to each other, but restricted access to containers in other groups.</p>
+<p>You can create custom, user-defined networks, and connect groups of containers to the same network. Once connected to a user-defined network, containers can communicate with each other using container IP addresses or container names.</p>
+<h3 id="ref-10-drivers">Drivers</h3>
+<p>Native Windows containers have a different set of drivers, see Windows container network drivers.</p>
+<h3 id="ref-11-connecting-to-multiple-networks">Connecting to multiple networks</h3>
+<p>Connecting a container to a network can be compared to connecting an Ethernet cable to a physical host. Just as a host can be connected to multiple Ethernet networks, a container can be connected to multiple Docker networks.</p>
+<p>For example, a frontend container may be connected to a bridge network with external access, and a <code>--internal</code> network to communicate with containers running backend services that do not need external network access.</p>
+<p>A container may also be connected to different types of network. For example, an <code>ipvlan</code> network to provide internet access, and a <code>bridge</code> network for access to local services.</p>
+<p>Containers can also share networking stacks, see Container networks.</p>
+<p>When sending packets, if the destination is an address in a directly connected network, packets are sent to that network. Otherwise, packets are sent to a default gateway for routing to their destination. In the example above, the <code>ipvlan</code> network's gateway must be the default gateway.</p>
+<p>The default gateway is selected by Docker, and may change whenever a container's network connections change. To make Docker choose a specific default gateway when creating the container or connecting a new network, set a gateway priority. See option <code>gw-priority</code> for the <code>docker run</code> and <code>docker network connect</code> commands.</p>
+<p>The default <code>gw-priority</code> is <code>0</code> and the gateway in the network with the highest priority is the default gateway. So, when a network should always be the default gateway, it is enough to set its <code>gw-priority</code> to <code>1</code>.</p>
+<pre><code class="language-console">$ docker run --network name=gwnet,gw-priority=1 --network anet1 --name myctr myimage
+$ docker network connect anet2 myctr
+</code></pre>
+<h3 id="ref-12-published-ports">Published ports</h3>
+<p>When you create or run a container using <code>docker create</code> or <code>docker run</code>, all ports of containers on bridge networks are accessible from the Docker host and other containers connected to the same network. Ports are not accessible from outside the host or, with the default configuration, from containers in other networks.</p>
+<p>Use the <code>--publish</code> or <code>-p</code> flag to make a port available outside the host, and to containers in other bridge networks.</p>
+<h3 id="ref-13-ip-address-and-hostname">IP address and hostname</h3>
+<p>When creating a network, IPv4 address allocation is enabled by default, it can be disabled using <code>--ipv4=false</code>. IPv6 address allocation can be enabled using <code>--ipv6</code>.</p>
+<pre><code class="language-console">$ docker network create --ipv6 --ipv4=false v6net
+</code></pre>
+<p>By default, the container gets an IP address for every Docker network it attaches to. A container receives an IP address out of the IP subnet of the network. The Docker daemon performs dynamic subnetting and IP address allocation for containers. Each network also has a default subnet mask and gateway.</p>
+<p>You can connect a running container to multiple networks, either by passing the <code>--network</code> flag multiple times when creating the container, or using the <code>docker network connect</code> command for already running containers. In both cases, you can use the <code>--ip</code> or <code>--ip6</code> flags to specify the container's IP address on that particular network.</p>
+<p>In the same way, a container's hostname defaults to be the container's ID in Docker. You can override the hostname using <code>--hostname</code>. When connecting to an existing network using <code>docker network connect</code>, you can use the <code>--alias</code> flag to specify an additional network alias for the container on that network.</p>
+<h3 id="ref-14-subnet-allocation">Subnet allocation</h3>
+<p>Docker networks can use either explicitly configured subnets or automatically allocated ones from default pools.</p>
+<h3 id="ref-15-explicit-subnet-configuration">Explicit subnet configuration</h3>
+<p>You can specify exact subnets when creating a network:</p>
+<pre><code class="language-console">$ docker network create --ipv6 --subnet 192.0.2.0/24 --subnet 2001:db8::/64 mynet
+</code></pre>
+<h3 id="ref-16-automatic-subnet-allocation">Automatic subnet allocation</h3>
+<p>When no <code>--subnet</code> option is provided, Docker automatically selects a subnet from predefined "default address pools". These pools can be configured in <code>/etc/docker/daemon.json</code>. Docker's built-in default is equivalent to:</p>
+<pre><code class="language-json">{
+  "default-address-pools": [
+    { "base": "172.17.0.0/16", "size": 16 },
+    { "base": "172.18.0.0/16", "size": 16 },
+    { "base": "172.19.0.0/16", "size": 16 },
+    { "base": "172.20.0.0/14", "size": 16 },
+    { "base": "172.24.0.0/14", "size": 16 },
+    { "base": "172.28.0.0/14", "size": 16 },
+    { "base": "192.168.0.0/16", "size": 20 }
+  ]
+}
+</code></pre>
+<h2 id="ref-17-gettingstarted">Gettingstarted</h2>
+<p><a href="https://github.com/docker/docs/blob/main/content/manuals/compose/gettingstarted.md">Source · docker/docs</a></p>
+<p>Using the Flask framework, the application features a hit counter in Redis, providing a practical example of how Docker Compose can be applied in web development scenarios. The concepts demonstrated here should be understandable even if you're not familiar with Python.</p>
+<h3 id="ref-18-prerequisites">Prerequisites</h3>
+<p>Installed the latest version of Docker Compose</p>
+<p>A basic understanding of Docker concepts and how Docker works</p>
+<p>Create a directory for the project:</p>
+<pre><code class="language-console">   $ mkdir compose-demo
+   $ cd compose-demo
+</code></pre>
+<p>Create <code>app.py</code> in your project directory and add the following:</p>
+<pre><code class="language-python">   import os
+   import redis
+   from flask import Flask
+
+   app = Flask(__name__)
+   cache = redis.Redis(
+       host=os.getenv("REDIS_HOST", "redis"),
+       port=int(os.getenv("REDIS_PORT", "6379")),
+   )
+
+   @app.route("/")
+   def hello():
+       count = cache.incr("hits")
+       return f"Hello from Docker! I have been seen {count} time(s).\n"
+</code></pre>
+<p>The app reads its Redis connection details from environment variables, with sensible defaults so it works out of the box.</p>
+<p>Create <code>requirements.txt</code> in your project directory and add the following:</p>
+<pre><code class="language-text">   flask
+   redis
+</code></pre>
+<p>Make sure the file is named <code>Dockerfile</code> with no extension. Some editors add <code>.txt</code> &gt; automatically, which causes the build to fail.</p>
+<p>Create a <code>.env</code> file to hold configuration values:</p>
+<pre><code class="language-text">   APP_PORT=8000
+   REDIS_HOST=redis
+   REDIS_PORT=6379
+</code></pre>
+<p>Change values across environments without editing YAML</p>
+<p>Avoid committing secrets to version control</p>
+<p>Reuse values across multiple services</p>
+<p>Create a <code>.dockerignore</code> file to keep unnecessary files out of your build context:</p>
+<pre><code class="language-text">   .env
+   *.pyc
+   __pycache__
+   redis-data
+</code></pre>
+<p>Docker sends everything in your project directory to the daemon when it builds an image. Without <code>.dockerignore</code>, that includes your <code>.env</code> file (which may contain secrets) and any cached Python bytecode. Excluding them keeps builds fast and avoids accidentally baking sensitive values into an image layer.</p>
+<p>Compose simplifies the control of your entire application stack, making it easy to manage services, networks, and volumes in a single YAML configuration file.</p>
+<p>Create <code>compose.yaml</code> in your project directory and paste the following:</p>
+<pre><code class="language-yaml">   services:
+     web:
+       build: .
+       ports:
+         - "${APP_PORT}:5000"
+       environment:
+         - REDIS_HOST=${REDIS_HOST}
+         - REDIS_PORT=${REDIS_PORT}
+
+     redis:
+       image: redis:alpine
+</code></pre>
+<p>The <code>web</code> service uses an image that's built from the <code>Dockerfile</code> in the current directory. It maps port <code>8000</code> on the host to port <code>5000</code> on the container where Flask listens by default.</p>
+<p>The <code>redis</code> service uses a public Redis image pulled from the Docker Hub registry.</p>
+<p>Start up your application:</p>
+<pre><code class="language-console">   $ docker compose up
+</code></pre>
+<p>With a single command, you create and start all the services from your configuration file. Compose builds your web image, pulls the Redis image, and starts both containers.</p>
+<p>Open  You should see:</p>
+<pre><code class="language-text">   Hello from Docker! I have been seen 1 time(s).
+</code></pre>
+<p>Refresh the page — the counter increments on each visit.</p>
+<p>Startup race: <code>web</code> starts at the same time as <code>redis</code>. If Redis isn't ready yet, the Flask app fails to connect and crashes.</p>
+<p>No persistence: If you run <code>docker compose down</code> followed by <code>docker compose up</code>, the counter resets to zero. <code>docker compose down</code> removes the containers, and with them any data written to the container's writable layer. <code>docker compose stop</code> preserves the containers so data survives, but you can't rely on that in production where containers are regularly replaced.</p>
+<p>To fix the startup race, Compose needs to wait until <code>redis</code> is confirmed healthy before starting <code>web</code>.</p>
+<p><code>test</code> is the command Compose runs inside the container to check its health. <code>redis-cli ping</code> connects to Redis and expects a <code>PONG</code> response — if it gets one, the container is healthy.</p>
+<p><code>start_period</code> gives Redis 10 seconds to initialize before health checks begin. Any failures during this window don't count toward the retry limit.</p>
+<p><code>interval</code> runs the check every 5 seconds after the start period has elapsed.</p>
+<p><code>timeout</code> gives each check 3 seconds to respond before treating it as a failure.</p>
+<p><code>retries</code> sets how many consecutive failures are allowed before Compose marks the container as unhealthy. With <code>interval: 5s</code> and <code>retries: 5</code>, Compose will wait up to 25 seconds before giving up.</p>
+<p>Without Compose Watch, every code change requires you to stop the stack, rebuild the image, and restart the containers. Compose Watch eliminates that cycle by automatically syncing changes into your running container as you save files.</p>
+<p>The <code>sync+restart</code> action watches your project directory (<code>.</code>) on the host. When a file changes, Compose copies any changed files into <code>/code</code> inside the running container, then restarts the container. Because the container restarts with the updated files already in place, Flask starts up reading the new code directly — no manual rebuild or restart needed.</p>
+<p>The <code>rebuild</code> action on <code>requirements.txt</code> triggers a full image rebuild whenever you add a new dependency, since installing packages requires rebuilding the image, not just syncing files.</p>
+<p>Refresh  The updated greeting appears without any restart and the counter should still be incrementing.</p>
+<p>Each time you stop and restart the stack the visit counter resets to zero. Redis data lives inside the container, so it disappears when the container is removed. A named volume fixes this by storing the data on the host, outside the container lifecycle.</p>
+<h2 id="ref-19-volumes">Volumes</h2>
+<p><a href="https://github.com/docker/docs/blob/main/content/manuals/engine/storage/volumes.md">Source · docker/docs</a></p>
+<p>Volumes are persistent data stores for containers, created and managed by Docker. You can create a volume explicitly using the <code>docker volume create</code> command, or Docker can create a volume during container or service creation.</p>
+<p>When you create a volume, it's stored within a directory on the Docker host. When you mount the volume into a container, this directory is what's mounted into the container. This is similar to the way that bind mounts work, except that volumes are managed by Docker and are isolated from the core functionality of the host machine.</p>
+<h3 id="ref-20-when-to-use-volumes">When to use volumes</h3>
+<p>Volumes are easier to back up or migrate than bind mounts.</p>
+<p>You can manage volumes using Docker CLI commands or the Docker API.</p>
+<p>Volumes work on both Linux and Windows containers.</p>
+<p>Volumes can be more safely shared among multiple containers.</p>
+<p>New volumes can have their content pre-populated by a container or build.</p>
+<p>When your application requires high-performance I/O.</p>
+<p>Volumes are not a good choice if you need to access the files from the host, as the volume is completely managed by Docker. Use bind mounts if you need to access files or directories from both containers and the host.</p>
+<p>Volumes are often a better choice than writing data directly to a container, because a volume doesn't increase the size of the containers using it. Using a volume is also faster; writing into a container's writable layer requires a storage driver to manage the filesystem. The storage driver provides a union filesystem, using the Linux kernel. This extra abstraction reduces performance as compared to using volumes, which write directly to the host filesystem.</p>
+<p>If your container generates non-persistent state data, consider using a tmpfs mount to avoid storing the data anywhere permanently, and to increase the container's performance by avoiding writing into the container's writable layer.</p>
+<p>Volumes use <code>rprivate</code> (recursive private) bind propagation, and bind propagation isn't configurable for volumes.</p>
+<p>A volume's contents exist outside the lifecycle of a given container. When a container is destroyed, the writable layer is destroyed with it. Using a volume ensures that the data is persisted even if the container using it is removed.</p>
+<p>A given volume can be mounted into multiple containers simultaneously. When no running container is using a volume, the volume is still available to Docker and isn't removed automatically. You can remove unused volumes using <code>docker volume prune</code>.</p>
+<h3 id="ref-21-mounting-a-volume-over-existing-data">Mounting a volume over existing data</h3>
+<p>If you mount a <em>non-empty volume</em> into a directory in the container in which files or directories exist, the pre-existing files are obscured by the mount. This is similar to if you were to save files into <code>/mnt</code> on a Linux host, and then mounted a USB drive into <code>/mnt</code>. The contents of <code>/mnt</code> would be obscured by the contents of the USB drive until the USB drive was unmounted.</p>
+<p>With containers, there's no straightforward way of removing a mount to reveal the obscured files again. Your best option is to recreate the container without the mount.</p>
+<p>If you mount an <em>empty volume</em> into a directory in the container in which files or directories exist, these files or directories are propagated (copied) into the volume by default. Similarly, if you start a container and specify a volume which does not already exist, an empty volume is created for you. This is a good way to pre-populate data that another container needs.</p>
+<p>To prevent Docker from copying a container's pre-existing files into an empty volume, use the <code>volume-nocopy</code> option, see Options for --mount.</p>
+<h3 id="ref-22-named-and-anonymous-volumes">Named and anonymous volumes</h3>
+<p>A volume may be named or anonymous. Anonymous volumes are given a random name that's guaranteed to be unique within a given Docker host. Just like named volumes, anonymous volumes persist even if you remove the container that uses them, except if you use the <code>--rm</code> flag when creating the container, in which case the anonymous volume associated with the container is destroyed. See Remove anonymous volumes.</p>
+<p>If you create multiple containers consecutively that each use anonymous volumes, each container creates its own volume. Anonymous volumes aren't reused or shared between containers automatically. To share an anonymous volume between two or more containers, you must mount the anonymous volume using the random volume ID.</p>
+<h3 id="ref-23-syntax">Syntax</h3>
+<p>To mount a volume with the <code>docker run</code> command, you can use either the <code>--mount</code> or <code>--volume</code> flag.</p>
+<p>In general, <code>--mount</code> is preferred. The main difference is that the <code>--mount</code> flag is more explicit and supports all the available options.</p>
+<p>Specify volume driver options</p>
+<p>Mount a volume subdirectory</p>
+<p>Mount a volume into a Swarm service</p>
+<h3 id="ref-24-options-for-mount">Options for --mount</h3>
+<p>The <code>--mount</code> flag consists of multiple key-value pairs, separated by commas and each consisting of a <code>=</code> tuple. The order of the keys isn't significant.</p>
+<h2 id="ref-25-variables">Variables</h2>
+<p><a href="https://github.com/docker/docs/blob/main/content/manuals/build/building/variables.md">Source · docker/docs</a></p>
+<p>In Docker Build, build arguments (<code>ARG</code>) and environment variables (<code>ENV</code>) both serve as a means to pass information into the build process. You can use them to parameterize the build, allowing for more flexible and configurable builds.</p>
+<p>Build arguments and environment variables are inappropriate for passing secrets &gt; to your build, because they're exposed in the final image. Instead, use &gt; secret mounts or SSH mounts, which expose secrets to your builds securely. &gt; &gt; See Build secrets for more information.</p>
+<h3 id="ref-26-similarities-and-differences">Similarities and differences</h3>
+<p>Build arguments and environment variables are similar. They're both declared in the Dockerfile and can be set using flags for the <code>docker build</code> command. Both can be used to parameterize the build. But they each serve a distinct purpose.</p>
+<h3 id="ref-27-build-arguments">Build arguments</h3>
+<p>Build arguments are variables for the Dockerfile itself. Use them to parameterize values of Dockerfile instructions. For example, you might use a build argument to specify the version of a dependency to install.</p>
+<p>Build arguments have no effect on the build unless it's used in an instruction. They're not accessible or present in containers instantiated from the image unless explicitly passed through from the Dockerfile into the image filesystem or configuration. They may persist in the image metadata, as provenance attestations and in the image history, which is why they're not suitable for holding secrets.</p>
+<p>They make Dockerfiles more flexible, and easier to maintain.</p>
+<h3 id="ref-28-environment-variables">Environment variables</h3>
+<p>Environment variables are passed through to the build execution environment, and persist in containers instantiated from the image.</p>
+<p>Configure the execution environment for builds</p>
+<p>Set default environment variables for containers</p>
+<p>Environment variables, if set, can directly influence the execution of your build, and the behavior or configuration of the application.</p>
+<p>You can't override or set an environment variable at build-time. Values for environment variables must be declared in the Dockerfile. You can combine environment variables and build arguments to allow environment variables to be configured at build-time.</p>
+<h3 id="ref-29-arg-usage-example">ARG usage example</h3>
+<p>Build arguments are commonly used to specify versions of components, such as image variants or package versions, used in a build.</p>
+<p>Specifying versions as build arguments lets you build with different versions without having to manually update the Dockerfile. It also makes it easier to maintain the Dockerfile, since it lets you declare versions at the top of the file.</p>
+<p>In this case, the build arguments have default values. Specifying their values when you invoke a build is optional. To override the defaults, you would use the <code>--build-arg</code> CLI flag:</p>
+<pre><code class="language-console">$ docker build --build-arg NODE_VERSION=current .
+</code></pre>
+<h3 id="ref-30-env-usage-example">ENV usage example</h3>
+<p>Declaring an environment variable with <code>ENV</code> makes the variable available to all subsequent instructions in the build stage. The following example shows an example setting <code>NODE_ENV</code> to <code>production</code> before installing JavaScript dependencies with <code>npm</code>. Setting the variable makes <code>npm</code> omits packages needed only for local development.</p>
+<pre><code class="language-dockerfile"># syntax=docker/dockerfile:1
+
+FROM node:20
+WORKDIR /app
+COPY package*.json ./
+ENV NODE_ENV=production
+RUN npm ci &amp;&amp; npm cache clean --force
+COPY . .
+CMD ["node", "app.js"]
+</code></pre>
+<p>Environment variables aren't configurable at build-time by default. If you want to change the value of an <code>ENV</code> at build-time, you can combine environment variables and build arguments:</p>
+<pre><code class="language-dockerfile"># syntax=docker/dockerfile:1
+
+FROM node:20
+ARG NODE_ENV=production
+ENV NODE_ENV=$NODE_ENV
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci &amp;&amp; npm cache clean --force
+COPY . .
+CMD ["node", "app.js"]
+</code></pre>
+<p>With this Dockerfile, you can use <code>--build-arg</code> to override the default value of <code>NODE_ENV</code>:</p>
+<pre><code class="language-console">$ docker build --build-arg NODE_ENV=development .
+</code></pre>
+<p>Note that, because the environment variables you set persist in containers, using them can lead to unintended side-effects for the application's runtime.</p>
+<h3 id="ref-31-scoping">Scoping</h3>
+<p>Build arguments declared in the global scope of a Dockerfile aren't automatically inherited into the build stages. They're only accessible in the global scope.</p>
+<pre><code class="language-dockerfile"># syntax=docker/dockerfile:1
+
+# The following build argument is declared in the global scope:
+ARG NAME="joe"
+
+FROM alpine
+# The following instruction doesn't have access to the $NAME build argument
+# because the argument was defined in the global scope, not for this stage.
+RUN echo "hello ${NAME}!"
+</code></pre>
+<p>The <code>echo</code> command in this example evaluates to <code>hello !</code> because the value of the <code>NAME</code> build argument is out of scope. To inherit global build arguments into a stage, you must consume them:</p>
+<pre><code class="language-dockerfile"># syntax=docker/dockerfile:1
+
+# Declare the build argument in the global scope
+ARG NAME="joe"
+
+FROM alpine
+# Consume the build argument in the build stage
+ARG NAME
+RUN echo $NAME
+</code></pre>
+<p>Once a build argument is declared or consumed in a stage, it's automatically inherited by child stages.</p>
+<pre><code class="language-dockerfile"># syntax=docker/dockerfile:1
+FROM alpine AS base
+# Declare the build argument in the build stage
+ARG NAME="joe"
+
+# Create a new stage based on "base"
+FROM base AS build
+# The NAME build argument is available here
+# since it's declared in a parent stage
+RUN echo "hello $NAME!"
+</code></pre>
+<h3 id="ref-32-pre-defined-build-arguments">Pre-defined build arguments</h3>
+<p>This section describes pre-defined build arguments available to all builds by default.</p>
+<h3 id="ref-33-multi-platform-build-arguments">Multi-platform build arguments</h3>
+<p>Multi-platform build arguments describe the build and target platforms for the build.</p>
+<p>The build platform is the operating system, architecture, and platform variant of the host system where the builder (the BuildKit daemon) is running.</p>
+<p>The target platform arguments hold the same values for the target platforms for the build, specified using the <code>--platform</code> flag for the <code>docker build</code> command.</p>
+<p>These arguments are useful for doing cross-compilation in multi-platform builds. They're available in the global scope of the Dockerfile, but they aren't automatically inherited by build stages. To use them inside stage, you must declare them:</p>
+<pre><code class="language-dockerfile"># syntax=docker/dockerfile:1
+
+# Pre-defined build arguments are available in the global scope
+FROM --platform=$BUILDPLATFORM golang
+# To inherit them to a stage, declare them with ARG
+ARG TARGETOS
+RUN GOOS=$TARGETOS go build -o ./exe .
+</code></pre>
+<h3 id="ref-34-proxy-arguments">Proxy arguments</h3>
+<p>Proxy build arguments let you specify proxies to use for your build. You don't need to declare or reference these arguments in the Dockerfile. Specifying a proxy with <code>--build-arg</code> is enough to make your build use the proxy.</p>
+<p>Proxy arguments are automatically excluded from the build cache and the output of <code>docker history</code> by default. If you do reference the arguments in your Dockerfile, the proxy configuration ends up in the build cache.</p>
+<p>The builder respects the following proxy build arguments. The variables are case insensitive.</p>
+<h2 id="ref-35-multi-stage">Multi stage</h2>
+<p><a href="https://github.com/docker/docs/blob/main/content/manuals/build/building/multi-stage.md">Source · docker/docs</a></p>
+<p>Multi-stage builds are useful to anyone who has struggled to optimize Dockerfiles while keeping them easy to read and maintain.</p>
+<h3 id="ref-36-use-multi-stage-builds">Use multi-stage builds</h3>
+<p>With multi-stage builds, you use multiple <code>FROM</code> statements in your Dockerfile. Each <code>FROM</code> instruction can use a different base, and each of them begins a new stage of the build. You can selectively copy artifacts from one stage to another, leaving behind everything you don't want in the final image.</p>
+<p>The following Dockerfile has two separate stages: one for building a binary, and another where the binary gets copied from the first stage into the next stage.</p>
+<p>You only need the single Dockerfile. No need for a separate build script. Just run <code>docker build</code>.</p>
+<pre><code class="language-console">$ docker build -t hello .
+</code></pre>
+<p>The end result is a tiny production image with nothing but the binary inside. None of the build tools required to build the application are included in the resulting image.</p>
+<p>How does it work? The second <code>FROM</code> instruction starts a new build stage with the <code>scratch</code> image as its base. The <code>COPY --from=0</code> line copies just the built artifact from the previous stage into this new stage. The Go SDK and any intermediate artifacts are left behind, and not saved in the final image.</p>
+<h3 id="ref-37-name-your-build-stages">Name your build stages</h3>
+<p>By default, the stages aren't named, and you refer to them by their integer number, starting with 0 for the first <code>FROM</code> instruction. However, you can name your stages, by adding an <code>AS </code> to the <code>FROM</code> instruction. This example improves the previous one by naming the stages and using the name in the <code>COPY</code> instruction. This means that even if the instructions in your Dockerfile are re-ordered later, the <code>COPY</code> doesn't break.</p>
+<h3 id="ref-38-stop-at-a-specific-build-stage">Stop at a specific build stage</h3>
+<p>When you build your image, you don't necessarily need to build the entire Dockerfile including every stage. You can specify a target build stage. The following command assumes you are using the previous <code>Dockerfile</code> but stops at the stage named <code>build</code>:</p>
+<pre><code class="language-console">$ docker build --target build -t hello .
+</code></pre>
+<p>Debugging a specific build stage</p>
+<p>Using a <code>debug</code> stage with all debugging symbols or tools enabled, and a lean <code>production</code> stage</p>
+<p>Using a <code>testing</code> stage in which your app gets populated with test data, but building for production using a different stage which uses real data</p>
+<h3 id="ref-39-use-the-target-stage-in-a-shared-base">Use the target stage in a shared base</h3>
+<p>The built-in <code>TARGETSTAGE</code> argument contains the name of the requested target stage. Declare <code>ARG TARGETSTAGE</code> in a stage to use it in <code>RUN</code> instructions:</p>
+<pre><code class="language-dockerfile"># syntax=docker/dockerfile:1
+FROM alpine AS base
+ARG TARGETSTAGE
+RUN echo "Building target: $TARGETSTAGE"
+
+FROM base AS development
+
+FROM base AS production
+</code></pre>
+<p>Building with <code>--target development</code> prints <code>Building target: development</code> when the base stage runs. The value identifies the final target, even inside the shared base stage. Without <code>--target</code>, it uses the last stage's name, or <code>default</code> if that stage is unnamed.</p>
+<h3 id="ref-40-use-an-external-image-as-a-stage">Use an external image as a stage</h3>
+<p>When using multi-stage builds, you aren't limited to copying from stages you created earlier in your Dockerfile. You can use the <code>COPY --from</code> instruction to copy from a separate image, either using the local image name, a tag available locally or on a Docker registry, or a tag ID. The Docker client pulls the image if necessary and copies the artifact from there. The syntax is:</p>
+<pre><code class="language-dockerfile">COPY --from=nginx:latest /etc/nginx/nginx.conf /nginx.conf
+</code></pre>
+<h3 id="ref-41-use-a-previous-stage-as-a-new-stage">Use a previous stage as a new stage</h3>
+<p>You can pick up where a previous stage left off by referring to it when using the <code>FROM</code> directive. For example:</p>
+<pre><code class="language-dockerfile"># syntax=docker/dockerfile:1
+
+FROM alpine:latest AS builder
+RUN apk --no-cache add build-base
+
+FROM builder AS build1
+COPY source1.cpp source.cpp
+RUN g++ -o /binary source.cpp
+
+FROM builder AS build2
+COPY source2.cpp source.cpp
+RUN g++ -o /binary source.cpp
+</code></pre>
+<h3 id="ref-42-differences-between-legacy-builder-and-buildkit">Differences between legacy builder and BuildKit</h3>
+<p>The legacy Docker Engine builder processes all stages of a Dockerfile leading up to the selected <code>--target</code>. It will build a stage even if the selected target doesn't depend on that stage.</p>
+<p>BuildKit only builds the stages that the target stage depends on.</p>
+<p>For example, given the following Dockerfile:</p>
+<pre><code class="language-dockerfile"># syntax=docker/dockerfile:1
+FROM ubuntu AS base
+RUN echo "base"
+
+FROM base AS stage1
+RUN echo "stage1"
+
+FROM base AS stage2
+RUN echo "stage2"
+</code></pre>
+<p>With BuildKit enabled, building the <code>stage2</code> target in this Dockerfile means only <code>base</code> and <code>stage2</code> are processed. There is no dependency on <code>stage1</code>, so it's skipped.</p>
+<p>The legacy builder processes <code>stage1</code>, even if <code>stage2</code> doesn't depend on it.</p>
+<h2 id="ref-43-bind-mounts">Bind mounts</h2>
+<p><a href="https://github.com/docker/docs/blob/main/content/manuals/engine/storage/bind-mounts.md">Source · docker/docs</a></p>
+<p>When you use a bind mount, a file or directory on the host machine is mounted from the host into a container. By contrast, when you use a volume, a new directory is created within Docker's storage directory on the host machine. Docker creates and maintains this storage location, but containers access it directly using standard filesystem operations.</p>
+<h3 id="ref-44-when-to-use-bind-mounts">When to use bind mounts</h3>
+<p>Sharing source code or build artifacts between a development environment on the Docker host and a container.</p>
+<p>When you want to create or generate files in a container and persist the files onto the host's filesystem.</p>
+<p>Sharing configuration files from the host machine to containers. This is how Docker provides DNS resolution to containers by default, by mounting <code>/etc/resolv.conf</code> from the host machine into each container.</p>
+<p>Bind mounts are also available for builds: you can bind mount source code from the host into the build container to test, lint, or compile a project.</p>
+<h3 id="ref-45-bind-mounting-over-existing-data">Bind-mounting over existing data</h3>
+<p>If you bind mount file or directory into a directory in the container in which files or directories exist, the pre-existing files are obscured by the mount. This is similar to if you were to save files into <code>/mnt</code> on a Linux host, and then mounted a USB drive into <code>/mnt</code>. The contents of <code>/mnt</code> would be obscured by the contents of the USB drive until the USB drive was unmounted.</p>
+<h3 id="ref-46-considerations-and-constraints">Considerations and constraints</h3>
+<p>Bind mounts have write access to files on the host by default.</p>
+<p>One side effect of using bind mounts is that you can change the host filesystem via processes running in a container, including creating, modifying, or deleting important system files or directories. This capability can have security implications. For example, it may affect non-Docker processes on the host system.</p>
+<p>You can use the <code>readonly</code> or <code>ro</code> option to prevent the container from writing to the mount.</p>
+<p>Bind mounts are created to the Docker daemon host, not the client.</p>
+<p>If you're using a remote Docker daemon, you can't create a bind mount to access files on the client machine in a container.</p>
+<p>For Docker Desktop, the daemon runs inside a Linux VM, not directly on the native host. Docker Desktop has built-in mechanisms that transparently handle bind mounts, allowing you to share native host filesystem paths with containers running in the virtual machine.</p>
+<p>Containers with bind mounts are strongly tied to the host.</p>
+<p>Bind mounts rely on the host machine's filesystem having a specific directory structure available. This reliance means that containers with bind mounts may fail if run on a different host without the same directory structure.</p>
+<h3 id="ref-47-syntax">Syntax</h3>
+<p>To create a bind mount, you can use either the <code>--mount</code> or <code>--volume</code> flag.</p>
+<p>If you use <code>--volume</code> to bind-mount a file or directory that does not yet exist on the Docker host, Docker automatically creates the directory on the host for you. It's always created as a directory. If the Docker daemon doesn't have permission to create the source directory, create it before starting the container.</p>
+<h3 id="ref-48-options-for-volume">Options for --volume</h3>
+<p>The first field is the path on the host to bind mount into the container. The second field is the path where the file or directory is mounted in the container.</p>
+<p>The third field is optional, and is a comma-separated list of options. Valid options for <code>--volume</code> with a bind mount include:</p>
+<pre><code class="language-console">$ docker run -v .:/project:ro,rshared
+</code></pre>
+<h3 id="ref-49-start-a-container-with-a-bind-mount">Start a container with a bind mount</h3>
+<p>Consider a case where you have a directory <code>source</code> and that when you build the source code, the artifacts are saved into another directory, <code>source/target/</code>. You want the artifacts to be available to the container at <code>/app/</code>, and you want the container to get access to a new build each time you build the source on your development host. Use the following command to bind-mount the <code>target/</code> directory into your container at <code>/app/</code>. Run the command from within the <code>source</code> directory. The <code>$(pwd)</code> sub-command expands to the current working directory on Linux or macOS hosts. If you're on Windows, see also Path conversions on Windows.</p>
+<p>The following <code>--mount</code> and <code>-v</code> examples produce the same result. You can't run them both unless you remove the <code>devtest</code> container after running the first one.</p>
+<pre><code class="language-console">$ docker run -d \
+  -it \
+  --name devtest \
+  --mount type=bind,source="$(pwd)"/target,target=/app \
+  nginx:latest
+</code></pre>
+<p>Use <code>docker inspect devtest</code> to verify that the bind mount was created correctly. Look for the <code>Mounts</code> section:</p>
+<pre><code class="language-json">"Mounts": [
+    {
+        "Type": "bind",
+        "Source": "/tmp/source/target",
+        "Destination": "/app",
+        "Mode": "",
+        "RW": true,
+        "Propagation": "rprivate"
+    }
+],
+</code></pre>
+<p>This shows that the mount is a <code>bind</code> mount, it shows the correct source and destination, it shows that the mount is read-write, and that the propagation is set to <code>rprivate</code>.</p>
+<h3 id="ref-50-mount-into-a-non-empty-directory-on-the-container">Mount into a non-empty directory on the container</h3>
+<p>If you bind-mount a directory into a non-empty directory on the container, the directory's existing contents are obscured by the bind mount. This can be beneficial, such as when you want to test a new version of your application without building a new image. However, it can also be surprising and this behavior differs from that of volumes.</p>
+<h2 id="ref-51-runmetrics">Runmetrics</h2>
+<p><a href="https://github.com/docker/docs/blob/main/content/manuals/engine/containers/runmetrics.md">Source · docker/docs</a></p>
+<h3 id="ref-52-docker-stats">Docker stats</h3>
+<p>You can use the <code>docker stats</code> command to live stream a container's runtime metrics. The command supports CPU, memory usage, memory limit, and network IO metrics.</p>
+<p>The following is a sample output from the <code>docker stats</code> command:</p>
+<pre><code class="language-console">$ docker stats redis1 redis2
+
+CONTAINER           CPU %               MEM USAGE / LIMIT     MEM %               NET I/O             BLOCK I/O
+redis1              0.07%               796 KB / 64 MB        1.21%               788 B / 648 B       3.568 MB / 512 KB
+redis2              0.07%               2.746 MB / 64 MB      4.29%               1.266 KB / 648 B    12.4 MB / 0 B
+</code></pre>
+<p>The <code>docker stats</code> reference page has more details about the <code>docker stats</code> command.</p>
+<h3 id="ref-53-control-groups">Control groups</h3>
+<p>Linux Containers rely on control groups which not only track groups of processes, but also expose metrics about CPU, memory, and block I/O usage. You can access those metrics and obtain network usage metrics as well. This is relevant for "pure" LXC containers, as well as for Docker containers.</p>
+<p>Control groups are exposed through a pseudo-filesystem. In modern distributions, you should find this filesystem under <code>/sys/fs/cgroup</code>. Under that directory, you see multiple sub-directories, called <code>devices</code>, <code>freezer</code>, <code>blkio</code>, and so on. Each sub-directory actually corresponds to a different cgroup hierarchy.</p>
+<p>On older systems, the control groups might be mounted on <code>/cgroup</code>, without distinct hierarchies. In that case, instead of seeing the sub-directories, you see a bunch of files in that directory, and possibly some directories corresponding to existing containers.</p>
+<p>To figure out where your control groups are mounted, you can run:</p>
+<pre><code class="language-console">$ grep cgroup /proc/mounts
+</code></pre>
+<h3 id="ref-54-enumerate-cgroups">Enumerate cgroups</h3>
+<p>The file layout of cgroups is significantly different between v1 and v2.</p>
+<p>If <code>/sys/fs/cgroup/cgroup.controllers</code> is present on your system, you are using v2, otherwise you are using v1. Refer to the subsection that corresponds to your cgroup version.</p>
+<p>Debian GNU/Linux (since 11)</p>
+<p>The detailed metrics examples later in this page describe the cgroup v1 file &gt; layout. On cgroup v2 hosts, use this page to find the container's cgroup &gt; directory and then inspect the controller files in that directory (for &gt; example, <code>memory.*</code>, <code>cpu.*</code>, and <code>io.*</code>). For controller semantics, refer to &gt; the cgroup v2 kernel documentation.</p>
+<h3 id="ref-55-cgroup-v1">cgroup v1</h3>
+<p>You can look into <code>/proc/cgroups</code> to see the different control group subsystems known to the system, the hierarchy they belong to, and how many groups they contain.</p>
+<p>You can also look at <code>/proc//cgroup</code> to see which control groups a process belongs to. The control group is shown as a path relative to the root of the hierarchy mountpoint. <code>/</code> means the process hasn't been assigned to a group, while <code>/lxc/pumpkin</code> indicates that the process is a member of a container named <code>pumpkin</code>.</p>
+<h3 id="ref-56-cgroup-v2">cgroup v2</h3>
+<p>On cgroup v2 hosts, the content of <code>/proc/cgroups</code> isn't meaningful. See <code>/sys/fs/cgroup/cgroup.controllers</code> to the available controllers.</p>
+<h3 id="ref-57-changing-cgroup-version">Changing cgroup version</h3>
+<p>Changing cgroup version requires rebooting the entire system.</p>
+<p>On systemd-based systems, cgroup v2 can be enabled by adding <code>systemd.unified_cgroup_hierarchy=1</code> to the kernel command line. To revert the cgroup version to v1, you need to set <code>systemd.unified_cgroup_hierarchy=0</code> instead.</p>
+<p>If <code>grubby</code> command isn't available, edit the <code>GRUB_CMDLINE_LINUX</code> line in <code>/etc/default/grub</code> and run <code>sudo update-grub</code>.</p>
+<h3 id="ref-58-running-docker-on-cgroup-v2">Running Docker on cgroup v2</h3>
+<p>Kernel: v4.15 or later (v5.2 or later is recommended)</p>
+<p>The default cgroup driver (<code>dockerd --exec-opt native.cgroupdriver</code>) is <code>systemd</code> on v2, <code>cgroupfs</code> on v1.</p>
+<p>The default cgroup namespace mode (<code>docker run --cgroupns</code>) is <code>private</code> on v2, <code>host</code> on v1.</p>
+<p>The <code>docker run</code> flag <code>--oom-kill-disable</code> is discarded on v2.</p>
+<h3 id="ref-59-find-the-cgroup-for-a-given-container">Find the cgroup for a given container</h3>
+<p>For each container, one cgroup is created in each hierarchy. On older systems with older versions of the LXC userland tools, the name of the cgroup is the name of the container. With more recent versions of the LXC tools, the cgroup is <code>lxc/.</code></p>
+<p>For Docker containers using cgroups, the cgroup name is the full ID or long ID of the container. If a container shows up as ae836c95b4c3 in <code>docker ps</code>, its long ID might be something like <code>ae836c95b4c3c9e9179e0e91015512da89fdec91612f63cebae57df9a5444c79</code>. You can look it up with <code>docker inspect</code> or <code>docker ps --no-trunc</code>.</p>
+<p>This section documents the cgroup v1 metric files and formats. &gt; For cgroup v2, inspect the relevant controller files in the container's &gt; cgroup directory and refer to &gt; the kernel documentation.</p>
+<p>For each subsystem (memory, CPU, and block I/O), one or more pseudo-files exist and contain statistics.</p>
+<p>Memory metrics are found in the <code>memory</code> cgroup. The memory control group adds a little overhead, because it does very fine-grained accounting of the memory usage on your host. Therefore, many distributions chose to not enable it by default. Generally, to enable it, all you have to do is to add some kernel command-line parameters: <code>cgroup_enable=memory swapaccount=1</code>.</p>
+<p>cache 11492564992 rss 1930993664 mapped_file 306728960 pgpgin 406632648 pgpgout 403355412 swap 0 pgfault 728281223 pgmajfault 1724 inactive_anon 46608384 active_anon 1884520448 inactive_file 7003344896 active_file 4489052160 unevictable 32768 hierarchical_memory_limit 9223372036854775807 hierarchical_memsw_limit 9223372036854775807 total_cache 11492564992 total_rss 1930993664 total_mapped_file 306728960 total_pgpgin 406632648 total_pgpgout 403355412 total_swap 0 total_pgfault 728281223 total_pgmajfault 1724 total_inactive_anon 46608384 total_active_anon 1884520448 total_inactive_file 7003344896 total_active_file 4489052160 total_unevictable 32768</p>
+<p>The first half (without the <code>total_</code> prefix) contains statistics relevant to the processes within the cgroup, excluding sub-cgroups. The second half (with the <code>total_</code> prefix) includes sub-cgroups as well.</p>
+<p>Some metrics are "gauges", or values that can increase or decrease. For instance, <code>swap</code> is the amount of swap space used by the members of the cgroup. Some others are "counters", or values that can only go up, because they represent occurrences of a specific event. For instance, <code>pgfault</code> indicates the number of page faults since the creation of the cgroup.</p>
+<p><code>cache</code> : The amount of memory used by the processes of this control group that can be associated precisely with a block on a block device. When you read from and write to files on disk, this amount increases. This is the case if you use "conventional" I/O (<code>open</code>, <code>read</code>, <code>write</code> syscalls) as well as mapped files (with <code>mmap</code>). It also accounts for the memory used by <code>tmpfs</code> mounts, though the reasons are unclear.</p>
+<h2 id="ref-60-best-practices">Best practices</h2>
+<p><a href="https://github.com/docker/docs/blob/main/content/manuals/build/building/best-practices.md">Source · docker/docs</a></p>
+<h3 id="ref-61-use-multi-stage-builds">Use multi-stage builds</h3>
+<p>Multi-stage builds let you reduce the size of your final image, by creating a cleaner separation between the building of your image and the final output. Split your Dockerfile instructions into distinct stages to make sure that the resulting output only contains the files that are needed to run the application.</p>
+<p>Using multiple stages can also let you build more efficiently by executing build steps in parallel.</p>
+<h3 id="ref-62-create-reusable-stages">Create reusable stages</h3>
+<p>If you have multiple images with a lot in common, consider creating a reusable stage that includes the shared components, and basing your unique stages on that. Docker only needs to build the common stage once. This means that your derivative images use memory on the Docker host more efficiently and load more quickly.</p>
+<p>It's also easier to maintain a common base stage ("Don't repeat yourself"), than it is to have multiple different stages doing similar things.</p>
+<h3 id="ref-63-choose-the-right-base-image">Choose the right base image</h3>
+<p>The first step towards achieving a secure image is to choose the right base image. When choosing an image, ensure it's built from a trusted source and keep it small.</p>
+<p>Docker Official Images are a curated collection that have clear documentation, promote best practices, and are regularly updated. They provide a trusted starting point for many applications.</p>
+<p>Verified Publisher images are high-quality images published and maintained by the organizations partnering with Docker, with Docker verifying the authenticity of the content in their repositories.</p>
+<p>Docker-Sponsored Open Source are published and maintained by open source projects sponsored by Docker through an open source program.</p>
+<p>When you pick your base image, look out for the badges indicating that the image is part of these programs.</p>
+<p>When building your own image from a Dockerfile, ensure you choose a minimal base image that matches your requirements. A smaller base image not only offers portability and fast downloads, but also shrinks the size of your image and minimizes the number of vulnerabilities introduced through the dependencies.</p>
+<p>You should also consider using two types of base image: one for building and unit testing, and another (typically slimmer) image for production. In the later stages of development, your image may not require build tools such as compilers, build systems, and debugging tools. A small image with minimal dependencies can considerably lower the attack surface.</p>
+<h3 id="ref-64-rebuild-your-images-often">Rebuild your images often</h3>
+<p>Docker images are immutable. Building an image is taking a snapshot of that image at that moment. That includes any base images, libraries, or other software you use in your build. To keep your images up-to-date and secure, rebuild your images regularly with updated dependencies.</p>
+<h3 id="ref-65-use-pull-to-get-fresh-base-images">Use --pull to get fresh base images</h3>
+<p>The following Dockerfile uses the <code>24.04</code> tag of the <code>ubuntu</code> image. Over time, that tag may resolve to a different underlying version of the <code>ubuntu</code> image, as the publisher rebuilds the image with new security patches and updated libraries.</p>
+<pre><code class="language-dockerfile"># syntax=docker/dockerfile:1
+FROM ubuntu:24.04
+RUN apt-get -y update &amp;&amp; apt-get install -y --no-install-recommends python3
+</code></pre>
+<p>To get the latest version of the base image, use the <code>--pull</code> flag:</p>
+<pre><code class="language-console">$ docker build --pull -t my-image:my-tag .
+</code></pre>
+<p>The <code>--pull</code> flag forces Docker to check for and download a newer version of the base image, even if you have a version cached locally.</p>
+<h3 id="ref-66-use-no-cache-for-clean-builds">Use --no-cache for clean builds</h3>
+<p>The <code>--no-cache</code> flag disables the build cache, forcing Docker to rebuild all layers from scratch:</p>
+<pre><code class="language-console">$ docker build --no-cache -t my-image:my-tag .
+</code></pre>
+<p>This gets the latest available versions of dependencies from package managers like <code>apt-get</code> or <code>npm</code>. It does not pull a fresh base image — for that, use <code>--pull</code>.</p>
+<p>The two flags serve distinct purposes and can be combined. Use both together to get a fresh base image and re-execute all build steps:</p>
+<pre><code class="language-console">$ docker build --pull --no-cache -t my-image:my-tag .
+</code></pre>
+<p>Also consider pinning base image versions.</p>
+<h3 id="ref-67-exclude-with-dockerignore">Exclude with.dockerignore</h3>
+<p>To exclude files not relevant to the build, without restructuring your source repository, use a <code>.dockerignore</code> file. This file supports exclusion patterns similar to <code>.gitignore</code> files.</p>
+<p>For information on creating one, see Dockerignore file.</p>
+<h3 id="ref-68-create-ephemeral-containers">Create ephemeral containers</h3>
+<p>The image defined by your Dockerfile should generate containers that are as ephemeral as possible. Ephemeral means that the container can be stopped and destroyed, then rebuilt and replaced with an absolute minimum set up and configuration.</p>
+<p>Refer to Processes under <em>The Twelve-factor App</em> methodology to get a feel for the motivations of running containers in such a stateless fashion.</p>
+<p>Avoid installing extra or unnecessary packages just because they might be nice to have. For example, you don’t need to include a text editor in a database image.</p>
+<p>When you avoid installing extra or unnecessary packages, your images have reduced complexity, reduced dependencies, reduced file sizes, and reduced build times.</p>
+<h3 id="ref-69-decouple-applications">Decouple applications</h3>
+<p>Each container should have only one concern. Decoupling applications into multiple containers makes it easier to scale horizontally and reuse containers. For instance, a web application stack might consist of three separate containers, each with its own unique image, to manage the web application, database, and an in-memory cache in a decoupled manner.</p>
+<p>Limiting each container to one process is a good rule of thumb, but it's not a hard and fast rule. For example, not only can containers be spawned with an init process, some programs might spawn additional processes of their own accord. For instance, Celery can spawn multiple worker processes, and Apache can create one process per request.</p>
+<h2 id="ref-70-startup-order">Startup order</h2>
+<p><a href="https://github.com/docker/docs/blob/main/content/manuals/compose/how-tos/startup-order.md">Source · docker/docs</a></p>
+<p>You can control the order of service startup and shutdown with the depends_on attribute. Compose always starts and stops containers in dependency order, where dependencies are determined by <code>depends_on</code>, <code>links</code>, <code>volumes_from</code>, and <code>network_mode: "service:..."</code>.</p>
+<p>For example, if your application needs to access a database and both services are started with <code>docker compose up</code>, there is a chance this will fail since the application service might start before the database service and won't find a database able to handle its SQL statements.</p>
+<h3 id="ref-71-control-startup">Control startup</h3>
+<p>On startup, Compose does not wait until a container is "ready", only until it's running. This can cause issues if, for example, you have a relational database system that needs to start its own services before being able to handle incoming connections.</p>
+<p><code>service_healthy</code>. This specifies that a dependency is expected to be “healthy”, which is defined with <code>healthcheck</code>, before starting a dependent service.</p>
+<p><code>service_completed_successfully</code>. This specifies that a dependency is expected to run to successful completion before starting a dependent service.</p>
+<h3 id="ref-72-example">Example</h3>
+<p>Compose creates services in dependency order. <code>db</code> and <code>redis</code> are created before <code>web</code>.</p>
+<p>Compose waits for healthchecks to pass on dependencies marked with <code>service_healthy</code>. <code>db</code> is expected to be "healthy" (as indicated by <code>healthcheck</code>) before <code>web</code> is created.</p>
+<p><code>restart: true</code> ensures that if <code>db</code> is updated or restarted due to an explicit Compose operation, for example <code>docker compose restart</code>, the <code>web</code> service is also restarted automatically, ensuring it re-establishes connections or dependencies correctly.</p>
+<p>Compose also removes services in dependency order. <code>web</code> is removed before <code>db</code> and <code>redis</code>.</p>
+<h2 id="ref-73-port-publishing">Port publishing</h2>
+<p><a href="https://github.com/docker/docs/blob/main/content/manuals/engine/network/port-publishing.md">Source · docker/docs</a></p>
+<p>By default, for both IPv4 and IPv6, the Docker daemon blocks access to ports that have not been published. Published container ports are mapped to host IP addresses. To do this, it uses firewall rules to perform Network Address Translation (NAT), Port Address Translation (PAT), and masquerading.</p>
+<h3 id="ref-74-publishing-ports">Publishing ports</h3>
+<p>Publishing container ports is insecure by default. Meaning, when you publish &gt; a container's ports it becomes available not only to the Docker host, but to &gt; the outside world as well. &gt; &gt; If you include the localhost IP address (<code>127.0.0.1</code>, or <code>::1</code>) with the &gt; publish flag, only the Docker host can access the published container port. &gt; &gt; <code>console &amp;gt; $ docker run -p 127.0.0.1:8080:80 -p '[::1]:8080:80' nginx &amp;gt; </code> &gt; &gt; &gt; &gt; &gt; &gt; &gt; In releases older than 28.0.0, hosts within the same L2 segment (for example, &gt; &gt; hosts connected to the same network switch) can reach ports published to localhost. &gt; &gt;</p>
+<p>Ports on the host's IPv6 addresses will map to the container's IPv4 address if no host IP is given in a port mapping, the bridge network is IPv4-only, and <code>--userland-proxy=true</code> (default).</p>
+<h3 id="ref-75-direct-routing">Direct routing</h3>
+<p>Port mapping ensures that published ports are accessible on the host's network addresses, which are likely to be routable for any external clients. No routes are normally set up in the host's network for container addresses that exist within a host.</p>
+<p>But, particularly with IPv6 you may prefer to avoid using NAT and instead arrange for external routing to container addresses ("direct routing").</p>
+<p>To access containers on a bridge network from outside the Docker host, you must first set up routing to the bridge network via an address on the Docker host. This can be achieved using static routes, Border Gateway Protocol (BGP), or any other means appropriate for your network. For example, within a local layer 2 network, remote hosts can set up static routes to a container network via the Docker daemon host's address on the local network.</p>
+<h3 id="ref-76-direct-routing-to-containers-in-bridge-networks">Direct routing to containers in bridge networks</h3>
+<p>By default, remote hosts are not allowed direct access to container IP addresses in Docker's Linux bridge networks. They can only access ports published to host IP addresses.</p>
+<p>To allow direct access to any published port, on any container, in any Linux bridge network, use daemon option <code>"allow-direct-routing": true</code> in <code>/etc/docker/daemon.json</code> or the equivalent <code>--allow-direct-routing</code>.</p>
+<p>To allow direct routing from anywhere to containers in a specific bridge network, see Gateway modes.</p>
+<h3 id="ref-77-example">Example</h3>
+<p>Create a network where published ports on container IP addresses can be accessed directly from interfaces <code>vxlan.1</code> and <code>eth3</code>:</p>
+<pre><code class="language-console">$ docker network create --subnet 192.0.2.0/24 --ip-range 192.0.2.0/29 -o com.docker.network.bridge.trusted_host_interfaces="vxlan.1:eth3" mynet
+</code></pre>
+<p>Run a container in that network, publishing its port 80 to port 8080 on the host's loopback interface:</p>
+<pre><code class="language-console">$ docker run -d --ip 192.0.2.100 -p 127.0.0.1:8080:80 nginx
+</code></pre>
+<p>The web server running on the container's port 80 can now be accessed from the Docker host at  or directly at  If remote hosts on networks connected to interfaces vxlan.1 and eth3 have a route to the 192.0.2.0/24 network inside the Docker host, they can also access the web server via</p>
+<h3 id="ref-78-gateway-modes">Gateway modes</h3>
+<p>The default is <code>nat</code>, NAT and masquerading rules are set up for each published container port. Packets leaving the host will use a host address.</p>
+<p>With mode <code>routed</code>, no NAT or masquerading rules are set up, but firewall rules are still set up so that only published container ports are accessible. Outgoing packets from the container will use the container's address, not a host address.</p>
+<p>To access a published port in a <code>routed</code> network, remote hosts must have a route to the container network via an external address on the Docker host ("direct routing"). Hosts on the local layer-2 network can set up direct routing without needing any additional network configuration. Hosts outside the local network can only use direct routing to the container if the network's routers are configured to enable it.</p>
+<p>In a <code>nat</code> mode network, publishing a port to an address on the loopback interface means remote hosts cannot access it. Other published container ports in <code>routed</code> and <code>nat</code> networks are always accessible from remote hosts using direct routing, unless the Docker host's firewall has additional restrictions.</p>
+<p>When a port is published to a specific host address in <code>nat</code> mode, if &gt; IP forwarding is enabled on the Docker host, the published port can be &gt; accessed via other host interfaces using direct routing to the host &gt; address. &gt; &gt; For example, a Docker host with IP forwarding enabled has two NICs with &gt; addresses <code>192.168.100.10/24</code> and <code>10.0.0.10/24</code>. &gt; When a port is published to <code>192.168.100.10</code>, a host in the <code>10.0.0.0/24</code> &gt; subnet can access that port by routing to <code>192.168.100.10</code> via <code>10.0.0.10</code>.</p>
+<p>In <code>nat-unprotected</code> mode, unpublished container ports are also accessible using direct routing, no port filtering rules are set up. This mode is included for compatibility with legacy default behaviour.</p>
+<h2 id="ref-79-firewall-nftables">Firewall nftables</h2>
+<p><a href="https://github.com/docker/docs/blob/main/content/manuals/engine/network/firewall-nftables.md">Source · docker/docs</a></p>
+<p>Support for nftables introduced in Docker 29.0.0 is experimental, configuration &gt; options, behavior and implementation may all change in future releases. &gt; The rules for overlay networks have not yet been migrated from iptables. &gt; Therefore, nftables cannot be enabled when the Docker daemon is running in &gt; Swarm mode.</p>
+<p>To use nftables instead of iptables, use Docker Engine option <code>--firewall-backend=nftables</code> on its command line, or <code>"firewall-backend": "nftables"</code> in its configuration file. You may also need to modify IP forwarding configuration on the host, and migrate rules from the iptables <code>DOCKER-USER</code> chain, see migrating from iptables to nftables.</p>
+<p>For bridge networks, Docker creates nftables rules in the host's network namespace. For bridge and other network types, nftables rules for DNS are also created in the container's network namespace.</p>
+<p>Creation of nftables rules can be disabled using daemon options <code>iptables</code> and <code>ip6tables</code>. <em>These options apply to both iptables and nftables.</em> See Prevent Docker from manipulating firewall rules. However, this is not recommended for most users as it will likely break container networking.</p>
+<p>For bridge networks, Docker creates two tables, <code>ip docker-bridges</code> and <code>ip6 docker-bridges</code>.</p>
+<p>Each table contains a number of base chains, and further chains are added for each bridge network. The moby project has some internal documentation describing its nftables, and how they depend on network and container configuration. However, the tables and their rules are likely to change between Docker Engine releases.</p>
+<p>Do not modify Docker's tables directly as the modifications are likely to &gt; be lost, Docker expects to have full ownership of its tables.</p>
+<p>Because iptables has a fixed set of chains, equivalent to nftables base &gt; chains, all rules are included in those chains. The <code>DOCKER-USER</code> chain &gt; is supplied as a way to insert rules into the <code>filter</code> table's <code>FORWARD</code> &gt; chain, to run before Docker's rules. &gt; In Docker's nftables implementation, there is no <code>DOCKER-USER</code> chain. &gt; Instead, rules can be added in separate tables, with base chains that &gt; have the same types and hook points as Docker's base chains. If necessary, &gt; base chain priority &gt; can be used to tell nftables which order to call the chains in. &gt; Docker uses well known priority values for each of its base chains.</p>
+<h3 id="ref-80-migrating-from-iptables-to-nftables">Migrating from iptables to nftables</h3>
+<p>If the Docker daemon has been running with the iptables firewall backend, restarting it with the nftables backend will delete most of Docker's iptables chains and rules, and create nftables rules instead.</p>
+<p>If IP forwarding is not enabled, Docker will report an error when creating a bridge network that needs it. Because of the default bridge, if IPv4 forwarding is disabled, the error will be reported during daemon startup. See IP forwarding.</p>
+<p>If you have rules in the <code>DOCKER-USER</code> chain, see Migrating <code>DOCKER-USER</code>.</p>
+<p>You may need to manually update the iptables <code>FORWARD</code> policy if it has been set to <code>DROP</code> by Docker with iptables, or as part of your host's firewall configuration. See FORWARD policy in iptables.</p>
+<h3 id="ref-81-ip-forwarding">IP forwarding</h3>
+<p>IP forwarding on the Docker host enables Docker functionality including port publishing, communication between bridge networks, and direct routing from outside the host to containers in bridge networks.</p>
+<p>When running with iptables, depending on network and daemon configuration, Docker may enable IPv4 and IPv6 forwarding on the host.</p>
+<p>With its nftables firewall backend enabled, Docker will not enable IP forwarding itself. It will report an error if forwarding is needed, but not already enabled. To disable Docker's check for IP forwarding, letting it start and create networks when it determines that forwarding is disabled, use Daemon option <code>--ip-forward=false</code>, or <code>"ip-forward": false</code> in its configuration file.</p>
+<p>When enabling IP forwarding, make sure you have firewall rules to block &gt; unwanted forwarding between non-Docker interfaces.</p>
+<p>If you stop Docker to migrate to nftables, Docker may have already enabled &gt; IP forwarding on your system. After a reboot, if no other service re-enables &gt; forwarding, Docker will fail to start.</p>
+<p>If Docker is in a VM that has a single network interface and no other software running, there is probably no unwanted forwarding to block. But, on a physical host with multiple network interfaces, forwarding between those interfaces should probably be blocked with nftables rules unless the host is acting as a router.</p>
+<p>If your host uses <code>systemd</code>, you may be able to use <code>systemd-sysctl</code>. For example, by editing <code>/etc/sysctl.d/99-sysctl.conf</code>.</p>
+<p>If the host is running <code>firewalld</code>, you may be able to use it to block unwanted forwarding. Docker's bridges are in a firewalld zone called <code>docker</code>, it creates a forwarding policy called <code>docker-forwarding</code> that accepts forwarding from <code>ANY</code> zone to the <code>docker</code> zone.</p>
+<p>For example, to use nftables to block forwarding between interfaces <code>eth0</code> and <code>eth1</code>, you could use:</p>
+<pre><code class="language-console">table inet no-ext-forwarding {
+	chain no-ext-forwarding {
+		type filter hook forward priority filter; policy accept;
+		iifname "eth0" oifname "eth1" drop
+		iifname "eth1" oifname "eth0" drop
+	}
+}
+</code></pre>
+<h3 id="ref-82-forward-policy-in-iptables">FORWARD policy in iptables</h3>
+<p>An iptables chain with <code>FORWARD</code> policy <code>DROP</code> will drop packets that have been accepted by Docker's nftables rules, because the packet will be processed by the iptables chains as well as Docker's nftables chains.</p>
+<p>Some features, including port publishing, will not work unless the <code>DROP</code> policy is removed, or additional iptables rules are added to the iptables <code>FORWARD</code> chain to accept Docker-related traffic.</p>
+<h2 id="ref-83-environment-variables">Environment variables</h2>
+<p><a href="https://github.com/docker/docs/blob/main/content/manuals/compose/how-tos/environment-variables/_index.md">Source · docker/docs</a></p>
+<p>Environment variables and interpolation in Docker Compose help you create reusable, flexible configurations. This makes Dockerized applications easier to manage and deploy across environments.</p>
+<p>Before using environment variables, read through all of the information first to get a full picture of environment variables in Docker Compose.</p>
+<p>How to set environment variables within your container's environment.</p>
+<p>How environment variable precedence works within your container's environment.</p>
+<p>How interpolation can be used to set variables within your Compose file and how it relates to a container's environment.</p>
+<h2 id="ref-84-envvars">Envvars</h2>
+<p><a href="https://github.com/docker/docs/blob/main/content/manuals/compose/how-tos/environment-variables/envvars.md">Source · docker/docs</a></p>
+<p>Docker Compose includes several pre-defined environment variables. It also inherits common Docker CLI environment variables, such as <code>DOCKER_HOST</code> and <code>DOCKER_CONTEXT</code>. See Docker CLI environment variable reference for details.</p>
+<h3 id="ref-85-methods-to-override">Methods to override</h3>
+<p>When changing or setting any environment variables, be aware of Environment variable precedence.</p>
+<h3 id="ref-86-compose-project-name">COMPOSE_PROJECT_NAME</h3>
+<p>Sets the project name. This value is prepended along with the service name to the container's name on startup.</p>
+<p>For example, if your project name is <code>myapp</code> and it includes two services <code>db</code> and <code>web</code>, then Compose starts containers named <code>myapp-db-1</code> and <code>myapp-web-1</code> respectively.</p>
+<p>The <code>-p</code> command line flag</p>
+<p>The top-level <code>name:</code> variable from the config file (or the last <code>name:</code> from a series of config files specified using <code>-f</code>)</p>
+<p>The <code>basename</code> of the project directory containing the config file (or containing the first config file specified using <code>-f</code>)</p>
+<p>The <code>basename</code> of the current directory if no config file is specified</p>
+<p>Project names must contain only lowercase letters, decimal digits, dashes, and underscores, and must begin with a lowercase letter or decimal digit. If the <code>basename</code> of the project directory or current directory violates this constraint, you must use one of the other mechanisms.</p>
+<h3 id="ref-87-compose-file">COMPOSE_FILE</h3>
+<p>Specifies the path to a Compose file. Specifying multiple Compose files is supported.</p>
+<p>Default behavior: If not provided, Compose looks for a file named <code>compose.yaml</code> in the current directory and, if not found, then Compose searches each parent directory recursively until a file by that name is found.</p>
+<p>Mac and Linux: <code>:</code> (colon)</p>
+<p>Windows: <code>;</code> (semicolon) For example:</p>
+<pre><code class="language-console">      COMPOSE_FILE=compose.yaml:compose.prod.yaml
+</code></pre>
+<p>The path separator can also be customized using <code>COMPOSE_PATH_SEPARATOR</code>.</p>
+<h3 id="ref-88-compose-profiles">COMPOSE_PROFILES</h3>
+<p>Specifies one or more profiles to be enabled when <code>docker compose up</code> is run.</p>
+<p>Services with matching profiles are started as well as any services for which no profile has been defined.</p>
+<p>For example, calling <code>docker compose up</code> with <code>COMPOSE_PROFILES=frontend</code> selects services with the <code>frontend</code> profile as well as any services without a profile specified.</p>
+<p>If specifying multiple profiles, use a comma as a separator.</p>
+<h3 id="ref-89-compose-path-separator">COMPOSE_PATH_SEPARATOR</h3>
+<p>Specifies a different path separator for items listed in <code>COMPOSE_FILE</code>.</p>
+<p>On macOS and Linux to <code>:</code></p>
+<h3 id="ref-90-compose-env-files">COMPOSE_ENV_FILES</h3>
+<p>Specifies which environment files Compose should use if <code>--env-file</code> isn't used.</p>
+<p>When using multiple environment files, use a comma as a separator. For example:</p>
+<pre><code class="language-console">COMPOSE_ENV_FILES=.env.envfile1,.env.envfile2
+</code></pre>
+<p>If <code>COMPOSE_ENV_FILES</code> is not set, and you don't provide <code>--env-file</code> in the CLI, Docker Compose uses the default behavior, which is to look for an <code>.env</code> file in the project directory.</p>
+<h3 id="ref-91-compose-disable-env-file">COMPOSE_DISABLE_ENV_FILE</h3>
+<p>Lets you disable the use of the default <code>.env</code> file.</p>
+<p><code>true</code> or <code>1</code>, Compose ignores the <code>.env</code> file</p>
+<p><code>false</code> or <code>0</code>, Compose looks for an <code>.env</code> file in the project directory</p>
+<h3 id="ref-92-compose-convert-windows-paths">COMPOSE_CONVERT_WINDOWS_PATHS</h3>
+<p>When enabled, Compose performs path conversion from Windows-style to Unix-style in volume definitions.</p>
+<h3 id="ref-93-compose-ignore-orphans">COMPOSE_IGNORE_ORPHANS</h3>
+<p>When enabled, Compose doesn't try to detect orphaned containers for the project.</p>
+<h3 id="ref-94-compose-remove-orphans">COMPOSE_REMOVE_ORPHANS</h3>
+<p>When enabled, Compose automatically removes orphaned containers when updating a service or stack. Orphaned containers are those that were created by a previous configuration but are no longer defined in the current <code>compose.yaml</code> file.</p>
+<p><code>true</code> or <code>1</code>, to enable automatic removal of orphaned containers</p>
+<p><code>false</code> or <code>0</code>, to disable automatic removal. Compose displays a warning about orphaned containers instead.</p>
+<h3 id="ref-95-compose-parallel-limit">COMPOSE_PARALLEL_LIMIT</h3>
+<p>Specifies the maximum level of parallelism for concurrent engine calls.</p>
+<h3 id="ref-96-compose-ansi">COMPOSE_ANSI</h3>
+<p>Specifies when to print ANSI control characters.</p>
+<p><code>auto</code>, Compose detects if TTY mode can be used. Otherwise, use plain text mode</p>
+<p><code>never</code>, use plain text mode</p>
+<p><code>always</code> or <code>0</code>, use TTY mode</p>
+<h3 id="ref-97-compose-status-stdout">COMPOSE_STATUS_STDOUT</h3>
+<p>When enabled, Compose writes its internal status and progress messages to <code>stdout</code> instead of <code>stderr</code>. The default value is false to clearly separate the output streams between Compose messages and your container's logs.</p>
+<h3 id="ref-98-compose-progress">COMPOSE_PROGRESS</h3>
+<p>Defines the type of progress output, if <code>--progress</code> isn't used.</p>
+<p>Supported values are <code>auto</code>, <code>tty</code>, <code>plain</code>, <code>json</code>, and <code>quiet</code>. Default is <code>auto</code>.</p>
+<h3 id="ref-99-compose-menu">COMPOSE_MENU</h3>
+<p>When enabled, Compose displays a navigation menu where you can choose to open the Compose stack in Docker Desktop, switch on <code>watch</code> mode, or use Docker Debug.</p>
+<p>Defaults to: <code>1</code> if you obtained Docker Compose through Docker Desktop, otherwise the default is <code>0</code></p>
+<h3 id="ref-100-compose-experimental">COMPOSE_EXPERIMENTAL</h3>
+<p>This is an opt-out variable. When turned off it deactivates the experimental features.</p>
+<h3 id="ref-101-unsupported-in-compose-v2">Unsupported in Compose V2</h3>
+<p>The following environment variables have no effect in Compose V2.</p>
+<p><code>COMPOSE_API_VERSION</code> By default the API version is negotiated with the server. Use <code>DOCKER_API_VERSION</code>. See the Docker CLI environment variable reference page.</p>
+<p><code>COMPOSE_DOCKER_CLI_BUILD</code> Use <code>DOCKER_BUILDKIT</code> to select between BuildKit and the classic builder. If <code>DOCKER_BUILDKIT=0</code> then <code>docker compose build</code> uses the classic builder to build images.</p>
+<h2 id="ref-102-sources-and-reuse">Sources and reuse</h2>
+<p>The extended reference contains selected passages from the projects below. The excerpts have been reorganized, shortened and reformatted for CheatNotes. Their original authors retain copyright. Each adapted portion follows the license listed for its source. The starter examples and practice exercise are separate from those excerpts.</p>
+<ul>
+<li>docker/docs contributors — Apache 2.0</li>
+</ul>
+<p><a href="SOURCES.txt">Source list</a> · <a href="reference-sources.zip">License notices and source materials</a></p>
+
+<!-- POST BODY END -->
+</div>
+<nav class="more-guides" aria-label="Related guides"><strong>More in DevOps Tools</strong><div><a href="../kubernetes/">Kubernetes ↗</a><a href="../helm/">Helm ↗</a><a href="../argo-cd/">Argo CD ↗</a><a href="../../#cat-8">View all 20</a></div></nav><div class="neighbors" role="navigation" aria-label="Adjacent cheat sheets"><a rel="prev" href="../circleci/"><small>← Previous</small><strong>CircleCI</strong><span>DevOps Tools</span></a><a rel="next" href="../git/"><small>Next →</small><strong>Git</strong><span>DevOps Tools</span></a></div><a class="back" href="../../#library">← All cheat sheets</a></div>
+<aside id="outline"><b data-i="onThisPage">On this page</b><a href="#command-guide">Docker commands</a><a href="#quick-reference">Quick reference</a><a href="#before-you-start">Before you start</a><a href="#starter-files">Starter files</a><a href="#build-and-serve">Build and serve</a><a href="#inspect-and-release-resources">Inspect and release resources</a><a href="#troubleshooting">Troubleshooting</a><a href="#further-reading">Further reading</a><a href="#ref-1-practice-lab">Practice lab</a><a href="#ref-3-docker-reference">Docker reference</a><a href="#ref-4-optimize">Optimize</a><a href="#ref-8-network">Network</a><a href="#ref-17-gettingstarted">Gettingstarted</a><a href="#ref-19-volumes">Volumes</a><a href="#ref-25-variables">Variables</a><a href="#ref-35-multi-stage">Multi stage</a><a href="#ref-43-bind-mounts">Bind mounts</a><a href="#ref-51-runmetrics">Runmetrics</a><a href="#ref-60-best-practices">Best practices</a><a href="#ref-70-startup-order">Startup order</a><a href="#ref-73-port-publishing">Port publishing</a><a href="#ref-79-firewall-nftables">Firewall nftables</a><a href="#ref-83-environment-variables">Environment variables</a><a href="#ref-84-envvars">Envvars</a><a href="#ref-102-sources-and-reuse">Sources and reuse</a></aside></div>
+<div class="floats"><button class="settings" aria-label="Reading settings" title="Settings"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 7h5m4 0h11M2 17h11m4 0h5"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg></button><a href="#top" aria-label="Back to top">↑</a></div>
+<dialog id="prefs"><div class="cap"><strong data-i="settings">Settings</strong><button data-close aria-label="Close">✕</button></div><div id="options"></div></dialog>
+<dialog id="zoom"><button data-close aria-label="Close">✕</button><img alt="Expanded diagram"></dialog>
+</main>
+<footer><div class="wrap"><div class="columns"><div><a class="brand" href="../../"><img src="../../assets/mark.svg" width="36" height="36" alt="">CheatNotes</a><p>Open-source references for programming, databases, and security.</p><a href="mailto:awjunaid@proton.me">awjunaid@proton.me</a></div><div><h2>Explore</h2><a href="../../#library">Cheat sheets</a><a href="../../#bookmarks">Bookmarks</a><a href="../../about/">About us</a></div><div><h2>Community</h2><a href="../../contribution/">Contribute</a><a href="../../contact/">Contact</a><a href="https://github.com/cheatnotes/cheatnotes">GitHub ↗</a></div><div><h2>Policies</h2><a href="../../privacy-policy/">Privacy policy</a><a href="../../terms-and-conditions/">Terms and conditions</a><a href="https://github.com/cheatnotes/cheatnotes/blob/main/SECURITY.md">Security policy ↗</a></div></div><div class="bottom"><span>© <span id="year">2026</span> Cheat Notes For Dummies</span><div><button id="sharelink">Copy page link</button><a href="#top">Back to top ↑</a></div></div></div></footer><div role="status" id="toast"></div><script defer src="../../assets/common.js"></script>
+<script src="../../assets/vendor/purify.js"></script>
+<script src="../../assets/vendor/marked.js"></script>
+<script src="../../assets/markdown.js"></script>
+<script src="../../assets/reader.js"></script><script>if(location.protocol==='file:')for(const a of document.links){const h=a.getAttribute('href');if(h && /^\.\.?\/[^#]*\/(?:#.*)?$|^\.\.?\/?(?:#.*)?$/.test(h))a.href=h.replace(/\/(?=#|$)/,'/index.html')}</script><script src="../../assets/header.js"></script><script src="../../assets/commands.js"></script><a class="support-fallback" href="https://www.buymeacoffee.com/awjunaid" target="_blank" rel="noopener noreferrer">Buy me a coffee ↗</a>
+<script defer data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="awjunaid" data-description="Support me on Buy me a coffee!" data-message="Support my work and help me create more free cybersecurity, programming, and technical resources." data-color="#FF5F5F" data-position="Right" data-x_margin="18" data-y_margin="18"></script></body></html>

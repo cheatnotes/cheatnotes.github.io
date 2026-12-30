@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="tR05lOekMlvyW2aQhkb6RSHb5uMJy-KS9ENMnnBA7nk" />
+<meta name="msvalidate.01" content="C478675322B3A175B29EBD6032D910E5" />
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TB678975"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Erlang Cheat Sheet | CheatNotes</title>
+<meta name="description" content="Erlang cheat sheet. Write functional programs with pattern matching, recursion, concurrent processes and OTP.">
+<link rel="canonical" href="https://cheatnotes.github.io/cheatsheets/erlang/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="theme-color" content="#f2fcf6">
+<meta name="application-name" content="CheatNotes">
+<meta name="author" content="CheatNotes">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="CheatNotes">
+<meta property="og:url" content="https://cheatnotes.github.io/cheatsheets/erlang/">
+<meta property="og:title" content="Erlang Cheat Sheet | CheatNotes">
+<meta property="og:description" content="Erlang cheat sheet. Write functional programs with pattern matching, recursion, concurrent processes and OTP.">
+<meta property="og:image" content="https://cheatnotes.github.io/social-images/erlang.png">
+<meta property="og:image:secure_url" content="https://cheatnotes.github.io/social-images/erlang.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Erlang Cheat Sheet by CheatNotes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Erlang Cheat Sheet | CheatNotes">
+<meta name="twitter:description" content="Erlang cheat sheet. Write functional programs with pattern matching, recursion, concurrent processes and OTP.">
+<meta name="twitter:image" content="https://cheatnotes.github.io/social-images/erlang-twitter.png">
+<meta name="twitter:image:alt" content="Erlang Cheat Sheet by CheatNotes">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Erlang Cheat Sheet", "description": "Erlang cheat sheet. Write functional programs with pattern matching, recursion, concurrent processes and OTP.", "url": "https://cheatnotes.github.io/cheatsheets/erlang/", "mainEntityOfPage": "https://cheatnotes.github.io/cheatsheets/erlang/", "author": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/"}, "image": "https://cheatnotes.github.io/social-images/erlang.png", "inLanguage": "en", "keywords": ["Erlang Cheat Sheet", "Programming", "Erlang examples", "Erlang reference"], "articleSection": "Programming", "publisher": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/", "logo": "https://cheatnotes.github.io/assets/apple-touch-icon.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CheatNotes", "item": "https://cheatnotes.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Programming", "item": "https://cheatnotes.github.io/#cat-1"}, {"@type": "ListItem", "position": 3, "name": "Erlang Cheat Sheet", "item": "https://cheatnotes.github.io/cheatsheets/erlang/"}]}]}</script>
+<link rel="stylesheet" href="../../assets/site.css"><meta name="keywords" content="Erlang Cheat Sheet, Programming, Erlang examples, Erlang reference"><link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/markdown.css">
+<link rel="stylesheet" href="../../assets/header.css">
+<link rel="stylesheet" href="../../assets/commands.css"></head>
+<body id="top">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TB678975" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<header class="mast"><div class="wrap">
+<a class="brand" href="../../" aria-label="CheatNotes home"><img src="../../assets/mark.svg" width="36" height="36" alt=""><span>Cheat<b>Notes</b></span></a>
+<nav aria-label="Main" id="main-nav"><a id="browse" aria-current="true" href="../../#library"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m16 6 4 14" />
+  <path d="M12 6v14" />
+  <path d="M8 8v12" />
+  <path d="M4 4v16" />
+</svg>Cheat sheets</a><a id="saved" href="../../#bookmarks"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+</svg>Bookmarks<span id="count"></span></a><a  href="../../contribution/">Contribute</a><a id="about" href="../../about/">About</a><a class="reach" href="../../contact/">Contact</a></nav>
+<div class="head-tools"><a class="head-find" aria-label="Search cheat sheets" title="Search cheat sheets" href="../../#find-"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" />
+</svg></a>
+<a class="github" href="https://github.com/cheatnotes/cheatnotes.github.io" target="_blank" rel="noopener" aria-label="GitHub repository"><img src="../../assets/github.svg" width="19" height="19" alt=""><span>GitHub</span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg></a>
+<button class="menu-btn" aria-controls="main-nav" aria-expanded="false" aria-label="Open navigation"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <line x1="4" x2="20" y1="12" y2="12" />
+  <line x1="4" x2="20" y1="6" y2="6" />
+  <line x1="4" x2="20" y1="18" y2="18" />
+</svg></button></div>
+</div></header>
+<main id="reader" data-slug="erlang">
+<div id="progressline"></div>
+<div class="strip"><div class="crumbs"><a href="../../">Home</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><a href="../../#cat-1">Programming</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><strong>Erlang</strong></div>
+<div class="controls"><button id="sides" data-i="docsBtn">Docs</button><button id="tocToggle" data-i="onThisPage">On this page</button><button id="theme">Light</button><button class="settings" data-i="settings">Settings</button></div></div>
+<div class="columns3">
+<aside id="libraryside" aria-label="Cheat sheet navigation"><div class="libhead"><div class="tabbar"><button id="libtab" aria-pressed="true">Library · 182</button><button id="topictab" aria-pressed="false">Topics</button></div><label class="libsearch"><i class="glyph search-icon"></i><input type="search" id="filtertopic" autocomplete="off" aria-label="Search cheat sheets" placeholder="Search sheets…"></label></div><div id="directory"><details data-category="Programming" open><summary>Programming<span>27</span></summary><a href="../assembly-language/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../c/"><img src="../../assets/c.svg" width="17" height="17" alt="">C</a><a href="../csharp/"><img src="../../assets/csharp.svg" width="17" height="17" alt="">C#</a><a href="../cpp/"><img src="../../assets/cplusplus.svg" width="17" height="17" alt="">C++</a><a href="../dart/"><img src="../../assets/dart.svg" width="17" height="17" alt="">Dart</a><a href="../erlang/" aria-current="page" class="current"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Erlang</a><a href="../fortran/"><img src="../../assets/icons/sigma.svg" width="17" height="17" alt="">Fortran</a><a href="../go/"><img src="../../assets/go.svg" width="17" height="17" alt="">Go</a><a href="../java/"><img src="../../assets/java.svg" width="17" height="17" alt="">Java</a><a href="../javascript/"><img src="../../assets/javascript.svg" width="17" height="17" alt="">JavaScript</a><a href="../json/"><img src="../../assets/icons/braces.svg" width="17" height="17" alt="">JSON</a><a href="../julia/"><img src="../../assets/icons/orbit.svg" width="17" height="17" alt="">Julia</a><a href="../kotlin/"><img src="../../assets/kotlin.svg" width="17" height="17" alt="">Kotlin</a><a href="../mastering-python/"><img src="../../assets/icons/book-marked.svg" width="17" height="17" alt="">Mastering Python</a><a href="../matlab/"><img src="../../assets/icons/chart-spline.svg" width="17" height="17" alt="">MATLAB</a><a href="../perl/"><img src="../../assets/perl.svg" width="17" height="17" alt="">Perl</a><a href="../php/"><img src="../../assets/php.svg" width="17" height="17" alt="">PHP</a><a href="../powershell-reference/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">PowerShell Essentials</a><a href="../python/"><img src="../../assets/python.svg" width="17" height="17" alt="">Python</a><a href="../r/"><img src="../../assets/icons/chart-scatter.svg" width="17" height="17" alt="">R</a><a href="../ruby/"><img src="../../assets/ruby.svg" width="17" height="17" alt="">Ruby</a><a href="../rust/"><img src="../../assets/rust.svg" width="17" height="17" alt="">Rust</a><a href="../secure-scripting/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">Secure Scripting</a><a href="../swift/"><img src="../../assets/swift.svg" width="17" height="17" alt="">Swift</a><a href="../typescript/"><img src="../../assets/typescript.svg" width="17" height="17" alt="">TypeScript</a><a href="../webassembly/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">WebAssembly</a><a href="../windows-batch/"><img src="../../assets/icons/file-code.svg" width="17" height="17" alt="">Windows Batch</a></details><details data-category="Databases"><summary>Databases<span>13</span></summary><a href="../database-controls/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Hardening</a><a href="../elasticsearch/"><img src="../../assets/elasticsearch.svg" width="17" height="17" alt="">Elasticsearch</a><a href="../mariadb/"><img src="../../assets/mariadb.svg" width="17" height="17" alt="">MariaDB</a><a href="../mongodb/"><img src="../../assets/mongodb.svg" width="17" height="17" alt="">MongoDB</a><a href="../mysql/"><img src="../../assets/mysql.svg" width="17" height="17" alt="">MySQL</a><a href="../nosql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">NoSQL</a><a href="../oracledb/"><img src="../../assets/oracle.svg" width="17" height="17" alt="">Oracle Database</a><a href="../postgresql/"><img src="../../assets/postgresql.svg" width="17" height="17" alt="">PostgreSQL</a><a href="../redis/"><img src="../../assets/redis.svg" width="17" height="17" alt="">Redis</a><a href="../query-design/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">Secure Query Design</a><a href="../sql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">SQL</a><a href="../mssql/"><img src="../../assets/microsoftsqlserver.svg" width="17" height="17" alt="">SQL Server</a><a href="../sqlite/"><img src="../../assets/sqlite.svg" width="17" height="17" alt="">SQLite</a></details><details data-category="Security"><summary>Security<span>25</span></summary><a href="../access-models/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Access Control Models</a><a href="../cryptography/"><img src="../../assets/icons/lock-keyhole.svg" width="17" height="17" alt="">Applied Cryptography</a><a href="../assessment-scope/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Assessment Scope</a><a href="../defensive-tools/"><img src="../../assets/icons/shield-plus.svg" width="17" height="17" alt="">Defensive Security Tools</a><a href="../dependency-audits/"><img src="../../assets/icons/package-check.svg" width="17" height="17" alt="">Dependency Audits</a><a href="../forensic-response/"><img src="../../assets/icons/fingerprint.svg" width="17" height="17" alt="">Forensic Response</a><a href="../framework-controls/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">Framework Security</a><a href="../hardware-controls/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Hardware Protection</a><a href="../js-sql-injection/"><img src="../../assets/icons/file-lock-2.svg" width="17" height="17" alt="">JavaScript SQL Safety</a><a href="../layer-2-security/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Layer 2 Security</a><a href="../layered-controls/"><img src="../../assets/icons/shield.svg" width="17" height="17" alt="">Layered Defenses</a><a href="../osint-ethics/"><img src="../../assets/icons/scale.svg" width="17" height="17" alt="">OSINT Ethics</a><a href="../owasp-checklist/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">OWASP Review Checklist</a><a href="../owasp-concepts/"><img src="../../assets/icons/book-open.svg" width="17" height="17" alt="">OWASP Risk Concepts</a><a href="../owasp-top-10/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">OWASP Top 10</a><a href="../privilege-review/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Privilege Review</a><a href="../responsible-reporting/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Responsible Disclosure</a><a href="../tool-governance/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Security Tool Controls</a><a href="../session-security/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Session Security</a><a href="../startup-audit/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">Startup Auditing</a><a href="../stored-sqli/"><img src="../../assets/icons/database-backup.svg" width="17" height="17" alt="">Stored SQL Injection Prevention</a><a href="../union-sql-injection-attack/"><img src="../../assets/icons/combine.svg" width="17" height="17" alt="">UNION SQL Injection Prevention</a><a href="../web-ctf/"><img src="../../assets/icons/flag.svg" width="17" height="17" alt="">Web CTF Defense</a><a href="../web-assessment/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Web Security Reviews</a><a href="../browser-security/"><img src="../../assets/icons/panels-top-left.svg" width="17" height="17" alt="">XSS Prevention</a></details><details data-category="Computer Science"><summary>Computer Science<span>11</span></summary><a href="../algorithms/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Algorithms &amp; Data Structures</a><a href="../assembly/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../binary-foundations/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Binary Foundations</a><a href="../computer-circuits/"><img src="../../assets/icons/circuit-board.svg" width="17" height="17" alt="">Computer Circuits</a><a href="../hardware/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Hardware</a><a href="../computer-organization/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Organization</a><a href="../computer-vision/"><img src="../../assets/icons/scan-eye.svg" width="17" height="17" alt="">Computer Vision</a><a href="../deep-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Deep Learning</a><a href="../large-language-models/"><img src="../../assets/icons/messages-square.svg" width="17" height="17" alt="">Large Language Models</a><a href="../local-mac/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Local MAC Addresses</a><a href="../machine-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Machine Learning</a></details><details data-category="Infrastructure"><summary>Infrastructure<span>13</span></summary><a href="../cisco-ios/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">Cisco IOS</a><a href="../cloud-systems/"><img src="../../assets/icons/cloud.svg" width="17" height="17" alt="">Cloud Systems</a><a href="../networking/"><img src="../../assets/icons/globe.svg" width="17" height="17" alt="">Computer Networking</a><a href="../container-controls/"><img src="../../assets/icons/container.svg" width="17" height="17" alt="">Container Security</a><a href="../devops/"><img src="../../assets/icons/infinity.svg" width="17" height="17" alt="">DevOps Engineering</a><a href="../industrial-security/"><img src="../../assets/icons/factory.svg" width="17" height="17" alt="">Industrial Security</a><a href="../ip-headers/"><img src="../../assets/icons/layers.svg" width="17" height="17" alt="">IP Packet Headers</a><a href="../network-boundaries/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Network Boundaries</a><a href="../service-ports/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Network Service Ports</a><a href="../tcp-ip/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">TCP/IP</a><a href="../tcpdump/"><img src="../../assets/icons/cable.svg" width="17" height="17" alt="">tcpdump</a><a href="../windows-cmd/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Windows CMD</a><a href="../wireshark/"><img src="../../assets/icons/activity.svg" width="17" height="17" alt="">Wireshark Filters</a></details><details data-category="Further Reading"><summary>Further Reading<span>8</span></summary><a href="../arp-defense/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">ARP Defense</a><a href="../database-systems/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Systems</a><a href="../kali-administration/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Kali Linux Administration</a><a href="../quantum-foundations/"><img src="../../assets/icons/atom.svg" width="17" height="17" alt="">Quantum Mechanics</a><a href="../search-operators/"><img src="../../assets/icons/search.svg" width="17" height="17" alt="">Search Operators</a><a href="../security-reporting/"><img src="../../assets/icons/file-check-2.svg" width="17" height="17" alt="">Security Assessment Reporting</a><a href="../social-engineering-defense/"><img src="../../assets/icons/users-round.svg" width="17" height="17" alt="">Social Engineering Defense</a><a href="../human-brain/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">The Human Brain</a></details><details data-category="Frameworks"><summary>Frameworks<span>20</span></summary><a href="../angular/"><img src="../../assets/icons/fw-angular.svg" width="17" height="17" alt="">Angular</a><a href="../aspnet-core/"><img src="../../assets/icons/fw-aspnet-core.svg" width="17" height="17" alt="">ASP.NET Core</a><a href="../astro/"><img src="../../assets/icons/fw-astro.svg" width="17" height="17" alt="">Astro</a><a href="../django/"><img src="../../assets/icons/fw-django.svg" width="17" height="17" alt="">Django</a><a href="../express/"><img src="../../assets/icons/fw-express.svg" width="17" height="17" alt="">Express.js</a><a href="../fastapi/"><img src="../../assets/icons/fw-fastapi.svg" width="17" height="17" alt="">FastAPI</a><a href="../fastify/"><img src="../../assets/icons/fw-fastify.svg" width="17" height="17" alt="">Fastify</a><a href="../flask/"><img src="../../assets/icons/fw-flask.svg" width="17" height="17" alt="">Flask</a><a href="../flutter/"><img src="../../assets/icons/fw-flutter.svg" width="17" height="17" alt="">Flutter</a><a href="../laravel/"><img src="../../assets/icons/fw-laravel.svg" width="17" height="17" alt="">Laravel</a><a href="../nestjs/"><img src="../../assets/icons/fw-nestjs.svg" width="17" height="17" alt="">NestJS</a><a href="../nextjs/"><img src="../../assets/icons/fw-nextjs.svg" width="17" height="17" alt="">Next.js</a><a href="../nuxt/"><img src="../../assets/icons/fw-nuxt.svg" width="17" height="17" alt="">Nuxt</a><a href="../react/"><img src="../../assets/icons/fw-react.svg" width="17" height="17" alt="">React</a><a href="../rails/"><img src="../../assets/icons/fw-rails.svg" width="17" height="17" alt="">Ruby on Rails</a><a href="../solidjs/"><img src="../../assets/icons/fw-solidjs.svg" width="17" height="17" alt="">SolidJS</a><a href="../spring-boot/"><img src="../../assets/icons/fw-spring-boot.svg" width="17" height="17" alt="">Spring Boot</a><a href="../svelte/"><img src="../../assets/icons/fw-svelte.svg" width="17" height="17" alt="">Svelte</a><a href="../sveltekit/"><img src="../../assets/icons/fw-sveltekit.svg" width="17" height="17" alt="">SvelteKit</a><a href="../vue/"><img src="../../assets/icons/fw-vue.svg" width="17" height="17" alt="">Vue.js</a></details><details data-category="DevOps Tools"><summary>DevOps Tools<span>20</span></summary><a href="../ansible/"><img src="../../assets/icons/ops-ansible.svg" width="17" height="17" alt="">Ansible</a><a href="../argo-cd/"><img src="../../assets/icons/ops-argo-cd.svg" width="17" height="17" alt="">Argo CD</a><a href="../caddy/"><img src="../../assets/icons/ops-caddy.svg" width="17" height="17" alt="">Caddy</a><a href="../circleci/"><img src="../../assets/icons/ops-circleci.svg" width="17" height="17" alt="">CircleCI</a><a href="../docker/"><img src="../../assets/icons/ops-docker.svg" width="17" height="17" alt="">Docker</a><a href="../git/"><img src="../../assets/icons/ops-git.svg" width="17" height="17" alt="">Git</a><a href="../github-actions/"><img src="../../assets/icons/ops-github-actions.svg" width="17" height="17" alt="">GitHub Actions</a><a href="../gitlab-ci/"><img src="../../assets/icons/ops-gitlab-ci.svg" width="17" height="17" alt="">GitLab CI/CD</a><a href="../grafana/"><img src="../../assets/icons/ops-grafana.svg" width="17" height="17" alt="">Grafana</a><a href="../helm/"><img src="../../assets/icons/ops-helm.svg" width="17" height="17" alt="">Helm</a><a href="../jenkins/"><img src="../../assets/icons/ops-jenkins.svg" width="17" height="17" alt="">Jenkins</a><a href="../kubernetes/"><img src="../../assets/icons/ops-kubernetes.svg" width="17" height="17" alt="">Kubernetes</a><a href="../nginx/"><img src="../../assets/icons/ops-nginx.svg" width="17" height="17" alt="">NGINX</a><a href="../opentelemetry/"><img src="../../assets/icons/ops-opentelemetry.svg" width="17" height="17" alt="">OpenTelemetry</a><a href="../opentofu/"><img src="../../assets/icons/ops-opentofu.svg" width="17" height="17" alt="">OpenTofu</a><a href="../podman/"><img src="../../assets/icons/ops-podman.svg" width="17" height="17" alt="">Podman</a><a href="../prometheus/"><img src="../../assets/icons/ops-prometheus.svg" width="17" height="17" alt="">Prometheus</a><a href="../pulumi/"><img src="../../assets/icons/ops-pulumi.svg" width="17" height="17" alt="">Pulumi</a><a href="../terraform/"><img src="../../assets/icons/ops-terraform.svg" width="17" height="17" alt="">Terraform</a><a href="../traefik/"><img src="../../assets/icons/ops-traefik.svg" width="17" height="17" alt="">Traefik</a></details><details data-category="Cloud"><summary>Cloud<span>20</span></summary><a href="../linode/"><img src="../../assets/icons/cl-linode.svg" width="17" height="17" alt="">Akamai Linode</a><a href="../alibaba-cloud/"><img src="../../assets/icons/cl-alibaba-cloud.svg" width="17" height="17" alt="">Alibaba Cloud</a><a href="../aws/"><img src="../../assets/icons/cl-aws.svg" width="17" height="17" alt="">AWS</a><a href="../backblaze/"><img src="../../assets/icons/cl-backblaze.svg" width="17" height="17" alt="">Backblaze B2</a><a href="../cloudflare/"><img src="../../assets/icons/cl-cloudflare.svg" width="17" height="17" alt="">Cloudflare Workers</a><a href="../digitalocean/"><img src="../../assets/icons/cl-digitalocean.svg" width="17" height="17" alt="">DigitalOcean</a><a href="../firebase/"><img src="../../assets/icons/cl-firebase.svg" width="17" height="17" alt="">Firebase Hosting</a><a href="../google-cloud/"><img src="../../assets/icons/cl-google-cloud.svg" width="17" height="17" alt="">Google Cloud</a><a href="../hetzner/"><img src="../../assets/icons/cl-hetzner.svg" width="17" height="17" alt="">Hetzner Cloud</a><a href="../ibm-cloud/"><img src="../../assets/icons/cl-ibm-cloud.svg" width="17" height="17" alt="">IBM Cloud</a><a href="../azure/"><img src="../../assets/icons/cl-azure.svg" width="17" height="17" alt="">Microsoft Azure</a><a href="../netlify/"><img src="../../assets/icons/cl-netlify.svg" width="17" height="17" alt="">Netlify</a><a href="../openstack/"><img src="../../assets/icons/cl-openstack.svg" width="17" height="17" alt="">OpenStack</a><a href="../oracle-cloud/"><img src="../../assets/icons/cl-oracle-cloud.svg" width="17" height="17" alt="">Oracle Cloud Infrastructure</a><a href="../railway/"><img src="../../assets/icons/cl-railway.svg" width="17" height="17" alt="">Railway</a><a href="../render/"><img src="../../assets/icons/cl-render.svg" width="17" height="17" alt="">Render</a><a href="../snowflake/"><img src="../../assets/icons/cl-snowflake.svg" width="17" height="17" alt="">Snowflake</a><a href="../supabase/"><img src="../../assets/icons/cl-supabase.svg" width="17" height="17" alt="">Supabase</a><a href="../vercel/"><img src="../../assets/icons/cl-vercel.svg" width="17" height="17" alt="">Vercel</a><a href="../vultr/"><img src="../../assets/icons/cl-vultr.svg" width="17" height="17" alt="">Vultr</a></details><details data-category="AI Development"><summary>AI Development<span>25</span></summary><a href="../ai-agents/"><img src="../../assets/icons/cl-ai-agents.svg" width="17" height="17" alt="">AI Agents</a><a href="../ai-coding/"><img src="../../assets/icons/cl-ai-coding.svg" width="17" height="17" alt="">AI-Assisted Coding</a><a href="../claude/"><img src="../../assets/icons/ai-claude.svg" width="17" height="17" alt="">Claude API</a><a href="../claude-code/"><img src="../../assets/icons/ai-claude-code.svg" width="17" height="17" alt="">Claude Code</a><a href="../cursor/"><img src="../../assets/icons/ai-cursor.svg" width="17" height="17" alt="">Cursor</a><a href="../gemini/"><img src="../../assets/icons/ai-gemini.svg" width="17" height="17" alt="">Google Gemini API</a><a href="../gradio/"><img src="../../assets/icons/ai-gradio.svg" width="17" height="17" alt="">Gradio</a><a href="../hugging-face/"><img src="../../assets/icons/ai-hugging-face.svg" width="17" height="17" alt="">Hugging Face Transformers</a><a href="../keras/"><img src="../../assets/icons/ai-keras.svg" width="17" height="17" alt="">Keras</a><a href="../langchain/"><img src="../../assets/icons/ai-langchain.svg" width="17" height="17" alt="">LangChain</a><a href="../langgraph/"><img src="../../assets/icons/ai-langgraph.svg" width="17" height="17" alt="">LangGraph</a><a href="../mlflow/"><img src="../../assets/icons/ai-mlflow.svg" width="17" height="17" alt="">MLflow</a><a href="../mcp/"><img src="../../assets/icons/cl-mcp.svg" width="17" height="17" alt="">Model Context Protocol</a><a href="../n8n/"><img src="../../assets/icons/ai-n8n.svg" width="17" height="17" alt="">n8n</a><a href="../ollama/"><img src="../../assets/icons/ai-ollama.svg" width="17" height="17" alt="">Ollama</a><a href="../onnx/"><img src="../../assets/icons/ai-onnx.svg" width="17" height="17" alt="">ONNX Runtime</a><a href="../openai/"><img src="../../assets/icons/ai-openai.svg" width="17" height="17" alt="">OpenAI Responses API</a><a href="../opencv/"><img src="../../assets/icons/ai-opencv.svg" width="17" height="17" alt="">OpenCV</a><a href="../pytorch/"><img src="../../assets/icons/ai-pytorch.svg" width="17" height="17" alt="">PyTorch</a><a href="../qdrant/"><img src="../../assets/icons/ai-qdrant.svg" width="17" height="17" alt="">Qdrant</a><a href="../rag/"><img src="../../assets/icons/cl-rag.svg" width="17" height="17" alt="">Retrieval-Augmented Generation</a><a href="../scikit-learn/"><img src="../../assets/icons/ai-scikit-learn.svg" width="17" height="17" alt="">scikit-learn</a><a href="../streamlit/"><img src="../../assets/icons/ai-streamlit.svg" width="17" height="17" alt="">Streamlit</a><a href="../tensorflow/"><img src="../../assets/icons/ai-tensorflow.svg" width="17" height="17" alt="">TensorFlow</a><a href="../token-efficiency/"><img src="../../assets/icons/cl-token-efficiency.svg" width="17" height="17" alt="">Token Efficiency</a></details></div><div id="topiclinks" hidden><a href="#command-guide">Erlang commands</a><a href="#working-examples">Working examples</a><a href="#contents">Contents</a><a href="#1-shell-modules-and-compilation">1. Shell modules and compilation</a><a href="#2-terms-and-immutability">2. Terms and immutability</a><a href="#3-pattern-matching">3. Pattern matching</a><a href="#4-function-clauses-and-guards">4. Function clauses and guards</a><a href="#5-lists-and-recursion">5. Lists and recursion</a><a href="#6-higher-order-functions-and-comprehensions">6. Higher-order functions and comprehensions</a><a href="#7-tuples-maps-and-records">7. Tuples maps and records</a><a href="#8-binaries-bit-syntax-and-unicode">8. Binaries bit syntax and Unicode</a><a href="#9-case-if-and-exception-handling">9. Case if and exception handling</a><a href="#10-processes-and-message-passing">10. Processes and message passing</a><a href="#11-stateful-server-loop">11. Stateful server loop</a><a href="#12-links-monitors-and-failure-handling">12. Links monitors and failure handling</a><a href="#13-gen-server-behavior">13. Gen server behavior</a><a href="#14-supervision-trees">14. Supervision trees</a><a href="#15-otp-applications-and-projects">15. OTP applications and projects</a><a href="#16-ets-and-state-storage">16. ETS and state storage</a><a href="#17-timers-and-mailbox-pressure">17. Timers and mailbox pressure</a><a href="#18-distributed-erlang">18. Distributed Erlang</a><a href="#19-testing-and-pattern-contracts">19. Testing and pattern contracts</a><a href="#20-observability-and-performance">20. Observability and performance</a><a href="#further-reading">Further reading</a></div><small role="status" id="none" hidden data-i="noMatches">No matches.</small></aside>
+<div id="paper"><div class="banner">
+<a class="eyebrow" href="../../#cat-1"><img src="../../assets/icons/workflow.svg" alt="">Programming</a><h1>Erlang Cheat Sheet<span>.</span></h1>
+<p>Write functional programs with pattern matching, recursion, concurrent processes and OTP.</p>
+<div class="controls"><span class="filetag">HTML</span><a href="README.md"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M10 12.5 8 15l2 2.5" />
+  <path d="m14 12.5 2 2.5-2 2.5" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z" />
+</svg><span data-i="viewSource">View source</span></a><a href="erlang-cheat-sheet.pdf" download><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <polyline points="7 10 12 15 17 10" />
+  <line x1="12" x2="12" y1="15" y2="3" />
+</svg>PDF</a><a href="starter.zip" download>Starter ZIP</a><button id="share" data-i="copyLink">Copy link</button><button id="mark">Bookmark</button></div></div>
+
+<div id="docbody" class="markdown-body">
+<!-- POST BODY START -->
+<section id="cli-reference"><h2 id="command-guide">Erlang commands</h2><p>Open the examples folder from Starter ZIP in Bash. Erlang/OTP 26+ with escript. Run each example independently. Return to this directory after trying project commands. Use a scratch copy because build steps can replace output files.</p><p>Check covers inspection and local calculations. Change includes builds, installs and script runs. Use trusted source files only.</p><p><a href="https://www.erlang.org/doc/apps/stdlib/escript.html">Official reference</a> · 30 commands</p><div class="cli-jump"><a href="#working-examples">3 code examples ↓</a><a href="#cli-group-0">Run the examples</a><a href="#cli-group-1">Tools and runtime</a><a href="#cli-group-2">Runtime experiments</a><a href="#cli-group-3">Check individual files</a><a href="#cli-group-4">Review files in Bash</a></div><div class="cli-group"><h3 id="cli-group-0">Run the examples</h3><div class="cli-item" data-effect="Change"><p><strong>Change</strong> Transform filtered values. [4,16,36].</p><pre><code class="language-bash">escript evens.escript</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Accumulate a map. 2.</p><pre><code class="language-bash">escript labels.escript</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Match a process reply. 42.</p><pre><code class="language-bash">escript reply.escript</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-1">Tools and runtime</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check the installed emulator release.</p><pre><code class="language-bash">erl -version</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Print the OTP release used by escript.</p><pre><code class="language-bash">erl -noshell -eval &#x27;io:format(&quot;~s~n&quot;,[erlang:system_info(otp_release)]),halt().&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect how many schedulers can execute runnable processes.</p><pre><code class="language-bash">erl -noshell -eval &#x27;io:format(&quot;~p~n&quot;,[erlang:system_info(schedulers_online)]),halt().&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Locate the active lists module.</p><pre><code class="language-bash">erl -noshell -eval &#x27;io:format(&quot;~p~n&quot;,[code:which(lists)]),halt().&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Locate the standard library installation.</p><pre><code class="language-bash">erl -noshell -eval &#x27;io:format(&quot;~p~n&quot;,[code:lib_dir(stdlib)]),halt().&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Confirm how relative input paths resolve.</p><pre><code class="language-bash">erl -noshell -eval &#x27;io:format(&quot;~p~n&quot;,[file:get_cwd()]),halt().&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Generate an inclusive sequence with a custom step.</p><pre><code class="language-bash">erl -noshell -eval &#x27;io:format(&quot;~w~n&quot;,[lists:seq(2,8,2)]),halt().&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Reduce a short list in a noninteractive runtime.</p><pre><code class="language-bash">erl -noshell -eval &#x27;io:format(&quot;~p~n&quot;,[lists:sum([2,3,5])]),halt().&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Test the default returned for a missing map entry.</p><pre><code class="language-bash">erl -noshell -eval &#x27;io:format(&quot;~p~n&quot;,[maps:get(k,#{},0)]),halt().&#x27;</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-2">Runtime experiments</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Sort terms and remove duplicates in one operation.</p><pre><code class="language-bash">erl -noshell -eval &#x27;io:format(&quot;~p~n&quot;,[lists:usort([b,a,b])]),halt().&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect the arity of a tagged tuple.</p><pre><code class="language-bash">erl -noshell -eval &#x27;io:format(&quot;~p~n&quot;,[tuple_size({ok,42})]),halt().&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Measure the byte length of a binary.</p><pre><code class="language-bash">erl -noshell -eval &#x27;io:format(&quot;~p~n&quot;,[byte_size(&lt;&lt;&quot;abc&quot;&gt;&gt;)]),halt().&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Perform a Unicode-aware string transformation.</p><pre><code class="language-bash">erl -noshell -eval &#x27;io:format(&quot;~p~n&quot;,[string:uppercase(&quot;ready&quot;)]),halt().&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Separate matching and remaining elements while preserving input order.</p><pre><code class="language-bash">erl -noshell -eval &#x27;io:format(&quot;~p~n&quot;,[lists:partition(fun(X)-&gt;X&gt;1 end,[1,2])]),halt().&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check the type used to correlate process replies.</p><pre><code class="language-bash">erl -noshell -eval &#x27;io:format(&quot;~p~n&quot;,[is_reference(make_ref())]),halt().&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Read the current process mailbox length.</p><pre><code class="language-bash">erl -noshell -eval &#x27;io:format(&quot;~p~n&quot;,[process_info(self(),message_queue_len)]),halt().&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Return elapsed microseconds together with the function result.</p><pre><code class="language-bash">erl -noshell -eval &#x27;io:format(&quot;~p~n&quot;,[timer:tc(lists,sum,[[1,2,3]])]),halt().&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Measure total VM memory in this fresh runtime.</p><pre><code class="language-bash">erl -noshell -eval &#x27;io:format(&quot;~p~n&quot;,[erlang:memory(total)]),halt().&#x27;</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-3">Check individual files</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Transform filtered values. Check the script for syntax errors without invoking main.</p><pre><code class="language-bash">escript -s evens.escript</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Accumulate a map. Check the script for syntax errors without invoking main.</p><pre><code class="language-bash">escript -s labels.escript</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Match a process reply. Check the script for syntax errors without invoking main.</p><pre><code class="language-bash">escript -s reply.escript</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-4">Review files in Bash</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check that all three downloads are present and nonempty before troubleshooting a missing entry point.</p><pre><code class="language-bash">ls -lh evens.escript labels.escript reply.escript</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Number blank lines as well as source lines to match the locations in diagnostics for the first example.</p><pre><code class="language-bash">nl -ba evens.escript | head -n 24</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect the file type and line endings when the second example behaves differently after transfer.</p><pre><code class="language-bash">file labels.escript</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Read the opening declarations of the third example without executing it.</p><pre><code class="language-bash">sed -n &#x27;1,12p&#x27; reply.escript</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Compare source line counts after copying snippets. A missing final newline can affect the totals.</p><pre><code class="language-bash">wc -l evens.escript labels.escript reply.escript</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> After saving an untouched copy in a sibling original folder, compare it with your edits. A status of one means the files differ.</p><pre><code class="language-bash">diff -u ../original/evens.escript evens.escript</code></pre></div>
+</div></section><section class="workshop"><h2 id="working-examples">Working examples</h2><p>Open the examples folder from Starter ZIP in Bash. Erlang/OTP 26+ with escript. Run each example independently. Return to this directory after trying project commands. Use a scratch copy because build steps can replace output files.</p><h3 id="recipe-1">1. Transform filtered values</h3><p>A list comprehension generates integers from the sequence, filters out odd values and squares only the remaining numbers. The formatting directive prints a numeric list explicitly.</p><p>Save as <code>evens.escript</code></p><pre><code class="language-erlang">#!/usr/bin/env escript
+main(_) -&gt;
+    Values = [N*N || N &lt;- lists:seq(1, 6), N rem 2 =:= 0],
+    io:format(&quot;~w~n&quot;, [Values]).</code></pre><p><strong>Run</strong></p><pre><code class="language-bash">escript evens.escript</code></pre><blockquote><p><strong>Expected result</strong> · [4,16,36]</p></blockquote><h3 id="recipe-2">2. Accumulate a map</h3><p>A fold threads a new map through the list. maps:get supplies a default count when the key first appears. Reading one key avoids making assumptions about map display order.</p><p>Save as <code>labels.escript</code></p><pre><code class="language-erlang">#!/usr/bin/env escript
+main(_) -&gt;
+    Add = fun(K, M) -&gt; M#{K =&gt; maps:get(K, M, 0) + 1} end,
+    Counts = lists:foldl(Add, #{}, [red, blue, red]),
+    io:format(&quot;~p~n&quot;, [maps:get(red, Counts)]).</code></pre><p><strong>Run</strong></p><pre><code class="language-bash">escript labels.escript</code></pre><blockquote><p><strong>Expected result</strong> · 2</p></blockquote><h3 id="recipe-3">3. Match a process reply</h3><p>Capture the parent PID before spawning. A unique reference labels the reply so another message cannot match accidentally. The timeout prevents the example from waiting forever.</p><p>Save as <code>reply.escript</code></p><pre><code class="language-erlang">#!/usr/bin/env escript
+main(_) -&gt;
+    Parent = self(),
+    Ref = make_ref(),
+    spawn(fun() -&gt; Parent ! {Ref, 6*7} end),
+    receive
+        {Ref, Value} -&gt; io:format(&quot;~p~n&quot;, [Value])
+    after 2000 -&gt;
+        io:format(&quot;timeout~n&quot;)
+    end.</code></pre><p><strong>Run</strong></p><pre><code class="language-bash">escript reply.escript</code></pre><blockquote><p><strong>Expected result</strong> · 42</p></blockquote></section>
+
+<blockquote>
+<p>Functional programming on the BEAM virtual machine, immutable data, concurrent processes, message passing, OTP behaviors, supervision, testing and distributed systems. Examples use Erlang syntax rather than Elixir.</p>
+</blockquote>
+<p>A practical reference organized from fundamental concepts to production considerations. Examples are independent unless explicitly stated otherwise. Check the target environment and version before applying them in a production system.</p>
+<h2 id="contents">Contents</h2>
+<ol>
+<li><p><a href="#1-shell-modules-and-compilation">Shell modules and compilation</a></p>
+</li>
+<li><p><a href="#2-terms-and-immutability">Terms and immutability</a></p>
+</li>
+<li><p><a href="#3-pattern-matching">Pattern matching</a></p>
+</li>
+<li><p><a href="#4-function-clauses-and-guards">Function clauses and guards</a></p>
+</li>
+<li><p><a href="#5-lists-and-recursion">Lists and recursion</a></p>
+</li>
+<li><p><a href="#6-higher-order-functions-and-comprehensions">Higher-order functions and comprehensions</a></p>
+</li>
+<li><p><a href="#7-tuples-maps-and-records">Tuples maps and records</a></p>
+</li>
+<li><p><a href="#8-binaries-bit-syntax-and-unicode">Binaries bit syntax and Unicode</a></p>
+</li>
+<li><p><a href="#9-case-if-and-exception-handling">Case if and exception handling</a></p>
+</li>
+<li><p><a href="#10-processes-and-message-passing">Processes and message passing</a></p>
+</li>
+<li><p><a href="#11-stateful-server-loop">Stateful server loop</a></p>
+</li>
+<li><p><a href="#12-links-monitors-and-failure-handling">Links monitors and failure handling</a></p>
+</li>
+<li><p><a href="#13-gen-server-behavior">Gen server behavior</a></p>
+</li>
+<li><p><a href="#14-supervision-trees">Supervision trees</a></p>
+</li>
+<li><p><a href="#15-otp-applications-and-projects">OTP applications and projects</a></p>
+</li>
+<li><p><a href="#16-ets-and-state-storage">ETS and state storage</a></p>
+</li>
+<li><p><a href="#17-timers-and-mailbox-pressure">Timers and mailbox pressure</a></p>
+</li>
+<li><p><a href="#18-distributed-erlang">Distributed Erlang</a></p>
+</li>
+<li><p><a href="#19-testing-and-pattern-contracts">Testing and pattern contracts</a></p>
+</li>
+<li><p><a href="#20-observability-and-performance">Observability and performance</a></p>
+</li>
+</ol>
+<hr>
+<h2 id="1-shell-modules-and-compilation">1. Shell modules and compilation</h2>
+<p>Erlang programs are organized into modules containing functions. The BEAM virtual machine executes compiled code and provides lightweight isolated processes, scheduling and garbage collection. The Erlang shell is useful for evaluating expressions and inspecting terms; production services usually run under an OTP application. Source files generally have a .erl extension and a module declaration matching the file name. A function's identity includes its name and arity, the number of arguments.</p>
+<p><strong>Syntax and example</strong></p>
+<pre><code class="language-erlang">-module(example).
+-export([hello/0, add/2]).
+hello() -&gt; "Hello, Erlang!".
+add(A, B) -&gt; A + B.
+</code></pre>
+<p><strong>Interpretation and pitfalls.</strong> Save as example.erl and compile using erlc example.erl or c(example). in the shell. Invoke example:add(20,22). and expect 42. Periods terminate function definitions and shell expressions, while commas separate sequential expressions and semicolons separate clauses.</p>
+<p><strong>Practice and self-check.</strong> Call hello/0, then deliberately call add/1 to observe an undefined-function error. Export a new function and recompile. Explain the difference between a module name and an exported function name.</p>
+<h2 id="2-terms-and-immutability">2. Terms and immutability</h2>
+<p>Erlang terms include integers, floats, atoms, tuples, lists, maps, binaries, references, process identifiers, ports and functions. Variables start with uppercase letters or underscores; atoms commonly start with lowercase letters or use single quotes. A bound variable cannot be destructively reassigned in the same scope. This immutability simplifies reasoning about shared values and message passing. Integers can grow beyond machine-word width, subject to memory constraints, whereas floats have finite precision.</p>
+<p><strong>Syntax and example</strong></p>
+<pre><code class="language-erlang">X = 42,
+Label = sensor,
+Pair = {Label, X},
+Values = [1,2,3],
+Text = &lt;&lt;"hello"&gt;&gt;,
+{Pair, Values, byte_size(Text)}.
+</code></pre>
+<p><strong>Interpretation and pitfalls.</strong> The result includes a tuple, a list and integer five. Do not create unlimited atoms from untrusted input: the VM atom table has finite capacity and atom lifetime differs from ordinary garbage-collected data. Binaries and strings represented as lists have different storage and operations.</p>
+<p><strong>Practice and self-check.</strong> In a fresh shell, bind X to 42 and then attempt X = 43. Observe the badmatch error; use a new variable for another value. Compare is_atom(sensor) with is_binary(&lt;&lt;"sensor"&gt;&gt;).</p>
+<h2 id="3-pattern-matching">3. Pattern matching</h2>
+<p>The equals sign matches a pattern against a value and binds previously unbound variables. Pattern matching can decompose tuples, lists, maps and binaries. Already bound variables require the corresponding value to match. An underscore alone matches anything without binding it; variables beginning with an underscore may still bind. Function clauses and case expressions use pattern matching to select behavior. A failed ordinary match produces an error, while failed clause matching considers the next eligible clause.</p>
+<p><strong>Syntax and example</strong></p>
+<pre><code class="language-erlang">{ok, Value} = {ok, 42},
+[Head | Tail] = [10,20,30],
+#{name := Name} = #{name =&gt; &lt;&lt;"A"&gt;&gt;, score =&gt; 7},
+{Value, Head, Tail, Name}.
+</code></pre>
+<p><strong>Interpretation and pitfalls.</strong> The result contains 42, 10, [20,30] and a binary A. A map pattern with := requires the key to exist; extra keys are allowed. Tuple patterns require matching arity. Matching is directional in the sense that the left expression must be a legal pattern.</p>
+<p><strong>Practice and self-check.</strong> Match a nested tuple {result,{ok,7}}. Try matching {ok,X} against {error,reason} in a separate test. Replace the ordinary match with case to handle both possible results.</p>
+<h2 id="4-function-clauses-and-guards">4. Function clauses and guards</h2>
+<p>A named function can have several clauses with the same arity. Clauses are tried in written order and eligible guards further restrict their matches. A guard uses a restricted set of operations without arbitrary function calls or side effects. A final broad clause can provide a defined fallback when earlier cases do not match. Explicitly document accepted argument types; an unhandled call can produce function_clause. Recursion and higher-order functions commonly replace mutable loop variables.</p>
+<p><strong>Syntax and example</strong></p>
+<pre><code class="language-erlang">classify(N) when is_integer(N), N &lt; 0 -&gt; negative;
+classify(N) when is_integer(N), N =:= 0 -&gt; zero;
+classify(N) when is_integer(N), N &gt; 0 -&gt; positive;
+classify(_) -&gt; invalid.
+</code></pre>
+<p><strong>Interpretation and pitfalls.</strong> =:= is exact term equality; == permits numeric comparison between integer and float representations. Commas in a guard denote conjunction, while semicolon-separated guard alternatives provide disjunction. A guard failure selects a different clause rather than behaving like a normal function body exception.</p>
+<p><strong>Practice and self-check.</strong> Test classify(-1), classify(0), classify(2) and classify(2.0). Reorder a catch-all clause before the specific clauses and explain why it prevents the specific rules from being reached.</p>
+<h2 id="5-lists-and-recursion">5. Lists and recursion</h2>
+<p>A list is either empty or consists of a head and a tail. Proper lists end in []; improper lists end in another term. Prepending with [X|Xs] is normally inexpensive, while repeated concatenation of an expanding left list with ++ traverses that left list. Tail recursion allows a process to iterate without accumulating unnecessary call frames for suitable code. Use an accumulator and reverse once for many list-building tasks.</p>
+<p><strong>Syntax and example</strong></p>
+<pre><code class="language-erlang">sum_list(Xs) -&gt; sum_list(Xs, 0).
+sum_list([], Acc) -&gt; Acc;
+sum_list([X|Xs], Acc) -&gt; sum_list(Xs, Acc+X).
+</code></pre>
+<p><strong>Interpretation and pitfalls.</strong> sum_list([1,2,3]) returns six. sum_list/1 and sum_list/2 are distinct functions. Arithmetic on nonnumeric input will error unless clauses validate it. The empty-list base case establishes termination and supplies the identity value.</p>
+<p><strong>Practice and self-check.</strong> Implement list length using a tail-recursive accumulator. Compare a naive append-based reverse with an accumulator-based reverse for a small input and reason about their asymptotic work.</p>
+<h2 id="6-higher-order-functions-and-comprehensions">6. Higher-order functions and comprehensions</h2>
+<p>Erlang functions are first-class values. Anonymous functions use fun syntax; existing functions can be referenced by name and arity. The lists module includes map, filter, foldl, foldr, sort and many other operations. List comprehensions generate elements from input lists and optional filters. Functional expressions should still account for input sizes: intermediate lists and nested comprehensions can consume substantial memory, and a side-effecting function may complicate reasoning.</p>
+<p><strong>Syntax and example</strong></p>
+<pre><code class="language-erlang">Xs = [1,2,3,4,5],
+Squares = lists:map(fun(X) -&gt; X*X end, Xs),
+Even = lists:filter(fun(X) -&gt; X rem 2 =:= 0 end, Xs),
+Total = lists:foldl(fun(X,A) -&gt; X+A end, 0, Xs),
+[X*X || X &lt;- Xs, X rem 2 =:= 0].
+</code></pre>
+<p><strong>Interpretation and pitfalls.</strong> The final expression returns [4,16]. The fold starts with accumulator zero and receives each element before the accumulator. Comprehensions generally preserve generator order. An anonymous closure captures suitable referenced bindings from its enclosing scope.</p>
+<p><strong>Practice and self-check.</strong> Build a function that maps a list of records to numeric scores, then sums only valid scores. Decide whether invalid values should be filtered, reported or rejected.</p>
+<h2 id="7-tuples-maps-and-records">7. Tuples maps and records</h2>
+<p>Tuples store a fixed number of positional terms and are commonly used for tagged results such as {ok,Value}. Maps store key-value associations and support adding or replacing keys without mutating the old map. Records provide compile-time field names for tuples and often appear in older OTP code and libraries. Record definitions are available through source or include files; they are not inherently a separate runtime object kind. Design external interfaces with stable names and documented shapes.</p>
+<p><strong>Syntax and example</strong></p>
+<pre><code class="language-erlang">M = #{id =&gt; 1, score =&gt; 10},
+M2 = M#{score := 12, unit =&gt; &lt;&lt;"kg"&gt;&gt;},
+maps:get(score, M2),
+maps:get(status, M2, unknown),
+maps:keys(M2).
+</code></pre>
+<p><strong>Interpretation and pitfalls.</strong> := updates an existing key and errors if it is absent; =&gt; permits insertion or replacement. M remains unchanged. Map iteration order should not be treated as a stable business ordering unless explicitly using a guaranteed ordered operation. Maps can contain terms of several types as keys and values.</p>
+<p><strong>Practice and self-check.</strong> Read a missing key with and without a default. Add a status key, pattern-match required fields, and verify the original map still contains score 10.</p>
+<h2 id="8-binaries-bit-syntax-and-unicode">8. Binaries bit syntax and Unicode</h2>
+<p>Binaries represent sequences of bytes, while bitstrings can have a bit length not divisible by eight. Bit syntax supports construction and matching with fields of specified sizes, signedness, and byte order. This makes Erlang useful for protocol and file-format parsing. Text encoding is a separate contract: a binary containing bytes is not automatically validated UTF-8. Erlang charlists are lists of code points; functions expecting iodata or Unicode chardata have different accepted representations.</p>
+<p><strong>Syntax and example</strong></p>
+<pre><code class="language-erlang">Packet = &lt;&lt;1:8, 513:16/big-unsigned-integer, "ABC"&gt;&gt;,
+&lt;&lt;Version:8, Length:16/big-unsigned-integer, Payload/binary&gt;&gt; = Packet,
+{Version, Length, Payload, byte_size(Payload)}.
+</code></pre>
+<p><strong>Interpretation and pitfalls.</strong> The fields decode as version 1, number 513 and payload binary ABC of length three. The length field is merely a sample integer here; for a real frame, validate that it agrees with the available bytes. Pattern matching on a malformed or short binary can fail.</p>
+<p><strong>Practice and self-check.</strong> Construct a two-byte length prefix matching a payload's byte_size, then parse only that number of bytes and retain the remainder. Reject inconsistent lengths rather than allocating unbounded memory.</p>
+<h2 id="9-case-if-and-exception-handling">9. Case if and exception handling</h2>
+<p>case evaluates a term and matches it against clauses. if evaluates guards rather than arbitrary function bodies in its conditions, and should include a fallback when appropriate. try supports handling selected errors, throws and exits, with an optional after cleanup block. Distinguish normal tagged error returns from exceptions indicating unexpected failures. Catching every failure can obscure programming defects; a process supervisor provides a more structured strategy for recovering from selected process failures.</p>
+<p><strong>Syntax and example</strong></p>
+<pre><code class="language-erlang">parse_integer(Bin) when is_binary(Bin) -&gt;
+  try binary_to_integer(Bin) of
+    N -&gt; {ok, N}
+  catch
+    error:badarg -&gt; {error, invalid_integer}
+  end.
+</code></pre>
+<p><strong>Interpretation and pitfalls.</strong> The parser returns {ok,42} for &lt;&lt;"42"&gt;&gt; and a tagged error for &lt;&lt;"abc"&gt;&gt;. It requires a binary argument. Errors, throws and exits are distinct exception classes, and the optional stack trace in catch can support diagnostics. Do not use exceptions as the only mechanism for validating all external data.</p>
+<p><strong>Practice and self-check.</strong> Add a fallback clause for nonbinary terms and a maximum accepted digit length. Test empty input, signed integers and invalid characters according to the intended input format.</p>
+<h2 id="10-processes-and-message-passing">10. Processes and message passing</h2>
+<p>Erlang processes have independent execution state and communicate using messages. They are scheduled by the VM rather than corresponding one-to-one with ordinary OS processes. spawn creates a process and returns its PID. The ! operator sends a message asynchronously; it does not establish that the receiver processed the message. receive selects a matching message from the mailbox, and an unmatched message normally remains queued. Protocols should define message shapes and timeout handling explicitly.</p>
+<p><strong>Syntax and example</strong></p>
+<pre><code class="language-erlang">Parent = self(),
+Pid = spawn(fun() -&gt; Parent ! {done, 42} end),
+receive
+  {done, N} -&gt; {ok,N}
+after 1000 -&gt; timeout
+end.
+</code></pre>
+<p><strong>Interpretation and pitfalls.</strong> self() returns the current PID. The spawned function captures Parent and sends its result. The timeout is in milliseconds. A process may have unrelated messages in its mailbox, so real request-response protocols should use unique references or other correlation.</p>
+<p><strong>Practice and self-check.</strong> Spawn several workers returning tagged results. Add each worker's PID or a unique reference to the message. Confirm you can associate out-of-order replies with the correct requests.</p>
+<h2 id="11-stateful-server-loop">11. Stateful server loop</h2>
+<p>A process can represent mutable conceptual state by recursing with a new immutable value. A receive loop handles requests and passes updated state to the next call. A server should consider unsupported messages, mailbox growth, lifecycle and the protocol used by clients. An arbitrary process can send messages to a known PID; validate requests rather than assuming every sender is trusted. Use OTP gen_server in real services unless there is a specific reason for a custom protocol.</p>
+<p><strong>Syntax and example</strong></p>
+<pre><code class="language-erlang">counter(N) -&gt;
+  receive
+    {inc, K} when is_integer(K) -&gt; counter(N+K);
+    {get, From, Ref} when is_pid(From) -&gt;
+      From ! {Ref, N}, counter(N);
+    stop -&gt; ok;
+    _Unknown -&gt; counter(N)
+  end.
+</code></pre>
+<p><strong>Interpretation and pitfalls.</strong> The initial server starts with spawn(fun() -&gt; counter(0) end) from a suitable module function. A client sends {get,self(),Ref} and waits for {Ref,N}. The wildcard deliberately discards unknown messages; production choices may include diagnostics or explicit rejection.</p>
+<p><strong>Practice and self-check.</strong> Send {inc,5} and {inc,2} from one client before get; expect seven. Test a stop message and monitor process termination. Define what invalid increments should do.</p>
+<h2 id="12-links-monitors-and-failure-handling">12. Links monitors and failure handling</h2>
+<p>A link establishes a bidirectional relationship whose exit signals can influence connected process lifecycles. Monitors are unidirectional and deliver a DOWN message identifying the monitored process and exit reason. spawn_link and spawn_monitor combine creation with relationship establishment. A process can trap exits under appropriate circumstances, converting certain exit signals into messages. OTP supervisors use links and restart policies to manage children. Avoid linking unrelated processes if one failure should not take down the other.</p>
+<p><strong>Syntax and example</strong></p>
+<pre><code class="language-erlang">{Pid, Ref} = spawn_monitor(fun() -&gt; ok end),
+receive
+  {'DOWN', Ref, process, Pid, Reason} -&gt; Reason
+after 1000 -&gt; timeout
+end.
+</code></pre>
+<p><strong>Interpretation and pitfalls.</strong> Normal termination produces reason normal. A monitor does not automatically restart the child or cancel arbitrary work. demonitor can remove an active monitor, with flush options useful to clear a corresponding pending notification. Always match on the monitor reference.</p>
+<p><strong>Practice and self-check.</strong> Change the spawned function to exit(test_failure). Inspect the DOWN reason. Compare behavior with a linked process in an isolated test where you control exit handling.</p>
+<h2 id="13-gen-server-behavior">13. Gen server behavior</h2>
+<p>gen_server is an OTP behavior that standardizes synchronous calls, asynchronous casts, initialization, state transitions and termination. Callback modules define business operations; OTP supplies the process loop and system integration. A synchronous call returns a reply or exits on certain failures such as timeout. A cast does not return an application reply. Keep callbacks responsive and avoid performing unrelated long-running work inside a serialized server unless intentional.</p>
+<p><strong>Syntax and example</strong></p>
+<pre><code class="language-erlang">-module(counter_server).
+-behaviour(gen_server).
+-export([start_link/0, init/1, handle_call/3, handle_cast/2]).
+start_link() -&gt; gen_server:start_link(?MODULE, 0, []).
+init(N) -&gt; {ok,N}.
+handle_call(get, _From, N) -&gt; {reply,N,N};
+handle_call(_, _From, N) -&gt; {reply,{error,bad_request},N}.
+handle_cast({inc,K}, N) when is_integer(K) -&gt; {noreply,N+K};
+handle_cast(_, N) -&gt; {noreply,N}.
+</code></pre>
+<p><strong>Interpretation and pitfalls.</strong> The module defines the required callbacks shown for ordinary calls and casts; additional callbacks may be appropriate for info messages, cleanup and upgrades. Start with {ok,P}=counter_server:start_link(). Send gen_server:cast(P,{inc,3}) then gen_server:call(P,get) from the same client.</p>
+<p><strong>Practice and self-check.</strong> Verify three is returned after the cast and get. Add a synchronous increment operation returning the new count. Test malformed requests and decide how the server should report them.</p>
+<h2 id="14-supervision-trees">14. Supervision trees</h2>
+<p>OTP supervisors start and monitor child processes according to child specifications. A one_for_one strategy restarts the failed child independently; one_for_all and rest_for_one express different dependencies. Restart types such as permanent, transient and temporary determine whether selected terminations trigger restarts. Restart intensity limits prevent endless rapid failures from consuming the system. Supervision provides recovery structure but does not undo external side effects or guarantee a repeated operation is safe.</p>
+<p><strong>Syntax and example</strong></p>
+<pre><code class="language-erlang">-module(counter_sup).
+-behaviour(supervisor).
+-export([start_link/0, init/1]).
+start_link() -&gt; supervisor:start_link(?MODULE, []).
+init([]) -&gt;
+  Flags = #{strategy =&gt; one_for_one, intensity =&gt; 3, period =&gt; 5},
+  Kids = [#{id =&gt; counter, start =&gt; {counter_server,start_link,[]}, restart =&gt; permanent}],
+  {ok,{Flags,Kids}}.
+</code></pre>
+<p><strong>Interpretation and pitfalls.</strong> This supervises the previously defined counter_server. The default child type is worker, and default shutdown settings may be suitable only for simple cases. A restarted counter loses its in-memory count unless state is recovered from an appropriate durable source.</p>
+<p><strong>Practice and self-check.</strong> Start the supervisor in a test environment and inspect supervisor:which_children. Terminate the child intentionally, confirm a new PID appears, and document which state is lost or restored.</p>
+<h2 id="15-otp-applications-and-projects">15. OTP applications and projects</h2>
+<p>An OTP application groups modules, dependencies and startup configuration into a deployable logical unit. An application callback can start the top-level supervisor, whose descendants form the service lifecycle. Rebar3 is a common build tool for creating projects, compiling dependencies, executing tests and assembling releases. Lock dependency versions and inspect package provenance. A release integrates applications and runtime configuration for deployment rather than relying on a developer's interactive shell.</p>
+<p><strong>Syntax and example</strong></p>
+<pre><code class="language-bash">rebar3 new app samples
+cd samples
+rebar3 compile
+rebar3 eunit
+rebar3 shell
+</code></pre>
+<p><strong>Interpretation and pitfalls.</strong> These commands require a suitable Erlang/OTP and Rebar3 installation. The generated application structure depends on the tool version. Configure application environment values separately from source code and avoid placing secrets directly in version-controlled files.</p>
+<p><strong>Practice and self-check.</strong> Add a pure utility module and test under test/. Run tests from a clean checkout with locked dependencies. Create a startup callback that returns a supervisor PID and validate orderly shutdown.</p>
+<h2 id="16-ets-and-state-storage">16. ETS and state storage</h2>
+<p>ETS provides in-memory term storage with table types such as set, ordered_set, bag and duplicate_bag. A set stores at most one object per key by default. Access options control which processes may read or write; table ownership and heir configuration influence lifetime. ETS supports concurrent access patterns but individual operation guarantees do not automatically make a multi-step sequence transactional. Persistent data needs separate storage or recovery design.</p>
+<p><strong>Syntax and example</strong></p>
+<pre><code class="language-erlang">Tab = ets:new(scores, [set, protected]),
+true = ets:insert(Tab, {alice, 10}),
+[{alice, 10}] = ets:lookup(Tab, alice),
+ets:update_counter(Tab, alice, {2, 5}),
+ets:delete(Tab).
+</code></pre>
+<p><strong>Interpretation and pitfalls.</strong> update_counter returns 15 in this example. The protected table allows other processes to read while the owner writes. Without named_table, the identifier returned by ets:new is used for access. Table operations can fail if ownership, access or key assumptions are wrong.</p>
+<p><strong>Practice and self-check.</strong> Insert the same set key twice and inspect the remaining object. Compare with a bag. Design a counter update using the atomic update operation rather than lookup followed by insert.</p>
+<h2 id="17-timers-and-mailbox-pressure">17. Timers and mailbox pressure</h2>
+<p>receive after provides a local waiting timeout; erlang:send_after and erlang:start_timer can schedule messages. Timers do not establish exact real-time delivery because scheduling and mailbox processing introduce delays. Use monotonic time for elapsed-duration measurements rather than wall-clock time. Unbounded mailboxes can cause memory growth and increased latency when producers outrun consumers. Implement bounded demand, admission control or acknowledgments where appropriate.</p>
+<p><strong>Syntax and example</strong></p>
+<pre><code class="language-erlang">Timer = erlang:send_after(100, self(), tick),
+receive
+  tick -&gt; received
+after 1000 -&gt; timeout
+end,
+erlang:cancel_timer(Timer).
+</code></pre>
+<p><strong>Interpretation and pitfalls.</strong> The scheduled tick becomes eligible after roughly the requested delay; execution may occur later. Cancellation can race with delivery, so a robust protocol may include timer references or generation identifiers. process_info(Pid,message_queue_len) can help diagnose queue growth.</p>
+<p><strong>Practice and self-check.</strong> Send several tagged timer messages and track the corresponding request IDs. Simulate a slow consumer with a small bounded producer. Observe queue length without generating unlimited messages.</p>
+<h2 id="18-distributed-erlang">18. Distributed Erlang</h2>
+<p>Erlang nodes can communicate over a configured distribution mechanism; remote process identifiers and registered process names can participate in messaging. Distributed applications must account for node disconnection, network partitions, delay and independent failures. A message send or remote call cannot by itself prove exactly-once execution across failures. Configure node identity, authentication, transport security and network isolation according to deployment requirements; do not expose a development distribution port to untrusted networks.</p>
+<p><strong>Syntax and example</strong></p>
+<pre><code class="language-erlang">node().
+nodes().
+% On a trusted connected node, Target is an existing node atom:
+% net_adm:ping(Target).
+% erpc:call(Target, erlang, node, []).
+</code></pre>
+<p><strong>Interpretation and pitfalls.</strong> These calls inspect local and connected node state. Remote call behavior depends on established distribution and compatible OTP environments. A shared cookie alone should not be treated as a comprehensive security architecture for untrusted networks.</p>
+<p><strong>Practice and self-check.</strong> In a controlled local development environment, configure two nodes using documented distribution settings. Observe node lists, then stop one node and handle the resulting disconnection without assuming a successful remote action.</p>
+<h2 id="19-testing-and-pattern-contracts">19. Testing and pattern contracts</h2>
+<p>EUnit provides lightweight automated tests and macros such as assertEqual. Common Test supports broader suites and integration scenarios. Pure functions are easy to test directly; concurrent services require controllable lifecycle and timeouts. Avoid tests that depend on arbitrary sleeps or incidental message ordering across independent senders. Use monitored processes, explicit acknowledgments and bounded waits to verify asynchronous behavior deterministically where possible.</p>
+<p><strong>Syntax and example</strong></p>
+<pre><code class="language-erlang">-module(example_tests).
+-include_lib("eunit/include/eunit.hrl").
+add_test() -&gt;
+  ?assertEqual(42, example:add(20,22)),
+  ?assertEqual(0, example:add(-1,1)).
+</code></pre>
+<p><strong>Interpretation and pitfalls.</strong> The sample assumes example.erl from the first section is compiled and available. EUnit discovers appropriately named test functions. Exception tests should assert expected error classes and reasons rather than catching everything. Property-based testing can explore broader input distributions using optional tools.</p>
+<p><strong>Practice and self-check.</strong> Add tests for list recursion, malformed binary frames and counter operations. Ensure supervised test processes are stopped at teardown. Test error paths instead of only valid input.</p>
+<h2 id="20-observability-and-performance">20. Observability and performance</h2>
+<p>Inspect running processes, memory and VM statistics using documented tools such as observer, process_info and telemetry or logging facilities suitable for the application. Measure latency distributions, throughput, mailbox sizes and resource utilization under representative load. Avoid holding unnecessary references to large binaries or accumulating huge lists in server state. Message passing and process isolation have overheads; use an appropriate process granularity rather than creating arbitrary numbers of long-lived processes.</p>
+<p><strong>Syntax and example</strong></p>
+<pre><code class="language-erlang">erlang:memory().
+erlang:system_info(process_count).
+process_info(self(), [message_queue_len, memory, reductions]).
+logger:info("service started").
+</code></pre>
+<p><strong>Interpretation and pitfalls.</strong> Observer may require graphical support and appropriate permissions. Diagnostic tools can themselves impose overhead and reveal sensitive state. Keep structured logs concise, avoid sensitive values, and set useful severity levels. Test overload behavior and verify that supervision is not causing repeated restart storms.</p>
+<p><strong>Practice and self-check.</strong> Profile a small message-processing service at controlled input rates. Record queue length and response latency. Add backpressure and compare both correctness and throughput under a bounded workload.</p>
+<h2 id="further-reading">Further reading</h2>
+<ul>
+<li>Erlang/OTP documentation: Getting Started, Reference Manual, System Principles, Design Principles and stdlib manuals.</li>
+<li>Learn You Some Erlang for Great Good! for additional educational examples.</li>
+</ul>
+<hr>
+<p>Use the examples to build small controlled experiments, then consult the named primary references for complete specifications and edge cases. Verify assumptions about inputs, outputs, dependencies, execution environment and error behavior before integrating a snippet into a larger program.</p>
+
+<!-- POST BODY END -->
+</div>
+<nav class="more-guides" aria-label="Related guides"><strong>More in Programming</strong><div><a href="../json/">JSON ↗</a><a href="../julia/">Julia ↗</a><a href="../matlab/">MATLAB ↗</a><a href="../../#cat-1">View all 27</a></div></nav><div class="neighbors" role="navigation" aria-label="Adjacent cheat sheets"><a rel="prev" href="../dart/"><small>← Previous</small><strong>Dart</strong><span>Programming</span></a><a rel="next" href="../fortran/"><small>Next →</small><strong>Fortran</strong><span>Programming</span></a></div><a class="back" href="../../#library">← All cheat sheets</a></div>
+<aside id="outline"><b data-i="onThisPage">On this page</b><a href="#command-guide">Erlang commands</a><a href="#working-examples">Working examples</a><a href="#contents">Contents</a><a href="#1-shell-modules-and-compilation">1. Shell modules and compilation</a><a href="#2-terms-and-immutability">2. Terms and immutability</a><a href="#3-pattern-matching">3. Pattern matching</a><a href="#4-function-clauses-and-guards">4. Function clauses and guards</a><a href="#5-lists-and-recursion">5. Lists and recursion</a><a href="#6-higher-order-functions-and-comprehensions">6. Higher-order functions and comprehensions</a><a href="#7-tuples-maps-and-records">7. Tuples maps and records</a><a href="#8-binaries-bit-syntax-and-unicode">8. Binaries bit syntax and Unicode</a><a href="#9-case-if-and-exception-handling">9. Case if and exception handling</a><a href="#10-processes-and-message-passing">10. Processes and message passing</a><a href="#11-stateful-server-loop">11. Stateful server loop</a><a href="#12-links-monitors-and-failure-handling">12. Links monitors and failure handling</a><a href="#13-gen-server-behavior">13. Gen server behavior</a><a href="#14-supervision-trees">14. Supervision trees</a><a href="#15-otp-applications-and-projects">15. OTP applications and projects</a><a href="#16-ets-and-state-storage">16. ETS and state storage</a><a href="#17-timers-and-mailbox-pressure">17. Timers and mailbox pressure</a><a href="#18-distributed-erlang">18. Distributed Erlang</a><a href="#19-testing-and-pattern-contracts">19. Testing and pattern contracts</a><a href="#20-observability-and-performance">20. Observability and performance</a><a href="#further-reading">Further reading</a></aside></div>
+<div class="floats"><button class="settings" aria-label="Reading settings" title="Settings"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 7h5m4 0h11M2 17h11m4 0h5"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg></button><a href="#top" aria-label="Back to top">↑</a></div>
+<dialog id="prefs"><div class="cap"><strong data-i="settings">Settings</strong><button data-close aria-label="Close">✕</button></div><div id="options"></div></dialog>
+<dialog id="zoom"><button data-close aria-label="Close">✕</button><img alt="Expanded diagram"></dialog>
+</main>
+<footer><div class="wrap"><div class="columns"><div><a class="brand" href="../../"><img src="../../assets/mark.svg" width="36" height="36" alt="">CheatNotes</a><p>Open-source references for programming, databases, and security.</p><a href="mailto:awjunaid@proton.me">awjunaid@proton.me</a></div><div><h2>Explore</h2><a href="../../#library">Cheat sheets</a><a href="../../#bookmarks">Bookmarks</a><a href="../../about/">About us</a></div><div><h2>Community</h2><a href="../../contribution/">Contribute</a><a href="../../contact/">Contact</a><a href="https://github.com/cheatnotes/cheatnotes">GitHub ↗</a></div><div><h2>Policies</h2><a href="../../privacy-policy/">Privacy policy</a><a href="../../terms-and-conditions/">Terms and conditions</a><a href="https://github.com/cheatnotes/cheatnotes/blob/main/SECURITY.md">Security policy ↗</a></div></div><div class="bottom"><span>© <span id="year">2026</span> Cheat Notes For Dummies</span><div><button id="sharelink">Copy page link</button><a href="#top">Back to top ↑</a></div></div></div></footer><div role="status" id="toast"></div><script defer src="../../assets/common.js"></script>
+<script src="../../assets/vendor/purify.js"></script>
+<script src="../../assets/vendor/marked.js"></script>
+<script src="../../assets/markdown.js"></script>
+<script src="../../assets/reader.js"></script><script>if(location.protocol==='file:')for(const a of document.links){const h=a.getAttribute('href');if(h && /^\.\.?\/[^#]*\/(?:#.*)?$|^\.\.?\/?(?:#.*)?$/.test(h))a.href=h.replace(/\/(?=#|$)/,'/index.html')}</script><script src="../../assets/header.js"></script><script src="../../assets/commands.js"></script><a class="support-fallback" href="https://www.buymeacoffee.com/awjunaid" target="_blank" rel="noopener noreferrer">Buy me a coffee ↗</a>
+<script defer data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="awjunaid" data-description="Support me on Buy me a coffee!" data-message="Support my work and help me create more free cybersecurity, programming, and technical resources." data-color="#FF5F5F" data-position="Right" data-x_margin="18" data-y_margin="18"></script></body></html>

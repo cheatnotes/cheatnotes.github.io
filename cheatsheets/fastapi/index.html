@@ -1,0 +1,1128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="tR05lOekMlvyW2aQhkb6RSHb5uMJy-KS9ENMnnBA7nk" />
+<meta name="msvalidate.01" content="C478675322B3A175B29EBD6032D910E5" />
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TB678975"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FastAPI Cheat Sheet | CheatNotes</title>
+<meta name="description" content="FastAPI cheat sheet. Validate Python APIs with Pydantic models, response types, dependencies and asynchronous handlers.">
+<link rel="canonical" href="https://cheatnotes.github.io/cheatsheets/fastapi/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="theme-color" content="#f2fcf6">
+<meta name="application-name" content="CheatNotes">
+<meta name="author" content="CheatNotes">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="CheatNotes">
+<meta property="og:url" content="https://cheatnotes.github.io/cheatsheets/fastapi/">
+<meta property="og:title" content="FastAPI Cheat Sheet | CheatNotes">
+<meta property="og:description" content="FastAPI cheat sheet. Validate Python APIs with Pydantic models, response types, dependencies and asynchronous handlers.">
+<meta property="og:image" content="https://cheatnotes.github.io/social-images/fastapi.png">
+<meta property="og:image:secure_url" content="https://cheatnotes.github.io/social-images/fastapi.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FastAPI Cheat Sheet by CheatNotes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FastAPI Cheat Sheet | CheatNotes">
+<meta name="twitter:description" content="FastAPI cheat sheet. Validate Python APIs with Pydantic models, response types, dependencies and asynchronous handlers.">
+<meta name="twitter:image" content="https://cheatnotes.github.io/social-images/fastapi-twitter.png">
+<meta name="twitter:image:alt" content="FastAPI Cheat Sheet by CheatNotes">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "FastAPI Cheat Sheet", "description": "FastAPI cheat sheet. Validate Python APIs with Pydantic models, response types, dependencies and asynchronous handlers.", "url": "https://cheatnotes.github.io/cheatsheets/fastapi/", "mainEntityOfPage": "https://cheatnotes.github.io/cheatsheets/fastapi/", "author": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/"}, "image": "https://cheatnotes.github.io/social-images/fastapi.png", "inLanguage": "en", "keywords": ["FastAPI Cheat Sheet", "Frameworks", "FastAPI examples", "FastAPI reference"], "articleSection": "Frameworks", "publisher": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/", "logo": "https://cheatnotes.github.io/assets/apple-touch-icon.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CheatNotes", "item": "https://cheatnotes.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Frameworks", "item": "https://cheatnotes.github.io/#cat-7"}, {"@type": "ListItem", "position": 3, "name": "FastAPI Cheat Sheet", "item": "https://cheatnotes.github.io/cheatsheets/fastapi/"}]}]}</script>
+<link rel="stylesheet" href="../../assets/site.css"><meta name="keywords" content="FastAPI Cheat Sheet, Frameworks, FastAPI examples, FastAPI reference"><link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/markdown.css">
+<link rel="stylesheet" href="../../assets/header.css">
+<link rel="stylesheet" href="../../assets/commands.css"></head>
+<body id="top">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TB678975" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<header class="mast"><div class="wrap">
+<a class="brand" href="../../" aria-label="CheatNotes home"><img src="../../assets/mark.svg" width="36" height="36" alt=""><span>Cheat<b>Notes</b></span></a>
+<nav aria-label="Main" id="main-nav"><a id="browse" aria-current="true" href="../../#library"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m16 6 4 14" />
+  <path d="M12 6v14" />
+  <path d="M8 8v12" />
+  <path d="M4 4v16" />
+</svg>Cheat sheets</a><a id="saved" href="../../#bookmarks"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+</svg>Bookmarks<span id="count"></span></a><a  href="../../contribution/">Contribute</a><a id="about" href="../../about/">About</a><a class="reach" href="../../contact/">Contact</a></nav>
+<div class="head-tools"><a class="head-find" aria-label="Search cheat sheets" title="Search cheat sheets" href="../../#find-"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" />
+</svg></a>
+<a class="github" href="https://github.com/cheatnotes/cheatnotes.github.io" target="_blank" rel="noopener" aria-label="GitHub repository"><img src="../../assets/github.svg" width="19" height="19" alt=""><span>GitHub</span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg></a>
+<button class="menu-btn" aria-controls="main-nav" aria-expanded="false" aria-label="Open navigation"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <line x1="4" x2="20" y1="12" y2="12" />
+  <line x1="4" x2="20" y1="6" y2="6" />
+  <line x1="4" x2="20" y1="18" y2="18" />
+</svg></button></div>
+</div></header>
+<main id="reader" data-slug="fastapi">
+<div id="progressline"></div>
+<div class="strip"><div class="crumbs"><a href="../../">Home</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><a href="../../#cat-7">Frameworks</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><strong>FastAPI</strong></div>
+<div class="controls"><button id="sides" data-i="docsBtn">Docs</button><button id="tocToggle" data-i="onThisPage">On this page</button><button id="theme">Light</button><button class="settings" data-i="settings">Settings</button></div></div>
+<div class="columns3">
+<aside id="libraryside" aria-label="Cheat sheet navigation"><div class="libhead"><div class="tabbar"><button id="libtab" aria-pressed="true">Library · 182</button><button id="topictab" aria-pressed="false">Topics</button></div><label class="libsearch"><i class="glyph search-icon"></i><input type="search" id="filtertopic" autocomplete="off" aria-label="Search cheat sheets" placeholder="Search sheets…"></label></div><div id="directory"><details data-category="Programming"><summary>Programming<span>27</span></summary><a href="../assembly-language/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../c/"><img src="../../assets/c.svg" width="17" height="17" alt="">C</a><a href="../csharp/"><img src="../../assets/csharp.svg" width="17" height="17" alt="">C#</a><a href="../cpp/"><img src="../../assets/cplusplus.svg" width="17" height="17" alt="">C++</a><a href="../dart/"><img src="../../assets/dart.svg" width="17" height="17" alt="">Dart</a><a href="../erlang/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Erlang</a><a href="../fortran/"><img src="../../assets/icons/sigma.svg" width="17" height="17" alt="">Fortran</a><a href="../go/"><img src="../../assets/go.svg" width="17" height="17" alt="">Go</a><a href="../java/"><img src="../../assets/java.svg" width="17" height="17" alt="">Java</a><a href="../javascript/"><img src="../../assets/javascript.svg" width="17" height="17" alt="">JavaScript</a><a href="../json/"><img src="../../assets/icons/braces.svg" width="17" height="17" alt="">JSON</a><a href="../julia/"><img src="../../assets/icons/orbit.svg" width="17" height="17" alt="">Julia</a><a href="../kotlin/"><img src="../../assets/kotlin.svg" width="17" height="17" alt="">Kotlin</a><a href="../mastering-python/"><img src="../../assets/icons/book-marked.svg" width="17" height="17" alt="">Mastering Python</a><a href="../matlab/"><img src="../../assets/icons/chart-spline.svg" width="17" height="17" alt="">MATLAB</a><a href="../perl/"><img src="../../assets/perl.svg" width="17" height="17" alt="">Perl</a><a href="../php/"><img src="../../assets/php.svg" width="17" height="17" alt="">PHP</a><a href="../powershell-reference/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">PowerShell Essentials</a><a href="../python/"><img src="../../assets/python.svg" width="17" height="17" alt="">Python</a><a href="../r/"><img src="../../assets/icons/chart-scatter.svg" width="17" height="17" alt="">R</a><a href="../ruby/"><img src="../../assets/ruby.svg" width="17" height="17" alt="">Ruby</a><a href="../rust/"><img src="../../assets/rust.svg" width="17" height="17" alt="">Rust</a><a href="../secure-scripting/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">Secure Scripting</a><a href="../swift/"><img src="../../assets/swift.svg" width="17" height="17" alt="">Swift</a><a href="../typescript/"><img src="../../assets/typescript.svg" width="17" height="17" alt="">TypeScript</a><a href="../webassembly/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">WebAssembly</a><a href="../windows-batch/"><img src="../../assets/icons/file-code.svg" width="17" height="17" alt="">Windows Batch</a></details><details data-category="Databases"><summary>Databases<span>13</span></summary><a href="../database-controls/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Hardening</a><a href="../elasticsearch/"><img src="../../assets/elasticsearch.svg" width="17" height="17" alt="">Elasticsearch</a><a href="../mariadb/"><img src="../../assets/mariadb.svg" width="17" height="17" alt="">MariaDB</a><a href="../mongodb/"><img src="../../assets/mongodb.svg" width="17" height="17" alt="">MongoDB</a><a href="../mysql/"><img src="../../assets/mysql.svg" width="17" height="17" alt="">MySQL</a><a href="../nosql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">NoSQL</a><a href="../oracledb/"><img src="../../assets/oracle.svg" width="17" height="17" alt="">Oracle Database</a><a href="../postgresql/"><img src="../../assets/postgresql.svg" width="17" height="17" alt="">PostgreSQL</a><a href="../redis/"><img src="../../assets/redis.svg" width="17" height="17" alt="">Redis</a><a href="../query-design/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">Secure Query Design</a><a href="../sql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">SQL</a><a href="../mssql/"><img src="../../assets/microsoftsqlserver.svg" width="17" height="17" alt="">SQL Server</a><a href="../sqlite/"><img src="../../assets/sqlite.svg" width="17" height="17" alt="">SQLite</a></details><details data-category="Security"><summary>Security<span>25</span></summary><a href="../access-models/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Access Control Models</a><a href="../cryptography/"><img src="../../assets/icons/lock-keyhole.svg" width="17" height="17" alt="">Applied Cryptography</a><a href="../assessment-scope/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Assessment Scope</a><a href="../defensive-tools/"><img src="../../assets/icons/shield-plus.svg" width="17" height="17" alt="">Defensive Security Tools</a><a href="../dependency-audits/"><img src="../../assets/icons/package-check.svg" width="17" height="17" alt="">Dependency Audits</a><a href="../forensic-response/"><img src="../../assets/icons/fingerprint.svg" width="17" height="17" alt="">Forensic Response</a><a href="../framework-controls/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">Framework Security</a><a href="../hardware-controls/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Hardware Protection</a><a href="../js-sql-injection/"><img src="../../assets/icons/file-lock-2.svg" width="17" height="17" alt="">JavaScript SQL Safety</a><a href="../layer-2-security/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Layer 2 Security</a><a href="../layered-controls/"><img src="../../assets/icons/shield.svg" width="17" height="17" alt="">Layered Defenses</a><a href="../osint-ethics/"><img src="../../assets/icons/scale.svg" width="17" height="17" alt="">OSINT Ethics</a><a href="../owasp-checklist/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">OWASP Review Checklist</a><a href="../owasp-concepts/"><img src="../../assets/icons/book-open.svg" width="17" height="17" alt="">OWASP Risk Concepts</a><a href="../owasp-top-10/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">OWASP Top 10</a><a href="../privilege-review/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Privilege Review</a><a href="../responsible-reporting/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Responsible Disclosure</a><a href="../tool-governance/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Security Tool Controls</a><a href="../session-security/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Session Security</a><a href="../startup-audit/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">Startup Auditing</a><a href="../stored-sqli/"><img src="../../assets/icons/database-backup.svg" width="17" height="17" alt="">Stored SQL Injection Prevention</a><a href="../union-sql-injection-attack/"><img src="../../assets/icons/combine.svg" width="17" height="17" alt="">UNION SQL Injection Prevention</a><a href="../web-ctf/"><img src="../../assets/icons/flag.svg" width="17" height="17" alt="">Web CTF Defense</a><a href="../web-assessment/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Web Security Reviews</a><a href="../browser-security/"><img src="../../assets/icons/panels-top-left.svg" width="17" height="17" alt="">XSS Prevention</a></details><details data-category="Computer Science"><summary>Computer Science<span>11</span></summary><a href="../algorithms/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Algorithms &amp; Data Structures</a><a href="../assembly/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../binary-foundations/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Binary Foundations</a><a href="../computer-circuits/"><img src="../../assets/icons/circuit-board.svg" width="17" height="17" alt="">Computer Circuits</a><a href="../hardware/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Hardware</a><a href="../computer-organization/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Organization</a><a href="../computer-vision/"><img src="../../assets/icons/scan-eye.svg" width="17" height="17" alt="">Computer Vision</a><a href="../deep-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Deep Learning</a><a href="../large-language-models/"><img src="../../assets/icons/messages-square.svg" width="17" height="17" alt="">Large Language Models</a><a href="../local-mac/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Local MAC Addresses</a><a href="../machine-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Machine Learning</a></details><details data-category="Infrastructure"><summary>Infrastructure<span>13</span></summary><a href="../cisco-ios/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">Cisco IOS</a><a href="../cloud-systems/"><img src="../../assets/icons/cloud.svg" width="17" height="17" alt="">Cloud Systems</a><a href="../networking/"><img src="../../assets/icons/globe.svg" width="17" height="17" alt="">Computer Networking</a><a href="../container-controls/"><img src="../../assets/icons/container.svg" width="17" height="17" alt="">Container Security</a><a href="../devops/"><img src="../../assets/icons/infinity.svg" width="17" height="17" alt="">DevOps Engineering</a><a href="../industrial-security/"><img src="../../assets/icons/factory.svg" width="17" height="17" alt="">Industrial Security</a><a href="../ip-headers/"><img src="../../assets/icons/layers.svg" width="17" height="17" alt="">IP Packet Headers</a><a href="../network-boundaries/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Network Boundaries</a><a href="../service-ports/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Network Service Ports</a><a href="../tcp-ip/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">TCP/IP</a><a href="../tcpdump/"><img src="../../assets/icons/cable.svg" width="17" height="17" alt="">tcpdump</a><a href="../windows-cmd/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Windows CMD</a><a href="../wireshark/"><img src="../../assets/icons/activity.svg" width="17" height="17" alt="">Wireshark Filters</a></details><details data-category="Further Reading"><summary>Further Reading<span>8</span></summary><a href="../arp-defense/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">ARP Defense</a><a href="../database-systems/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Systems</a><a href="../kali-administration/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Kali Linux Administration</a><a href="../quantum-foundations/"><img src="../../assets/icons/atom.svg" width="17" height="17" alt="">Quantum Mechanics</a><a href="../search-operators/"><img src="../../assets/icons/search.svg" width="17" height="17" alt="">Search Operators</a><a href="../security-reporting/"><img src="../../assets/icons/file-check-2.svg" width="17" height="17" alt="">Security Assessment Reporting</a><a href="../social-engineering-defense/"><img src="../../assets/icons/users-round.svg" width="17" height="17" alt="">Social Engineering Defense</a><a href="../human-brain/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">The Human Brain</a></details><details data-category="Frameworks" open><summary>Frameworks<span>20</span></summary><a href="../angular/"><img src="../../assets/icons/fw-angular.svg" width="17" height="17" alt="">Angular</a><a href="../aspnet-core/"><img src="../../assets/icons/fw-aspnet-core.svg" width="17" height="17" alt="">ASP.NET Core</a><a href="../astro/"><img src="../../assets/icons/fw-astro.svg" width="17" height="17" alt="">Astro</a><a href="../django/"><img src="../../assets/icons/fw-django.svg" width="17" height="17" alt="">Django</a><a href="../express/"><img src="../../assets/icons/fw-express.svg" width="17" height="17" alt="">Express.js</a><a href="../fastapi/" aria-current="page" class="current"><img src="../../assets/icons/fw-fastapi.svg" width="17" height="17" alt="">FastAPI</a><a href="../fastify/"><img src="../../assets/icons/fw-fastify.svg" width="17" height="17" alt="">Fastify</a><a href="../flask/"><img src="../../assets/icons/fw-flask.svg" width="17" height="17" alt="">Flask</a><a href="../flutter/"><img src="../../assets/icons/fw-flutter.svg" width="17" height="17" alt="">Flutter</a><a href="../laravel/"><img src="../../assets/icons/fw-laravel.svg" width="17" height="17" alt="">Laravel</a><a href="../nestjs/"><img src="../../assets/icons/fw-nestjs.svg" width="17" height="17" alt="">NestJS</a><a href="../nextjs/"><img src="../../assets/icons/fw-nextjs.svg" width="17" height="17" alt="">Next.js</a><a href="../nuxt/"><img src="../../assets/icons/fw-nuxt.svg" width="17" height="17" alt="">Nuxt</a><a href="../react/"><img src="../../assets/icons/fw-react.svg" width="17" height="17" alt="">React</a><a href="../rails/"><img src="../../assets/icons/fw-rails.svg" width="17" height="17" alt="">Ruby on Rails</a><a href="../solidjs/"><img src="../../assets/icons/fw-solidjs.svg" width="17" height="17" alt="">SolidJS</a><a href="../spring-boot/"><img src="../../assets/icons/fw-spring-boot.svg" width="17" height="17" alt="">Spring Boot</a><a href="../svelte/"><img src="../../assets/icons/fw-svelte.svg" width="17" height="17" alt="">Svelte</a><a href="../sveltekit/"><img src="../../assets/icons/fw-sveltekit.svg" width="17" height="17" alt="">SvelteKit</a><a href="../vue/"><img src="../../assets/icons/fw-vue.svg" width="17" height="17" alt="">Vue.js</a></details><details data-category="DevOps Tools"><summary>DevOps Tools<span>20</span></summary><a href="../ansible/"><img src="../../assets/icons/ops-ansible.svg" width="17" height="17" alt="">Ansible</a><a href="../argo-cd/"><img src="../../assets/icons/ops-argo-cd.svg" width="17" height="17" alt="">Argo CD</a><a href="../caddy/"><img src="../../assets/icons/ops-caddy.svg" width="17" height="17" alt="">Caddy</a><a href="../circleci/"><img src="../../assets/icons/ops-circleci.svg" width="17" height="17" alt="">CircleCI</a><a href="../docker/"><img src="../../assets/icons/ops-docker.svg" width="17" height="17" alt="">Docker</a><a href="../git/"><img src="../../assets/icons/ops-git.svg" width="17" height="17" alt="">Git</a><a href="../github-actions/"><img src="../../assets/icons/ops-github-actions.svg" width="17" height="17" alt="">GitHub Actions</a><a href="../gitlab-ci/"><img src="../../assets/icons/ops-gitlab-ci.svg" width="17" height="17" alt="">GitLab CI/CD</a><a href="../grafana/"><img src="../../assets/icons/ops-grafana.svg" width="17" height="17" alt="">Grafana</a><a href="../helm/"><img src="../../assets/icons/ops-helm.svg" width="17" height="17" alt="">Helm</a><a href="../jenkins/"><img src="../../assets/icons/ops-jenkins.svg" width="17" height="17" alt="">Jenkins</a><a href="../kubernetes/"><img src="../../assets/icons/ops-kubernetes.svg" width="17" height="17" alt="">Kubernetes</a><a href="../nginx/"><img src="../../assets/icons/ops-nginx.svg" width="17" height="17" alt="">NGINX</a><a href="../opentelemetry/"><img src="../../assets/icons/ops-opentelemetry.svg" width="17" height="17" alt="">OpenTelemetry</a><a href="../opentofu/"><img src="../../assets/icons/ops-opentofu.svg" width="17" height="17" alt="">OpenTofu</a><a href="../podman/"><img src="../../assets/icons/ops-podman.svg" width="17" height="17" alt="">Podman</a><a href="../prometheus/"><img src="../../assets/icons/ops-prometheus.svg" width="17" height="17" alt="">Prometheus</a><a href="../pulumi/"><img src="../../assets/icons/ops-pulumi.svg" width="17" height="17" alt="">Pulumi</a><a href="../terraform/"><img src="../../assets/icons/ops-terraform.svg" width="17" height="17" alt="">Terraform</a><a href="../traefik/"><img src="../../assets/icons/ops-traefik.svg" width="17" height="17" alt="">Traefik</a></details><details data-category="Cloud"><summary>Cloud<span>20</span></summary><a href="../linode/"><img src="../../assets/icons/cl-linode.svg" width="17" height="17" alt="">Akamai Linode</a><a href="../alibaba-cloud/"><img src="../../assets/icons/cl-alibaba-cloud.svg" width="17" height="17" alt="">Alibaba Cloud</a><a href="../aws/"><img src="../../assets/icons/cl-aws.svg" width="17" height="17" alt="">AWS</a><a href="../backblaze/"><img src="../../assets/icons/cl-backblaze.svg" width="17" height="17" alt="">Backblaze B2</a><a href="../cloudflare/"><img src="../../assets/icons/cl-cloudflare.svg" width="17" height="17" alt="">Cloudflare Workers</a><a href="../digitalocean/"><img src="../../assets/icons/cl-digitalocean.svg" width="17" height="17" alt="">DigitalOcean</a><a href="../firebase/"><img src="../../assets/icons/cl-firebase.svg" width="17" height="17" alt="">Firebase Hosting</a><a href="../google-cloud/"><img src="../../assets/icons/cl-google-cloud.svg" width="17" height="17" alt="">Google Cloud</a><a href="../hetzner/"><img src="../../assets/icons/cl-hetzner.svg" width="17" height="17" alt="">Hetzner Cloud</a><a href="../ibm-cloud/"><img src="../../assets/icons/cl-ibm-cloud.svg" width="17" height="17" alt="">IBM Cloud</a><a href="../azure/"><img src="../../assets/icons/cl-azure.svg" width="17" height="17" alt="">Microsoft Azure</a><a href="../netlify/"><img src="../../assets/icons/cl-netlify.svg" width="17" height="17" alt="">Netlify</a><a href="../openstack/"><img src="../../assets/icons/cl-openstack.svg" width="17" height="17" alt="">OpenStack</a><a href="../oracle-cloud/"><img src="../../assets/icons/cl-oracle-cloud.svg" width="17" height="17" alt="">Oracle Cloud Infrastructure</a><a href="../railway/"><img src="../../assets/icons/cl-railway.svg" width="17" height="17" alt="">Railway</a><a href="../render/"><img src="../../assets/icons/cl-render.svg" width="17" height="17" alt="">Render</a><a href="../snowflake/"><img src="../../assets/icons/cl-snowflake.svg" width="17" height="17" alt="">Snowflake</a><a href="../supabase/"><img src="../../assets/icons/cl-supabase.svg" width="17" height="17" alt="">Supabase</a><a href="../vercel/"><img src="../../assets/icons/cl-vercel.svg" width="17" height="17" alt="">Vercel</a><a href="../vultr/"><img src="../../assets/icons/cl-vultr.svg" width="17" height="17" alt="">Vultr</a></details><details data-category="AI Development"><summary>AI Development<span>25</span></summary><a href="../ai-agents/"><img src="../../assets/icons/cl-ai-agents.svg" width="17" height="17" alt="">AI Agents</a><a href="../ai-coding/"><img src="../../assets/icons/cl-ai-coding.svg" width="17" height="17" alt="">AI-Assisted Coding</a><a href="../claude/"><img src="../../assets/icons/ai-claude.svg" width="17" height="17" alt="">Claude API</a><a href="../claude-code/"><img src="../../assets/icons/ai-claude-code.svg" width="17" height="17" alt="">Claude Code</a><a href="../cursor/"><img src="../../assets/icons/ai-cursor.svg" width="17" height="17" alt="">Cursor</a><a href="../gemini/"><img src="../../assets/icons/ai-gemini.svg" width="17" height="17" alt="">Google Gemini API</a><a href="../gradio/"><img src="../../assets/icons/ai-gradio.svg" width="17" height="17" alt="">Gradio</a><a href="../hugging-face/"><img src="../../assets/icons/ai-hugging-face.svg" width="17" height="17" alt="">Hugging Face Transformers</a><a href="../keras/"><img src="../../assets/icons/ai-keras.svg" width="17" height="17" alt="">Keras</a><a href="../langchain/"><img src="../../assets/icons/ai-langchain.svg" width="17" height="17" alt="">LangChain</a><a href="../langgraph/"><img src="../../assets/icons/ai-langgraph.svg" width="17" height="17" alt="">LangGraph</a><a href="../mlflow/"><img src="../../assets/icons/ai-mlflow.svg" width="17" height="17" alt="">MLflow</a><a href="../mcp/"><img src="../../assets/icons/cl-mcp.svg" width="17" height="17" alt="">Model Context Protocol</a><a href="../n8n/"><img src="../../assets/icons/ai-n8n.svg" width="17" height="17" alt="">n8n</a><a href="../ollama/"><img src="../../assets/icons/ai-ollama.svg" width="17" height="17" alt="">Ollama</a><a href="../onnx/"><img src="../../assets/icons/ai-onnx.svg" width="17" height="17" alt="">ONNX Runtime</a><a href="../openai/"><img src="../../assets/icons/ai-openai.svg" width="17" height="17" alt="">OpenAI Responses API</a><a href="../opencv/"><img src="../../assets/icons/ai-opencv.svg" width="17" height="17" alt="">OpenCV</a><a href="../pytorch/"><img src="../../assets/icons/ai-pytorch.svg" width="17" height="17" alt="">PyTorch</a><a href="../qdrant/"><img src="../../assets/icons/ai-qdrant.svg" width="17" height="17" alt="">Qdrant</a><a href="../rag/"><img src="../../assets/icons/cl-rag.svg" width="17" height="17" alt="">Retrieval-Augmented Generation</a><a href="../scikit-learn/"><img src="../../assets/icons/ai-scikit-learn.svg" width="17" height="17" alt="">scikit-learn</a><a href="../streamlit/"><img src="../../assets/icons/ai-streamlit.svg" width="17" height="17" alt="">Streamlit</a><a href="../tensorflow/"><img src="../../assets/icons/ai-tensorflow.svg" width="17" height="17" alt="">TensorFlow</a><a href="../token-efficiency/"><img src="../../assets/icons/cl-token-efficiency.svg" width="17" height="17" alt="">Token Efficiency</a></details></div><div id="topiclinks" hidden><a href="#command-guide">FastAPI commands</a><a href="#working-examples">Working examples</a><a href="#starter-file">Starter file</a><a href="#create-and-read">Create and read</a><a href="#reject-invalid-input">Reject invalid input</a><a href="#state-and-persistence">State and persistence</a><a href="#ref-1-practice-lab">Practice lab</a><a href="#ref-3-fastapi-reference">FastAPI reference</a><a href="#ref-4-async">Async</a><a href="#ref-5-body">Body</a><a href="#ref-6-tutorial-testing">Tutorial · Testing</a><a href="#ref-8-middleware">Middleware</a><a href="#ref-9-first-steps">First steps</a><a href="#ref-10-path-params">Path params</a><a href="#ref-11-query-params">Query params</a><a href="#ref-12-request-files">Request files</a><a href="#ref-13-sql-databases">SQL databases</a><a href="#ref-14-response-model">Response model</a><a href="#ref-15-handling-errors">Handling errors</a><a href="#ref-16-background-tasks">Background tasks</a><a href="#ref-17-body-nested-models">Body nested models</a><a href="#ref-18-dependencies">Dependencies</a><a href="#ref-19-bigger-applications">Bigger applications</a><a href="#ref-20-query-params-str-validations">Query params str validations</a><a href="#ref-21-sources-and-reuse">Sources and reuse</a></div><small role="status" id="none" hidden data-i="noMatches">No matches.</small></aside>
+<div id="paper"><div class="banner">
+<a class="eyebrow" href="../../#cat-7"><img src="../../assets/icons/fw-fastapi.svg" alt="">Frameworks</a><h1>FastAPI Cheat Sheet<span>.</span></h1>
+<p>Validate Python APIs with Pydantic models, response types, dependencies and asynchronous handlers.</p>
+<div class="controls"><span class="filetag">HTML</span><a href="README.md"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M10 12.5 8 15l2 2.5" />
+  <path d="m14 12.5 2 2.5-2 2.5" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z" />
+</svg><span data-i="viewSource">View source</span></a><a href="fastapi-cheat-sheet.pdf" download><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <polyline points="7 10 12 15 17 10" />
+  <line x1="12" x2="12" y1="15" y2="3" />
+</svg>PDF</a><a download="fastapi-starter.zip" href="starter.zip">Starter ZIP</a><a href="reference-sources.zip" download>Sources</a><button id="share" data-i="copyLink">Copy link</button><button id="mark">Bookmark</button></div></div>
+
+<div id="docbody" class="markdown-body">
+<!-- POST BODY START -->
+<p><strong>FastAPI · Python 3.10+ · Pydantic 2 · 8000</strong></p>
+<p>Validate Python APIs with Pydantic models, response types, dependencies and asynchronous handlers. The worked example is a task tracker. Start with the complete starter below, then try the optional extensions independently.</p>
+<section id="cli-reference"><h2 id="command-guide">FastAPI commands</h2><p>Use Bash in a development workspace. Start a new application only in a fresh folder. For an existing project, skip scaffolding and work from its root. For HTTP checks, start your local server in another terminal. Adjust the port and path to your application. The final command group belongs to the separate examples in Starter ZIP.</p><p>Choose commands by task. Check covers inspection. Change includes package installation, generated files, builds and tests. Review the target folder and database before changing anything. Stop foreground servers with Ctrl+C.</p><p><a href="https://fastapi.tiangolo.com/fastapi-cli/">Official reference</a> · 32 commands</p><div class="cli-jump"><a href="#working-examples">3 code examples ↓</a><a href="#cli-group-0">Start a project</a><a href="#cli-group-1">Python environment</a><a href="#cli-group-2">Application setup</a><a href="#cli-group-3">ASGI lifecycle</a><a href="#cli-group-4">Local HTTP checks</a><a href="#cli-group-5">Run the three examples</a></div><div class="cli-group"><h3 id="cli-group-0">Start a project</h3></div><div class="cli-group"><h3 id="cli-group-1">Python environment</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check the selected interpreter before creating a virtual environment. The standalone examples target Python 3.12.</p><pre><code class="language-bash">python --version</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Create a dedicated environment in this folder. Keep the environment directory out of source control.</p><pre><code class="language-bash">python -m venv .venv</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Activate the environment in Bash. Repeat in every new terminal before installing packages.</p><pre><code class="language-bash">source .venv/bin/activate</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-2">Application setup</h3><div class="cli-item" data-effect="Change"><p><strong>Change</strong> Install the FastAPI CLI and standard server dependencies. Put the supplied main.py at the project root.</p><pre><code class="language-bash">python -m pip install &#x27;fastapi[standard]&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Confirm the interpreter path points into .venv before changing dependencies.</p><pre><code class="language-bash">python -c &quot;import sys; print(sys.executable)&quot;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect the installed framework version and installation directory together.</p><pre><code class="language-bash">python -m pip show fastapi</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Report incompatible dependency constraints. Fix these before diagnosing import failures in application code.</p><pre><code class="language-bash">python -m pip check</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Compare installed versions with registry releases. Review compatibility before applying updates.</p><pre><code class="language-bash">python -m pip list --outdated</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Capture installed versions in a fresh environment. This replaces the local snapshot file. Review local paths before sharing.</p><pre><code class="language-bash">python -m pip freeze &gt; requirements.local.txt</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Rebuild the captured environment from a trusted snapshot in a separate virtual environment.</p><pre><code class="language-bash">python -m pip install -r requirements.local.txt</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Add a test runner for projects with pytest suites. Django integration may require pytest-django.</p><pre><code class="language-bash">python -m pip install pytest</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Run collected tests with compact output. Use an isolated environment and test database.</p><pre><code class="language-bash">python -m pytest -q</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Stop at the first failure and include expanded case names to narrow down the regression.</p><pre><code class="language-bash">python -m pytest -x -vv</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-3">ASGI lifecycle</h3><div class="cli-item" data-effect="Change"><p><strong>Change</strong> Discover the application and start a local reloading development server.</p><pre><code class="language-bash">fastapi dev main.py</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Use the production-style launch command on loopback without automatic source reload.</p><pre><code class="language-bash">fastapi run main.py --host 127.0.0.1</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Specify the module and ASGI object explicitly if discovery chooses the wrong app.</p><pre><code class="language-bash">python -m uvicorn main:app --reload</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Move the server to a separate port. Adjust client base URLs accordingly.</p><pre><code class="language-bash">python -m uvicorn main:app --port 8081</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Run two worker processes without reload. Each worker owns a separate copy of in-memory data.</p><pre><code class="language-bash">python -m uvicorn main:app --workers 2</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Print extra lifecycle details locally to diagnose startup errors.</p><pre><code class="language-bash">python -m uvicorn main:app --log-level debug</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Pretty-print the generated contract to verify route names and schema references.</p><pre><code class="language-bash">curl -fsS http://127.0.0.1:8000/openapi.json | python -m json.tool</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check that the interactive documentation endpoint is reachable on the local server.</p><pre><code class="language-bash">curl -I http://127.0.0.1:8000/docs</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check the validation library version before adapting models or serialization APIs.</p><pre><code class="language-bash">python -m pip show pydantic</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-4">Local HTTP checks</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check response status and headers on a running local app. A 404 still confirms that the listener is responding.</p><pre><code class="language-bash">curl -i http://127.0.0.1:8000/</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Print only the status for a lightweight smoke check. Add an explicit comparison before making it a release gate.</p><pre><code class="language-bash">curl -sS -o /dev/null -w &#x27;%{http_code}\n&#x27; http://127.0.0.1:8000/</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Request the task collection as JSON. Adjust the path if a global prefix or blueprint mounts it elsewhere.</p><pre><code class="language-bash">curl -i -H &#x27;Accept: application/json&#x27; http://127.0.0.1:8000/tasks</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check how the handler processes pagination. Quoting the URL keeps the shell from treating the ampersand as a background operator.</p><pre><code class="language-bash">curl -i &#x27;http://127.0.0.1:8000/tasks?page=2&amp;limit=5&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect the fallback response. An API should return a useful status without exposing a development stack trace.</p><pre><code class="language-bash">curl -i http://127.0.0.1:8000/no-such-route</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Send HEAD to inspect caching and content headers without downloading a body. A 405 indicates the method is unavailable.</p><pre><code class="language-bash">curl -I http://127.0.0.1:8000/</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-5">Run the three examples</h3><div class="cli-item" data-effect="Change"><p><strong>Change</strong> Install only the dependencies for these exercises in the examples directory. Keep this environment separate from application dependencies.</p><pre><code class="language-bash">python -m pip install &#x27;fastapi&gt;=0.115,&lt;1&#x27; &#x27;httpx&gt;=0.28,&lt;0.29&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Reject invalid orders. Zero units return 422. Two units return 201. See Working examples for file placement and prerequisites.</p><pre><code class="language-bash">python quantity.py</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Replace a dependency in a test. The endpoint returns the label fixture. See Working examples for file placement and prerequisites.</p><pre><code class="language-bash">python dependency.py</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Inspect an OpenAPI contract. The operation is readItem and the required flag is True. See Working examples for file placement and prerequisites.</p><pre><code class="language-bash">python schema.py</code></pre></div>
+</div></section>
+<section class="workshop"><h2 id="working-examples">Working examples</h2><p>Open the extracted examples directory. Create and activate a separate Python 3.12 virtual environment and install the packages below. Run each file as a separate process so test settings do not carry over.</p><p><strong>Install example dependencies</strong></p><pre><code class="language-bash">python -m pip install &#x27;fastapi&gt;=0.115,&lt;1&#x27; &#x27;httpx&gt;=0.28,&lt;0.29&#x27;</code></pre><h3 id="recipe-1">1. Reject invalid orders</h3><p>Use a Pydantic field constraint at the API boundary. The test client sends JSON through the same validation path as a real request without starting Uvicorn.</p><p>Save as <code>quantity.py</code> and run <code>python quantity.py</code>.</p><pre><code class="language-python">from fastapi import FastAPI
+from fastapi.testclient import TestClient
+from pydantic import BaseModel, Field
+
+class Order(BaseModel):
+    units: int = Field(gt=0)
+
+app = FastAPI()
+
+@app.post(&#x27;/orders&#x27;, status_code=201)
+def create(order: Order):
+    return order
+
+client = TestClient(app)
+for units in [0, 2]:
+    print(client.post(&#x27;/orders&#x27;, json={&#x27;units&#x27;: units}).status_code)</code></pre><blockquote><p><strong>Expected result</strong> · Zero units return 422. Two units return 201.</p></blockquote><h3 id="recipe-2">2. Replace a dependency in a test</h3><p>Map the original callable to a deterministic replacement. Clear overrides in finally so a later test cannot inherit the fake response.</p><p>Save as <code>dependency.py</code> and run <code>python dependency.py</code>.</p><pre><code class="language-python">from fastapi import FastAPI, Depends
+from fastapi.testclient import TestClient
+app = FastAPI()
+
+def label():
+    return &#x27;original&#x27;
+
+@app.get(&#x27;/&#x27;)
+def home(value: str = Depends(label)):
+    return {&#x27;label&#x27;: value}
+
+app.dependency_overrides[label] = lambda: &#x27;fixture&#x27;
+try:
+    print(TestClient(app).get(&#x27;/&#x27;).json())
+finally:
+    app.dependency_overrides.clear()</code></pre><blockquote><p><strong>Expected result</strong> · The endpoint returns the label fixture.</p></blockquote><h3 id="recipe-3">3. Inspect an OpenAPI contract</h3><p>Check the generated schema for a required path parameter and a stable operation identifier. This catches accidental changes before regenerating a client.</p><p>Save as <code>schema.py</code> and run <code>python schema.py</code>.</p><pre><code class="language-python">from fastapi import FastAPI
+app = FastAPI()
+
+@app.get(&#x27;/items/{item}&#x27;, operation_id=&#x27;readItem&#x27;)
+def read_item(item: int):
+    return {&#x27;item&#x27;: item}
+
+operation = app.openapi()[&#x27;paths&#x27;][&#x27;/items/{item}&#x27;][&#x27;get&#x27;]
+print(operation[&#x27;operationId&#x27;], operation[&#x27;parameters&#x27;][0][&#x27;required&#x27;])</code></pre><blockquote><p><strong>Expected result</strong> · The operation is readItem and the required flag is True.</p></blockquote></section>
+<h2 id="quick-reference">Quick reference</h2>
+<table>
+<thead>
+<tr>
+<th>API or file</th>
+<th>When to use it</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>BaseModel</code></td>
+<td>Validate a JSON object</td>
+</tr>
+<tr>
+<td><code>Field</code></td>
+<td>Constrain model data</td>
+</tr>
+<tr>
+<td><code>Query</code></td>
+<td>Describe a query parameter</td>
+</tr>
+<tr>
+<td><code>Depends</code></td>
+<td>Resolve a dependency</td>
+</tr>
+<tr>
+<td><code>HTTPException</code></td>
+<td>Terminate a request with an error</td>
+</tr>
+<tr>
+<td><code>response_model</code></td>
+<td>Limit and document returned fields</td>
+</tr>
+</tbody></table>
+<h2 id="create-the-project">Create the project</h2>
+<p>Create a new project in an empty working directory. Run the final command after saving the starter files. These commands use a POSIX shell. In Windows PowerShell activate the environment with <code>.\.venv\Scripts\Activate.ps1</code>.</p>
+<pre><code class="language-bash">python -m venv .venv
+. .venv/bin/activate
+python -m pip install "fastapi[standard]" pytest httpx
+fastapi dev main.py
+</code></pre>
+<h3 id="starter-file">Starter file</h3>
+<p>Save the following in <code>main.py</code>. The starter ZIP in the page header includes the source, the setup commands and this guide.</p>
+<p>The input model describes what callers may supply. The output model adds the server-generated ID and initial state. Open /docs to submit requests and compare the generated schema with the responses.</p>
+<pre><code class="language-python">from fastapi import FastAPI, HTTPException, Query
+from pydantic import BaseModel, ConfigDict, Field
+
+app = FastAPI()
+
+class Draft(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
+    title: str = Field(min_length=1, max_length=120)
+
+class Task(Draft):
+    id: int
+    done: bool = False
+
+rows: list[Task] = []
+
+@app.get("/tasks")
+async def index(limit: int = Query(20, ge=1, le=100)) -&gt; list[Task]:
+    return rows[:limit]
+
+@app.post("/tasks", status_code=201)
+async def create(draft: Draft) -&gt; Task:
+    task = Task(id=len(rows) + 1, **draft.model_dump())
+    rows.append(task)
+    return task
+
+@app.get("/tasks/{task_id}")
+async def detail(task_id: int) -&gt; Task:
+    for row in rows:
+        if row.id == task_id:
+            return row
+    raise HTTPException(status_code=404, detail="Task not found")
+</code></pre>
+<h2 id="reuse-pagination-rules">Reuse pagination rules</h2>
+<p>Add the following to main.py. FastAPI inspects dependency parameters and includes them in the generated API description.</p>
+<pre><code class="language-python">from typing import Annotated
+from fastapi import Depends
+
+def page(offset: int = Query(0, ge=0),
+         size: int = Query(20, ge=1, le=100)):
+    return slice(offset, offset + size)
+
+@app.get("/catalog")
+async def catalog(window: Annotated[slice, Depends(page)]) -&gt; list[Task]:
+    return rows[window]
+</code></pre>
+<h2 id="update-a-completion-flag">Update a completion flag</h2>
+<p>This endpoint accepts exactly one required field. Reuse the detail handler to check existence.</p>
+<pre><code class="language-python">from pydantic import StrictBool
+
+class Completion(BaseModel):
+    done: StrictBool
+
+@app.patch("/tasks/{task_id}")
+async def complete(task_id: int, change: Completion) -&gt; Task:
+    task = await detail(task_id)
+    task.done = change.done
+    return task
+</code></pre>
+<h2 id="choose-a-handler-type">Choose a handler type</h2>
+<p>Keep blocking database calls out of the event loop. A regular def endpoint can call a synchronous client. An async def endpoint should await an asynchronous client.</p>
+<pre><code class="language-python">import httpx
+
+@app.get("/example-status")
+async def example_status():
+    async with httpx.AsyncClient(timeout=3) as client:
+        result = await client.get("https://example.com/")
+    return {"status": result.status_code}
+</code></pre>
+<h2 id="validate-the-contract">Validate the contract</h2>
+<p>Save test_main.py and run python -m pytest. The invalid request should fail before any task is stored.</p>
+<pre><code class="language-python">from fastapi.testclient import TestClient
+from main import app, rows
+
+def test_create():
+    rows.clear()
+    with TestClient(app) as client:
+        assert client.post("/tasks", json={"title": " "}).status_code == 422
+        r = client.post("/tasks", json={"title": "Read"})
+        assert r.status_code == 201
+        assert client.get("/tasks/1").json() == r.json()
+        assert client.get("/tasks?limit=0").status_code == 422
+</code></pre>
+<h2 id="exercise-the-http-contract">Exercise the HTTP contract</h2>
+<p>Start the server, then use a second POSIX shell. These requests target the starter before the extensions. Try ?limit=0 to see a separate validation error on the query parameter.</p>
+<h3 id="create-and-read">Create and read</h3>
+<pre><code class="language-bash">url=http://localhost:8000/tasks
+curl -i "$url"
+curl -i "$url" -H "Accept: application/json" -H "Content-Type: application/json" -d '{"title":"Read"}'
+curl -i "$url"
+</code></pre>
+<p>Expect status 201 for creation and 200 for the list. With empty storage the created object contains these fields. Compare the returned ID before using it in another request.</p>
+<pre><code class="language-json">{"id":1,"title":"Read","done":false}
+</code></pre>
+<h3 id="reject-invalid-input">Reject invalid input</h3>
+<p>In the same shell, send a title made entirely of spaces.</p>
+<pre><code class="language-bash">curl -i "$url" -H "Accept: application/json" -H "Content-Type: application/json" -d '{"title":"   "}'
+</code></pre>
+<p>Expect HTTP 422. Fetch the list again and verify that the number of records is unchanged.</p>
+<h3 id="state-and-persistence">State and persistence</h3>
+<p>The starter stores data in process memory. Restarting the application clears the list and multiple workers can return different results. For a shared deployment, use a database-generated key and enforce validation on every write.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>First check</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>An ID returns 422</td>
+<td>Use a numeric path segment and inspect the detail field for the failing parameter.</td>
+</tr>
+<tr>
+<td>A literal route is parsed as an ID</td>
+<td>Declare fixed routes such as /tasks/stats before /tasks/{task_id}.</td>
+</tr>
+</tbody></table>
+<h2 id="further-reading">Further reading</h2>
+<ul>
+<li><a href="https://fastapi.tiangolo.com/tutorial/body/">FastAPI documentation</a></li>
+<li><a href="../flask/">Compare with Flask</a></li>
+<li><a href="../django/">Compare with Django</a></li>
+</ul>
+
+<h2 id="ref-1-practice-lab">Practice lab</h2>
+<h3 id="ref-2-an-invalid-request-reaches-storage">An invalid request reaches storage</h3>
+<p>Declare the accepted body and response fields independently. Replace the storage dependency with a counting fake, then submit an empty title and an unexpected data type. Verify the validation response and zero writes. Repeat with one valid record and inspect serialization.</p>
+<h2 id="ref-3-fastapi-reference">FastAPI reference</h2>
+<p>The following sections adapt project documentation. Examples are independent excerpts and may require the surrounding setup in their linked sources.</p>
+<h2 id="ref-4-async">Async</h2>
+<p><a href="https://github.com/fastapi/fastapi/blob/master/docs/en/docs/async.md">Source · fastapi/fastapi</a></p>
+<p>Details about the <code>async def</code> syntax for <em>path operation functions</em> and some background about asynchronous code, concurrency, and parallelism.</p>
+<p>If you are using third party libraries that tell you to call them with <code>await</code>, like:</p>
+<pre><code class="language-python">results = await some_library()
+</code></pre>
+<p>Then, declare your <em>path operation functions</em> with <code>async def</code> like:</p>
+<pre><code class="language-python">@app.get("/")
+async def read_results():
+    results = await some_library()
+    return results
+</code></pre>
+<p>You can only use <code>await</code> inside of functions created with <code>async def</code>.</p>
+<p>If you are using a third party library that communicates with something (a database, an API, the file system, etc.) and doesn't have support for using <code>await</code>, (this is currently the case for most database libraries), then declare your <em>path operation functions</em> as normally, with just <code>def</code>, like:</p>
+<pre><code class="language-python">@app.get("/")
+def results():
+    results = some_library()
+    return results
+</code></pre>
+<p>If your application (somehow) doesn't have to communicate with anything else and wait for it to respond, use <code>async def</code>, even if you don't need to use <code>await</code> inside.</p>
+<p>If you just don't know, use normal <code>def</code>.</p>
+<p>You can mix <code>def</code> and <code>async def</code> in your <em>path operation functions</em> as much as you need and define each one using the best option for you. FastAPI will do the right thing with them.</p>
+<p>Anyway, in any of the cases above, FastAPI will still work asynchronously and be extremely fast.</p>
+<p>But by following the steps above, it will be able to do some performance optimizations.</p>
+<p>Modern versions of Python have support for "asynchronous code" using something called "coroutines", with <code>async</code> and <code>await</code> syntax.</p>
+<p>Asynchronous code just means that the language 💬 has a way to tell the computer / program 🤖 that at some point in the code, it 🤖 will have to wait for <em>something else</em> to finish somewhere else. Let's say that <em>something else</em> is called "slow-file" 📝.</p>
+<p>So, during that time, the computer can go and do some other work, while "slow-file" 📝 finishes.</p>
+<p>Then the computer / program 🤖 will come back every time it has a chance because it's waiting again, or whenever it 🤖 finishes all the work it had at that point. And it 🤖 will see if any of the tasks it was waiting for have already finished, doing whatever it had to do.</p>
+<p>Next, it 🤖 takes the first task to finish (let's say, our "slow-file" 📝) and continues whatever it had to do with it.</p>
+<p>the data from the client to be sent through the network</p>
+<p>the data sent by your program to be received by the client through the network</p>
+<p>the contents of a file on the disk to be read by the system and given to your program</p>
+<p>the contents your program gave to the system to be written to disk</p>
+<p>a remote API operation</p>
+<p>a database operation to finish</p>
+<p>a database query to return the results</p>
+<p>As the execution time is consumed mostly by waiting for I/O operations, they call them "I/O bound" operations.</p>
+<p>It's called "asynchronous" because the computer / program doesn't have to be "synchronized" with the slow task, waiting for the exact moment that the task finishes, while doing nothing, to be able to take the task result and continue the work.</p>
+<p>Instead of that, by being an "asynchronous" system, once finished, the task can wait in line a little bit (some microseconds) for the computer / program to finish whatever it went to do, and then come back to take the results and continue working with them.</p>
+<p>For "synchronous" (contrary to "asynchronous") they commonly also use the term "sequential", because the computer / program follows all the steps in sequence before switching to a different task, even if those steps involve waiting.</p>
+<p>This idea of asynchronous code described above is also sometimes called "concurrency". It is different from "parallelism".</p>
+<h2 id="ref-5-body">Body</h2>
+<p><a href="https://github.com/fastapi/fastapi/blob/master/docs/en/docs/tutorial/body.md">Source · fastapi/fastapi</a></p>
+<p>When you need to send data from a client (let's say, a browser) to your API, you send it as a request body.</p>
+<p>A request body is data sent by the client to your API. A response body is the data your API sends to the client.</p>
+<p>Your API almost always has to send a response body. But clients don't necessarily need to send request bodies all the time, sometimes they only request a path, maybe with some query parameters, but don't send a body.</p>
+<p>To declare a request body, you use Pydantic models with all their power and benefits.</p>
+<p>To send data, you should use one of: <code>POST</code> (the most common), <code>PUT</code>, <code>DELETE</code> or <code>PATCH</code>.</p>
+<p>Sending a body with a <code>GET</code> request has an undefined behavior in the specifications, nevertheless, it is supported by FastAPI, only for very complex/extreme use cases.</p>
+<p>As it is discouraged, the interactive docs with Swagger UI won't show the documentation for the body when using <code>GET</code>, and proxies in the middle might not support it.</p>
+<p>Then you declare your data model as a class that inherits from <code>BaseModel</code>.</p>
+<p>The same as when declaring query parameters, when a model attribute has a default value, it is not required. Otherwise, it is required. Use <code>None</code> to make it just optional.</p>
+<p>For example, this model above declares a JSON "<code>object</code>" (or Python <code>dict</code>) like:</p>
+<pre><code class="language-json">{
+    "name": "Foo",
+    "description": "An optional description",
+    "price": 45.2,
+    "tax": 3.5
+}
+</code></pre>
+<p>Convert the corresponding types (if needed).</p>
+<p>If the data is invalid, it will return a nice and clear error, indicating exactly where and what was the incorrect data.</p>
+<p>Give you the received data in the parameter <code>item</code>.</p>
+<p>As you declared it in the function to be of type <code>Item</code>, you will also have all the editor support (completion, etc) for all of the attributes and their types.</p>
+<p>Generate JSON Schema definitions for your model, you can also use them anywhere else you like if it makes sense for your project.</p>
+<p>Those schemas will be part of the generated OpenAPI schema, and used by the automatic documentation UIs.</p>
+<p>This is not by chance, the whole framework was built around that design.</p>
+<p>And it was thoroughly tested at the design phase, before any implementation, to ensure it would work with all the editors.</p>
+<p>There were even some changes to Pydantic itself to support this.</p>
+<p>The previous screenshots were taken with Visual Studio Code.</p>
+<p>If you use PyCharm as your editor, you can use the Pydantic PyCharm Plugin.</p>
+<p>You can declare path parameters and request body at the same time.</p>
+<p>FastAPI will recognize that the function parameters that match path parameters should be taken from the path, and that function parameters that are declared to be Pydantic models should be taken from the request body.</p>
+<p>You can also declare body, path and query parameters, all at the same time.</p>
+<h2 id="ref-6-tutorial-testing">Tutorial · Testing</h2>
+<p><a href="https://github.com/fastapi/fastapi/blob/master/docs/en/docs/tutorial/testing.md">Source · fastapi/fastapi</a></p>
+<h3 id="ref-7-testing">Testing</h3>
+<p>Thanks to Starlette, testing FastAPI applications is easy and enjoyable.</p>
+<p>It is based on HTTPX, which in turn is designed based on Requests, so it's very familiar and intuitive.</p>
+<p>With it, you can use pytest directly with FastAPI.</p>
+<p>To use <code>TestClient</code>, first install <code>httpx</code>.</p>
+<p>Add it to your project:</p>
+<pre><code class="language-console">$ uv add httpx
+</code></pre>
+<p>Create a <code>TestClient</code> by passing your FastAPI application to it.</p>
+<p>Create functions with a name that starts with <code>test_</code> (this is a standard <code>pytest</code> convention).</p>
+<p>Use the <code>TestClient</code> object the same way as you do with <code>httpx</code>.</p>
+<p>Write simple <code>assert</code> statements with the standard Python expressions that you need to check (again, standard <code>pytest</code>).</p>
+<p>Notice that the testing functions are normal <code>def</code>, not <code>async def</code>.</p>
+<p>And the calls to the client are also normal calls, not using <code>await</code>.</p>
+<p>This allows you to use <code>pytest</code> directly without complications.</p>
+<p>You could also use <code>from starlette.testclient import TestClient</code>.</p>
+<p>FastAPI provides the same <code>starlette.testclient</code> as <code>fastapi.testclient</code> just as a convenience for you, the developer. But it comes directly from Starlette.</p>
+<p>If you want to call <code>async</code> functions in your tests apart from sending requests to your FastAPI application (e.g. asynchronous database functions), have a look at the Async Tests in the advanced tutorial.</p>
+<p>In a real application, you probably would have your tests in a different file.</p>
+<p>And your FastAPI application might also be composed of several files/modules, etc.</p>
+<p>Let's say you have a file structure as described in Bigger Applications:</p>
+<pre><code>.
+├── app
+│   ├── __init__.py
+│   └── main.py
+</code></pre>
+<p>Then you could have a file <code>test_main.py</code> with your tests. It could live on the same Python package (the same directory with a <code>init.py</code> file):</p>
+<pre><code class="language-hl">.
+├── app
+│   ├── __init__.py
+│   ├── main.py
+│   └── test_main.py
+</code></pre>
+<p>Now let's extend this example and add more details to see how to test different parts.</p>
+<p>Let's continue with the same file structure as before:</p>
+<pre><code>.
+├── app
+│   ├── __init__.py
+│   ├── main.py
+│   └── test_main.py
+</code></pre>
+<p>Let's say that now the file <code>main.py</code> with your FastAPI app has some other path operations.</p>
+<p>It has a <code>GET</code> operation that could return an error.</p>
+<p>It has a <code>POST</code> operation that could return several errors.</p>
+<p>Both <em>path operations</em> require an <code>X-Token</code> header.</p>
+<p>Whenever you need the client to pass information in the request and you don't know how to, you can search (Google) how to do it in <code>httpx</code>, or even how to do it with <code>requests</code>, as HTTPX's design is based on Requests' design.</p>
+<p>Then you just do the same in your tests.</p>
+<p>To pass a <em>path</em> or <em>query</em> parameter, add it to the URL itself.</p>
+<p>To pass a JSON body, pass a Python object (e.g. a <code>dict</code>) to the parameter <code>json</code>.</p>
+<p>If you need to send <em>Form Data</em> instead of JSON, use the <code>data</code> parameter instead.</p>
+<p>To pass <em>headers</em>, use a <code>dict</code> in the <code>headers</code> parameter.</p>
+<p>For <em>cookies</em>, a <code>dict</code> in the <code>cookies</code> parameter.</p>
+<p>Note that the <code>TestClient</code> receives data that can be converted to JSON, not Pydantic models.</p>
+<p>If you have a Pydantic model in your test and you want to send its data to the application during testing, you can use the <code>jsonable_encoder</code> described in JSON Compatible Encoder.</p>
+<p>After that, you just need to install <code>pytest</code>.</p>
+<pre><code class="language-console">$ uv add pytest
+
+---&gt; 100%
+</code></pre>
+<p>It will detect the files and tests automatically, execute them, and report the results back to you.</p>
+<p>Run the tests with:</p>
+<pre><code class="language-console">$ uv run pytest
+
+================ test session starts ================
+platform linux -- Python 3.6.9, pytest-5.3.5, py-1.8.1, pluggy-0.13.1
+rootdir: /home/user/code/superawesome-cli/app
+plugins: forked-1.1.3, xdist-1.31.0, cov-2.8.1
+collected 6 items
+
+---&gt; 100%
+
+test_main.py &lt;span style="color: green; white-space: pre;"&gt;......                            [100%]&lt;/span&gt;
+
+&lt;span style="color: green;"&gt;================= 1 passed in 0.03s =================&lt;/span&gt;
+</code></pre>
+<h2 id="ref-8-middleware">Middleware</h2>
+<p><a href="https://github.com/fastapi/fastapi/blob/master/docs/en/docs/tutorial/middleware.md">Source · fastapi/fastapi</a></p>
+<p>You can add middleware to FastAPI applications.</p>
+<p>A "middleware" is a function that works with every request before it is processed by any specific <em>path operation</em>. And also with every response before returning it.</p>
+<p>It takes each request that comes to your application.</p>
+<p>It can then do something to that request or run any needed code.</p>
+<p>Then it passes the request to be processed by the rest of the application (by some <em>path operation</em>).</p>
+<p>It then takes the response generated by the application (by some <em>path operation</em>).</p>
+<p>It can do something to that response or run any needed code.</p>
+<p>Then it returns the response.</p>
+<p>If you have dependencies with <code>yield</code>, the exit code will run <em>after</em> the middleware.</p>
+<p>If there were any background tasks (covered in the Background Tasks section, you will see it later), they will run <em>after</em> all the middleware.</p>
+<p>To create a middleware you use the decorator <code>@app.middleware("http")</code> on top of a function.</p>
+<p>A function <code>call_next</code> that will receive the <code>request</code> as a parameter.</p>
+<p>This function will pass the <code>request</code> to the corresponding <em>path operation</em>.</p>
+<p>Then it returns the <code>response</code> generated by the corresponding <em>path operation</em>.</p>
+<p>You can then further modify the <code>response</code> before returning it.</p>
+<p>Keep in mind that custom proprietary headers can be added using the <code>X-</code> prefix.</p>
+<p>But if you have custom headers that you want a client in a browser to be able to see, you need to add them to your CORS configurations (CORS (Cross-Origin Resource Sharing)) using the parameter <code>expose_headers</code> documented in Starlette's CORS docs.</p>
+<p>You could also use <code>from starlette.requests import Request</code>.</p>
+<p>FastAPI provides it as a convenience for you, the developer. But it comes directly from Starlette.</p>
+<p>You can add code to be run with the <code>request</code>, before any <em>path operation</em> receives it.</p>
+<p>And also after the <code>response</code> is generated, before returning it.</p>
+<p>Here we use <code>time.perf_counter()</code> instead of <code>time.time()</code> because it can be more precise for these use cases. 🤓</p>
+<p>When you add multiple middlewares using either <code>@app.middleware()</code> decorator or <code>app.add_middleware()</code> method, each new middleware wraps the application, forming a stack. The last middleware added is the <em>outermost</em>, and the first is the <em>innermost</em>.</p>
+<p>On the request path, the <em>outermost</em> middleware runs first.</p>
+<p>On the response path, it runs last.</p>
+<pre><code class="language-python">app.add_middleware(MiddlewareA)
+app.add_middleware(MiddlewareB)
+</code></pre>
+<p>Request: MiddlewareB → MiddlewareA → route</p>
+<p>Response: route → MiddlewareA → MiddlewareB</p>
+<p>This stacking behavior ensures that middlewares are executed in a predictable and controllable order.</p>
+<p>You can later</p>
+<p>You will read about how to handle CORS with a middleware in the next section.</p>
+<h2 id="ref-9-first-steps">First steps</h2>
+<p><a href="https://github.com/fastapi/fastapi/blob/master/docs/en/docs/tutorial/first-steps.md">Source · fastapi/fastapi</a></p>
+<p>Copy that to a file <code>main.py</code>.</p>
+<p>FastAPI has an official extension for VS Code (and Cursor), which provides a lot of features, including a path operation explorer, path operation search, CodeLens navigation in tests (jump to definition from tests), and FastAPI Cloud deployment and logs, all from your editor.</p>
+<p>In the output, there's a line with something like:</p>
+<pre><code class="language-hl">INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+</code></pre>
+<p>That line shows the URL where your app is being served on your local machine.</p>
+<p>You will see the JSON response as:</p>
+<pre><code class="language-json">{"message": "Hello World"}
+</code></pre>
+<p>FastAPI generates a "schema" with all your API using the OpenAPI standard for defining APIs.</p>
+<p>A "schema" is a definition or description of something. Not the code that implements it, but just an abstract description.</p>
+<p>In this case, OpenAPI is a specification that dictates how to define a schema of your API.</p>
+<p>This schema definition includes your API paths, the possible parameters they take, etc.</p>
+<p>The term "schema" might also refer to the shape of some data, like a JSON content.</p>
+<p>In that case, it would mean the JSON attributes, and data types they have, etc.</p>
+<p>OpenAPI defines an API schema for your API. And that schema includes definitions (or "schemas") of the data sent and received by your API using JSON Schema, the standard for JSON data schemas.</p>
+<p>If you are curious about what the raw OpenAPI schema looks like, FastAPI automatically generates a JSON (schema) with the descriptions of all your API.</p>
+<p>The OpenAPI schema is what powers the two interactive documentation systems included.</p>
+<p>And there are dozens of alternatives, all based on OpenAPI. You could easily add any of those alternatives to your application built with FastAPI.</p>
+<p>You could also use it to generate code automatically, for clients that communicate with your API. For example, frontend, mobile or IoT applications.</p>
+<p>You can configure where your app is located in a <code>pyproject.toml</code> file like:</p>
+<pre><code class="language-toml">[tool.fastapi]
+entrypoint = "main:app"
+</code></pre>
+<p>That <code>entrypoint</code> will tell the <code>fastapi</code> command that it should import the app like:</p>
+<pre><code class="language-python">from main import app
+</code></pre>
+<p>If your code was structured like:</p>
+<pre><code>.
+├── backend
+│   ├── main.py
+│   ├── __init__.py
+</code></pre>
+<p>Then you would set the <code>entrypoint</code> as:</p>
+<pre><code class="language-toml">[tool.fastapi]
+entrypoint = "backend.main:app"
+</code></pre>
+<p>which would be equivalent to:</p>
+<pre><code class="language-python">from backend.main import app
+</code></pre>
+<p>You can also pass the file path to the <code>fastapi dev</code> command, and it will guess the FastAPI app object to use:</p>
+<pre><code class="language-console">$ uv run fastapi dev main.py
+</code></pre>
+<p>Additionally, other tools might not be able to find it, for example the VS Code Extension or FastAPI Cloud, so it is recommended to use the <code>entrypoint</code> in <code>pyproject.toml</code>.</p>
+<p>You can optionally deploy your FastAPI app to FastAPI Cloud with a single command. 🚀</p>
+<p>The CLI will automatically detect your FastAPI application and deploy it to the cloud. If you are not logged in, your browser will open to complete the authentication process.</p>
+<p>That's it! Now you can access your app at that URL. ✨</p>
+<p><code>FastAPI</code> is a Python class that provides all the functionality for your API.</p>
+<p><code>FastAPI</code> is a class that inherits directly from <code>Starlette</code>.</p>
+<p>You can use all the Starlette functionality with <code>FastAPI</code> too.</p>
+<p>Here the <code>app</code> variable will be an "instance" of the class <code>FastAPI</code>.</p>
+<p>This will be the main point of interaction to create all your API.</p>
+<p>"Path" here refers to the last part of the URL starting from the first <code>/</code>.</p>
+<p>A "path" is also commonly called an "endpoint" or a "route".</p>
+<p>While building an API, the "path" is the main way to separate "concerns" and "resources".</p>
+<p>"Operation" here refers to one of the HTTP "methods".</p>
+<p>In the HTTP protocol, you can communicate to each path using one (or more) of these "methods".</p>
+<h2 id="ref-10-path-params">Path params</h2>
+<p><a href="https://github.com/fastapi/fastapi/blob/master/docs/en/docs/tutorial/path-params.md">Source · fastapi/fastapi</a></p>
+<p>The value of the path parameter <code>item_id</code> will be passed to your function as the argument <code>item_id</code>.</p>
+<p>So, if you run this example and go to you will see a response of:</p>
+<pre><code class="language-json">{"item_id":"foo"}
+</code></pre>
+<p>In this case, <code>item_id</code> is declared to be an <code>int</code>.</p>
+<p>This will give you editor support inside of your function, with error checks, completion, etc.</p>
+<p>If you run this example and open your browser at you will see a response of:</p>
+<pre><code class="language-json">{"item_id":3}
+</code></pre>
+<p>Notice that the value your function received (and returned) is <code>3</code>, as a Python <code>int</code>, not a string <code>"3"</code>.</p>
+<p>So, with that type declaration, FastAPI gives you automatic request "parsing".</p>
+<p>But if you go to the browser at you will see a nice HTTP error of:</p>
+<pre><code class="language-json">{
+  "detail": [
+    {
+      "type": "int_parsing",
+      "loc": [
+        "path",
+        "item_id"
+      ],
+      "msg": "Input should be a valid integer, unable to parse string as an integer",
+      "input": "foo"
+    }
+  ]
+}
+</code></pre>
+<p>because the path parameter <code>item_id</code> had a value of <code>"foo"</code>, which is not an <code>int</code>.</p>
+<p>So, with the same Python type declaration, FastAPI gives you data validation.</p>
+<p>Notice that the error also clearly states exactly the point where the validation didn't pass.</p>
+<p>This is incredibly helpful while developing and debugging code that interacts with your API.</p>
+<p>Again, just with that same Python type declaration, FastAPI gives you automatic, interactive documentation (integrating Swagger UI).</p>
+<p>Notice that the path parameter is declared to be an integer.</p>
+<p>And because the generated schema is from the OpenAPI standard, there are many compatible tools.</p>
+<p>The same way, there are many compatible tools. Including code generation tools for many languages.</p>
+<p>All the data validation is performed under the hood by Pydantic, so you get all the benefits from it. And you know you are in good hands.</p>
+<p>You can use the same type declarations with <code>str</code>, <code>float</code>, <code>bool</code> and many other complex data types.</p>
+<p>When creating <em>path operations</em>, you can find situations where you have a fixed path.</p>
+<p>Like <code>/users/me</code>, let's say that it's to get data about the current user.</p>
+<p>And then you can also have a path <code>/users/{user_id}</code> to get data about a specific user by some user ID.</p>
+<p>Otherwise, the path for <code>/users/{user_id}</code> would match also for <code>/users/me</code>, "thinking" that it's receiving a parameter <code>user_id</code> with a value of <code>"me"</code>.</p>
+<p>The first one will always be used since the path matches first.</p>
+<p>If you have a <em>path operation</em> that receives a <em>path parameter</em>, but you want the possible valid <em>path parameter</em> values to be predefined, you can use a standard Python <code>Enum</code>.</p>
+<p><code>StrEnum</code> members are also strings, so the API docs will know that the values must be of type <code>string</code> and will render them correctly.</p>
+<p>If you are wondering, "AlexNet", "ResNet", and "LeNet" are just names of Machine Learning models.</p>
+<p>The value of the <em>path parameter</em> will be an <em>enumeration member</em>.</p>
+<p>You could also access the value <code>"lenet"</code> with <code>ModelName.lenet.value</code>.</p>
+<p>You can return <em>enum members</em> from your <em>path operation</em>, even nested in a JSON body (e.g. a <code>dict</code>).</p>
+<h2 id="ref-11-query-params">Query params</h2>
+<p><a href="https://github.com/fastapi/fastapi/blob/master/docs/en/docs/tutorial/query-params.md">Source · fastapi/fastapi</a></p>
+<p>When you declare other function parameters that are not part of the path parameters, they are automatically interpreted as "query" parameters.</p>
+<p>The query is the set of key-value pairs that go after the <code>?</code> in a URL, separated by <code>&amp;</code> characters.</p>
+<p>For example, in the URL:</p>
+<p><code>skip</code>: with a value of <code>0</code></p>
+<p><code>limit</code>: with a value of <code>10</code></p>
+<p>As they are part of the URL, they are "naturally" strings.</p>
+<p>But when you declare them with Python types (in the example above, as <code>int</code>), they are converted to that type and validated against it.</p>
+<p>As query parameters are not a fixed part of a path, they can be optional and can have default values.</p>
+<p>So, going to the URL:</p>
+<pre><code>http://127.0.0.1:8000/items/
+</code></pre>
+<p>But if you go to, for example:</p>
+<p><code>skip=20</code>: because you set it in the URL</p>
+<p><code>limit=10</code>: because that was the default value</p>
+<p>In this case, the function parameter <code>q</code> will be optional, and will be <code>None</code> by default.</p>
+<p>Also notice that FastAPI is smart enough to notice that the path parameter <code>item_id</code> is a path parameter and <code>q</code> is not, so, it's a query parameter.</p>
+<p>In this case, if you go to:</p>
+<pre><code>http://127.0.0.1:8000/items/foo?short=1
+</code></pre>
+<p>or any other case variation (uppercase, first letter in uppercase, etc), your function will see the parameter <code>short</code> with a <code>bool</code> value of <code>True</code>.</p>
+<p>Values such as <code>0</code>, <code>false</code>, <code>off</code>, and <code>no</code> (including case variations) are converted to <code>False</code>.</p>
+<p>If <code>short</code> is omitted, FastAPI uses its default value, which is <code>False</code> in this example.</p>
+<p>An empty value (<code>?short=</code>) or an unrecognized value (for example, <code>?short=maybe</code>) produces a <code>422</code> validation error.</p>
+<p>You can declare multiple path parameters and query parameters at the same time, FastAPI knows which is which.</p>
+<p>And you don't have to declare them in any specific order.</p>
+<p>When you declare a default value for non-path parameters (for now, we have only seen query parameters), then it is not required.</p>
+<p>If you don't want to add a specific value but just make it optional, set the default as <code>None</code>.</p>
+<p>Here the query parameter <code>needy</code> is a required query parameter of type <code>str</code>.</p>
+<p>If you open in your browser a URL like:</p>
+<pre><code>http://127.0.0.1:8000/items/foo-item
+</code></pre>
+<p>As <code>needy</code> is a required parameter, you would need to set it in the URL:</p>
+<pre><code>http://127.0.0.1:8000/items/foo-item?needy=sooooneedy
+</code></pre>
+<p><code>skip</code>, an <code>int</code> with a default value of <code>0</code>.</p>
+<p>You could also use <code>Enum</code>s the same way as with Path Parameters.</p>
+<h2 id="ref-12-request-files">Request files</h2>
+<p><a href="https://github.com/fastapi/fastapi/blob/master/docs/en/docs/tutorial/request-files.md">Source · fastapi/fastapi</a></p>
+<p>You can define files to be uploaded by the client using <code>File</code>.</p>
+<p>To receive uploaded files, first install <code>python-multipart</code>.</p>
+<pre><code class="language-console">$ uv add python-multipart
+</code></pre>
+<p>This is because uploaded files are sent as "form data".</p>
+<p><code>File</code> is a class that inherits directly from <code>Form</code>.</p>
+<p>To declare File bodies, you need to use <code>File</code>, because otherwise the parameters would be interpreted as query parameters or body (JSON) parameters.</p>
+<p>The files will be uploaded as "form data".</p>
+<p>If you declare the type of your <em>path operation function</em> parameter as <code>bytes</code>, FastAPI will read the file for you and you will receive the contents as <code>bytes</code>.</p>
+<p>Keep in mind that this means that the whole contents will be stored in memory. This will work well for small files.</p>
+<p>But there are several cases in which you might benefit from using <code>UploadFile</code>.</p>
+<p>You don't have to use <code>File()</code> in the default value of the parameter.</p>
+<p>A file stored in memory up to a maximum size limit, and after passing this limit it will be stored on disk.</p>
+<p>This means that it will work well for large files like images, videos, large binaries, etc. without consuming all the memory.</p>
+<p>You can get metadata from the uploaded file.</p>
+<p>It has a file-like <code>async</code> interface.</p>
+<p>It exposes an actual Python <code>SpooledTemporaryFile</code> object that you can pass directly to other libraries that expect a file-like object.</p>
+<p><code>content_type</code>: A <code>str</code> with the content type (MIME type / media type) (e.g. <code>image/jpeg</code>).</p>
+<p><code>file</code>: A <code>SpooledTemporaryFile</code> (a file-like object). This is the actual Python file object that you can pass directly to other functions or libraries that expect a "file-like" object.</p>
+<p><code>UploadFile</code> has the following <code>async</code> methods. They all call the corresponding file methods underneath (using the internal <code>SpooledTemporaryFile</code>).</p>
+<p><code>write(data)</code>: Writes <code>data</code> (<code>str</code> or <code>bytes</code>) to the file.</p>
+<p><code>read(size)</code>: Reads <code>size</code> (<code>int</code>) bytes/characters of the file.</p>
+<p><code>seek(offset)</code>: Goes to the byte position <code>offset</code> (<code>int</code>) in the file.</p>
+<p>E.g., <code>await myfile.seek(0)</code> would go to the start of the file.</p>
+<p>This is especially useful if you run <code>await myfile.read()</code> once and then need to read the contents again.</p>
+<p>As all these methods are <code>async</code> methods, you need to "await" them.</p>
+<p>For example, inside of an <code>async</code> <em>path operation function</em> you can get the contents with:</p>
+<pre><code class="language-python">contents = await myfile.read()
+</code></pre>
+<p>If you are inside of a normal <code>def</code> <em>path operation function</em>, you can access the <code>UploadFile.file</code> directly, for example:</p>
+<pre><code class="language-python">contents = myfile.file.read()
+</code></pre>
+<p>When you use the <code>async</code> methods, FastAPI runs the file methods in a threadpool and awaits for them.</p>
+<p>FastAPI's <code>UploadFile</code> inherits directly from Starlette's <code>UploadFile</code>, but adds some necessary parts to make it compatible with Pydantic and the other parts of FastAPI.</p>
+<p>The way HTML forms () send the data to the server normally uses a "special" encoding for that data, it's different from JSON.</p>
+<p>FastAPI will make sure to read that data from the right place instead of JSON.</p>
+<p>Data from forms is normally encoded using the "media type" <code>application/x-www-form-urlencoded</code> when it doesn't include files.</p>
+<p>But when the form includes files, it is encoded as <code>multipart/form-data</code>. If you use <code>File</code>, FastAPI will know it has to get the files from the correct part of the body.</p>
+<p>You can declare multiple <code>File</code> and <code>Form</code> parameters in a <em>path operation</em>, but you can't also declare <code>Body</code> fields that you expect to receive as JSON, as the request will have the body encoded using <code>multipart/form-data</code> instead of <code>application/json</code>.</p>
+<p>This is not a limitation of FastAPI, it's part of the HTTP protocol.</p>
+<p>It's possible to upload several files at the same time.</p>
+<p>They would be associated to the same "form field" sent using "form data".</p>
+<h2 id="ref-13-sql-databases">SQL databases</h2>
+<p><a href="https://github.com/fastapi/fastapi/blob/master/docs/en/docs/tutorial/sql-databases.md">Source · fastapi/fastapi</a></p>
+<p>FastAPI doesn't require you to use a SQL (relational) database. But you can use any database that you want.</p>
+<p>Here we'll see an example using SQLModel.</p>
+<p>SQLModel is built on top of SQLAlchemy and Pydantic. It was made by the same author of FastAPI to be the perfect match for FastAPI applications that need to use SQL databases.</p>
+<p>You could use any other SQL or NoSQL database library you want (in some cases called "ORMs"), FastAPI doesn't force you to use anything. 😎</p>
+<p>Microsoft SQL Server, etc.</p>
+<p>In this example, we'll use SQLite, because it uses a single file and Python has integrated support. So, you can copy this example and run it as is.</p>
+<p>Later, for your production application, you might want to use a database server like PostgreSQL.</p>
+<p>This is a very simple and short tutorial, if you want to learn about databases in general, about SQL, or more advanced features, go to the SQLModel docs.</p>
+<p>Add <code>sqlmodel</code> to your project:</p>
+<pre><code class="language-console">$ uv add sqlmodel
+---&gt; 100%
+</code></pre>
+<p>We'll create the simplest first version of the app with a single SQLModel model first.</p>
+<p>Later we'll improve it increasing security and versatility with multiple models below. 🤓</p>
+<p>The <code>Hero</code> class is very similar to a Pydantic model (in fact, underneath, it actually <em>is a Pydantic model</em>).</p>
+<p><code>table=True</code> tells SQLModel that this is a <em>table model</em>, it should represent a table in the SQL database, it's not just a <em>data model</em> (as would be any other regular Pydantic class).</p>
+<p><code>Field(primary_key=True)</code> tells SQLModel that the <code>id</code> is the primary key in the SQL database (you can learn more about SQL primary keys in the SQLModel docs).</p>
+<p>We use <code>int | None</code> for the primary key field so that in Python code we can <em>create an object without an <code>id</code></em> (<code>id=None</code>), assuming the database will <em>generate it when saving</em>. SQLModel understands that the database will provide the <code>id</code> and <em>defines the column as a non-null <code>INTEGER</code></em> in the database schema. See SQLModel docs on primary keys for details.</p>
+<p><code>Field(index=True)</code> tells SQLModel that it should create a SQL index for this column, that would allow faster lookups in the database when reading data filtered by this column.</p>
+<p>SQLModel will know that something declared as <code>str</code> will be a SQL column of type <code>TEXT</code> (or <code>VARCHAR</code>, depending on the database).</p>
+<p>A SQLModel <code>engine</code> (underneath it's actually a SQLAlchemy <code>engine</code>) is what holds the connections to the database.</p>
+<p>You would have one single <code>engine</code> object for all your code to connect to the same database.</p>
+<p>Using <code>check_same_thread=False</code> allows FastAPI to use the same SQLite database in different threads. This is necessary as one single request could use more than one thread (for example in dependencies).</p>
+<p>Don't worry, with the way the code is structured, we'll make sure we use a single SQLModel <em>session</em> per request later, this is actually what the <code>check_same_thread</code> is trying to achieve.</p>
+<p>We then add a function that uses <code>SQLModel.metadata.create_all(engine)</code> to create the tables for all the <em>table models</em>.</p>
+<p>A <code>Session</code> is what stores the objects in memory and keeps track of any changes needed in the data, then it uses the <code>engine</code> to communicate with the database.</p>
+<p>We will create a FastAPI dependency with <code>yield</code> that will provide a new <code>Session</code> for each request. This is what ensures that we use a single session per request. 🤓</p>
+<p>Then we create an <code>Annotated</code> dependency <code>SessionDep</code> to simplify the rest of the code that will use this dependency.</p>
+<p>Register <code>create_db_and_tables</code> as a lifespan dependency on the app. FastAPI calls it once at startup, before serving requests.</p>
+<p>For production you would probably use a migration script that runs before you start your app. 🤓</p>
+<h2 id="ref-14-response-model">Response model</h2>
+<p><a href="https://github.com/fastapi/fastapi/blob/master/docs/en/docs/tutorial/response-model.md">Source · fastapi/fastapi</a></p>
+<p>You can declare the type used for the response by annotating the <em>path operation function</em> return type.</p>
+<p>You can use type annotations the same way you would for input data in function parameters, you can use Pydantic models, lists, dictionaries, scalar values like integers, booleans, etc.</p>
+<p>Validate the returned data.</p>
+<p>If the data is invalid (e.g. you are missing a field), it means that <em>your</em> app code is broken, not returning what it should, and it will return a server error instead of returning incorrect data. This way you and your clients can be certain that they will receive the data and the data shape expected.</p>
+<p>Add a JSON Schema for the response, in the OpenAPI <em>path operation</em>.</p>
+<p>This will be used by the automatic docs.</p>
+<p>It will also be used by automatic client code generation tools.</p>
+<p>Serialize the returned data to JSON using Pydantic, which is written in Rust, so it will be much faster.</p>
+<p>It will limit and filter the output data to what is defined in the return type.</p>
+<p>This is particularly important for security, we'll see more of that below.</p>
+<p>There are some cases where you need or want to return some data that is not exactly what the type declares.</p>
+<p>For example, you could want to return a dictionary or a database object, but declare it as a Pydantic model. This way the Pydantic model would do all the data documentation, validation, etc. for the object that you returned (e.g. a dictionary or database object).</p>
+<p>If you added the return type annotation, tools and editors would complain with a (correct) error telling you that your function is returning a type (e.g. a dict) that is different from what you declared (e.g. a Pydantic model).</p>
+<p>In those cases, you can use the <em>path operation decorator</em> parameter <code>response_model</code> instead of the return type.</p>
+<p>Notice that <code>response_model</code> is a parameter of the "decorator" method (<code>get</code>, <code>post</code>, etc). Not of your <em>path operation function</em>, like all the parameters and body.</p>
+<p><code>response_model</code> receives the same type you would declare for a Pydantic model field, so, it can be a Pydantic model, but it can also be, e.g. a <code>list</code> of Pydantic models, like <code>List[Item]</code>.</p>
+<p>FastAPI will use this <code>response_model</code> to do all the data documentation, validation, etc. and also to convert and filter the output data to its type declaration.</p>
+<p>If you have strict type checks in your editor, mypy, etc, you can declare the function return type as <code>Any</code>.</p>
+<p>That way you tell the editor that you are intentionally returning anything. But FastAPI will still do the data documentation, validation, filtering, etc. with the <code>response_model</code>.</p>
+<p>If you declare both a return type and a <code>response_model</code>, the <code>response_model</code> will take priority and be used by FastAPI.</p>
+<p>This way you can add correct type annotations to your functions even when you are returning a type different than the response model, to be used by the editor and tools like mypy. And still you can have FastAPI do the data validation, documentation, etc. using the <code>response_model</code>.</p>
+<p>You can also use <code>response_model=None</code> to disable creating a response model for that <em>path operation</em>, you might need to do it if you are adding type annotations for things that are not valid Pydantic fields, you will see an example of that in one of the sections below.</p>
+<p>To use <code>EmailStr</code>, first install <code>email-validator</code>.</p>
+<pre><code class="language-console">$ uv add email-validator
+</code></pre>
+<p>Now, whenever a browser is creating a user with a password, the API will return the same password in the response.</p>
+<h2 id="ref-15-handling-errors">Handling errors</h2>
+<p><a href="https://github.com/fastapi/fastapi/blob/master/docs/en/docs/tutorial/handling-errors.md">Source · fastapi/fastapi</a></p>
+<p>There are many situations in which you need to report an error to a client that is using your API.</p>
+<p>This client could be a browser with a frontend, a code from someone else, an IoT device, etc.</p>
+<p>The client doesn't have enough privileges for that operation.</p>
+<p>The client doesn't have access to that resource.</p>
+<p>The item the client was trying to access doesn't exist.</p>
+<p>In these cases, you would normally return an HTTP status code in the range of 400 (from 400 to 499).</p>
+<p>This is similar to the 200 HTTP status codes (from 200 to 299). Those "200" status codes mean that somehow there was a "success" in the request.</p>
+<p>The status codes in the 400 range mean that there was an error from the client.</p>
+<p>Remember all those "404 Not Found" errors (and jokes)?</p>
+<p>To return HTTP responses with errors to the client you use <code>HTTPException</code>.</p>
+<p><code>HTTPException</code> is a normal Python exception with additional data relevant for APIs.</p>
+<p>Because it's a Python exception, you don't <code>return</code> it, you <code>raise</code> it.</p>
+<p>This also means that if you are inside a utility function that you are calling inside of your <em>path operation function</em>, and you raise the <code>HTTPException</code> from inside of that utility function, it won't run the rest of the code in the <em>path operation function</em>, it will terminate that request right away and send the HTTP error from the <code>HTTPException</code> to the client.</p>
+<p>The benefit of raising an exception over returning a value will be more evident in the section about Dependencies and Security.</p>
+<p>If the client requests  (an item_id "foo"), that client will receive an HTTP status code of 200, and a JSON response of:</p>
+<pre><code class="language-json">{
+  "item": "The Foo Wrestlers"
+}
+</code></pre>
+<p>But if the client requests  (a non-existent item_id "bar"), that client will receive an HTTP status code of 404 (the "not found" error), and a JSON response of:</p>
+<pre><code class="language-json">{
+  "detail": "Item not found"
+}
+</code></pre>
+<p>When raising an <code>HTTPException</code>, you can pass any value that can be converted to JSON as the parameter <code>detail</code>, not only <code>str</code>.</p>
+<p>You could pass a <code>dict</code>, a <code>list</code>, etc.</p>
+<p>They are handled automatically by FastAPI and converted to JSON.</p>
+<p>There are some situations where it's useful to be able to add custom headers to the HTTP error. For example, for some types of security.</p>
+<p>You probably won't need to use it directly in your code.</p>
+<p>You can add custom exception handlers with the same exception utilities from Starlette.</p>
+<p>Let's say you have a custom exception <code>UnicornException</code> that you (or a library you use) might <code>raise</code>.</p>
+<p>And you want to handle this exception globally with FastAPI.</p>
+<p>Here, if you request <code>/unicorns/yolo</code>, the <em>path operation</em> will <code>raise</code> a <code>UnicornException</code>.</p>
+<p>But it will be handled by the <code>unicorn_exception_handler</code>.</p>
+<p>So, you will receive a clean error, with an HTTP status code of <code>418</code> and a JSON content of:</p>
+<pre><code class="language-json">{"message": "Oops! yolo did something. There goes a rainbow..."}
+</code></pre>
+<p>You could also use <code>from starlette.requests import Request</code> and <code>from starlette.responses import JSONResponse</code>.</p>
+<p>FastAPI provides the same <code>starlette.responses</code> as <code>fastapi.responses</code> just as a convenience for you, the developer. But most of the available responses come directly from Starlette. The same with <code>Request</code>.</p>
+<p>FastAPI has some default exception handlers.</p>
+<p>These handlers are in charge of returning the default JSON responses when you <code>raise</code> an <code>HTTPException</code> and when the request has invalid data.</p>
+<p>You can override these exception handlers with your own.</p>
+<p>When a request contains invalid data, FastAPI internally raises a <code>RequestValidationError</code>.</p>
+<p>And it also includes a default exception handler for it.</p>
+<p>The exception handler will receive a <code>Request</code> and the exception.</p>
+<p>Now, if you go to <code>/items/foo</code>, instead of getting the default JSON error with:</p>
+<pre><code class="language-json">{
+    "detail": [
+        {
+            "loc": [
+                "path",
+                "item_id"
+            ],
+            "msg": "value is not a valid integer",
+            "type": "type_error.integer"
+        }
+    ]
+}
+</code></pre>
+<p>you will get a text version, with:</p>
+<pre><code>Validation errors:
+Field: ('path', 'item_id'), Error: Input should be a valid integer, unable to parse string as an integer
+</code></pre>
+<h2 id="ref-16-background-tasks">Background tasks</h2>
+<p><a href="https://github.com/fastapi/fastapi/blob/master/docs/en/docs/tutorial/background-tasks.md">Source · fastapi/fastapi</a></p>
+<p>You can define background tasks to be run <em>after</em> returning a response.</p>
+<p>This is useful for operations that need to happen after a request, but that the client doesn't really have to be waiting for the operation to complete before receiving the response.</p>
+<p>As connecting to an email server and sending an email tends to be "slow" (several seconds), you can return the response right away and send the email notification in the background.</p>
+<p>For example, let's say you receive a file that must go through a slow process, you can return a response of "Accepted" (HTTP 202) and process the file in the background.</p>
+<p>FastAPI will create the object of type <code>BackgroundTasks</code> for you and pass it as that parameter.</p>
+<p>Create a function to be run as the background task.</p>
+<p>It is just a standard function that can receive parameters.</p>
+<p>It can be an <code>async def</code> or normal <code>def</code> function, FastAPI will know how to handle it correctly.</p>
+<p>In this case, the task function will write to a file (simulating sending an email).</p>
+<p>A task function to be run in the background (<code>write_notification</code>).</p>
+<p>Any sequence of arguments that should be passed to the task function in order (<code>email</code>).</p>
+<p>Any keyword arguments that should be passed to the task function (<code>message="some notification"</code>).</p>
+<p>Using <code>BackgroundTasks</code> also works with the dependency injection system, you can declare a parameter of type <code>BackgroundTasks</code> at multiple levels: in a <em>path operation function</em>, in a dependency (dependable), in a sub-dependency, etc.</p>
+<p>In this example, the messages will be written to the <code>log.txt</code> file <em>after</em> the response is sent.</p>
+<p>If there was a query in the request, it will be written to the log in a background task.</p>
+<p>And then another background task generated at the <em>path operation function</em> will write a message using the <code>email</code> path parameter.</p>
+<p>The class <code>BackgroundTasks</code> comes directly from <code>starlette.background</code>.</p>
+<p>By only using <code>BackgroundTasks</code> (and not <code>BackgroundTask</code>), it's then possible to use it as a <em>path operation function</em> parameter and have FastAPI handle the rest for you, just like when using the <code>Request</code> object directly.</p>
+<p>It's still possible to use <code>BackgroundTask</code> alone in FastAPI, but you have to create the object in your code and return a Starlette <code>Response</code> including it.</p>
+<p>You can see more details in Starlette's official docs for Background Tasks.</p>
+<p>If you need to perform heavy background computation and you don't necessarily need it to be run by the same process (for example, you don't need to share memory, variables, etc), you might benefit from using other bigger tools like Celery.</p>
+<p>They tend to require more complex configurations, a message/job queue manager, like RabbitMQ or Redis, but they allow you to run background tasks in multiple processes, and especially, in multiple servers.</p>
+<p>But if you need to access variables and objects from the same FastAPI app, or you need to perform small background tasks (like sending an email notification), you can simply just use <code>BackgroundTasks</code>.</p>
+<h2 id="ref-17-body-nested-models">Body nested models</h2>
+<p><a href="https://github.com/fastapi/fastapi/blob/master/docs/en/docs/tutorial/body-nested-models.md">Source · fastapi/fastapi</a></p>
+<p>With FastAPI, you can define, validate, document, and use arbitrarily deeply nested models (thanks to Pydantic).</p>
+<p>This will make <code>tags</code> be a list, although it doesn't declare the type of the elements of the list.</p>
+<p>To declare types that have type parameters (internal types), like <code>list</code>, <code>dict</code>, <code>tuple</code>, pass the internal type(s) as "type parameters" using square brackets: <code>[</code> and <code>]</code></p>
+<pre><code class="language-python">my_list: list[str]
+</code></pre>
+<p>That's all standard Python syntax for type declarations.</p>
+<p>Use that same standard syntax for model attributes with internal types.</p>
+<p>But then we think about it, and realize that tags shouldn't repeat, they would probably be unique strings.</p>
+<p>And Python has a special data type for sets of unique items, the <code>set</code>.</p>
+<p>With this, even if you receive a request with duplicate data, it will be converted to a set of unique items.</p>
+<p>And whenever you output that data, even if the source had duplicates, it will be output as a set of unique items.</p>
+<p>And it will be annotated / documented accordingly too.</p>
+<p>Each attribute of a Pydantic model has a type.</p>
+<p>But that type can itself be another Pydantic model.</p>
+<p>So, you can declare deeply nested JSON "objects" with specific attribute names, types and validations.</p>
+<p>All that, arbitrarily nested.</p>
+<p>This would mean that FastAPI would expect a body similar to:</p>
+<pre><code class="language-json">{
+    "name": "Foo",
+    "description": "The pretender",
+    "price": 42.0,
+    "tax": 3.2,
+    "tags": ["rock", "metal", "bar"],
+    "image": {
+        "url": "http://example.com/baz.jpg",
+        "name": "The Foo live"
+    }
+}
+</code></pre>
+<p>Editor support (completion, etc.), even for nested models</p>
+<p>Apart from normal singular types like <code>str</code>, <code>int</code>, <code>float</code>, etc. you can use more complex singular types that inherit from <code>str</code>.</p>
+<p>The string will be checked to be a valid URL, and documented in JSON Schema / OpenAPI as such.</p>
+<p>This will expect (convert, validate, document, etc.) a JSON body like:</p>
+<pre><code class="language-json">{
+    "name": "Foo",
+    "description": "The pretender",
+    "price": 42.0,
+    "tax": 3.2,
+    "tags": [
+        "rock",
+        "metal",
+        "bar"
+    ],
+    "images": [
+        {
+            "url": "http://example.com/baz.jpg",
+            "name": "The Foo live"
+        },
+        {
+            "url": "http://example.com/dave.jpg",
+            "name": "The Baz"
+        }
+    ]
+}
+</code></pre>
+<p>Notice how the <code>images</code> key now has a list of image objects.</p>
+<p>Notice how <code>Offer</code> has a list of <code>Item</code>s, which in turn have an optional list of <code>Image</code>s</p>
+<p>If the top level value of the JSON body you expect is a JSON <code>array</code> (a Python <code>list</code>), you can declare the type in the parameter of the function, the same as in Pydantic models:</p>
+<pre><code class="language-python">images: list[Image]
+</code></pre>
+<p>And you get editor support everywhere.</p>
+<p>You couldn't get this kind of editor support if you were working directly with <code>dict</code> instead of Pydantic models.</p>
+<p>But you don't have to worry about them either, incoming dicts are converted automatically and your output is converted automatically to JSON too.</p>
+<p>You can also declare a body as a <code>dict</code> with keys of some type and values of some other type.</p>
+<p>This way, you don't have to know beforehand what the valid field/attribute names are (as would be the case with Pydantic models).</p>
+<p>This would be useful if you want to receive keys that you don't already know.</p>
+<p>Another useful case is when you want to have keys of another type (e.g., <code>int</code>).</p>
+<p>That's what we are going to see here.</p>
+<p>Keep in mind that JSON only supports <code>str</code> as keys.</p>
+<p>But Pydantic has automatic data conversion.</p>
+<h2 id="ref-18-dependencies">Dependencies</h2>
+<p><a href="https://github.com/fastapi/fastapi/blob/master/docs/en/docs/tutorial/dependencies/index.md">Source · fastapi/fastapi</a></p>
+<p>FastAPI has a very powerful but intuitive Dependency Injection system.</p>
+<p>It is designed to be very simple to use, and to make it very easy for any developer to integrate other components with FastAPI.</p>
+<p>"Dependency Injection" means, in programming, that there is a way for your code (in this case, your <em>path operation functions</em>) to declare things that it requires to work and use: "dependencies".</p>
+<p>And then, that system (in this case FastAPI) will take care of doing whatever is needed to provide your code with those needed dependencies ("inject" the dependencies).</p>
+<p>Have shared logic (the same code logic again and again).</p>
+<p>Enforce security, authentication, role requirements, etc.</p>
+<p>All these, while minimizing code repetition.</p>
+<p>Let's see a very simple example. It will be so simple that it is not very useful, for now.</p>
+<p>But this way we can focus on how the Dependency Injection system works.</p>
+<p>Let's first focus on the dependency.</p>
+<p>And it has the same shape and structure that all your <em>path operation functions</em> have.</p>
+<p>You can think of it as a <em>path operation function</em> without the "decorator" (without the <code>@app.get("/some-path")</code>).</p>
+<p>And it can return anything you want.</p>
+<p>An optional query parameter <code>q</code> that is a <code>str</code>.</p>
+<p>An optional query parameter <code>skip</code> that is an <code>int</code>, and by default is <code>0</code>.</p>
+<p>An optional query parameter <code>limit</code> that is an <code>int</code>, and by default is <code>100</code>.</p>
+<p>And then it just returns a <code>dict</code> containing those values.</p>
+<p>FastAPI added support for <code>Annotated</code> (and started recommending it) in version 0.95.0.</p>
+<p>If you have an older version, you would get errors when trying to use <code>Annotated</code>.</p>
+<p>Make sure you Upgrade the FastAPI version to at least 0.95.1 before using <code>Annotated</code>.</p>
+<p>Although you use <code>Depends</code> in the parameters of your function the same way you use <code>Body</code>, <code>Query</code>, etc, <code>Depends</code> works a bit differently.</p>
+<p>You only give <code>Depends</code> a single parameter.</p>
+<p>This parameter must be something like a function.</p>
+<p>You don't call it directly (don't add the parenthesis at the end), you just pass it as a parameter to <code>Depends()</code>.</p>
+<p>And that function takes parameters in the same way that <em>path operation functions</em> do.</p>
+<p>Calling your dependency ("dependable") function with the correct parameters.</p>
+<p>Get the result from your function.</p>
+<p>Assign that result to the parameter in your <em>path operation function</em>.</p>
+<pre><code class="language-text">graph TB
+
+common_parameters(["common_parameters"])
+read_items["/items/"]
+read_users["/users/"]
+
+common_parameters --&gt; read_items
+common_parameters --&gt; read_users
+</code></pre>
+<p>This way you write shared code once and FastAPI takes care of calling it for your <em>path operations</em>.</p>
+<p>Notice that you don't have to create a special class and pass it somewhere to FastAPI to "register" it or anything similar.</p>
+<p>You just pass it to <code>Depends</code> and FastAPI knows how to do the rest.</p>
+<p>When you need to use the <code>common_parameters()</code> dependency, you have to write the whole parameter with the type annotation and <code>Depends()</code>:</p>
+<pre><code class="language-python">commons: Annotated[dict, Depends(common_parameters)]
+</code></pre>
+<p>This is just standard Python, it's called a "type alias", it's actually not specific to FastAPI.</p>
+<p>But because FastAPI is based on the Python standards, including <code>Annotated</code>, you can use this trick in your code. 😎</p>
+<p>The dependencies will keep working as expected, and the best part is that the type information will be preserved, which means that your editor will be able to keep providing you with autocompletion, inline errors, etc. The same for other tools like <code>mypy</code>.</p>
+<p>This will be especially useful when you use it in a large code base where you use the same dependencies over and over again in many <em>path operations</em>.</p>
+<h2 id="ref-19-bigger-applications">Bigger applications</h2>
+<p><a href="https://github.com/fastapi/fastapi/blob/master/docs/en/docs/tutorial/bigger-applications.md">Source · fastapi/fastapi</a></p>
+<p>If you are building an application or a web API, it's rarely the case that you can put everything in a single file.</p>
+<p>FastAPI provides a convenience tool to structure your application while keeping all the flexibility.</p>
+<p>If you come from Flask, this would be the equivalent of Flask's Blueprints.</p>
+<p>Let's say you have a file structure like this:</p>
+<pre><code>.
+├── app
+│   ├── __init__.py
+│   ├── main.py
+│   ├── dependencies.py
+│   └── routers
+│   │   ├── __init__.py
+│   │   ├── items.py
+│   │   └── users.py
+│   └── internal
+│       ├── __init__.py
+│       └── admin.py
+</code></pre>
+<p>There are several <code>init.py</code> files: one in each directory or subdirectory.</p>
+<p>This is what allows importing code from one file into another.</p>
+<p>For example, in <code>app/main.py</code> you could have a line like:</p>
+<pre><code>from app.routers import items
+</code></pre>
+<p>The <code>app</code> directory contains everything. And it has an empty file <code>app/init.py</code>, so it is a "Python package" (a collection of "Python modules"): <code>app</code>.</p>
+<p>It contains an <code>app/main.py</code> file. As it is inside a Python package (a directory with a file <code>init.py</code>), it is a "module" of that package: <code>app.main</code>.</p>
+<p>There's also an <code>app/dependencies.py</code> file, just like <code>app/main.py</code>, it is a "module": <code>app.dependencies</code>.</p>
+<p>There's a subdirectory <code>app/routers/</code> with another file <code>init.py</code>, so it's a "Python subpackage": <code>app.routers</code>.</p>
+<p>The file <code>app/routers/items.py</code> is inside a package, <code>app/routers/</code>, so, it's a submodule: <code>app.routers.items</code>.</p>
+<p>The same with <code>app/routers/users.py</code>, it's another submodule: <code>app.routers.users</code>.</p>
+<p>There's also a subdirectory <code>app/internal/</code> with another file <code>init.py</code>, so it's another "Python subpackage": <code>app.internal</code>.</p>
+<p>And the file <code>app/internal/admin.py</code> is another submodule: <code>app.internal.admin</code>.</p>
+<p>The same file structure with comments:</p>
+<pre><code class="language-bash">.
+├── app                  # "app" is a Python package
+│   ├── __init__.py      # this file makes "app" a "Python package"
+│   ├── main.py          # "main" module, e.g. import app.main
+│   ├── dependencies.py  # "dependencies" module, e.g. import app.dependencies
+│   └── routers          # "routers" is a "Python subpackage"
+│   │   ├── __init__.py  # makes "routers" a "Python subpackage"
+│   │   ├── items.py     # "items" submodule, e.g. import app.routers.items
+│   │   └── users.py     # "users" submodule, e.g. import app.routers.users
+│   └── internal         # "internal" is a "Python subpackage"
+│       ├── __init__.py  # makes "internal" a "Python subpackage"
+│       └── admin.py     # "admin" submodule, e.g. import app.internal.admin
+</code></pre>
+<p>Let's say the file dedicated to handling just users is the submodule at <code>/app/routers/users.py</code>.</p>
+<p>You want to have the <em>path operations</em> related to your users separated from the rest of the code, to keep it organized.</p>
+<p>But it's still part of the same FastAPI application/web API (it's part of the same "Python Package").</p>
+<p>You can create the <em>path operations</em> for that module using <code>APIRouter</code>.</p>
+<p>And then you use it to declare your <em>path operations</em>.</p>
+<p>You can think of <code>APIRouter</code> as a "mini <code>FastAPI</code>" class.</p>
+<p>All the same options are supported.</p>
+<p>All the same <code>parameters</code>, <code>responses</code>, <code>dependencies</code>, <code>tags</code>, etc.</p>
+<p>In this example, the variable is called <code>router</code>, but you can name it however you want.</p>
+<p>We are going to include this <code>APIRouter</code> in the main <code>FastAPI</code> app, but first, let's check the dependencies and another <code>APIRouter</code>.</p>
+<p>We see that we are going to need some dependencies used in several places of the application.</p>
+<p>So we put them in their own <code>dependencies</code> module (<code>app/dependencies.py</code>).</p>
+<p>We are using an invented header to simplify this example.</p>
+<p>But in real cases you will get better results using the integrated Security utilities.</p>
+<p>Let's say you also have the endpoints dedicated to handling "items" from your application in the module at <code>app/routers/items.py</code>.</p>
+<p>It's all the same structure as with <code>app/routers/users.py</code>.</p>
+<p>But we want to be smarter and simplify the code a bit.</p>
+<p><code>dependencies</code>: they all need that <code>X-Token</code> dependency we created.</p>
+<p>So, instead of adding all that to each <em>path operation</em>, we can add it to the <code>APIRouter</code>.</p>
+<p>So, the prefix in this case is <code>/items</code>.</p>
+<p>We can also add a list of <code>tags</code> and extra <code>responses</code> that will be applied to all the <em>path operations</em> included in this router.</p>
+<p>And we can add a list of <code>dependencies</code> that will be added to all the <em>path operations</em> in the router and will be executed/solved for each request made to them.</p>
+<p>Note that, much like dependencies in <em>path operation decorators</em>, no value will be passed to your <em>path operation function</em>.</p>
+<p>They will be marked with a list of tags that contain a single string <code>"items"</code>.</p>
+<p>These "tags" are especially useful for the automatic interactive documentation systems (using OpenAPI).</p>
+<p>All of them will include the predefined <code>responses</code>.</p>
+<h2 id="ref-20-query-params-str-validations">Query params str validations</h2>
+<p><a href="https://github.com/fastapi/fastapi/blob/master/docs/en/docs/tutorial/query-params-str-validations.md">Source · fastapi/fastapi</a></p>
+<p>FastAPI allows you to declare additional information and validation for your parameters.</p>
+<p>The query parameter <code>q</code> is of type <code>str | None</code>, that means that it's of type <code>str</code> but could also be <code>None</code>, and indeed, the default value is <code>None</code>, so FastAPI will know it's not required.</p>
+<p>Having <code>str | None</code> will allow your editor to give you better support and detect errors.</p>
+<p>We are going to enforce that even though <code>q</code> is optional, whenever it is provided, its length doesn't exceed 50 characters.</p>
+<p>Remember I told you before that <code>Annotated</code> can be used to add metadata to your parameters in the Python Types Intro?</p>
+<p>Now it's the time to use it with FastAPI. 🚀</p>
+<p>We had this type annotation:</p>
+<pre><code class="language-python">q: str | None = None
+</code></pre>
+<p>What we will do is wrap that with <code>Annotated</code>, so it becomes:</p>
+<pre><code class="language-python">q: Annotated[str | None] = None
+</code></pre>
+<p>Both of those versions mean the same thing, <code>q</code> is a parameter that can be a <code>str</code> or <code>None</code>, and by default, it is <code>None</code>.</p>
+<p>Now let's jump to the fun stuff. 🎉</p>
+<p>Notice that the default value is still <code>None</code>, so the parameter is still optional.</p>
+<p>But now, having <code>Query(max_length=50)</code> inside of <code>Annotated</code>, we are telling FastAPI that we want it to have additional validation for this value, we want it to have maximum 50 characters. 😎</p>
+<p>Here we are using <code>Query()</code> because this is a query parameter. Later we will see others like <code>Path()</code>, <code>Body()</code>, <code>Header()</code>, and <code>Cookie()</code>, that also accept the same arguments as <code>Query()</code>.</p>
+<p>Validate the data making sure that the max length is 50 characters</p>
+<p>Show a clear error for the client when the data is not valid</p>
+<p>Document the parameter in the OpenAPI schema <em>path operation</em> (so it will show up in the automatic docs UI)</p>
+<p>Previous versions of FastAPI (before 0.95.0) required you to use <code>Query</code> as the default value of your parameter, instead of putting it in <code>Annotated</code>, there's a high chance that you will see code using it around, so I'll explain it to you.</p>
+<p>For new code and whenever possible, use <code>Annotated</code> as explained above. There are multiple advantages (explained below) and no disadvantages. 🍰</p>
+<p>As in this case (without using <code>Annotated</code>) we have to replace the default value <code>None</code> in the function with <code>Query()</code>, we now need to set the default value with the parameter <code>Query(default=None)</code>, it serves the same purpose of defining that default value (at least for FastAPI).</p>
+<pre><code class="language-python">q: str | None = Query(default=None)
+</code></pre>
+<p>But the <code>Query</code> version declares it explicitly as being a query parameter.</p>
+<p>Then, we can pass more parameters to <code>Query</code>. In this case, the <code>max_length</code> parameter that applies to strings:</p>
+<pre><code class="language-python">q: str | None = Query(default=None, max_length=50)
+</code></pre>
+<p>This will validate the data, show a clear error when the data is not valid, and document the parameter in the OpenAPI schema <em>path operation</em>.</p>
+<p>Keep in mind that when using <code>Query</code> inside of <code>Annotated</code> you cannot use the <code>default</code> parameter for <code>Query</code>.</p>
+<p>Instead, use the actual default value of the function parameter. Otherwise, it would be inconsistent.</p>
+<p>For example, this is not allowed:</p>
+<pre><code class="language-python">q: Annotated[str, Query(default="rick")] = "morty"
+</code></pre>
+<p>So, you would use (preferably):</p>
+<pre><code class="language-python">q: Annotated[str, Query()] = "rick"
+</code></pre>
+<p>Using <code>Annotated</code> is recommended instead of the default value in function parameters, it is better for multiple reasons. 🤓</p>
+<p>The default value of the function parameter is the actual default value, that's more intuitive with Python in general. 😌</p>
+<p>You could call that same function in other places without FastAPI, and it would work as expected. If there's a required parameter (without a default value), your editor will let you know with an error, Python will also complain if you run it without passing the required parameter.</p>
+<p>When you don't use <code>Annotated</code> and instead use the (old) default value style, if you call that function without FastAPI in other places, you have to remember to pass the arguments to the function for it to work correctly, otherwise the values will be different from what you expect (e.g. <code>QueryInfo</code> or something similar instead of <code>str</code>). And your editor won't complain, and Python won't complain running that function, only when the operations inside error out.</p>
+<h2 id="ref-21-sources-and-reuse">Sources and reuse</h2>
+<p>The extended reference contains selected passages from the projects below. The excerpts have been reorganized, shortened and reformatted for CheatNotes. Their original authors retain copyright. Each adapted portion follows the license listed for its source. The starter examples and practice exercise are separate from those excerpts.</p>
+<ul>
+<li>fastapi/fastapi contributors — MIT</li>
+</ul>
+<p><a href="SOURCES.txt">Source list</a> · <a href="reference-sources.zip">License notices and source materials</a></p>
+
+<!-- POST BODY END -->
+</div>
+<nav class="more-guides" aria-label="Related guides"><strong>More in Frameworks</strong><div><a href="../rails/">Ruby on Rails ↗</a><a href="../spring-boot/">Spring Boot ↗</a><a href="../aspnet-core/">ASP.NET Core ↗</a><a href="../../#cat-7">View all 20</a></div></nav><div class="neighbors" role="navigation" aria-label="Adjacent cheat sheets"><a rel="prev" href="../express/"><small>← Previous</small><strong>Express.js</strong><span>Frameworks</span></a><a rel="next" href="../fastify/"><small>Next →</small><strong>Fastify</strong><span>Frameworks</span></a></div><a class="back" href="../../#library">← All cheat sheets</a></div>
+<aside id="outline"><b data-i="onThisPage">On this page</b><a href="#command-guide">FastAPI commands</a><a href="#working-examples">Working examples</a><a href="#quick-reference">Quick reference</a><a href="#create-the-project">Create the project</a><a href="#reuse-pagination-rules">Reuse pagination rules</a><a href="#update-a-completion-flag">Update a completion flag</a><a href="#choose-a-handler-type">Choose a handler type</a><a href="#validate-the-contract">Validate the contract</a><a href="#exercise-the-http-contract">Exercise the HTTP contract</a><a href="#troubleshooting">Troubleshooting</a><a href="#further-reading">Further reading</a><a href="#ref-1-practice-lab">Practice lab</a><a href="#ref-3-fastapi-reference">FastAPI reference</a><a href="#ref-4-async">Async</a><a href="#ref-5-body">Body</a><a href="#ref-6-tutorial-testing">Tutorial · Testing</a><a href="#ref-8-middleware">Middleware</a><a href="#ref-9-first-steps">First steps</a><a href="#ref-10-path-params">Path params</a><a href="#ref-11-query-params">Query params</a><a href="#ref-12-request-files">Request files</a><a href="#ref-13-sql-databases">SQL databases</a><a href="#ref-14-response-model">Response model</a><a href="#ref-15-handling-errors">Handling errors</a><a href="#ref-16-background-tasks">Background tasks</a><a href="#ref-17-body-nested-models">Body nested models</a><a href="#ref-18-dependencies">Dependencies</a><a href="#ref-19-bigger-applications">Bigger applications</a><a href="#ref-20-query-params-str-validations">Query params str validations</a><a href="#ref-21-sources-and-reuse">Sources and reuse</a></aside></div>
+<div class="floats"><button class="settings" aria-label="Reading settings" title="Settings"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 7h5m4 0h11M2 17h11m4 0h5"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg></button><a href="#top" aria-label="Back to top">↑</a></div>
+<dialog id="prefs"><div class="cap"><strong data-i="settings">Settings</strong><button data-close aria-label="Close">✕</button></div><div id="options"></div></dialog>
+<dialog id="zoom"><button data-close aria-label="Close">✕</button><img alt="Expanded diagram"></dialog>
+</main>
+<footer><div class="wrap"><div class="columns"><div><a class="brand" href="../../"><img src="../../assets/mark.svg" width="36" height="36" alt="">CheatNotes</a><p>Open-source references for programming, databases, and security.</p><a href="mailto:awjunaid@proton.me">awjunaid@proton.me</a></div><div><h2>Explore</h2><a href="../../#library">Cheat sheets</a><a href="../../#bookmarks">Bookmarks</a><a href="../../about/">About us</a></div><div><h2>Community</h2><a href="../../contribution/">Contribute</a><a href="../../contact/">Contact</a><a href="https://github.com/cheatnotes/cheatnotes">GitHub ↗</a></div><div><h2>Policies</h2><a href="../../privacy-policy/">Privacy policy</a><a href="../../terms-and-conditions/">Terms and conditions</a><a href="https://github.com/cheatnotes/cheatnotes/blob/main/SECURITY.md">Security policy ↗</a></div></div><div class="bottom"><span>© <span id="year">2026</span> Cheat Notes For Dummies</span><div><button id="sharelink">Copy page link</button><a href="#top">Back to top ↑</a></div></div></div></footer><div role="status" id="toast"></div><script defer src="../../assets/common.js"></script>
+<script src="../../assets/vendor/purify.js"></script>
+<script src="../../assets/vendor/marked.js"></script>
+<script src="../../assets/markdown.js"></script>
+<script src="../../assets/reader.js"></script><script>if(location.protocol==='file:')for(const a of document.links){const h=a.getAttribute('href');if(h && /^\.\.?\/[^#]*\/(?:#.*)?$|^\.\.?\/?(?:#.*)?$/.test(h))a.href=h.replace(/\/(?=#|$)/,'/index.html')}</script><script src="../../assets/header.js"></script><script src="../../assets/commands.js"></script><a class="support-fallback" href="https://www.buymeacoffee.com/awjunaid" target="_blank" rel="noopener noreferrer">Buy me a coffee ↗</a>
+<script defer data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="awjunaid" data-description="Support me on Buy me a coffee!" data-message="Support my work and help me create more free cybersecurity, programming, and technical resources." data-color="#FF5F5F" data-position="Right" data-x_margin="18" data-y_margin="18"></script></body></html>

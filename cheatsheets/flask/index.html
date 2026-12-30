@@ -1,0 +1,1093 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="tR05lOekMlvyW2aQhkb6RSHb5uMJy-KS9ENMnnBA7nk" />
+<meta name="msvalidate.01" content="C478675322B3A175B29EBD6032D910E5" />
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TB678975"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flask Cheat Sheet | CheatNotes</title>
+<meta name="description" content="Flask cheat sheet. Create Python APIs with Flask factories, blueprints, request contexts, Jinja templates and tests.">
+<link rel="canonical" href="https://cheatnotes.github.io/cheatsheets/flask/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="theme-color" content="#f2fcf6">
+<meta name="application-name" content="CheatNotes">
+<meta name="author" content="CheatNotes">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="CheatNotes">
+<meta property="og:url" content="https://cheatnotes.github.io/cheatsheets/flask/">
+<meta property="og:title" content="Flask Cheat Sheet | CheatNotes">
+<meta property="og:description" content="Flask cheat sheet. Create Python APIs with Flask factories, blueprints, request contexts, Jinja templates and tests.">
+<meta property="og:image" content="https://cheatnotes.github.io/social-images/flask.png">
+<meta property="og:image:secure_url" content="https://cheatnotes.github.io/social-images/flask.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Flask Cheat Sheet by CheatNotes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Flask Cheat Sheet | CheatNotes">
+<meta name="twitter:description" content="Flask cheat sheet. Create Python APIs with Flask factories, blueprints, request contexts, Jinja templates and tests.">
+<meta name="twitter:image" content="https://cheatnotes.github.io/social-images/flask-twitter.png">
+<meta name="twitter:image:alt" content="Flask Cheat Sheet by CheatNotes">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Flask Cheat Sheet", "description": "Flask cheat sheet. Create Python APIs with Flask factories, blueprints, request contexts, Jinja templates and tests.", "url": "https://cheatnotes.github.io/cheatsheets/flask/", "mainEntityOfPage": "https://cheatnotes.github.io/cheatsheets/flask/", "author": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/"}, "image": "https://cheatnotes.github.io/social-images/flask.png", "inLanguage": "en", "keywords": ["Flask Cheat Sheet", "Frameworks", "Flask examples", "Flask reference"], "articleSection": "Frameworks", "publisher": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/", "logo": "https://cheatnotes.github.io/assets/apple-touch-icon.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CheatNotes", "item": "https://cheatnotes.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Frameworks", "item": "https://cheatnotes.github.io/#cat-7"}, {"@type": "ListItem", "position": 3, "name": "Flask Cheat Sheet", "item": "https://cheatnotes.github.io/cheatsheets/flask/"}]}]}</script>
+<link rel="stylesheet" href="../../assets/site.css"><meta name="keywords" content="Flask Cheat Sheet, Frameworks, Flask examples, Flask reference"><link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/markdown.css">
+<link rel="stylesheet" href="../../assets/header.css">
+<link rel="stylesheet" href="../../assets/commands.css"></head>
+<body id="top">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TB678975" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<header class="mast"><div class="wrap">
+<a class="brand" href="../../" aria-label="CheatNotes home"><img src="../../assets/mark.svg" width="36" height="36" alt=""><span>Cheat<b>Notes</b></span></a>
+<nav aria-label="Main" id="main-nav"><a id="browse" aria-current="true" href="../../#library"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m16 6 4 14" />
+  <path d="M12 6v14" />
+  <path d="M8 8v12" />
+  <path d="M4 4v16" />
+</svg>Cheat sheets</a><a id="saved" href="../../#bookmarks"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+</svg>Bookmarks<span id="count"></span></a><a  href="../../contribution/">Contribute</a><a id="about" href="../../about/">About</a><a class="reach" href="../../contact/">Contact</a></nav>
+<div class="head-tools"><a class="head-find" aria-label="Search cheat sheets" title="Search cheat sheets" href="../../#find-"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" />
+</svg></a>
+<a class="github" href="https://github.com/cheatnotes/cheatnotes.github.io" target="_blank" rel="noopener" aria-label="GitHub repository"><img src="../../assets/github.svg" width="19" height="19" alt=""><span>GitHub</span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg></a>
+<button class="menu-btn" aria-controls="main-nav" aria-expanded="false" aria-label="Open navigation"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <line x1="4" x2="20" y1="12" y2="12" />
+  <line x1="4" x2="20" y1="6" y2="6" />
+  <line x1="4" x2="20" y1="18" y2="18" />
+</svg></button></div>
+</div></header>
+<main id="reader" data-slug="flask">
+<div id="progressline"></div>
+<div class="strip"><div class="crumbs"><a href="../../">Home</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><a href="../../#cat-7">Frameworks</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><strong>Flask</strong></div>
+<div class="controls"><button id="sides" data-i="docsBtn">Docs</button><button id="tocToggle" data-i="onThisPage">On this page</button><button id="theme">Light</button><button class="settings" data-i="settings">Settings</button></div></div>
+<div class="columns3">
+<aside id="libraryside" aria-label="Cheat sheet navigation"><div class="libhead"><div class="tabbar"><button id="libtab" aria-pressed="true">Library · 182</button><button id="topictab" aria-pressed="false">Topics</button></div><label class="libsearch"><i class="glyph search-icon"></i><input type="search" id="filtertopic" autocomplete="off" aria-label="Search cheat sheets" placeholder="Search sheets…"></label></div><div id="directory"><details data-category="Programming"><summary>Programming<span>27</span></summary><a href="../assembly-language/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../c/"><img src="../../assets/c.svg" width="17" height="17" alt="">C</a><a href="../csharp/"><img src="../../assets/csharp.svg" width="17" height="17" alt="">C#</a><a href="../cpp/"><img src="../../assets/cplusplus.svg" width="17" height="17" alt="">C++</a><a href="../dart/"><img src="../../assets/dart.svg" width="17" height="17" alt="">Dart</a><a href="../erlang/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Erlang</a><a href="../fortran/"><img src="../../assets/icons/sigma.svg" width="17" height="17" alt="">Fortran</a><a href="../go/"><img src="../../assets/go.svg" width="17" height="17" alt="">Go</a><a href="../java/"><img src="../../assets/java.svg" width="17" height="17" alt="">Java</a><a href="../javascript/"><img src="../../assets/javascript.svg" width="17" height="17" alt="">JavaScript</a><a href="../json/"><img src="../../assets/icons/braces.svg" width="17" height="17" alt="">JSON</a><a href="../julia/"><img src="../../assets/icons/orbit.svg" width="17" height="17" alt="">Julia</a><a href="../kotlin/"><img src="../../assets/kotlin.svg" width="17" height="17" alt="">Kotlin</a><a href="../mastering-python/"><img src="../../assets/icons/book-marked.svg" width="17" height="17" alt="">Mastering Python</a><a href="../matlab/"><img src="../../assets/icons/chart-spline.svg" width="17" height="17" alt="">MATLAB</a><a href="../perl/"><img src="../../assets/perl.svg" width="17" height="17" alt="">Perl</a><a href="../php/"><img src="../../assets/php.svg" width="17" height="17" alt="">PHP</a><a href="../powershell-reference/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">PowerShell Essentials</a><a href="../python/"><img src="../../assets/python.svg" width="17" height="17" alt="">Python</a><a href="../r/"><img src="../../assets/icons/chart-scatter.svg" width="17" height="17" alt="">R</a><a href="../ruby/"><img src="../../assets/ruby.svg" width="17" height="17" alt="">Ruby</a><a href="../rust/"><img src="../../assets/rust.svg" width="17" height="17" alt="">Rust</a><a href="../secure-scripting/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">Secure Scripting</a><a href="../swift/"><img src="../../assets/swift.svg" width="17" height="17" alt="">Swift</a><a href="../typescript/"><img src="../../assets/typescript.svg" width="17" height="17" alt="">TypeScript</a><a href="../webassembly/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">WebAssembly</a><a href="../windows-batch/"><img src="../../assets/icons/file-code.svg" width="17" height="17" alt="">Windows Batch</a></details><details data-category="Databases"><summary>Databases<span>13</span></summary><a href="../database-controls/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Hardening</a><a href="../elasticsearch/"><img src="../../assets/elasticsearch.svg" width="17" height="17" alt="">Elasticsearch</a><a href="../mariadb/"><img src="../../assets/mariadb.svg" width="17" height="17" alt="">MariaDB</a><a href="../mongodb/"><img src="../../assets/mongodb.svg" width="17" height="17" alt="">MongoDB</a><a href="../mysql/"><img src="../../assets/mysql.svg" width="17" height="17" alt="">MySQL</a><a href="../nosql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">NoSQL</a><a href="../oracledb/"><img src="../../assets/oracle.svg" width="17" height="17" alt="">Oracle Database</a><a href="../postgresql/"><img src="../../assets/postgresql.svg" width="17" height="17" alt="">PostgreSQL</a><a href="../redis/"><img src="../../assets/redis.svg" width="17" height="17" alt="">Redis</a><a href="../query-design/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">Secure Query Design</a><a href="../sql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">SQL</a><a href="../mssql/"><img src="../../assets/microsoftsqlserver.svg" width="17" height="17" alt="">SQL Server</a><a href="../sqlite/"><img src="../../assets/sqlite.svg" width="17" height="17" alt="">SQLite</a></details><details data-category="Security"><summary>Security<span>25</span></summary><a href="../access-models/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Access Control Models</a><a href="../cryptography/"><img src="../../assets/icons/lock-keyhole.svg" width="17" height="17" alt="">Applied Cryptography</a><a href="../assessment-scope/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Assessment Scope</a><a href="../defensive-tools/"><img src="../../assets/icons/shield-plus.svg" width="17" height="17" alt="">Defensive Security Tools</a><a href="../dependency-audits/"><img src="../../assets/icons/package-check.svg" width="17" height="17" alt="">Dependency Audits</a><a href="../forensic-response/"><img src="../../assets/icons/fingerprint.svg" width="17" height="17" alt="">Forensic Response</a><a href="../framework-controls/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">Framework Security</a><a href="../hardware-controls/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Hardware Protection</a><a href="../js-sql-injection/"><img src="../../assets/icons/file-lock-2.svg" width="17" height="17" alt="">JavaScript SQL Safety</a><a href="../layer-2-security/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Layer 2 Security</a><a href="../layered-controls/"><img src="../../assets/icons/shield.svg" width="17" height="17" alt="">Layered Defenses</a><a href="../osint-ethics/"><img src="../../assets/icons/scale.svg" width="17" height="17" alt="">OSINT Ethics</a><a href="../owasp-checklist/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">OWASP Review Checklist</a><a href="../owasp-concepts/"><img src="../../assets/icons/book-open.svg" width="17" height="17" alt="">OWASP Risk Concepts</a><a href="../owasp-top-10/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">OWASP Top 10</a><a href="../privilege-review/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Privilege Review</a><a href="../responsible-reporting/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Responsible Disclosure</a><a href="../tool-governance/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Security Tool Controls</a><a href="../session-security/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Session Security</a><a href="../startup-audit/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">Startup Auditing</a><a href="../stored-sqli/"><img src="../../assets/icons/database-backup.svg" width="17" height="17" alt="">Stored SQL Injection Prevention</a><a href="../union-sql-injection-attack/"><img src="../../assets/icons/combine.svg" width="17" height="17" alt="">UNION SQL Injection Prevention</a><a href="../web-ctf/"><img src="../../assets/icons/flag.svg" width="17" height="17" alt="">Web CTF Defense</a><a href="../web-assessment/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Web Security Reviews</a><a href="../browser-security/"><img src="../../assets/icons/panels-top-left.svg" width="17" height="17" alt="">XSS Prevention</a></details><details data-category="Computer Science"><summary>Computer Science<span>11</span></summary><a href="../algorithms/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Algorithms &amp; Data Structures</a><a href="../assembly/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../binary-foundations/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Binary Foundations</a><a href="../computer-circuits/"><img src="../../assets/icons/circuit-board.svg" width="17" height="17" alt="">Computer Circuits</a><a href="../hardware/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Hardware</a><a href="../computer-organization/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Organization</a><a href="../computer-vision/"><img src="../../assets/icons/scan-eye.svg" width="17" height="17" alt="">Computer Vision</a><a href="../deep-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Deep Learning</a><a href="../large-language-models/"><img src="../../assets/icons/messages-square.svg" width="17" height="17" alt="">Large Language Models</a><a href="../local-mac/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Local MAC Addresses</a><a href="../machine-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Machine Learning</a></details><details data-category="Infrastructure"><summary>Infrastructure<span>13</span></summary><a href="../cisco-ios/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">Cisco IOS</a><a href="../cloud-systems/"><img src="../../assets/icons/cloud.svg" width="17" height="17" alt="">Cloud Systems</a><a href="../networking/"><img src="../../assets/icons/globe.svg" width="17" height="17" alt="">Computer Networking</a><a href="../container-controls/"><img src="../../assets/icons/container.svg" width="17" height="17" alt="">Container Security</a><a href="../devops/"><img src="../../assets/icons/infinity.svg" width="17" height="17" alt="">DevOps Engineering</a><a href="../industrial-security/"><img src="../../assets/icons/factory.svg" width="17" height="17" alt="">Industrial Security</a><a href="../ip-headers/"><img src="../../assets/icons/layers.svg" width="17" height="17" alt="">IP Packet Headers</a><a href="../network-boundaries/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Network Boundaries</a><a href="../service-ports/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Network Service Ports</a><a href="../tcp-ip/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">TCP/IP</a><a href="../tcpdump/"><img src="../../assets/icons/cable.svg" width="17" height="17" alt="">tcpdump</a><a href="../windows-cmd/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Windows CMD</a><a href="../wireshark/"><img src="../../assets/icons/activity.svg" width="17" height="17" alt="">Wireshark Filters</a></details><details data-category="Further Reading"><summary>Further Reading<span>8</span></summary><a href="../arp-defense/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">ARP Defense</a><a href="../database-systems/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Systems</a><a href="../kali-administration/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Kali Linux Administration</a><a href="../quantum-foundations/"><img src="../../assets/icons/atom.svg" width="17" height="17" alt="">Quantum Mechanics</a><a href="../search-operators/"><img src="../../assets/icons/search.svg" width="17" height="17" alt="">Search Operators</a><a href="../security-reporting/"><img src="../../assets/icons/file-check-2.svg" width="17" height="17" alt="">Security Assessment Reporting</a><a href="../social-engineering-defense/"><img src="../../assets/icons/users-round.svg" width="17" height="17" alt="">Social Engineering Defense</a><a href="../human-brain/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">The Human Brain</a></details><details data-category="Frameworks" open><summary>Frameworks<span>20</span></summary><a href="../angular/"><img src="../../assets/icons/fw-angular.svg" width="17" height="17" alt="">Angular</a><a href="../aspnet-core/"><img src="../../assets/icons/fw-aspnet-core.svg" width="17" height="17" alt="">ASP.NET Core</a><a href="../astro/"><img src="../../assets/icons/fw-astro.svg" width="17" height="17" alt="">Astro</a><a href="../django/"><img src="../../assets/icons/fw-django.svg" width="17" height="17" alt="">Django</a><a href="../express/"><img src="../../assets/icons/fw-express.svg" width="17" height="17" alt="">Express.js</a><a href="../fastapi/"><img src="../../assets/icons/fw-fastapi.svg" width="17" height="17" alt="">FastAPI</a><a href="../fastify/"><img src="../../assets/icons/fw-fastify.svg" width="17" height="17" alt="">Fastify</a><a href="../flask/" aria-current="page" class="current"><img src="../../assets/icons/fw-flask.svg" width="17" height="17" alt="">Flask</a><a href="../flutter/"><img src="../../assets/icons/fw-flutter.svg" width="17" height="17" alt="">Flutter</a><a href="../laravel/"><img src="../../assets/icons/fw-laravel.svg" width="17" height="17" alt="">Laravel</a><a href="../nestjs/"><img src="../../assets/icons/fw-nestjs.svg" width="17" height="17" alt="">NestJS</a><a href="../nextjs/"><img src="../../assets/icons/fw-nextjs.svg" width="17" height="17" alt="">Next.js</a><a href="../nuxt/"><img src="../../assets/icons/fw-nuxt.svg" width="17" height="17" alt="">Nuxt</a><a href="../react/"><img src="../../assets/icons/fw-react.svg" width="17" height="17" alt="">React</a><a href="../rails/"><img src="../../assets/icons/fw-rails.svg" width="17" height="17" alt="">Ruby on Rails</a><a href="../solidjs/"><img src="../../assets/icons/fw-solidjs.svg" width="17" height="17" alt="">SolidJS</a><a href="../spring-boot/"><img src="../../assets/icons/fw-spring-boot.svg" width="17" height="17" alt="">Spring Boot</a><a href="../svelte/"><img src="../../assets/icons/fw-svelte.svg" width="17" height="17" alt="">Svelte</a><a href="../sveltekit/"><img src="../../assets/icons/fw-sveltekit.svg" width="17" height="17" alt="">SvelteKit</a><a href="../vue/"><img src="../../assets/icons/fw-vue.svg" width="17" height="17" alt="">Vue.js</a></details><details data-category="DevOps Tools"><summary>DevOps Tools<span>20</span></summary><a href="../ansible/"><img src="../../assets/icons/ops-ansible.svg" width="17" height="17" alt="">Ansible</a><a href="../argo-cd/"><img src="../../assets/icons/ops-argo-cd.svg" width="17" height="17" alt="">Argo CD</a><a href="../caddy/"><img src="../../assets/icons/ops-caddy.svg" width="17" height="17" alt="">Caddy</a><a href="../circleci/"><img src="../../assets/icons/ops-circleci.svg" width="17" height="17" alt="">CircleCI</a><a href="../docker/"><img src="../../assets/icons/ops-docker.svg" width="17" height="17" alt="">Docker</a><a href="../git/"><img src="../../assets/icons/ops-git.svg" width="17" height="17" alt="">Git</a><a href="../github-actions/"><img src="../../assets/icons/ops-github-actions.svg" width="17" height="17" alt="">GitHub Actions</a><a href="../gitlab-ci/"><img src="../../assets/icons/ops-gitlab-ci.svg" width="17" height="17" alt="">GitLab CI/CD</a><a href="../grafana/"><img src="../../assets/icons/ops-grafana.svg" width="17" height="17" alt="">Grafana</a><a href="../helm/"><img src="../../assets/icons/ops-helm.svg" width="17" height="17" alt="">Helm</a><a href="../jenkins/"><img src="../../assets/icons/ops-jenkins.svg" width="17" height="17" alt="">Jenkins</a><a href="../kubernetes/"><img src="../../assets/icons/ops-kubernetes.svg" width="17" height="17" alt="">Kubernetes</a><a href="../nginx/"><img src="../../assets/icons/ops-nginx.svg" width="17" height="17" alt="">NGINX</a><a href="../opentelemetry/"><img src="../../assets/icons/ops-opentelemetry.svg" width="17" height="17" alt="">OpenTelemetry</a><a href="../opentofu/"><img src="../../assets/icons/ops-opentofu.svg" width="17" height="17" alt="">OpenTofu</a><a href="../podman/"><img src="../../assets/icons/ops-podman.svg" width="17" height="17" alt="">Podman</a><a href="../prometheus/"><img src="../../assets/icons/ops-prometheus.svg" width="17" height="17" alt="">Prometheus</a><a href="../pulumi/"><img src="../../assets/icons/ops-pulumi.svg" width="17" height="17" alt="">Pulumi</a><a href="../terraform/"><img src="../../assets/icons/ops-terraform.svg" width="17" height="17" alt="">Terraform</a><a href="../traefik/"><img src="../../assets/icons/ops-traefik.svg" width="17" height="17" alt="">Traefik</a></details><details data-category="Cloud"><summary>Cloud<span>20</span></summary><a href="../linode/"><img src="../../assets/icons/cl-linode.svg" width="17" height="17" alt="">Akamai Linode</a><a href="../alibaba-cloud/"><img src="../../assets/icons/cl-alibaba-cloud.svg" width="17" height="17" alt="">Alibaba Cloud</a><a href="../aws/"><img src="../../assets/icons/cl-aws.svg" width="17" height="17" alt="">AWS</a><a href="../backblaze/"><img src="../../assets/icons/cl-backblaze.svg" width="17" height="17" alt="">Backblaze B2</a><a href="../cloudflare/"><img src="../../assets/icons/cl-cloudflare.svg" width="17" height="17" alt="">Cloudflare Workers</a><a href="../digitalocean/"><img src="../../assets/icons/cl-digitalocean.svg" width="17" height="17" alt="">DigitalOcean</a><a href="../firebase/"><img src="../../assets/icons/cl-firebase.svg" width="17" height="17" alt="">Firebase Hosting</a><a href="../google-cloud/"><img src="../../assets/icons/cl-google-cloud.svg" width="17" height="17" alt="">Google Cloud</a><a href="../hetzner/"><img src="../../assets/icons/cl-hetzner.svg" width="17" height="17" alt="">Hetzner Cloud</a><a href="../ibm-cloud/"><img src="../../assets/icons/cl-ibm-cloud.svg" width="17" height="17" alt="">IBM Cloud</a><a href="../azure/"><img src="../../assets/icons/cl-azure.svg" width="17" height="17" alt="">Microsoft Azure</a><a href="../netlify/"><img src="../../assets/icons/cl-netlify.svg" width="17" height="17" alt="">Netlify</a><a href="../openstack/"><img src="../../assets/icons/cl-openstack.svg" width="17" height="17" alt="">OpenStack</a><a href="../oracle-cloud/"><img src="../../assets/icons/cl-oracle-cloud.svg" width="17" height="17" alt="">Oracle Cloud Infrastructure</a><a href="../railway/"><img src="../../assets/icons/cl-railway.svg" width="17" height="17" alt="">Railway</a><a href="../render/"><img src="../../assets/icons/cl-render.svg" width="17" height="17" alt="">Render</a><a href="../snowflake/"><img src="../../assets/icons/cl-snowflake.svg" width="17" height="17" alt="">Snowflake</a><a href="../supabase/"><img src="../../assets/icons/cl-supabase.svg" width="17" height="17" alt="">Supabase</a><a href="../vercel/"><img src="../../assets/icons/cl-vercel.svg" width="17" height="17" alt="">Vercel</a><a href="../vultr/"><img src="../../assets/icons/cl-vultr.svg" width="17" height="17" alt="">Vultr</a></details><details data-category="AI Development"><summary>AI Development<span>25</span></summary><a href="../ai-agents/"><img src="../../assets/icons/cl-ai-agents.svg" width="17" height="17" alt="">AI Agents</a><a href="../ai-coding/"><img src="../../assets/icons/cl-ai-coding.svg" width="17" height="17" alt="">AI-Assisted Coding</a><a href="../claude/"><img src="../../assets/icons/ai-claude.svg" width="17" height="17" alt="">Claude API</a><a href="../claude-code/"><img src="../../assets/icons/ai-claude-code.svg" width="17" height="17" alt="">Claude Code</a><a href="../cursor/"><img src="../../assets/icons/ai-cursor.svg" width="17" height="17" alt="">Cursor</a><a href="../gemini/"><img src="../../assets/icons/ai-gemini.svg" width="17" height="17" alt="">Google Gemini API</a><a href="../gradio/"><img src="../../assets/icons/ai-gradio.svg" width="17" height="17" alt="">Gradio</a><a href="../hugging-face/"><img src="../../assets/icons/ai-hugging-face.svg" width="17" height="17" alt="">Hugging Face Transformers</a><a href="../keras/"><img src="../../assets/icons/ai-keras.svg" width="17" height="17" alt="">Keras</a><a href="../langchain/"><img src="../../assets/icons/ai-langchain.svg" width="17" height="17" alt="">LangChain</a><a href="../langgraph/"><img src="../../assets/icons/ai-langgraph.svg" width="17" height="17" alt="">LangGraph</a><a href="../mlflow/"><img src="../../assets/icons/ai-mlflow.svg" width="17" height="17" alt="">MLflow</a><a href="../mcp/"><img src="../../assets/icons/cl-mcp.svg" width="17" height="17" alt="">Model Context Protocol</a><a href="../n8n/"><img src="../../assets/icons/ai-n8n.svg" width="17" height="17" alt="">n8n</a><a href="../ollama/"><img src="../../assets/icons/ai-ollama.svg" width="17" height="17" alt="">Ollama</a><a href="../onnx/"><img src="../../assets/icons/ai-onnx.svg" width="17" height="17" alt="">ONNX Runtime</a><a href="../openai/"><img src="../../assets/icons/ai-openai.svg" width="17" height="17" alt="">OpenAI Responses API</a><a href="../opencv/"><img src="../../assets/icons/ai-opencv.svg" width="17" height="17" alt="">OpenCV</a><a href="../pytorch/"><img src="../../assets/icons/ai-pytorch.svg" width="17" height="17" alt="">PyTorch</a><a href="../qdrant/"><img src="../../assets/icons/ai-qdrant.svg" width="17" height="17" alt="">Qdrant</a><a href="../rag/"><img src="../../assets/icons/cl-rag.svg" width="17" height="17" alt="">Retrieval-Augmented Generation</a><a href="../scikit-learn/"><img src="../../assets/icons/ai-scikit-learn.svg" width="17" height="17" alt="">scikit-learn</a><a href="../streamlit/"><img src="../../assets/icons/ai-streamlit.svg" width="17" height="17" alt="">Streamlit</a><a href="../tensorflow/"><img src="../../assets/icons/ai-tensorflow.svg" width="17" height="17" alt="">TensorFlow</a><a href="../token-efficiency/"><img src="../../assets/icons/cl-token-efficiency.svg" width="17" height="17" alt="">Token Efficiency</a></details></div><div id="topiclinks" hidden><a href="#command-guide">Flask commands</a><a href="#working-examples">Working examples</a><a href="#starter-file">Starter file</a><a href="#create-and-read">Create and read</a><a href="#reject-invalid-input">Reject invalid input</a><a href="#state-and-persistence">State and persistence</a><a href="#ref-1-practice-lab">Practice lab</a><a href="#ref-3-flask-reference">Flask reference</a><a href="#ref-4-views">Views</a><a href="#ref-12-config">Config</a><a href="#ref-17-docs-testing">Docs · Testing</a><a href="#ref-27-appcontext">Appcontext</a><a href="#ref-35-blueprints">Blueprints</a><a href="#ref-42-quickstart">Quickstart</a><a href="#ref-49-async-await">Async await</a><a href="#ref-56-errorhandling">Errorhandling</a><a href="#ref-64-views-docs">Views · Docs</a><a href="#ref-71-database">Database</a><a href="#ref-77-templates">Templates</a><a href="#ref-82-appfactories">Appfactories</a><a href="#ref-87-sources-and-reuse">Sources and reuse</a></div><small role="status" id="none" hidden data-i="noMatches">No matches.</small></aside>
+<div id="paper"><div class="banner">
+<a class="eyebrow" href="../../#cat-7"><img src="../../assets/icons/fw-flask.svg" alt="">Frameworks</a><h1>Flask Cheat Sheet<span>.</span></h1>
+<p>Create Python APIs with Flask factories, blueprints, request contexts, Jinja templates and tests.</p>
+<div class="controls"><span class="filetag">HTML</span><a href="README.md"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M10 12.5 8 15l2 2.5" />
+  <path d="m14 12.5 2 2.5-2 2.5" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z" />
+</svg><span data-i="viewSource">View source</span></a><a href="flask-cheat-sheet.pdf" download><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <polyline points="7 10 12 15 17 10" />
+  <line x1="12" x2="12" y1="15" y2="3" />
+</svg>PDF</a><a download="flask-starter.zip" href="starter.zip">Starter ZIP</a><a href="reference-sources.zip" download>Sources</a><button id="share" data-i="copyLink">Copy link</button><button id="mark">Bookmark</button></div></div>
+
+<div id="docbody" class="markdown-body">
+<!-- POST BODY START -->
+<p><strong>Flask 3 · Python · 5000</strong></p>
+<p>Create Python APIs with Flask factories, blueprints, request contexts, Jinja templates and tests. The worked example is a task tracker. Start with the complete starter below, then try the optional extensions independently.</p>
+<section id="cli-reference"><h2 id="command-guide">Flask commands</h2><p>Use Bash in a development workspace. Start a new application only in a fresh folder. For an existing project, skip scaffolding and work from its root. For HTTP checks, start your local server in another terminal. Adjust the port and path to your application. The final command group belongs to the separate examples in Starter ZIP.</p><p>Choose commands by task. Check covers inspection. Change includes package installation, generated files, builds and tests. Review the target folder and database before changing anything. Stop foreground servers with Ctrl+C.</p><p><a href="https://flask.palletsprojects.com/en/stable/cli/">Official reference</a> · 32 commands</p><div class="cli-jump"><a href="#working-examples">3 code examples ↓</a><a href="#cli-group-0">Start a project</a><a href="#cli-group-1">Python environment</a><a href="#cli-group-2">Application setup</a><a href="#cli-group-3">Application discovery</a><a href="#cli-group-4">Local HTTP checks</a><a href="#cli-group-5">Run the three examples</a></div><div class="cli-group"><h3 id="cli-group-0">Start a project</h3></div><div class="cli-group"><h3 id="cli-group-1">Python environment</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check the selected interpreter before creating a virtual environment. The standalone examples target Python 3.12.</p><pre><code class="language-bash">python --version</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Create a dedicated environment in this folder. Keep the environment directory out of source control.</p><pre><code class="language-bash">python -m venv .venv</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Activate the environment in Bash. Repeat in every new terminal before installing packages.</p><pre><code class="language-bash">source .venv/bin/activate</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-2">Application setup</h3><div class="cli-item" data-effect="Change"><p><strong>Change</strong> Install Flask in the active environment. Place the starter app.py in your working directory.</p><pre><code class="language-bash">python -m pip install &#x27;Flask~=3.1&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Confirm the interpreter path points into .venv before changing dependencies.</p><pre><code class="language-bash">python -c &quot;import sys; print(sys.executable)&quot;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect the installed framework version and installation directory together.</p><pre><code class="language-bash">python -m pip show Flask</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Report incompatible dependency constraints. Fix these before diagnosing import failures in application code.</p><pre><code class="language-bash">python -m pip check</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Compare installed versions with registry releases. Review compatibility before applying updates.</p><pre><code class="language-bash">python -m pip list --outdated</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Capture installed versions in a fresh environment. This replaces the local snapshot file. Review local paths before sharing.</p><pre><code class="language-bash">python -m pip freeze &gt; requirements.local.txt</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Rebuild the captured environment from a trusted snapshot in a separate virtual environment.</p><pre><code class="language-bash">python -m pip install -r requirements.local.txt</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Add a test runner for projects with pytest suites. Django integration may require pytest-django.</p><pre><code class="language-bash">python -m pip install pytest</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Run collected tests with compact output. Use an isolated environment and test database.</p><pre><code class="language-bash">python -m pytest -q</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Stop at the first failure and include expanded case names to narrow down the regression.</p><pre><code class="language-bash">python -m pytest -x -vv</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-3">Application discovery</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Show Python, Flask and Werkzeug versions together for debugging.</p><pre><code class="language-bash">python -m flask --version</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> List endpoints and methods to verify blueprint registration before requesting a URL.</p><pre><code class="language-bash">python -m flask --app app routes</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Sort by URL path to spot duplicate prefixes across blueprints.</p><pre><code class="language-bash">python -m flask --app app routes --sort rule</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Include automatic HEAD and OPTIONS methods when investigating client errors.</p><pre><code class="language-bash">python -m flask --app app routes --all-methods</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Start the development listener on localhost port 5000 using the app module.</p><pre><code class="language-bash">python -m flask --app app run</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Choose a different port when another process occupies 5000.</p><pre><code class="language-bash">python -m flask --app app run --port 5050</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Prevent process restarts while tracing initialization code.</p><pre><code class="language-bash">python -m flask --app app run --no-reload</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Inspect objects in the application context. Avoid mutating live data during interactive debugging.</p><pre><code class="language-bash">python -m flask --app app shell</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Monitor a local configuration file in addition to Python modules when reloading is enabled.</p><pre><code class="language-bash">python -m flask --app app run --extra-files settings.toml</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-4">Local HTTP checks</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check response status and headers on a running local app. A 404 still confirms that the listener is responding.</p><pre><code class="language-bash">curl -i http://127.0.0.1:5000/</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Print only the status for a lightweight smoke check. Add an explicit comparison before making it a release gate.</p><pre><code class="language-bash">curl -sS -o /dev/null -w &#x27;%{http_code}\n&#x27; http://127.0.0.1:5000/</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Request the task collection as JSON. Adjust the path if a global prefix or blueprint mounts it elsewhere.</p><pre><code class="language-bash">curl -i -H &#x27;Accept: application/json&#x27; http://127.0.0.1:5000/tasks</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check how the handler processes pagination. Quoting the URL keeps the shell from treating the ampersand as a background operator.</p><pre><code class="language-bash">curl -i &#x27;http://127.0.0.1:5000/tasks?page=2&amp;limit=5&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect the fallback response. An API should return a useful status without exposing a development stack trace.</p><pre><code class="language-bash">curl -i http://127.0.0.1:5000/no-such-route</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Send HEAD to inspect caching and content headers without downloading a body. A 405 indicates the method is unavailable.</p><pre><code class="language-bash">curl -I http://127.0.0.1:5000/</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-5">Run the three examples</h3><div class="cli-item" data-effect="Change"><p><strong>Change</strong> Install only the dependencies for these exercises in the examples directory. Keep this environment separate from application dependencies.</p><pre><code class="language-bash">python -m pip install -r requirements.txt</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Read a typed query. The requested limits resolve to 10 and 50. See Working examples for file placement and prerequisites.</p><pre><code class="language-bash">python query.py</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Mount a versioned endpoint. The unprefixed URL returns 404 and the versioned URL returns JSON. See Working examples for file placement and prerequisites.</p><pre><code class="language-bash">python blueprint.py</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Test a custom CLI command. The command prints Hello Ada. See Working examples for file placement and prerequisites.</p><pre><code class="language-bash">python command.py</code></pre></div>
+</div></section>
+<section class="workshop"><h2 id="working-examples">Working examples</h2><p>Open the extracted examples directory. Create and activate a separate Python 3.12 virtual environment and install the packages below. Run each file as a separate process so test settings do not carry over.</p><p><strong>Install example dependencies</strong></p><pre><code class="language-bash">python -m pip install -r requirements.txt</code></pre><h3 id="recipe-1">1. Read a typed query</h3><p>The conversion callback handles invalid integers by returning the supplied default. Clamp the result so a client cannot request an unbounded list.</p><p>Save as <code>query.py</code> and run <code>python query.py</code>.</p><pre><code class="language-python">from flask import Flask, request
+app = Flask(__name__)
+
+@app.get(&#x27;/&#x27;)
+def index():
+    n = request.args.get(&#x27;limit&#x27;, 10, type=int)
+    return {&#x27;limit&#x27;: max(1, min(n, 50))}
+
+with app.test_client() as client:
+    for n in [&#x27;abc&#x27;, &#x27;100&#x27;]:
+        print(client.get(&#x27;/&#x27;, query_string={&#x27;limit&#x27;: n}).json)</code></pre><blockquote><p><strong>Expected result</strong> · The requested limits resolve to 10 and 50.</p></blockquote><h3 id="recipe-2">2. Mount a versioned endpoint</h3><p>Create the route on a blueprint before registration. Applying a URL prefix at registration keeps the same route reusable in a different application factory.</p><p>Save as <code>blueprint.py</code> and run <code>python blueprint.py</code>.</p><pre><code class="language-python">from flask import Flask, Blueprint
+api = Blueprint(&#x27;api&#x27;, __name__)
+
+@api.get(&#x27;/status&#x27;)
+def status():
+    return {&#x27;ready&#x27;: True}
+
+app = Flask(__name__)
+app.register_blueprint(api, url_prefix=&#x27;/v1&#x27;)
+client = app.test_client()
+print(client.get(&#x27;/status&#x27;).status_code, client.get(&#x27;/v1/status&#x27;).json)</code></pre><blockquote><p><strong>Expected result</strong> · The unprefixed URL returns 404 and the versioned URL returns JSON.</p></blockquote><h3 id="recipe-3">3. Test a custom CLI command</h3><p>Register a Click command on the app and invoke it with the Flask test runner. Assert the exit code before using output so failures cannot be mistaken for normal text.</p><p>Save as <code>command.py</code> and run <code>python command.py</code>.</p><pre><code class="language-python">import click
+from flask import Flask
+app = Flask(__name__)
+
+@app.cli.command()
+@click.argument(&#x27;name&#x27;)
+def greet(name):
+    click.echo(f&#x27;Hello {name}&#x27;)
+
+result = app.test_cli_runner().invoke(args=[&#x27;greet&#x27;, &#x27;Ada&#x27;])
+assert result.exit_code == 0
+print(result.output.strip())</code></pre><blockquote><p><strong>Expected result</strong> · The command prints Hello Ada.</p></blockquote></section>
+<h2 id="quick-reference">Quick reference</h2>
+<table>
+<thead>
+<tr>
+<th>API or file</th>
+<th>When to use it</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Flask</code></td>
+<td>Application object</td>
+</tr>
+<tr>
+<td><code>request</code></td>
+<td>Current HTTP request</td>
+</tr>
+<tr>
+<td><code>jsonify</code></td>
+<td>Build a JSON response</td>
+</tr>
+<tr>
+<td><code>Blueprint</code></td>
+<td>Group related routes</td>
+</tr>
+<tr>
+<td><code>g</code></td>
+<td>Context-local storage</td>
+</tr>
+<tr>
+<td><code>test_client</code></td>
+<td>Exercise a route in-process</td>
+</tr>
+</tbody></table>
+<h2 id="create-the-project">Create the project</h2>
+<p>Create a new project in an empty working directory. Run the final command after saving the starter files. These commands use a POSIX shell. In Windows PowerShell activate the environment with <code>.\.venv\Scripts\Activate.ps1</code>.</p>
+<pre><code class="language-bash">python -m venv .venv
+. .venv/bin/activate
+python -m pip install flask pytest
+python -m flask --app app run
+</code></pre>
+<h3 id="starter-file">Starter file</h3>
+<p>Save the following in <code>app.py</code>. The starter ZIP in the page header includes the source, the setup commands and this guide.</p>
+<p>Use an application factory to give each test its own data. The list is captured by the route functions. Restarting the process clears it.</p>
+<pre><code class="language-python">from flask import Flask, jsonify, request
+
+def create_app():
+    app = Flask(__name__)
+    rows = []
+
+    @app.get("/tasks")
+    def index():
+        q = request.args.get("q", "").casefold()
+        return jsonify([t for t in rows if q in t["title"].casefold()])
+
+    @app.post("/tasks")
+    def create():
+        body = request.get_json()
+        title = body.get("title") if isinstance(body, dict) else None
+        if not isinstance(title, str) or not title.strip():
+            return jsonify(error="title required"), 400
+        task = dict(id=len(rows) + 1, title=title.strip(), done=False)
+        rows.append(task)
+        return jsonify(task), 201
+
+    @app.get("/tasks/&lt;int:task_id&gt;")
+    def detail(task_id):
+        task = next((t for t in rows if t["id"] == task_id), None)
+        if task is None:
+            return jsonify(error="not found"), 404
+        return jsonify(task)
+
+    return app
+</code></pre>
+<h2 id="group-routes-with-a-blueprint">Group routes with a blueprint</h2>
+<p>Save reports.py beside app.py. Import reports and call app.register_blueprint(reports) before returning the application.</p>
+<pre><code class="language-python">from flask import Blueprint, jsonify
+reports = Blueprint("reports", __name__, url_prefix="/reports")
+
+@reports.get("/status")
+def status():
+    return jsonify(available=True)
+</code></pre>
+<h2 id="serve-a-template">Serve a template</h2>
+<p>Create templates/tasks.html and return render_template("tasks.html", rows=rows) from an additional page route. Jinja escapes HTML values by default for this file type.</p>
+<pre><code class="language-html">&lt;ul&gt;
+{% for task in rows %}
+  &lt;li&gt;{{ task.title }}&lt;/li&gt;
+{% else %}
+  &lt;li&gt;No tasks yet&lt;/li&gt;
+{% endfor %}
+&lt;/ul&gt;
+</code></pre>
+<h2 id="request-timing">Request timing</h2>
+<p>Register these functions inside create_app. The g value belongs to the active context and is discarded after the request.</p>
+<pre><code class="language-python">from flask import g
+from time import perf_counter
+
+@app.before_request
+def start():
+    g.started = perf_counter()
+
+@app.after_request
+def finish(response):
+    elapsed = 1000 * (perf_counter() - g.started)
+    response.headers["Server-Timing"] = f"app;dur={elapsed:.2f}"
+    return response
+</code></pre>
+<h2 id="factory-test">Factory test</h2>
+<p>Save test_app.py and run python -m pytest. Each invocation gets a new app.</p>
+<pre><code class="language-python">from app import create_app
+
+def test_tasks():
+    client = create_app().test_client()
+    assert client.post("/tasks", json={}).status_code == 400
+    r = client.post("/tasks", json={"title": " Read "})
+    assert r.status_code == 201
+    assert client.get("/tasks/1").json["title"] == "Read"
+    assert client.get("/tasks/2").status_code == 404
+</code></pre>
+<h2 id="exercise-the-http-contract">Exercise the HTTP contract</h2>
+<p>Start the server, then use a second POSIX shell. These requests target the starter before the extensions. Pass ?q=rea on the GET request to check case-insensitive matching.</p>
+<h3 id="create-and-read">Create and read</h3>
+<pre><code class="language-bash">url=http://localhost:5000/tasks
+curl -i "$url"
+curl -i "$url" -H "Accept: application/json" -H "Content-Type: application/json" -d '{"title":"Read"}'
+curl -i "$url"
+</code></pre>
+<p>Expect status 201 for creation and 200 for the list. With empty storage the created object contains these fields. Compare the returned ID before using it in another request.</p>
+<pre><code class="language-json">{"id":1,"title":"Read","done":false}
+</code></pre>
+<h3 id="reject-invalid-input">Reject invalid input</h3>
+<p>In the same shell, send a title made entirely of spaces.</p>
+<pre><code class="language-bash">curl -i "$url" -H "Accept: application/json" -H "Content-Type: application/json" -d '{"title":"   "}'
+</code></pre>
+<p>Expect HTTP 400. Fetch the list again and verify that the number of records is unchanged.</p>
+<h3 id="state-and-persistence">State and persistence</h3>
+<p>The starter stores data in process memory. Restarting the application clears the list and multiple workers can return different results. For a shared deployment, use a database-generated key and enforce validation on every write.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>First check</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>The response is 415</td>
+<td>Send JSON with Content-Type application/json or use the test client's json argument.</td>
+</tr>
+<tr>
+<td>Working outside request context</td>
+<td>Read request inside the view and pass ordinary values into helper functions.</td>
+</tr>
+</tbody></table>
+<h2 id="further-reading">Further reading</h2>
+<ul>
+<li><a href="https://flask.palletsprojects.com/en/stable/quickstart/">Flask documentation</a></li>
+<li><a href="../django/">Compare with Django</a></li>
+<li><a href="../fastapi/">Compare with FastAPI</a></li>
+</ul>
+
+<h2 id="ref-1-practice-lab">Practice lab</h2>
+<h3 id="ref-2-a-test-passes-only-after-another-test">A test passes only after another test</h3>
+<p>Create two applications from a factory with separate temporary databases. Insert one record through the first test client and request the list through the second. If the record leaks across, inspect module-level state and teardown behavior.</p>
+<h2 id="ref-3-flask-reference">Flask reference</h2>
+<p>The following sections adapt project documentation. Examples are independent excerpts and may require the surrounding setup in their linked sources.</p>
+<h2 id="ref-4-views">Views</h2>
+<p><a href="https://github.com/pallets/flask/blob/main/docs/views.rst">Source · pallets/flask</a></p>
+<h3 id="ref-5-class-based-views">Class-based Views</h3>
+<p>A class-based view is a class that acts as a view function. Because it is a class, different instances of the class can be created with different arguments, to change the behavior of the view. This is also known as generic, reusable, or pluggable views.</p>
+<p>An example of where this is useful is defining a class that creates an API based on the database model it is initialized with.</p>
+<p>For more complex API behavior and customization, look into the various API extensions for Flask.</p>
+<h3 id="ref-6-basic-reusable-view">Basic Reusable View</h3>
+<p>Let's walk through an example converting a view function to a view class. We start with a view function that queries a list of users then renders a template to show the list.</p>
+<pre><code class="language-python">@app.route("/users/")
+def user_list():
+    users = User.query.all()
+    return render_template("users.html", users=users)
+</code></pre>
+<p>This works for the user model, but let's say you also had more models that needed list pages. You'd need to write another view function for each model, even though the only thing that would change is the model and template name.</p>
+<p>Instead, you can write a View subclass that will query a model and render a template. As the first step, we'll convert the view to a class without any customization.</p>
+<pre><code class="language-python">from flask.views import View
+
+class UserList(View):
+    def dispatch_request(self):
+        users = User.query.all()
+        return render_template("users.html", objects=users)
+
+app.add_url_rule("/users/", view_func=UserList.as_view("user_list"))
+</code></pre>
+<p>The View.dispatch_request method is the equivalent of the view function. Calling View.as_view method will create a view function that can be registered on the app with its flask.Flask.add_url_rule method. The first argument to <code>as_view</code> is the name to use to refer to the view with flask.url_for.</p>
+<p>You can't decorate the class with <code>@app.route()</code> the way you'd do with a basic view function.</p>
+<p>Next, we need to be able to register the same view class for different models and templates, to make it more useful than the original function. The class will take two arguments, the model and template, and store them on <code>self</code>. Then <code>dispatch_request</code> can reference these instead of hard-coded values.</p>
+<pre><code class="language-python">class ListView(View):
+    def __init__(self, model, template):
+        self.model = model
+        self.template = template
+
+    def dispatch_request(self):
+        items = self.model.query.all()
+        return render_template(self.template, items=items)
+</code></pre>
+<p>Remember, we create the view function with <code>View.as_view()</code> instead of creating the class directly. Any extra arguments passed to <code>as_view</code> are then passed when creating the class. Now we can register the same view to handle multiple models.</p>
+<pre><code class="language-python">app.add_url_rule(
+    "/users/",
+    view_func=ListView.as_view("user_list", User, "users.html"),
+)
+app.add_url_rule(
+    "/stories/",
+    view_func=ListView.as_view("story_list", Story, "stories.html"),
+)
+</code></pre>
+<h3 id="ref-7-url-variables">URL Variables</h3>
+<p>Any variables captured by the URL are passed as keyword arguments to the <code>dispatch_request</code> method, as they would be for a regular view function.</p>
+<pre><code class="language-python">class DetailView(View):
+    def __init__(self, model):
+        self.model = model
+        self.template = f"{model.__name__.lower()}/detail.html"
+
+    def dispatch_request(self, id)
+        item = self.model.query.get_or_404(id)
+        return render_template(self.template, item=item)
+
+app.add_url_rule(
+    "/users/&lt;int:id&gt;",
+    view_func=DetailView.as_view("user_detail", User)
+)
+</code></pre>
+<h3 id="ref-8-view-lifetime-and-self">View Lifetime and self</h3>
+<p>By default, a new instance of the view class is created every time a request is handled. This means that it is safe to write other data to <code>self</code> during the request, since the next request will not see it, unlike other forms of global state.</p>
+<p>However, if your view class needs to do a lot of complex initialization, doing it for every request is unnecessary and can be inefficient. To avoid this, set View.init_every_request to <code>False</code>, which will only create one instance of the class and use it for every request. In this case, writing to <code>self</code> is not safe. If you need to store data during the request, use flask.g instead.</p>
+<p>In the <code>ListView</code> example, nothing writes to <code>self</code> during the request, so it is more efficient to create a single instance.</p>
+<pre><code class="language-python">class ListView(View):
+    init_every_request = False
+
+    def __init__(self, model, template):
+        self.model = model
+        self.template = template
+
+    def dispatch_request(self):
+        items = self.model.query.all()
+        return render_template(self.template, items=items)
+</code></pre>
+<p>Different instances will still be created each for each <code>as_view</code> call, but not for each request to those views.</p>
+<h3 id="ref-9-view-decorators">View Decorators</h3>
+<p>The view class itself is not the view function. View decorators need to be applied to the view function returned by <code>as_view</code>, not the class itself. Set View.decorators to a list of decorators to apply.</p>
+<pre><code class="language-python">class UserList(View):
+    decorators = [cache(minutes=2), login_required]
+
+app.add_url_rule('/users/', view_func=UserList.as_view())
+</code></pre>
+<p>If you didn't set <code>decorators</code>, you could apply them manually instead. This is equivalent to:</p>
+<pre><code class="language-python">view = UserList.as_view("users_list")
+view = cache(minutes=2)(view)
+view = login_required(view)
+app.add_url_rule('/users/', view_func=view)
+</code></pre>
+<h3 id="ref-10-method-hints">Method Hints</h3>
+<p>A common pattern is to register a view with <code>methods=["GET", "POST"]</code>, then check <code>request.method == "POST"</code> to decide what to do. Setting View.methods is equivalent to passing the list of methods to <code>add_url_rule</code> or <code>route</code>.</p>
+<p>This is equivalent to the following, except further subclasses can inherit or change the methods.</p>
+<h3 id="ref-11-method-dispatching-and-apis">Method Dispatching and APIs</h3>
+<p>For APIs it can be helpful to use a different function for each HTTP method. MethodView extends the basic View to dispatch to different methods of the class based on the request method. Each HTTP method maps to a method of the class with the same (lowercase) name.</p>
+<p>MethodView automatically sets View.methods based on the methods defined by the class. It even knows how to handle subclasses that override or define other methods.</p>
+<p>We can make a generic <code>ItemAPI</code> class that provides get (detail), patch (edit), and delete methods for a given model. A <code>GroupAPI</code> can provide get (list) and post (create) methods.</p>
+<p>This produces the following views, a standard REST API!</p>
+<p><code>/users/</code> <code>GET</code> List all users <code>/users/</code> <code>POST</code> Create a new user <code>/users/</code> <code>GET</code> Show a single user <code>/users/</code> <code>PATCH</code> Update a user <code>/users/</code> <code>DELETE</code> Delete a user <code>/stories/</code> <code>GET</code> List all stories <code>/stories/</code> <code>POST</code> Create a new story <code>/stories/</code> <code>GET</code> Show a single story <code>/stories/</code> <code>PATCH</code> Update a story <code>/stories/</code> <code>DELETE</code> Delete a story</p>
+<h2 id="ref-12-config">Config</h2>
+<p><a href="https://github.com/pallets/flask/blob/main/docs/config.rst">Source · pallets/flask</a></p>
+<h3 id="ref-13-configuration-handling">Configuration Handling</h3>
+<p>Applications need some kind of configuration. There are different settings you might want to change depending on the application environment like toggling the debug mode, setting the secret key, and other such environment-specific things.</p>
+<p>The way Flask is designed usually requires the configuration to be available when the application starts up. You can hard code the configuration in the code, which for many small applications is not actually that bad, but there are better ways.</p>
+<p>Independent of how you load your config, there is a config object available which holds the loaded configuration values: The flask.Flask.config attribute of the flask.Flask object. This is the place where Flask itself puts certain configuration values and also where extensions can put their configuration values. But this is also where you can have your own configuration.</p>
+<h3 id="ref-14-configuration-basics">Configuration Basics</h3>
+<p>app = Flask(name) app.config['TESTING'] = True</p>
+<p>app.config.update( TESTING=True, SECRET_KEY='192b9bdd22ab9ed4d12e236c78afcb9a393ec15f71bbf5dc987d54727823bcbf' )</p>
+<h3 id="ref-15-debug-mode">Debug Mode</h3>
+<p>The DEBUG config value is special because it may behave inconsistently if changed after the app has begun setting up. In order to set debug mode reliably, use the <code>--debug</code> option on the <code>flask</code> or <code>flask run</code> command. <code>flask run</code> will use the interactive debugger and reloader by default in debug mode.</p>
+<pre><code class="language-text">$ flask --app hello run --debug
+</code></pre>
+<p>Using the option is recommended. While it is possible to set DEBUG in your config or code, this is strongly discouraged. It can't be read early by the <code>flask run</code> command, and some systems or extensions may have already configured themselves based on a previous value.</p>
+<h3 id="ref-16-builtin-configuration-values">Builtin Configuration Values</h3>
+<p>Whether debug mode is enabled. When using <code>flask run</code> to start the development server, an interactive debugger will be shown for unhandled exceptions, and the server will be reloaded when code changes. The flask.Flask.debug attribute maps to this config key. This is set with the <code>FLASK_DEBUG</code> environment variable. It may not behave as expected if set in code.</p>
+<p>Do not enable debug mode when deploying in production.</p>
+<p>Enable testing mode. Exceptions are propagated rather than handled by the app's error handlers. Extensions may also change their behavior to facilitate easier testing. You should enable this in your own tests.</p>
+<p>Exceptions are re-raised rather than being handled by the app's error handlers. If not set, this is implicitly true if <code>TESTING</code> or <code>DEBUG</code> is enabled.</p>
+<p>If there is no handler for an <code>HTTPException</code>-type exception, re-raise it to be handled by the interactive debugger instead of returning it as a simple error response.</p>
+<p>Trying to access a key that doesn't exist from request dicts like <code>args</code> and <code>form</code> will return a 400 Bad Request error page. Enable this to treat the error as an unhandled exception instead so that you get the interactive debugger. This is a more specific version of <code>TRAP_HTTP_EXCEPTIONS</code>. If unset, it is enabled in debug mode.</p>
+<p>Do not reveal the secret key when posting questions or committing code.</p>
+<p>A list of old secret keys that can still be used for unsigning. This allows a project to implement key rotation without invalidating active sessions or other recently-signed secrets.</p>
+<p>Keys should be removed after an appropriate period of time, as checking each additional key adds some overhead.</p>
+<p>Order should not matter, but the default implementation will test the last key in the list first, so it might make sense to order oldest to newest.</p>
+<p>Flask's built-in secure cookie session supports this. Extensions that use SECRET_KEY may not support this yet.</p>
+<p>The name of the session cookie. Can be changed in case you already have a cookie with the same name.</p>
+<p>The value of the <code>Domain</code> parameter on the session cookie. If not set, browsers will only send the cookie to the exact domain it was set from. Otherwise, they will send it to any subdomain of the given value as well.</p>
+<p>Not setting this value is more restricted and secure than setting it.</p>
+<p>If this is changed after the browser created a cookie is created with one setting, it may result in another being created. Browsers may send send both in an undefined order. In that case, you may want to change SESSION_COOKIE_NAME as well or otherwise invalidate old sessions.</p>
+<p>Not set by default, does not fall back to <code>SERVER_NAME</code>.</p>
+<p>The path that the session cookie will be valid for. If not set, the cookie will be valid underneath <code>APPLICATION_ROOT</code> or <code>/</code> if that is not set.</p>
+<p>Browsers will not allow JavaScript access to cookies marked as "HTTP only" for security.</p>
+<p>Browsers will only send cookies with requests over HTTPS if the cookie is marked "secure". The application must be served over HTTPS for this to make sense.</p>
+<p>Browsers will send cookies based on the top-level document's domain, rather than only the domain of the document setting the cookie. This prevents third party cookies set in iframes from "leaking" between separate sites.</p>
+<p>Browsers are beginning to disallow non-partitioned third party cookies, so you need to mark your cookies partitioned if you expect them to work in such embedded situations.</p>
+<p>Enabling this implicitly enables SESSION_COOKIE_SECURE as well, as it is only valid when served over HTTPS.</p>
+<p>Restrict how cookies are sent with requests from external sites. Can be set to <code>'Lax'</code> (recommended) or <code>'Strict'</code>. See security-cookie.</p>
+<p>If <code>session.permanent</code> is true, the cookie's expiration will be set this number of seconds in the future. Can either be a datetime.timedelta or an <code>int</code>.</p>
+<p>Flask's default cookie implementation validates that the cryptographic signature is not older than this value.</p>
+<p>Control whether the cookie is sent with every response when <code>session.permanent</code> is true. Sending the cookie every time (the default) can more reliably keep the session from expiring, but uses more bandwidth. Non-permanent sessions are not affected.</p>
+<p>When serving files, set the <code>X-Sendfile</code> header instead of serving the data with Flask. Some web servers, such as Apache, recognize this and serve the data more efficiently. This only makes sense when using such a server.</p>
+<p>When serving files, set the cache control max age to this number of seconds. Can be a datetime.timedelta or an <code>int</code>. Override this value on a per-file basis using flask.Flask.get_send_file_max_age on the application or blueprint.</p>
+<p>If <code>None</code>, <code>send_file</code> tells the browser to use conditional requests will be used instead of a timed cache, which is usually preferable.</p>
+<h2 id="ref-17-docs-testing">Docs · Testing</h2>
+<p><a href="https://github.com/pallets/flask/blob/main/docs/testing.rst">Source · pallets/flask</a></p>
+<h3 id="ref-18-testing-flask-applications">Testing Flask Applications</h3>
+<p>Flask provides utilities for testing an application. This documentation goes over techniques for working with different parts of the application in tests.</p>
+<p>We will use the <code>pytest</code>_ framework to set up and run our tests.</p>
+<pre><code class="language-text">$ pip install pytest
+</code></pre>
+<p>The tutorial goes over how to write tests for 100% coverage of the sample Flaskr blog application. See the tutorial on tests for a detailed explanation of specific tests for an application.</p>
+<h3 id="ref-19-identifying-tests">Identifying Tests</h3>
+<p>Tests are typically located in the <code>tests</code> folder. Tests are functions that start with <code>test_</code>, in Python modules that start with <code>test_</code>. Tests can also be further grouped in classes that start with <code>Test</code>.</p>
+<p>It can be difficult to know what to test. Generally, try to test the code that you write, not the code of libraries that you use, since they are already tested. Try to extract complex behaviors as separate functions to test individually.</p>
+<h3 id="ref-20-fixtures">Fixtures</h3>
+<p>Pytest <em>fixtures</em> allow writing pieces of code that are reusable across tests. A simple fixture returns a value, but a fixture can also do setup, yield a value, then do teardown. Fixtures for the application, test client, and CLI runner are shown below, they can be placed in <code>tests/conftest.py</code>.</p>
+<p>If you're using an application factory, define an <code>app</code> fixture to create and configure an app instance. You can add code before and after the <code>yield</code> to set up and tear down other resources, such as creating and clearing a database.</p>
+<p>If you're not using a factory, you already have an app object you can import and configure directly. You can still use an <code>app</code> fixture to set up and tear down resources.</p>
+<h3 id="ref-21-sending-requests-with-the-test-client">Sending Requests with the Test Client</h3>
+<p>The test client makes requests to the application without running a live server. Flask's client extends Werkzeug's client, see those docs for additional information.</p>
+<p>The <code>client</code> has methods that match the common HTTP request methods, such as <code>client.get()</code> and <code>client.post()</code>. They take many arguments for building the request; you can find the full documentation in werkzeug.test.EnvironBuilder. Typically you'll use <code>path</code>, <code>query_string</code>, <code>headers</code>, and <code>data</code> or <code>json</code>.</p>
+<p>To make a request, call the method the request should use with the path to the route to test. A werkzeug.test.TestResponse is returned to examine the response data. It has all the usual properties of a response object. You'll usually look at <code>response.data</code>, which is the bytes returned by the view. If you want to use text, Werkzeug 2.1 provides <code>response.text</code>, or use <code>response.get_data(as_text=True)</code>.</p>
+<pre><code class="language-python">def test_request_example(client):
+    response = client.get("/posts")
+    assert b"&lt;h2&gt;Hello, World!&lt;/h2&gt;" in response.data
+</code></pre>
+<p>To send a request body in a POST or PUT request, pass a value to <code>data</code>. If raw bytes are passed, that exact body is used. Usually, you'll pass a dict to set form data.</p>
+<pre><code>To send form data, pass a dict to ``data``. The ``Content-Type`` header
+will be set to ``multipart/form-data`` or
+``application/x-www-form-urlencoded`` automatically.
+
+If a value is a file object opened for reading bytes (``"rb"`` mode), it
+will be treated as an uploaded file. To change the detected filename and
+content type, pass a ``(file, filename, content_type)`` tuple. File
+objects will be closed after making the request, so they do not need to
+use the usual ``with open() as f:`` pattern.
+
+It can be useful to store files in a ``tests/resources`` folder, then
+use ``pathlib.Path`` to get files relative to the current test file.
+</code></pre>
+<h3 id="ref-22-get-the-resources-folder-in-the-tests-folder">get the resources folder in the tests folder</h3>
+<p>resources = Path(file).parent / "resources"</p>
+<pre><code>JSON Data
+</code></pre>
+<p>To send JSON data, pass an object to <code>json</code>. The <code>Content-Type</code> header will be set to <code>application/json</code> automatically.</p>
+<p>Similarly, if the response contains JSON data, the <code>response.json</code> attribute will contain the deserialized object.</p>
+<pre><code class="language-python">def test_json_data(client):
+    response = client.post("/graphql", json={
+        "query": """
+            query User($id: String!) {
+                user(id: $id) {
+                    name
+                    theme
+                    picture_url
+                }
+            }
+        """,
+        variables={"id": 2},
+    })
+    assert response.json["data"]["user"]["name"] == "Flask"
+</code></pre>
+<h3 id="ref-23-following-redirects">Following Redirects</h3>
+<p>By default, the client does not make additional requests if the response is a redirect. By passing <code>follow_redirects=True</code> to a request method, the client will continue to make requests until a non-redirect response is returned.</p>
+<p>TestResponse.history is a tuple of the responses that led up to the final response. Each response has a werkzeug.test.TestResponse.request attribute which records the request that produced that response.</p>
+<pre><code class="language-python">def test_logout_redirect(client):
+    response = client.get("/logout", follow_redirects=True)
+    # Check that there was one redirect response.
+    assert len(response.history) == 1
+    # Check that the second request was to the index page.
+    assert response.request.path == "/index"
+</code></pre>
+<h3 id="ref-24-accessing-and-modifying-the-session">Accessing and Modifying the Session</h3>
+<p>To access Flask's context variables, mainly flask.session, use the client in a <code>with</code> statement. The app and request context will remain active <em>after</em> making a request, until the <code>with</code> block ends.</p>
+<pre><code class="language-python">from flask import session
+
+def test_access_session(client):
+    with client:
+        client.post("/auth/login", data={"username": "flask"})
+        # session is still accessible
+        assert session["user_id"] == 1
+
+    # session is no longer accessible
+</code></pre>
+<p>If you want to access or set a value in the session <em>before</em> making a request, use the client's flask.testing.FlaskClient.session_transaction method in a <code>with</code> statement. It returns a session object, and will save the session once the block ends.</p>
+<pre><code class="language-python">from flask import session
+
+def test_modify_session(client):
+    with client.session_transaction() as session:
+        # set a user id without going through the login route
+        session["user_id"] = 1
+
+    # session is saved now
+
+    response = client.get("/users/me")
+    assert response.json["username"] == "flask"
+</code></pre>
+<h3 id="ref-25-running-commands-with-the-cli-runner">Running Commands with the CLI Runner</h3>
+<p>Flask provides flask.Flask.test_cli_runner to create a flask.testing.FlaskCliRunner, which runs CLI commands in isolation and captures the output in a click.testing.Result object. Flask's runner extends Click's runner, see those docs for additional information.</p>
+<p>Use the runner's flask.testing.FlaskCliRunner.invoke method to call commands in the same way they would be called with the <code>flask</code> command from the command line.</p>
+<h3 id="ref-26-tests-that-depend-on-an-active-context">Tests that depend on an Active Context</h3>
+<p>You may have functions that are called from views or commands, that expect an active app context because they access.request,.session,.g, or.current_app. Rather than testing them by making a request or invoking the command, you can create and activate a context directly.</p>
+<p>Use <code>with app.app_context()</code> to push an application context. For example, database extensions usually require an active app context to make queries.</p>
+<p>Use <code>with app.test_request_context()</code> to push a request context. It takes the same arguments as the test client's request methods.</p>
+<p>Creating a test request context doesn't run any of the Flask dispatching code, so <code>before_request</code> functions are not called. If you need to call these, usually it's better to make a full request instead. However, it's possible to call them manually.</p>
+<h2 id="ref-27-appcontext">Appcontext</h2>
+<p><a href="https://github.com/pallets/flask/blob/main/docs/appcontext.rst">Source · pallets/flask</a></p>
+<h3 id="ref-28-the-app-and-request-context">The App and Request Context</h3>
+<p>The context keeps track of data and objects during a request, CLI command, or other activity. Rather than passing this data around to every function, the.current_app,.g,.request, and.session proxies are accessed instead.</p>
+<p>When handling a request, the context is referred to as the "request context" because it contains request data in addition to application data. Otherwise, such as during a CLI command, it is referred to as the "app context". During an app context,.current_app and.g are available, while during a request context.request and.session are also available.</p>
+<h3 id="ref-29-purpose-of-the-context">Purpose of the Context</h3>
+<p>The context and proxies help solve two development issues: circular imports, and passing around global data during a request.</p>
+<p>The.Flask application object has attributes, such as.Flask.config, that are useful to access within views and other functions. However, importing the <code>app</code> instance within the modules in your project is prone to circular import issues. When using the app factory pattern or writing reusable blueprints or extensions there won't be an <code>app</code> instance to import at all.</p>
+<p>When the application handles a request, it creates a.Request object. Because a <em>worker</em> handles only one request at a time, the request data can be considered global to that worker during that request. Passing it as an argument through every function during the request becomes verbose and redundant.</p>
+<p>Flask solves these issues with the <em>active context</em> pattern. Rather than importing an <code>app</code> directly, or having to pass it and the request through to every single function, you import and access the proxies, which point to the currently active application and request data. This is sometimes referred to as "context local" data.</p>
+<h3 id="ref-30-context-during-setup">Context During Setup</h3>
+<p>If you try to access.current_app,.g, or anything that uses it, outside an app context, you'll get this error message:</p>
+<pre><code class="language-pytb">RuntimeError: Working outside of application context.
+
+Attempted to use functionality that expected a current application to be
+set. To solve this, set up an app context using 'with app.app_context()'.
+See the documentation on app context for more information.
+</code></pre>
+<p>If you see that error while configuring your application, such as when initializing an extension, you can push a context manually since you have direct access to the <code>app</code>. Use.Flask.app_context in a <code>with</code> block.</p>
+<pre><code class="language-python">def create_app():
+    app = Flask(__name__)
+
+    with app.app_context():
+        init_db()
+
+    return app
+</code></pre>
+<p>If you see that error somewhere else in your code not related to setting up the application, it most likely indicates that you should move that code into a view function or CLI command.</p>
+<h3 id="ref-31-context-during-testing">Context During Testing</h3>
+<p>If you try to access.request,.session, or anything that uses it, outside a request context, you'll get this error message:</p>
+<pre><code class="language-pytb">RuntimeError: Working outside of request context.
+
+Attempted to use functionality that expected an active HTTP request. See the
+documentation on request context for more information.
+</code></pre>
+<p>This will probably only happen during tests. If you see that error somewhere else in your code not related to testing, it most likely indicates that you should move that code into a view function.</p>
+<p>The primary way to solve this is to use.Flask.test_client to simulate a full request.</p>
+<p>If you only want to unit test one function, rather than a full request, use.Flask.test_request_context in a <code>with</code> block.</p>
+<h3 id="ref-32-visibility-of-the-context">Visibility of the Context</h3>
+<p>The context will have the same lifetime as an activity, such as a request, CLI command, or <code>with</code> block. Various callbacks and signals registered with the app will be run during the context.</p>
+<p>When a Flask application handles a request, it pushes a request context to set the active application and request data. When it handles a CLI command, it pushes an app context to set the active application. When the activity ends, it pops that context. Proxy objects like.request,.session,.g, and.current_app, are accessible while the context is pushed and active, and are not accessible after the context is popped.</p>
+<p>The context is unique to each thread (or other worker type). The proxies cannot be passed to another worker, which has a different context space and will not know about the active context in the parent's space.</p>
+<p>Besides being scoped to each worker, the proxy object has a separate type and identity than the proxied real object. In some cases you'll need access to the real object, rather than the proxy. Use the.LocalProxy._get_current_object method in those cases.</p>
+<pre><code class="language-python">app = current_app._get_current_object()
+my_signal.send(app)
+</code></pre>
+<h3 id="ref-33-lifecycle-of-the-context">Lifecycle of the Context</h3>
+<p>Flask dispatches a request in multiple stages which can affect the request, response, and how errors are handled. See /lifecycle for a list of all the steps, callbacks, and signals during each request. The following are the steps directly related to the context.</p>
+<p>The app context is pushed, the proxies are available.</p>
+<p>The.appcontext_pushed signal is sent.</p>
+<p>The request is dispatched.</p>
+<p>Any.Flask.teardown_request decorated functions are called.</p>
+<p>The.request_tearing_down signal is sent.</p>
+<p>Any.Flask.teardown_appcontext decorated functions are called.</p>
+<p>The.appcontext_tearing_down signal is sent.</p>
+<p>The app context is popped, the proxies are no longer available.</p>
+<p>The.appcontext_popped signal is sent.</p>
+<p>The teardown callbacks are called by the context when it is popped. They are called even if there is an unhandled exception during dispatch. They may be called multiple times in some test scenarios. This means there is no guarantee that any other parts of the request dispatch have run. Be sure to write these functions in a way that does not depend on other callbacks. All callbacks are called even if any raise an error.</p>
+<h3 id="ref-34-how-the-context-works">How the Context Works</h3>
+<p>Context locals are implemented using Python's contextvars and Werkzeug's werkzeug.local.LocalProxy. Python's contextvars are a low level structure to manage data local to a thread or coroutine. <code>LocalProxy</code> wraps the contextvar so that access to any attributes and methods is forwarded to the object stored in the contextvar.</p>
+<p>The context is tracked like a stack, with the active context at the top of the stack. Flask manages pushing and popping contexts during requests, CLI commands, testing, <code>with</code> blocks, etc. The proxies access attributes on the active context.</p>
+<p>Because it is a stack, other contexts may be pushed to change the proxies during an already active context. This is not a common pattern, but can be used in advanced use cases. For example, a Flask application can be used as WSGI middleware, calling another wrapped Flask app from a view.</p>
+<h2 id="ref-35-blueprints">Blueprints</h2>
+<p><a href="https://github.com/pallets/flask/blob/main/docs/blueprints.rst">Source · pallets/flask</a></p>
+<h3 id="ref-36-modular-applications-with-blueprints">Modular Applications with Blueprints</h3>
+<p>Flask uses a concept of <em>blueprints</em> for making application components and supporting common patterns within an application or across applications. Blueprints can greatly simplify how large applications work and provide a central means for Flask extensions to register operations on applications. A Blueprint object works similarly to a Flask application object, but it is not actually an application. Rather it is a <em>blueprint</em> of how to construct or extend an application.</p>
+<p>Factor an application into a set of blueprints. This is ideal for larger applications; a project could instantiate an application object, initialize several extensions, and register a collection of blueprints.</p>
+<p>Register a blueprint on an application at a URL prefix and/or subdomain. Parameters in the URL prefix/subdomain become common view arguments (with defaults) across all view functions in the blueprint.</p>
+<p>Register a blueprint multiple times on an application with different URL rules.</p>
+<p>Provide template filters, static files, templates, and other utilities through blueprints. A blueprint does not have to implement applications or view functions.</p>
+<p>Register a blueprint on an application for any of these cases when initializing a Flask extension.</p>
+<p>A blueprint in Flask is not a pluggable app because it is not actually an application -- it's a set of operations which can be registered on an application, even multiple times. Why not have multiple application objects? You can do that (see /patterns/appdispatch), but your applications will have separate configs and will be managed at the WSGI layer.</p>
+<p>Blueprints instead provide separation at the Flask level, share application config, and can change an application object as necessary with being registered. The downside is that you cannot unregister a blueprint once an application was created without having to destroy the whole application object.</p>
+<h3 id="ref-37-the-concept-of-blueprints">The Concept of Blueprints</h3>
+<p>The basic concept of blueprints is that they record operations to execute when registered on an application. Flask associates view functions with blueprints when dispatching requests and generating URLs from one endpoint to another.</p>
+<h3 id="ref-38-my-first-blueprint">My First Blueprint</h3>
+<p>When you bind a function with the help of the <code>@simple_page.route</code> decorator, the blueprint will record the intention of registering the function <code>show</code> on the application when it's later registered. Additionally it will prefix the endpoint of the function with the name of the blueprint which was given to the Blueprint constructor (in this case also <code>simple_page</code>). The blueprint's name does not modify the URL, only the endpoint.</p>
+<h3 id="ref-39-registering-blueprints">Registering Blueprints</h3>
+<p>The first one is obviously from the application itself for the static files. The other two are for the <code>show</code> function of the <code>simple_page</code> blueprint. As you can see, they are also prefixed with the name of the blueprint and separated by a dot (<code>.</code>).</p>
+<p>On top of that you can register blueprints multiple times though not every blueprint might respond properly to that. In fact it depends on how the blueprint is implemented if it can be mounted more than once.</p>
+<h3 id="ref-40-nesting-blueprints">Nesting Blueprints</h3>
+<p>It is possible to register a blueprint on another blueprint.</p>
+<pre><code class="language-python">parent = Blueprint('parent', __name__, url_prefix='/parent')
+child = Blueprint('child', __name__, url_prefix='/child')
+parent.register_blueprint(child)
+app.register_blueprint(parent)
+</code></pre>
+<p>The child blueprint will gain the parent's name as a prefix to its name, and child URLs will be prefixed with the parent's URL prefix.</p>
+<pre><code class="language-python">url_for('parent.child.create')
+/parent/child/create
+</code></pre>
+<p>In addition a child blueprint's will gain their parent's subdomain, with their subdomain as prefix if present i.e.</p>
+<pre><code class="language-python">parent = Blueprint('parent', __name__, subdomain='parent')
+child = Blueprint('child', __name__, subdomain='child')
+parent.register_blueprint(child)
+app.register_blueprint(parent)
+
+url_for('parent.child.create', _external=True)
+"child.parent.domain.tld"
+</code></pre>
+<p>Blueprint-specific before request functions, etc. registered with the parent will trigger for the child. If a child does not have an error handler that can handle a given exception, the parent's will be tried.</p>
+<h3 id="ref-41-blueprint-resources">Blueprint Resources</h3>
+<p>Blueprints can provide resources as well. Sometimes you might want to introduce a blueprint only for the resources it provides.</p>
+<pre><code>Like for regular applications, blueprints are considered to be contained
+in a folder.  While multiple blueprints can originate from the same folder,
+it does not have to be the case and it's usually not recommended.
+
+The folder is inferred from the second argument to :class:`Blueprint` which
+is usually `__name__`.  This argument specifies what logical Python
+module or package corresponds to the blueprint.  If it points to an actual
+Python package that package (which is a folder on the filesystem) is the
+resource folder.  If it's a module, the package the module is contained in
+will be the resource folder.  You can access the
+:attr:`Blueprint.root_path` property to see what the resource folder is::
+
+    &gt;&gt;&gt; simple_page.root_path
+    '/Users/username/TestProject/yourapplication'
+
+To quickly open sources from this folder you can use the
+:meth:`~Blueprint.open_resource` function::
+
+    with simple_page.open_resource('static/style.css') as f:
+        code = f.read()
+
+Static Files
+</code></pre>
+<p>admin = Blueprint('admin', name, static_folder='static')</p>
+<p>By default the rightmost part of the path is where it is exposed on the web. This can be changed with the <code>static_url_path</code> argument. Because the folder is called <code>static</code> here it will be available at the <code>url_prefix</code> of the blueprint + <code>/static</code>. If the blueprint has the prefix <code>/admin</code>, the static URL will be <code>/admin/static</code>.</p>
+<p>url_for('admin.static', filename='style.css')</p>
+<p>However, if the blueprint does not have a <code>url_prefix</code>, it is not possible to access the blueprint's static folder. This is because the URL would be <code>/static</code> in this case, and the application's <code>/static</code> route takes precedence. Unlike template folders, blueprint static folders are not searched if the file does not exist in the application static folder.</p>
+<h2 id="ref-42-quickstart">Quickstart</h2>
+<p><a href="https://github.com/pallets/flask/blob/main/docs/quickstart.rst">Source · pallets/flask</a></p>
+<p>Eager to get started? This page gives a good introduction to Flask. Follow installation to set up a project and install Flask first.</p>
+<h3 id="ref-43-a-minimal-application">A Minimal Application</h3>
+<p>A minimal Flask application looks something like this:</p>
+<pre><code class="language-python">from flask import Flask
+
+app = Flask(__name__)
+
+@app.route("/")
+def hello_world():
+    return "&lt;p&gt;Hello, World!&lt;/p&gt;"
+</code></pre>
+<p>So what did that code do?</p>
+<p>First we imported the flask.Flask class. An instance of this class will be our WSGI application.</p>
+<p>Next we create an instance of this class. The first argument is the name of the application's module or package. <code>name</code> is a convenient shortcut for this that is appropriate for most cases. This is needed so that Flask knows where to look for resources such as templates and static files.</p>
+<p>We then use the flask.Flask.route decorator to tell Flask what URL should trigger our function.</p>
+<p>The function returns the message we want to display in the user's browser. The default content type is HTML, so HTML in the string will be rendered by the browser.</p>
+<p>Save it as hello.py or something similar. Make sure to not call your application flask.py because this would conflict with Flask itself.</p>
+<p>To run the application, use the <code>flask</code> command or <code>python -m flask</code>. You need to tell the Flask where your application is with the <code>--app</code> option.</p>
+<pre><code class="language-text">$ flask --app hello run
+ * Serving Flask app 'hello'
+ * Running on http://127.0.0.1:5000 (Press CTRL+C to quit)
+</code></pre>
+<p>As a shortcut, if the file is named <code>app.py</code> or <code>wsgi.py</code>, you don't have to use <code>--app</code>. See /cli for more details.</p>
+<p>This launches a very simple builtin server, which is good enough for testing but probably not what you want to use in production. For deployment options see deploying/index.</p>
+<p>Now head over to and you should see your hello world greeting.</p>
+<p>If another program is already using port 5000, you'll see <code>OSError: [Errno 98]</code> or <code>OSError: [WinError 10013]</code> when the server tries to start. See address-already-in-use for how to handle that.</p>
+<p>If you run the server you will notice that the server is only accessible from your own computer, not from any other in the network. This is the default because in debugging mode a user of the application can execute arbitrary Python code on your computer.</p>
+<p>This tells your operating system to listen on all public IPs.</p>
+<h3 id="ref-44-debug-mode">Debug Mode</h3>
+<p>The <code>flask run</code> command can do more than just start the development server. By enabling debug mode, the server will automatically reload if code changes, and will show an interactive debugger in the browser if an error occurs during a request.</p>
+<p>The debugger allows executing arbitrary Python code from the browser. It is protected by a pin, but still represents a major security risk. Do not run the development server or debugger in a production environment.</p>
+<p>To enable debug mode, use the <code>--debug</code> option.</p>
+<pre><code class="language-text">$ flask --app hello run --debug
+ * Serving Flask app 'hello'
+ * Debug mode: on
+ * Running on http://127.0.0.1:5000 (Press CTRL+C to quit)
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: nnn-nnn-nnn
+</code></pre>
+<p>/server and /cli for information about running in debug mode.</p>
+<p>/debugging for information about using the built-in debugger and other debuggers.</p>
+<p>/logging and /errorhandling to log errors and display nice error pages.</p>
+<h3 id="ref-45-html-escaping">HTML Escaping</h3>
+<p>When returning HTML (the default response type in Flask), any user-provided values rendered in the output must be escaped to protect from injection attacks. HTML templates rendered with Jinja, introduced later, will do this automatically.</p>
+<p>markupsafe.escape, shown here, can be used manually. It is omitted in most examples for brevity, but you should always be aware of how you're using untrusted data.</p>
+<pre><code class="language-python">from flask import request
+from markupsafe import escape
+
+@app.route("/hello")
+def hello():
+    name = request.args.get("name", "Flask")
+    return f"Hello, {escape(name)}!"
+</code></pre>
+<p>If a user submits <code>/hello?name=</code>, escaping causes it to be rendered as text, rather than running the script in the user's browser.</p>
+<h3 id="ref-46-routing">Routing</h3>
+<p>Modern web applications use meaningful URLs to help users. Users are more likely to like a page and come back if the page uses a meaningful URL they can remember and use to directly visit a page.</p>
+<p>You can do more! You can make parts of the URL dynamic and attach multiple rules to a function.</p>
+<p>The canonical URL for the <code>projects</code> endpoint has a trailing slash. It's similar to a folder in a file system. If you access the URL without a trailing slash (<code>/projects</code>), Flask redirects you to the canonical URL with the trailing slash (<code>/projects/</code>).</p>
+<p>The canonical URL for the <code>about</code> endpoint does not have a trailing slash. It's similar to the pathname of a file. Accessing the URL with a trailing slash (<code>/about/</code>) produces a 404 "Not Found" error. This helps keep URLs unique for these resources, which helps search engines avoid indexing the same page twice.</p>
+<p>with app.test_request_context(): print(url_for('index')) print(url_for('login')) print(url_for('login', next='/')) print(url_for('profile', username='John Doe'))</p>
+<pre><code>
+</code></pre>
+<p>/ /login /login?next=/ /user/John%20Doe</p>
+<pre><code>HTTP Methods
+</code></pre>
+<p>Web applications use different HTTP methods when accessing URLs. You should familiarize yourself with the HTTP methods as you work with Flask. By default, a route only answers to <code>GET</code> requests. You can use the <code>methods</code> argument of the flask.Flask.route decorator to handle different HTTP methods.</p>
+<p>You can also separate views for different methods into different functions. Flask provides a shortcut for decorating such routes with flask.Flask.get, flask.Flask.post, etc. for each common HTTP method.</p>
+<pre><code class="language-python">@app.get('/login')
+def login_get():
+    return show_the_login_form()
+
+@app.post('/login')
+def login_post():
+    return do_the_login()
+</code></pre>
+<p>If <code>GET</code> is present, Flask automatically adds support for the <code>HEAD</code> method and handles <code>HEAD</code> requests according to the <code>HTTP RFC</code>_. Likewise, <code>OPTIONS</code> is automatically implemented for you.</p>
+<h3 id="ref-47-static-files">Static Files</h3>
+<p>Dynamic web applications also need static files. That's usually where the CSS and JavaScript files are coming from. Ideally your web server is configured to serve them for you, but during development Flask can do that as well. Just create a folder called static in your package or next to your module and it will be available at <code>/static</code> on the application.</p>
+<p>url_for('static', filename='style.css')</p>
+<p>The file has to be stored on the filesystem as static/style.css.</p>
+<h3 id="ref-48-rendering-templates">Rendering Templates</h3>
+<p>Generating HTML from within Python is not fun, and actually pretty cumbersome because you have to do the HTML escaping on your own to keep the application secure. Because of that Flask configures the Jinja template engine for you automatically.</p>
+<p>Templates can be used to generate any type of text file. For web applications, you'll primarily be generating HTML pages, but you can also generate markdown, plain text for emails, and anything else.</p>
+<p>For a reference to HTML, CSS, and other web APIs, use the <code>MDN Web Docs</code>_.</p>
+<p>/application.py /templates /hello.html</p>
+<p>/application /init.py /templates /hello.html</p>
+<h2 id="ref-49-async-await">Async await</h2>
+<p><a href="https://github.com/pallets/flask/blob/main/docs/async-await.rst">Source · pallets/flask</a></p>
+<h3 id="ref-50-using-async-and-await">Using async and await</h3>
+<p>Routes, error handlers, before request, after request, and teardown functions can all be coroutine functions if Flask is installed with the <code>async</code> extra (<code>pip install flask[async]</code>). This allows views to be defined with <code>async def</code> and use <code>await</code>.</p>
+<pre><code class="language-python">@app.route("/get-data")
+async def get_data():
+    data = await async_db_query(...)
+    return jsonify(data)
+</code></pre>
+<p>Pluggable class-based views also support handlers that are implemented as coroutines. This applies to the flask.views.View.dispatch_request method in views that inherit from the flask.views.View class, as well as all the HTTP method handlers in views that inherit from the flask.views.MethodView class.</p>
+<h3 id="ref-51-performance">Performance</h3>
+<p>Async functions require an event loop to run. Flask, as a WSGI application, uses one worker to handle one request/response cycle. When a request comes in to an async view, Flask will start an event loop in a thread, run the view function there, then return the result.</p>
+<p>Each request still ties up one worker, even for async views. The upside is that you can run async code within a view, for example to make multiple concurrent database queries, HTTP requests to an external API, etc. However, the number of requests your application can handle at one time will remain the same.</p>
+<p>Async is not inherently faster than sync code. Async is beneficial when performing concurrent IO-bound tasks, but will probably not improve CPU-bound tasks. Traditional Flask views will still be appropriate for most use cases, but Flask's async support enables writing and using code that wasn't possible natively before.</p>
+<h3 id="ref-52-background-tasks">Background tasks</h3>
+<p>Async functions will run in an event loop until they complete, at which stage the event loop will stop. This means any additional spawned tasks that haven't completed when the async function completes will be cancelled. Therefore you cannot spawn background tasks, for example via <code>asyncio.create_task</code>.</p>
+<p>If you wish to use background tasks it is best to use a task queue to trigger background work, rather than spawn tasks in a view function. With that in mind you can spawn asyncio tasks by serving Flask with an ASGI server and utilising the asgiref WsgiToAsgi adapter as described in deploying/asgi. This works as the adapter creates an event loop that runs continually.</p>
+<h3 id="ref-53-when-to-use-quart-instead">When to use Quart instead</h3>
+<p>Flask's async support is less performant than async-first frameworks due to the way it is implemented. If you have a mainly async codebase it would make sense to consider <code>Quart</code><em>. Quart is a reimplementation of Flask based on the <code>ASGI</code></em> standard instead of WSGI. This allows it to handle many concurrent requests, long running requests, and websockets without requiring multiple worker processes or threads.</p>
+<p>It has also already been possible to run Flask with Gevent to get many of the benefits of async request handling. Gevent patches low-level Python functions to accomplish this, whereas <code>async</code>/<code>await</code> and ASGI use standard, modern Python capabilities. Deciding whether you should use gevent with Flask, or Quart, or something else is ultimately up to understanding the specific needs of your project.</p>
+<h3 id="ref-54-extensions">Extensions</h3>
+<p>Flask extensions predating Flask's async support do not expect async views. If they provide decorators to add functionality to views, those will probably not work with async views because they will not await the function or be awaitable. Other functions they provide will not be awaitable either and will probably be blocking if called within an async view.</p>
+<p>Check the changelog of the extension you want to use to see if they've implemented async support, or make a feature request or PR to them.</p>
+<h3 id="ref-55-other-event-loops">Other event loops</h3>
+<p>At the moment Flask only supports asyncio. It's possible to override flask.Flask.ensure_sync to change how async functions are wrapped to use a different library. See gevent-asyncio for an example.</p>
+<h2 id="ref-56-errorhandling">Errorhandling</h2>
+<p><a href="https://github.com/pallets/flask/blob/main/docs/errorhandling.rst">Source · pallets/flask</a></p>
+<h3 id="ref-57-handling-application-errors">Handling Application Errors</h3>
+<p>the client terminated the request early and the application was still reading from the incoming data</p>
+<p>the database server was overloaded and could not handle the query</p>
+<p>a filesystem is full</p>
+<p>a hard drive crashed</p>
+<p>a backend server overloaded</p>
+<p>a programming error in a library you are using</p>
+<p>network connection of the server to another system failed</p>
+<p>And that's just a small sample of issues you could be facing. So how do we deal with that sort of problem? By default if your application runs in production mode, and an exception is raised Flask will display a very simple page for you and log the exception to the flask.Flask.logger.</p>
+<p>But there is more you can do, and we will cover some better setups to deal with errors including custom exceptions and 3rd party tools.</p>
+<h3 id="ref-58-error-logging-tools">Error Logging Tools</h3>
+<p>Sending error mails, even if just for critical ones, can become overwhelming if enough users are hitting the error and log files are typically never looked at. This is why we recommend using Sentry for dealing with application errors. It's available as a source-available project on GitHub and is also available as a hosted version which you can try for free. Sentry aggregates duplicate errors, captures the full stack trace and local variables for debugging, and sends you mails based on new errors or frequency thresholds.</p>
+<p>To use Sentry you need to install the <code>sentry-sdk</code> client with extra <code>flask</code> dependencies.</p>
+<pre><code class="language-text">$ pip install sentry-sdk[flask]
+</code></pre>
+<p>And then add this to your Flask app:</p>
+<pre><code class="language-python">import sentry_sdk
+from sentry_sdk.integrations.flask import FlaskIntegration
+
+sentry_sdk.init('YOUR_DSN_HERE', integrations=[FlaskIntegration()])
+</code></pre>
+<p>The <code>YOUR_DSN_HERE</code> value needs to be replaced with the DSN value you get from your Sentry installation.</p>
+<p>After installation, failures leading to an Internal Server Error are automatically reported to Sentry and from there you can receive error notifications.</p>
+<p>Sentry also supports catching errors from a worker queue (RQ, Celery, etc.) in a similar fashion. See the Python SDK docs for more information.</p>
+<h3 id="ref-59-error-handlers">Error Handlers</h3>
+<p>When an error occurs in Flask, an appropriate HTTP status code will be returned. 400-499 indicate errors with the client's request data, or about the data requested. 500-599 indicate errors with the server or application itself.</p>
+<p>You might want to show custom error pages to the user when an error occurs. This can be done by registering error handlers.</p>
+<p>An error handler is a function that returns a response when a type of error is raised, similar to how a view is a function that returns a response when a request URL is matched. It is passed the instance of the error being handled, which is most likely a werkzeug.exceptions.HTTPException.</p>
+<p>The status code of the response will not be set to the handler's code. Make sure to provide the appropriate HTTP status code when returning a response from a handler.</p>
+<pre><code>Register handlers by decorating a function with
+:meth:`~flask.Flask.errorhandler`. Or use
+:meth:`~flask.Flask.register_error_handler` to register the function later.
+Remember to set the error code when returning the response.
+</code></pre>
+<h3 id="ref-60-or-without-the-decorator">or, without the decorator</h3>
+<p>class InsufficientStorage(werkzeug.exceptions.HTTPException): code = 507 description = 'Not enough storage space.'</p>
+<pre><code>Handlers can be registered for any exception class, not just
+:exc:`~werkzeug.exceptions.HTTPException` subclasses or HTTP status
+codes. Handlers can be registered for a specific class, or for all subclasses
+of a parent class.
+
+
+Handling
+</code></pre>
+<p>When building a Flask application you <em>will</em> run into exceptions. If some part of your code breaks while handling a request (and you have no error handlers registered), a "500 Internal Server Error" (werkzeug.exceptions.InternalServerError) will be returned by default. Similarly, "404 Not Found" (werkzeug.exceptions.NotFound) error will occur if a request is sent to an unregistered route. If a route receives an unallowed request method, a "405 Method Not Allowed" (werkzeug.exceptions.MethodNotAllowed) will be raised. These are all subclasses of werkzeug.exceptions.HTTPException and are provided by default in Flask.</p>
+<p>Flask gives you the ability to raise any HTTP exception registered by Werkzeug. However, the default HTTP exceptions return simple exception pages. You might want to show custom error pages to the user when an error occurs. This can be done by registering error handlers.</p>
+<p>When Flask catches an exception while handling a request, it is first looked up by code. If no handler is registered for the code, Flask looks up the error by its class hierarchy; the most specific handler is chosen. If no handler is registered, werkzeug.exceptions.HTTPException subclasses show a generic message about their code, while other exceptions are converted to a generic "500 Internal Server Error".</p>
+<p>For example, if an instance of ConnectionRefusedError is raised, and a handler is registered for ConnectionError and ConnectionRefusedError, the more specific ConnectionRefusedError handler is called with the exception instance to generate the response.</p>
+<p>Handlers registered on the blueprint take precedence over those registered globally on the application, assuming a blueprint is handling the request that raises the exception. However, the blueprint cannot handle 404 routing errors because the 404 occurs at the routing level before the blueprint can be determined.</p>
+<pre><code>It is possible to register error handlers for very generic base classes
+such as ``HTTPException`` or even ``Exception``. However, be aware that
+these will catch more than you might expect.
+
+For example, an error handler for ``HTTPException`` might be useful for turning
+the default HTML errors pages into JSON. However, this
+handler will trigger for things you don't cause directly, such as 404
+and 405 errors during routing. Be sure to craft your handler carefully
+so you don't lose information about the HTTP error.
+</code></pre>
+<h3 id="ref-61-replace-the-body-with-json">replace the body with JSON</h3>
+<p>response.data = json.dumps({ "code": e.code, "name": e.name, "description": e.description, }) response.content_type = "application/json" return response</p>
+<pre><code>An error handler for ``Exception`` might seem useful for changing how
+all errors, even unhandled ones, are presented to the user. However,
+this is similar to doing ``except Exception:`` in Python, it will
+capture *all* otherwise unhandled errors, including all HTTP status
+codes.
+
+In most cases it will be safer to register handlers for more
+specific exceptions. Since ``HTTPException`` instances are valid WSGI
+responses, you could also pass them through directly.
+</code></pre>
+<p>from werkzeug.exceptions import HTTPException</p>
+<h3 id="ref-62-pass-through-http-errors">pass through HTTP errors</h3>
+<p>if isinstance(e, HTTPException): return e</p>
+<p>When there is no error handler registered for an exception, a 500 Internal Server Error will be returned instead. See flask.Flask.handle_exception for information about this behavior.</p>
+<p>If there is an error handler registered for <code>InternalServerError</code>, this will be invoked. As of Flask 1.1.0, this error handler will always be passed an instance of <code>InternalServerError</code>, not the original unhandled error.</p>
+<p>The original error is available as <code>e.original_exception</code>.</p>
+<p>An error handler for "500 Internal Server Error" will be passed uncaught exceptions in addition to explicit 500 errors. In debug mode, a handler for "500 Internal Server Error" will not be used. Instead, the interactive debugger will be shown.</p>
+<h3 id="ref-63-custom-error-pages">Custom Error Pages</h3>
+<p>Sometimes when building a Flask application, you might want to raise a werkzeug.exceptions.HTTPException to signal to the user that something is wrong with the request. Fortunately, Flask comes with a handy flask.abort function that aborts a request with a HTTP error from werkzeug as desired. It will also provide a plain black and white error page for you with a basic description, but nothing fancy.</p>
+<p>Depending on the error code it is less or more likely for the user to actually see such an error.</p>
+<p>Consider the code below, we might have a user profile route, and if the user fails to pass a username we can raise a "400 Bad Request". If the user passes a username and we can't find it, we raise a "404 Not Found".</p>
+<pre><code class="language-python">from flask import abort, render_template, request
+
+# a username needs to be supplied in the query args
+# a successful request would be like /profile?username=jack
+@app.route("/profile")
+def user_profile():
+    username = request.args.get("username")
+    # if a username isn't supplied in the request, return a 400 bad request
+    if username is None:
+        abort(400)
+
+    user = get_user(username=username)
+    # if a user can't be found by their username, return 404 not found
+    if user is None:
+        abort(404)
+
+    return render_template("profile.html", user=user)
+</code></pre>
+<h2 id="ref-64-views-docs">Views · Docs</h2>
+<p><a href="https://github.com/pallets/flask/blob/main/docs/tutorial/views.rst">Source · pallets/flask</a></p>
+<h3 id="ref-65-blueprints-and-views">Blueprints and Views</h3>
+<p>A view function is the code you write to respond to requests to your application. Flask uses patterns to match the incoming request URL to the view that should handle it. The view returns data that Flask turns into an outgoing response. Flask can also go the other direction and generate a URL to a view based on its name and arguments.</p>
+<h3 id="ref-66-create-a-blueprint">Create a Blueprint</h3>
+<p>A Blueprint is a way to organize a group of related views and other code. Rather than registering views and other code directly with an application, they are registered with a blueprint. Then the blueprint is registered with the application when it is available in the factory function.</p>
+<p>Flaskr will have two blueprints, one for authentication functions and one for the blog posts functions. The code for each blueprint will go in a separate module. Since the blog needs to know about authentication, you'll write the authentication one first.</p>
+<pre><code class="language-python">
+import functools
+
+from flask import (
+    Blueprint, flash, g, redirect, render_template, request, session, url_for
+)
+from werkzeug.security import check_password_hash, generate_password_hash
+
+from flaskr.db import get_db
+
+bp = Blueprint('auth', __name__, url_prefix='/auth')
+</code></pre>
+<p>This creates a Blueprint named <code>'auth'</code>. Like the application object, the blueprint needs to know where it's defined, so <code>name</code> is passed as the second argument. The <code>url_prefix</code> will be prepended to all the URLs associated with the blueprint.</p>
+<p>The authentication blueprint will have views to register new users and to log in and log out.</p>
+<p>When the user visits the <code>/auth/register</code> URL, the <code>register</code> view will return <code>HTML</code>_ with a form for them to fill out. When they submit the form, it will validate their input and either show the form again with an error message or create the new user and go to the login page.</p>
+<p>db.execute takes a SQL query with <code>?</code> placeholders for any user input, and a tuple of values to replace the placeholders with. The database library will take care of escaping the values so you are not vulnerable to a <em>SQL injection attack</em>.</p>
+<p>For security, passwords should never be stored in the database directly. Instead, werkzeug.security.generate_password_hash is used to securely hash the password, and that hash is stored. Since this query modifies data, db.commit() needs to be called afterwards to save the changes.</p>
+<p>An sqlite3.IntegrityError will occur if the username already exists, which should be shown to the user as another validation error.</p>
+<h3 id="ref-67-login">Login</h3>
+<p>This view follows the same pattern as the <code>register</code> view above.</p>
+<p>sqlite3.Cursor.fetchone returns one row from the query. If the query returned no results, it returns <code>None</code>. Later, sqlite3.Cursor.fetchall will be used, which returns a list of all results.</p>
+<p>Now that the user's <code>id</code> is stored in the.session, it will be available on subsequent requests. At the beginning of each request, if a user is logged in their information should be loaded and made available to other views.</p>
+<pre><code class="language-python">
+@bp.before_app_request
+def load_logged_in_user():
+    user_id = session.get('user_id')
+
+    if user_id is None:
+        g.user = None
+    else:
+        g.user = get_db().execute(
+            'SELECT * FROM user WHERE id = ?', (user_id,)
+        ).fetchone()
+</code></pre>
+<p>bp.before_app_request() registers a function that runs before the view function, no matter what URL is requested. <code>load_logged_in_user</code> checks if a user id is stored in the.session and gets that user's data from the database, storing it on g.user, which lasts for the length of the request. If there is no user id, or if the id doesn't exist, <code>g.user</code> will be <code>None</code>.</p>
+<h3 id="ref-68-logout">Logout</h3>
+<p>To log out, you need to remove the user id from the.session. Then <code>load_logged_in_user</code> won't load a user on subsequent requests.</p>
+<pre><code class="language-python">
+@bp.route('/logout')
+def logout():
+    session.clear()
+    return redirect(url_for('index'))
+</code></pre>
+<h3 id="ref-69-require-authentication-in-other-views">Require Authentication in Other Views</h3>
+<p>This decorator returns a new view function that wraps the original view it's applied to. The new function checks if a user is loaded and redirects to the login page otherwise. If a user is loaded the original view is called and continues normally. You'll use this decorator when writing the blog views.</p>
+<h3 id="ref-70-endpoints-and-urls">Endpoints and URLs</h3>
+<p>The url_for function generates the URL to a view based on a name and arguments. The name associated with a view is also called the <em>endpoint</em>, and by default it's the same as the name of the view function.</p>
+<p>For example, the <code>hello()</code> view that was added to the app factory earlier in the tutorial has the name <code>'hello'</code> and can be linked to with <code>url_for('hello')</code>. If it took an argument, which you'll see later, it would be linked to using <code>url_for('hello', who='World')</code>.</p>
+<p>When using a blueprint, the name of the blueprint is prepended to the name of the function, so the endpoint for the <code>login</code> function you wrote above is <code>'auth.login'</code> because you added it to the <code>'auth'</code> blueprint.</p>
+<h2 id="ref-71-database">Database</h2>
+<p><a href="https://github.com/pallets/flask/blob/main/docs/tutorial/database.rst">Source · pallets/flask</a></p>
+<h3 id="ref-72-define-and-access-the-database">Define and Access the Database</h3>
+<p>The application will use a <code>SQLite</code>_ database to store users and posts. Python comes with built-in support for SQLite in the sqlite3 module.</p>
+<p>SQLite is convenient because it doesn't require setting up a separate database server and is built-in to Python. However, if concurrent requests try to write to the database at the same time, they will slow down as each write happens sequentially. Small applications won't notice this. Once you become big, you may want to switch to a different database.</p>
+<p>The tutorial doesn't go into detail about SQL. If you are not familiar with it, the SQLite docs describe the <code>language</code>_.</p>
+<h3 id="ref-73-connect-to-the-database">Connect to the Database</h3>
+<p>The first thing to do when working with a SQLite database (and most other Python database libraries) is to create a connection to it. Any queries and operations are performed using the connection, which is closed after the work is finished.</p>
+<p>In web applications this connection is typically tied to the request. It is created at some point when handling a request, and closed before the response is sent.</p>
+<p>.g is a special object that is unique for each request. It is used to store data that might be accessed by multiple functions during the request. The connection is stored and reused instead of creating a new connection if <code>get_db</code> is called a second time in the same request.</p>
+<p>.current_app is another special object that points to the Flask application handling the request. Since you used an application factory, there is no application object when writing the rest of your code. <code>get_db</code> will be called when the application has been created and is handling a request, so.current_app can be used.</p>
+<p>sqlite3.connect establishes a connection to the file pointed at by the <code>DATABASE</code> configuration key. This file doesn't have to exist yet, and won't until you initialize the database later.</p>
+<p>sqlite3.Row tells the connection to return rows that behave like dicts. This allows accessing the columns by name.</p>
+<p><code>close_db</code> checks if a connection was created by checking if <code>g.db</code> was set. If the connection exists, it is closed. Further down you will tell your application about the <code>close_db</code> function in the application factory so that it is called after each request.</p>
+<h3 id="ref-74-create-the-tables">Create the Tables</h3>
+<p>Add the Python functions that will run these SQL commands to the <code>db.py</code> file:</p>
+<pre><code class="language-python">
+def init_db():
+    db = get_db()
+
+    with current_app.open_resource('schema.sql') as f:
+        db.executescript(f.read().decode('utf8'))
+
+
+@click.command('init-db')
+def init_db_command():
+    """Clear the existing data and create new tables."""
+    init_db()
+    click.echo('Initialized the database.')
+
+
+sqlite3.register_converter(
+    "timestamp", lambda v: datetime.fromisoformat(v.decode())
+)
+</code></pre>
+<p>open_resource() opens a file relative to the <code>flaskr</code> package, which is useful since you won't necessarily know where that location is when deploying the application later. <code>get_db</code> returns a database connection, which is used to execute the commands read from the file.</p>
+<p>click.command defines a command line command called <code>init-db</code> that calls the <code>init_db</code> function and shows a success message to the user. You can read /cli to learn more about writing commands.</p>
+<p>The call to sqlite3.register_converter tells Python how to interpret timestamp values in the database. We convert the value to a datetime.datetime.</p>
+<h3 id="ref-75-register-with-the-application">Register with the Application</h3>
+<p>The <code>close_db</code> and <code>init_db_command</code> functions need to be registered with the application instance; otherwise, they won't be used by the application. However, since you're using a factory function, that instance isn't available when writing the functions. Instead, write a function that takes an application and does the registration.</p>
+<pre><code class="language-python">
+def init_app(app):
+    app.teardown_appcontext(close_db)
+    app.cli.add_command(init_db_command)
+</code></pre>
+<p>app.teardown_appcontext() tells Flask to call that function when cleaning up after returning the response.</p>
+<p>app.cli.add_command() adds a new command that can be called with the <code>flask</code> command.</p>
+<h3 id="ref-76-initialize-the-database-file">Initialize the Database File</h3>
+<p>There will now be a <code>flaskr.sqlite</code> file in the <code>instance</code> folder in your project.</p>
+<h2 id="ref-77-templates">Templates</h2>
+<p><a href="https://github.com/pallets/flask/blob/main/docs/tutorial/templates.rst">Source · pallets/flask</a></p>
+<p>You've written the authentication views for your application, but if you're running the server and try to go to any of the URLs, you'll see a <code>TemplateNotFound</code> error. That's because the views are calling render_template, but you haven't written the templates yet. The template files will be stored in the <code>templates</code> directory inside the <code>flaskr</code> package.</p>
+<p>Templates are files that contain static data as well as placeholders for dynamic data. A template is rendered with specific data to produce a final document. Flask uses the <code>Jinja</code>_ template library to render templates.</p>
+<p>In your application, you will use templates to render <code>HTML</code>_ which will display in the user's browser. In Flask, Jinja is configured to <em>autoescape</em> any data that is rendered in HTML templates. This means that it's safe to render user input; any characters they've entered that could mess with the HTML, such as <code>&amp;lt;</code> and <code>&amp;gt;</code> will be <em>escaped</em> with <em>safe</em> values that look the same in the browser but don't cause unwanted effects.</p>
+<p>Jinja looks and behaves mostly like Python. Special delimiters are used to distinguish Jinja syntax from the static data in the template. Anything between <code> </code> is an expression that will be output to the final document. <code> </code> denotes a control flow statement like <code>if</code> and <code>for</code>. Unlike Python, blocks are denoted by start and end tags rather than indentation since static text within a block could change indentation.</p>
+<h3 id="ref-78-the-base-layout">The Base Layout</h3>
+<p>Each page in the application will have the same basic layout around a different body. Instead of writing the entire HTML structure in each template, each template will <em>extend</em> a base template and override specific sections.</p>
+<p>.g is automatically available in templates. Based on if <code>g.user</code> is set (from <code>load_logged_in_user</code>), either the username and a log out link are displayed, or links to register and log in are displayed. url_for is also automatically available, and is used to generate URLs to views instead of writing them out manually.</p>
+<p>After the page title, and before the content, the template loops over each message returned by get_flashed_messages. You used flash in the views to show error messages, and this is the code that will display them.</p>
+<p>The base template is directly in the <code>templates</code> directory. To keep the others organized, the templates for a blueprint will be placed in a directory with the same name as the blueprint.</p>
+<h3 id="ref-79-register">Register</h3>
+<p><code> </code> tells Jinja that this template should replace the blocks from the base template. All the rendered content must appear inside <code> </code> tags that override blocks from the base template.</p>
+<p>A useful pattern used here is to place <code> </code> inside <code> </code>. This will set the title block and then output the value of it into the header block, so that both the window and page share the same title without writing it twice.</p>
+<p>The <code>input</code> tags are using the <code>required</code> attribute here. This tells the browser not to submit the form until those fields are filled in. If the user is using an older browser that doesn't support that attribute, or if they are using something besides a browser to make requests, you still want to validate the data in the Flask view. It's important to always fully validate the data on the server, even if the client does some validation as well.</p>
+<h3 id="ref-80-log-in">Log In</h3>
+<p>This is identical to the register template except for the title and submit button.</p>
+<h3 id="ref-81-register-a-user">Register A User</h3>
+<p>Try clicking the "Register" button without filling out the form and see that the browser shows an error message. Try removing the <code>required</code> attributes from the <code>register.html</code> template and click "Register" again. Instead of the browser showing an error, the page will reload and the error from flash in the view will be shown.</p>
+<p>Fill out a username and password and you'll be redirected to the login page. Try entering an incorrect username, or the correct username and incorrect password. If you log in you'll get an error because there's no <code>index</code> view to redirect to yet.</p>
+<h2 id="ref-82-appfactories">Appfactories</h2>
+<p><a href="https://github.com/pallets/flask/blob/main/docs/patterns/appfactories.rst">Source · pallets/flask</a></p>
+<h3 id="ref-83-application-factories">Application Factories</h3>
+<p>If you are already using packages and blueprints for your application (/blueprints) there are a couple of really nice ways to further improve the experience. A common pattern is creating the application object when the blueprint is imported. But if you move the creation of this object into a function, you can then create multiple instances of this app later.</p>
+<p>So why would you want to do this?</p>
+<p>Testing. You can have instances of the application with different settings to test every case.</p>
+<p>Multiple instances. Imagine you want to run different versions of the same application. Of course you could have multiple instances with different configs set up in your webserver, but if you use factories, you can have multiple instances of the same application running in the same application process which can be handy.</p>
+<p>So how would you then actually implement that?</p>
+<h3 id="ref-84-basic-factories">Basic Factories</h3>
+<p>from yourapplication.model import db db.init_app(app)</p>
+<p>Here we look up the name of a template in the config.</p>
+<p>It's preferable to create your extensions and app factories so that the extension object does not initially get bound to the application.</p>
+<p>Using this design pattern, no application-specific state is stored on the extension object, so one extension object can be used for multiple apps.</p>
+<h3 id="ref-85-using-applications">Using Applications</h3>
+<p>To run such an application, you can use the flask command:</p>
+<pre><code class="language-text">$ flask --app hello run
+</code></pre>
+<p>Flask will automatically detect the factory if it is named <code>create_app</code> or <code>make_app</code> in <code>hello</code>. You can also pass arguments to the factory like this:</p>
+<pre><code class="language-text">$ flask --app 'hello:create_app(local_auth=True)' run
+</code></pre>
+<p>Then the <code>create_app</code> factory in <code>hello</code> is called with the keyword argument <code>local_auth=True</code>. See /cli for more detail.</p>
+<h3 id="ref-86-factory-improvements">Factory Improvements</h3>
+<p>Make it possible to pass in configuration values for unit tests so that you don't have to create config files on the filesystem.</p>
+<p>Call a function from a blueprint when the application is setting up so that you have a place to modify attributes of the application (like hooking in before/after request handlers etc.)</p>
+<p>Add in WSGI middlewares when the application is being created if necessary.</p>
+<h2 id="ref-87-sources-and-reuse">Sources and reuse</h2>
+<p>The extended reference contains selected passages from the projects below. The excerpts have been reorganized, shortened and reformatted for CheatNotes. Their original authors retain copyright. Each adapted portion follows the license listed for its source. The starter examples and practice exercise are separate from those excerpts.</p>
+<ul>
+<li>pallets/flask contributors — BSD</li>
+</ul>
+<p><a href="SOURCES.txt">Source list</a> · <a href="reference-sources.zip">License notices and source materials</a></p>
+
+<!-- POST BODY END -->
+</div>
+<nav class="more-guides" aria-label="Related guides"><strong>More in Frameworks</strong><div><a href="../laravel/">Laravel ↗</a><a href="../rails/">Ruby on Rails ↗</a><a href="../spring-boot/">Spring Boot ↗</a><a href="../../#cat-7">View all 20</a></div></nav><div class="neighbors" role="navigation" aria-label="Adjacent cheat sheets"><a rel="prev" href="../fastify/"><small>← Previous</small><strong>Fastify</strong><span>Frameworks</span></a><a rel="next" href="../flutter/"><small>Next →</small><strong>Flutter</strong><span>Frameworks</span></a></div><a class="back" href="../../#library">← All cheat sheets</a></div>
+<aside id="outline"><b data-i="onThisPage">On this page</b><a href="#command-guide">Flask commands</a><a href="#working-examples">Working examples</a><a href="#quick-reference">Quick reference</a><a href="#create-the-project">Create the project</a><a href="#group-routes-with-a-blueprint">Group routes with a blueprint</a><a href="#serve-a-template">Serve a template</a><a href="#request-timing">Request timing</a><a href="#factory-test">Factory test</a><a href="#exercise-the-http-contract">Exercise the HTTP contract</a><a href="#troubleshooting">Troubleshooting</a><a href="#further-reading">Further reading</a><a href="#ref-1-practice-lab">Practice lab</a><a href="#ref-3-flask-reference">Flask reference</a><a href="#ref-4-views">Views</a><a href="#ref-12-config">Config</a><a href="#ref-17-docs-testing">Docs · Testing</a><a href="#ref-27-appcontext">Appcontext</a><a href="#ref-35-blueprints">Blueprints</a><a href="#ref-42-quickstart">Quickstart</a><a href="#ref-49-async-await">Async await</a><a href="#ref-56-errorhandling">Errorhandling</a><a href="#ref-64-views-docs">Views · Docs</a><a href="#ref-71-database">Database</a><a href="#ref-77-templates">Templates</a><a href="#ref-82-appfactories">Appfactories</a><a href="#ref-87-sources-and-reuse">Sources and reuse</a></aside></div>
+<div class="floats"><button class="settings" aria-label="Reading settings" title="Settings"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 7h5m4 0h11M2 17h11m4 0h5"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg></button><a href="#top" aria-label="Back to top">↑</a></div>
+<dialog id="prefs"><div class="cap"><strong data-i="settings">Settings</strong><button data-close aria-label="Close">✕</button></div><div id="options"></div></dialog>
+<dialog id="zoom"><button data-close aria-label="Close">✕</button><img alt="Expanded diagram"></dialog>
+</main>
+<footer><div class="wrap"><div class="columns"><div><a class="brand" href="../../"><img src="../../assets/mark.svg" width="36" height="36" alt="">CheatNotes</a><p>Open-source references for programming, databases, and security.</p><a href="mailto:awjunaid@proton.me">awjunaid@proton.me</a></div><div><h2>Explore</h2><a href="../../#library">Cheat sheets</a><a href="../../#bookmarks">Bookmarks</a><a href="../../about/">About us</a></div><div><h2>Community</h2><a href="../../contribution/">Contribute</a><a href="../../contact/">Contact</a><a href="https://github.com/cheatnotes/cheatnotes">GitHub ↗</a></div><div><h2>Policies</h2><a href="../../privacy-policy/">Privacy policy</a><a href="../../terms-and-conditions/">Terms and conditions</a><a href="https://github.com/cheatnotes/cheatnotes/blob/main/SECURITY.md">Security policy ↗</a></div></div><div class="bottom"><span>© <span id="year">2026</span> Cheat Notes For Dummies</span><div><button id="sharelink">Copy page link</button><a href="#top">Back to top ↑</a></div></div></div></footer><div role="status" id="toast"></div><script defer src="../../assets/common.js"></script>
+<script src="../../assets/vendor/purify.js"></script>
+<script src="../../assets/vendor/marked.js"></script>
+<script src="../../assets/markdown.js"></script>
+<script src="../../assets/reader.js"></script><script>if(location.protocol==='file:')for(const a of document.links){const h=a.getAttribute('href');if(h && /^\.\.?\/[^#]*\/(?:#.*)?$|^\.\.?\/?(?:#.*)?$/.test(h))a.href=h.replace(/\/(?=#|$)/,'/index.html')}</script><script src="../../assets/header.js"></script><script src="../../assets/commands.js"></script><a class="support-fallback" href="https://www.buymeacoffee.com/awjunaid" target="_blank" rel="noopener noreferrer">Buy me a coffee ↗</a>
+<script defer data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="awjunaid" data-description="Support me on Buy me a coffee!" data-message="Support my work and help me create more free cybersecurity, programming, and technical resources." data-color="#FF5F5F" data-position="Right" data-x_margin="18" data-y_margin="18"></script></body></html>

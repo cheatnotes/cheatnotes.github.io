@@ -1,0 +1,1430 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="tR05lOekMlvyW2aQhkb6RSHb5uMJy-KS9ENMnnBA7nk" />
+<meta name="msvalidate.01" content="C478675322B3A175B29EBD6032D910E5" />
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TB678975"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Express.js Cheat Sheet | CheatNotes</title>
+<meta name="description" content="Express.js cheat sheet. Build an Express 5 JSON API with middleware, routes, validation, error handlers and integration tests.">
+<link rel="canonical" href="https://cheatnotes.github.io/cheatsheets/express/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="theme-color" content="#f2fcf6">
+<meta name="application-name" content="CheatNotes">
+<meta name="author" content="CheatNotes">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="CheatNotes">
+<meta property="og:url" content="https://cheatnotes.github.io/cheatsheets/express/">
+<meta property="og:title" content="Express.js Cheat Sheet | CheatNotes">
+<meta property="og:description" content="Express.js cheat sheet. Build an Express 5 JSON API with middleware, routes, validation, error handlers and integration tests.">
+<meta property="og:image" content="https://cheatnotes.github.io/social-images/express.png">
+<meta property="og:image:secure_url" content="https://cheatnotes.github.io/social-images/express.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Express.js Cheat Sheet by CheatNotes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Express.js Cheat Sheet | CheatNotes">
+<meta name="twitter:description" content="Express.js cheat sheet. Build an Express 5 JSON API with middleware, routes, validation, error handlers and integration tests.">
+<meta name="twitter:image" content="https://cheatnotes.github.io/social-images/express-twitter.png">
+<meta name="twitter:image:alt" content="Express.js Cheat Sheet by CheatNotes">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Express.js Cheat Sheet", "description": "Express.js cheat sheet. Build an Express 5 JSON API with middleware, routes, validation, error handlers and integration tests.", "url": "https://cheatnotes.github.io/cheatsheets/express/", "mainEntityOfPage": "https://cheatnotes.github.io/cheatsheets/express/", "author": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/"}, "image": "https://cheatnotes.github.io/social-images/express.png", "inLanguage": "en", "keywords": ["Express.js Cheat Sheet", "Frameworks", "Express.js examples", "Express.js reference"], "articleSection": "Frameworks", "publisher": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/", "logo": "https://cheatnotes.github.io/assets/apple-touch-icon.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CheatNotes", "item": "https://cheatnotes.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Frameworks", "item": "https://cheatnotes.github.io/#cat-7"}, {"@type": "ListItem", "position": 3, "name": "Express.js Cheat Sheet", "item": "https://cheatnotes.github.io/cheatsheets/express/"}]}]}</script>
+<link rel="stylesheet" href="../../assets/site.css"><meta name="keywords" content="Express.js Cheat Sheet, Frameworks, Express.js examples, Express.js reference"><link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/markdown.css">
+<link rel="stylesheet" href="../../assets/header.css">
+<link rel="stylesheet" href="../../assets/commands.css"></head>
+<body id="top">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TB678975" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<header class="mast"><div class="wrap">
+<a class="brand" href="../../" aria-label="CheatNotes home"><img src="../../assets/mark.svg" width="36" height="36" alt=""><span>Cheat<b>Notes</b></span></a>
+<nav aria-label="Main" id="main-nav"><a id="browse" aria-current="true" href="../../#library"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m16 6 4 14" />
+  <path d="M12 6v14" />
+  <path d="M8 8v12" />
+  <path d="M4 4v16" />
+</svg>Cheat sheets</a><a id="saved" href="../../#bookmarks"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+</svg>Bookmarks<span id="count"></span></a><a  href="../../contribution/">Contribute</a><a id="about" href="../../about/">About</a><a class="reach" href="../../contact/">Contact</a></nav>
+<div class="head-tools"><a class="head-find" aria-label="Search cheat sheets" title="Search cheat sheets" href="../../#find-"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" />
+</svg></a>
+<a class="github" href="https://github.com/cheatnotes/cheatnotes.github.io" target="_blank" rel="noopener" aria-label="GitHub repository"><img src="../../assets/github.svg" width="19" height="19" alt=""><span>GitHub</span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg></a>
+<button class="menu-btn" aria-controls="main-nav" aria-expanded="false" aria-label="Open navigation"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <line x1="4" x2="20" y1="12" y2="12" />
+  <line x1="4" x2="20" y1="6" y2="6" />
+  <line x1="4" x2="20" y1="18" y2="18" />
+</svg></button></div>
+</div></header>
+<main id="reader" data-slug="express">
+<div id="progressline"></div>
+<div class="strip"><div class="crumbs"><a href="../../">Home</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><a href="../../#cat-7">Frameworks</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><strong>Express.js</strong></div>
+<div class="controls"><button id="sides" data-i="docsBtn">Docs</button><button id="tocToggle" data-i="onThisPage">On this page</button><button id="theme">Light</button><button class="settings" data-i="settings">Settings</button></div></div>
+<div class="columns3">
+<aside id="libraryside" aria-label="Cheat sheet navigation"><div class="libhead"><div class="tabbar"><button id="libtab" aria-pressed="true">Library · 182</button><button id="topictab" aria-pressed="false">Topics</button></div><label class="libsearch"><i class="glyph search-icon"></i><input type="search" id="filtertopic" autocomplete="off" aria-label="Search cheat sheets" placeholder="Search sheets…"></label></div><div id="directory"><details data-category="Programming"><summary>Programming<span>27</span></summary><a href="../assembly-language/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../c/"><img src="../../assets/c.svg" width="17" height="17" alt="">C</a><a href="../csharp/"><img src="../../assets/csharp.svg" width="17" height="17" alt="">C#</a><a href="../cpp/"><img src="../../assets/cplusplus.svg" width="17" height="17" alt="">C++</a><a href="../dart/"><img src="../../assets/dart.svg" width="17" height="17" alt="">Dart</a><a href="../erlang/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Erlang</a><a href="../fortran/"><img src="../../assets/icons/sigma.svg" width="17" height="17" alt="">Fortran</a><a href="../go/"><img src="../../assets/go.svg" width="17" height="17" alt="">Go</a><a href="../java/"><img src="../../assets/java.svg" width="17" height="17" alt="">Java</a><a href="../javascript/"><img src="../../assets/javascript.svg" width="17" height="17" alt="">JavaScript</a><a href="../json/"><img src="../../assets/icons/braces.svg" width="17" height="17" alt="">JSON</a><a href="../julia/"><img src="../../assets/icons/orbit.svg" width="17" height="17" alt="">Julia</a><a href="../kotlin/"><img src="../../assets/kotlin.svg" width="17" height="17" alt="">Kotlin</a><a href="../mastering-python/"><img src="../../assets/icons/book-marked.svg" width="17" height="17" alt="">Mastering Python</a><a href="../matlab/"><img src="../../assets/icons/chart-spline.svg" width="17" height="17" alt="">MATLAB</a><a href="../perl/"><img src="../../assets/perl.svg" width="17" height="17" alt="">Perl</a><a href="../php/"><img src="../../assets/php.svg" width="17" height="17" alt="">PHP</a><a href="../powershell-reference/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">PowerShell Essentials</a><a href="../python/"><img src="../../assets/python.svg" width="17" height="17" alt="">Python</a><a href="../r/"><img src="../../assets/icons/chart-scatter.svg" width="17" height="17" alt="">R</a><a href="../ruby/"><img src="../../assets/ruby.svg" width="17" height="17" alt="">Ruby</a><a href="../rust/"><img src="../../assets/rust.svg" width="17" height="17" alt="">Rust</a><a href="../secure-scripting/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">Secure Scripting</a><a href="../swift/"><img src="../../assets/swift.svg" width="17" height="17" alt="">Swift</a><a href="../typescript/"><img src="../../assets/typescript.svg" width="17" height="17" alt="">TypeScript</a><a href="../webassembly/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">WebAssembly</a><a href="../windows-batch/"><img src="../../assets/icons/file-code.svg" width="17" height="17" alt="">Windows Batch</a></details><details data-category="Databases"><summary>Databases<span>13</span></summary><a href="../database-controls/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Hardening</a><a href="../elasticsearch/"><img src="../../assets/elasticsearch.svg" width="17" height="17" alt="">Elasticsearch</a><a href="../mariadb/"><img src="../../assets/mariadb.svg" width="17" height="17" alt="">MariaDB</a><a href="../mongodb/"><img src="../../assets/mongodb.svg" width="17" height="17" alt="">MongoDB</a><a href="../mysql/"><img src="../../assets/mysql.svg" width="17" height="17" alt="">MySQL</a><a href="../nosql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">NoSQL</a><a href="../oracledb/"><img src="../../assets/oracle.svg" width="17" height="17" alt="">Oracle Database</a><a href="../postgresql/"><img src="../../assets/postgresql.svg" width="17" height="17" alt="">PostgreSQL</a><a href="../redis/"><img src="../../assets/redis.svg" width="17" height="17" alt="">Redis</a><a href="../query-design/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">Secure Query Design</a><a href="../sql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">SQL</a><a href="../mssql/"><img src="../../assets/microsoftsqlserver.svg" width="17" height="17" alt="">SQL Server</a><a href="../sqlite/"><img src="../../assets/sqlite.svg" width="17" height="17" alt="">SQLite</a></details><details data-category="Security"><summary>Security<span>25</span></summary><a href="../access-models/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Access Control Models</a><a href="../cryptography/"><img src="../../assets/icons/lock-keyhole.svg" width="17" height="17" alt="">Applied Cryptography</a><a href="../assessment-scope/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Assessment Scope</a><a href="../defensive-tools/"><img src="../../assets/icons/shield-plus.svg" width="17" height="17" alt="">Defensive Security Tools</a><a href="../dependency-audits/"><img src="../../assets/icons/package-check.svg" width="17" height="17" alt="">Dependency Audits</a><a href="../forensic-response/"><img src="../../assets/icons/fingerprint.svg" width="17" height="17" alt="">Forensic Response</a><a href="../framework-controls/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">Framework Security</a><a href="../hardware-controls/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Hardware Protection</a><a href="../js-sql-injection/"><img src="../../assets/icons/file-lock-2.svg" width="17" height="17" alt="">JavaScript SQL Safety</a><a href="../layer-2-security/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Layer 2 Security</a><a href="../layered-controls/"><img src="../../assets/icons/shield.svg" width="17" height="17" alt="">Layered Defenses</a><a href="../osint-ethics/"><img src="../../assets/icons/scale.svg" width="17" height="17" alt="">OSINT Ethics</a><a href="../owasp-checklist/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">OWASP Review Checklist</a><a href="../owasp-concepts/"><img src="../../assets/icons/book-open.svg" width="17" height="17" alt="">OWASP Risk Concepts</a><a href="../owasp-top-10/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">OWASP Top 10</a><a href="../privilege-review/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Privilege Review</a><a href="../responsible-reporting/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Responsible Disclosure</a><a href="../tool-governance/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Security Tool Controls</a><a href="../session-security/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Session Security</a><a href="../startup-audit/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">Startup Auditing</a><a href="../stored-sqli/"><img src="../../assets/icons/database-backup.svg" width="17" height="17" alt="">Stored SQL Injection Prevention</a><a href="../union-sql-injection-attack/"><img src="../../assets/icons/combine.svg" width="17" height="17" alt="">UNION SQL Injection Prevention</a><a href="../web-ctf/"><img src="../../assets/icons/flag.svg" width="17" height="17" alt="">Web CTF Defense</a><a href="../web-assessment/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Web Security Reviews</a><a href="../browser-security/"><img src="../../assets/icons/panels-top-left.svg" width="17" height="17" alt="">XSS Prevention</a></details><details data-category="Computer Science"><summary>Computer Science<span>11</span></summary><a href="../algorithms/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Algorithms &amp; Data Structures</a><a href="../assembly/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../binary-foundations/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Binary Foundations</a><a href="../computer-circuits/"><img src="../../assets/icons/circuit-board.svg" width="17" height="17" alt="">Computer Circuits</a><a href="../hardware/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Hardware</a><a href="../computer-organization/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Organization</a><a href="../computer-vision/"><img src="../../assets/icons/scan-eye.svg" width="17" height="17" alt="">Computer Vision</a><a href="../deep-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Deep Learning</a><a href="../large-language-models/"><img src="../../assets/icons/messages-square.svg" width="17" height="17" alt="">Large Language Models</a><a href="../local-mac/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Local MAC Addresses</a><a href="../machine-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Machine Learning</a></details><details data-category="Infrastructure"><summary>Infrastructure<span>13</span></summary><a href="../cisco-ios/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">Cisco IOS</a><a href="../cloud-systems/"><img src="../../assets/icons/cloud.svg" width="17" height="17" alt="">Cloud Systems</a><a href="../networking/"><img src="../../assets/icons/globe.svg" width="17" height="17" alt="">Computer Networking</a><a href="../container-controls/"><img src="../../assets/icons/container.svg" width="17" height="17" alt="">Container Security</a><a href="../devops/"><img src="../../assets/icons/infinity.svg" width="17" height="17" alt="">DevOps Engineering</a><a href="../industrial-security/"><img src="../../assets/icons/factory.svg" width="17" height="17" alt="">Industrial Security</a><a href="../ip-headers/"><img src="../../assets/icons/layers.svg" width="17" height="17" alt="">IP Packet Headers</a><a href="../network-boundaries/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Network Boundaries</a><a href="../service-ports/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Network Service Ports</a><a href="../tcp-ip/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">TCP/IP</a><a href="../tcpdump/"><img src="../../assets/icons/cable.svg" width="17" height="17" alt="">tcpdump</a><a href="../windows-cmd/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Windows CMD</a><a href="../wireshark/"><img src="../../assets/icons/activity.svg" width="17" height="17" alt="">Wireshark Filters</a></details><details data-category="Further Reading"><summary>Further Reading<span>8</span></summary><a href="../arp-defense/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">ARP Defense</a><a href="../database-systems/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Systems</a><a href="../kali-administration/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Kali Linux Administration</a><a href="../quantum-foundations/"><img src="../../assets/icons/atom.svg" width="17" height="17" alt="">Quantum Mechanics</a><a href="../search-operators/"><img src="../../assets/icons/search.svg" width="17" height="17" alt="">Search Operators</a><a href="../security-reporting/"><img src="../../assets/icons/file-check-2.svg" width="17" height="17" alt="">Security Assessment Reporting</a><a href="../social-engineering-defense/"><img src="../../assets/icons/users-round.svg" width="17" height="17" alt="">Social Engineering Defense</a><a href="../human-brain/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">The Human Brain</a></details><details data-category="Frameworks" open><summary>Frameworks<span>20</span></summary><a href="../angular/"><img src="../../assets/icons/fw-angular.svg" width="17" height="17" alt="">Angular</a><a href="../aspnet-core/"><img src="../../assets/icons/fw-aspnet-core.svg" width="17" height="17" alt="">ASP.NET Core</a><a href="../astro/"><img src="../../assets/icons/fw-astro.svg" width="17" height="17" alt="">Astro</a><a href="../django/"><img src="../../assets/icons/fw-django.svg" width="17" height="17" alt="">Django</a><a href="../express/" aria-current="page" class="current"><img src="../../assets/icons/fw-express.svg" width="17" height="17" alt="">Express.js</a><a href="../fastapi/"><img src="../../assets/icons/fw-fastapi.svg" width="17" height="17" alt="">FastAPI</a><a href="../fastify/"><img src="../../assets/icons/fw-fastify.svg" width="17" height="17" alt="">Fastify</a><a href="../flask/"><img src="../../assets/icons/fw-flask.svg" width="17" height="17" alt="">Flask</a><a href="../flutter/"><img src="../../assets/icons/fw-flutter.svg" width="17" height="17" alt="">Flutter</a><a href="../laravel/"><img src="../../assets/icons/fw-laravel.svg" width="17" height="17" alt="">Laravel</a><a href="../nestjs/"><img src="../../assets/icons/fw-nestjs.svg" width="17" height="17" alt="">NestJS</a><a href="../nextjs/"><img src="../../assets/icons/fw-nextjs.svg" width="17" height="17" alt="">Next.js</a><a href="../nuxt/"><img src="../../assets/icons/fw-nuxt.svg" width="17" height="17" alt="">Nuxt</a><a href="../react/"><img src="../../assets/icons/fw-react.svg" width="17" height="17" alt="">React</a><a href="../rails/"><img src="../../assets/icons/fw-rails.svg" width="17" height="17" alt="">Ruby on Rails</a><a href="../solidjs/"><img src="../../assets/icons/fw-solidjs.svg" width="17" height="17" alt="">SolidJS</a><a href="../spring-boot/"><img src="../../assets/icons/fw-spring-boot.svg" width="17" height="17" alt="">Spring Boot</a><a href="../svelte/"><img src="../../assets/icons/fw-svelte.svg" width="17" height="17" alt="">Svelte</a><a href="../sveltekit/"><img src="../../assets/icons/fw-sveltekit.svg" width="17" height="17" alt="">SvelteKit</a><a href="../vue/"><img src="../../assets/icons/fw-vue.svg" width="17" height="17" alt="">Vue.js</a></details><details data-category="DevOps Tools"><summary>DevOps Tools<span>20</span></summary><a href="../ansible/"><img src="../../assets/icons/ops-ansible.svg" width="17" height="17" alt="">Ansible</a><a href="../argo-cd/"><img src="../../assets/icons/ops-argo-cd.svg" width="17" height="17" alt="">Argo CD</a><a href="../caddy/"><img src="../../assets/icons/ops-caddy.svg" width="17" height="17" alt="">Caddy</a><a href="../circleci/"><img src="../../assets/icons/ops-circleci.svg" width="17" height="17" alt="">CircleCI</a><a href="../docker/"><img src="../../assets/icons/ops-docker.svg" width="17" height="17" alt="">Docker</a><a href="../git/"><img src="../../assets/icons/ops-git.svg" width="17" height="17" alt="">Git</a><a href="../github-actions/"><img src="../../assets/icons/ops-github-actions.svg" width="17" height="17" alt="">GitHub Actions</a><a href="../gitlab-ci/"><img src="../../assets/icons/ops-gitlab-ci.svg" width="17" height="17" alt="">GitLab CI/CD</a><a href="../grafana/"><img src="../../assets/icons/ops-grafana.svg" width="17" height="17" alt="">Grafana</a><a href="../helm/"><img src="../../assets/icons/ops-helm.svg" width="17" height="17" alt="">Helm</a><a href="../jenkins/"><img src="../../assets/icons/ops-jenkins.svg" width="17" height="17" alt="">Jenkins</a><a href="../kubernetes/"><img src="../../assets/icons/ops-kubernetes.svg" width="17" height="17" alt="">Kubernetes</a><a href="../nginx/"><img src="../../assets/icons/ops-nginx.svg" width="17" height="17" alt="">NGINX</a><a href="../opentelemetry/"><img src="../../assets/icons/ops-opentelemetry.svg" width="17" height="17" alt="">OpenTelemetry</a><a href="../opentofu/"><img src="../../assets/icons/ops-opentofu.svg" width="17" height="17" alt="">OpenTofu</a><a href="../podman/"><img src="../../assets/icons/ops-podman.svg" width="17" height="17" alt="">Podman</a><a href="../prometheus/"><img src="../../assets/icons/ops-prometheus.svg" width="17" height="17" alt="">Prometheus</a><a href="../pulumi/"><img src="../../assets/icons/ops-pulumi.svg" width="17" height="17" alt="">Pulumi</a><a href="../terraform/"><img src="../../assets/icons/ops-terraform.svg" width="17" height="17" alt="">Terraform</a><a href="../traefik/"><img src="../../assets/icons/ops-traefik.svg" width="17" height="17" alt="">Traefik</a></details><details data-category="Cloud"><summary>Cloud<span>20</span></summary><a href="../linode/"><img src="../../assets/icons/cl-linode.svg" width="17" height="17" alt="">Akamai Linode</a><a href="../alibaba-cloud/"><img src="../../assets/icons/cl-alibaba-cloud.svg" width="17" height="17" alt="">Alibaba Cloud</a><a href="../aws/"><img src="../../assets/icons/cl-aws.svg" width="17" height="17" alt="">AWS</a><a href="../backblaze/"><img src="../../assets/icons/cl-backblaze.svg" width="17" height="17" alt="">Backblaze B2</a><a href="../cloudflare/"><img src="../../assets/icons/cl-cloudflare.svg" width="17" height="17" alt="">Cloudflare Workers</a><a href="../digitalocean/"><img src="../../assets/icons/cl-digitalocean.svg" width="17" height="17" alt="">DigitalOcean</a><a href="../firebase/"><img src="../../assets/icons/cl-firebase.svg" width="17" height="17" alt="">Firebase Hosting</a><a href="../google-cloud/"><img src="../../assets/icons/cl-google-cloud.svg" width="17" height="17" alt="">Google Cloud</a><a href="../hetzner/"><img src="../../assets/icons/cl-hetzner.svg" width="17" height="17" alt="">Hetzner Cloud</a><a href="../ibm-cloud/"><img src="../../assets/icons/cl-ibm-cloud.svg" width="17" height="17" alt="">IBM Cloud</a><a href="../azure/"><img src="../../assets/icons/cl-azure.svg" width="17" height="17" alt="">Microsoft Azure</a><a href="../netlify/"><img src="../../assets/icons/cl-netlify.svg" width="17" height="17" alt="">Netlify</a><a href="../openstack/"><img src="../../assets/icons/cl-openstack.svg" width="17" height="17" alt="">OpenStack</a><a href="../oracle-cloud/"><img src="../../assets/icons/cl-oracle-cloud.svg" width="17" height="17" alt="">Oracle Cloud Infrastructure</a><a href="../railway/"><img src="../../assets/icons/cl-railway.svg" width="17" height="17" alt="">Railway</a><a href="../render/"><img src="../../assets/icons/cl-render.svg" width="17" height="17" alt="">Render</a><a href="../snowflake/"><img src="../../assets/icons/cl-snowflake.svg" width="17" height="17" alt="">Snowflake</a><a href="../supabase/"><img src="../../assets/icons/cl-supabase.svg" width="17" height="17" alt="">Supabase</a><a href="../vercel/"><img src="../../assets/icons/cl-vercel.svg" width="17" height="17" alt="">Vercel</a><a href="../vultr/"><img src="../../assets/icons/cl-vultr.svg" width="17" height="17" alt="">Vultr</a></details><details data-category="AI Development"><summary>AI Development<span>25</span></summary><a href="../ai-agents/"><img src="../../assets/icons/cl-ai-agents.svg" width="17" height="17" alt="">AI Agents</a><a href="../ai-coding/"><img src="../../assets/icons/cl-ai-coding.svg" width="17" height="17" alt="">AI-Assisted Coding</a><a href="../claude/"><img src="../../assets/icons/ai-claude.svg" width="17" height="17" alt="">Claude API</a><a href="../claude-code/"><img src="../../assets/icons/ai-claude-code.svg" width="17" height="17" alt="">Claude Code</a><a href="../cursor/"><img src="../../assets/icons/ai-cursor.svg" width="17" height="17" alt="">Cursor</a><a href="../gemini/"><img src="../../assets/icons/ai-gemini.svg" width="17" height="17" alt="">Google Gemini API</a><a href="../gradio/"><img src="../../assets/icons/ai-gradio.svg" width="17" height="17" alt="">Gradio</a><a href="../hugging-face/"><img src="../../assets/icons/ai-hugging-face.svg" width="17" height="17" alt="">Hugging Face Transformers</a><a href="../keras/"><img src="../../assets/icons/ai-keras.svg" width="17" height="17" alt="">Keras</a><a href="../langchain/"><img src="../../assets/icons/ai-langchain.svg" width="17" height="17" alt="">LangChain</a><a href="../langgraph/"><img src="../../assets/icons/ai-langgraph.svg" width="17" height="17" alt="">LangGraph</a><a href="../mlflow/"><img src="../../assets/icons/ai-mlflow.svg" width="17" height="17" alt="">MLflow</a><a href="../mcp/"><img src="../../assets/icons/cl-mcp.svg" width="17" height="17" alt="">Model Context Protocol</a><a href="../n8n/"><img src="../../assets/icons/ai-n8n.svg" width="17" height="17" alt="">n8n</a><a href="../ollama/"><img src="../../assets/icons/ai-ollama.svg" width="17" height="17" alt="">Ollama</a><a href="../onnx/"><img src="../../assets/icons/ai-onnx.svg" width="17" height="17" alt="">ONNX Runtime</a><a href="../openai/"><img src="../../assets/icons/ai-openai.svg" width="17" height="17" alt="">OpenAI Responses API</a><a href="../opencv/"><img src="../../assets/icons/ai-opencv.svg" width="17" height="17" alt="">OpenCV</a><a href="../pytorch/"><img src="../../assets/icons/ai-pytorch.svg" width="17" height="17" alt="">PyTorch</a><a href="../qdrant/"><img src="../../assets/icons/ai-qdrant.svg" width="17" height="17" alt="">Qdrant</a><a href="../rag/"><img src="../../assets/icons/cl-rag.svg" width="17" height="17" alt="">Retrieval-Augmented Generation</a><a href="../scikit-learn/"><img src="../../assets/icons/ai-scikit-learn.svg" width="17" height="17" alt="">scikit-learn</a><a href="../streamlit/"><img src="../../assets/icons/ai-streamlit.svg" width="17" height="17" alt="">Streamlit</a><a href="../tensorflow/"><img src="../../assets/icons/ai-tensorflow.svg" width="17" height="17" alt="">TensorFlow</a><a href="../token-efficiency/"><img src="../../assets/icons/cl-token-efficiency.svg" width="17" height="17" alt="">Token Efficiency</a></details></div><div id="topiclinks" hidden><a href="#command-guide">Express.js commands</a><a href="#working-examples">Working examples</a><a href="#starter-file">Starter file</a><a href="#create-and-read">Create and read</a><a href="#reject-invalid-input">Reject invalid input</a><a href="#state-and-persistence">State and persistence</a><a href="#ref-1-practice-lab">Practice lab</a><a href="#ref-3-express-js-reference">Express.js reference</a><a href="#ref-4-sessions-cors-multer">Sessions · CORS · Multer</a><a href="#ref-34-developing-template-engines-behind-proxies-debugging">Developing template engines · Behind proxies · Debugging</a><a href="#ref-46-error-handling-overriding-express-api-routing">Error handling · Overriding express API · Routing</a><a href="#ref-70-using-middleware-using-template-engines-writing-middleware">Using middleware · Using template engines · Writing middleware</a><a href="#ref-93-basic-routing-examples-faq">Basic routing · Examples · Faq</a><a href="#ref-98-generator-hello-world-installing">Generator · Hello world · Installing</a><a href="#ref-104-static-files">Static files</a><a href="#ref-106-sources-and-reuse">Sources and reuse</a></div><small role="status" id="none" hidden data-i="noMatches">No matches.</small></aside>
+<div id="paper"><div class="banner">
+<a class="eyebrow" href="../../#cat-7"><img src="../../assets/icons/fw-express.svg" alt="">Frameworks</a><h1>Express.js Cheat Sheet<span>.</span></h1>
+<p>Build an Express 5 JSON API with middleware, routes, validation, error handlers and integration tests.</p>
+<div class="controls"><span class="filetag">HTML</span><a href="README.md"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M10 12.5 8 15l2 2.5" />
+  <path d="m14 12.5 2 2.5-2 2.5" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z" />
+</svg><span data-i="viewSource">View source</span></a><a href="express-cheat-sheet.pdf" download><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <polyline points="7 10 12 15 17 10" />
+  <line x1="12" x2="12" y1="15" y2="3" />
+</svg>PDF</a><a download="express-starter.zip" href="starter.zip">Starter ZIP</a><a href="reference-sources.zip" download>Sources</a><button id="share" data-i="copyLink">Copy link</button><button id="mark">Bookmark</button></div></div>
+
+<div id="docbody" class="markdown-body">
+<!-- POST BODY START -->
+<p><strong>Express 5 · Node.js · 3000</strong></p>
+<p>Build an Express 5 JSON API with middleware, routes, validation, error handlers and integration tests. The worked example is a task tracker. Start with the complete starter below, then try the optional extensions independently.</p>
+<section id="cli-reference"><h2 id="command-guide">Express.js commands</h2><p>Use Bash in a development workspace. Start a new application only in a fresh folder. For an existing project, skip scaffolding and work from its root. Use npm in a trusted project. Check the package name before accepting an npx installation prompt. For HTTP checks, start your local server in another terminal. Adjust the port and path to your application. The final command group belongs to the separate examples in Starter ZIP.</p><p>Choose commands by task. Check covers inspection. Change includes package installation, generated files, builds and tests. Review the target folder and database before changing anything. Stop foreground servers with Ctrl+C.</p><p><a href="https://expressjs.com/en/starter/installing.html">Official reference</a> · 33 commands</p><div class="cli-jump"><a href="#working-examples">3 code examples ↓</a><a href="#cli-group-0">Start a project</a><a href="#cli-group-1">Runtime and packages</a><a href="#cli-group-2">Express runtime</a><a href="#cli-group-3">Local HTTP checks</a><a href="#cli-group-4">Run the three examples</a></div><div class="cli-group"><h3 id="cli-group-0">Start a project</h3><div class="cli-item" data-effect="Change"><p><strong>Change</strong> Initialize an empty npm app in a new directory. Copy server.cjs from the starter into this folder before launching.</p><pre><code class="language-bash">mkdir lab &amp;&amp; cd lab &amp;&amp; npm init -y</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-1">Runtime and packages</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Use Node 22.14+ or 24 for these samples. Compare this version with the engines field before installing project tools.</p><pre><code class="language-bash">node --version</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Record the package manager version alongside the lockfile when reproducing dependency resolution errors.</p><pre><code class="language-bash">npm --version</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Read the available package scripts before assuming the project defines dev, test or build.</p><pre><code class="language-bash">npm pkg get scripts</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check the runtime range declared by the application. An empty result means the project has not specified one.</p><pre><code class="language-bash">npm pkg get engines</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect the packages installed directly in this workspace. Look for invalid peer versions or missing dependencies after switching branches.</p><pre><code class="language-bash">npm ls --depth=0</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Restore the exact dependency tree in a trusted project with package-lock.json. This replaces node_modules and can run package lifecycle scripts.</p><pre><code class="language-bash">npm ci</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Compare installed and wanted versions. A nonzero exit may simply indicate available upgrades.</p><pre><code class="language-bash">npm outdated</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Trace which dependency introduced express before changing an indirect version. Run from the application root after installation.</p><pre><code class="language-bash">npm explain express</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Query the registry for the latest tagged release of express. Compare with the local version before following release-specific advice.</p><pre><code class="language-bash">npm view express version</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Show every resolved copy of express. Multiple versions can explain incompatible type definitions or unexpected runtime behavior.</p><pre><code class="language-bash">npm ls express</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Ask npm to calculate an install plan. Review proposed additions before making changes to the lockfile.</p><pre><code class="language-bash">npm install --dry-run</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check where package requests go. A private mirror may lag behind public releases or require separate access.</p><pre><code class="language-bash">npm config get registry</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-2">Express runtime</h3><div class="cli-item" data-effect="Change"><p><strong>Change</strong> Install the major release that forwards rejected asynchronous handlers to error middleware.</p><pre><code class="language-bash">npm install express@5</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check syntax without starting the listener. This cannot detect unresolved dependencies.</p><pre><code class="language-bash">node --check server.cjs</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Run the supplied entry point in the foreground. Read its port before sending requests.</p><pre><code class="language-bash">node server.cjs</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Restart on module changes while developing. In-memory records reset on every restart.</p><pre><code class="language-bash">node --watch server.cjs</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Enable application diagnostics for a local session. Keep logs private when they contain request details.</p><pre><code class="language-bash">DEBUG=express:* node server.cjs</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Locate the origin of deprecation warnings during startup.</p><pre><code class="language-bash">node --trace-warnings server.cjs</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Add a request testing client that can exercise an exported Express application without a fixed port.</p><pre><code class="language-bash">npm install --save-dev supertest</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Discover and execute Node test files in a trusted project. Include error middleware and success cases.</p><pre><code class="language-bash">node --test</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Identify the routing dependency when upgrading wildcard patterns from Express 4.</p><pre><code class="language-bash">npm ls router</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check which parser version backs JSON handling before diagnosing body limits.</p><pre><code class="language-bash">npm ls body-parser</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-3">Local HTTP checks</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check response status and headers on a running local app. A 404 still confirms that the listener is responding.</p><pre><code class="language-bash">curl -i http://127.0.0.1:3000/</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Print only the status for a lightweight smoke check. Add an explicit comparison before making it a release gate.</p><pre><code class="language-bash">curl -sS -o /dev/null -w &#x27;%{http_code}\n&#x27; http://127.0.0.1:3000/</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Request the task collection as JSON. Adjust the path if a global prefix or blueprint mounts it elsewhere.</p><pre><code class="language-bash">curl -i -H &#x27;Accept: application/json&#x27; http://127.0.0.1:3000/tasks</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check how the handler processes pagination. Quoting the URL keeps the shell from treating the ampersand as a background operator.</p><pre><code class="language-bash">curl -i &#x27;http://127.0.0.1:3000/tasks?page=2&amp;limit=5&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect the fallback response. An API should return a useful status without exposing a development stack trace.</p><pre><code class="language-bash">curl -i http://127.0.0.1:3000/no-such-route</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Send HEAD to inspect caching and content headers without downloading a body. A 405 indicates the method is unavailable.</p><pre><code class="language-bash">curl -I http://127.0.0.1:3000/</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-4">Run the three examples</h3><div class="cli-item" data-effect="Change"><p><strong>Change</strong> Install only the dependencies for these exercises in the examples directory. Keep this environment separate from application dependencies.</p><pre><code class="language-bash">npm install express@5 supertest@7</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Test a parameterized route. The response contains id 42 as a string. See Working examples for file placement and prerequisites.</p><pre><code class="language-bash">node path.mjs</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Check a JSON body. The invalid request returns 422. The valid request echoes Ship. See Working examples for file placement and prerequisites.</p><pre><code class="language-bash">node post.mjs</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Handle rejected route promises. The test receives 503 and a short retry message. See Working examples for file placement and prerequisites.</p><pre><code class="language-bash">node failure.mjs</code></pre></div>
+</div></section>
+<section class="workshop"><h2 id="working-examples">Working examples</h2><p>Extract Starter ZIP, then open its examples directory in a fresh workspace. These are independent Node.js 24 scripts. Install the packages below in that folder once. The scripts exercise individual framework APIs without requiring a full application build.</p><p><strong>Install example dependencies</strong></p><pre><code class="language-bash">npm install express@5 supertest@7</code></pre><h3 id="recipe-1">1. Test a parameterized route</h3><p>Supertest runs the app on an ephemeral listener. Compare the captured route parameter as a string before converting it to a database identifier.</p><p>Save as <code>path.mjs</code> and run <code>node path.mjs</code>.</p><pre><code class="language-javascript">import express from &#x27;express&#x27;
+import request from &#x27;supertest&#x27;
+const app = express()
+app.get(&#x27;/items/:id&#x27;, (req, res) =&gt; res.json({ id: req.params.id }))
+const res = await request(app).get(&#x27;/items/42&#x27;).expect(200)
+console.log(res.body)</code></pre><blockquote><p><strong>Expected result</strong> · The response contains id 42 as a string.</p></blockquote><h3 id="recipe-2">2. Check a JSON body</h3><p>Register the parser before the route and cap the payload size. Reject non-string or blank titles. Test both branches without writing to a database.</p><p>Save as <code>post.mjs</code> and run <code>node post.mjs</code>.</p><pre><code class="language-javascript">import express from &#x27;express&#x27;
+import request from &#x27;supertest&#x27;
+const app = express()
+app.use(express.json({ limit: &#x27;8kb&#x27; }))
+app.post(&#x27;/tasks&#x27;, (req, res) =&gt; {
+  const title = req.body?.title
+  if (typeof title !== &#x27;string&#x27; || !title.trim()) return res.sendStatus(422)
+  res.status(201).json({ title: title.trim() })
+})
+await request(app).post(&#x27;/tasks&#x27;).send({ title: &#x27; &#x27; }).expect(422)
+console.log((await request(app).post(&#x27;/tasks&#x27;)
+  .send({ title: &#x27; Ship &#x27; }).expect(201)).body)</code></pre><blockquote><p><strong>Expected result</strong> · The invalid request returns 422. The valid request echoes Ship.</p></blockquote><h3 id="recipe-3">3. Handle rejected route promises</h3><p>Express 5 forwards rejected async handlers to error middleware. Keep the fourth parameter even when unused so Express recognizes the middleware. Return a stable public error.</p><p>Save as <code>failure.mjs</code> and run <code>node failure.mjs</code>.</p><pre><code class="language-javascript">import express from &#x27;express&#x27;
+import request from &#x27;supertest&#x27;
+const app = express()
+app.get(&#x27;/&#x27;, async () =&gt; { throw new Error(&#x27;database unavailable&#x27;) })
+app.use((err, req, res, next) =&gt; res.status(503).json({ retry: true }))
+console.log((await request(app).get(&#x27;/&#x27;).expect(503)).body)</code></pre><blockquote><p><strong>Expected result</strong> · The test receives 503 and a short retry message.</p></blockquote></section>
+<h2 id="quick-reference">Quick reference</h2>
+<table>
+<thead>
+<tr>
+<th>API or file</th>
+<th>When to use it</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>app.use</code></td>
+<td>Install middleware in declaration order</td>
+</tr>
+<tr>
+<td><code>req.params</code></td>
+<td>Read named path segments</td>
+</tr>
+<tr>
+<td><code>req.query</code></td>
+<td>Read query values</td>
+</tr>
+<tr>
+<td><code>req.body</code></td>
+<td>Read parsed data</td>
+</tr>
+<tr>
+<td><code>res.status</code></td>
+<td>Select a status code</td>
+</tr>
+<tr>
+<td><code>next</code></td>
+<td>Pass control or report an error</td>
+</tr>
+</tbody></table>
+<h2 id="create-the-project">Create the project</h2>
+<p>Create a new project in an empty working directory. Run the final command after saving the starter files.</p>
+<pre><code class="language-bash">mkdir tasks &amp;&amp; cd tasks
+npm init -y
+npm install express@5
+node server.cjs
+</code></pre>
+<h3 id="starter-file">Starter file</h3>
+<p>Save the following in <code>server.cjs</code>. The starter ZIP in the page header includes the source, the setup commands and this guide.</p>
+<p>Install the JSON parser before the handlers. Export the app separately from the listening socket so tests can call it without binding the normal development port.</p>
+<pre><code class="language-js">const express = require('express');
+const app = express();
+app.use(express.json({limit: '16kb'}));
+const rows = [];
+
+app.get('/tasks', (req, res) =&gt; {
+  res.json(req.query.open === '1' ? rows.filter(t =&gt; !t.done) : rows);
+});
+app.post('/tasks', (req, res) =&gt; {
+  const title = typeof req.body?.title === 'string' ? req.body.title.trim() : '';
+  if (!title) return res.status(400).json({error: 'title required'});
+  const task = {id: rows.length + 1, title, done: false};
+  rows.push(task);
+  res.status(201).json(task);
+});
+app.patch('/tasks/:id', (req, res) =&gt; {
+  const row = rows.find(t =&gt; String(t.id) === req.params.id);
+  if (!row) return res.sendStatus(404);
+  if (typeof req.body?.done !== 'boolean') return res.sendStatus(400);
+  row.done = req.body.done;
+  res.json(row);
+});
+if (require.main === module) app.listen(3000);
+module.exports = app;
+</code></pre>
+<h2 id="compose-a-router">Compose a router</h2>
+<p>Add this before any catch-all handler. Mount the prefix once to avoid repeating it in each route.</p>
+<pre><code class="language-js">const router = express.Router();
+router.get('/stats', (_req, res) =&gt; {
+  res.json({total: rows.length, open: rows.filter(t =&gt; !t.done).length});
+});
+app.use('/reports', router);
+</code></pre>
+<h2 id="time-a-request">Time a request</h2>
+<p>Register the timer before the routes. Listen for finish because calling next does not wait for downstream promises to resolve.</p>
+<pre><code class="language-js">app.use((req, res, next) =&gt; {
+  const start = performance.now();
+  res.once('finish', () =&gt; console.log(req.method, res.statusCode,
+    Math.round(performance.now() - start)));
+  next();
+});
+</code></pre>
+<h2 id="handle-missing-routes-and-errors">Handle missing routes and errors</h2>
+<p>A missing route is ordinary middleware. An error handler takes four arguments. Express 5 passes rejected handler promises to it.</p>
+<pre><code class="language-js">app.use((_req, res) =&gt; res.status(404).json({error: 'not found'}));
+app.use((err, req, res, next) =&gt; {
+  if (res.headersSent) return next(err);
+  const status = err.status &gt;= 400 &amp;&amp; err.status &lt; 500 ? err.status : 500;
+  res.status(status).json({error: status === 500 ? 'server error' : 'invalid request'});
+});
+</code></pre>
+<h2 id="integration-test">Integration test</h2>
+<p>Install supertest as a development dependency. Save as server.test.cjs and run node --test.</p>
+<pre><code class="language-js">const test = require('node:test');
+const request = require('supertest');
+const app = require('./server.cjs');
+test('validates a title', async () =&gt; {
+  await request(app).post('/tasks').send({title: ' '}).expect(400);
+  await request(app).post('/tasks').send({title: 'Read'}).expect(201);
+});
+</code></pre>
+<h2 id="exercise-the-http-contract">Exercise the HTTP contract</h2>
+<p>Start the server, then use a second POSIX shell. These requests target the starter before the extensions. After creating the first record, PATCH /tasks/1 with a boolean done value and check GET /tasks?open=1.</p>
+<h3 id="create-and-read">Create and read</h3>
+<pre><code class="language-bash">url=http://localhost:3000/tasks
+curl -i "$url"
+curl -i "$url" -H "Accept: application/json" -H "Content-Type: application/json" -d '{"title":"Read"}'
+curl -i "$url"
+</code></pre>
+<p>Expect status 201 for creation and 200 for the list. With empty storage the created object contains these fields. Compare the returned ID before using it in another request.</p>
+<pre><code class="language-json">{"id":1,"title":"Read","done":false}
+</code></pre>
+<h3 id="reject-invalid-input">Reject invalid input</h3>
+<p>In the same shell, send a title made entirely of spaces.</p>
+<pre><code class="language-bash">curl -i "$url" -H "Accept: application/json" -H "Content-Type: application/json" -d '{"title":"   "}'
+</code></pre>
+<p>Expect HTTP 400. Fetch the list again and verify that the number of records is unchanged.</p>
+<h3 id="state-and-persistence">State and persistence</h3>
+<p>The starter stores data in process memory. Restarting the application clears the list and multiple workers can return different results. For a shared deployment, use a database-generated key and enforce validation on every write.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>First check</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>The body is undefined</td>
+<td>Check Content-Type and register express.json before the route.</td>
+</tr>
+<tr>
+<td>Headers were already sent</td>
+<td>Return immediately after sending an early response.</td>
+</tr>
+</tbody></table>
+<h2 id="further-reading">Further reading</h2>
+<ul>
+<li><a href="https://expressjs.com/en/guide/routing.html">Express.js documentation</a></li>
+<li><a href="../fastify/">Compare with Fastify</a></li>
+<li><a href="../nestjs/">Compare with NestJS</a></li>
+</ul>
+
+<h2 id="ref-1-practice-lab">Practice lab</h2>
+<h3 id="ref-2-an-endpoint-never-responds">An endpoint never responds</h3>
+<p>Add a request ID before the router and log completion on the response finish event. Exercise success, validation failure and an unknown route. Each middleware branch must either complete the response or pass control once. Check the error handler placement last.</p>
+<h2 id="ref-3-express-js-reference">Express.js reference</h2>
+<p>The following sections adapt project documentation. Examples are independent excerpts and may require the surrounding setup in their linked sources.</p>
+<h2 id="ref-4-sessions-cors-multer">Sessions · CORS · Multer</h2>
+<h3 id="ref-5-sessions">Sessions</h3>
+<p><a href="https://github.com/expressjs/session/blob/master/README.md">Source · expressjs/session</a></p>
+<h4 id="ref-6-session-options">session(options)</h4>
+<p>Create a session middleware with the given <code>options</code>.</p>
+<p>Note Session data is <em>not</em> saved in the cookie itself, just the session ID. Session data is stored server-side.</p>
+<p>Note Since version 1.5.0, the <code>cookie-parser</code> middleware no longer needs to be used for this module to work. This module now directly reads and writes cookies on <code>req</code>/<code>res</code>. Using <code>cookie-parser</code> may result in issues if the <code>secret</code> is not the same between this module and <code>cookie-parser</code>.</p>
+<p>Warning The default server-side session storage, <code>MemoryStore</code>, is <em>purposely</em> not designed for a production environment. It will leak memory under most conditions, does not scale past a single process, and is meant for debugging and developing.</p>
+<p>For a list of stores, see compatible session stores.</p>
+<h4 id="ref-7-options">Options</h4>
+<p><code>express-session</code> accepts these properties in the options object.</p>
+<h4 id="ref-8-cookie">cookie</h4>
+<p>Settings object for the session ID cookie. The default value is <code>{ path: '/', httpOnly: true, secure: false, maxAge: null }</code>.</p>
+<p>In addition to providing a static object, you can also pass a callback function to dynamically generate the cookie options for each request. The callback receives the <code>req</code> object as its argument and should return an object containing the cookie settings.</p>
+<p>The following are options that can be set in this object.</p>
+<h4 id="ref-9-cookie-domain">cookie.domain</h4>
+<p>Specifies the value for the <code>Domain</code> <code>Set-Cookie</code> attribute. By default, no domain is set, and most clients will consider the cookie to apply to only the current domain.</p>
+<h4 id="ref-10-cookie-expires">cookie.expires</h4>
+<p>Specifies the <code>Date</code> object to be the value for the <code>Expires</code> <code>Set-Cookie</code> attribute. By default, no expiration is set, and most clients will consider this a "non-persistent cookie" and will delete it on a condition like exiting a web browser application.</p>
+<p>Note If both <code>expires</code> and <code>maxAge</code> are set in the options, then the last one defined in the object is what is used.</p>
+<p>Note The <code>expires</code> option should not be set directly; instead only use the <code>maxAge</code> option.</p>
+<h4 id="ref-11-cookie-httponly">cookie.httpOnly</h4>
+<p>Specifies the <code>boolean</code> value for the <code>HttpOnly</code> <code>Set-Cookie</code> attribute. When truthy, the <code>HttpOnly</code> attribute is set, otherwise it is not. By default, the <code>HttpOnly</code> attribute is set.</p>
+<p>Note be careful when setting this to <code>true</code>, as compliant clients will not allow client-side JavaScript to see the cookie in <code>document.cookie</code>.</p>
+<h4 id="ref-12-cookie-maxage">cookie.maxAge</h4>
+<p>Specifies the <code>number</code> (in milliseconds) to use when calculating the <code>Expires</code> <code>Set-Cookie</code> attribute. This is done by taking the current server time and adding <code>maxAge</code> milliseconds to the value to calculate an <code>Expires</code> datetime. By default, no maximum age is set.</p>
+<h4 id="ref-13-cookie-partitioned">cookie.partitioned</h4>
+<p>Specifies the <code>boolean</code> value for the <code>Partitioned</code> <code>Set-Cookie</code> attribute. When truthy, the <code>Partitioned</code> attribute is set, otherwise it is not. By default, the <code>Partitioned</code> attribute is not set.</p>
+<p>Note This is an attribute that has not yet been fully standardized, and may change in the future. This also means many clients may ignore this attribute until they understand it.</p>
+<h4 id="ref-14-cookie-path">cookie.path</h4>
+<p>Specifies the value for the <code>Path</code> <code>Set-Cookie</code>. By default, this is set to <code>'/'</code>, which is the root path of the domain.</p>
+<p>Since 1.19.1, path matching follows RFC 6265 section 5.1.4. This means the session middleware will only activate when the request path is an exact match or falls under a segment boundary of the cookie path. For example, a cookie path of <code>/admin</code> will match <code>/admin</code> and <code>/admin/users</code> but will not match <code>/administrator</code>. Prior versions used a simple prefix check that did not enforce segment boundaries.</p>
+<h4 id="ref-15-cookie-priority">cookie.priority</h4>
+<p>Specifies the <code>string</code> to be the value for the <code>Priority</code> <code>Set-Cookie</code> attribute.</p>
+<p><code>'low'</code> will set the <code>Priority</code> attribute to <code>Low</code>.</p>
+<p><code>'medium'</code> will set the <code>Priority</code> attribute to <code>Medium</code>, the default priority when not set.</p>
+<p><code>'high'</code> will set the <code>Priority</code> attribute to <code>High</code>.</p>
+<h4 id="ref-16-cookie-samesite">cookie.sameSite</h4>
+<p>Specifies the <code>boolean</code> or <code>string</code> to be the value for the <code>SameSite</code> <code>Set-Cookie</code> attribute. By default, this is <code>false</code>.</p>
+<p><code>true</code> will set the <code>SameSite</code> attribute to <code>Strict</code> for strict same site enforcement.</p>
+<p><code>false</code> will not set the <code>SameSite</code> attribute.</p>
+<p><code>'lax'</code> will set the <code>SameSite</code> attribute to <code>Lax</code> for lax same site enforcement.</p>
+<p><code>'none'</code> will set the <code>SameSite</code> attribute to <code>None</code> for an explicit cross-site cookie.</p>
+<p><code>'strict'</code> will set the <code>SameSite</code> attribute to <code>Strict</code> for strict same site enforcement.</p>
+<p><code>'auto'</code> will set the <code>SameSite</code> attribute to <code>None</code> for secure connections and <code>Lax</code> for non-secure connections.</p>
+<p>Note There is a draft spec that requires that the <code>Secure</code> attribute be set to <code>true</code> when the <code>SameSite</code> attribute has been set to <code>'none'</code>. Some web browsers or other clients may be adopting this specification.</p>
+<p>The <code>cookie.sameSite</code> option can also be set to the special value <code>'auto'</code> to have this setting automatically match the determined security of the connection. When the connection is secure (HTTPS), the <code>SameSite</code> attribute will be set to <code>None</code> to enable cross-site usage. When the connection is not secure (HTTP), the <code>SameSite</code> attribute will be set to <code>Lax</code> for better security while maintaining functionality. This is useful when the Express <code>"trust proxy"</code> setting is properly setup to simplify development vs production configuration, particularly for SAML authentication scenarios.</p>
+<h4 id="ref-17-cookie-secure">cookie.secure</h4>
+<p>Specifies the <code>boolean</code> value for the <code>Secure</code> <code>Set-Cookie</code> attribute. When truthy, the <code>Secure</code> attribute is set, otherwise it is not. By default, the <code>Secure</code> attribute is not set.</p>
+<p>Note be careful when setting this to <code>true</code>, as compliant clients will not send the cookie back to the server in the future if the browser does not have an HTTPS connection.</p>
+<p>The <code>cookie.secure</code> option can also be set to the special value <code>'auto'</code> to have this setting automatically match the determined security of the connection. Be careful when using this setting if the site is available both as HTTP and HTTPS, as once the cookie is set on HTTPS, it will no longer be visible over HTTP. This is useful when the Express <code>"trust proxy"</code> setting is properly setup to simplify development vs production configuration.</p>
+<h3 id="ref-18-cors">CORS</h3>
+<p><a href="https://github.com/expressjs/cors/blob/master/README.md">Source · expressjs/cors</a></p>
+<p>CORS is a Node.js middleware for Express/Connect that sets CORS response headers. These headers tell browsers which origins can read responses from your server.</p>
+<p>How CORS Works: This package sets response headers—it doesn't block requests. CORS is enforced by browsers: they check the headers and decide if JavaScript can read the response. Non-browser clients (curl, Postman, other servers) ignore CORS entirely. See the MDN CORS guide for details.</p>
+<p>Enable CORS for a Single Route</p>
+<p>Configuring CORS w/ Dynamic Origin</p>
+<p>Customizing CORS Settings Dynamically per Request</p>
+<pre><code class="language-sh">$ npm install cors
+</code></pre>
+<h4 id="ref-19-configuring-cors-w-dynamic-origin">Configuring CORS w/ Dynamic Origin</h4>
+<p>This module supports validating the origin dynamically using a function provided to the <code>origin</code> option. This function will be passed a string that is the origin (or <code>undefined</code> if the request has no origin), and a <code>callback</code> with the signature <code>callback(error, origin)</code>.</p>
+<p>The <code>origin</code> argument to the callback can be any value allowed for the <code>origin</code> option of the middleware, except a function. See the configuration options section</p>
+<p>This function is designed to allow the dynamic loading of allowed origin(s) from a backing datasource, like a database.</p>
+<pre><code class="language-javascript">var express = require('express')
+var cors = require('cors')
+var app = express()
+
+var corsOptions = {
+  origin: function (origin, callback) {
+    // db.loadOrigins is an example call to load
+    // a list of origins from a backing database
+    db.loadOrigins(function (error, origins) {
+      callback(error, origins)
+    })
+  }
+}
+
+// Adds headers: Access-Control-Allow-Origin: &lt;matched origin&gt;, Vary: Origin
+app.get('/products/:id', cors(corsOptions), function (req, res, next) {
+  res.json({msg: 'Hello'})
+})
+
+app.listen(80, function () {
+  console.log('web server listening on port 80')
+})
+</code></pre>
+<h4 id="ref-20-enabling-cors-pre-flight">Enabling CORS Pre-Flight</h4>
+<p>Certain CORS requests are considered 'complex' and require an initial <code>OPTIONS</code> request (called the "pre-flight request"). An example of a 'complex' CORS request is one that uses an HTTP verb other than GET/HEAD/POST (such as DELETE) or that uses custom headers. To enable pre-flighting, you must add a new OPTIONS handler for the route you want to support:</p>
+<pre><code class="language-javascript">var express = require('express')
+var cors = require('cors')
+var app = express()
+
+app.options('/products/:id', cors()) // preflight for DELETE
+app.delete('/products/:id', cors(), function (req, res, next) {
+  res.json({msg: 'Hello'})
+})
+
+app.listen(80, function () {
+  console.log('web server listening on port 80')
+})
+</code></pre>
+<p>You can also enable pre-flight across-the-board like so:</p>
+<p>When using this middleware as an application level middleware (for example, <code>app.use(cors())</code>), pre-flight requests are already handled for all routes.</p>
+<h4 id="ref-21-customizing-cors-settings-dynamically-per-request">Customizing CORS Settings Dynamically per Request</h4>
+<p>For APIs that require different CORS configurations for specific routes or requests, you can dynamically generate CORS options based on the incoming request. The <code>cors</code> middleware allows you to achieve this by passing a function instead of static options. This function is called for each incoming request and must use the callback pattern to return the appropriate CORS options.</p>
+<p>The incoming request object.</p>
+<p>A function used to return the computed CORS options.</p>
+<p><code>error</code>: Pass <code>null</code> if there’s no error, or an error object to indicate a failure.</p>
+<p><code>corsOptions</code>: An object specifying the CORS policy for the current request.</p>
+<h4 id="ref-22-configuration-options">Configuration Options</h4>
+<p><code>Boolean</code> - set <code>origin</code> to <code>true</code> to reflect the request origin, as defined by <code>req.header('Origin')</code>, or set it to <code>false</code> to disable CORS.</p>
+<p>" only requests from " will be allowed.</p>
+<p><code>"*"</code> for all domains to be allowed.</p>
+<p><code>RegExp</code> - set <code>origin</code> to a regular expression pattern which will be used to test the request origin. If it's a match, the request origin will be reflected. For example the pattern <code>/example.com$/</code> will reflect any request that is coming from an origin ending with "example.com".</p>
+<p><code>Array</code> - set <code>origin</code> to an array of valid origins. Each origin can be a <code>String</code> or a <code>RegExp</code>. For example <code>[" /.example2.com$/]</code> will accept any request from " or from a subdomain of "example2.com".</p>
+<p><code>Function</code> - set <code>origin</code> to a function implementing some custom logic. The function takes the request origin as the first parameter and a callback (called as <code>callback(err, origin)</code>, where <code>origin</code> is a non-function value of the <code>origin</code> option) as the second.</p>
+<p><code>methods</code>: Configures the Access-Control-Allow-Methods CORS header. Expects a comma-delimited string (ex: 'GET,PUT,POST') or an array (ex: <code>['GET', 'PUT', 'POST']</code>).</p>
+<p><code>allowedHeaders</code>: Configures the Access-Control-Allow-Headers CORS header. Expects a comma-delimited string (ex: 'Content-Type,Authorization') or an array (ex: <code>['Content-Type', 'Authorization']</code>). If not specified, defaults to reflecting the headers specified in the request's Access-Control-Request-Headers header.</p>
+<p><code>exposedHeaders</code>: Configures the Access-Control-Expose-Headers CORS header. Expects a comma-delimited string (ex: 'Content-Range,X-Content-Range') or an array (ex: <code>['Content-Range', 'X-Content-Range']</code>). If not specified, no custom headers are exposed.</p>
+<p><code>credentials</code>: Configures the Access-Control-Allow-Credentials CORS header. Set to <code>true</code> to pass the header, otherwise it is omitted.</p>
+<p><code>maxAge</code>: Configures the Access-Control-Max-Age CORS header. Set to an integer to pass the header, otherwise it is omitted.</p>
+<p><code>preflightContinue</code>: Pass the CORS preflight response to the next handler.</p>
+<p><code>optionsSuccessStatus</code>: Provides a status code to use for successful <code>OPTIONS</code> requests, since some legacy browsers (IE11, various SmartTVs) choke on <code>204</code>.</p>
+<p>The default configuration is the equivalent of:</p>
+<pre><code class="language-json">{
+  "origin": "*",
+  "methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+  "preflightContinue": false,
+  "optionsSuccessStatus": 204
+}
+</code></pre>
+<p>No. Your server receives and processes every request. CORS headers tell the browser whether JavaScript can read the response—not whether the request is allowed.</p>
+<p>No. CORS is not access control. Any HTTP client (curl, Postman, another server) can call your API regardless of CORS settings. Use authentication and authorization to protect your API.</p>
+<p>No. It means browsers will only let JavaScript from that origin read responses. The server still responds to all requests.</p>
+<h4 id="ref-23-original-author">Original Author</h4>
+<p>Troy Goode (troygoode@gmail.com)</p>
+<h3 id="ref-24-multer">Multer</h3>
+<p><a href="https://github.com/expressjs/multer/blob/main/README.md">Source · expressjs/multer</a></p>
+<p>Multer is a node.js middleware for handling <code>multipart/form-data</code>, which is primarily used for uploading files. It is written on top of busboy for maximum efficiency.</p>
+<p>Multer will not process any form which is not multipart (<code>multipart/form-data</code>).</p>
+<h4 id="ref-25-usage">Usage</h4>
+<p>Multer adds a <code>body</code> object and a <code>file</code> or <code>files</code> object to the <code>request</code> object. The <code>body</code> object contains the values of the text fields of the form, the <code>file</code> or <code>files</code> object contains the files uploaded via the form.</p>
+<p>Don't forget the <code>enctype="multipart/form-data"</code> in your form.</p>
+<pre><code class="language-html">&lt;form action="/profile" method="post" enctype="multipart/form-data"&gt;
+  &lt;input type="file" name="avatar" /&gt;
+&lt;/form&gt;
+</code></pre>
+<p>In case you need to handle a text-only multipart form, you should use the <code>.none()</code> method:</p>
+<pre><code class="language-javascript">const express = require('express')
+const app = express()
+const multer  = require('multer')
+const upload = multer()
+
+app.post('/profile', upload.none(), function (req, res, next) {
+  // req.body contains the text fields
+})
+</code></pre>
+<p>Here's an example on how multer is used in a HTML form. Take special note of the <code>enctype="multipart/form-data"</code> and <code>name="uploaded_file"</code> fields:</p>
+<p>Then in your javascript file you would add these lines to access both the file and the body. It is important that you use the <code>name</code> field value from the form in your upload function. This tells multer which field on the request it should look for the files in. If these fields aren't the same in the HTML form and on your server, your upload will fail:</p>
+<pre><code class="language-javascript">const multer  = require('multer')
+const upload = multer({ dest: './public/data/uploads/' })
+app.post('/stats', upload.single('uploaded_file'), function (req, res) {
+  // req.file is the name of your file in the form above, here 'uploaded_file'
+  // req.body will hold the text fields, if there were any
+  console.log(req.file, req.body)
+});
+</code></pre>
+<p>Complete client-side and server-side examples (browser <code>FormData</code> uploads of a blob and of an image) are in the <code>examples/</code> folder.</p>
+<h4 id="ref-26-multer-opts">multer(opts)</h4>
+<p>Multer accepts an options object, the most basic of which is the <code>dest</code> property, which tells Multer where to upload the files. In case you omit the options object, the files will be kept in memory and never written to disk.</p>
+<p>By default, Multer will rename the files so as to avoid naming conflicts. The renaming function can be customized according to your needs.</p>
+<p>The following are the options that can be passed to Multer.</p>
+<pre><code class="language-javascript">const upload = multer({ dest: 'uploads/' })
+</code></pre>
+<p>When <code>preservePath</code> is enabled, Multer passes the incoming filename through with any path segments provided by the client. This is exposed as <code>file.originalname</code>; it does not change the destination folder, create directories, or sanitize the path for you. <code>file.originalname</code> is always client-supplied and should be treated as untrusted; with <code>preservePath</code> it additionally contains the path segments the client sent. Normalize or validate it before using it in a custom <code>filename</code> or storage engine.</p>
+<p>If you want more control over your uploads, you'll want to use the <code>storage</code> option instead of <code>dest</code>. Multer ships with storage engines <code>DiskStorage</code> and <code>MemoryStorage</code>; More engines are available from third parties.</p>
+<h4 id="ref-27-single-fieldname">.single(fieldname)</h4>
+<p>Accept a single file with the name <code>fieldname</code>. The single file will be stored in <code>req.file</code>.</p>
+<p>Accept an array of files, all with the name <code>fieldname</code>. Optionally error out if more than <code>maxCount</code> files are uploaded. The array of files will be stored in <code>req.files</code>.</p>
+<p>Files skipped by <code>fileFilter</code> do not count towards <code>maxCount</code>. Use <code>limits.files</code> to bound how many files are read from a request.</p>
+<h4 id="ref-28-fields-fields">.fields(fields)</h4>
+<p>Accept a mix of files, specified by <code>fields</code>. An object with arrays of files will be stored in <code>req.files</code>.</p>
+<p><code>fields</code> should be an array of objects with <code>name</code> and optionally a <code>maxCount</code>. Example:</p>
+<pre><code class="language-javascript">[
+  { name: 'avatar', maxCount: 1 },
+  { name: 'gallery', maxCount: 8 }
+]
+</code></pre>
+<h4 id="ref-29-none">.none()</h4>
+<p>Accept only text fields. If any file upload is made, error with code <code>LIMIT_UNEXPECTED_FILE</code> will be issued.</p>
+<h4 id="ref-30-any">.any()</h4>
+<p>Accepts all files that come over the wire. An array of files will be stored in <code>req.files</code>.</p>
+<p>Make sure that you always handle the files that a user uploads. Never add multer as a global middleware since a malicious user could upload files to a route that you didn't anticipate. Only use this function on routes where you are handling the uploaded files.</p>
+<h4 id="ref-31-diskstorage">DiskStorage</h4>
+<p>The disk storage engine gives you full control on storing files to disk.</p>
+<pre><code class="language-javascript">const crypto = require('crypto')
+
+const storage = multer.diskStorage({
+  destination: function (req, file, cb) {
+    cb(null, '/tmp/my-uploads')
+  },
+  filename: function (req, file, cb) {
+    crypto.randomBytes(16, function (err, raw) {
+      if (err) return cb(err)
+      cb(null, file.fieldname + '-' + raw.toString('hex'))
+    })
+  }
+})
+
+const upload = multer({ storage: storage })
+</code></pre>
+<p>There are three options available: <code>destination</code>, <code>filename</code> and <code>flush</code>. All of them except <code>flush</code> are functions that determine where the file should be stored.</p>
+<p><code>destination</code> is used to determine within which folder the uploaded files should be stored. This can also be given as a <code>string</code> (e.g. <code>'/tmp/uploads'</code>). If no <code>destination</code> is given, the operating system's default directory for temporary files is used.</p>
+<p>You are responsible for creating the directory when providing <code>destination</code> as a function. When passing a string, multer will make sure that the directory is created for you.</p>
+<p><code>filename</code> is used to determine what the file should be named inside the folder. If no <code>filename</code> is given, each file will be given a random name that doesn't include any file extension.</p>
+<p>Multer will not append any file extension for you, your function should return a filename complete with a file extension.</p>
+<p>Each function gets passed both the request (<code>req</code>) and some information about the file (<code>file</code>) to aid with the decision.</p>
+<p>Note that <code>req.body</code> might not have been fully populated yet. It depends on the order that the client transmits fields and files to the server.</p>
+<p>For understanding the calling convention used in the callback (needing to pass null as the first param), refer to Node.js error handling</p>
+<p><code>flush</code> is an optional boolean. When set to <code>true</code>, the file data is flushed to disk with an <code>fsync</code> call before the upload handler runs, which prevents data loss if the process or the system crashes while the data is still sitting in the operating system's page cache. It is disabled by default because forcing a disk flush on every upload has a performance cost. Note that this syncs the file contents only; if the new directory entry must survive a crash as well, fsync the destination directory yourself.</p>
+<h4 id="ref-32-memorystorage">MemoryStorage</h4>
+<p>The memory storage engine stores the files in memory as <code>Buffer</code> objects. It doesn't have any options.</p>
+<pre><code class="language-javascript">const storage = multer.memoryStorage()
+const upload = multer({ storage: storage })
+</code></pre>
+<p>When using memory storage, the file info will contain a field called <code>buffer</code> that contains the entire file.</p>
+<p>Uploading very large files, or relatively small files in large numbers very quickly, can cause your application to run out of memory when memory storage is used.</p>
+<h4 id="ref-33-limits">limits</h4>
+<p>An object specifying the size limits of the following optional properties. Multer passes this object into busboy directly, and the details of the properties can be found on busboy's page.</p>
+<h2 id="ref-34-developing-template-engines-behind-proxies-debugging">Developing template engines · Behind proxies · Debugging</h2>
+<h3 id="ref-35-developing-template-engines">Developing template engines</h3>
+<p><a href="https://github.com/expressjs/expressjs.com/blob/main/src/content/docs/en/5x/advanced/developing-template-engines.mdx">Source · expressjs/expressjs.com</a></p>
+<p>Use the <code>app.engine(ext, callback)</code> method to create your own template engine. <code>ext</code> refers to the file extension, and <code>callback</code> is the template engine function, which accepts the following items as parameters: the location of the file, the options object, and the callback function.</p>
+<p>Your app will now be able to render <code>.ntl</code> files. Create a file named <code>index.ntl</code> in the <code>views</code> directory with the following content.</p>
+<pre><code class="language-pug">#title#
+#message#
+</code></pre>
+<p>Then, create the following route in your app.</p>
+<pre><code class="language-js">app.get('/', (req, res) =&gt; {
+  res.render('index', { title: 'Hey', message: 'Hello there!' });
+});
+</code></pre>
+<p>When you make a request to the home page, <code>index.ntl</code> will be rendered as HTML.</p>
+<h3 id="ref-36-behind-proxies">Behind proxies</h3>
+<p><a href="https://github.com/expressjs/expressjs.com/blob/main/src/content/docs/en/5x/guide/behind-proxies.mdx">Source · expressjs/expressjs.com</a></p>
+<p>When running an Express app behind a reverse proxy, some of the Express APIs may return different values than expected. In order to adjust for this, the <code>trust proxy</code> application setting may be used to expose information provided by the reverse proxy in the Express APIs. The most common issue is express APIs that expose the client's IP address may instead show an internal IP address of the reverse proxy.</p>
+<p>When configuring the <code>trust proxy</code> setting, it is important to understand the exact setup of the reverse proxy. Since this setting will trust values provided in the request, it is important that the combination of the setting in Express matches how the reverse proxy operates.</p>
+<p>The application setting <code>trust proxy</code> may be set to one of the values listed in the following table.</p>
+<p>If <code>true</code>, the client's IP address is understood as the left-most entry in the <code>X-Forwarded-For</code> header.</p>
+<p>If <code>false</code>, the app is understood as directly facing the client and the client's IP address is derived from <code>req.socket.remoteAddress</code>. This is the default setting.</p>
+<p>When setting to <code>true</code>, it is important to ensure that the last reverse proxy trusted is removing/overwriting all of the following HTTP headers: <code>X-Forwarded-For</code>, <code>X-Forwarded-Host</code>, and <code>X-Forwarded-Proto</code>, otherwise it may be possible for the client to provide any value.</p>
+<p>You can set IP addresses in any of the following ways:</p>
+<pre><code class="language-js">app.set('trust proxy', 'loopback'); // specify a single subnet
+app.set('trust proxy', 'loopback, 123.123.123.123'); // specify a subnet and an address
+app.set('trust proxy', 'loopback, linklocal, uniquelocal'); // specify multiple subnets as CSV
+app.set('trust proxy', ['loopback', 'linklocal', 'uniquelocal']); // specify multiple subnets as an array
+</code></pre>
+<p>When specified, the IP addresses or the subnets are excluded from the address determination process, and the untrusted IP address nearest to the application server is determined as the client's IP address. This works by checking if <code>req.socket.remoteAddress</code> is trusted. If so, then each address in <code>X-Forwarded-For</code> is checked from right to left until the first non-trusted address.</p>
+<p>Use the address that is at most <code>n</code> number of hops away from the Express application. <code>req.socket.remoteAddress</code> is the first hop, and the rest are looked for in the <code>X-Forwarded-For</code> header from right to left. A value of <code>0</code> means that the first untrusted address would be <code>req.socket.remoteAddress</code>, i.e. there is no reverse proxy.</p>
+<p>When using this setting, it is important to ensure there are not multiple, different-length paths to the Express application such that the client can be less than the configured number of hops away, otherwise it may be possible for the client to provide any value.</p>
+<pre><code class="language-js">app.set('trust proxy', (ip) =&gt; {
+  if (ip === '127.0.0.1' || ip === '123.123.123.123')
+    return true; // trusted IPs
+  else return false;
+});
+</code></pre>
+<p>The value of req.hostname is derived from the value set in the <code>X-Forwarded-Host</code> header, which can be set by the client or by the proxy.</p>
+<p><code>X-Forwarded-Proto</code> can be set by the reverse proxy to tell the app whether it is <code>https</code> or <code>http</code> or even an invalid name. This value is reflected by req.protocol.</p>
+<p>The req.ip and req.ips values are populated based on the socket address and <code>X-Forwarded-For</code> header, starting at the first untrusted address.</p>
+<p>The <code>trust proxy</code> setting is implemented using the proxy-addr package.</p>
+<h3 id="ref-37-debugging">Debugging</h3>
+<p><a href="https://github.com/expressjs/expressjs.com/blob/main/src/content/docs/en/5x/guide/debugging.mdx">Source · expressjs/expressjs.com</a></p>
+<p>To see all the internal logs used in Express, set the <code>DEBUG</code> environment variable to <code>express:*,router,router:*</code> when launching your app. Routing is handled by the separate router package, so its logs live under the <code>router</code> namespace and are not included in <code>express:*</code>.</p>
+<pre><code class="language-bash">$ DEBUG=express:*,router,router:* node index.js
+</code></pre>
+<p>Running this command on a small app with a JSON body parser and a mounted router prints the following output:</p>
+<pre><code class="language-cjs">const express = require('express');
+
+const app = express();
+
+app.use(express.json());
+
+const users = express.Router();
+users.get('/', (req, res) =&gt; {
+  res.json([]);
+});
+
+app.use('/users', users);
+
+app.get('/', (req, res) =&gt; {
+  res.send('Hello World!');
+});
+
+app.listen(3000);
+</code></pre>
+<p>When a request is then made to the app, you will see the logs specified in the Express code:</p>
+<pre><code class="language-bash">  router dispatching GET /users +712ms
+  router jsonParser  : /users +1ms
+  router trim prefix (/users) from url /users +2ms
+  router router /users : /users +0ms
+  router dispatching GET / +0ms
+</code></pre>
+<p>To see the logs only from the router implementation, set the value of <code>DEBUG</code> to <code>router,router:*</code>. Likewise, to see logs only from the application implementation, set the value of <code>DEBUG</code> to <code>express:application</code>, and so on.</p>
+<h4 id="ref-38-using-debug-in-your-own-code">Using debug in your own code</h4>
+<p>These statements print nothing by default. Enable them through the same <code>DEBUG</code> environment variable, using your own namespace:</p>
+<pre><code class="language-bash">$ DEBUG=myapp:* node index.js
+</code></pre>
+<p>You can specify more than one debug namespace by assigning a comma-separated list of names:</p>
+<pre><code class="language-bash">$ DEBUG=myapp:*,router node index.js
+</code></pre>
+<h4 id="ref-39-setting-debug-in-your-ide">Setting DEBUG in your IDE</h4>
+<p>The <code>DEBUG</code> environment variable can be set by any process launcher that supports environment variables, including the run and debug configurations of your IDE. For example, in VS Code you can set it in the <code>env</code> property of a launch configuration:</p>
+<pre><code class="language-json">{
+  "type": "node",
+  "request": "launch",
+  "name": "Launch Express app",
+  "program": "${workspaceFolder}/index.js",
+  "env": { "DEBUG": "express:*,router,router:*" }
+}
+</code></pre>
+<h4 id="ref-40-using-the-node-js-inspector">Using the Node.js inspector</h4>
+<p>Debug logs show what the app did; for stepping through your code with breakpoints, use the built-in Node.js inspector. Start your app with the <code>--inspect</code> flag:</p>
+<pre><code class="language-bash">$ node --inspect index.js
+</code></pre>
+<p>Then attach a debugging client, such as Chrome DevTools (open <code>chrome://inspect</code>), VS Code, or any other inspector-capable tool, to set breakpoints in your route handlers and middleware, step through code, and inspect variables.</p>
+<p>If you need to debug something that happens during startup, use <code>--inspect-brk</code> instead, which pauses execution on the first line until a debugger attaches. See the Node.js debugging guide for details.</p>
+<h4 id="ref-41-debugging-the-http-layer">Debugging the HTTP layer</h4>
+<p>Express runs on top of the Node.js <code>http</code> module, which has its own debugging facilities that work with any Express app.</p>
+<p>Setting the <code>NODE_DEBUG</code> environment variable to <code>http</code> makes Node.js print internal logs from the HTTP layer, such as connection handling and socket events:</p>
+<pre><code class="language-bash">$ NODE_DEBUG=http node index.js
+</code></pre>
+<p>You can combine it with other subsystems, such as <code>net</code> or <code>stream</code>, in a comma-separated list. Be aware that this output can expose sensitive data such as authentication headers, so use it only in development.</p>
+<h4 id="ref-42-diagnostics-channels">Diagnostics channels</h4>
+<p>Node.js and Express publish events through the diagnostics_channel module. Subscribe to them to see what happens during a request without patching Express or adding middleware. Channels are global, so you can subscribe from any file, as long as it runs before the requests you want to observe.</p>
+<h4 id="ref-43-http-requests">HTTP requests</h4>
+<p>Other built-in channels cover the rest of the request lifecycle, such as <code>http.server.response.finish</code>, and the client side of <code>http.request</code> calls. See the diagnostics_channel documentation for the full list.</p>
+<h4 id="ref-44-middleware-and-route-handlers">Middleware and route handlers</h4>
+<p>Middleware added with app.use() without a path, such as express.json(), reports the route /. Handlers without a name, such as inline arrow functions, show as , so name the functions you want to recognize in the output.</p>
+<p>This channel requires <code>router</code> 2.3.0 or later, which new installs of Express 5 get by default. To check the version in your project, run <code>npm ls router</code>. For every event and context property, see Diagnostics in the Router API reference.</p>
+<h4 id="ref-45-advanced-options">Advanced options</h4>
+<p>The environment variables beginning with <code>DEBUG_</code> end up being converted into an Options object that gets used with <code>%o</code>/<code>%O</code> formatters. See the Node.js documentation for <code>util.inspect()</code> for the complete list.</p>
+<h2 id="ref-46-error-handling-overriding-express-api-routing">Error handling · Overriding express API · Routing</h2>
+<h3 id="ref-47-error-handling">Error handling</h3>
+<p><a href="https://github.com/expressjs/expressjs.com/blob/main/src/content/docs/en/5x/guide/error-handling.mdx">Source · expressjs/expressjs.com</a></p>
+<p><em>Error Handling</em> refers to how Express catches and processes errors that occur both synchronously and asynchronously. Express comes with a default error handler so you don't need to write your own to get started.</p>
+<h4 id="ref-48-catching-errors">Catching Errors</h4>
+<p>It's important to ensure that Express catches all errors that occur while running route handlers and middleware.</p>
+<h4 id="ref-49-errors-in-synchronous-code">Errors in synchronous code</h4>
+<p>Errors that occur in synchronous code inside route handlers and middleware require no extra work. If synchronous code throws an error, then Express will catch and process it. For example:</p>
+<pre><code class="language-js">app.get('/', (req, res) =&gt; {
+  throw new Error('BROKEN'); // Express will catch this on its own.
+});
+</code></pre>
+<h4 id="ref-50-errors-in-asynchronous-code">Errors in asynchronous code</h4>
+<p>The recommended way to write asynchronous handlers is with <code>async</code> functions. Route handlers and middleware that return a Promise call <code>next(value)</code> automatically when they reject or throw an error, and <code>async</code> functions always return a Promise, so their errors reach Express with no extra work. For example:</p>
+<pre><code class="language-js">app.get('/user/:id', async (req, res) =&gt; {
+  const user = await getUserById(req.params.id);
+  res.send(user);
+});
+</code></pre>
+<p>If <code>getUserById</code> throws an error or rejects, <code>next</code> will be called with either the thrown error or the rejected value. If no rejected value is provided, <code>next</code> will be called with a default Error object provided by the Express router.</p>
+<p>If you pass anything to the <code>next()</code> function (except the string <code>'route'</code>), Express regards the current request as being an error and will skip any remaining non-error handling routing and middleware functions.</p>
+<p>To stop async work when the client disconnects, so that the cancellation does not reach your error handler, see Cancel work when the client disconnects.</p>
+<h4 id="ref-51-working-with-promise-chains">Working with promise chains</h4>
+<p>If you build a promise chain instead of using an <code>async</code> function, return the promise from the handler and Express will likewise call <code>next</code> automatically when it rejects:</p>
+<pre><code class="language-js">app.get('/', (req, res) =&gt; {
+  return Promise.resolve().then(() =&gt; {
+    throw new Error('BROKEN'); // Express will catch this and call next.
+  });
+});
+</code></pre>
+<p>If the promise is not returned, Express does not know it exists, and you must route the error yourself by providing <code>next</code> as the final catch handler. Without it, the rejection would be unhandled and crash the process:</p>
+<pre><code class="language-js">app.get('/', (req, res, next) =&gt; {
+  Promise.resolve()
+    .then(() =&gt; {
+      throw new Error('BROKEN');
+    })
+    .catch(next); // Errors will be passed to Express.
+});
+</code></pre>
+<p>This works because if a callback in the promise chain throws, the chain turns that exception into a rejection, which travels down to the final <code>.catch</code>. There, <code>.catch</code> calls its handler with the error as the first argument, which is exactly the argument <code>next</code> expects, so the error reaches Express.</p>
+<h4 id="ref-52-working-with-callback-apis">Working with callback APIs</h4>
+<p>Errors produced by callback-based APIs, such as those in <code>node:fs</code>, are not thrown and are not part of any promise. The callback receives them as its first argument, and you must pass them to the <code>next()</code> function yourself, where Express will catch and process them. For example:</p>
+<pre><code class="language-js">app.get('/', (req, res, next) =&gt; {
+  fs.readFile('/file-does-not-exist', (err, data) =&gt; {
+    if (err) {
+      next(err); // Pass errors to Express.
+    } else {
+      res.send(data);
+    }
+  });
+});
+</code></pre>
+<p>If the callback in a sequence provides no data, only errors, you can simplify this code as follows:</p>
+<pre><code class="language-js">app.get('/', [
+  function (req, res, next) {
+    fs.writeFile('/inaccessible-path', 'data', next);
+  },
+  function (req, res) {
+    res.send('OK');
+  },
+]);
+</code></pre>
+<p>You could also use a chain of handlers to rely on synchronous error catching, by reducing the asynchronous code to something trivial. For example:</p>
+<pre><code class="language-js">app.get('/', [
+  function (req, res, next) {
+    fs.readFile('/maybe-valid-file', 'utf-8', (err, data) =&gt; {
+      res.locals.data = data;
+      next(err);
+    });
+  },
+  function (req, res) {
+    res.locals.data = res.locals.data.split(',')[1];
+    res.send(res.locals.data);
+  },
+]);
+</code></pre>
+<p>Finally, for asynchronous code that provides no error-first callback, such as a timer, catch errors inside the asynchronous code itself and pass them to Express:</p>
+<pre><code class="language-js">app.get('/', (req, res, next) =&gt; {
+  setTimeout(() =&gt; {
+    try {
+      throw new Error('BROKEN');
+    } catch (err) {
+      next(err);
+    }
+  }, 100);
+});
+</code></pre>
+<p>Whichever method you use, if you want Express error handlers to be called in and the application to survive, you must ensure that Express receives the error.</p>
+<h4 id="ref-53-the-default-error-handler">The default error handler</h4>
+<p>Express comes with a built-in error handler that takes care of any errors that might be encountered in the app. This default error-handling middleware function is added at the end of the middleware function stack.</p>
+<p>If you pass an error to <code>next()</code> and you do not handle it in a custom error handler, it will be handled by the built-in error handler; the error will be written to the client with the stack trace. The stack trace is not included in the production environment.</p>
+<p>Set the environment variable <code>NODE_ENV</code> to <code>production</code>, to run the app in production mode.</p>
+<p>The <code>res.statusCode</code> is set from <code>err.status</code> (or <code>err.statusCode</code>). If this value is outside the 4xx or 5xx range, it will be set to 500.</p>
+<p>The <code>res.statusMessage</code> is set according to the status code.</p>
+<p>The body will be the HTML of the status code message when in production environment, otherwise will be <code>err.stack</code>.</p>
+<p>Any headers specified in an <code>err.headers</code> object.</p>
+<p>If you call <code>next()</code> with an error after you have started writing the response (for example, if you encounter an error while streaming the response to the client), the Express default error handler closes the connection and fails the request.</p>
+<p>Note that the default error handler can get triggered if you call <code>next()</code> with an error in your code more than once, even if custom error handling middleware is in place.</p>
+<p>Other error handling middleware can be found at Express middleware.</p>
+<h4 id="ref-54-writing-error-handlers">Writing error handlers</h4>
+<p>Responses from within a middleware function can be in any format, such as an HTML error page, a simple message, or a JSON string.</p>
+<p>Also in this example, <code>clientErrorHandler</code> is defined as follows; in this case, the error is explicitly passed along to the next one.</p>
+<p>Notice that when you do not call <code>next</code> in an error-handling function, you are responsible for writing (and ending) the response. Otherwise, those requests will "hang" and will not be eligible for garbage collection.</p>
+<h3 id="ref-55-overriding-express-api">Overriding express API</h3>
+<p><a href="https://github.com/expressjs/expressjs.com/blob/main/src/content/docs/en/5x/guide/overriding-express-api.mdx">Source · expressjs/expressjs.com</a></p>
+<p>The global prototypes at <code>express.request</code> and <code>express.response</code>.</p>
+<p>App-specific prototypes at <code>app.request</code> and <code>app.response</code>.</p>
+<p>Altering the global prototypes will affect all loaded Express apps in the same process. If desired, alterations can be made app-specific by only altering the app-specific prototypes after creating a new app.</p>
+<h4 id="ref-56-methods">Methods</h4>
+<p>You can override the signature and behavior of existing methods with your own, by assigning a custom function.</p>
+<p>Following is an example of overriding the behavior of res.sendStatus.</p>
+<pre><code class="language-js">app.response.sendStatus = function (statusCode, type, message) {
+  // code is intentionally kept simple for demonstration purpose
+  return this.contentType(type).status(statusCode).send(message);
+};
+</code></pre>
+<p>The above implementation completely changes the original signature of <code>res.sendStatus</code>. It now accepts a status code, encoding type, and the message to be sent to the client.</p>
+<p>In TypeScript, augmenting <code>express-serve-static-core</code> adds the new overload to the <code>Response</code> type so call sites such as <code>res.sendStatus(404, 'application/json', body)</code> type-check. The assignment is cast with <code>as Response['sendStatus']</code> because replacing a method with a different signature cannot be checked against the original declaration.</p>
+<p>The overridden method may now be used this way:</p>
+<pre><code class="language-js">res.sendStatus(404, 'application/json', '{"error":"resource not found"}');
+</code></pre>
+<h4 id="ref-57-properties">Properties</h4>
+<p>Defined as getters (ex: <code>req.secure</code>, <code>req.ip</code>)</p>
+<p>Since properties under category 1 are dynamically assigned on the <code>request</code> and <code>response</code> objects in the context of the current request-response cycle, their behavior cannot be overridden.</p>
+<p>Properties under category 2 can be overwritten using the Express API extensions API.</p>
+<h4 id="ref-58-extending-the-api-in-typescript">Extending the API in TypeScript</h4>
+<p>The sections above override members that Express already provides. To add your own properties or methods to the request or response, describe them to TypeScript with declaration merging on the <code>Express</code> namespace. Put the augmentation in a <code>.d.ts</code> file that is part of your project. No <code>tsconfig.json</code> change is needed unless a custom <code>include</code> does not cover its location.</p>
+<p>For example, an authentication middleware may attach a <code>user</code> to the request, and you might add a <code>sendError</code> helper to the response:</p>
+<pre><code class="language-ts">interface User {
+  id: string;
+  name: string;
+}
+
+declare global {
+  namespace Express {
+    interface Request {
+      user?: User;
+    }
+    interface Response {
+      sendError(status: number, message: string): this;
+    }
+  }
+}
+
+export {};
+</code></pre>
+<p>The additions are now known throughout the application:</p>
+<pre><code class="language-ts">import { type Request, type Response, type NextFunction } from 'express';
+
+app.use((req: Request, res: Response, next: NextFunction) =&gt; {
+  req.user = { id: '1', name: 'Tobi' };
+  next();
+});
+
+app.response.sendError = function (this: Response, status: number, message: string) {
+  return this.status(status).json({ error: message });
+};
+
+app.get('/', (req: Request, res: Response) =&gt; {
+  if (!req.user) {
+    res.sendError(401, 'unauthorized');
+    return;
+  }
+  res.send(req.user.name);
+});
+</code></pre>
+<p>Declare custom request properties as optional (<code>user?</code>). The type applies to every request, but TypeScript cannot know which middleware ran before a given handler, so a required property would be a false guarantee. Check for the value (as with <code>if (!req.user)</code> above) before relying on it.</p>
+<p>Adding a new method needs no cast, unlike overriding an existing method with a different signature, because the method did not previously exist on the type.</p>
+<h4 id="ref-59-prototype">Prototype</h4>
+<p>In order to provide the Express API, the request/response objects passed to Express (via <code>app(req, res)</code>, for example) need to inherit from the same prototype chain. By default, this is <code>http.IncomingRequest.prototype</code> for the request and <code>http.ServerResponse.prototype</code> for the response.</p>
+<p>Unless necessary, it is recommended that this be done only at the application level, rather than globally. Also, take care that the prototype that is being used matches the functionality as closely as possible to the default prototypes.</p>
+<pre><code class="language-js">// Use FakeRequest and FakeResponse in place of http.IncomingRequest and http.ServerResponse
+// for the given app reference
+Object.setPrototypeOf(Object.getPrototypeOf(app.request), FakeRequest.prototype);
+Object.setPrototypeOf(Object.getPrototypeOf(app.response), FakeResponse.prototype);
+</code></pre>
+<h3 id="ref-60-routing">Routing</h3>
+<p><a href="https://github.com/expressjs/expressjs.com/blob/main/src/content/docs/en/5x/guide/routing.mdx">Source · expressjs/expressjs.com</a></p>
+<p><em>Routing</em> refers to how an application's endpoints (URIs) respond to client requests. For an introduction to routing, see Basic routing.</p>
+<p>You define routing using methods of the Express <code>app</code> object that correspond to HTTP methods; for example, <code>app.get()</code> to handle GET requests and <code>app.post</code> to handle POST requests. For a full list, see app.METHOD. You can also use app.all() to handle all HTTP methods and app.use() to specify middleware as the callback function (See Using middleware for details).</p>
+<p>These routing methods specify a callback function (sometimes called a "handler function") that Express automatically runs when the application receives a request matching the specified route (endpoint) and HTTP method. In other words, the application "listens" for requests that match the specified route(s) and method(s), and when it detects a match, it calls the specified callback function.</p>
+<p>In fact, the routing methods can have more than one callback function as arguments. With multiple callback functions, it is important to provide <code>next</code> as an argument to the callback function and then call <code>next()</code> within the body of the function to hand off control to the next callback.</p>
+<h4 id="ref-61-route-methods">Route methods</h4>
+<p>A route method is derived from one of the HTTP methods, and is attached to an instance of the <code>express</code> class.</p>
+<p>Express supports methods that correspond to all HTTP request methods: <code>get</code>, <code>post</code>, and so on. For a full list, see app.METHOD.</p>
+<p>There is a special routing method, <code>app.all()</code>, used to load middleware functions at a path for <em>all</em> HTTP request methods. For example, the following handler is executed for requests to the route <code>"/secret"</code> whether using <code>GET</code>, <code>QUERY</code>, <code>POST</code>, <code>PUT</code>, <code>DELETE</code>, or any other HTTP request method supported in the http module.</p>
+<h4 id="ref-62-route-paths">Route paths</h4>
+<p>Route paths, in combination with a request method, define the endpoints at which requests can be made. Route paths can be strings or regular expressions. They can also capture values from the URL, as described in Route parameters below.</p>
+<p>Express uses path-to-regexp v8 for matching the route paths; see the path-to-regexp documentation for all the possibilities in defining route paths. Express Playground Router is a handy tool for testing basic Express routes, although it does not support pattern matching.</p>
+<h4 id="ref-63-string-paths">String paths</h4>
+<p>String paths match requests exactly. The dot (<code>.</code>) and hyphen (<code>-</code>) are interpreted literally.</p>
+<p>Query strings are not part of the route path.</p>
+<pre><code class="language-js">app.get('/', (req, res) =&gt; {
+  res.send('root');
+});
+
+app.get('/about', (req, res) =&gt; {
+  res.send('about');
+});
+
+app.get('/random.text', (req, res) =&gt; {
+  res.send('random.text');
+});
+</code></pre>
+<p>The characters <code>?</code>, <code>+</code>, <code>*</code>, <code>[]</code>, <code>()</code>, and <code>!</code> are reserved and cannot be used as literal characters in route paths, and braces are reserved for optional segments. Use <code>\</code> to escape them if needed.</p>
+<h4 id="ref-64-regular-expressions">Regular expressions</h4>
+<p>You can also use regular expressions as route paths. This is useful when you need more complex matching logic.</p>
+<pre><code class="language-js">// Matches any path containing "a"
+app.get(/a/, (req, res) =&gt; {
+  res.send('/a/');
+});
+
+// Matches paths ending with "fly" (butterfly, dragonfly, etc.)
+app.get(/.*fly$/, (req, res) =&gt; {
+  res.send('/.*fly$/');
+});
+</code></pre>
+<h4 id="ref-65-route-parameters">Route parameters</h4>
+<p>Route parameters are named URL segments that are used to capture the values specified at their position in the URL. The captured values are populated in the <code>req.params</code> object, with the name of the route parameter specified in the path as their respective keys. They come in three forms: named parameters (<code>:name</code>), wildcards (<code>*name</code>), and optional segments, which wrap either of them in braces.</p>
+<h4 id="ref-66-named-parameters">Named parameters</h4>
+<p>Named parameters capture a single path segment at their position in the URL, or part of one when combined with literal characters, as shown further below.</p>
+<pre><code>Route path: /users/:userId/books/:bookId
+Request URL: http://localhost:3000/users/34/books/8989
+req.params: { "userId": "34", "bookId": "8989" }
+</code></pre>
+<p>In TypeScript, <code>@types/express</code> infers the parameters from the route path, so in the handler above <code>req.params.userId</code> and <code>req.params.bookId</code> are already typed as <code>string</code> with no extra annotation. Reading a name that is not in the route (such as <code>req.params.other</code>) is a type error. You only need to annotate the parameters when the handler is defined separately from the route, because the type checker can no longer see the path. In that case, pass them as the first type argument of <code>Request</code>:</p>
+<pre><code class="language-ts">import { type Request, type Response } from 'express';
+
+const sendParams = (req: Request&lt;{ userId: string; bookId: string }&gt;, res: Response) =&gt; {
+  res.send(req.params);
+};
+
+app.get('/users/:userId/books/:bookId', sendParams);
+</code></pre>
+<p>The name of route parameters must be a valid JavaScript identifier. Other names can be used by quoting them, for example <code>:"user-name"</code>.</p>
+<p>Since the hyphen (<code>-</code>) and the dot (<code>.</code>) are interpreted literally, they can be used along with route parameters for useful purposes.</p>
+<pre><code>Route path: /flights/:from-:to
+Request URL: http://localhost:3000/flights/LAX-SFO
+req.params: { "from": "LAX", "to": "SFO" }
+</code></pre>
+<p>Regexp characters are not supported inside string paths, so a parameter cannot be restricted with a suffix such as <code>:userId(\d+)</code>. Use an array of paths or a full regular expression instead. See the path route matching syntax for more information.</p>
+<h4 id="ref-67-wildcards">Wildcards</h4>
+<p>Wildcards match any path after a prefix. Like other route parameters they must have a name, but they are captured as an array of path segments instead of a string.</p>
+<pre><code class="language-js">app.get('/files/*filepath', (req, res) =&gt; {
+  // GET /files/images/logo.png
+  console.dir(req.params.filepath);
+  // =&gt; [ 'images', 'logo.png' ]
+  res.send(`File: ${req.params.filepath.join('/')}`);
+});
+</code></pre>
+<p>To also match the root path, wrap the wildcard in braces:</p>
+<pre><code class="language-js">// Matches / , /foo , /foo/bar , etc.
+app.get('/{*splat}', (req, res) =&gt; {
+  // GET / =&gt; req.params = {}, splat is omitted
+  // GET /foo/bar =&gt; req.params.splat = [ 'foo', 'bar' ]
+  res.send('ok');
+});
+</code></pre>
+<h4 id="ref-68-optional-segments">Optional segments</h4>
+<p>Use braces to define optional segments in a route path. When the segment is not present, the parameter is omitted from <code>req.params</code>.</p>
+<pre><code class="language-js">app.get('/:file{.:ext}', (req, res) =&gt; {
+  // GET /image.png =&gt; req.params = { file: 'image', ext: 'png' }
+  // GET /image =&gt; req.params = { file: 'image' }
+  res.send('ok');
+});
+</code></pre>
+<p>Do not confuse the position of the slash in the route path with the <code>strict routing</code> setting, which is about the request URL: it controls whether a URL ending in a slash that the route path does not require still matches. For example, a request for <code>/order/</code> matches the <code>/order{/:id}</code> route by default, but returns a 404 error when strict routing is enabled; the trailing slash of <code>/user/</code> is unaffected because the <code>/user/ </code> route requires it. All the requests commented in the examples above behave the same regardless of that setting.</p>
+<h4 id="ref-69-route-handlers">Route handlers</h4>
+<p><code>GET /user/5</code> → handled by first route → sends "User 5"</p>
+<p><code>GET /user/0</code> → first route calls <code>next('route')</code>, skipping to the next matching <code>/user/:id</code> route</p>
+<p>Route handlers can be in the form of a function, an array of functions, or combinations of both, as shown in the following examples.</p>
+<h2 id="ref-70-using-middleware-using-template-engines-writing-middleware">Using middleware · Using template engines · Writing middleware</h2>
+<h3 id="ref-71-using-middleware">Using middleware</h3>
+<p><a href="https://github.com/expressjs/expressjs.com/blob/main/src/content/docs/en/5x/guide/using-middleware.mdx">Source · expressjs/expressjs.com</a></p>
+<p>Express is a routing and middleware web framework with minimal functionality of its own: an Express application is essentially a series of middleware function calls executed during the request-response cycle.</p>
+<p>The next middleware function in the application's request-response cycle, commonly named <code>next</code></p>
+<p>Modify the request and response objects.</p>
+<p>End the request-response cycle.</p>
+<p>Pass control to the next middleware function.</p>
+<p>If a middleware function does not end the request-response cycle, it must call <code>next()</code> to pass control to the next middleware function. Otherwise, the request will be left hanging.</p>
+<p>You can load application-level and router-level middleware with an optional mount path. Multiple middleware functions can also be loaded together, which creates a middleware sub-stack at a mount point.</p>
+<h4 id="ref-72-application-level-middleware">Application-level middleware</h4>
+<p>Bind application-level middleware to an instance of the app object by using the <code>app.use()</code> and <code>app.METHOD()</code> functions, where <code>METHOD</code> is the lowercase HTTP method of the request that the middleware function handles, such as <code>get</code>, <code>post</code>, <code>put</code>, or <code>delete</code>.</p>
+<h4 id="ref-73-middleware-without-a-mount-path">Middleware without a mount path</h4>
+<p>The following middleware function runs every time the app receives a request:</p>
+<pre><code class="language-cjs">const express = require('express');
+const app = express();
+
+app.use((req, res, next) =&gt; {
+  console.log('Time:', Date.now());
+  next();
+});
+</code></pre>
+<h4 id="ref-74-middleware-mounted-on-a-path">Middleware mounted on a path</h4>
+<p>The following middleware function runs for any type of HTTP request on the <code>/user/:id</code> path:</p>
+<pre><code class="language-js">app.use('/user/:id', (req, res, next) =&gt; {
+  console.log('Request Type:', req.method);
+  next();
+});
+</code></pre>
+<h4 id="ref-75-route-handlers">Route handlers</h4>
+<p>This example shows a route and its handler function (middleware system). The function handles GET requests to the <code>/user/:id</code> path:</p>
+<pre><code class="language-js">app.get('/user/:id', (req, res) =&gt; {
+  res.send('USER');
+});
+</code></pre>
+<h4 id="ref-76-middleware-sub-stacks">Middleware sub-stacks</h4>
+<p>Multiple middleware functions can be loaded together at a mount point to form a middleware sub-stack. This example prints request info for any type of HTTP request to the <code>/user/:id</code> path:</p>
+<pre><code class="language-js">app.use(
+  '/user/:id',
+  (req, res, next) =&gt; {
+    console.log('Request URL:', req.originalUrl);
+    next();
+  },
+  (req, res, next) =&gt; {
+    console.log('Request Type:', req.method);
+    next();
+  }
+);
+</code></pre>
+<h4 id="ref-77-multiple-route-handlers">Multiple route handlers</h4>
+<p>Route handlers enable you to define multiple routes for a path. The example below defines two routes for GET requests to the <code>/user/:id</code> path. The second route will not cause any problems, but it will never get called because the first route ends the request-response cycle.</p>
+<pre><code class="language-js">app.get(
+  '/user/:id',
+  (req, res, next) =&gt; {
+    console.log('ID:', req.params.id);
+    next();
+  },
+  (req, res) =&gt; {
+    res.send('User Info');
+  }
+);
+
+// handler for the /user/:id path, which prints the user ID
+app.get('/user/:id', (req, res) =&gt; {
+  res.send(req.params.id);
+});
+</code></pre>
+<h4 id="ref-78-skipping-to-the-next-route">Skipping to the next route</h4>
+<p>Call <code>next('route')</code> to skip the remaining middleware functions in a router middleware stack and pass control to the next route.</p>
+<p><code>next('route')</code> will work only in middleware functions that were loaded by using the <code>app.METHOD()</code> or <code>router.METHOD()</code> functions.</p>
+<h4 id="ref-79-reusable-middleware-arrays">Reusable middleware arrays</h4>
+<p>Middleware functions can also be grouped into arrays for better reusability. This example shows an array with a middleware sub-stack that handles GET requests to the <code>/user/:id</code> path:</p>
+<pre><code class="language-js">function logOriginalUrl(req, res, next) {
+  console.log('Request URL:', req.originalUrl);
+  next();
+}
+
+function logMethod(req, res, next) {
+  console.log('Request Type:', req.method);
+  next();
+}
+
+const logStuff = [logOriginalUrl, logMethod];
+app.get('/user/:id', logStuff, (req, res) =&gt; {
+  res.send('User Info');
+});
+</code></pre>
+<h4 id="ref-80-router-level-middleware">Router-level middleware</h4>
+<p>Router-level middleware works the same way as application-level middleware, except it is bound to an instance of <code>express.Router()</code>.</p>
+<pre><code class="language-js">const router = express.Router();
+</code></pre>
+<p>Load router-level middleware by using the <code>router.use()</code> and <code>router.METHOD()</code> functions.</p>
+<h4 id="ref-81-skipping-out-of-a-router">Skipping out of a router</h4>
+<p>Use <code>next('router')</code> to skip the rest of the router's middleware functions and pass control back out of the router instance.</p>
+<h4 id="ref-82-error-handling-middleware">Error-handling middleware</h4>
+<p>Error-handling middleware always takes <em>four</em> arguments. You must provide four arguments to identify it as an error-handling middleware function. Even if you don't need to use the <code>next</code> object, you must specify it to maintain the signature. Otherwise, the <code>next</code> object will be interpreted as regular middleware and will fail to handle errors.</p>
+<h4 id="ref-83-built-in-middleware">Built-in middleware</h4>
+<p>express.static serves static assets such as HTML files, images, and so on.</p>
+<p>express.json parses incoming requests with JSON payloads.</p>
+<p>express.raw parses incoming requests with Buffer payloads.</p>
+<p>express.text parses incoming requests with text payloads.</p>
+<p>express.urlencoded parses incoming requests with URL-encoded payloads.</p>
+<h4 id="ref-84-using-different-options-per-route">Using different options per route</h4>
+<p>You can mount a body parser on a single route to give it its own options, for example a larger <code>limit</code> for an upload route. Only the first body parser that runs reads the body; later parsers skip it. Register the route before any parser mounted with <code>app.use()</code>. Otherwise the broader parser reads the body first: it rejects large bodies with a <code>413</code> error, and the route's own options are ignored.</p>
+<h4 id="ref-85-third-party-middleware">Third-party middleware</h4>
+<p>Use third-party middleware to add functionality to Express apps.</p>
+<p>Install the Node.js module for the required functionality, then load it in your app at the application level or at the router level.</p>
+<p>For a partial list of third-party middleware functions that are commonly used with Express, see the Third-party middleware page.</p>
+<h3 id="ref-86-using-template-engines">Using template engines</h3>
+<p><a href="https://github.com/expressjs/expressjs.com/blob/main/src/content/docs/en/5x/guide/using-template-engines.mdx">Source · expressjs/expressjs.com</a></p>
+<p>A <em>template engine</em> enables you to use static template files in your application. At runtime, the template engine replaces variables in a template file with actual values, and transforms the template into an HTML file sent to the client. This approach makes it easier to design an HTML page.</p>
+<p>The Express application generator uses Pug as its default, but it can generate apps configured for Handlebars-compatible engines such as hbs, EJS, among others.</p>
+<p><code>views</code>, the directory where the template files are located. Eg: <code>app.set('views', './views')</code>. This defaults to the <code>views</code> directory in the application root directory.</p>
+<p><code>view engine</code>, the template engine to use. For example, to use the Pug template engine: <code>app.set('view engine', 'pug')</code>.</p>
+<p>Express-compliant template engines such as Pug export a function named <code>__express(filePath, options, callback)</code>, which <code>res.render()</code> calls to render the template code.</p>
+<p>Some template engines do not follow this convention. The @ladjs/consolidate library follows this convention by mapping all of the popular Node.js template engines, and therefore works seamlessly within Express. For example, install hbs or any other Express-compatible Handlebars view engine instead of the raw <code>handlebars</code> package by itself.</p>
+<p>After the view engine is set, you don't have to specify the engine or load the template engine module in your app; Express loads the module internally, for example:</p>
+<pre><code class="language-js">app.set('view engine', 'pug');
+</code></pre>
+<p>Then, create a Pug template file named <code>index.pug</code> in the <code>views</code> directory, with the following content:</p>
+<pre><code class="language-pug">html
+  head
+    title= title
+  body
+    h1= message
+</code></pre>
+<p>Create a route to render the <code>index.pug</code> file. If the <code>view engine</code> property is not set, you must specify the extension of the <code>view</code> file. Otherwise, you can omit it.</p>
+<p>When you make a request to the home page, the <code>index.pug</code> file will be rendered as HTML.</p>
+<p>The view engine cache does not cache the contents of the template's output, only the underlying template itself. The view is still re-rendered with every request even when the cache is on.</p>
+<h3 id="ref-87-writing-middleware">Writing middleware</h3>
+<p><a href="https://github.com/expressjs/expressjs.com/blob/main/src/content/docs/en/5x/guide/writing-middleware.mdx">Source · expressjs/expressjs.com</a></p>
+<p><em>Middleware</em> functions are functions that have access to the request object (<code>req</code>), the response object (<code>res</code>), and the <code>next</code> function in the application's request-response cycle. The <code>next</code> function is a function in the Express router which, when invoked, executes the middleware succeeding the current middleware.</p>
+<p>Make changes to the request and the response objects.</p>
+<p>Call the next middleware in the stack.</p>
+<p>If the current middleware function does not end the request-response cycle, it must call <code>next()</code> to pass control to the next middleware function. Otherwise, the request will be left hanging.</p>
+<p>Starting with Express 5, middleware functions that return a Promise will call <code>next(value)</code> when they reject or throw an error. <code>next</code> will be called with either the rejected value or the thrown Error.</p>
+<h4 id="ref-88-example">Example</h4>
+<p>Here is an example of a simple "Hello World" Express application. The remainder of this article will define and add three middleware functions to the application: one called <code>myLogger</code> that prints a simple log message, one called <code>requestTime</code> that displays the timestamp of the HTTP request, and one called <code>validateCookies</code> that validates incoming cookies.</p>
+<pre><code class="language-cjs">const express = require('express');
+const app = express();
+
+app.get('/', (req, res) =&gt; {
+  res.send('Hello World!');
+});
+
+app.listen(3000);
+</code></pre>
+<h4 id="ref-89-middleware-function-mylogger">Middleware function myLogger</h4>
+<p>Here is a simple example of a middleware function called "myLogger". This function just prints "LOGGED" when a request to the app passes through it. The middleware function is assigned to a variable named <code>myLogger</code>.</p>
+<pre><code class="language-js">const myLogger = function (req, res, next) {
+  console.log('LOGGED');
+  next();
+};
+</code></pre>
+<p>Here <code>myLogger</code> is defined on its own rather than passed directly to <code>app.use()</code>, so TypeScript has no context to infer its parameters and they are annotated explicitly. You can instead type the whole function as <code>RequestHandler</code>, which types <code>req</code>, <code>res</code>, and <code>next</code> for you. When the middleware is written inline in the <code>app.use()</code> call, Express infers those three parameters and no annotations are needed.</p>
+<p>Notice the call above to <code>next()</code>. Calling this function invokes the next middleware function in the app. The <code>next()</code> function is not a part of the Node.js or Express API, but is the third argument that is passed to the middleware function. The <code>next()</code> function could be named anything, but by convention it is always named "next". To avoid confusion, always use this convention.</p>
+<p>To load the middleware function, call <code>app.use()</code>, specifying the middleware function. For example, the following code loads the <code>myLogger</code> middleware function before the route to the root path (/).</p>
+<pre><code class="language-cjs">const express = require('express');
+const app = express();
+
+const myLogger = function (req, res, next) {
+  console.log('LOGGED');
+  next();
+};
+
+app.use(myLogger);
+
+app.get('/', (req, res) =&gt; {
+  res.send('Hello World!');
+});
+
+app.listen(3000);
+</code></pre>
+<p>Every time the app receives a request, it prints the message "LOGGED" to the terminal.</p>
+<p>The order of middleware loading is important: middleware functions that are loaded first are also executed first.</p>
+<p>If <code>myLogger</code> is loaded after the route to the root path, the request never reaches it and the app doesn't print "LOGGED", because the route handler of the root path terminates the request-response cycle.</p>
+<p>The middleware function <code>myLogger</code> simply prints a message, then passes on the request to the next middleware function in the stack by calling the <code>next()</code> function.</p>
+<h4 id="ref-90-middleware-function-requesttime">Middleware function requestTime</h4>
+<p>Next, we'll create a middleware function called "requestTime" and add a property called <code>requestTime</code> to the request object.</p>
+<p>Because the middleware adds a property to <code>req</code>, extend the request type in TypeScript with declaration merging. Declare the property (as optional, since a middleware may not run for every request) in a <code>.d.ts</code> file that is part of your project:</p>
+<pre><code class="language-ts">declare global {
+  namespace Express {
+    interface Request {
+      requestTime?: number;
+    }
+  }
+}
+
+export {};
+</code></pre>
+<p>TypeScript picks up the file automatically, so no <code>tsconfig.json</code> change is needed unless you have set a custom <code>include</code> that does not cover its location. See Extending the API in TypeScript for adding other custom properties and methods.</p>
+<pre><code class="language-js">const requestTime = function (req, res, next) {
+  req.requestTime = Date.now();
+  next();
+};
+</code></pre>
+<p>The app now uses the <code>requestTime</code> middleware function. Also, the callback function of the root path route uses the property that the middleware function adds to <code>req</code> (the request object).</p>
+<pre><code class="language-cjs">const express = require('express');
+const app = express();
+
+const requestTime = function (req, res, next) {
+  req.requestTime = Date.now();
+  next();
+};
+
+app.use(requestTime);
+
+app.get('/', (req, res) =&gt; {
+  let responseText = 'Hello World!&lt;br&gt;';
+  responseText += `&lt;small&gt;Requested at: ${req.requestTime}&lt;/small&gt;`;
+  res.send(responseText);
+});
+
+app.listen(3000);
+</code></pre>
+<p>When you make a request to the root of the app, the app now displays the timestamp of your request in the browser.</p>
+<h4 id="ref-91-middleware-function-validatecookies">Middleware function validateCookies</h4>
+<p>Finally, we'll create a middleware function that validates incoming cookies and sends a 400 response if cookies are invalid.</p>
+<p>Here's an example function that validates cookies with an external async service.</p>
+<pre><code class="language-js">async function cookieValidator(cookies) {
+  try {
+    await externallyValidateCookie(cookies.testCookie);
+  } catch {
+    throw new Error('Invalid cookies');
+  }
+}
+</code></pre>
+<p>Here, we use the <code>cookie-parser</code> middleware to parse incoming cookies off the <code>req</code> object and pass them to our <code>cookieValidator</code> function. The <code>validateCookies</code> middleware returns a Promise that upon rejection will automatically trigger our error handler.</p>
+<pre><code class="language-cjs">const express = require('express');
+const cookieParser = require('cookie-parser');
+const cookieValidator = require('./cookieValidator');
+
+const app = express();
+
+async function validateCookies(req, res, next) {
+  await cookieValidator(req.cookies);
+  next();
+}
+
+app.use(cookieParser());
+
+app.use(validateCookies);
+
+// error handler
+app.use((err, req, res, next) =&gt; {
+  res.status(400).send(err.message);
+});
+
+app.listen(3000);
+</code></pre>
+<p>Note how <code>next()</code> is called after <code>await cookieValidator(req.cookies)</code>. This ensures that if <code>cookieValidator</code> resolves, the next middleware in the stack will get called. If you pass anything to the <code>next()</code> function (except the string <code>'route'</code> or <code>'router'</code>), Express regards the current request as being an error and will skip any remaining non-error handling routing and middleware functions.</p>
+<p>Because you have access to the request object, the response object, the next middleware function in the stack, and the whole Node.js API, the possibilities with middleware functions are endless.</p>
+<h4 id="ref-92-configurable-middleware">Configurable middleware</h4>
+<p>If you need your middleware to be configurable, export a function which accepts an options object or other parameters, which, then returns the middleware implementation based on the input parameters.</p>
+<p>Refer to cookie-session and compression for examples of configurable middleware.</p>
+<h2 id="ref-93-basic-routing-examples-faq">Basic routing · Examples · Faq</h2>
+<h3 id="ref-94-basic-routing">Basic routing</h3>
+<p><a href="https://github.com/expressjs/expressjs.com/blob/main/src/content/docs/en/5x/starter/basic-routing.mdx">Source · expressjs/expressjs.com</a></p>
+<p><em>Routing</em> refers to determining how an application responds to a client request to a particular endpoint, which is a URI (or path) and a specific HTTP request method (GET, POST, and so on).</p>
+<p>Each route can have one or more handler functions, which are executed when the route is matched.</p>
+<p>Route definition takes the following structure:</p>
+<pre><code class="language-js">app.METHOD(PATH, HANDLER);
+</code></pre>
+<p><code>app</code> is an instance of <code>express</code>.</p>
+<p><code>METHOD</code> is an HTTP request method, in lowercase.</p>
+<p><code>PATH</code> is a path on the server.</p>
+<p><code>HANDLER</code> is the function executed when the route is matched.</p>
+<p>Respond with <code>Hello World!</code> on the homepage:</p>
+<pre><code class="language-js">app.get('/', (req, res) =&gt; {
+  res.send('Hello World!');
+});
+</code></pre>
+<p>Respond to a POST request on the root route (<code>/</code>), the application's home page:</p>
+<pre><code class="language-js">app.post('/', (req, res) =&gt; {
+  res.send('Got a POST request');
+});
+</code></pre>
+<p>Respond to a PUT request to the <code>/user</code> route:</p>
+<pre><code class="language-js">app.put('/user', (req, res) =&gt; {
+  res.send('Got a PUT request at /user');
+});
+</code></pre>
+<h3 id="ref-95-examples">Examples</h3>
+<p><a href="https://github.com/expressjs/expressjs.com/blob/main/src/content/docs/en/5x/starter/examples.mdx">Source · expressjs/expressjs.com</a></p>
+<p>auth - Authentication with login and password</p>
+<p>content-negotiation - HTTP content negotiation</p>
+<p>cookie-sessions - Working with cookie-based sessions</p>
+<p>cookies - Working with cookies</p>
+<p>downloads - Transferring files to client</p>
+<p>ejs - Working with Embedded JavaScript templating (ejs)</p>
+<p>error-pages - Creating error pages</p>
+<p>error - Working with error middleware</p>
+<p>hello-world - Simple request handler</p>
+<p>markdown - Markdown as template engine</p>
+<p>multi-router - Working with multiple Express routers</p>
+<p>online - Tracking online user activity with <code>online</code> and <code>redis</code> packages</p>
+<p>params - Working with route parameters</p>
+<p>resource - Multiple HTTP operations on the same resource</p>
+<p>route-map - Organizing routes using a map</p>
+<p>route-middleware - Working with route middleware</p>
+<p>route-separation - Organizing routes per each resource</p>
+<p>static-files - Serving static files</p>
+<p>vhost - Working with virtual hosts</p>
+<p>view-constructor - Rendering views dynamically</p>
+<p>view-locals - Saving data in request object between middleware calls</p>
+<p>web-service - Simple API service</p>
+<h4 id="ref-96-additional-examples">Additional examples</h4>
+<p>These are some additional examples with more extensive integrations.</p>
+<p>This information refers to third-party sites, products, or modules that are not maintained by the Expressjs team. Listing here does not constitute an endorsement or recommendation from the Expressjs project team.</p>
+<p>prisma-rest-api-ts - REST API with Express in TypeScript using Prisma as an ORM</p>
+<h3 id="ref-97-faq">Faq</h3>
+<p><a href="https://github.com/expressjs/expressjs.com/blob/main/src/content/docs/en/5x/starter/faq.mdx">Source · expressjs/expressjs.com</a></p>
+<p>There is no definitive answer to this question. The answer depends on the scale of your application and the team that is involved. To be as flexible as possible, Express makes no assumptions in terms of structure.</p>
+<p>Express has no notion of a database. This concept is left up to third-party Node modules, allowing you to interface with nearly any database.</p>
+<p>Authentication is another opinionated area that Express does not venture into. You may use any authentication scheme you wish. For a simple username / password scheme, see this example.</p>
+<p>Express supports any template engine that conforms with the <code>(path, locals, callback)</code> signature. To normalize template engine interfaces and caching, see the consolidate.js project for support. Unlisted template engines might still support the Express signature.</p>
+<p>In Express, 404 responses are not the result of an error, so the error-handler middleware will not capture them. This behavior is because a 404 response simply indicates the absence of additional work to do; in other words, Express has executed all middleware functions and routes, and found that none of them responded. All you need to do is add a middleware function at the very bottom of the stack (below all other functions) to handle a 404 response:</p>
+<pre><code class="language-js">app.use((req, res, next) =&gt; {
+  res.status(404).send("Sorry can't find that!");
+});
+</code></pre>
+<p>Add routes dynamically at runtime on an instance of <code>express.Router()</code> so the routes are not superseded by a middleware function.</p>
+<p>You don't! There's no need to "render" HTML with the <code>res.render()</code> function. If you have a specific file, use the <code>res.sendFile()</code> function. If you are serving many assets from a directory, use the <code>express.static()</code> middleware function.</p>
+<p>Express 4.x requires Node.js 0.10 or higher.</p>
+<p>Express 5.x requires Node.js 18 or higher.</p>
+<h2 id="ref-98-generator-hello-world-installing">Generator · Hello world · Installing</h2>
+<h3 id="ref-99-generator">Generator</h3>
+<p><a href="https://github.com/expressjs/expressjs.com/blob/main/src/content/docs/en/5x/starter/generator.mdx">Source · expressjs/expressjs.com</a></p>
+<p>Use the application generator tool, <code>express-generator</code>, to quickly create an application skeleton.</p>
+<p>You can run the application generator with the <code>npx</code> command (available in Node.js 8.2.0).</p>
+<pre><code class="language-bash">$ npx express-generator
+</code></pre>
+<p>For earlier Node versions, install the application generator as a global npm package and then launch it:</p>
+<pre><code class="language-bash">$ npm install -g express-generator
+$ express
+</code></pre>
+<p>Display the command options with the <code>-h</code> option:</p>
+<pre><code class="language-bash">$ express -h
+
+  Usage: express [options] [dir]
+
+  Options:
+
+    -h, --help          output usage information
+        --version       output the version number
+    -e, --ejs           add ejs engine support
+        --hbs           add handlebars engine support
+        --pug           add pug engine support
+    -H, --hogan         add hogan.js engine support
+        --no-view       generate without view engine
+    -v, --view &lt;engine&gt; add view &lt;engine&gt; support (ejs|hbs|hjs|jade|pug|twig|vash) (defaults to jade)
+    -c, --css &lt;engine&gt;  add stylesheet &lt;engine&gt; support (less|stylus|compass|sass) (defaults to plain css)
+        --git           add .gitignore
+    -f, --force         force on non-empty directory
+</code></pre>
+<p>On MacOS or Linux, run the app with this command:</p>
+<pre><code class="language-bash">$ DEBUG=myapp:* npm start
+</code></pre>
+<p>On Windows Command Prompt, use this command:</p>
+<pre><code class="language-bash">&gt; set DEBUG=myapp:* &amp; npm start
+</code></pre>
+<p>On Windows PowerShell, use this command:</p>
+<pre><code class="language-bash">PS&gt; $env:DEBUG='myapp:*'; npm start
+</code></pre>
+<p>Then, load  in your browser to access the app.</p>
+<p>The generated app has the following directory structure:</p>
+<pre><code class="language-bash">.
+├── app.js
+├── bin
+│   └── www
+├── package.json
+├── public
+│   ├── images
+│   ├── javascripts
+│   └── stylesheets
+│       └── style.css
+├── routes
+│   ├── index.js
+│   └── users.js
+└── views
+    ├── error.pug
+    ├── index.pug
+    └── layout.pug
+
+7 directories, 9 files
+</code></pre>
+<p>The app structure created by the generator is just one of many ways to structure Express apps. Feel free to use this structure or modify it to best suit your needs.</p>
+<h3 id="ref-100-hello-world">Hello world</h3>
+<p><a href="https://github.com/expressjs/expressjs.com/blob/main/src/content/docs/en/5x/starter/hello-world.mdx">Source · expressjs/expressjs.com</a></p>
+<p>Embedded below is essentially the simplest Express app you can create. It is a single file app — <em>not</em> what you'd get if you use the Express generator, which creates the scaffolding for a full app with numerous JavaScript files, Jade templates, and sub-directories for various purposes.</p>
+<pre><code class="language-cjs">const express = require('express');
+const app = express();
+const port = 3000;
+
+app.get('/', (req, res) =&gt; {
+  res.send('Hello World!');
+});
+
+app.listen(port, () =&gt; {
+  console.log(`Example app listening on port ${port}`);
+});
+</code></pre>
+<p>This app starts a server and listens on port 3000 for connections. The app responds with "Hello World!" for requests to the root URL (<code>/</code>) or <em>route</em>. For every other path, it will respond with a 404 Not Found.</p>
+<h4 id="ref-101-running-locally">Running Locally</h4>
+<p>First create a directory named <code>myapp</code>, change to it and run <code>npm init</code>. Then, install <code>express</code> as a dependency, as per the installation guide.</p>
+<p>The <code>req</code> (request) and <code>res</code> (response) are the exact same objects that Node provides, so you can invoke <code>req.pipe()</code>, <code>req.on('data', callback)</code>, and anything else you would do without Express involved.</p>
+<p>Run the app with the following command:</p>
+<pre><code class="language-bash">$ node app.js
+</code></pre>
+<p>Then, load  in a browser to see the output.</p>
+<h3 id="ref-102-installing">Installing</h3>
+<p><a href="https://github.com/expressjs/expressjs.com/blob/main/src/content/docs/en/5x/starter/installing.mdx">Source · expressjs/expressjs.com</a></p>
+<p>Use the <code>npm init</code> command to create a <code>package.json</code> file for your application.</p>
+<p>This command prompts you for a number of things, such as the name and version of your application. For now, you can simply hit RETURN to accept the defaults for most of them, with the following exception:</p>
+<pre><code>entry point: (index.js)
+</code></pre>
+<p>Enter <code>app.js</code>, or whatever you want the name of the main file to be. If you want it to be <code>index.js</code>, hit RETURN to accept the suggested default file name.</p>
+<h4 id="ref-103-typescript">TypeScript</h4>
+<p>Some middleware does not bundle its own type definitions. If you add an official middleware package that TypeScript reports as untyped, also install its types from DefinitelyTyped as a dev dependency, for example <code>@types/cors</code> alongside <code>cors</code>.</p>
+<p>Add a <code>tsconfig.json</code>. These options mirror how Node.js runs TypeScript and make the compiler reject non-erasable syntax (such as <code>enum</code>s, namespaces, and parameter properties) that Node cannot strip:</p>
+<pre><code class="language-json">{
+  "compilerOptions": {
+    "target": "esnext",
+    "module": "nodenext",
+    "rewriteRelativeImportExtensions": true,
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
+    "noEmit": true,
+    "strict": true,
+    "skipLibCheck": true
+  }
+}
+</code></pre>
+<p>Write your application in TypeScript, annotating the request and response objects:</p>
+<pre><code class="language-ts">import express, { type Express, type Request, type Response } from 'express';
+
+const app: Express = express();
+
+app.get('/', (req: Request, res: Response) =&gt; {
+  res.send('Hello World!');
+});
+
+app.listen(3000);
+</code></pre>
+<p>You do not need to annotate everything. When you pass a handler directly to a route method or to <code>app.use()</code>, Express infers the types of <code>req</code>, <code>res</code>, and <code>next</code>, and it infers route parameters from the path, so <code>req.params.id</code> is a <code>string</code> in <code>app.get('/users/:id',...)</code>. Add explicit types only where TypeScript has no context to infer from: error-handling middleware, whose <code>(err, req, res, next)</code> signature is not inferred, and handlers you define separately from the route. In those cases, annotate the parameters or type the whole function as <code>RequestHandler</code> or <code>ErrorRequestHandler</code>.</p>
+<p>Run the file directly with Node.js, which strips the TypeScript types and runs the result without a build step:</p>
+<pre><code class="language-bash">node src/app.ts
+</code></pre>
+<p>Running <code>.ts</code> files directly requires Node.js &gt;= 22.18.0 (or &gt;= 23.6.0 on the v23 line) and TypeScript &gt;= 5.8. Node strips the types but does not type-check them, so run <code>npx tsc</code> to type-check your project.</p>
+<h2 id="ref-104-static-files">Static files</h2>
+<h3 id="ref-105-static-files">Static files</h3>
+<p><a href="https://github.com/expressjs/expressjs.com/blob/main/src/content/docs/en/5x/starter/static-files.mdx">Source · expressjs/expressjs.com</a></p>
+<p>To serve static files such as images, CSS files, and JavaScript files, use the <code>express.static</code> built-in middleware function in Express.</p>
+<p>The function signature is:</p>
+<pre><code class="language-js">express.static(root, [options]);
+</code></pre>
+<p>The <code>root</code> argument specifies the root directory from which to serve static assets.</p>
+<p>For example, use the following code to serve images, CSS files, and JavaScript files in a directory named <code>public</code>:</p>
+<pre><code class="language-js">app.use(express.static('public'));
+</code></pre>
+<p>Now, you can load the files that are in the <code>public</code> directory:</p>
+<pre><code class="language-text">http://localhost:3000/images/kitten.jpg
+http://localhost:3000/css/style.css
+http://localhost:3000/js/app.js
+http://localhost:3000/images/bg.png
+http://localhost:3000/hello.html
+</code></pre>
+<p>Express looks up the files relative to the static directory, so the name of the static directory is not part of the URL.</p>
+<p>To use multiple static assets directories, call the <code>express.static</code> middleware function multiple times:</p>
+<pre><code class="language-js">app.use(express.static('public'));
+app.use(express.static('files'));
+</code></pre>
+<p>Express looks up the files in the order in which you set the static directories with the <code>express.static</code> middleware function.</p>
+<p>For best results, use a reverse proxy cache to improve performance of serving static assets.</p>
+<p>Now, you can load the files that are in the <code>public</code> directory from the <code>/static</code> path prefix.</p>
+<pre><code class="language-text">http://localhost:3000/static/images/kitten.jpg
+http://localhost:3000/static/css/style.css
+http://localhost:3000/static/js/app.js
+http://localhost:3000/static/images/bg.png
+http://localhost:3000/static/hello.html
+</code></pre>
+<p>However, the path that you provide to the <code>express.static</code> function is relative to the directory from where you launch your <code>node</code> process. If you run the express app from another directory, it's safer to use the absolute path of the directory that you want to serve:</p>
+<pre><code class="language-cjs">const path = require('path');
+app.use('/static', express.static(path.join(__dirname, 'public')));
+</code></pre>
+<h2 id="ref-106-sources-and-reuse">Sources and reuse</h2>
+<p>The extended reference contains selected passages from the projects below. The excerpts have been reorganized, shortened and reformatted for CheatNotes. Their original authors retain copyright. Each adapted portion follows the license listed for its source. The starter examples and practice exercise are separate from those excerpts.</p>
+<ul>
+<li>expressjs/session contributors — MIT</li>
+<li>expressjs/cors contributors — MIT</li>
+<li>expressjs/multer contributors — MIT</li>
+<li>expressjs/expressjs.com contributors — CC BY 4.0</li>
+</ul>
+<p><a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0</a> applies to the indicated text. See the notices for separate code terms.</p>
+<p><a href="SOURCES.txt">Source list</a> · <a href="reference-sources.zip">License notices and source materials</a></p>
+
+<!-- POST BODY END -->
+</div>
+<nav class="more-guides" aria-label="Related guides"><strong>More in Frameworks</strong><div><a href="../nestjs/">NestJS ↗</a><a href="../django/">Django ↗</a><a href="../flask/">Flask ↗</a><a href="../../#cat-7">View all 20</a></div></nav><div class="neighbors" role="navigation" aria-label="Adjacent cheat sheets"><a rel="prev" href="../django/"><small>← Previous</small><strong>Django</strong><span>Frameworks</span></a><a rel="next" href="../fastapi/"><small>Next →</small><strong>FastAPI</strong><span>Frameworks</span></a></div><a class="back" href="../../#library">← All cheat sheets</a></div>
+<aside id="outline"><b data-i="onThisPage">On this page</b><a href="#command-guide">Express.js commands</a><a href="#working-examples">Working examples</a><a href="#quick-reference">Quick reference</a><a href="#create-the-project">Create the project</a><a href="#compose-a-router">Compose a router</a><a href="#time-a-request">Time a request</a><a href="#handle-missing-routes-and-errors">Handle missing routes and errors</a><a href="#integration-test">Integration test</a><a href="#exercise-the-http-contract">Exercise the HTTP contract</a><a href="#troubleshooting">Troubleshooting</a><a href="#further-reading">Further reading</a><a href="#ref-1-practice-lab">Practice lab</a><a href="#ref-3-express-js-reference">Express.js reference</a><a href="#ref-4-sessions-cors-multer">Sessions · CORS · Multer</a><a href="#ref-34-developing-template-engines-behind-proxies-debugging">Developing template engines · Behind proxies · Debugging</a><a href="#ref-46-error-handling-overriding-express-api-routing">Error handling · Overriding express API · Routing</a><a href="#ref-70-using-middleware-using-template-engines-writing-middleware">Using middleware · Using template engines · Writing middleware</a><a href="#ref-93-basic-routing-examples-faq">Basic routing · Examples · Faq</a><a href="#ref-98-generator-hello-world-installing">Generator · Hello world · Installing</a><a href="#ref-104-static-files">Static files</a><a href="#ref-106-sources-and-reuse">Sources and reuse</a></aside></div>
+<div class="floats"><button class="settings" aria-label="Reading settings" title="Settings"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 7h5m4 0h11M2 17h11m4 0h5"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg></button><a href="#top" aria-label="Back to top">↑</a></div>
+<dialog id="prefs"><div class="cap"><strong data-i="settings">Settings</strong><button data-close aria-label="Close">✕</button></div><div id="options"></div></dialog>
+<dialog id="zoom"><button data-close aria-label="Close">✕</button><img alt="Expanded diagram"></dialog>
+</main>
+<footer><div class="wrap"><div class="columns"><div><a class="brand" href="../../"><img src="../../assets/mark.svg" width="36" height="36" alt="">CheatNotes</a><p>Open-source references for programming, databases, and security.</p><a href="mailto:awjunaid@proton.me">awjunaid@proton.me</a></div><div><h2>Explore</h2><a href="../../#library">Cheat sheets</a><a href="../../#bookmarks">Bookmarks</a><a href="../../about/">About us</a></div><div><h2>Community</h2><a href="../../contribution/">Contribute</a><a href="../../contact/">Contact</a><a href="https://github.com/cheatnotes/cheatnotes">GitHub ↗</a></div><div><h2>Policies</h2><a href="../../privacy-policy/">Privacy policy</a><a href="../../terms-and-conditions/">Terms and conditions</a><a href="https://github.com/cheatnotes/cheatnotes/blob/main/SECURITY.md">Security policy ↗</a></div></div><div class="bottom"><span>© <span id="year">2026</span> Cheat Notes For Dummies</span><div><button id="sharelink">Copy page link</button><a href="#top">Back to top ↑</a></div></div></div></footer><div role="status" id="toast"></div><script defer src="../../assets/common.js"></script>
+<script src="../../assets/vendor/purify.js"></script>
+<script src="../../assets/vendor/marked.js"></script>
+<script src="../../assets/markdown.js"></script>
+<script src="../../assets/reader.js"></script><script>if(location.protocol==='file:')for(const a of document.links){const h=a.getAttribute('href');if(h && /^\.\.?\/[^#]*\/(?:#.*)?$|^\.\.?\/?(?:#.*)?$/.test(h))a.href=h.replace(/\/(?=#|$)/,'/index.html')}</script><script src="../../assets/header.js"></script><script src="../../assets/commands.js"></script><a class="support-fallback" href="https://www.buymeacoffee.com/awjunaid" target="_blank" rel="noopener noreferrer">Buy me a coffee ↗</a>
+<script defer data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="awjunaid" data-description="Support me on Buy me a coffee!" data-message="Support my work and help me create more free cybersecurity, programming, and technical resources." data-color="#FF5F5F" data-position="Right" data-x_margin="18" data-y_margin="18"></script></body></html>
