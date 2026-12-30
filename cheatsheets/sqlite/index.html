@@ -1,0 +1,1307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="tR05lOekMlvyW2aQhkb6RSHb5uMJy-KS9ENMnnBA7nk" />
+<meta name="msvalidate.01" content="C478675322B3A175B29EBD6032D910E5" />
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TB678975"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQLite Cheat Sheet | CheatNotes</title>
+<meta name="description" content="SQLite cheat sheet. Local database commands, transactions, full-text search, and PRAGMA settings. Browse the guide or download the PDF.">
+<link rel="canonical" href="https://cheatnotes.github.io/cheatsheets/sqlite/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="theme-color" content="#f2fcf6">
+<meta name="application-name" content="CheatNotes">
+<meta name="author" content="CheatNotes">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="CheatNotes">
+<meta property="og:url" content="https://cheatnotes.github.io/cheatsheets/sqlite/">
+<meta property="og:title" content="SQLite Cheat Sheet | CheatNotes">
+<meta property="og:description" content="SQLite cheat sheet. Local database commands, transactions, full-text search, and PRAGMA settings. Browse the guide or download the PDF.">
+<meta property="og:image" content="https://cheatnotes.github.io/social-images/sqlite.png">
+<meta property="og:image:secure_url" content="https://cheatnotes.github.io/social-images/sqlite.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SQLite Cheat Sheet by CheatNotes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SQLite Cheat Sheet | CheatNotes">
+<meta name="twitter:description" content="SQLite cheat sheet. Local database commands, transactions, full-text search, and PRAGMA settings. Browse the guide or download the PDF.">
+<meta name="twitter:image" content="https://cheatnotes.github.io/social-images/sqlite-twitter.png">
+<meta name="twitter:image:alt" content="SQLite Cheat Sheet by CheatNotes">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "SQLite Cheat Sheet", "description": "SQLite cheat sheet. Local database commands, transactions, full-text search, and PRAGMA settings. Browse the guide or download the PDF.", "url": "https://cheatnotes.github.io/cheatsheets/sqlite/", "mainEntityOfPage": "https://cheatnotes.github.io/cheatsheets/sqlite/", "author": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/"}, "image": "https://cheatnotes.github.io/social-images/sqlite.png", "inLanguage": "en", "keywords": ["SQLite Cheat Sheet", "Databases", "SQLite examples", "Basic Concepts", "Database Management", "Data Types", "Table Operations", "CRUD Operations"], "articleSection": "Databases", "publisher": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/", "logo": "https://cheatnotes.github.io/assets/apple-touch-icon.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CheatNotes", "item": "https://cheatnotes.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Databases", "item": "https://cheatnotes.github.io/#cat-2"}, {"@type": "ListItem", "position": 3, "name": "SQLite Cheat Sheet", "item": "https://cheatnotes.github.io/cheatsheets/sqlite/"}]}]}</script>
+<link rel="stylesheet" href="../../assets/site.css"><meta name="keywords" content="SQLite Cheat Sheet, Databases, SQLite examples, Basic Concepts, Database Management, Data Types, Table Operations, CRUD Operations"><link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/markdown.css">
+<link rel="stylesheet" href="../../assets/header.css">
+<link rel="stylesheet" href="../../assets/commands.css"></head>
+<body id="top">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TB678975" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<header class="mast"><div class="wrap">
+<a class="brand" href="../../" aria-label="CheatNotes home"><img src="../../assets/mark.svg" width="36" height="36" alt=""><span>Cheat<b>Notes</b></span></a>
+<nav aria-label="Main" id="main-nav"><a id="browse" aria-current="true" href="../../#library"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m16 6 4 14" />
+  <path d="M12 6v14" />
+  <path d="M8 8v12" />
+  <path d="M4 4v16" />
+</svg>Cheat sheets</a><a id="saved" href="../../#bookmarks"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+</svg>Bookmarks<span id="count"></span></a><a  href="../../contribution/">Contribute</a><a id="about" href="../../about/">About</a><a class="reach" href="../../contact/">Contact</a></nav>
+<div class="head-tools"><a class="head-find" aria-label="Search cheat sheets" title="Search cheat sheets" href="../../#find-"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" />
+</svg></a>
+<a class="github" href="https://github.com/cheatnotes/cheatnotes.github.io" target="_blank" rel="noopener" aria-label="GitHub repository"><img src="../../assets/github.svg" width="19" height="19" alt=""><span>GitHub</span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg></a>
+<button class="menu-btn" aria-controls="main-nav" aria-expanded="false" aria-label="Open navigation"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <line x1="4" x2="20" y1="12" y2="12" />
+  <line x1="4" x2="20" y1="6" y2="6" />
+  <line x1="4" x2="20" y1="18" y2="18" />
+</svg></button></div>
+</div></header>
+<main id="reader" data-slug="sqlite">
+<div id="progressline"></div>
+<div class="strip"><div class="crumbs"><a href="../../">Home</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><a href="../../#cat-2">Databases</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><strong>SQLite</strong></div>
+<div class="controls"><button id="sides" data-i="docsBtn">Docs</button><button id="tocToggle" data-i="onThisPage">On this page</button><button id="theme">Light</button><button class="settings" data-i="settings">Settings</button></div></div>
+<div class="columns3">
+<aside id="libraryside" aria-label="Cheat sheet navigation"><div class="libhead"><div class="tabbar"><button id="libtab" aria-pressed="true">Library · 182</button><button id="topictab" aria-pressed="false">Topics</button></div><label class="libsearch"><i class="glyph search-icon"></i><input type="search" id="filtertopic" autocomplete="off" aria-label="Search cheat sheets" placeholder="Search sheets…"></label></div><div id="directory"><details data-category="Programming"><summary>Programming<span>27</span></summary><a href="../assembly-language/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../c/"><img src="../../assets/c.svg" width="17" height="17" alt="">C</a><a href="../csharp/"><img src="../../assets/csharp.svg" width="17" height="17" alt="">C#</a><a href="../cpp/"><img src="../../assets/cplusplus.svg" width="17" height="17" alt="">C++</a><a href="../dart/"><img src="../../assets/dart.svg" width="17" height="17" alt="">Dart</a><a href="../erlang/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Erlang</a><a href="../fortran/"><img src="../../assets/icons/sigma.svg" width="17" height="17" alt="">Fortran</a><a href="../go/"><img src="../../assets/go.svg" width="17" height="17" alt="">Go</a><a href="../java/"><img src="../../assets/java.svg" width="17" height="17" alt="">Java</a><a href="../javascript/"><img src="../../assets/javascript.svg" width="17" height="17" alt="">JavaScript</a><a href="../json/"><img src="../../assets/icons/braces.svg" width="17" height="17" alt="">JSON</a><a href="../julia/"><img src="../../assets/icons/orbit.svg" width="17" height="17" alt="">Julia</a><a href="../kotlin/"><img src="../../assets/kotlin.svg" width="17" height="17" alt="">Kotlin</a><a href="../mastering-python/"><img src="../../assets/icons/book-marked.svg" width="17" height="17" alt="">Mastering Python</a><a href="../matlab/"><img src="../../assets/icons/chart-spline.svg" width="17" height="17" alt="">MATLAB</a><a href="../perl/"><img src="../../assets/perl.svg" width="17" height="17" alt="">Perl</a><a href="../php/"><img src="../../assets/php.svg" width="17" height="17" alt="">PHP</a><a href="../powershell-reference/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">PowerShell Essentials</a><a href="../python/"><img src="../../assets/python.svg" width="17" height="17" alt="">Python</a><a href="../r/"><img src="../../assets/icons/chart-scatter.svg" width="17" height="17" alt="">R</a><a href="../ruby/"><img src="../../assets/ruby.svg" width="17" height="17" alt="">Ruby</a><a href="../rust/"><img src="../../assets/rust.svg" width="17" height="17" alt="">Rust</a><a href="../secure-scripting/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">Secure Scripting</a><a href="../swift/"><img src="../../assets/swift.svg" width="17" height="17" alt="">Swift</a><a href="../typescript/"><img src="../../assets/typescript.svg" width="17" height="17" alt="">TypeScript</a><a href="../webassembly/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">WebAssembly</a><a href="../windows-batch/"><img src="../../assets/icons/file-code.svg" width="17" height="17" alt="">Windows Batch</a></details><details data-category="Databases" open><summary>Databases<span>13</span></summary><a href="../database-controls/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Hardening</a><a href="../elasticsearch/"><img src="../../assets/elasticsearch.svg" width="17" height="17" alt="">Elasticsearch</a><a href="../mariadb/"><img src="../../assets/mariadb.svg" width="17" height="17" alt="">MariaDB</a><a href="../mongodb/"><img src="../../assets/mongodb.svg" width="17" height="17" alt="">MongoDB</a><a href="../mysql/"><img src="../../assets/mysql.svg" width="17" height="17" alt="">MySQL</a><a href="../nosql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">NoSQL</a><a href="../oracledb/"><img src="../../assets/oracle.svg" width="17" height="17" alt="">Oracle Database</a><a href="../postgresql/"><img src="../../assets/postgresql.svg" width="17" height="17" alt="">PostgreSQL</a><a href="../redis/"><img src="../../assets/redis.svg" width="17" height="17" alt="">Redis</a><a href="../query-design/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">Secure Query Design</a><a href="../sql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">SQL</a><a href="../mssql/"><img src="../../assets/microsoftsqlserver.svg" width="17" height="17" alt="">SQL Server</a><a href="../sqlite/" aria-current="page" class="current"><img src="../../assets/sqlite.svg" width="17" height="17" alt="">SQLite</a></details><details data-category="Security"><summary>Security<span>25</span></summary><a href="../access-models/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Access Control Models</a><a href="../cryptography/"><img src="../../assets/icons/lock-keyhole.svg" width="17" height="17" alt="">Applied Cryptography</a><a href="../assessment-scope/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Assessment Scope</a><a href="../defensive-tools/"><img src="../../assets/icons/shield-plus.svg" width="17" height="17" alt="">Defensive Security Tools</a><a href="../dependency-audits/"><img src="../../assets/icons/package-check.svg" width="17" height="17" alt="">Dependency Audits</a><a href="../forensic-response/"><img src="../../assets/icons/fingerprint.svg" width="17" height="17" alt="">Forensic Response</a><a href="../framework-controls/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">Framework Security</a><a href="../hardware-controls/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Hardware Protection</a><a href="../js-sql-injection/"><img src="../../assets/icons/file-lock-2.svg" width="17" height="17" alt="">JavaScript SQL Safety</a><a href="../layer-2-security/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Layer 2 Security</a><a href="../layered-controls/"><img src="../../assets/icons/shield.svg" width="17" height="17" alt="">Layered Defenses</a><a href="../osint-ethics/"><img src="../../assets/icons/scale.svg" width="17" height="17" alt="">OSINT Ethics</a><a href="../owasp-checklist/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">OWASP Review Checklist</a><a href="../owasp-concepts/"><img src="../../assets/icons/book-open.svg" width="17" height="17" alt="">OWASP Risk Concepts</a><a href="../owasp-top-10/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">OWASP Top 10</a><a href="../privilege-review/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Privilege Review</a><a href="../responsible-reporting/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Responsible Disclosure</a><a href="../tool-governance/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Security Tool Controls</a><a href="../session-security/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Session Security</a><a href="../startup-audit/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">Startup Auditing</a><a href="../stored-sqli/"><img src="../../assets/icons/database-backup.svg" width="17" height="17" alt="">Stored SQL Injection Prevention</a><a href="../union-sql-injection-attack/"><img src="../../assets/icons/combine.svg" width="17" height="17" alt="">UNION SQL Injection Prevention</a><a href="../web-ctf/"><img src="../../assets/icons/flag.svg" width="17" height="17" alt="">Web CTF Defense</a><a href="../web-assessment/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Web Security Reviews</a><a href="../browser-security/"><img src="../../assets/icons/panels-top-left.svg" width="17" height="17" alt="">XSS Prevention</a></details><details data-category="Computer Science"><summary>Computer Science<span>11</span></summary><a href="../algorithms/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Algorithms &amp; Data Structures</a><a href="../assembly/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../binary-foundations/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Binary Foundations</a><a href="../computer-circuits/"><img src="../../assets/icons/circuit-board.svg" width="17" height="17" alt="">Computer Circuits</a><a href="../hardware/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Hardware</a><a href="../computer-organization/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Organization</a><a href="../computer-vision/"><img src="../../assets/icons/scan-eye.svg" width="17" height="17" alt="">Computer Vision</a><a href="../deep-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Deep Learning</a><a href="../large-language-models/"><img src="../../assets/icons/messages-square.svg" width="17" height="17" alt="">Large Language Models</a><a href="../local-mac/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Local MAC Addresses</a><a href="../machine-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Machine Learning</a></details><details data-category="Infrastructure"><summary>Infrastructure<span>13</span></summary><a href="../cisco-ios/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">Cisco IOS</a><a href="../cloud-systems/"><img src="../../assets/icons/cloud.svg" width="17" height="17" alt="">Cloud Systems</a><a href="../networking/"><img src="../../assets/icons/globe.svg" width="17" height="17" alt="">Computer Networking</a><a href="../container-controls/"><img src="../../assets/icons/container.svg" width="17" height="17" alt="">Container Security</a><a href="../devops/"><img src="../../assets/icons/infinity.svg" width="17" height="17" alt="">DevOps Engineering</a><a href="../industrial-security/"><img src="../../assets/icons/factory.svg" width="17" height="17" alt="">Industrial Security</a><a href="../ip-headers/"><img src="../../assets/icons/layers.svg" width="17" height="17" alt="">IP Packet Headers</a><a href="../network-boundaries/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Network Boundaries</a><a href="../service-ports/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Network Service Ports</a><a href="../tcp-ip/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">TCP/IP</a><a href="../tcpdump/"><img src="../../assets/icons/cable.svg" width="17" height="17" alt="">tcpdump</a><a href="../windows-cmd/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Windows CMD</a><a href="../wireshark/"><img src="../../assets/icons/activity.svg" width="17" height="17" alt="">Wireshark Filters</a></details><details data-category="Further Reading"><summary>Further Reading<span>8</span></summary><a href="../arp-defense/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">ARP Defense</a><a href="../database-systems/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Systems</a><a href="../kali-administration/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Kali Linux Administration</a><a href="../quantum-foundations/"><img src="../../assets/icons/atom.svg" width="17" height="17" alt="">Quantum Mechanics</a><a href="../search-operators/"><img src="../../assets/icons/search.svg" width="17" height="17" alt="">Search Operators</a><a href="../security-reporting/"><img src="../../assets/icons/file-check-2.svg" width="17" height="17" alt="">Security Assessment Reporting</a><a href="../social-engineering-defense/"><img src="../../assets/icons/users-round.svg" width="17" height="17" alt="">Social Engineering Defense</a><a href="../human-brain/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">The Human Brain</a></details><details data-category="Frameworks"><summary>Frameworks<span>20</span></summary><a href="../angular/"><img src="../../assets/icons/fw-angular.svg" width="17" height="17" alt="">Angular</a><a href="../aspnet-core/"><img src="../../assets/icons/fw-aspnet-core.svg" width="17" height="17" alt="">ASP.NET Core</a><a href="../astro/"><img src="../../assets/icons/fw-astro.svg" width="17" height="17" alt="">Astro</a><a href="../django/"><img src="../../assets/icons/fw-django.svg" width="17" height="17" alt="">Django</a><a href="../express/"><img src="../../assets/icons/fw-express.svg" width="17" height="17" alt="">Express.js</a><a href="../fastapi/"><img src="../../assets/icons/fw-fastapi.svg" width="17" height="17" alt="">FastAPI</a><a href="../fastify/"><img src="../../assets/icons/fw-fastify.svg" width="17" height="17" alt="">Fastify</a><a href="../flask/"><img src="../../assets/icons/fw-flask.svg" width="17" height="17" alt="">Flask</a><a href="../flutter/"><img src="../../assets/icons/fw-flutter.svg" width="17" height="17" alt="">Flutter</a><a href="../laravel/"><img src="../../assets/icons/fw-laravel.svg" width="17" height="17" alt="">Laravel</a><a href="../nestjs/"><img src="../../assets/icons/fw-nestjs.svg" width="17" height="17" alt="">NestJS</a><a href="../nextjs/"><img src="../../assets/icons/fw-nextjs.svg" width="17" height="17" alt="">Next.js</a><a href="../nuxt/"><img src="../../assets/icons/fw-nuxt.svg" width="17" height="17" alt="">Nuxt</a><a href="../react/"><img src="../../assets/icons/fw-react.svg" width="17" height="17" alt="">React</a><a href="../rails/"><img src="../../assets/icons/fw-rails.svg" width="17" height="17" alt="">Ruby on Rails</a><a href="../solidjs/"><img src="../../assets/icons/fw-solidjs.svg" width="17" height="17" alt="">SolidJS</a><a href="../spring-boot/"><img src="../../assets/icons/fw-spring-boot.svg" width="17" height="17" alt="">Spring Boot</a><a href="../svelte/"><img src="../../assets/icons/fw-svelte.svg" width="17" height="17" alt="">Svelte</a><a href="../sveltekit/"><img src="../../assets/icons/fw-sveltekit.svg" width="17" height="17" alt="">SvelteKit</a><a href="../vue/"><img src="../../assets/icons/fw-vue.svg" width="17" height="17" alt="">Vue.js</a></details><details data-category="DevOps Tools"><summary>DevOps Tools<span>20</span></summary><a href="../ansible/"><img src="../../assets/icons/ops-ansible.svg" width="17" height="17" alt="">Ansible</a><a href="../argo-cd/"><img src="../../assets/icons/ops-argo-cd.svg" width="17" height="17" alt="">Argo CD</a><a href="../caddy/"><img src="../../assets/icons/ops-caddy.svg" width="17" height="17" alt="">Caddy</a><a href="../circleci/"><img src="../../assets/icons/ops-circleci.svg" width="17" height="17" alt="">CircleCI</a><a href="../docker/"><img src="../../assets/icons/ops-docker.svg" width="17" height="17" alt="">Docker</a><a href="../git/"><img src="../../assets/icons/ops-git.svg" width="17" height="17" alt="">Git</a><a href="../github-actions/"><img src="../../assets/icons/ops-github-actions.svg" width="17" height="17" alt="">GitHub Actions</a><a href="../gitlab-ci/"><img src="../../assets/icons/ops-gitlab-ci.svg" width="17" height="17" alt="">GitLab CI/CD</a><a href="../grafana/"><img src="../../assets/icons/ops-grafana.svg" width="17" height="17" alt="">Grafana</a><a href="../helm/"><img src="../../assets/icons/ops-helm.svg" width="17" height="17" alt="">Helm</a><a href="../jenkins/"><img src="../../assets/icons/ops-jenkins.svg" width="17" height="17" alt="">Jenkins</a><a href="../kubernetes/"><img src="../../assets/icons/ops-kubernetes.svg" width="17" height="17" alt="">Kubernetes</a><a href="../nginx/"><img src="../../assets/icons/ops-nginx.svg" width="17" height="17" alt="">NGINX</a><a href="../opentelemetry/"><img src="../../assets/icons/ops-opentelemetry.svg" width="17" height="17" alt="">OpenTelemetry</a><a href="../opentofu/"><img src="../../assets/icons/ops-opentofu.svg" width="17" height="17" alt="">OpenTofu</a><a href="../podman/"><img src="../../assets/icons/ops-podman.svg" width="17" height="17" alt="">Podman</a><a href="../prometheus/"><img src="../../assets/icons/ops-prometheus.svg" width="17" height="17" alt="">Prometheus</a><a href="../pulumi/"><img src="../../assets/icons/ops-pulumi.svg" width="17" height="17" alt="">Pulumi</a><a href="../terraform/"><img src="../../assets/icons/ops-terraform.svg" width="17" height="17" alt="">Terraform</a><a href="../traefik/"><img src="../../assets/icons/ops-traefik.svg" width="17" height="17" alt="">Traefik</a></details><details data-category="Cloud"><summary>Cloud<span>20</span></summary><a href="../linode/"><img src="../../assets/icons/cl-linode.svg" width="17" height="17" alt="">Akamai Linode</a><a href="../alibaba-cloud/"><img src="../../assets/icons/cl-alibaba-cloud.svg" width="17" height="17" alt="">Alibaba Cloud</a><a href="../aws/"><img src="../../assets/icons/cl-aws.svg" width="17" height="17" alt="">AWS</a><a href="../backblaze/"><img src="../../assets/icons/cl-backblaze.svg" width="17" height="17" alt="">Backblaze B2</a><a href="../cloudflare/"><img src="../../assets/icons/cl-cloudflare.svg" width="17" height="17" alt="">Cloudflare Workers</a><a href="../digitalocean/"><img src="../../assets/icons/cl-digitalocean.svg" width="17" height="17" alt="">DigitalOcean</a><a href="../firebase/"><img src="../../assets/icons/cl-firebase.svg" width="17" height="17" alt="">Firebase Hosting</a><a href="../google-cloud/"><img src="../../assets/icons/cl-google-cloud.svg" width="17" height="17" alt="">Google Cloud</a><a href="../hetzner/"><img src="../../assets/icons/cl-hetzner.svg" width="17" height="17" alt="">Hetzner Cloud</a><a href="../ibm-cloud/"><img src="../../assets/icons/cl-ibm-cloud.svg" width="17" height="17" alt="">IBM Cloud</a><a href="../azure/"><img src="../../assets/icons/cl-azure.svg" width="17" height="17" alt="">Microsoft Azure</a><a href="../netlify/"><img src="../../assets/icons/cl-netlify.svg" width="17" height="17" alt="">Netlify</a><a href="../openstack/"><img src="../../assets/icons/cl-openstack.svg" width="17" height="17" alt="">OpenStack</a><a href="../oracle-cloud/"><img src="../../assets/icons/cl-oracle-cloud.svg" width="17" height="17" alt="">Oracle Cloud Infrastructure</a><a href="../railway/"><img src="../../assets/icons/cl-railway.svg" width="17" height="17" alt="">Railway</a><a href="../render/"><img src="../../assets/icons/cl-render.svg" width="17" height="17" alt="">Render</a><a href="../snowflake/"><img src="../../assets/icons/cl-snowflake.svg" width="17" height="17" alt="">Snowflake</a><a href="../supabase/"><img src="../../assets/icons/cl-supabase.svg" width="17" height="17" alt="">Supabase</a><a href="../vercel/"><img src="../../assets/icons/cl-vercel.svg" width="17" height="17" alt="">Vercel</a><a href="../vultr/"><img src="../../assets/icons/cl-vultr.svg" width="17" height="17" alt="">Vultr</a></details><details data-category="AI Development"><summary>AI Development<span>25</span></summary><a href="../ai-agents/"><img src="../../assets/icons/cl-ai-agents.svg" width="17" height="17" alt="">AI Agents</a><a href="../ai-coding/"><img src="../../assets/icons/cl-ai-coding.svg" width="17" height="17" alt="">AI-Assisted Coding</a><a href="../claude/"><img src="../../assets/icons/ai-claude.svg" width="17" height="17" alt="">Claude API</a><a href="../claude-code/"><img src="../../assets/icons/ai-claude-code.svg" width="17" height="17" alt="">Claude Code</a><a href="../cursor/"><img src="../../assets/icons/ai-cursor.svg" width="17" height="17" alt="">Cursor</a><a href="../gemini/"><img src="../../assets/icons/ai-gemini.svg" width="17" height="17" alt="">Google Gemini API</a><a href="../gradio/"><img src="../../assets/icons/ai-gradio.svg" width="17" height="17" alt="">Gradio</a><a href="../hugging-face/"><img src="../../assets/icons/ai-hugging-face.svg" width="17" height="17" alt="">Hugging Face Transformers</a><a href="../keras/"><img src="../../assets/icons/ai-keras.svg" width="17" height="17" alt="">Keras</a><a href="../langchain/"><img src="../../assets/icons/ai-langchain.svg" width="17" height="17" alt="">LangChain</a><a href="../langgraph/"><img src="../../assets/icons/ai-langgraph.svg" width="17" height="17" alt="">LangGraph</a><a href="../mlflow/"><img src="../../assets/icons/ai-mlflow.svg" width="17" height="17" alt="">MLflow</a><a href="../mcp/"><img src="../../assets/icons/cl-mcp.svg" width="17" height="17" alt="">Model Context Protocol</a><a href="../n8n/"><img src="../../assets/icons/ai-n8n.svg" width="17" height="17" alt="">n8n</a><a href="../ollama/"><img src="../../assets/icons/ai-ollama.svg" width="17" height="17" alt="">Ollama</a><a href="../onnx/"><img src="../../assets/icons/ai-onnx.svg" width="17" height="17" alt="">ONNX Runtime</a><a href="../openai/"><img src="../../assets/icons/ai-openai.svg" width="17" height="17" alt="">OpenAI Responses API</a><a href="../opencv/"><img src="../../assets/icons/ai-opencv.svg" width="17" height="17" alt="">OpenCV</a><a href="../pytorch/"><img src="../../assets/icons/ai-pytorch.svg" width="17" height="17" alt="">PyTorch</a><a href="../qdrant/"><img src="../../assets/icons/ai-qdrant.svg" width="17" height="17" alt="">Qdrant</a><a href="../rag/"><img src="../../assets/icons/cl-rag.svg" width="17" height="17" alt="">Retrieval-Augmented Generation</a><a href="../scikit-learn/"><img src="../../assets/icons/ai-scikit-learn.svg" width="17" height="17" alt="">scikit-learn</a><a href="../streamlit/"><img src="../../assets/icons/ai-streamlit.svg" width="17" height="17" alt="">Streamlit</a><a href="../tensorflow/"><img src="../../assets/icons/ai-tensorflow.svg" width="17" height="17" alt="">TensorFlow</a><a href="../token-efficiency/"><img src="../../assets/icons/cl-token-efficiency.svg" width="17" height="17" alt="">Token Efficiency</a></details></div><div id="topiclinks" hidden><a href="#command-guide">SQLite commands</a><a href="#working-examples">Query examples</a><a href="#sec-createopen-database">Create/Open Database</a><a href="#sec-show-databases">Show Databases</a><a href="#sec-get-database-info">Get Database Info</a><a href="#sec-type-affinities-column-types-you-can-declare">Type Affinities (Column types you can declare)</a><a href="#sec-create-table">Create Table</a><a href="#sec-alter-table">Alter Table</a><a href="#sec-drop-table">Drop Table</a><a href="#sec-list-tables">List Tables</a><a href="#sec-table-info">Table Info</a><a href="#sec-copy-table-structure">Copy Table Structure</a><a href="#sec-insert">INSERT</a><a href="#sec-update">UPDATE</a><a href="#sec-delete">DELETE</a><a href="#sec-select-basic">SELECT (Basic)</a><a href="#sec-where-clause">WHERE Clause</a><a href="#sec-order-by">ORDER BY</a><a href="#sec-limit--offset-pagination">LIMIT &amp; OFFSET (Pagination)</a><a href="#sec-group-by--having">GROUP BY &amp; HAVING</a><a href="#sec-examples">Examples</a><a href="#sec-enable-foreign-keys">Enable Foreign Keys</a><a href="#sec-create-index">Create Index</a><a href="#sec-drop-index">Drop Index</a><a href="#sec-list-indexes">List Indexes</a><a href="#sec-index-usage">Index Usage</a><a href="#sec-create-view">Create View</a><a href="#sec-drop-view">Drop View</a><a href="#sec-list-views">List Views</a><a href="#sec-updatable-views-limited">Updatable Views (limited)</a><a href="#sec-basic-transaction">Basic Transaction</a><a href="#sec-savepoints">Savepoints</a><a href="#sec-transaction-types">Transaction Types</a><a href="#sec-aggregate-functions">Aggregate Functions</a><a href="#sec-scalar-functions">Scalar Functions</a><a href="#sec-conditional-functions">Conditional Functions</a><a href="#sec-inner-join">INNER JOIN</a><a href="#sec-left-outer-join">LEFT OUTER JOIN</a><a href="#sec-cross-join">CROSS JOIN</a><a href="#sec-natural-join-joins-on-same-column-names">NATURAL JOIN (joins on same column names)</a><a href="#sec-join-with-using">Join with USING</a><a href="#sec-self-join">Self Join</a><a href="#sec-multi-table-join">Multi-table Join</a><a href="#sec-subqueries-in-where">Subqueries in WHERE</a><a href="#sec-subqueries-in-select">Subqueries in SELECT</a><a href="#sec-subqueries-in-from-derived-tables">Subqueries in FROM (Derived Tables)</a><a href="#sec-common-table-expressions-cte">Common Table Expressions (CTE)</a><a href="#sec-recursive-cte-hierarchical-queries">Recursive CTE (Hierarchical queries)</a><a href="#sec-materialized-ctes-sqlite-335">Materialized CTEs (SQLite 3.35+)</a><a href="#sec-create-trigger">Create Trigger</a><a href="#sec-trigger-events">Trigger Events</a><a href="#sec-drop-trigger">Drop Trigger</a><a href="#sec-list-triggers">List Triggers</a><a href="#sec-database-configuration">Database Configuration</a><a href="#sec-introspection">Introspection</a><a href="#sec-debug--performance">Debug &amp; Performance</a><a href="#sec-datetime-format-functions">Date/Time Format Functions</a><a href="#sec-date-arithmetic">Date Arithmetic</a><a href="#sec-extract-parts">Extract Parts</a><a href="#sec-formatting">Formatting</a><a href="#sec-calculations">Calculations</a><a href="#sec-create-fts-table">Create FTS Table</a><a href="#sec-insertupdate">Insert/Update</a><a href="#sec-query-with-fts5">Query with FTS5</a><a href="#sec-fts5-auxiliary-functions">FTS5 Auxiliary Functions</a><a href="#sec-maintain-fts-tables">Maintain FTS Tables</a><a href="#sec-json-functions-sqlite-39">JSON Functions (SQLite 3.9+)</a><a href="#sec-extract-json-data">Extract JSON Data</a><a href="#sec-query-json-arrays">Query JSON Arrays</a><a href="#sec-modify-json">Modify JSON</a><a href="#sec-create-json">Create JSON</a><a href="#sec-json-functions-summary">JSON Functions Summary</a><a href="#sec-command-line-backup">Command Line Backup</a><a href="#sec-sql-backup-commands">SQL Backup Commands</a><a href="#sec-programmatic-backup-c-api">Programmatic Backup (C API)</a><a href="#sec-auto-backup-schedule">Auto Backup Schedule</a><a href="#sec-recovery-methods">Recovery Methods</a><a href="#sec-query-optimization">Query Optimization</a><a href="#sec-optimize-performance-settings">Optimize Performance Settings</a><a href="#sec-bulk-insert-optimization">Bulk Insert Optimization</a><a href="#sec-memory-usage">Memory Usage</a><a href="#sec-monitoring">Monitoring</a><a href="#sec-basic-commands">Basic Commands</a><a href="#sec-output-modes">Output Modes</a><a href="#sec-importexport">Import/Export</a><a href="#sec-database-maintenance">Database Maintenance</a><a href="#sec-configuration">Configuration</a><a href="#sec-debugging">Debugging</a><a href="#sec-most-used-commands">Most Used Commands</a><a href="#sec-best-practices">Best Practices</a></div><small role="status" id="none" hidden data-i="noMatches">No matches.</small></aside>
+<div id="paper"><div class="banner">
+<a class="eyebrow" href="../../#cat-2"><img src="../../assets/sqlite.svg" alt="">Databases</a><h1>SQLite Cheat Sheet<span>.</span></h1>
+<p>Local database commands, transactions, full-text search, and PRAGMA settings.</p>
+<div class="controls"><span class="filetag">HTML</span><a href="README.md"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M10 12.5 8 15l2 2.5" />
+  <path d="m14 12.5 2 2.5-2 2.5" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z" />
+</svg><span data-i="viewSource">View source</span></a><a href="sqlite-cheat-sheet.pdf" download><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <polyline points="7 10 12 15 17 10" />
+  <line x1="12" x2="12" y1="15" y2="3" />
+</svg>PDF</a><a href="starter.zip" download>Starter ZIP</a><button id="share" data-i="copyLink">Copy link</button><button id="mark">Bookmark</button></div></div>
+
+<div id="docbody" class="markdown-body">
+<!-- POST BODY START -->
+<section id="cli-reference"><h2 id="command-guide">SQLite commands</h2><p>Open the examples folder from Starter ZIP in Bash. SQLite 3.38+ with JSON functions enabled. Each run opens a separate in-memory database. File-oriented CLI commands use a scratch file named lab.db. Run each example independently. Use practice data only.</p><p>Check covers reads and calculations. Change marks writes and exports. Each terminal command starts a new client. Use only databases you are authorized to access.</p><p><a href="https://sqlite.org/cli.html">Official reference</a> · 30 commands</p><div class="cli-jump"><a href="#working-examples">3 query examples ↓</a><a href="#cli-group-0">Run the examples</a><a href="#cli-group-1">SQLite shell</a><a href="#cli-group-2">Local file lifecycle</a><a href="#cli-group-3">Consistency and export</a></div><div class="cli-group"><h3 id="cli-group-0">Run the examples</h3><div class="cli-item" data-effect="Change"><p><strong>Change</strong> Merge stock by product. The pen balance is 7.</p><pre><code class="language-bash">sqlite3 -bail -header -column :memory: &lt; upsert.sql</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Roll back just one change. The original 500-cent balance survives.</p><pre><code class="language-bash">sqlite3 -bail -header -column :memory: &lt; undo.sql</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Count tags inside JSON. blue occurs twice and red once.</p><pre><code class="language-bash">sqlite3 -bail -header -column :memory: &lt; tags.sql</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-1">SQLite shell</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check the library bundled with the command shell. It can differ from the version linked into Python.</p><pre><code class="language-bash">sqlite3 --version</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check the current connection and confirm that the main database has no persistent filename.</p><pre><code class="language-bash">sqlite3 :memory: &#x27;.databases&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Review headers, separators and output settings before comparing reports.</p><pre><code class="language-bash">sqlite3 :memory: &#x27;.show&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect optional features in this build before relying on a specialized extension.</p><pre><code class="language-bash">sqlite3 :memory: &#x27;PRAGMA compile_options;&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check which table and export formats this shell accepts.</p><pre><code class="language-bash">sqlite3 :memory: &#x27;.help mode&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Use aligned columns for a quick human-readable report.</p><pre><code class="language-bash">sqlite3 -header -column :memory: &#x27;SELECT 7 AS units;&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Return numeric fields as JSON for a downstream parser.</p><pre><code class="language-bash">sqlite3 -json :memory: &#x27;SELECT 7 AS units;&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Print a header row and a data row for CSV consumers.</p><pre><code class="language-bash">sqlite3 -csv -header :memory: &#x27;SELECT 7 AS units;&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Return a failing process status on SQL errors when integrating with a shell script.</p><pre><code class="language-bash">sqlite3 -bail :memory: &#x27;SELECT 1;&#x27;</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-2">Local file lifecycle</h3><div class="cli-item" data-effect="Change"><p><strong>Change</strong> Start with a new scratch file. This schema gives every note a stable integer key.</p><pre><code class="language-bash">sqlite3 lab.db &#x27;CREATE TABLE IF NOT EXISTS notes(id INTEGER PRIMARY KEY, body TEXT NOT NULL);&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Append a local sample. Repeating this command creates another row.</p><pre><code class="language-bash">sqlite3 lab.db &quot;INSERT INTO notes(body) VALUES (&#x27;first&#x27;);&quot;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check the table inventory without creating a missing file accidentally.</p><pre><code class="language-bash">sqlite3 -readonly lab.db &#x27;.tables&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Read the stored table definition and associated indexes.</p><pre><code class="language-bash">sqlite3 -readonly lab.db &#x27;.schema notes&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Review column types and primary-key positions before preparing an import.</p><pre><code class="language-bash">sqlite3 -readonly lab.db &#x27;PRAGMA table_info(notes);&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Build a text lookup index in the scratch file. Writes will now maintain this index.</p><pre><code class="language-bash">sqlite3 lab.db &#x27;CREATE INDEX IF NOT EXISTS notes_body ON notes(body);&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Confirm the named index belongs to the intended table.</p><pre><code class="language-bash">sqlite3 lab.db &#x27;.indexes notes&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check whether the planner chooses a covering lookup rather than a scan.</p><pre><code class="language-bash">sqlite3 lab.db &quot;EXPLAIN QUERY PLAN SELECT id FROM notes WHERE body=&#x27;first&#x27;;&quot;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Observe the journal mode without switching how the database handles writes.</p><pre><code class="language-bash">sqlite3 lab.db &#x27;PRAGMA journal_mode;&#x27;</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-3">Consistency and export</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Run a structural check. An ok result does not verify application invariants.</p><pre><code class="language-bash">sqlite3 lab.db &#x27;PRAGMA quick_check;&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> List broken declared relationships. No output indicates no reported violations.</p><pre><code class="language-bash">sqlite3 lab.db &#x27;PRAGMA foreign_key_check;&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Multiply the two results to estimate logical file size before copying.</p><pre><code class="language-bash">sqlite3 lab.db &#x27;PRAGMA page_count; PRAGMA page_size;&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check the record count before and after transferring a copy.</p><pre><code class="language-bash">sqlite3 -readonly lab.db &#x27;SELECT COUNT(*) FROM notes;&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Write a consistent local backup to an unused destination. Protect it like the source.</p><pre><code class="language-bash">sqlite3 lab.db &#x27;.backup notes-copy.db&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Validate the backup separately before relying on it.</p><pre><code class="language-bash">sqlite3 -readonly notes-copy.db &#x27;PRAGMA integrity_check;&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Export ordered records to a new CSV file. Shell redirection replaces an existing destination.</p><pre><code class="language-bash">sqlite3 -csv -header lab.db &#x27;SELECT id,body FROM notes ORDER BY id;&#x27; &gt; notes.csv</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Verify JSON path support with a numeric scalar.</p><pre><code class="language-bash">sqlite3 :memory: &quot;SELECT json_extract(&#x27;{\&quot;units\&quot;:4}&#x27;, &#x27;$.units&#x27;);&quot;</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Test the optional FTS5 tokenizer and inverted index in an isolated connection.</p><pre><code class="language-bash">sqlite3 :memory: &quot;CREATE VIRTUAL TABLE docs USING fts5(body); INSERT INTO docs VALUES(&#x27;blue pen&#x27;); SELECT rowid FROM docs WHERE docs MATCH &#x27;blue&#x27;;&quot;</code></pre></div>
+</div></section><section class="workshop"><h2 id="working-examples">Query examples</h2><p>Open the examples folder from Starter ZIP in Bash. SQLite 3.38+ with JSON functions enabled. Each run opens a separate in-memory database. File-oriented CLI commands use a scratch file named lab.db. Run each example independently. Use practice data only.</p><h3 id="recipe-1">1. Merge stock by product</h3><p>The primary key defines a conflict. The excluded alias refers to incoming values while the table name reads the stored balance. Adding the two preserves prior stock rather than replacing it.</p><p>Save as <code>upsert.sql</code></p><pre><code class="language-sql">CREATE TABLE stock(sku TEXT PRIMARY KEY, units INTEGER NOT NULL) STRICT;
+INSERT INTO stock VALUES (&#x27;pen&#x27;, 4);
+INSERT INTO stock VALUES (&#x27;pen&#x27;, 3)
+ON CONFLICT(sku) DO UPDATE SET units = stock.units + excluded.units;
+SELECT sku, units FROM stock;</code></pre><p><strong>Run</strong></p><pre><code class="language-bash">sqlite3 -bail -header -column :memory: &lt; upsert.sql</code></pre><blockquote><p><strong>Expected result</strong> · The pen balance is 7.</p></blockquote><h3 id="recipe-2">2. Roll back just one change</h3><p>The savepoint isolates an optional adjustment. Rolling back to it keeps the earlier insert. RELEASE closes that savepoint and COMMIT records the remaining work for the life of the connection.</p><p>Save as <code>undo.sql</code></p><pre><code class="language-sql">CREATE TABLE balance(cents INTEGER);
+BEGIN;
+INSERT INTO balance VALUES (500);
+SAVEPOINT adjustment;
+UPDATE balance SET cents = cents - 100;
+ROLLBACK TO adjustment;
+RELEASE adjustment;
+COMMIT;
+SELECT cents FROM balance;</code></pre><p><strong>Run</strong></p><pre><code class="language-bash">sqlite3 -bail -header -column :memory: &lt; undo.sql</code></pre><blockquote><p><strong>Expected result</strong> · The original 500-cent balance survives.</p></blockquote><h3 id="recipe-3">3. Count tags inside JSON</h3><p>json_each exposes one row per array element. Group on value to combine repeated labels. A secondary alphabetical key keeps the output stable when counts tie.</p><p>Save as <code>tags.sql</code></p><pre><code class="language-sql">SELECT value AS tag, COUNT(*) AS uses
+FROM json_each(&#x27;[&quot;blue&quot;,&quot;red&quot;,&quot;blue&quot;]&#x27;)
+GROUP BY value ORDER BY uses DESC, tag;</code></pre><p><strong>Run</strong></p><pre><code class="language-bash">sqlite3 -bail -header -column :memory: &lt; tags.sql</code></pre><blockquote><p><strong>Expected result</strong> · blue occurs twice and red once.</p></blockquote></section>
+
+<details class="sourceintro"><summary>Original title and contents</summary>
+<p><strong>SQLite Database Comprehensive Cheatsheet</strong></p>
+<p><strong>Table of Contents</strong></p>
+<ol type="1">
+<li>Basic Concepts</li>
+<li>Database Management</li>
+<li>Data Types</li>
+<li>Table Operations</li>
+<li>CRUD Operations</li>
+<li>Querying Data</li>
+<li>Constraints</li>
+<li>Indexes</li>
+<li>Views</li>
+<li>Transactions</li>
+<li>Functions</li>
+<li>Joins</li>
+<li>Subqueries &amp; CTEs</li>
+<li>Triggers</li>
+<li>PRAGMA Statements</li>
+<li>Date &amp; Time Functions</li>
+<li>Full-Text Search (FTS5)</li>
+<li>JSON Support</li>
+<li>Backup &amp; Recovery</li>
+<li>Performance Tuning</li>
+<li>Command Line (.commands)</li>
+</ol>
+<hr />
+</details>
+
+<blockquote>
+<p><strong>Comprehensive SQLite cheatsheet covering database management, CRUD, indexes, joins, transactions, FTS5, JSON, date functions, PRAGMA settings, performance tuning, and command-line tools. Includes 21 sections with syntax examples, best practices, and quick reference for beginners to advanced users.</strong></p>
+</blockquote>
+<h2 id="sec-1-basic-concepts">1. Basic Concepts</h2>
+<div class="tablebox"><table>
+<thead>
+<tr class="header">
+<th>Concept</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>SQLite</strong></td>
+<td>Lightweight, serverless, zero-configuration, transactional SQL database engine</td>
+</tr>
+<tr class="even">
+<td><strong>Database</strong></td>
+<td>Single file (<code>.db</code>, <code>.sqlite</code>, <code>.sqlite3</code>)</td>
+</tr>
+<tr class="odd">
+<td><strong>Connection</strong></td>
+<td>Multiple processes can read, only one can write at a time</td>
+</tr>
+<tr class="even">
+<td><strong>Rowid</strong></td>
+<td>Implicit 64-bit signed integer primary key (unless <code>WITHOUT ROWID</code>)</td>
+</tr>
+</tbody>
+</table>
+
+</div><h2 id="sec-2-database-management">2. Database Management</h2>
+<h3 id="sec-createopen-database">Create/Open Database</h3>
+<pre><code class="language-sql">-- Command line
+sqlite3 database_name.db
+
+-- In SQL
+.open database_name.db
+
+-- Attach another database
+ATTACH DATABASE 'other.db' AS other;
+
+-- Detach
+DETACH DATABASE other;</code></pre><h3 id="sec-show-databases">Show Databases</h3>
+<pre><code class="language-sql">PRAGMA database_list;</code></pre><h3 id="sec-get-database-info">Get Database Info</h3>
+<pre><code class="language-sql">-- Schema version
+PRAGMA schema_version;
+
+-- User version
+PRAGMA user_version;
+
+-- Integrity check
+PRAGMA integrity_check;
+
+-- Foreign key check
+PRAGMA foreign_key_check;</code></pre><h2 id="sec-3-data-types">3. Data Types</h2>
+<p>SQLite uses <strong>dynamic typing</strong> with 5 storage classes:</p>
+<div class="tablebox"><table>
+<thead>
+<tr class="header">
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>NULL</code></td>
+<td>Missing value</td>
+</tr>
+<tr class="even">
+<td><code>INTEGER</code></td>
+<td>Signed integer (1,2,3,4,6,8 bytes)</td>
+</tr>
+<tr class="odd">
+<td><code>REAL</code></td>
+<td>Floating point (8 bytes)</td>
+</tr>
+<tr class="even">
+<td><code>TEXT</code></td>
+<td>UTF-8, UTF-16</td>
+</tr>
+<tr class="odd">
+<td><code>BLOB</code></td>
+<td>Binary data</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="sec-type-affinities-column-types-you-can-declare">Type Affinities (Column types you can declare)</h3>
+<pre><code class="language-sql">-- Text affinities
+TEXT, CHARACTER, VARCHAR, CLOB
+
+-- Numeric affinities
+NUMERIC, DECIMAL, BOOLEAN, DATE, DATETIME
+
+-- Integer affinities
+INT, INTEGER, TINYINT, SMALLINT, BIGINT, UNSIGNED BIG INT
+
+-- Real affinities
+REAL, DOUBLE, FLOAT
+
+-- Blob affinities
+BLOB, NONE</code></pre><h2 id="sec-4-table-operations">4. Table Operations</h2>
+<h3 id="sec-create-table">Create Table</h3>
+<pre><code class="language-sql">CREATE TABLE users (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    username TEXT NOT NULL UNIQUE,
+    email TEXT NOT NULL,
+    age INTEGER,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Without rowid (explicit primary key)
+CREATE TABLE products (
+    product_code TEXT PRIMARY KEY,
+    name TEXT,
+    price REAL
+) WITHOUT ROWID;
+
+-- Create from query
+CREATE TABLE active_users AS
+SELECT * FROM users WHERE status = 'active';</code></pre><h3 id="sec-alter-table">Alter Table</h3>
+<pre><code class="language-sql">-- Add column
+ALTER TABLE users ADD COLUMN phone TEXT;
+
+-- Rename table
+ALTER TABLE users RENAME TO customers;
+
+-- Rename column (SQLite 3.25+)
+ALTER TABLE users RENAME COLUMN username TO user_name;
+
+-- Add column with check
+ALTER TABLE users ADD COLUMN status TEXT DEFAULT 'active' CHECK (status IN ('active', 'inactive'));</code></pre><h3 id="sec-drop-table">Drop Table</h3>
+<pre><code class="language-sql">DROP TABLE IF EXISTS users;
+DROP TABLE users;  -- Without check</code></pre><h3 id="sec-list-tables">List Tables</h3>
+<pre><code class="language-sql">.tables                    -- Command line
+SELECT name FROM sqlite_master WHERE type='table';
+SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%';</code></pre><h3 id="sec-table-info">Table Info</h3>
+<pre><code class="language-sql">PRAGMA table_info(users);
+.schema users              -- Command line</code></pre><h3 id="sec-copy-table-structure">Copy Table Structure</h3>
+<pre><code class="language-sql">-- Structure only
+CREATE TABLE users_backup AS SELECT * FROM users WHERE 0;
+
+-- Structure + data
+CREATE TABLE users_backup AS SELECT * FROM users;</code></pre><h2 id="sec-5-crud-operations">5. CRUD Operations</h2>
+<h3 id="sec-insert">INSERT</h3>
+<pre><code class="language-sql">-- Single row
+INSERT INTO users (username, email, age) VALUES ('john', 'john@mail.com', 25);
+
+-- Multiple rows
+INSERT INTO users (username, email, age) VALUES 
+    ('jane', 'jane@mail.com', 30),
+    ('bob', 'bob@mail.com', 28);
+
+-- Insert with default
+INSERT INTO users (username, email) VALUES ('alice', 'alice@mail.com');
+
+-- Insert or replace (conflict handling)
+INSERT OR REPLACE INTO users (id, username, email) VALUES (1, 'john_new', 'new@mail.com');
+
+-- Insert or ignore
+INSERT OR IGNORE INTO users (id, username) VALUES (2, 'existing_user');
+
+-- Insert from select
+INSERT INTO premium_users SELECT * FROM users WHERE age &gt; 30;</code></pre><h3 id="sec-update">UPDATE</h3>
+<pre><code class="language-sql">-- Basic update
+UPDATE users SET age = 26 WHERE username = 'john';
+
+-- Multiple columns
+UPDATE users SET email = 'new@mail.com', age = age + 1 WHERE id = 1;
+
+-- Update all rows
+UPDATE users SET status = 'active';
+
+-- Update with join
+UPDATE users SET age = users.age + 1
+WHERE id IN (SELECT user_id FROM orders WHERE total &gt; 100);</code></pre><h3 id="sec-delete">DELETE</h3>
+<pre><code class="language-sql">-- Delete specific rows
+DELETE FROM users WHERE username = 'bob';
+
+-- Delete all rows
+DELETE FROM users;
+
+-- Truncate (faster)
+DELETE FROM users; VACUUM;
+
+-- Delete with limit/order (SQLite 3.25+)
+DELETE FROM logs WHERE timestamp &lt; '2024-01-01' ORDER BY timestamp LIMIT 1000;</code></pre><h3 id="sec-select-basic">SELECT (Basic)</h3>
+<pre><code class="language-sql">-- All columns
+SELECT * FROM users;
+
+-- Specific columns
+SELECT username, email FROM users;
+
+-- Distinct
+SELECT DISTINCT age FROM users;
+
+-- With limit
+SELECT * FROM users LIMIT 10 OFFSET 5;
+
+-- Alias
+SELECT username AS name, email AS contact FROM users;</code></pre><h2 id="sec-6-querying-data">6. Querying Data</h2>
+<h3 id="sec-where-clause">WHERE Clause</h3>
+<pre><code class="language-sql">-- Comparisons
+SELECT * FROM users WHERE age &gt;= 18;
+SELECT * FROM users WHERE username = 'john';
+
+-- Logical operators
+SELECT * FROM users WHERE age &gt; 18 AND status = 'active';
+SELECT * FROM users WHERE age &lt; 18 OR age &gt; 65;
+SELECT * FROM users WHERE NOT status = 'inactive';
+
+-- IN operator
+SELECT * FROM users WHERE age IN (25, 30, 35);
+SELECT * FROM users WHERE username IN ('john', 'jane');
+
+-- BETWEEN
+SELECT * FROM users WHERE age BETWEEN 20 AND 30;
+
+-- LIKE (case-insensitive by default)
+SELECT * FROM users WHERE username LIKE 'j%';   -- Starts with j
+SELECT * FROM users WHERE username LIKE '%hn';  -- Ends with hn
+SELECT * FROM users WHERE username LIKE '%oh%'; -- Contains oh
+
+-- GLOB (case-sensitive, wildcards: * ?)
+SELECT * FROM users WHERE username GLOB 'J*';
+
+-- NULL checks
+SELECT * FROM users WHERE email IS NULL;
+SELECT * FROM users WHERE email IS NOT NULL;</code></pre><h3 id="sec-order-by">ORDER BY</h3>
+<pre><code class="language-sql">-- Ascending (default)
+SELECT * FROM users ORDER BY age;
+
+-- Descending
+SELECT * FROM users ORDER BY age DESC;
+
+-- Multiple columns
+SELECT * FROM users ORDER BY age DESC, username ASC;</code></pre><h3 id="sec-limit--offset-pagination">LIMIT &amp; OFFSET (Pagination)</h3>
+<pre><code class="language-sql">-- First 10 rows
+SELECT * FROM users LIMIT 10;
+
+-- Next 10 rows (offset 10)
+SELECT * FROM users LIMIT 10 OFFSET 10;
+
+-- Alternative syntax
+SELECT * FROM users LIMIT 10, 10;</code></pre><h3 id="sec-group-by--having">GROUP BY &amp; HAVING</h3>
+<pre><code class="language-sql">-- Count by age
+SELECT age, COUNT(*) as count FROM users GROUP BY age;
+
+-- With aggregate functions
+SELECT status, AVG(age) as avg_age, MAX(age) as max_age
+FROM users GROUP BY status;
+
+-- Having filter
+SELECT age, COUNT(*) as count
+FROM users
+GROUP BY age
+HAVING COUNT(*) &gt; 1;
+
+-- With WHERE (executes before GROUP BY)
+SELECT status, COUNT(*) as count
+FROM users
+WHERE age &gt; 18
+GROUP BY status
+HAVING COUNT(*) &gt;= 2;</code></pre><h2 id="sec-7-constraints">7. Constraints</h2>
+<div class="tablebox"><table>
+<thead>
+<tr class="header">
+<th>Constraint</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>NOT NULL</code></td>
+<td>Column cannot be NULL</td>
+</tr>
+<tr class="even">
+<td><code>UNIQUE</code></td>
+<td>All values must be different</td>
+</tr>
+<tr class="odd">
+<td><code>PRIMARY KEY</code></td>
+<td>Unique identifier, automatically indexed</td>
+</tr>
+<tr class="even">
+<td><code>FOREIGN KEY</code></td>
+<td>References column in another table</td>
+</tr>
+<tr class="odd">
+<td><code>CHECK</code></td>
+<td>Validates values against expression</td>
+</tr>
+<tr class="even">
+<td><code>DEFAULT</code></td>
+<td>Default value when not specified</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="sec-examples">Examples</h3>
+<pre><code class="language-sql">CREATE TABLE products (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL,
+    sku TEXT UNIQUE,
+    price REAL CHECK (price &gt; 0),
+    category_id INTEGER,
+    status TEXT DEFAULT 'draft',
+    FOREIGN KEY (category_id) REFERENCES categories(id) ON DELETE SET NULL
+);
+
+-- Composite primary key
+CREATE TABLE order_items (
+    order_id INTEGER,
+    product_id INTEGER,
+    quantity INTEGER,
+    PRIMARY KEY (order_id, product_id)
+);
+
+-- Composite unique constraint
+CREATE TABLE users (
+    id INTEGER PRIMARY KEY,
+    first_name TEXT,
+    last_name TEXT,
+    UNIQUE(first_name, last_name)
+);
+
+-- Foreign key with cascade
+CREATE TABLE comments (
+    id INTEGER PRIMARY KEY,
+    user_id INTEGER,
+    content TEXT,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);</code></pre><h3 id="sec-enable-foreign-keys">Enable Foreign Keys</h3>
+<pre><code class="language-sql">PRAGMA foreign_keys = ON;
+PRAGMA foreign_keys;  -- Check status</code></pre><h2 id="sec-8-indexes">8. Indexes</h2>
+<h3 id="sec-create-index">Create Index</h3>
+<pre><code class="language-sql">-- Basic index
+CREATE INDEX idx_users_email ON users(email);
+
+-- Unique index
+CREATE UNIQUE INDEX idx_users_username ON users(username);
+
+-- Composite index
+CREATE INDEX idx_users_age_status ON users(age, status);
+
+-- Descending index
+CREATE INDEX idx_users_age_desc ON users(age DESC);
+
+-- Partial index
+CREATE INDEX idx_active_users ON users(email) WHERE status = 'active';
+
+-- Index with collation
+CREATE INDEX idx_users_names ON users(last_name COLLATE NOCASE);</code></pre><h3 id="sec-drop-index">Drop Index</h3>
+<pre><code class="language-sql">DROP INDEX IF EXISTS idx_users_email;</code></pre><h3 id="sec-list-indexes">List Indexes</h3>
+<pre><code class="language-sql">.indices users              -- Command line
+SELECT * FROM sqlite_master WHERE type='index' AND tbl_name='users';
+PRAGMA index_list(users);
+PRAGMA index_info(idx_users_email);</code></pre><h3 id="sec-index-usage">Index Usage</h3>
+<pre><code class="language-sql">-- Query to check index usage (EXPLAIN QUERY PLAN)
+EXPLAIN QUERY PLAN SELECT * FROM users WHERE email = 'john@mail.com';</code></pre><h2 id="sec-9-views">9. Views</h2>
+<h3 id="sec-create-view">Create View</h3>
+<pre><code class="language-sql">-- Basic view
+CREATE VIEW active_users AS
+SELECT id, username, email FROM users WHERE status = 'active';
+
+-- View with join
+CREATE VIEW user_orders AS
+SELECT u.username, o.order_date, o.total
+FROM users u
+JOIN orders o ON u.id = o.user_id;
+
+-- Temporary view (session only)
+CREATE TEMP VIEW temp_view AS SELECT * FROM users;</code></pre><h3 id="sec-drop-view">Drop View</h3>
+<pre><code class="language-sql">DROP VIEW IF EXISTS active_users;</code></pre><h3 id="sec-list-views">List Views</h3>
+<pre><code class="language-sql">SELECT name FROM sqlite_master WHERE type='view';</code></pre><h3 id="sec-updatable-views-limited">Updatable Views (limited)</h3>
+<pre><code class="language-sql">-- View that can be updated (simple, no joins, no aggregates)
+CREATE VIEW simple_users AS SELECT id, username, email FROM users;
+INSERT INTO simple_users (username, email) VALUES ('new', 'new@mail.com');</code></pre><h2 id="sec-10-transactions">10. Transactions</h2>
+<h3 id="sec-basic-transaction">Basic Transaction</h3>
+<pre><code class="language-sql">BEGIN; -- or BEGIN TRANSACTION;
+    UPDATE accounts SET balance = balance - 100 WHERE id = 1;
+    UPDATE accounts SET balance = balance + 100 WHERE id = 2;
+COMMIT; -- or END TRANSACTION;
+
+-- Rollback on error
+BEGIN;
+    DELETE FROM users WHERE id = 100;
+    -- Something wrong?
+    ROLLBACK;  -- Undo the delete</code></pre><h3 id="sec-savepoints">Savepoints</h3>
+<pre><code class="language-sql">BEGIN;
+    SAVEPOINT sp1;
+        UPDATE users SET age = 30 WHERE id = 1;
+    ROLLBACK TO sp1;  -- Undo only last change
+    
+    SAVEPOINT sp2;
+        INSERT INTO logs VALUES ('action');
+    RELEASE sp2;  -- Make permanent
+COMMIT;</code></pre><h3 id="sec-transaction-types">Transaction Types</h3>
+<pre><code class="language-sql">-- DEFERRED (default): starts when first read/write occurs
+BEGIN DEFERRED;
+
+-- IMMEDIATE: acquires write lock immediately
+BEGIN IMMEDIATE;
+
+-- EXCLUSIVE: prevents all other access
+BEGIN EXCLUSIVE;</code></pre><h2 id="sec-11-functions">11. Functions</h2>
+<h3 id="sec-aggregate-functions">Aggregate Functions</h3>
+<pre><code class="language-sql">SELECT 
+    COUNT(*) as total_rows,
+    COUNT(email) as non_null_emails,
+    COUNT(DISTINCT age) as unique_ages,
+    SUM(age) as age_sum,
+    AVG(age) as age_avg,
+    MIN(age) as youngest,
+    MAX(age) as oldest,
+    TOTAL(age) as age_total_float,  -- Returns 0.0 instead of NULL
+    GROUP_CONCAT(username) as usernames,  -- Comma-separated
+    GROUP_CONCAT(username, '; ') as usernames_semicolon
+FROM users;</code></pre><h3 id="sec-scalar-functions">Scalar Functions</h3>
+<pre><code class="language-sql">-- String
+SELECT 
+    LENGTH('hello') as len,                    -- 5
+    UPPER('hello') as upper,                   -- HELLO
+    LOWER('HELLO') as lower,                   -- hello
+    SUBSTR('hello world', 7) as substr,        -- world
+    SUBSTR('hello world', 7, 3) as substr_lim, -- wor
+    TRIM('  hello  ') as trimmed,              -- hello
+    LTRIM('  hello'), RTRIM('hello  '),
+    REPLACE('hello world', 'world', 'sqlite'),
+    INSTR('hello', 'e') as position,           -- 2
+    LIKE('%lo%', 'hello') as like_match,
+    GLOB('*lo*', 'hello') as glob_match,
+    'Hello ' || 'World' as concat;
+
+-- Numeric
+SELECT 
+    ABS(-5) as abs,                            -- 5
+    ROUND(3.14159, 2) as rounded,             -- 3.14
+    CEIL(3.2) as ceil,                         -- 4
+    FLOOR(3.8) as floor,                       -- 3
+    RANDOM() as random,
+    RANDOM() % 100 as random_0_99,
+    POWER(2, 3) as power,                      -- 8 (SQLite 3.35+)
+    SQRT(16) as sqrt;                          -- 4
+
+-- Type conversion
+SELECT 
+    CAST('123' AS INTEGER) as int_val,
+    CAST('3.14' AS REAL) as float_val,
+    TYPEOF(123) as type;                       -- integer</code></pre><h3 id="sec-conditional-functions">Conditional Functions</h3>
+<pre><code class="language-sql">-- CASE expression
+SELECT 
+    username,
+    CASE age
+        WHEN 18 THEN 'Just adult'
+        WHEN 21 THEN 'Legal drinking'
+        ELSE 'Other'
+    END as age_status,
+    CASE 
+        WHEN age &lt; 18 THEN 'Minor'
+        WHEN age BETWEEN 18 AND 65 THEN 'Adult'
+        ELSE 'Senior'
+    END as age_group
+FROM users;
+
+-- IIF (ternary)
+SELECT IIF(age &gt;= 18, 'Adult', 'Minor') as status FROM users;
+
+-- COALESCE (first non-NULL)
+SELECT COALESCE(phone, email, 'No contact') as contact FROM users;
+
+-- NULLIF (NULL if equal)
+SELECT NULLIF(age, 0) as valid_age FROM users;</code></pre><h2 id="sec-12-joins">12. Joins</h2>
+<h3 id="sec-inner-join">INNER JOIN</h3>
+<pre><code class="language-sql">SELECT u.username, o.order_date, o.total
+FROM users u
+INNER JOIN orders o ON u.id = o.user_id;</code></pre><h3 id="sec-left-outer-join">LEFT OUTER JOIN</h3>
+<pre><code class="language-sql">SELECT u.username, o.order_date, o.total
+FROM users u
+LEFT JOIN orders o ON u.id = o.user_id;
+-- Users without orders will have NULL for order columns</code></pre><h3 id="sec-cross-join">CROSS JOIN</h3>
+<pre><code class="language-sql">SELECT colors.name, sizes.name
+FROM colors
+CROSS JOIN sizes;</code></pre><h3 id="sec-natural-join-joins-on-same-column-names">NATURAL JOIN (joins on same column names)</h3>
+<pre><code class="language-sql">SELECT * FROM users NATURAL JOIN profiles;</code></pre><h3 id="sec-join-with-using">Join with USING</h3>
+<pre><code class="language-sql">SELECT * FROM users JOIN orders USING (user_id);</code></pre><h3 id="sec-self-join">Self Join</h3>
+<pre><code class="language-sql">SELECT a.username as employee, b.username as manager
+FROM employees a
+LEFT JOIN employees b ON a.manager_id = b.id;</code></pre><h3 id="sec-multi-table-join">Multi-table Join</h3>
+<pre><code class="language-sql">SELECT u.username, o.order_date, p.name as product_name, oi.quantity
+FROM users u
+JOIN orders o ON u.id = o.user_id
+JOIN order_items oi ON o.id = oi.order_id
+JOIN products p ON oi.product_id = p.id;</code></pre><h2 id="sec-13-subqueries--ctes">13. Subqueries &amp; CTEs</h2>
+<h3 id="sec-subqueries-in-where">Subqueries in WHERE</h3>
+<pre><code class="language-sql">-- Scalar subquery
+SELECT * FROM products
+WHERE price &gt; (SELECT AVG(price) FROM products);
+
+-- IN subquery
+SELECT * FROM users
+WHERE id IN (SELECT user_id FROM orders WHERE total &gt; 100);
+
+-- EXISTS subquery
+SELECT * FROM users u
+WHERE EXISTS (SELECT 1 FROM orders o WHERE o.user_id = u.id);
+
+-- ANY/ALL (SQLite 3.25+)
+SELECT * FROM products
+WHERE price &gt; ANY (SELECT price FROM products WHERE category = 'electronics');</code></pre><h3 id="sec-subqueries-in-select">Subqueries in SELECT</h3>
+<pre><code class="language-sql">SELECT 
+    username,
+    (SELECT COUNT(*) FROM orders WHERE user_id = users.id) as order_count,
+    (SELECT SUM(total) FROM orders WHERE user_id = users.id) as total_spent
+FROM users;</code></pre><h3 id="sec-subqueries-in-from-derived-tables">Subqueries in FROM (Derived Tables)</h3>
+<pre><code class="language-sql">SELECT category, avg_price
+FROM (
+    SELECT category, AVG(price) as avg_price
+    FROM products
+    GROUP BY category
+) WHERE avg_price &gt; 50;</code></pre><h3 id="sec-common-table-expressions-cte">Common Table Expressions (CTE)</h3>
+<pre><code class="language-sql">-- Basic CTE
+WITH high_value_orders AS (
+    SELECT user_id, SUM(total) as total_spent
+    FROM orders
+    GROUP BY user_id
+    HAVING SUM(total) &gt; 1000
+)
+SELECT u.username, h.total_spent
+FROM users u
+JOIN high_value_orders h ON u.id = h.user_id;</code></pre><h3 id="sec-recursive-cte-hierarchical-queries">Recursive CTE (Hierarchical queries)</h3>
+<pre><code class="language-sql">WITH RECURSIVE subordinates AS (
+    -- Base case: direct subordinates of manager 1
+    SELECT id, name, manager_id, 1 as level
+    FROM employees
+    WHERE manager_id = 1
+    
+    UNION ALL
+    
+    -- Recursive case
+    SELECT e.id, e.name, e.manager_id, s.level + 1
+    FROM employees e
+    JOIN subordinates s ON e.manager_id = s.id
+)
+SELECT * FROM subordinates;
+
+-- Generate numbers
+WITH RECURSIVE numbers(n) AS (
+    VALUES(1)
+    UNION ALL
+    SELECT n+1 FROM numbers WHERE n &lt; 100
+)
+SELECT * FROM numbers;</code></pre><h3 id="sec-materialized-ctes-sqlite-335">Materialized CTEs (SQLite 3.35+)</h3>
+<pre><code class="language-sql">WITH MATERIALIZED expensive_computation AS (
+    SELECT complex_query
+)
+SELECT * FROM expensive_computation;</code></pre><h2 id="sec-14-triggers">14. Triggers</h2>
+<h3 id="sec-create-trigger">Create Trigger</h3>
+<pre><code class="language-sql">-- Before insert
+CREATE TRIGGER validate_email_before_insert 
+BEFORE INSERT ON users
+BEGIN
+    SELECT CASE
+        WHEN NEW.email NOT LIKE '%@%' THEN
+            RAISE(ABORT, 'Invalid email address')
+    END;
+END;
+
+-- After update
+CREATE TRIGGER log_user_update
+AFTER UPDATE ON users
+BEGIN
+    INSERT INTO audit_log (table_name, action, old_value, new_value, timestamp)
+    VALUES ('users', 'UPDATE', OLD.email, NEW.email, CURRENT_TIMESTAMP);
+END;
+
+-- Instead of (for views)
+CREATE TRIGGER update_active_users
+INSTANT OF UPDATE ON active_users_view
+BEGIN
+    UPDATE users SET username = NEW.username WHERE id = OLD.id;
+END;</code></pre><h3 id="sec-trigger-events">Trigger Events</h3>
+<pre><code class="language-sql">-- DELETE trigger
+CREATE TRIGGER prevent_user_delete
+BEFORE DELETE ON users
+BEGIN
+    SELECT CASE
+        WHEN (SELECT COUNT(*) FROM orders WHERE user_id = OLD.id) &gt; 0 THEN
+            RAISE(ABORT, 'Cannot delete user with orders')
+    END;
+END;
+
+-- UPDATE of specific columns
+CREATE TRIGGER track_email_changes
+AFTER UPDATE OF email ON users
+BEGIN
+    INSERT INTO email_history (user_id, old_email, new_email, changed_at)
+    VALUES (OLD.id, OLD.email, NEW.email, CURRENT_TIMESTAMP);
+END;</code></pre><h3 id="sec-drop-trigger">Drop Trigger</h3>
+<pre><code class="language-sql">DROP TRIGGER IF EXISTS validate_email_before_insert;</code></pre><h3 id="sec-list-triggers">List Triggers</h3>
+<pre><code class="language-sql">SELECT name FROM sqlite_master WHERE type='trigger';
+SELECT * FROM sqlite_master WHERE type='trigger' AND tbl_name='users';</code></pre><h2 id="sec-15-pragma-statements">15. PRAGMA Statements</h2>
+<h3 id="sec-database-configuration">Database Configuration</h3>
+<pre><code class="language-sql">-- Foreign keys
+PRAGMA foreign_keys = ON;
+PRAGMA foreign_keys;
+
+-- Auto-vacuum
+PRAGMA auto_vacuum = FULL;  -- 0=NONE, 1=FULL, 2=INCREMENTAL
+
+-- Cache size (pages)
+PRAGMA cache_size = 10000;
+
+-- Page size (must be set before creating tables)
+PRAGMA page_size = 4096;
+
+-- Journal mode
+PRAGMA journal_mode = WAL;  -- DELETE, TRUNCATE, PERSIST, MEMORY, WAL, OFF
+PRAGMA journal_mode;        -- Returns current mode
+
+-- Synchronous
+PRAGMA synchronous = NORMAL;  -- 0=OFF, 1=NORMAL, 2=FULL, 3=EXTRA
+
+-- Encoding
+PRAGMA encoding = 'UTF-8';
+
+-- Temp store
+PRAGMA temp_store = MEMORY;  -- 0=DEFAULT, 1=FILE, 2=MEMORY</code></pre><h3 id="sec-introspection">Introspection</h3>
+<pre><code class="language-sql">-- Table info
+PRAGMA table_info(users);
+PRAGMA table_xinfo(users);  -- Hidden columns
+
+-- Index info
+PRAGMA index_list(users);
+PRAGMA index_info(idx_users_email);
+
+-- Foreign key info
+PRAGMA foreign_key_list(users);
+
+-- Schema version
+PRAGMA schema_version;
+PRAGMA user_version = 123;  -- Set user version
+
+-- Compile options
+PRAGMA compile_options;
+
+-- Database limits
+PRAGMA max_page_count;
+PRAGMA soft_heap_limit = 67108864;  -- 64MB
+
+-- Optimize
+PRAGMA optimize;  -- Run at shutdown
+PRAGMA analysis_limit = 1000;</code></pre><h3 id="sec-debug--performance">Debug &amp; Performance</h3>
+<pre><code class="language-sql">-- Query profiling
+PRAGMA profile = ON;
+PRAGMA profile;
+
+-- Lock status
+PRAGMA lock_status;
+
+-- Integrity &amp; optimization
+PRAGMA integrity_check;
+PRAGMA quick_check;
+PRAGMA foreign_key_check;
+PRAGMA optimize(0x10002);  -- Full optimization</code></pre><h2 id="sec-16-date--time-functions">16. Date &amp; Time Functions</h2>
+<p>SQLite has no native date type; stores as TEXT, REAL, or INTEGER.</p>
+<h3 id="sec-datetime-format-functions">Date/Time Format Functions</h3>
+<pre><code class="language-sql">-- Current time
+SELECT DATE('now');           -- YYYY-MM-DD
+SELECT TIME('now');           -- HH:MM:SS
+SELECT DATETIME('now');       -- YYYY-MM-DD HH:MM:SS
+SELECT JULIANDAY('now');      -- Julian day number
+SELECT STRFTIME('%s', 'now'); -- Unix timestamp (seconds)</code></pre><h3 id="sec-date-arithmetic">Date Arithmetic</h3>
+<pre><code class="language-sql">-- Modifiers
+SELECT DATE('now', '+1 day');
+SELECT DATE('now', '-1 month');
+SELECT DATE('now', '+1 year', '-1 day');
+SELECT DATE('2024-01-15', '+7 days');
+SELECT DATETIME('now', 'start of month');
+SELECT DATETIME('now', 'localtime');
+SELECT DATETIME('now', 'utc');
+
+-- Time arithmetic
+SELECT TIME('12:00:00', '+30 minutes');
+SELECT TIME('12:00:00', '-2 hours');
+SELECT TIME('now', 'start of day');</code></pre><h3 id="sec-extract-parts">Extract Parts</h3>
+<pre><code class="language-sql">SELECT STRFTIME('%Y', 'now') as year;       -- 2024
+SELECT STRFTIME('%m', 'now') as month;      -- 01-12
+SELECT STRFTIME('%d', 'now') as day;        -- 01-31
+SELECT STRFTIME('%H', 'now') as hour;       -- 00-23
+SELECT STRFTIME('%M', 'now') as minute;     -- 00-59
+SELECT STRFTIME('%S', 'now') as second;     -- 00-59
+SELECT STRFTIME('%w', 'now') as weekday;    -- 0=Sunday, 6=Saturday
+SELECT STRFTIME('%W', 'now') as week;       -- 00-53
+SELECT STRFTIME('%j', 'now') as day_of_year;-- 001-366
+SELECT STRFTIME('%s', 'now') as timestamp;  -- Unix timestamp</code></pre><h3 id="sec-formatting">Formatting</h3>
+<pre><code class="language-sql">SELECT STRFTIME('%Y-%m-%d %H:%M:%S', 'now');
+SELECT STRFTIME('%d/%m/%Y', '2024-01-15');  -- 15/01/2024
+SELECT STRFTIME('%H:%M', '2024-01-15 14:30:00');  -- 14:30</code></pre><h3 id="sec-calculations">Calculations</h3>
+<pre><code class="language-sql">-- Difference between dates
+SELECT JULIANDAY('2024-12-31') - JULIANDAY('2024-01-01') as days;
+SELECT (STRFTIME('%s', '2024-12-31') - STRFTIME('%s', '2024-01-01')) / 86400 as days;
+
+-- Age calculation
+SELECT (STRFTIME('%s', 'now') - STRFTIME('%s', birth_date)) / 31536000 as age FROM users;</code></pre><h2 id="sec-17-full-text-search-fts5">17. Full-Text Search (FTS5)</h2>
+<h3 id="sec-create-fts-table">Create FTS Table</h3>
+<pre><code class="language-sql">-- Basic FTS5 table
+CREATE VIRTUAL TABLE posts_fts USING fts5(
+    title, 
+    content, 
+    author
+);
+
+-- With options
+CREATE VIRTUAL TABLE posts_fts USING fts5(
+    title UNINDEXED,     -- Stored but not indexed
+    content,
+    author,
+    content='posts',     -- External content table
+    tokenize='porter unicode61'
+);
+
+-- External content mode
+CREATE VIRTUAL TABLE posts_fts USING fts5(content, content='posts');</code></pre><h3 id="sec-insertupdate">Insert/Update</h3>
+<pre><code class="language-sql">-- Direct insert
+INSERT INTO posts_fts (title, content, author) 
+VALUES ('SQLite Tutorial', 'Learn SQLite FTS5', 'John');
+
+-- For external content, sync with source table
+INSERT INTO posts_fts (rowid, title, content, author) 
+SELECT rowid, title, content, author FROM posts;
+
+-- Update after content changes
+INSERT OR REPLACE INTO posts_fts (rowid, title, content, author)
+VALUES (1, 'Updated Title', 'New content', 'John');</code></pre><h3 id="sec-query-with-fts5">Query with FTS5</h3>
+<pre><code class="language-sql">-- Basic MATCH
+SELECT * FROM posts_fts WHERE posts_fts MATCH 'sqlite';
+
+-- Column-specific
+SELECT * FROM posts_fts WHERE title MATCH 'tutorial';
+
+-- Phrase search
+SELECT * FROM posts_fts WHERE content MATCH '"learn sqlite"';
+
+-- Prefix search
+SELECT * FROM posts_fts WHERE posts_fts MATCH 'learn*';
+
+-- NEAR operator
+SELECT * FROM posts_fts WHERE content MATCH 'NEAR("sqlite" "fts5", 5)';
+
+-- Boolean operators
+SELECT * FROM posts_fts WHERE posts_fts MATCH 'sqlite AND tutorial';
+SELECT * FROM posts_fts WHERE posts_fts MATCH 'sqlite NOT fts5';
+SELECT * FROM posts_fts WHERE posts_fts MATCH 'sqlite OR fts5';
+
+-- Highlight and snippet
+SELECT 
+    highlight(posts_fts, 1, '&lt;b&gt;', '&lt;/b&gt;') as title_highlighted,
+    snippet(posts_fts, 2, '&lt;mark&gt;', '&lt;/mark&gt;', '...', 15) as content_snippet
+FROM posts_fts 
+WHERE posts_fts MATCH 'sqlite';</code></pre><h3 id="sec-fts5-auxiliary-functions">FTS5 Auxiliary Functions</h3>
+<pre><code class="language-sql">-- BM25 ranking
+SELECT *, bm25(posts_fts) as rank 
+FROM posts_fts 
+WHERE posts_fts MATCH 'sqlite' 
+ORDER BY rank;
+
+-- Debug info
+SELECT * FROM posts_fts('sqlite');</code></pre><h3 id="sec-maintain-fts-tables">Maintain FTS Tables</h3>
+<pre><code class="language-sql">-- Rebuild index
+INSERT INTO posts_fts(posts_fts) VALUES('optimize');
+
+-- Delete from external content table
+DELETE FROM posts_fts WHERE rowid IN (SELECT rowid FROM posts WHERE deleted = 1);</code></pre><h2 id="sec-18-json-support">18. JSON Support</h2>
+<h3 id="sec-json-functions-sqlite-39">JSON Functions (SQLite 3.9+)</h3>
+<pre><code class="language-sql">-- Create table with JSON
+CREATE TABLE products (
+    id INTEGER PRIMARY KEY,
+    name TEXT,
+    attributes JSON
+);
+
+INSERT INTO products (name, attributes) VALUES 
+    ('Laptop', '{"brand": "Dell", "ram": 16, "storage": 512, "colors": ["black", "silver"]}'),
+    ('Phone', '{"brand": "Apple", "ram": 8, "storage": 256, "colors": ["black", "white", "gold"]}');</code></pre><h3 id="sec-extract-json-data">Extract JSON Data</h3>
+<pre><code class="language-sql">-- Extract value (returns JSON)
+SELECT json_extract(attributes, '$.brand') as brand FROM products;
+
+-- Extract as text
+SELECT attributes-&gt;&gt;'$.brand' as brand FROM products;
+
+-- Extract as integer
+SELECT attributes-&gt;&gt;'$.ram' as ram FROM products;
+
+-- Nested extraction
+SELECT json_extract(attributes, '$.colors[0]') as first_color FROM products;
+
+-- Multiple extractions
+SELECT 
+    json_extract(attributes, '$.brand'),
+    json_extract(attributes, '$.ram')
+FROM products;</code></pre><h3 id="sec-query-json-arrays">Query JSON Arrays</h3>
+<pre><code class="language-sql">-- Check if array contains value
+SELECT * FROM products 
+WHERE json_extract(attributes, '$.colors') LIKE '%"gold"%';
+
+-- JSON each (3.37+)
+SELECT 
+    p.name,
+    value as color
+FROM products p, json_each(p.attributes, '$.colors');</code></pre><h3 id="sec-modify-json">Modify JSON</h3>
+<pre><code class="language-sql">-- Insert/update JSON value
+UPDATE products 
+SET attributes = json_insert(attributes, '$.cpu', 'Intel i7')
+WHERE name = 'Laptop';
+
+-- Replace value
+UPDATE products 
+SET attributes = json_replace(attributes, '$.ram', 32)
+WHERE name = 'Laptop';
+
+-- Set (insert or replace)
+UPDATE products 
+SET attributes = json_set(attributes, '$.storage', 1024, '$.ssd', true)
+WHERE name = 'Laptop';
+
+-- Remove key
+UPDATE products 
+SET attributes = json_remove(attributes, '$.colors')
+WHERE name = 'Phone';</code></pre><h3 id="sec-create-json">Create JSON</h3>
+<pre><code class="language-sql">-- Build JSON object
+SELECT json_object(
+    'name', name,
+    'attributes', json(attributes)
+) as product_json FROM products;
+
+-- Build JSON array
+SELECT json_group_array(name) as product_names FROM products;
+
+-- Validate JSON
+SELECT json_valid('{"key": "value"}');  -- 1 (valid)</code></pre><h3 id="sec-json-functions-summary">JSON Functions Summary</h3>
+<div class="tablebox"><table>
+<thead>
+<tr class="header">
+<th>Function</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>json()</code></td>
+<td>Validates and minifies JSON</td>
+</tr>
+<tr class="even">
+<td><code>json_extract()</code></td>
+<td>Extracts value from JSON</td>
+</tr>
+<tr class="odd">
+<td><code>json_array()</code></td>
+<td>Creates JSON array</td>
+</tr>
+<tr class="even">
+<td><code>json_object()</code></td>
+<td>Creates JSON object</td>
+</tr>
+<tr class="odd">
+<td><code>json_insert()</code></td>
+<td>Inserts new values</td>
+</tr>
+<tr class="even">
+<td><code>json_replace()</code></td>
+<td>Replaces existing values</td>
+</tr>
+<tr class="odd">
+<td><code>json_set()</code></td>
+<td>Inserts or replaces</td>
+</tr>
+<tr class="even">
+<td><code>json_remove()</code></td>
+<td>Removes key/value</td>
+</tr>
+<tr class="odd">
+<td><code>json_each()</code></td>
+<td>Table-valued function for array elements</td>
+</tr>
+<tr class="even">
+<td><code>json_tree()</code></td>
+<td>Table-valued function for recursive extraction</td>
+</tr>
+<tr class="odd">
+<td><code>json_valid()</code></td>
+<td>Validates JSON format</td>
+</tr>
+<tr class="even">
+<td><code>json_quote()</code></td>
+<td>Escapes string as JSON</td>
+</tr>
+<tr class="odd">
+<td><code>json_group_array()</code></td>
+<td>Aggregates rows into JSON array</td>
+</tr>
+<tr class="even">
+<td><code>json_group_object()</code></td>
+<td>Aggregates rows into JSON object</td>
+</tr>
+</tbody>
+</table>
+
+</div><h2 id="sec-19-backup--recovery">19. Backup &amp; Recovery</h2>
+<h3 id="sec-command-line-backup">Command Line Backup</h3>
+<pre><code class="language-bash"># Simple copy
+cp database.db database_backup.db
+
+# Using .backup (creates consistent backup)
+sqlite3 database.db ".backup database_backup.db"
+
+# Backup specific table
+sqlite3 database.db ".dump users" &gt; users.sql
+
+# Full database dump
+sqlite3 database.db ".dump" &gt; database.sql
+
+# Restore from dump
+sqlite3 new_database.db &lt; database.sql</code></pre><h3 id="sec-sql-backup-commands">SQL Backup Commands</h3>
+<pre><code class="language-sql">-- Backup to file (within SQLite)
+BACKUP TO 'backup.db';
+
+-- Backup with encryption (SQLite Encryption Extension)
+BACKUP TO 'encrypted.db' KEY 'password';
+
+-- Vacuum to rebuild and shrink
+VACUUM;
+
+-- Vacuum into new file
+VACUUM INTO 'compacted.db';</code></pre><h3 id="sec-programmatic-backup-c-api">Programmatic Backup (C API)</h3>
+<pre><code class="language-c">sqlite3_backup *pBackup;
+sqlite3_backup_init(pDest, "main", pSource, "main");
+sqlite3_backup_step(pBackup, -1);
+sqlite3_backup_finish(pBackup);</code></pre><h3 id="sec-auto-backup-schedule">Auto Backup Schedule</h3>
+<pre><code class="language-sql">-- Create backup trigger
+CREATE TRIGGER auto_backup
+AFTER INSERT ON critical_table
+BEGIN
+    SELECT backup('auto_backup.db');
+END;</code></pre><h3 id="sec-recovery-methods">Recovery Methods</h3>
+<pre><code class="language-sql">-- Recover from corrupt database
+PRAGMA integrity_check;
+PRAGMA quick_check;
+
+-- Dump and restore
+.output recovery.sql
+.dump
+.output stdout
+
+-- Try to recover data from corrupt DB
+sqlite3 corrupt.db ".recover" | sqlite3 recovered.db</code></pre><h2 id="sec-20-performance-tuning">20. Performance Tuning</h2>
+<h3 id="sec-query-optimization">Query Optimization</h3>
+<pre><code class="language-sql">-- Analyze to update statistics
+ANALYZE;
+ANALYZE users;  -- Specific table
+ANALYZE sqlite_schema;  -- System tables
+
+-- Query plan analysis
+EXPLAIN QUERY PLAN SELECT * FROM users WHERE email = 'test@mail.com';
+
+-- Force index usage
+SELECT * FROM users INDEXED BY idx_users_email WHERE email = 'test@mail.com';
+
+-- Disable index usage
+SELECT * FROM users NOT INDEXED WHERE email = 'test@mail.com';</code></pre><h3 id="sec-optimize-performance-settings">Optimize Performance Settings</h3>
+<pre><code class="language-sql">-- Use WAL mode for better concurrency
+PRAGMA journal_mode=WAL;
+
+-- Increase cache size
+PRAGMA cache_size = -20000;  -- 20,000 pages (negative = KB)
+
+-- Memory-mapped I/O
+PRAGMA mmap_size = 268435456;  -- 256MB
+
+-- Optimize synchronous (trade safety for speed)
+PRAGMA synchronous = OFF;  -- Not recommended for critical data
+
+-- Use temp store in memory
+PRAGMA temp_store = MEMORY;
+
+-- Disable schema locking (read-only)
+PRAGMA query_only = ON;
+
+-- Compile-time optimizations
+PRAGMA trusted_schema = ON;  -- Disable bytecode verification</code></pre><h3 id="sec-bulk-insert-optimization">Bulk Insert Optimization</h3>
+<pre><code class="language-sql">-- Wrap in transaction
+BEGIN;
+    INSERT INTO users SELECT * FROM temp_users;
+COMMIT;
+
+-- Use prepared statements
+-- (in application code)
+
+-- Disable indexes temporarily (rebuild later)
+PRAGMA writable_schema = ON;
+-- Drop indexes, insert data, re-create indexes
+
+-- Increase page cache
+PRAGMA cache_size = 100000;</code></pre><h3 id="sec-memory-usage">Memory Usage</h3>
+<pre><code class="language-sql">-- Hard memory limit
+PRAGMA soft_heap_limit = 2147483648;  -- 2GB
+
+-- Page cache size
+PRAGMA cache_size = 5000;  -- Pages
+
+-- Memory-mapped I/O threshold
+PRAGMA mmap_size = 0;  -- Disable</code></pre><h3 id="sec-monitoring">Monitoring</h3>
+<pre><code class="language-sql">-- Check status
+PRAGMA status;
+PRAGMA cache_status;
+
+-- Trace execution
+PRAGMA vdbe_trace = ON;
+PRAGMA vdbe_listing = ON;
+
+-- Profile queries
+PRAGMA profile;</code></pre><h2 id="sec-21-command-line-commands">21. Command Line (.commands)</h2>
+<h3 id="sec-basic-commands">Basic Commands</h3>
+<pre><code class="language-sql">.help                    -- Show all commands
+.quit / .exit            -- Exit sqlite3
+.databases               -- List attached databases
+.tables ?PATTERN?        -- List tables
+.schema ?TABLE?          -- Show CREATE statements
+.indices ?TABLE?         -- List indexes
+.dump ?TABLE?            -- Dump database as SQL
+.output FILE             -- Send output to file
+.output stdout           -- Send output to console
+.mode MODE               -- Set output mode
+.headers ON|OFF          -- Toggle headers for column mode
+.timer ON|OFF            -- Toggle query timings</code></pre><h3 id="sec-output-modes">Output Modes</h3>
+<pre><code class="language-sql">.mode list               -- Separated by |
+.mode column             -- Table format (aligned)
+.mode csv                -- Comma-separated values
+.mode tab                -- Tab-separated
+.mode insert             -- SQL INSERT statements
+.mode line               -- Each column on separate line
+.mode quote              -- SQL quoted strings
+.mode json               -- JSON format (3.33+)
+.mode markdown           -- Markdown tables (3.37+)
+.mode table              -- ASCII table (3.36+)
+.mode box                -- Box-drawing table (3.36+)</code></pre><h3 id="sec-importexport">Import/Export</h3>
+<pre><code class="language-sql">-- Import CSV
+.mode csv
+.import data.csv table_name
+
+-- Import CSV with header
+.import --csv --skip 1 data.csv table_name
+
+-- Export to CSV
+.headers ON
+.mode csv
+.output data.csv
+SELECT * FROM table_name;
+.output stdout
+
+-- Export to JSON
+.mode json
+.output data.json
+SELECT * FROM table_name;
+
+-- Script execution
+.read script.sql
+.once output.csv         -- Output for next query only</code></pre><h3 id="sec-database-maintenance">Database Maintenance</h3>
+<pre><code class="language-sql">.backup FILE             -- Backup database
+.restore FILE            -- Restore from backup
+.vacuum                  -- Rebuild database file
+.recover                 -- Recover data from corrupt DB
+.check ?DB?              -- Check database integrity
+.sha3sum ?FILE?          -- Compute SHA3 hash</code></pre><h3 id="sec-configuration">Configuration</h3>
+<pre><code class="language-sql">.echo ON|OFF             -- Echo commands
+.stats ON|OFF            -- Show statistics
+.nullvalue STRING        -- String for NULL values
+.separator CHAR          -- Change separator for list mode
+.cd DIR                  -- Change directory
+.system CMD              -- Run system command
+.shell CMD               -- Run shell command
+.parameter list          -- List bound parameters
+.parameter set NAME VALUE
+.parameter clear</code></pre><h3 id="sec-debugging">Debugging</h3>
+<pre><code class="language-sql">.show                    -- Show current settings
+.trace FILE|OFF          -- Enable SQL tracing
+.log FILE|OFF            -- Enable logging
+.eqp ON|OFF              -- Explain query plan
+.expert                  -- Index recommendations (experimental)</code></pre><h2 id="sec-quick-reference-card">Quick Reference Card</h2>
+<h3 id="sec-most-used-commands">Most Used Commands</h3>
+<pre><code class="language-sql">-- Connect
+sqlite3 database.db
+
+-- Create table
+CREATE TABLE users (id INTEGER PRIMARY KEY, name TEXT);
+
+-- CRUD
+INSERT INTO users (name) VALUES ('John');
+SELECT * FROM users WHERE name='John';
+UPDATE users SET name='Jane' WHERE id=1;
+DELETE FROM users WHERE id=1;
+
+-- Schema
+.schema users
+.tables
+
+-- Backup
+.backup backup.db
+
+-- Exit
+.quit</code></pre><h3 id="sec-best-practices">Best Practices</h3>
+<ol type="1">
+<li><strong>Always</strong> enable foreign keys: <code>PRAGMA foreign_keys = ON;</code></li>
+<li><strong>Use</strong> WAL mode for better concurrency</li>
+<li><strong>Use</strong> parameterized queries for security</li>
+<li><strong>Create</strong> indexes on columns used in WHERE, JOIN, ORDER BY</li>
+<li><strong>Avoid</strong> SELECT * in production</li>
+<li><strong>Use</strong> transactions for multiple operations</li>
+<li><strong>Regularly</strong> run <code>ANALYZE</code> and <code>VACUUM</code></li>
+<li><strong>Backup</strong> before major schema changes</li>
+</ol>
+<!-- POST BODY END -->
+</div>
+<nav class="more-guides" aria-label="Related guides"><strong>More in Databases</strong><div><a href="../redis/">Redis ↗</a><a href="../mariadb/">MariaDB ↗</a><a href="../mssql/">SQL Server ↗</a><a href="../../#cat-2">View all 13</a></div></nav><div class="neighbors" role="navigation" aria-label="Adjacent cheat sheets"><a rel="prev" href="../mssql/"><small>← Previous</small><strong>SQL Server</strong><span>Databases</span></a><a rel="next" href="../access-models/"><small>Next →</small><strong>Access Control Models</strong><span>Security</span></a></div><a class="back" href="../../#library">← All cheat sheets</a></div>
+<aside id="outline"><b data-i="onThisPage">On this page</b><a href="#command-guide">SQLite commands</a><a href="#working-examples">Query examples</a><a href="#sec-1-basic-concepts">1. Basic Concepts</a><a href="#sec-2-database-management">2. Database Management</a><a href="#sec-3-data-types">3. Data Types</a><a href="#sec-4-table-operations">4. Table Operations</a><a href="#sec-5-crud-operations">5. CRUD Operations</a><a href="#sec-6-querying-data">6. Querying Data</a><a href="#sec-7-constraints">7. Constraints</a><a href="#sec-8-indexes">8. Indexes</a><a href="#sec-9-views">9. Views</a><a href="#sec-10-transactions">10. Transactions</a><a href="#sec-11-functions">11. Functions</a><a href="#sec-12-joins">12. Joins</a><a href="#sec-13-subqueries--ctes">13. Subqueries &amp; CTEs</a><a href="#sec-14-triggers">14. Triggers</a><a href="#sec-15-pragma-statements">15. PRAGMA Statements</a><a href="#sec-16-date--time-functions">16. Date &amp; Time Functions</a><a href="#sec-17-full-text-search-fts5">17. Full-Text Search (FTS5)</a><a href="#sec-18-json-support">18. JSON Support</a><a href="#sec-19-backup--recovery">19. Backup &amp; Recovery</a><a href="#sec-20-performance-tuning">20. Performance Tuning</a><a href="#sec-21-command-line-commands">21. Command Line (.commands)</a><a href="#sec-quick-reference-card">Quick Reference Card</a></aside></div>
+<div class="floats"><button class="settings" aria-label="Reading settings" title="Settings"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 7h5m4 0h11M2 17h11m4 0h5"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg></button><a href="#top" aria-label="Back to top">↑</a></div>
+<dialog id="prefs"><div class="cap"><strong data-i="settings">Settings</strong><button data-close aria-label="Close">✕</button></div><div id="options"></div></dialog>
+<dialog id="zoom"><button data-close aria-label="Close">✕</button><img alt="Expanded diagram"></dialog>
+</main>
+<footer><div class="wrap"><div class="columns"><div><a class="brand" href="../../"><img src="../../assets/mark.svg" width="36" height="36" alt="">CheatNotes</a><p>Open-source references for programming, databases, and security.</p><a href="mailto:awjunaid@proton.me">awjunaid@proton.me</a></div><div><h2>Explore</h2><a href="../../#library">Cheat sheets</a><a href="../../#bookmarks">Bookmarks</a><a href="../../about/">About us</a></div><div><h2>Community</h2><a href="../../contribution/">Contribute</a><a href="../../contact/">Contact</a><a href="https://github.com/cheatnotes/cheatnotes">GitHub ↗</a></div><div><h2>Policies</h2><a href="../../privacy-policy/">Privacy policy</a><a href="../../terms-and-conditions/">Terms and conditions</a><a href="https://github.com/cheatnotes/cheatnotes/blob/main/SECURITY.md">Security policy ↗</a></div></div><div class="bottom"><span>© <span id="year">2026</span> Cheat Notes For Dummies</span><div><button id="sharelink">Copy page link</button><a href="#top">Back to top ↑</a></div></div></div></footer><div role="status" id="toast"></div><script defer src="../../assets/common.js"></script>
+<script src="../../assets/vendor/purify.js"></script>
+<script src="../../assets/vendor/marked.js"></script>
+<script src="../../assets/markdown.js"></script>
+<script src="../../assets/reader.js"></script><script>if(location.protocol==='file:')for(const a of document.links){const h=a.getAttribute('href');if(h && /^\.\.?\/[^#]*\/(?:#.*)?$|^\.\.?\/?(?:#.*)?$/.test(h))a.href=h.replace(/\/(?=#|$)/,'/index.html')}</script><script src="../../assets/header.js"></script><script src="../../assets/commands.js"></script><a class="support-fallback" href="https://www.buymeacoffee.com/awjunaid" target="_blank" rel="noopener noreferrer">Buy me a coffee ↗</a>
+<script defer data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="awjunaid" data-description="Support me on Buy me a coffee!" data-message="Support my work and help me create more free cybersecurity, programming, and technical resources." data-color="#FF5F5F" data-position="Right" data-x_margin="18" data-y_margin="18"></script></body></html>

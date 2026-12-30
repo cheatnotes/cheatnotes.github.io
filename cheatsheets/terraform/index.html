@@ -1,0 +1,948 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="tR05lOekMlvyW2aQhkb6RSHb5uMJy-KS9ENMnnBA7nk" />
+<meta name="msvalidate.01" content="C478675322B3A175B29EBD6032D910E5" />
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TB678975"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terraform Cheat Sheet | CheatNotes</title>
+<meta name="description" content="Terraform cheat sheet. Validate inputs, derive resource names and inspect a saved plan without a cloud account.">
+<link rel="canonical" href="https://cheatnotes.github.io/cheatsheets/terraform/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="theme-color" content="#f2fcf6">
+<meta name="application-name" content="CheatNotes">
+<meta name="author" content="CheatNotes">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="CheatNotes">
+<meta property="og:url" content="https://cheatnotes.github.io/cheatsheets/terraform/">
+<meta property="og:title" content="Terraform Cheat Sheet | CheatNotes">
+<meta property="og:description" content="Terraform cheat sheet. Validate inputs, derive resource names and inspect a saved plan without a cloud account.">
+<meta property="og:image" content="https://cheatnotes.github.io/social-images/terraform.png">
+<meta property="og:image:secure_url" content="https://cheatnotes.github.io/social-images/terraform.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Terraform Cheat Sheet by CheatNotes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Terraform Cheat Sheet | CheatNotes">
+<meta name="twitter:description" content="Terraform cheat sheet. Validate inputs, derive resource names and inspect a saved plan without a cloud account.">
+<meta name="twitter:image" content="https://cheatnotes.github.io/social-images/terraform-twitter.png">
+<meta name="twitter:image:alt" content="Terraform Cheat Sheet by CheatNotes">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Terraform Cheat Sheet", "description": "Terraform cheat sheet. Validate inputs, derive resource names and inspect a saved plan without a cloud account.", "url": "https://cheatnotes.github.io/cheatsheets/terraform/", "mainEntityOfPage": "https://cheatnotes.github.io/cheatsheets/terraform/", "author": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/"}, "image": "https://cheatnotes.github.io/social-images/terraform.png", "inLanguage": "en", "keywords": ["Terraform Cheat Sheet", "DevOps Tools", "Terraform examples", "Terraform reference"], "articleSection": "DevOps Tools", "publisher": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/", "logo": "https://cheatnotes.github.io/assets/apple-touch-icon.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CheatNotes", "item": "https://cheatnotes.github.io/"}, {"@type": "ListItem", "position": 2, "name": "DevOps Tools", "item": "https://cheatnotes.github.io/#cat-8"}, {"@type": "ListItem", "position": 3, "name": "Terraform Cheat Sheet", "item": "https://cheatnotes.github.io/cheatsheets/terraform/"}]}]}</script>
+<link rel="stylesheet" href="../../assets/site.css"><meta name="keywords" content="Terraform Cheat Sheet, DevOps Tools, Terraform examples, Terraform reference"><link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/markdown.css">
+<link rel="stylesheet" href="../../assets/header.css">
+<link rel="stylesheet" href="../../assets/commands.css"></head>
+<body id="top">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TB678975" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<header class="mast"><div class="wrap">
+<a class="brand" href="../../" aria-label="CheatNotes home"><img src="../../assets/mark.svg" width="36" height="36" alt=""><span>Cheat<b>Notes</b></span></a>
+<nav aria-label="Main" id="main-nav"><a id="browse" aria-current="true" href="../../#library"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m16 6 4 14" />
+  <path d="M12 6v14" />
+  <path d="M8 8v12" />
+  <path d="M4 4v16" />
+</svg>Cheat sheets</a><a id="saved" href="../../#bookmarks"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+</svg>Bookmarks<span id="count"></span></a><a  href="../../contribution/">Contribute</a><a id="about" href="../../about/">About</a><a class="reach" href="../../contact/">Contact</a></nav>
+<div class="head-tools"><a class="head-find" aria-label="Search cheat sheets" title="Search cheat sheets" href="../../#find-"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" />
+</svg></a>
+<a class="github" href="https://github.com/cheatnotes/cheatnotes.github.io" target="_blank" rel="noopener" aria-label="GitHub repository"><img src="../../assets/github.svg" width="19" height="19" alt=""><span>GitHub</span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg></a>
+<button class="menu-btn" aria-controls="main-nav" aria-expanded="false" aria-label="Open navigation"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <line x1="4" x2="20" y1="12" y2="12" />
+  <line x1="4" x2="20" y1="6" y2="6" />
+  <line x1="4" x2="20" y1="18" y2="18" />
+</svg></button></div>
+</div></header>
+<main id="reader" data-slug="terraform">
+<div id="progressline"></div>
+<div class="strip"><div class="crumbs"><a href="../../">Home</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><a href="../../#cat-8">DevOps Tools</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><strong>Terraform</strong></div>
+<div class="controls"><button id="sides" data-i="docsBtn">Docs</button><button id="tocToggle" data-i="onThisPage">On this page</button><button id="theme">Light</button><button class="settings" data-i="settings">Settings</button></div></div>
+<div class="columns3">
+<aside id="libraryside" aria-label="Cheat sheet navigation"><div class="libhead"><div class="tabbar"><button id="libtab" aria-pressed="true">Library · 182</button><button id="topictab" aria-pressed="false">Topics</button></div><label class="libsearch"><i class="glyph search-icon"></i><input type="search" id="filtertopic" autocomplete="off" aria-label="Search cheat sheets" placeholder="Search sheets…"></label></div><div id="directory"><details data-category="Programming"><summary>Programming<span>27</span></summary><a href="../assembly-language/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../c/"><img src="../../assets/c.svg" width="17" height="17" alt="">C</a><a href="../csharp/"><img src="../../assets/csharp.svg" width="17" height="17" alt="">C#</a><a href="../cpp/"><img src="../../assets/cplusplus.svg" width="17" height="17" alt="">C++</a><a href="../dart/"><img src="../../assets/dart.svg" width="17" height="17" alt="">Dart</a><a href="../erlang/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Erlang</a><a href="../fortran/"><img src="../../assets/icons/sigma.svg" width="17" height="17" alt="">Fortran</a><a href="../go/"><img src="../../assets/go.svg" width="17" height="17" alt="">Go</a><a href="../java/"><img src="../../assets/java.svg" width="17" height="17" alt="">Java</a><a href="../javascript/"><img src="../../assets/javascript.svg" width="17" height="17" alt="">JavaScript</a><a href="../json/"><img src="../../assets/icons/braces.svg" width="17" height="17" alt="">JSON</a><a href="../julia/"><img src="../../assets/icons/orbit.svg" width="17" height="17" alt="">Julia</a><a href="../kotlin/"><img src="../../assets/kotlin.svg" width="17" height="17" alt="">Kotlin</a><a href="../mastering-python/"><img src="../../assets/icons/book-marked.svg" width="17" height="17" alt="">Mastering Python</a><a href="../matlab/"><img src="../../assets/icons/chart-spline.svg" width="17" height="17" alt="">MATLAB</a><a href="../perl/"><img src="../../assets/perl.svg" width="17" height="17" alt="">Perl</a><a href="../php/"><img src="../../assets/php.svg" width="17" height="17" alt="">PHP</a><a href="../powershell-reference/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">PowerShell Essentials</a><a href="../python/"><img src="../../assets/python.svg" width="17" height="17" alt="">Python</a><a href="../r/"><img src="../../assets/icons/chart-scatter.svg" width="17" height="17" alt="">R</a><a href="../ruby/"><img src="../../assets/ruby.svg" width="17" height="17" alt="">Ruby</a><a href="../rust/"><img src="../../assets/rust.svg" width="17" height="17" alt="">Rust</a><a href="../secure-scripting/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">Secure Scripting</a><a href="../swift/"><img src="../../assets/swift.svg" width="17" height="17" alt="">Swift</a><a href="../typescript/"><img src="../../assets/typescript.svg" width="17" height="17" alt="">TypeScript</a><a href="../webassembly/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">WebAssembly</a><a href="../windows-batch/"><img src="../../assets/icons/file-code.svg" width="17" height="17" alt="">Windows Batch</a></details><details data-category="Databases"><summary>Databases<span>13</span></summary><a href="../database-controls/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Hardening</a><a href="../elasticsearch/"><img src="../../assets/elasticsearch.svg" width="17" height="17" alt="">Elasticsearch</a><a href="../mariadb/"><img src="../../assets/mariadb.svg" width="17" height="17" alt="">MariaDB</a><a href="../mongodb/"><img src="../../assets/mongodb.svg" width="17" height="17" alt="">MongoDB</a><a href="../mysql/"><img src="../../assets/mysql.svg" width="17" height="17" alt="">MySQL</a><a href="../nosql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">NoSQL</a><a href="../oracledb/"><img src="../../assets/oracle.svg" width="17" height="17" alt="">Oracle Database</a><a href="../postgresql/"><img src="../../assets/postgresql.svg" width="17" height="17" alt="">PostgreSQL</a><a href="../redis/"><img src="../../assets/redis.svg" width="17" height="17" alt="">Redis</a><a href="../query-design/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">Secure Query Design</a><a href="../sql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">SQL</a><a href="../mssql/"><img src="../../assets/microsoftsqlserver.svg" width="17" height="17" alt="">SQL Server</a><a href="../sqlite/"><img src="../../assets/sqlite.svg" width="17" height="17" alt="">SQLite</a></details><details data-category="Security"><summary>Security<span>25</span></summary><a href="../access-models/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Access Control Models</a><a href="../cryptography/"><img src="../../assets/icons/lock-keyhole.svg" width="17" height="17" alt="">Applied Cryptography</a><a href="../assessment-scope/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Assessment Scope</a><a href="../defensive-tools/"><img src="../../assets/icons/shield-plus.svg" width="17" height="17" alt="">Defensive Security Tools</a><a href="../dependency-audits/"><img src="../../assets/icons/package-check.svg" width="17" height="17" alt="">Dependency Audits</a><a href="../forensic-response/"><img src="../../assets/icons/fingerprint.svg" width="17" height="17" alt="">Forensic Response</a><a href="../framework-controls/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">Framework Security</a><a href="../hardware-controls/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Hardware Protection</a><a href="../js-sql-injection/"><img src="../../assets/icons/file-lock-2.svg" width="17" height="17" alt="">JavaScript SQL Safety</a><a href="../layer-2-security/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Layer 2 Security</a><a href="../layered-controls/"><img src="../../assets/icons/shield.svg" width="17" height="17" alt="">Layered Defenses</a><a href="../osint-ethics/"><img src="../../assets/icons/scale.svg" width="17" height="17" alt="">OSINT Ethics</a><a href="../owasp-checklist/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">OWASP Review Checklist</a><a href="../owasp-concepts/"><img src="../../assets/icons/book-open.svg" width="17" height="17" alt="">OWASP Risk Concepts</a><a href="../owasp-top-10/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">OWASP Top 10</a><a href="../privilege-review/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Privilege Review</a><a href="../responsible-reporting/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Responsible Disclosure</a><a href="../tool-governance/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Security Tool Controls</a><a href="../session-security/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Session Security</a><a href="../startup-audit/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">Startup Auditing</a><a href="../stored-sqli/"><img src="../../assets/icons/database-backup.svg" width="17" height="17" alt="">Stored SQL Injection Prevention</a><a href="../union-sql-injection-attack/"><img src="../../assets/icons/combine.svg" width="17" height="17" alt="">UNION SQL Injection Prevention</a><a href="../web-ctf/"><img src="../../assets/icons/flag.svg" width="17" height="17" alt="">Web CTF Defense</a><a href="../web-assessment/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Web Security Reviews</a><a href="../browser-security/"><img src="../../assets/icons/panels-top-left.svg" width="17" height="17" alt="">XSS Prevention</a></details><details data-category="Computer Science"><summary>Computer Science<span>11</span></summary><a href="../algorithms/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Algorithms &amp; Data Structures</a><a href="../assembly/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../binary-foundations/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Binary Foundations</a><a href="../computer-circuits/"><img src="../../assets/icons/circuit-board.svg" width="17" height="17" alt="">Computer Circuits</a><a href="../hardware/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Hardware</a><a href="../computer-organization/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Organization</a><a href="../computer-vision/"><img src="../../assets/icons/scan-eye.svg" width="17" height="17" alt="">Computer Vision</a><a href="../deep-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Deep Learning</a><a href="../large-language-models/"><img src="../../assets/icons/messages-square.svg" width="17" height="17" alt="">Large Language Models</a><a href="../local-mac/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Local MAC Addresses</a><a href="../machine-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Machine Learning</a></details><details data-category="Infrastructure"><summary>Infrastructure<span>13</span></summary><a href="../cisco-ios/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">Cisco IOS</a><a href="../cloud-systems/"><img src="../../assets/icons/cloud.svg" width="17" height="17" alt="">Cloud Systems</a><a href="../networking/"><img src="../../assets/icons/globe.svg" width="17" height="17" alt="">Computer Networking</a><a href="../container-controls/"><img src="../../assets/icons/container.svg" width="17" height="17" alt="">Container Security</a><a href="../devops/"><img src="../../assets/icons/infinity.svg" width="17" height="17" alt="">DevOps Engineering</a><a href="../industrial-security/"><img src="../../assets/icons/factory.svg" width="17" height="17" alt="">Industrial Security</a><a href="../ip-headers/"><img src="../../assets/icons/layers.svg" width="17" height="17" alt="">IP Packet Headers</a><a href="../network-boundaries/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Network Boundaries</a><a href="../service-ports/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Network Service Ports</a><a href="../tcp-ip/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">TCP/IP</a><a href="../tcpdump/"><img src="../../assets/icons/cable.svg" width="17" height="17" alt="">tcpdump</a><a href="../windows-cmd/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Windows CMD</a><a href="../wireshark/"><img src="../../assets/icons/activity.svg" width="17" height="17" alt="">Wireshark Filters</a></details><details data-category="Further Reading"><summary>Further Reading<span>8</span></summary><a href="../arp-defense/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">ARP Defense</a><a href="../database-systems/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Systems</a><a href="../kali-administration/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Kali Linux Administration</a><a href="../quantum-foundations/"><img src="../../assets/icons/atom.svg" width="17" height="17" alt="">Quantum Mechanics</a><a href="../search-operators/"><img src="../../assets/icons/search.svg" width="17" height="17" alt="">Search Operators</a><a href="../security-reporting/"><img src="../../assets/icons/file-check-2.svg" width="17" height="17" alt="">Security Assessment Reporting</a><a href="../social-engineering-defense/"><img src="../../assets/icons/users-round.svg" width="17" height="17" alt="">Social Engineering Defense</a><a href="../human-brain/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">The Human Brain</a></details><details data-category="Frameworks"><summary>Frameworks<span>20</span></summary><a href="../angular/"><img src="../../assets/icons/fw-angular.svg" width="17" height="17" alt="">Angular</a><a href="../aspnet-core/"><img src="../../assets/icons/fw-aspnet-core.svg" width="17" height="17" alt="">ASP.NET Core</a><a href="../astro/"><img src="../../assets/icons/fw-astro.svg" width="17" height="17" alt="">Astro</a><a href="../django/"><img src="../../assets/icons/fw-django.svg" width="17" height="17" alt="">Django</a><a href="../express/"><img src="../../assets/icons/fw-express.svg" width="17" height="17" alt="">Express.js</a><a href="../fastapi/"><img src="../../assets/icons/fw-fastapi.svg" width="17" height="17" alt="">FastAPI</a><a href="../fastify/"><img src="../../assets/icons/fw-fastify.svg" width="17" height="17" alt="">Fastify</a><a href="../flask/"><img src="../../assets/icons/fw-flask.svg" width="17" height="17" alt="">Flask</a><a href="../flutter/"><img src="../../assets/icons/fw-flutter.svg" width="17" height="17" alt="">Flutter</a><a href="../laravel/"><img src="../../assets/icons/fw-laravel.svg" width="17" height="17" alt="">Laravel</a><a href="../nestjs/"><img src="../../assets/icons/fw-nestjs.svg" width="17" height="17" alt="">NestJS</a><a href="../nextjs/"><img src="../../assets/icons/fw-nextjs.svg" width="17" height="17" alt="">Next.js</a><a href="../nuxt/"><img src="../../assets/icons/fw-nuxt.svg" width="17" height="17" alt="">Nuxt</a><a href="../react/"><img src="../../assets/icons/fw-react.svg" width="17" height="17" alt="">React</a><a href="../rails/"><img src="../../assets/icons/fw-rails.svg" width="17" height="17" alt="">Ruby on Rails</a><a href="../solidjs/"><img src="../../assets/icons/fw-solidjs.svg" width="17" height="17" alt="">SolidJS</a><a href="../spring-boot/"><img src="../../assets/icons/fw-spring-boot.svg" width="17" height="17" alt="">Spring Boot</a><a href="../svelte/"><img src="../../assets/icons/fw-svelte.svg" width="17" height="17" alt="">Svelte</a><a href="../sveltekit/"><img src="../../assets/icons/fw-sveltekit.svg" width="17" height="17" alt="">SvelteKit</a><a href="../vue/"><img src="../../assets/icons/fw-vue.svg" width="17" height="17" alt="">Vue.js</a></details><details data-category="DevOps Tools" open><summary>DevOps Tools<span>20</span></summary><a href="../ansible/"><img src="../../assets/icons/ops-ansible.svg" width="17" height="17" alt="">Ansible</a><a href="../argo-cd/"><img src="../../assets/icons/ops-argo-cd.svg" width="17" height="17" alt="">Argo CD</a><a href="../caddy/"><img src="../../assets/icons/ops-caddy.svg" width="17" height="17" alt="">Caddy</a><a href="../circleci/"><img src="../../assets/icons/ops-circleci.svg" width="17" height="17" alt="">CircleCI</a><a href="../docker/"><img src="../../assets/icons/ops-docker.svg" width="17" height="17" alt="">Docker</a><a href="../git/"><img src="../../assets/icons/ops-git.svg" width="17" height="17" alt="">Git</a><a href="../github-actions/"><img src="../../assets/icons/ops-github-actions.svg" width="17" height="17" alt="">GitHub Actions</a><a href="../gitlab-ci/"><img src="../../assets/icons/ops-gitlab-ci.svg" width="17" height="17" alt="">GitLab CI/CD</a><a href="../grafana/"><img src="../../assets/icons/ops-grafana.svg" width="17" height="17" alt="">Grafana</a><a href="../helm/"><img src="../../assets/icons/ops-helm.svg" width="17" height="17" alt="">Helm</a><a href="../jenkins/"><img src="../../assets/icons/ops-jenkins.svg" width="17" height="17" alt="">Jenkins</a><a href="../kubernetes/"><img src="../../assets/icons/ops-kubernetes.svg" width="17" height="17" alt="">Kubernetes</a><a href="../nginx/"><img src="../../assets/icons/ops-nginx.svg" width="17" height="17" alt="">NGINX</a><a href="../opentelemetry/"><img src="../../assets/icons/ops-opentelemetry.svg" width="17" height="17" alt="">OpenTelemetry</a><a href="../opentofu/"><img src="../../assets/icons/ops-opentofu.svg" width="17" height="17" alt="">OpenTofu</a><a href="../podman/"><img src="../../assets/icons/ops-podman.svg" width="17" height="17" alt="">Podman</a><a href="../prometheus/"><img src="../../assets/icons/ops-prometheus.svg" width="17" height="17" alt="">Prometheus</a><a href="../pulumi/"><img src="../../assets/icons/ops-pulumi.svg" width="17" height="17" alt="">Pulumi</a><a href="../terraform/" aria-current="page" class="current"><img src="../../assets/icons/ops-terraform.svg" width="17" height="17" alt="">Terraform</a><a href="../traefik/"><img src="../../assets/icons/ops-traefik.svg" width="17" height="17" alt="">Traefik</a></details><details data-category="Cloud"><summary>Cloud<span>20</span></summary><a href="../linode/"><img src="../../assets/icons/cl-linode.svg" width="17" height="17" alt="">Akamai Linode</a><a href="../alibaba-cloud/"><img src="../../assets/icons/cl-alibaba-cloud.svg" width="17" height="17" alt="">Alibaba Cloud</a><a href="../aws/"><img src="../../assets/icons/cl-aws.svg" width="17" height="17" alt="">AWS</a><a href="../backblaze/"><img src="../../assets/icons/cl-backblaze.svg" width="17" height="17" alt="">Backblaze B2</a><a href="../cloudflare/"><img src="../../assets/icons/cl-cloudflare.svg" width="17" height="17" alt="">Cloudflare Workers</a><a href="../digitalocean/"><img src="../../assets/icons/cl-digitalocean.svg" width="17" height="17" alt="">DigitalOcean</a><a href="../firebase/"><img src="../../assets/icons/cl-firebase.svg" width="17" height="17" alt="">Firebase Hosting</a><a href="../google-cloud/"><img src="../../assets/icons/cl-google-cloud.svg" width="17" height="17" alt="">Google Cloud</a><a href="../hetzner/"><img src="../../assets/icons/cl-hetzner.svg" width="17" height="17" alt="">Hetzner Cloud</a><a href="../ibm-cloud/"><img src="../../assets/icons/cl-ibm-cloud.svg" width="17" height="17" alt="">IBM Cloud</a><a href="../azure/"><img src="../../assets/icons/cl-azure.svg" width="17" height="17" alt="">Microsoft Azure</a><a href="../netlify/"><img src="../../assets/icons/cl-netlify.svg" width="17" height="17" alt="">Netlify</a><a href="../openstack/"><img src="../../assets/icons/cl-openstack.svg" width="17" height="17" alt="">OpenStack</a><a href="../oracle-cloud/"><img src="../../assets/icons/cl-oracle-cloud.svg" width="17" height="17" alt="">Oracle Cloud Infrastructure</a><a href="../railway/"><img src="../../assets/icons/cl-railway.svg" width="17" height="17" alt="">Railway</a><a href="../render/"><img src="../../assets/icons/cl-render.svg" width="17" height="17" alt="">Render</a><a href="../snowflake/"><img src="../../assets/icons/cl-snowflake.svg" width="17" height="17" alt="">Snowflake</a><a href="../supabase/"><img src="../../assets/icons/cl-supabase.svg" width="17" height="17" alt="">Supabase</a><a href="../vercel/"><img src="../../assets/icons/cl-vercel.svg" width="17" height="17" alt="">Vercel</a><a href="../vultr/"><img src="../../assets/icons/cl-vultr.svg" width="17" height="17" alt="">Vultr</a></details><details data-category="AI Development"><summary>AI Development<span>25</span></summary><a href="../ai-agents/"><img src="../../assets/icons/cl-ai-agents.svg" width="17" height="17" alt="">AI Agents</a><a href="../ai-coding/"><img src="../../assets/icons/cl-ai-coding.svg" width="17" height="17" alt="">AI-Assisted Coding</a><a href="../claude/"><img src="../../assets/icons/ai-claude.svg" width="17" height="17" alt="">Claude API</a><a href="../claude-code/"><img src="../../assets/icons/ai-claude-code.svg" width="17" height="17" alt="">Claude Code</a><a href="../cursor/"><img src="../../assets/icons/ai-cursor.svg" width="17" height="17" alt="">Cursor</a><a href="../gemini/"><img src="../../assets/icons/ai-gemini.svg" width="17" height="17" alt="">Google Gemini API</a><a href="../gradio/"><img src="../../assets/icons/ai-gradio.svg" width="17" height="17" alt="">Gradio</a><a href="../hugging-face/"><img src="../../assets/icons/ai-hugging-face.svg" width="17" height="17" alt="">Hugging Face Transformers</a><a href="../keras/"><img src="../../assets/icons/ai-keras.svg" width="17" height="17" alt="">Keras</a><a href="../langchain/"><img src="../../assets/icons/ai-langchain.svg" width="17" height="17" alt="">LangChain</a><a href="../langgraph/"><img src="../../assets/icons/ai-langgraph.svg" width="17" height="17" alt="">LangGraph</a><a href="../mlflow/"><img src="../../assets/icons/ai-mlflow.svg" width="17" height="17" alt="">MLflow</a><a href="../mcp/"><img src="../../assets/icons/cl-mcp.svg" width="17" height="17" alt="">Model Context Protocol</a><a href="../n8n/"><img src="../../assets/icons/ai-n8n.svg" width="17" height="17" alt="">n8n</a><a href="../ollama/"><img src="../../assets/icons/ai-ollama.svg" width="17" height="17" alt="">Ollama</a><a href="../onnx/"><img src="../../assets/icons/ai-onnx.svg" width="17" height="17" alt="">ONNX Runtime</a><a href="../openai/"><img src="../../assets/icons/ai-openai.svg" width="17" height="17" alt="">OpenAI Responses API</a><a href="../opencv/"><img src="../../assets/icons/ai-opencv.svg" width="17" height="17" alt="">OpenCV</a><a href="../pytorch/"><img src="../../assets/icons/ai-pytorch.svg" width="17" height="17" alt="">PyTorch</a><a href="../qdrant/"><img src="../../assets/icons/ai-qdrant.svg" width="17" height="17" alt="">Qdrant</a><a href="../rag/"><img src="../../assets/icons/cl-rag.svg" width="17" height="17" alt="">Retrieval-Augmented Generation</a><a href="../scikit-learn/"><img src="../../assets/icons/ai-scikit-learn.svg" width="17" height="17" alt="">scikit-learn</a><a href="../streamlit/"><img src="../../assets/icons/ai-streamlit.svg" width="17" height="17" alt="">Streamlit</a><a href="../tensorflow/"><img src="../../assets/icons/ai-tensorflow.svg" width="17" height="17" alt="">TensorFlow</a><a href="../token-efficiency/"><img src="../../assets/icons/cl-token-efficiency.svg" width="17" height="17" alt="">Token Efficiency</a></details></div><div id="topiclinks" hidden><a href="#command-guide">Terraform commands</a><a href="#maintf">main.tf</a><a href="#ref-1-practice-lab">Practice lab</a><a href="#ref-3-terraform-1-5-language-reference">Terraform 1.5 language reference</a><a href="#ref-4-commands-init-plan-apply">Commands · Init · Plan · Apply</a><a href="#ref-19-purpose-locals-syntax">Purpose · Locals · Syntax</a><a href="#ref-36-values-outputs-for-syntax">Values · Outputs · For · Syntax</a><a href="#ref-57-variables-expressions-types-behavior">Variables · Expressions · Types · Behavior</a><a href="#ref-84-strings-references-requirements">Strings · References · Requirements</a><a href="#ref-110-providers-configuration-conditionals-type-constraints">Providers · Configuration · Conditionals · Type constraints</a><a href="#ref-128-backends-configuration">Backends · Configuration</a><a href="#ref-135-sources-and-reuse">Sources and reuse</a></div><small role="status" id="none" hidden data-i="noMatches">No matches.</small></aside>
+<div id="paper"><div class="banner">
+<a class="eyebrow" href="../../#cat-8"><img src="../../assets/icons/ops-terraform.svg" alt="">DevOps Tools</a><h1>Terraform Cheat Sheet<span>.</span></h1>
+<p>Validate inputs, derive resource names and inspect a saved plan without a cloud account.</p>
+<div class="controls"><span class="filetag">HTML</span><a href="README.md"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M10 12.5 8 15l2 2.5" />
+  <path d="m14 12.5 2 2.5-2 2.5" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z" />
+</svg><span data-i="viewSource">View source</span></a><a href="terraform-cheat-sheet.pdf" download><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <polyline points="7 10 12 15 17 10" />
+  <line x1="12" x2="12" y1="15" y2="3" />
+</svg>PDF</a><a download="terraform-starter.zip" href="starter.zip">Starter ZIP</a><a href="reference-sources.zip" download>Sources</a><button id="share" data-i="copyLink">Copy link</button><button id="mark">Bookmark</button></div></div>
+
+<div id="docbody" class="markdown-body">
+<!-- POST BODY START -->
+<p>Validate inputs, derive resource names and inspect a saved plan without a cloud account.</p>
+<section id="cli-reference"><h2 id="command-guide">Terraform commands</h2><p>Start in a trusted Terraform root module with an isolated backend and lab credentials. Saved plans, outputs and state can expose secrets. Set restrictive permissions before writing files. An apply with a saved plan proceeds without another confirmation.</p><p>Choose individual Bash examples by task. These are independent recipes, not a script to run in order. Replace sample names and IDs before use. Check covers inspection and diagnostics. Change includes local writes, service actions and deployments. Remove marks cleanup that can delete data. Verify the target and backups first.</p><p><a href="https://developer.hashicorp.com/terraform/cli/commands">Official reference</a> · 36 commands</p><div class="cli-jump"><a href="#cli-group-0">Initialize and validate</a><a href="#cli-group-1">Plan and deploy</a><a href="#cli-group-2">State and recovery</a></div><div class="cli-group"><h3 id="cli-group-0">Initialize and validate</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Confirm CLI and provider versions.</p><pre><code class="language-bash">terraform version</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Review top-level commands.</p><pre><code class="language-bash">terraform -help</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Set the working directory before the subcommand.</p><pre><code class="language-bash">terraform -chdir=infra version</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Initialize modules, plugins and the configured backend.</p><pre><code class="language-bash">terraform init</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Prepare an isolated validation directory without connecting to remote state.</p><pre><code class="language-bash">terraform init -backend=false</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Re-resolve allowed versions. Review the lock file diff.</p><pre><code class="language-bash">terraform init -upgrade</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Accept a reviewed backend configuration without migrating existing state.</p><pre><code class="language-bash">terraform init -reconfigure</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Trace provider requirements through modules.</p><pre><code class="language-bash">terraform providers</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Record provider checksums for deployment and development.</p><pre><code class="language-bash">terraform providers lock -platform=linux_amd64 -platform=darwin_arm64</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Fail CI on formatting drift and show the diff.</p><pre><code class="language-bash">terraform fmt -check -recursive -diff</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Rewrite configuration files in canonical form.</p><pre><code class="language-bash">terraform fmt -recursive</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check consistency after initialization.</p><pre><code class="language-bash">terraform validate</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Return machine-readable diagnostics.</p><pre><code class="language-bash">terraform validate -json</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Print dependency edges in DOT format.</p><pre><code class="language-bash">terraform graph</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-1">Plan and deploy</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Identify available state workspaces.</p><pre><code class="language-bash">terraform workspace list</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Confirm the current state target.</p><pre><code class="language-bash">terraform workspace show</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Create and select an empty workspace with a compatible backend.</p><pre><code class="language-bash">terraform workspace new lab</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Switch subsequent actions to the lab state.</p><pre><code class="language-bash">terraform workspace select lab</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Preview the changes for lab inputs.</p><pre><code class="language-bash">terraform plan -var-file=lab.tfvars</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Distinguish no change, failure and changes by exit codes zero, one and two.</p><pre><code class="language-bash">terraform plan -detailed-exitcode</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Save a reviewable plan after waiting for a lock.</p><pre><code class="language-bash">terraform plan -out=release.plan -lock-timeout=60s</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Review all planned changes, especially replacements.</p><pre><code class="language-bash">terraform show release.plan</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect the plan privately in JSON. Sensitive values can appear unredacted.</p><pre><code class="language-bash">terraform show -json release.plan</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Execute the exact previously approved plan against the same state.</p><pre><code class="language-bash">terraform apply release.plan</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect drift without reconciling remote resources.</p><pre><code class="language-bash">terraform plan -refresh-only</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Preview replacing one resource without making changes.</p><pre><code class="language-bash">terraform plan -replace=aws_instance.web</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Audit a complete teardown without executing it.</p><pre><code class="language-bash">terraform plan -destroy</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-2">State and recovery</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Review root outputs with sensitive values masked.</p><pre><code class="language-bash">terraform output</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Read a known nonsecret scalar.</p><pre><code class="language-bash">terraform output -raw endpoint</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Find fully qualified resource addresses.</p><pre><code class="language-bash">terraform state list</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect a single tracked instance privately.</p><pre><code class="language-bash">terraform state show aws_instance.web</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Save a protected snapshot before maintenance.</p><pre><code class="language-bash">terraform state pull &gt; lab-state-backup.json</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Attach an existing instance to matching configuration. Check the next plan.</p><pre><code class="language-bash">terraform import aws_instance.web i-0123456789abcdef0</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Move the state binding during a coordinated rename.</p><pre><code class="language-bash">terraform state mv aws_instance.web aws_instance.api</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Preview what would become unmanaged.</p><pre><code class="language-bash">terraform state rm -dry-run aws_instance.api</code></pre></div>
+<div class="cli-item" data-effect="Remove"><p><strong>Remove</strong> Remove the empty lab workspace after switching to another one.</p><pre><code class="language-bash">terraform workspace delete lab</code></pre></div>
+</div></section>
+<h2 id="quick-reference">Quick reference</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>variable</code></td>
+<td>Caller input</td>
+</tr>
+<tr>
+<td><code>locals</code></td>
+<td>Derived expressions</td>
+</tr>
+<tr>
+<td><code>output</code></td>
+<td>Value exposed by the module</td>
+</tr>
+<tr>
+<td><code>plan</code></td>
+<td>Proposed changes</td>
+</tr>
+</tbody></table>
+<h2 id="before-you-start">Before you start</h2>
+<p>Terraform CLI 1.3 or later in a fresh directory. This configuration uses local state and no external providers.</p>
+<p>Extract the Starter ZIP or save the files below with the indicated paths. Shell examples use a POSIX terminal.</p>
+<h2 id="starter-files">Starter files</h2>
+<h3 id="maintf"><code>main.tf</code></h3>
+<pre><code class="language-hcl">variable "environment" {
+  type    = string
+  default = "test"
+  validation {
+    condition     = contains(["test", "prod"], var.environment)
+    error_message = "Choose test or prod."
+  }
+}
+
+locals {
+  services = toset(["api", "web"])
+  names    = { for s in local.services : s =&gt; "notes-${var.environment}-${s}" }
+}
+
+output "names" {
+  value = local.names
+}
+</code></pre>
+<h2 id="prepare-and-review">Prepare and review</h2>
+<pre><code class="language-bash">terraform init
+terraform fmt -check
+terraform validate
+terraform plan -var='environment=prod' -out=notes.plan
+terraform show notes.plan
+</code></pre>
+<p>The plan shows two output entries including <code>notes-prod-api</code>. No infrastructure is created. Saved plans can contain input values, so keep them outside version control.</p>
+<h2 id="exercise-the-guardrail">Exercise the guardrail</h2>
+<pre><code class="language-bash">terraform apply notes.plan
+terraform output -json names
+terraform plan -var='environment=qa'
+</code></pre>
+<p>The first command commits the reviewed outputs to local state. The last command should fail validation with the custom message.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<p><strong>No outputs found</strong> — A plan alone does not update state. Check the current directory and workspace.</p>
+<p><strong>Stale plan</strong> — If state changed, create and inspect a fresh plan before applying.</p>
+<h2 id="further-reading">Further reading</h2>
+<p><a href="https://developer.hashicorp.com/terraform/language/values/locals">Terraform documentation</a></p>
+
+<h2 id="ref-1-practice-lab">Practice lab</h2>
+<h3 id="ref-2-a-rename-looks-like-replacement">A rename looks like replacement</h3>
+<p>In a local practice project rename a resource address and inspect the proposed changes before applying. Compare a plain rename with an explicit moved block. Confirm that the provider identity is stable and distinguish an address change from a replacement caused by an immutable argument.</p>
+<h2 id="ref-3-terraform-1-5-language-reference">Terraform 1.5 language reference</h2>
+<p>The following sections adapt project documentation. Examples are independent excerpts and may require the surrounding setup in their linked sources.</p>
+<h2 id="ref-4-commands-init-plan-apply">Commands · Init · Plan · Apply</h2>
+<h3 id="ref-5-commands-init">Commands · Init</h3>
+<p><a href="https://github.com/hashicorp/terraform/blob/v1.5.7/website/docs/cli/commands/init.mdx">Source · hashicorp/terraform</a></p>
+<p>Hands-on: Try the Terraform: Get Started tutorials. For more in-depth details on the <code>init</code> command, check out the Initialize Terraform Configuration tutorial.</p>
+<p>The <code>terraform init</code> command initializes a working directory containing Terraform configuration files. This is the first command that should be run after writing a new Terraform configuration or cloning an existing one from version control. It is safe to run this command multiple times.</p>
+<h4 id="ref-6-usage">Usage</h4>
+<p>This command performs several different initialization steps in order to prepare the current working directory for use with Terraform. More details on these are in the sections below, but in most cases it is not necessary to worry about these individual steps.</p>
+<p>This command is always safe to run multiple times, to bring the working directory up to date with changes in the configuration. Though subsequent runs may give errors, this command will never delete your existing configuration or state.</p>
+<h4 id="ref-7-general-options">General Options</h4>
+<p><code>-input=true</code> Ask for input if necessary. If false, will error if input was required.</p>
+<p><code>-lock=false</code> Disable locking of state files during state-related operations.</p>
+<p><code>-lock-timeout=</code> Override the time Terraform will wait to acquire a state lock. The default is <code>0s</code> (zero seconds), which causes immediate failure if the lock is already held by another process.</p>
+<p><code>-no-color</code> Disable color codes in the command output.</p>
+<p><code>-upgrade</code> Opt to upgrade modules and plugins as part of their respective installation steps. See the sections below for more details.</p>
+<h4 id="ref-8-copy-a-source-module">Copy a Source Module</h4>
+<p>By default, <code>terraform init</code> assumes that the working directory already contains a configuration and will attempt to initialize that configuration.</p>
+<p>Optionally, init can be run against an empty directory with the <code>-from-module=MODULE-SOURCE</code> option, in which case the given module will be copied into the target directory before any other initialization steps are run.</p>
+<p>Given a version control source, it can serve as a shorthand for checking out a configuration from version control and then initializing the working directory for it.</p>
+<p>If the source refers to an <em>example</em> configuration, it can be copied into a local directory to be used as a basis for a new configuration.</p>
+<p>For routine use it is recommended to check out configuration from version control separately, using the version control system's own commands. This way it is possible to pass extra flags to the version control system when necessary, and to perform other preparation steps (such as configuration generation, or activating credentials) before running <code>terraform init</code>.</p>
+<h4 id="ref-9-backend-initialization">Backend Initialization</h4>
+<p>During init, the root configuration directory is consulted for backend configuration and the chosen backend is initialized using the given configuration settings.</p>
+<p>Re-running init with an already-initialized backend will update the working directory to use the new backend settings. Either <code>-reconfigure</code> or <code>-migrate-state</code> must be supplied to update the backend configuration.</p>
+<p>The <code>-migrate-state</code> option will attempt to copy existing state to the new backend, and depending on what changed, may result in interactive prompts to confirm migration of workspace states. The <code>-force-copy</code> option suppresses these prompts and answers "yes" to the migration questions. Enabling <code>-force-copy</code> also automatically enables the <code>-migrate-state</code> option.</p>
+<p>The <code>-reconfigure</code> option disregards any existing configuration, preventing migration of any existing state.</p>
+<p>To skip backend configuration, use <code>-backend=false</code>. Note that some other init steps require an initialized backend, so it is recommended to use this flag only when the working directory was already previously initialized for a particular backend.</p>
+<p>The <code>-backend-config=...</code> option can be used for partial backend configuration, in situations where the backend settings are dynamic or sensitive and so cannot be statically specified in the configuration file.</p>
+<h4 id="ref-10-child-module-installation">Child Module Installation</h4>
+<p>During init, the configuration is searched for <code>module</code> blocks, and the source code for referenced modules is retrieved from the locations given in their <code>source</code> arguments.</p>
+<p>Re-running init with modules already installed will install the sources for any modules that were added to configuration since the last init, but will not change any already-installed modules. Use <code>-upgrade</code> to override this behavior, updating all modules to the latest available source code.</p>
+<h3 id="ref-11-plan">Plan</h3>
+<p><a href="https://github.com/hashicorp/terraform/blob/v1.5.7/website/docs/cli/commands/plan.mdx">Source · hashicorp/terraform</a></p>
+<p>Reads the current state of any already-existing remote objects to make sure that the Terraform state is up-to-date.</p>
+<p>Compares the current configuration to the prior state and noting any differences.</p>
+<p>Proposes a set of change actions that should, if applied, make the remote objects match the configuration.</p>
+<p>Hands-on: Try the Terraform: Get Started tutorials. For more in-depth details on the <code>plan</code> command, check out the Create a Terraform Plan tutorial.</p>
+<p>The <code>plan</code> command alone does not actually carry out the proposed changes You can use this command to check whether the proposed changes match what you expected before you apply the changes or share your changes with your team for broader review.</p>
+<p>If Terraform detects that no changes are needed to resource instances or to root module output values, <code>terraform plan</code> will report that no actions need to be taken.</p>
+<p>If you are using Terraform directly in an interactive terminal and you expect to apply the changes Terraform proposes, you can alternatively run <code>terraform apply</code> directly. By default, the "apply" command automatically generates a new plan and prompts for you to approve it.</p>
+<p>You can use the optional <code>-out=FILE</code> option to save the generated plan to a file on disk, which you can later execute by passing the file to <code>terraform apply</code> as an extra argument. This two-step workflow is primarily intended for when running Terraform in automation.</p>
+<p>If you run <code>terraform plan</code> without the <code>-out=FILE</code> option then it will create a <em>speculative plan</em>, which is a description of the effect of the plan but without any intent to actually apply it.</p>
+<p>In teams that use a version control and code review workflow for making changes to real infrastructure, developers can use speculative plans to verify the effect of their changes before submitting them for code review. However, it's important to consider that other changes made to the target system in the meantime might cause the final effect of a configuration change to be different than what an earlier speculative plan indicated, so you should always re-check the final non-speculative plan before applying to make sure that it still matches your intent.</p>
+<h4 id="ref-12-usage">Usage</h4>
+<p>The <code>plan</code> subcommand looks in the current working directory for the root module configuration.</p>
+<p>Planning Modes: There are some special alternative planning modes that you can use for some special situations where your goal is not just to change the remote system to match your configuration.</p>
+<p>Planning Options: Alongside the special planning modes, there are also some options you can set in order to customize the planning process for unusual needs.</p>
+<p>Resource Targeting is one particular special planning option that has some important caveats associated with it.</p>
+<p>Other Options: These change the behavior of the planning command itself, rather than customizing the content of the generated plan.</p>
+<h4 id="ref-13-planning-modes">Planning Modes</h4>
+<p>Destroy mode: creates a plan whose goal is to destroy all remote objects that currently exist, leaving an empty Terraform state. It is the same as running <code>terraform destroy</code>. Destroy mode can be useful for situations like transient development environments, where the managed objects cease to be useful once the development task is complete.</p>
+<p>Activate destroy mode using the <code>-destroy</code> command line option.</p>
+<p>Refresh-only mode: creates a plan whose goal is only to update the Terraform state and any root module output values to match changes made to remote objects outside of Terraform. This can be useful if you've intentionally changed one or more remote objects outside of the usual workflow (e.g. while responding to an incident) and you now need to reconcile Terraform's records with those changes.</p>
+<p>Activate refresh-only mode using the <code>-refresh-only</code> command line option.</p>
+<h3 id="ref-14-apply">Apply</h3>
+<p><a href="https://github.com/hashicorp/terraform/blob/v1.5.7/website/docs/cli/commands/apply.mdx">Source · hashicorp/terraform</a></p>
+<p>The <code>terraform apply</code> command executes the actions proposed in a Terraform plan.</p>
+<p>Hands On: Try the Apply Terraform Configuration tutorial to learn how Terraform applies a configuration, how Terraform recovers from errors during apply, and common ways to use this command.</p>
+<h4 id="ref-15-automatic-plan-mode">Automatic Plan Mode</h4>
+<p>When you run <code>terraform apply</code> without passing a saved plan file, Terraform automatically creates a new execution plan as if you had run <code>terraform plan</code>, prompts you to approve that plan, and takes the indicated actions. You can use all of the planning modes and planning options to customize how Terraform will create the plan.</p>
+<p>You can pass the <code>-auto-approve</code> option to instruct Terraform to apply the plan without asking for confirmation.</p>
+<h4 id="ref-16-saved-plan-mode">Saved Plan Mode</h4>
+<p>When you pass a saved plan file to <code>terraform apply</code>, Terraform takes the actions in the saved plan without prompting you for confirmation. You may want to use this two-step workflow when running Terraform in automation.</p>
+<p>Use <code>terraform show</code> to inspect a saved plan file before applying it.</p>
+<p>When using a saved plan, you cannot specify any additional planning modes or options. These options only affect Terraform's decisions about which actions to take, and the plan file contains the final results of those decisions.</p>
+<h4 id="ref-17-plan-options">Plan Options</h4>
+<p>Without a saved plan file, <code>terraform apply</code> supports all planning modes and planning options available for <code>terraform plan</code>.</p>
+<p>Planning Modes: These include <code>-destroy</code>, which creates a plan to destroy all remote objects, and <code>-refresh-only</code>, which creates a plan to update Terraform state and root module output values.</p>
+<p>Planning Options: These include specifying which resource instances Terraform should replace, setting Terraform input variables, etc.</p>
+<h4 id="ref-18-apply-options">Apply Options</h4>
+<p>The following options change how the apply command executes and reports on the apply operation.</p>
+<p><code>-auto-approve</code> - Skips interactive approval of plan before applying. This option is ignored when you pass a previously-saved plan file, because Terraform considers you passing the plan file as the approval and so will never prompt in that case.</p>
+<p><code>-input=false</code> - Disables all of Terraform's interactive prompts. Note that this also prevents Terraform from prompting for interactive approval of a plan, so Terraform will conservatively assume that you do not wish to apply the plan, causing the operation to fail. If you wish to run Terraform in a non-interactive context, see Running Terraform in Automation for some different approaches.</p>
+<p><code>-json</code> - Enables the machine readable JSON UI output. This implies <code>-input=false</code>, so the configuration must have no unassigned variable values to continue. To enable this flag, you must also either enable the <code>-auto-approve</code> flag or specify a previously-saved plan.</p>
+<p><code>-parallelism=n</code> - Limit the number of concurrent operation as Terraform walks the graph. Defaults to 10.</p>
+<p>All planning modes and planning options for <code>terraform plan</code> - Customize how Terraform will create the plan. Only available when you run <code>terraform apply</code> without a saved plan file.</p>
+<p>For configurations using the <code>local</code> backend only, <code>terraform apply</code> also accepts the legacy options <code>-state</code>, <code>-state-out</code>, and <code>-backup</code>.</p>
+<h2 id="ref-19-purpose-locals-syntax">Purpose · Locals · Syntax</h2>
+<h3 id="ref-20-purpose">Purpose</h3>
+<p><a href="https://github.com/hashicorp/terraform/blob/v1.5.7/website/docs/language/state/purpose.mdx">Source · hashicorp/terraform</a></p>
+<h4 id="ref-21-purpose-of-terraform-state">Purpose of Terraform State</h4>
+<p>State is a necessary requirement for Terraform to function. It is often asked if it is possible for Terraform to work without state, or for Terraform to not use state and just inspect real world resources on every run. This page will help explain why Terraform state is required.</p>
+<p>As you'll see from the reasons below, state is required. And in the scenarios where Terraform may be able to get away without state, doing so would require shifting massive amounts of complexity from one place (state) to another place (the replacement concept).</p>
+<h4 id="ref-22-mapping-to-the-real-world">Mapping to the Real World</h4>
+<p>Terraform requires some sort of database to map Terraform config to the real world. For example, when you have a resource <code>resource "aws_instance" "foo"</code> in your configuration, Terraform uses this mapping to know that the resource <code>resource "aws_instance" "foo"</code> represents a real world object with the instance ID <code>i-abcd1234</code> on a remote system.</p>
+<p>For some providers like AWS, Terraform could theoretically use something like AWS tags. Early prototypes of Terraform actually had no state files and used this method. However, we quickly ran into problems. The first major issue was a simple one: not all resources support tags, and not all cloud providers support tags.</p>
+<p>Therefore, for mapping configuration to resources in the real world, Terraform uses its own state structure.</p>
+<p>Terraform expects that each remote object is bound to only one resource instance in the configuration. If a remote object is bound to multiple resource instances, the mapping from configuration to the remote object in the state becomes ambiguous, and Terraform may behave unexpectedly. Terraform can guarantee a one-to-one mapping when it creates objects and records their identities in the state. When importing objects created outside of Terraform, you must make sure that each distinct object is imported to only one resource instance.</p>
+<h4 id="ref-23-metadata">Metadata</h4>
+<p>Alongside the mappings between resources and remote objects, Terraform must also track metadata such as resource dependencies.</p>
+<p>Terraform typically uses the configuration to determine dependency order. However, when you delete a resource from a Terraform configuration, Terraform must know how to delete that resource from the remote system. Terraform can see that a mapping exists in the state file for a resource not in your configuration and plan to destroy. However, since the configuration no longer exists, the order cannot be determined from the configuration alone.</p>
+<p>To ensure correct operation, Terraform retains a copy of the most recent set of dependencies within the state. Now Terraform can still determine the correct order for destruction from the state when you delete one or more items from the configuration.</p>
+<p>One way to avoid this would be for Terraform to know a required ordering between resource types. For example, Terraform could know that servers must be deleted before the subnets they are a part of. The complexity for this approach quickly explodes, however: in addition to Terraform having to understand the ordering semantics of every resource for every <em>provider</em>, Terraform must also understand the ordering <em>across providers</em>.</p>
+<p>Terraform also stores other metadata for similar reasons, such as a pointer to the provider configuration that was most recently used with the resource in situations where multiple aliased providers are present.</p>
+<h4 id="ref-24-performance">Performance</h4>
+<p>In addition to basic mapping, Terraform stores a cache of the attribute values for all resources in the state. This is the most optional feature of Terraform state and is done only as a performance improvement.</p>
+<p>When running a <code>terraform plan</code>, Terraform must know the current state of resources in order to effectively determine the changes that it needs to make to reach your desired configuration.</p>
+<p>For small infrastructures, Terraform can query your providers and sync the latest attributes from all your resources. This is the default behavior of Terraform: for every plan and apply, Terraform will sync all resources in your state.</p>
+<h3 id="ref-25-locals">Locals</h3>
+<p><a href="https://github.com/hashicorp/terraform/blob/v1.5.7/website/docs/language/values/locals.mdx">Source · hashicorp/terraform</a></p>
+<h4 id="ref-26-local-values">Local Values</h4>
+<p>Hands-on: Try the Simplify Terraform Configuration with Locals tutorial.</p>
+<p>A local value assigns a name to an expression, so you can use the name multiple times within a module instead of repeating the expression.</p>
+<p>Input variables are like function arguments.</p>
+<p>Output values are like function return values.</p>
+<p>Local values are like a function's temporary local variables.</p>
+<p>For brevity, local values are often referred to as just "locals" when the meaning is clear from context.</p>
+<h4 id="ref-27-declaring-a-local-value">Declaring a Local Value</h4>
+<p>A set of related local values can be declared together in a single <code>locals</code> block:</p>
+<pre><code class="language-hcl">locals {
+  service_name = "forum"
+  owner        = "Community Team"
+}
+</code></pre>
+<p>The expressions in local values are not limited to literal constants; they can also reference other values in the module in order to transform or combine them, including variables, resource attributes, or other local values:</p>
+<pre><code class="language-hcl">locals {
+  # Ids for multiple sets of EC2 instances, merged together
+  instance_ids = concat(aws_instance.blue.*.id, aws_instance.green.*.id)
+}
+
+locals {
+  # Common tags to be assigned to all resources
+  common_tags = {
+    Service = local.service_name
+    Owner   = local.owner
+  }
+}
+</code></pre>
+<h4 id="ref-28-using-local-values">Using Local Values</h4>
+<p>Once a local value is declared, you can reference it in expressions as <code>local.</code>.</p>
+<p>Local values are <em>created</em> by a <code>locals</code> block (plural), but you <em>reference</em> them as attributes on an object named <code>local</code> (singular). Make sure to leave off the "s" when referencing a local value!</p>
+<p>A local value can only be accessed in expressions within the module where it was declared.</p>
+<h4 id="ref-29-when-to-use-local-values">When To Use Local Values</h4>
+<p>Local values can be helpful to avoid repeating the same values or expressions multiple times in a configuration, but if overused they can also make a configuration hard to read by future maintainers by hiding the actual values used.</p>
+<p>Use local values only in moderation, in situations where a single value or result is used in many places <em>and</em> that value is likely to be changed in future. The ability to easily change the value in a central place is the key advantage of local values.</p>
+<h3 id="ref-30-syntax">Syntax</h3>
+<p><a href="https://github.com/hashicorp/terraform/blob/v1.5.7/website/docs/language/modules/syntax.mdx">Source · hashicorp/terraform</a></p>
+<h4 id="ref-31-module-blocks">Module Blocks</h4>
+<p>Hands-on: Try the Reuse Configuration with Modules tutorials.</p>
+<p>A <em>module</em> is a container for multiple resources that are used together.</p>
+<p>Every Terraform configuration has at least one module, known as its <em>root module</em>, which consists of the resources defined in the <code>.tf</code> files in the main working directory.</p>
+<p>A module can call other modules, which lets you include the child module's resources into the configuration in a concise way. Modules can also be called multiple times, either within the same configuration or in separate configurations, allowing resource configurations to be packaged and re-used.</p>
+<h4 id="ref-32-calling-a-child-module">Calling a Child Module</h4>
+<p>To <em>call</em> a module means to include the contents of that module into the configuration with specific values for its input variables. Modules are called from within other modules using <code>module</code> blocks:</p>
+<pre><code class="language-hcl">module "servers" {
+  source = "./app-cluster"
+
+  servers = 5
+}
+</code></pre>
+<p>A module that includes a <code>module</code> block like this is the <em>calling module</em> of the child module.</p>
+<p>The label immediately after the <code>module</code> keyword is a local name, which the calling module can use to refer to this instance of the module.</p>
+<p>The <code>source</code> argument is mandatory for all modules.</p>
+<p>The <code>version</code> argument is recommended for modules from a registry.</p>
+<p>Most other arguments correspond to input variables defined by the module. (The <code>servers</code> argument in the example above is one of these.)</p>
+<p>Terraform defines a few other meta-arguments that can be used with all modules, including <code>for_each</code> and <code>depends_on</code>.</p>
+<h4 id="ref-33-source">Source</h4>
+<p>All modules require a <code>source</code> argument, which is a meta-argument defined by Terraform. Its value is either the path to a local directory containing the module's configuration files, or a remote module source that Terraform should download and use. This value must be a literal string with no template sequences; arbitrary expressions are not allowed.</p>
+<p>The same source address can be specified in multiple <code>module</code> blocks to create multiple copies of the resources defined within, possibly with different variable values.</p>
+<p>After adding, removing, or modifying <code>module</code> blocks, you must re-run <code>terraform init</code> to allow Terraform the opportunity to adjust the installed modules. By default this command will not upgrade an already-installed module; use the <code>-upgrade</code> option to instead upgrade to the newest available version.</p>
+<h4 id="ref-34-version">Version</h4>
+<p>When using modules installed from a module registry, we recommend explicitly constraining the acceptable version numbers to avoid unexpected or unwanted changes.</p>
+<p>Use the <code>version</code> argument in the <code>module</code> block to specify versions:</p>
+<pre><code class="language-shell">module "consul" {
+  source  = "hashicorp/consul/aws"
+  version = "0.0.5"
+
+  servers = 3
+}
+</code></pre>
+<p>The <code>version</code> argument accepts a version constraint string. Terraform will use the newest installed version of the module that meets the constraint; if no acceptable versions are installed, it will download the newest version that meets the constraint.</p>
+<p>Version constraints are supported only for modules installed from a module registry, such as the public Terraform Registry or Terraform Cloud's private module registry. Other module sources can provide their own versioning mechanisms within the source string itself, or might not support versions at all. In particular, modules sourced from local file paths do not support <code>version</code>; since they're loaded from the same source repository, they always share the same version as their caller.</p>
+<h4 id="ref-35-meta-arguments">Meta-arguments</h4>
+<p><code>count</code> - Creates multiple instances of a module from a single <code>module</code> block. See the <code>count</code> page for details.</p>
+<p><code>for_each</code> - Creates multiple instances of a module from a single <code>module</code> block. See the <code>for_each</code> page for details.</p>
+<p><code>providers</code> - Passes provider configurations to a child module. See the <code>providers</code> page for details. If not specified, the child module inherits all of the default (un-aliased) provider configurations from the calling module.</p>
+<p><code>depends_on</code> - Creates explicit dependencies between the entire module and the listed targets. See the <code>depends_on</code> page for details.</p>
+<p>Terraform does not use the <code>lifecycle</code> argument. However, the <code>lifecycle</code> block is reserved for future versions.</p>
+<h2 id="ref-36-values-outputs-for-syntax">Values · Outputs · For · Syntax</h2>
+<h3 id="ref-37-values-outputs">Values · Outputs</h3>
+<p><a href="https://github.com/hashicorp/terraform/blob/v1.5.7/website/docs/language/values/outputs.mdx">Source · hashicorp/terraform</a></p>
+<h4 id="ref-38-output-values">Output Values</h4>
+<p>Output values make information about your infrastructure available on the command line, and can expose information for other Terraform configurations to use. Output values are similar to return values in programming languages.</p>
+<p>Hands-on: Try the Output Data From &gt; Terraform &gt; tutorial.</p>
+<p>A child module can use outputs to expose a subset of its resource attributes to a parent module.</p>
+<p>A root module can use outputs to print certain values in the CLI output after running <code>terraform apply</code>.</p>
+<p>When using remote state, root module outputs can be accessed by other configurations via a <code>terraform_remote_state</code> data source.</p>
+<p>Resource instances managed by Terraform each export attributes whose values can be used elsewhere in configuration. Output values are a way to expose some of that information to the user of your module.</p>
+<p>For brevity, output values are often referred to as just "outputs" when the meaning is clear from context.</p>
+<h4 id="ref-39-declaring-an-output-value">Declaring an Output Value</h4>
+<p>Each output value exported by a module must be declared using an <code>output</code> block:</p>
+<pre><code class="language-hcl">output "instance_ip_addr" {
+  value = aws_instance.server.private_ip
+}
+</code></pre>
+<p>The label immediately after the <code>output</code> keyword is the name, which must be a valid identifier. In a root module, this name is displayed to the user; in a child module, it can be used to access the output's value.</p>
+<p>The <code>value</code> argument takes an expression whose result is to be returned to the user. In this example, the expression refers to the <code>private_ip</code> attribute exposed by an <code>aws_instance</code> resource defined elsewhere in this module (not shown). Any valid expression is allowed as an output value.</p>
+<p>Outputs are only rendered when Terraform applies your plan. Running <code>terraform plan</code> will not render outputs.</p>
+<h4 id="ref-40-accessing-child-module-outputs">Accessing Child Module Outputs</h4>
+<p>In a parent module, outputs of child modules are available in expressions as <code>module..</code>. For example, if a child module named <code>web_server</code> declared an output named <code>instance_ip_addr</code>, you could access that value as <code>module.web_server.instance_ip_addr</code>.</p>
+<h4 id="ref-41-custom-condition-checks">Custom Condition Checks</h4>
+<p>You can use <code>precondition</code> blocks to specify guarantees about output data. The following examples creates a precondition that checks whether the EC2 instance has an encrypted root volume.</p>
+<pre><code class="language-hcl">output "api_base_url" {
+  value = "https://${aws_instance.example.private_dns}:8433/"
+
+  # The EC2 instance must have an encrypted root volume.
+  precondition {
+    condition     = data.aws_ebs_volume.example.encrypted
+    error_message = "The server's root volume is not encrypted."
+  }
+}
+</code></pre>
+<p>Custom conditions can help capture assumptions, helping future maintainers understand the configuration design and intent. They also return useful information about errors earlier and in context, helping consumers more easily diagnose issues in their configurations.</p>
+<p>Refer to Custom Condition Checks for more details.</p>
+<p>Because the output values of a module are part of its user interface, you can briefly describe the purpose of each value using the optional <code>description</code> argument:</p>
+<pre><code class="language-hcl">output "instance_ip_addr" {
+  value       = aws_instance.server.private_ip
+  description = "The private IP address of the main server instance."
+}
+</code></pre>
+<p>The description should concisely explain the purpose of the output and what kind of value is expected. This description string might be included in documentation about the module, and so it should be written from the perspective of the user of the module rather than its maintainer. For commentary for module maintainers, use comments.</p>
+<p>Terraform will hide values marked as sensitive in the messages from <code>terraform plan</code> and <code>terraform apply</code>. In the following scenario, our root module has an output declared as sensitive and a module call with a sensitive output, which we then use in a resource attribute.</p>
+<p>In Terraform versions prior to Terraform 0.14, setting an output value in the root module as sensitive would prevent Terraform from showing its value in the list of outputs at the end of <code>terraform apply</code>. However, the value could still display in the CLI output for other reasons, like if the value is referenced in an expression for a resource argument.</p>
+<p>Terraform will still record sensitive values in the state, and so anyone who can access the state data will have access to the sensitive values in cleartext.</p>
+<p>Since output values are just a means for passing data out of a module, it is usually not necessary to worry about their relationships with other nodes in the dependency graph.</p>
+<h3 id="ref-42-for">For</h3>
+<p><a href="https://github.com/hashicorp/terraform/blob/v1.5.7/website/docs/language/expressions/for.mdx">Source · hashicorp/terraform</a></p>
+<h4 id="ref-43-for-expressions">for Expressions</h4>
+<p>A <em><code>for</code> expression</em> creates a complex type value by transforming another complex type value. Each element in the input value can correspond to either one or zero values in the result, and an arbitrary expression can be used to transform each input element into an output element.</p>
+<p>For example, if <code>var.list</code> were a list of strings, then the following expression would produce a tuple of strings with all-uppercase letters:</p>
+<pre><code class="language-hcl">[for s in var.list : upper(s)]
+</code></pre>
+<p>This <code>for</code> expression iterates over each element of <code>var.list</code>, and then evaluates the expression <code>upper(s)</code> with <code>s</code> set to each respective element. It then builds a new tuple value with all of the results of executing that expression in the same order.</p>
+<h4 id="ref-44-input-types">Input Types</h4>
+<p>A <code>for</code> expression's input (given after the <code>in</code> keyword) can be a list, a set, a tuple, a map, or an object.</p>
+<p>For a map or object type, like above, the <code>k</code> symbol refers to the key or attribute name of the current element. You can also use the two-symbol form with lists and tuples, in which case the additional symbol is the index of each element starting from zero, which conventionally has the symbol name <code>i</code> or <code>idx</code> unless it's helpful to choose a more specific name:</p>
+<pre><code class="language-hcl">[for i, v in var.list : "${i} is ${v}"]
+</code></pre>
+<p>The index or key symbol is always optional. If you specify only a single symbol after the <code>for</code> keyword then that symbol will always represent the <em>value</em> of each element of the input collection.</p>
+<h4 id="ref-45-result-types">Result Types</h4>
+<p>The type of brackets around the <code>for</code> expression decide what type of result it produces.</p>
+<p>This expression produces an object whose attributes are the original elements from <code>var.list</code> and their corresponding values are the uppercase versions. For example, the resulting value might be as follows:</p>
+<pre><code class="language-hcl">{
+  foo = "FOO"
+  bar = "BAR"
+  baz = "BAZ"
+}
+</code></pre>
+<p>A <code>for</code> expression alone can only produce either an object value or a tuple value, but Terraform's automatic type conversion rules mean that you can typically use the results in locations where lists, maps, and sets are expected.</p>
+<h4 id="ref-46-filtering-elements">Filtering Elements</h4>
+<p>A <code>for</code> expression can also include an optional <code>if</code> clause to filter elements from the source collection, producing a value with fewer elements than the source value:</p>
+<pre><code>[for s in var.list : upper(s) if s != ""]
+</code></pre>
+<p>One common reason for filtering collections in <code>for</code> expressions is to split a single source collection into two separate collections based on some criteria. For example, if the input <code>var.users</code> is a map of objects where the objects each have an attribute <code>is_admin</code> then you may wish to produce separate maps with admin vs non-admin objects:</p>
+<pre><code class="language-hcl">variable "users" {
+  type = map(object({
+    is_admin = bool
+  }))
+}
+
+locals {
+  admin_users = {
+    for name, user in var.users : name =&gt; user
+    if user.is_admin
+  }
+  regular_users = {
+    for name, user in var.users : name =&gt; user
+    if !user.is_admin
+  }
+}
+</code></pre>
+<h4 id="ref-47-element-ordering">Element Ordering</h4>
+<p>Because <code>for</code> expressions can convert from unordered types (maps, objects, sets) to ordered types (lists, tuples), Terraform must choose an implied ordering for the elements of an unordered collection.</p>
+<p>For maps and objects, Terraform sorts the elements by key or attribute name, using lexical sorting.</p>
+<p>For sets of strings, Terraform sorts the elements by their value, using lexical sorting.</p>
+<p>For sets of other types, Terraform uses an arbitrary ordering that may change in future versions. We recommend converting the expression result into a set to make it clear elsewhere in the configuration that the result is unordered. You can use the <code>toset</code> function to concisely convert a <code>for</code> expression result to be of a set type.</p>
+<pre><code class="language-hcl">toset([for e in var.set : e.example])
+</code></pre>
+<h4 id="ref-48-grouping-results">Grouping Results</h4>
+<p>If the result type is an object (using <code>{</code> and <code>}</code> delimiters) then normally the given key expression must be unique across all elements in the result, or Terraform will return an error.</p>
+<p>Sometimes the resulting keys are <em>not</em> unique, and so to support that situation Terraform supports a special <em>grouping mode</em> which changes the result to support multiple elements per key.</p>
+<p>To activate grouping mode, add the symbol <code>...</code> after the value expression. For example:</p>
+<pre><code class="language-hcl">variable "users" {
+  type = map(object({
+    role = string
+  }))
+}
+
+locals {
+  users_by_role = {
+    for name, user in var.users : user.role =&gt; name...
+  }
+}
+</code></pre>
+<p>The above represents a situation where a module expects a map describing various users who each have a single "role", where the map keys are usernames. The usernames are guaranteed unique because they are map keys in the input, but many users may all share a single role name.</p>
+<h3 id="ref-49-syntax-language">Syntax · Language</h3>
+<p><a href="https://github.com/hashicorp/terraform/blob/v1.5.7/website/docs/language/resources/syntax.mdx">Source · hashicorp/terraform</a></p>
+<h4 id="ref-50-resource-blocks">Resource Blocks</h4>
+<p>Hands-on: Try the Terraform: Get Started tutorials.</p>
+<p><em>Resources</em> are the most important element in the Terraform language. Each resource block describes one or more infrastructure objects, such as virtual networks, compute instances, or higher-level components such as DNS records.</p>
+<h4 id="ref-51-resource-syntax">Resource Syntax</h4>
+<p>Resource declarations can include a number of advanced features, but only a small subset are required for initial use. More advanced syntax features, such as single resource declarations that produce multiple similar remote objects, are described later in this page.</p>
+<pre><code class="language-hcl">resource "aws_instance" "web" {
+  ami           = "ami-a1b2c3d4"
+  instance_type = "t2.micro"
+}
+</code></pre>
+<p>A <code>resource</code> block declares a resource of a given type ("aws_instance") with a given local name ("web"). The name is used to refer to this resource from elsewhere in the same Terraform module, but has no significance outside that module's scope.</p>
+<p>The resource type and name together serve as an identifier for a given resource and so must be unique within a module.</p>
+<p>Within the block body (between <code>{</code> and <code>}</code>) are the configuration arguments for the resource itself. Most arguments in this section depend on the resource type, and indeed in this example both <code>ami</code> and <code>instance_type</code> are arguments defined specifically for the <code>aws_instance</code> resource type.</p>
+<p>Resource names must start with a letter or underscore, and may contain only letters, digits, underscores, and dashes.</p>
+<h4 id="ref-52-resource-types">Resource Types</h4>
+<p>Each resource is associated with a single <em>resource type</em>, which determines the kind of infrastructure object it manages and what arguments and other attributes the resource supports.</p>
+<h4 id="ref-53-providers">Providers</h4>
+<p>Each resource type is implemented by a provider, which is a plugin for Terraform that offers a collection of resource types. A provider usually provides resources to manage a single cloud or on-premises infrastructure platform. Providers are distributed separately from Terraform itself, but Terraform can automatically install most providers when initializing a working directory.</p>
+<p>In order to manage resources, a Terraform module must specify which providers it requires. Additionally, most providers need some configuration in order to access their remote APIs, and the root module must provide that configuration.</p>
+<p>Provider Requirements, for declaring which providers a module uses.</p>
+<p>Provider Configuration, for configuring provider settings.</p>
+<p>Terraform usually automatically determines which provider to use based on a resource type's name. (By convention, resource type names start with their provider's preferred local name.) When using multiple configurations of a provider (or non-preferred local provider names), you must use the <code>provider</code> meta-argument to manually choose an alternate provider configuration. See the <code>provider</code> meta-argument for more details.</p>
+<h4 id="ref-54-resource-arguments">Resource Arguments</h4>
+<p>Most of the arguments within the body of a <code>resource</code> block are specific to the selected resource type. The resource type's documentation lists which arguments are available and how their values should be formatted.</p>
+<p>The values for resource arguments can make full use of expressions and other dynamic Terraform language features.</p>
+<p>There are also some <em>meta-arguments</em> that are defined by Terraform itself and apply across all resource types. (See Meta-Arguments below.)</p>
+<h4 id="ref-55-documentation-for-resource-types">Documentation for Resource Types</h4>
+<p>Every Terraform provider has its own documentation, describing its resource types and their arguments.</p>
+<p>Most publicly available providers are distributed on the Terraform Registry, which also hosts their documentation. When viewing a provider's page on the Terraform Registry, you can click the "Documentation" link in the header to browse its documentation. Provider documentation on the registry is versioned, and you can use the dropdown version menu in the header to switch which version's documentation you are viewing.</p>
+<p>To browse the publicly available providers and their documentation, see the providers section of the Terraform Registry.</p>
+<p>Provider documentation previously existed as part of Terraform's core documentation. Although some provider documentation might still be hosted here, the Terraform Registry is now the main home for all public provider docs.</p>
+<h4 id="ref-56-meta-arguments">Meta-Arguments</h4>
+<p>The Terraform language defines several meta-arguments, which can be used with any resource type to change the behavior of resources.</p>
+<h2 id="ref-57-variables-expressions-types-behavior">Variables · Expressions · Types · Behavior</h2>
+<h3 id="ref-58-variables">Variables</h3>
+<p><a href="https://github.com/hashicorp/terraform/blob/v1.5.7/website/docs/language/values/variables.mdx">Source · hashicorp/terraform</a></p>
+<h4 id="ref-59-input-variables">Input Variables</h4>
+<p>Hands-on: Try the Customize Terraform Configuration with Variables tutorial.</p>
+<p>Input variables let you customize aspects of Terraform modules without altering the module's own source code. This functionality allows you to share modules across different Terraform configurations, making your module composable and reusable.</p>
+<p>When you declare variables in the root module of your configuration, you can set their values using CLI options and environment variables. When you declare them in child modules, the calling module should pass values in the <code>module</code> block.</p>
+<p>For brevity, input variables are often referred to as just "variables" or "Terraform variables" when it is clear from context what sort of variable is being discussed. Other kinds of variables in Terraform include <em>environment variables</em> (set by the shell where Terraform runs) and <em>expression variables</em> (used to indirectly represent a value in an expression).</p>
+<h4 id="ref-60-declaring-an-input-variable">Declaring an Input Variable</h4>
+<p>The label after the <code>variable</code> keyword is a name for the variable, which must be unique among all variables in the same module. This name is used to assign a value to the variable from outside and to reference the variable's value from within the module.</p>
+<p>The name of a variable can be any valid identifier <em>except</em> the following: <code>source</code>, <code>version</code>, <code>providers</code>, <code>count</code>, <code>for_each</code>, <code>lifecycle</code>, <code>depends_on</code>, <code>locals</code>.</p>
+<p>These names are reserved for meta-arguments in module configuration blocks, and cannot be declared as variable names.</p>
+<h4 id="ref-61-arguments">Arguments</h4>
+<p><code>default</code> - A default value which then makes the variable optional.</p>
+<p><code>type</code> - This argument specifies what value types are accepted for the variable.</p>
+<p><code>description</code> - This specifies the input variable's documentation.</p>
+<p><code>validation</code> - A block to define validation rules, usually in addition to type constraints.</p>
+<p><code>sensitive</code> - Limits Terraform UI output when the variable is used in configuration.</p>
+<p><code>nullable</code> - Specify if the variable can be <code>null</code> within the module.</p>
+<h4 id="ref-62-default-values">Default values</h4>
+<p>The variable declaration can also include a <code>default</code> argument. If present, the variable is considered to be <em>optional</em> and the default value will be used if no value is set when calling the module or running Terraform. The <code>default</code> argument requires a literal value and cannot reference other objects in the configuration.</p>
+<h4 id="ref-63-type-constraints">Type Constraints</h4>
+<p>The <code>type</code> argument in a <code>variable</code> block allows you to restrict the type of value that will be accepted as the value for a variable. If no type constraint is set then a value of any type is accepted.</p>
+<p>While type constraints are optional, we recommend specifying them; they can serve as helpful reminders for users of the module, and they allow Terraform to return a helpful error message if the wrong type is used.</p>
+<p>The keyword <code>any</code> may be used to indicate that any type is acceptable. For more information on the meaning and behavior of these different types, as well as detailed information about automatic conversion of complex types, see Type Constraints.</p>
+<p>If both the <code>type</code> and <code>default</code> arguments are specified, the given default value must be convertible to the specified type.</p>
+<h4 id="ref-64-input-variable-documentation">Input Variable Documentation</h4>
+<p>Because the input variables of a module are part of its user interface, you can briefly describe the purpose of each variable using the optional <code>description</code> argument:</p>
+<pre><code class="language-hcl">variable "image_id" {
+  type        = string
+  description = "The id of the machine image (AMI) to use for the server."
+}
+</code></pre>
+<p>The description should concisely explain the purpose of the variable and what kind of value is expected. This description string might be included in documentation about the module, and so it should be written from the perspective of the user of the module rather than its maintainer. For commentary for module maintainers, use comments.</p>
+<h4 id="ref-65-custom-validation-rules">Custom Validation Rules</h4>
+<p>This feature was introduced in Terraform CLI v0.13.0.</p>
+<p>You can specify custom validation rules for a particular variable by adding a <code>validation</code> block within the corresponding <code>variable</code> block. The example below checks whether the AMI ID has the correct syntax.</p>
+<pre><code class="language-hcl">variable "image_id" {
+  type        = string
+  description = "The id of the machine image (AMI) to use for the server."
+
+  validation {
+    condition     = length(var.image_id) &gt; 4 &amp;&amp; substr(var.image_id, 0, 4) == "ami-"
+    error_message = "The image_id value must be a valid AMI id, starting with \"ami-\"."
+  }
+}
+</code></pre>
+<h3 id="ref-66-expressions-types">Expressions · Types</h3>
+<p><a href="https://github.com/hashicorp/terraform/blob/v1.5.7/website/docs/language/expressions/types.mdx">Source · hashicorp/terraform</a></p>
+<h4 id="ref-67-types-and-values">Types and Values</h4>
+<p>The result of an expression is a <em>value</em>. All values have a <em>type</em>, which dictates where that value can be used and what transformations can be applied to it.</p>
+<h4 id="ref-68-types">Types</h4>
+<p><code>string</code>: a sequence of Unicode characters representing some text, like <code>"hello"</code>.</p>
+<p><code>number</code>: a numeric value. The <code>number</code> type can represent both whole numbers like <code>15</code> and fractional values like <code>6.283185</code>.</p>
+<p><code>bool</code>: a boolean value, either <code>true</code> or <code>false</code>. <code>bool</code> values can be used in conditional logic.</p>
+<p><code>list</code> (or <code>tuple</code>): a sequence of values, like <code>["us-west-1a", "us-west-1c"]</code>. Identify elements in a list with consecutive whole numbers, starting with zero.</p>
+<p><code>set</code>: a collection of unique values that do not have any secondary identifiers or ordering.</p>
+<p><code>map</code> (or <code>object</code>): a group of values identified by named labels, like <code>{name = "Mabel", age = 52}</code>.</p>
+<p>Strings, numbers, and bools are sometimes called <em>primitive types.</em> Lists/tuples and maps/objects are sometimes called <em>complex types,</em> <em>structural types,</em> or <em>collection types.</em> See Type Constraints for a more detailed description of complex types.</p>
+<p><code>null</code>: a value that represents <em>absence</em> or <em>omission.</em> If you set an argument of a resource to <code>null</code>, Terraform behaves as though you had completely omitted it — it will use the argument's default value if it has one, or raise an error if the argument is mandatory. <code>null</code> is most useful in conditional expressions, so you can dynamically omit an argument if a condition isn't met.</p>
+<h4 id="ref-69-literal-expressions">Literal Expressions</h4>
+<p>A <em>literal expression</em> is an expression that directly represents a particular constant value. Terraform has a literal expression syntax for each of the value types described above.</p>
+<h4 id="ref-70-strings">Strings</h4>
+<p>Strings are usually represented by a double-quoted sequence of Unicode characters, <code>"like this"</code>. There is also a "heredoc" syntax for more complex strings.</p>
+<p>String literals are the most complex kind of literal expression in Terraform, and have their own page of documentation. See Strings for information about escape sequences, the heredoc syntax, interpolation, and template directives.</p>
+<h4 id="ref-71-numbers">Numbers</h4>
+<p>Numbers are represented by unquoted sequences of digits with or without a decimal point, like <code>15</code> or <code>6.283185</code>.</p>
+<h4 id="ref-72-bools">Bools</h4>
+<p>Bools are represented by the unquoted symbols <code>true</code> and <code>false</code>.</p>
+<h4 id="ref-73-null">Null</h4>
+<p>The null value is represented by the unquoted symbol <code>null</code>.</p>
+<h4 id="ref-74-lists-tuples">Lists/Tuples</h4>
+<p>Lists/tuples are represented by a pair of square brackets containing a comma-separated sequence of values, like <code>["a", 15, true]</code>.</p>
+<p>List literals can be split into multiple lines for readability, but always require a comma between values. A comma after the final value is allowed, but not required. Values in a list can be arbitrary expressions.</p>
+<h4 id="ref-75-maps-objects">Maps/Objects</h4>
+<p>Maps/objects are represented by a pair of curly braces containing a series of <code>=</code> pairs:</p>
+<pre><code class="language-hcl">{
+  name = "John"
+  age  = 52
+}
+</code></pre>
+<p>Key/value pairs can be separated by either a comma or a line break.</p>
+<p>The values in a map can be arbitrary expressions.</p>
+<p>The keys in a map must be strings; they can be left unquoted if they are a valid identifier, but must be quoted otherwise. You can use a non-literal string expression as a key by wrapping it in parentheses, like <code>(var.business_unit_tag_name) = "SRE"</code>.</p>
+<h4 id="ref-76-indices-and-attributes">Indices and Attributes</h4>
+<p>Elements of list/tuple and map/object values can be accessed using the square-bracket index notation, like <code>local.list[3]</code>. The expression within the brackets must be a whole number for list and tuple values or a string for map and object values.</p>
+<p>Map/object attributes with names that are valid identifiers can also be accessed using the dot-separated attribute notation, like <code>local.object.attrname</code>. In cases where a map might contain arbitrary user-specified keys, we recommend using only the square-bracket index notation (<code>local.map["keyname"]</code>).</p>
+<h4 id="ref-77-more-about-complex-types">More About Complex Types</h4>
+<p>In most situations, lists and tuples behave identically, as do maps and objects. Whenever the distinction isn't relevant, the Terraform documentation uses each pair of terms interchangeably (with a historical preference for "list" and "map").</p>
+<p>However, module authors and provider developers should understand the differences between these similar types (and the related <code>set</code> type), since they offer different ways to restrict the allowed values for input variables and resource arguments.</p>
+<h3 id="ref-78-behavior">Behavior</h3>
+<p><a href="https://github.com/hashicorp/terraform/blob/v1.5.7/website/docs/language/resources/behavior.mdx">Source · hashicorp/terraform</a></p>
+<h4 id="ref-79-resource-behavior">Resource Behavior</h4>
+<p>A <code>resource</code> block declares that you want a particular infrastructure object to exist with the given settings. If you are writing a new configuration for the first time, the resources it defines will exist <em>only</em> in the configuration, and will not yet represent real infrastructure objects in the target platform.</p>
+<p><em>Applying</em> a Terraform configuration is the process of creating, updating, and destroying real infrastructure objects in order to make their settings match the configuration.</p>
+<h4 id="ref-80-how-terraform-applies-a-configuration">How Terraform Applies a Configuration</h4>
+<p>When Terraform creates a new infrastructure object represented by a <code>resource</code> block, the identifier for that real object is saved in Terraform's state, allowing it to be updated and destroyed in response to future changes. For resource blocks that already have an associated infrastructure object in the state, Terraform compares the actual configuration of the object with the arguments given in the configuration and, if necessary, updates the object to match the configuration.</p>
+<p><em>Create</em> resources that exist in the configuration but are not associated with a real infrastructure object in the state.</p>
+<p><em>Destroy</em> resources that exist in the state but no longer exist in the configuration.</p>
+<p><em>Update in-place</em> resources whose arguments have changed.</p>
+<p><em>Destroy and re-create</em> resources whose arguments have changed but which cannot be updated in-place due to remote API limitations.</p>
+<p>This general behavior applies for all resources, regardless of type. The details of what it means to create, update, or destroy a resource are different for each resource type, but this standard set of verbs is common across them all.</p>
+<p>The meta-arguments within <code>resource</code> blocks, documented in the sections below, allow some details of this standard resource behavior to be customized on a per-resource basis.</p>
+<h4 id="ref-81-accessing-resource-attributes">Accessing Resource Attributes</h4>
+<p>Expressions within a Terraform module can access information about resources in the same module, and you can use that information to help configure other resources. Use the <code>..</code> syntax to reference a resource attribute in an expression.</p>
+<p>In addition to arguments specified in the configuration, resources often provide read-only attributes with information obtained from the remote API; this often includes things that can't be known until the resource is created, like the resource's unique random ID.</p>
+<p>Many providers also include data sources, which are a special type of resource used only for looking up information.</p>
+<p>For a list of the attributes a resource or data source type provides, consult its documentation; these are generally included in a second list below its list of configurable arguments.</p>
+<h4 id="ref-82-resource-dependencies">Resource Dependencies</h4>
+<p>Most resources in a configuration don't have any particular relationship, and Terraform can make changes to several unrelated resources in parallel.</p>
+<p>However, some resources must be processed after other specific resources; sometimes this is because of how the resource works, and sometimes the resource's configuration just requires information generated by another resource.</p>
+<p>Most resource dependencies are handled automatically. Terraform analyses any expressions within a <code>resource</code> block to find references to other objects, and treats those references as implicit ordering requirements when creating, updating, or destroying resources. Since most resources with behavioral dependencies on other resources also refer to those resources' data, it's usually not necessary to manually specify dependencies between resources.</p>
+<p>However, some dependencies cannot be recognized implicitly in configuration. For example, if Terraform must manage access control policies <em>and</em> take actions that require those policies to be present, there is a hidden dependency between the access policy and a resource whose creation depends on it. In these rare cases, the <code>depends_on</code> meta-argument can explicitly specify a dependency.</p>
+<p>You can also use the <code>replace_triggered_by</code> meta-argument to add dependencies between otherwise independent resources. It forces Terraform to replace the parent resource when there is a change to a referenced resource or resource attribute.</p>
+<h4 id="ref-83-local-only-resources">Local-only Resources</h4>
+<p>While most resource types correspond to an infrastructure object type that is managed via a remote network API, there are certain specialized resource types that operate only within Terraform itself, calculating some results and saving those results in the state for future use.</p>
+<h2 id="ref-84-strings-references-requirements">Strings · References · Requirements</h2>
+<h3 id="ref-85-strings">Strings</h3>
+<p><a href="https://github.com/hashicorp/terraform/blob/v1.5.7/website/docs/language/expressions/strings.mdx">Source · hashicorp/terraform</a></p>
+<h4 id="ref-86-strings-and-templates">Strings and Templates</h4>
+<p>String literals are the most complex kind of literal expression in Terraform, and also the most commonly used.</p>
+<p>Terraform supports both a quoted syntax and a "heredoc" syntax for strings. Both of these syntaxes support template sequences for interpolating values and manipulating text.</p>
+<h4 id="ref-87-quoted-strings">Quoted Strings</h4>
+<p>A quoted string is a series of characters delimited by straight double-quote characters (<code>"</code>).</p>
+<pre><code>"hello"
+</code></pre>
+<h4 id="ref-88-heredoc-strings">Heredoc Strings</h4>
+<p>Terraform also supports a "heredoc" style of string literal inspired by Unix shell languages, which allows multi-line strings to be expressed more clearly.</p>
+<pre><code class="language-hcl">&lt;&lt;EOT
+hello
+world
+EOT
+</code></pre>
+<p>A heredoc marker (<code>&amp;lt;&amp;lt;</code> or <code>&amp;lt;&amp;lt;-</code> — two less-than signs, with an optional hyphen for indented heredocs)</p>
+<p>A delimiter word of your own choosing</p>
+<p>The contents of the string, which can span any number of lines</p>
+<p>The delimiter word you chose, alone on its own line (with indentation allowed for indented heredocs)</p>
+<p>The <code>&amp;lt;&amp;lt;</code> marker followed by any identifier at the end of a line introduces the sequence. Terraform then processes the following lines until it finds one that consists entirely of the identifier given in the introducer.</p>
+<h4 id="ref-89-generating-json-or-yaml">Generating JSON or YAML</h4>
+<p>Don't use "heredoc" strings to generate JSON or YAML. Instead, use the <code>jsonencode</code> function or the <code>yamlencode</code> function so that Terraform can be responsible for guaranteeing valid JSON or YAML syntax.</p>
+<pre><code class="language-hcl">  example = jsonencode({
+    a = 1
+    b = "hello"
+  })
+</code></pre>
+<h4 id="ref-90-indented-heredocs">Indented Heredocs</h4>
+<p>The standard heredoc form (shown above) treats all space characters as literal spaces. If you don't want each line to begin with spaces, then each line must be flush with the left margin, which can be awkward for expressions in an indented block:</p>
+<pre><code class="language-hcl">block {
+  value = &lt;&lt;EOT
+hello
+world
+EOT
+}
+</code></pre>
+<p>In this case, Terraform analyses the lines in the sequence to find the one with the smallest number of leading spaces, and then trims that many spaces from the beginning of all of the lines, leading to the following result:</p>
+<pre><code>hello
+  world
+</code></pre>
+<h4 id="ref-91-escape-sequences">Escape Sequences</h4>
+<p>Backslash sequences are not interpreted as escapes in a heredoc string expression. Instead, the backslash character is interpreted literally.</p>
+<h4 id="ref-92-interpolation">Interpolation</h4>
+<p>A <code>${... }</code> sequence is an <em>interpolation,</em> which evaluates the expression given between the markers, converts the result to a string if necessary, and then inserts it into the final string:</p>
+<pre><code class="language-hcl">"Hello, ${var.name}!"
+</code></pre>
+<h4 id="ref-93-directives">Directives</h4>
+<p>A <code>%{... }</code> sequence is a <em>directive</em>, which allows for conditional results and iteration over collections, similar to conditional and <code>for</code> expressions.</p>
+<p>The following directives are supported:</p>
+<pre><code class="language-hcl">  "Hello, %{ if var.name != "" }${var.name}%{ else }unnamed%{ endif }!"
+</code></pre>
+<p>The <code>else</code> portion may be omitted, in which case the result is an empty string if the condition expression returns <code>false</code>.</p>
+<pre><code class="language-hcl">  &lt;&lt;EOT
+  %{ for ip in aws_instance.example[*].private_ip }
+  server ${ip}
+  %{ endfor }
+  EOT
+</code></pre>
+<p>The name given immediately after the <code>for</code> keyword is used as a temporary variable name which can then be referenced from the nested template.</p>
+<h4 id="ref-94-whitespace-stripping">Whitespace Stripping</h4>
+<p>When using template directives, we recommend always using the "heredoc" string literal form and then formatting the template over multiple lines for readability. Quoted string literals should usually include only interpolation sequences.</p>
+<h3 id="ref-95-references">References</h3>
+<p><a href="https://github.com/hashicorp/terraform/blob/v1.5.7/website/docs/language/expressions/references.mdx">Source · hashicorp/terraform</a></p>
+<h4 id="ref-96-references-to-named-values">References to Named Values</h4>
+<p>Hands-on: Try the Create Dynamic Expressions tutorial.</p>
+<p>Terraform makes several kinds of named values available. Each of these names is an expression that references the associated value. You can use them as standalone expressions, or combine them with other expressions to compute new values.</p>
+<h4 id="ref-97-types-of-named-values">Types of Named Values</h4>
+<p>Filesystem and workspace info</p>
+<p>The sections below explain each kind of named value in detail.</p>
+<p>Although many of these names use dot-separated paths that resemble attribute notation for elements of object values, they are not implemented as real objects. This means you must use them exactly as written: you cannot use square-bracket notation to replace the dot-separated paths, and you cannot iterate over the "parent object" of a named entity; for example, you cannot use <code>aws_instance</code> in a <code>for</code> expression to iterate over every AWS instance resource.</p>
+<h4 id="ref-98-resources">Resources</h4>
+<p><code>.</code> represents a managed resource of the given type and name.</p>
+<p>If the resource doesn't use <code>count</code> or <code>for_each</code>, the reference's value is an object. The resource's attributes are elements of the object, and you can access them using dot or square bracket notation.</p>
+<p>If the resource has the <code>count</code> argument set, the reference's value is a <em>list</em> of objects representing its instances.</p>
+<p>If the resource has the <code>for_each</code> argument set, the reference's value is a <em>map</em> of objects representing its instances.</p>
+<p>Any named value that does not match another pattern listed below will be interpreted by Terraform as a reference to a managed resource.</p>
+<h4 id="ref-99-input-variables">Input Variables</h4>
+<p><code>var.</code> is the value of the input variable of the given name.</p>
+<p>If the variable has a type constraint (<code>type</code> argument) as part of its declaration, Terraform will automatically convert the caller's given value to conform to the type constraint.</p>
+<p>For that reason, you can safely assume that a reference using <code>var.</code> will always produce a value that conforms to the type constraint, even if the caller provided a value of a different type that was automatically converted.</p>
+<p>In particular, note that if you define a variable as being of an object type with particular attributes then only <em>those specific attributes</em> will be available in expressions elsewhere in the module, even if the caller actually passed in a value with additional attributes. You must define in the type constraint all of the attributes you intend to use elsewhere in your module.</p>
+<h4 id="ref-100-local-values">Local Values</h4>
+<p><code>local.</code> is the value of the local value of the given name.</p>
+<p>Local values can refer to other local values, even within the same <code>locals</code> block, as long as you don't introduce circular dependencies.</p>
+<h4 id="ref-101-child-module-outputs">Child Module Outputs</h4>
+<p><code>module.</code> is an value representing the results of a <code>module</code> block.</p>
+<p>If the corresponding <code>module</code> block does not have either <code>count</code> nor <code>for_each</code> set then the value will be an object with one attribute for each output value defined in the child module. To access one of the module's output values, use <code>module..</code>.</p>
+<p>If the corresponding <code>module</code> uses <code>for_each</code> then the value will be a map of objects whose keys correspond with the keys in the <code>for_each</code> expression, and whose values are each objects with one attribute for each output value defined in the child module, each representing one module instance.</p>
+<p>If the corresponding module uses <code>count</code> then the result is similar to for <code>for_each</code> except that the value is a <em>list</em> with the requested number of elements, each one representing one module instance.</p>
+<h4 id="ref-102-data-sources">Data Sources</h4>
+<p><code>data..</code> is an object representing a data resource of the given data source type and name. If the resource has the <code>count</code> argument set, the value is a list of objects representing its instances. If the resource has the <code>for_each</code> argument set, the value is a map of objects representing its instances.</p>
+<h4 id="ref-103-filesystem-and-workspace-info">Filesystem and Workspace Info</h4>
+<p><code>path.module</code> is the filesystem path of the module where the expression is placed. We do not recommend using <code>path.module</code> in write operations because it can produce different behavior depending on whether you use remote or local module sources. Multiple invocations of local modules use the same source directory, overwriting the data in <code>path.module</code> during each call. This can lead to race conditions and unexpected results.</p>
+<h3 id="ref-104-requirements">Requirements</h3>
+<p><a href="https://github.com/hashicorp/terraform/blob/v1.5.7/website/docs/language/providers/requirements.mdx">Source · hashicorp/terraform</a></p>
+<h4 id="ref-105-provider-requirements">Provider Requirements</h4>
+<p>Terraform relies on plugins called "providers" to interact with remote systems. Terraform configurations must declare which providers they require, so that Terraform can install and use them. This page documents how to declare providers so Terraform can install them.</p>
+<p>Hands-on: Try the Perform CRUD Operations with Providers tutorial.</p>
+<p>Additionally, some providers require configuration (like endpoint URLs or cloud regions) before they can be used. The Provider Configuration page documents how to configure settings for providers.</p>
+<h4 id="ref-106-requiring-providers">Requiring Providers</h4>
+<p>Each Terraform module must declare which providers it requires, so that Terraform can install and use them. Provider requirements are declared in a <code>required_providers</code> block.</p>
+<p>A provider requirement consists of a local name, a source location, and a version constraint:</p>
+<pre><code class="language-hcl">terraform {
+  required_providers {
+    mycloud = {
+      source  = "mycorp/mycloud"
+      version = "~&gt; 1.0"
+    }
+  }
+}
+</code></pre>
+<p>The <code>required_providers</code> block must be nested inside the top-level <code>terraform</code> block (which can also contain other settings).</p>
+<p><code>source</code> - the global source address for the provider you intend to use, such as <code>hashicorp/aws</code>.</p>
+<p><code>version</code> - a version constraint specifying which subset of available provider versions the module is compatible with.</p>
+<p>The <code>name = { source, version }</code> syntax for <code>required_providers</code> was added in Terraform v0.13. Previous versions of Terraform used a version constraint string instead of an object (like <code>mycloud = "&amp;gt; 1.0"</code>), and had no way to specify provider source addresses. If you want to write a module that works with both Terraform v0.12 and v0.13, see v0.12-Compatible Provider Requirements below.</p>
+<h4 id="ref-107-names-and-addresses">Names and Addresses</h4>
+<p>A unique <em>source address,</em> which is only used when requiring a provider.</p>
+<p>A <em>local name,</em> which is used everywhere else in a Terraform module.</p>
+<p>Prior to Terraform 0.13, providers only had local names, since Terraform could only automatically download providers distributed by HashiCorp.</p>
+<h4 id="ref-108-local-names">Local Names</h4>
+<p>Local names are module-specific, and are assigned when requiring a provider. Local names must be unique per-module.</p>
+<p>Users of a provider can choose any local name for it. However, nearly every provider has a <em>preferred local name,</em> which it uses as a prefix for all of its resource types. (For example, resources from <code>hashicorp/aws</code> all begin with <code>aws</code>, like <code>aws_instance</code> or <code>aws_security_group</code>.)</p>
+<p>Whenever possible, you should use a provider's preferred local name. This makes your configurations easier to understand, and lets you omit the <code>provider</code> meta-argument from most of your resources. (If a resource doesn't specify which provider configuration to use, Terraform interprets the first word of the resource type as a local provider name.)</p>
+<h4 id="ref-109-source-addresses">Source Addresses</h4>
+<p>A provider's source address is its global identifier. It also specifies the primary location where Terraform can download it.</p>
+<p>Hostname (optional): The hostname of the Terraform registry that distributes the provider. If omitted, this defaults to <code>registry.terraform.io</code>, the hostname of the public Terraform Registry.</p>
+<p>Namespace: An organizational namespace within the specified registry. For the public Terraform Registry and for Terraform Cloud's private registry, this represents the organization that publishes the provider. This field may have other meanings for other registry hosts.</p>
+<p>Type: A short name for the platform or system the provider manages. Must be unique within a particular namespace on a particular registry host.</p>
+<p>The type is usually the provider's preferred local name. (There are exceptions; for example, <code>hashicorp/google-beta</code> is an alternate release channel for <code>hashicorp/google</code>, so its preferred local name is <code>google</code>. If in doubt, check the provider's documentation.)</p>
+<h2 id="ref-110-providers-configuration-conditionals-type-constraints">Providers · Configuration · Conditionals · Type constraints</h2>
+<h3 id="ref-111-providers-configuration">Providers · Configuration</h3>
+<p><a href="https://github.com/hashicorp/terraform/blob/v1.5.7/website/docs/language/providers/configuration.mdx">Source · hashicorp/terraform</a></p>
+<h4 id="ref-112-provider-configuration">Provider Configuration</h4>
+<p>Providers allow Terraform to interact with cloud providers, SaaS providers, and other APIs.</p>
+<p>Some providers require you to configure them with endpoint URLs, cloud regions, or other settings before Terraform can use them. This page documents how to configure settings for providers.</p>
+<p>Additionally, all Terraform configurations must declare which providers they require so that Terraform can install and use them. The Provider Requirements page documents how to declare providers so Terraform can install them.</p>
+<p>A provider configuration is created using a <code>provider</code> block:</p>
+<pre><code class="language-hcl">provider "google" {
+  project = "acme-app"
+  region  = "us-central1"
+}
+</code></pre>
+<p>The name given in the block header (<code>"google"</code> in this example) is the local name of the provider to configure. This provider should already be included in a <code>required_providers</code> block.</p>
+<p>The body of the block (between <code>{</code> and <code>}</code>) contains configuration arguments for the provider. Most arguments in this section are defined by the provider itself; in this example both <code>project</code> and <code>region</code> are specific to the <code>google</code> provider.</p>
+<p>You can use expressions in the values of these configuration arguments, but can only reference values that are known before the configuration is applied. This means you can safely reference input variables, but not attributes exported by resources (with an exception for resource arguments that are specified directly in the configuration).</p>
+<p>A provider's documentation should list which configuration arguments it expects. For providers distributed on the Terraform Registry, versioned documentation is available on each provider's page, via the "Documentation" link in the provider's header.</p>
+<p>Some providers can use shell environment variables (or other alternate sources, like VM instance profiles) as values for some of their arguments; when available, we recommend using this as a way to keep credentials out of your version-controlled Terraform code.</p>
+<p><code>alias</code>, for using the same provider with different configurations for different resources</p>
+<p><code>version</code>, which we no longer recommend (use provider requirements instead)</p>
+<p>Unlike many other objects in the Terraform language, a <code>provider</code> block may be omitted if its contents would otherwise be empty. Terraform assumes an empty default configuration for any provider that is not explicitly configured.</p>
+<p>You can optionally define multiple configurations for the same provider, and select which one to use on a per-resource or per-module basis. The primary reason for this is to support multiple regions for a cloud platform; other examples include targeting multiple Docker hosts, multiple Consul hosts, etc.</p>
+<p>To create multiple configurations for a given provider, include multiple <code>provider</code> blocks with the same provider name. For each additional non-default configuration, use the <code>alias</code> meta-argument to provide an extra name segment. For example:</p>
+<pre><code class="language-hcl"># The default provider configuration; resources that begin with `aws_` will use
+# it as the default, and it can be referenced as `aws`.
+provider "aws" {
+  region = "us-east-1"
+}
+
+# Additional provider configuration for west coast region; resources can
+# reference this as `aws.west`.
+provider "aws" {
+  alias  = "west"
+  region = "us-west-2"
+}
+</code></pre>
+<p>To declare a configuration alias within a module in order to receive an alternate provider configuration from the parent module, add the <code>configuration_aliases</code> argument to that provider's <code>required_providers</code> entry. The following example declares both the <code>mycloud</code> and <code>mycloud.alternate</code> provider configuration names within the containing module:</p>
+<pre><code class="language-hcl">terraform {
+  required_providers {
+    mycloud = {
+      source  = "mycorp/mycloud"
+      version = "~&gt; 1.0"
+      configuration_aliases = [ mycloud.alternate ]
+    }
+  }
+}
+</code></pre>
+<h4 id="ref-113-default-provider-configurations">Default Provider Configurations</h4>
+<p>A <code>provider</code> block without an <code>alias</code> argument is the <em>default</em> configuration for that provider. Resources that don't set the <code>provider</code> meta-argument will use the default provider configuration that matches the first word of the resource type name. (For example, an <code>aws_instance</code> resource uses the default <code>aws</code> provider configuration unless otherwise stated.)</p>
+<p>If every explicit configuration of a provider has an alias, Terraform uses the implied empty configuration as that provider's default configuration. (If the provider has any required configuration arguments, Terraform will raise an error when resources default to the empty configuration.)</p>
+<h4 id="ref-114-referring-to-alternate-provider-configurations">Referring to Alternate Provider Configurations</h4>
+<p>When Terraform needs the name of a provider configuration, it expects a reference of the form <code>.</code>. In the example above, <code>aws.west</code> would refer to the provider with the <code>us-west-2</code> region.</p>
+<p>These references are special expressions. Like references to other named entities (for example, <code>var.image_id</code>), they aren't strings and don't need to be quoted. But they are only valid in specific meta-arguments of <code>resource</code>, <code>data</code>, and <code>module</code> blocks, and can't be used in arbitrary expressions.</p>
+<h3 id="ref-115-conditionals">Conditionals</h3>
+<p><a href="https://github.com/hashicorp/terraform/blob/v1.5.7/website/docs/language/expressions/conditionals.mdx">Source · hashicorp/terraform</a></p>
+<h4 id="ref-116-conditional-expressions">Conditional Expressions</h4>
+<p>A <em>conditional expression</em> uses the value of a boolean expression to select one of two values.</p>
+<h4 id="ref-117-syntax">Syntax</h4>
+<p>The syntax of a conditional expression is as follows:</p>
+<pre><code class="language-hcl">condition ? true_val : false_val
+</code></pre>
+<p>If <code>condition</code> is <code>true</code> then the result is <code>true_val</code>. If <code>condition</code> is <code>false</code> then the result is <code>false_val</code>.</p>
+<p>A common use of conditional expressions is to define defaults to replace invalid values:</p>
+<pre><code>var.a != "" ? var.a : "default-a"
+</code></pre>
+<p>If <code>var.a</code> is an empty string then the result is <code>"default-a"</code>, but otherwise it is the actual value of <code>var.a</code>.</p>
+<h4 id="ref-118-conditions">Conditions</h4>
+<p>The condition can be any expression that resolves to a boolean value. This will usually be an expression that uses the equality, comparison, or logical operators.</p>
+<h4 id="ref-119-custom-condition-checks">Custom Condition Checks</h4>
+<p>You can create conditions that produce custom error messages for several types of objects in a configuration. For example, you can add a condition to an input variable that checks whether incoming image IDs are formatted properly.</p>
+<p>Refer to Custom Condition Checks for details.</p>
+<h4 id="ref-120-result-types">Result Types</h4>
+<p>The two result values may be of any type, but they must both be of the <em>same</em> type so that Terraform can determine what type the whole conditional expression will return without knowing the condition value.</p>
+<p>If the two result expressions don't produce the same type then Terraform will attempt to find a type that they can both convert to, and make those conversions automatically if so.</p>
+<p>Relying on this automatic conversion behavior can be confusing for those who are not familiar with Terraform's conversion rules though, so we recommend being explicit using type conversion functions in any situation where there may be some uncertainty about the expected result type.</p>
+<h3 id="ref-121-type-constraints">Type constraints</h3>
+<p><a href="https://github.com/hashicorp/terraform/blob/v1.5.7/website/docs/language/expressions/type-constraints.mdx">Source · hashicorp/terraform</a></p>
+<p>Terraform module authors and provider developers can use detailed type constraints to validate user-provided values for their input variables and resource arguments. This requires some additional knowledge about Terraform's type system, but allows you to build a more resilient user interface for your modules and resources.</p>
+<h4 id="ref-122-type-keywords-and-constructors">Type Keywords and Constructors</h4>
+<p>Type constraints are expressed using a mixture of <em>type keywords</em> and function-like constructs called <em>type constructors.</em></p>
+<p>Type keywords are unquoted symbols that represent a static type.</p>
+<p>Type constructors are unquoted symbols followed by a pair of parentheses, which contain an argument that specifies more information about the type. Without its argument, a type constructor does not fully represent a type; instead, it represents a <em>kind</em> of similar types.</p>
+<p>Type constraints look like other kinds of Terraform expressions, but are a special syntax. Within the Terraform language, they are only valid in the <code>type</code> argument of an input variable.</p>
+<h4 id="ref-123-primitive-types">Primitive Types</h4>
+<p><code>string</code>: a sequence of Unicode characters representing some text, such as <code>"hello"</code>.</p>
+<p><code>number</code>: a numeric value. The <code>number</code> type can represent both whole numbers like <code>15</code> and fractional values such as <code>6.283185</code>.</p>
+<p><code>bool</code>: either <code>true</code> or <code>false</code>. <code>bool</code> values can be used in conditional logic.</p>
+<h4 id="ref-124-conversion-of-primitive-types">Conversion of Primitive Types</h4>
+<p>The Terraform language will automatically convert <code>number</code> and <code>bool</code> values to <code>string</code> values when needed, and vice-versa as long as the string contains a valid representation of a number or boolean value.</p>
+<h4 id="ref-125-complex-types">Complex Types</h4>
+<p>A <em>complex</em> type is a type that groups multiple values into a single value. Complex types are represented by type constructors, but several of them also have shorthand keyword versions.</p>
+<p>There are two categories of complex types: collection types (for grouping similar values), and structural types (for grouping potentially dissimilar values).</p>
+<h4 id="ref-126-collection-types">Collection Types</h4>
+<p>A <em>collection</em> type allows multiple values of <em>one</em> other type to be grouped together as a single value. The type of value <em>within</em> a collection is called its <em>element type.</em> All collection types must have an element type, which is provided as the argument to their constructor.</p>
+<p>For example, the type <code>list(string)</code> means "list of strings", which is a different type than <code>list(number)</code>, a list of numbers. All elements of a collection must always be of the same type.</p>
+<p><code>list(...)</code>: a sequence of values identified by consecutive whole numbers starting with zero.</p>
+<p>The keyword <code>list</code> is a shorthand for <code>list(any)</code>, which accepts any element type as long as every element is the same type. This is for compatibility with older configurations; for new code, we recommend using the full form.</p>
+<p><code>map(...)</code>: a collection of values where each is identified by a string label.</p>
+<p>The keyword <code>map</code> is a shorthand for <code>map(any)</code>, which accepts any element type as long as every element is the same type. This is for compatibility with older configurations; for new code, we recommend using the full form.</p>
+<p>Although colons are valid delimiters between keys and values, <code>terraform fmt</code> ignores them. In contrast, <code>terraform fmt</code> attempts to vertically align equals signs.</p>
+<h4 id="ref-127-structural-types">Structural Types</h4>
+<p>A <em>structural</em> type allows multiple values of <em>several distinct types</em> to be grouped together as a single value. Structural types require a <em>schema</em> as an argument, to specify which types are allowed for which elements.</p>
+<p><code>object(...)</code>: a collection of named attributes that each have their own type.</p>
+<p>The schema for object types is <code>{ =, =,... }</code> — a pair of curly braces containing a comma-separated series of <code>=</code> pairs. Values that match the object type must contain <em>all</em> of the specified keys, and the value for each key must match its specified type. (Values with <em>additional</em> keys can still match an object type, but the extra attributes are discarded during type conversion.)</p>
+<p><code>tuple(...)</code>: a sequence of elements identified by consecutive whole numbers starting with zero, where each element has its own type.</p>
+<h2 id="ref-128-backends-configuration">Backends · Configuration</h2>
+<h3 id="ref-129-backends-configuration">Backends · Configuration</h3>
+<p><a href="https://github.com/hashicorp/terraform/blob/v1.5.7/website/docs/language/settings/backends/configuration.mdx">Source · hashicorp/terraform</a></p>
+<h4 id="ref-130-backend-configuration">Backend Configuration</h4>
+<p>A backend defines where Terraform stores its state data files.</p>
+<p>Terraform uses persisted state data to keep track of the resources it manages. Most non-trivial Terraform configurations either integrate with Terraform Cloud or use a backend to store state remotely. This lets multiple people access the state data and work together on that collection of infrastructure resources.</p>
+<p>In Terraform versions before 1.1.0, we classified backends as standard or enhanced. The enhanced label differentiated the <code>remote</code> backend, which could both store state and perform Terraform operations. This classification has been removed. Refer to Using Terraform Cloud for details about storing state, executing remote operations, and using Terraform Cloud directly from Terraform.</p>
+<h4 id="ref-131-available-backends">Available Backends</h4>
+<p>By default, Terraform uses a backend called <code>local</code>, which stores state as a local file on disk. You can also configure one of the built-in backends included in this documentation.</p>
+<p>Some of these backends act like plain remote disks for state files, while others support locking the state while operations are being performed. This helps prevent conflicts and inconsistencies. The built-in backends listed are the only backends. You cannot load additional backends as plugins.</p>
+<p>We removed the <code>artifactory</code>, <code>etcd</code>, <code>etcdv3</code>, <code>manta</code>, and <code>swift</code> backends in Terraform v1.3. Information about their behavior in older versions is still available in the Terraform v1.2 documentation. For migration paths from these removed backends, refer to Upgrading to Terraform v1.3.</p>
+<h4 id="ref-132-using-a-backend-block">Using a Backend Block</h4>
+<p>You do not need to configure a backend when using Terraform Cloud because Terraform Cloud automatically manages state in the workspaces associated with your configuration. If your configuration includes a <code>cloud</code> block, it cannot include a <code>backend</code> block.</p>
+<p>To configure a backend, add a nested <code>backend</code> block within the top-level <code>terraform</code> block. The following example configures the <code>remote</code> backend.</p>
+<pre><code class="language-hcl">terraform {
+  backend "remote" {
+    organization = "example_corp"
+
+    workspaces {
+      name = "my-app-prod"
+    }
+  }
+}
+</code></pre>
+<p>A configuration can only provide one backend block.</p>
+<p>A backend block cannot refer to named values (like input variables, locals, or data source attributes).</p>
+<h4 id="ref-133-credentials-and-sensitive-data">Credentials and Sensitive Data</h4>
+<p>Backends store state in a remote service, which allows multiple people to access it. Accessing remote state generally requires access credentials, since state data contains extremely sensitive information.</p>
+<p>Terraform writes the backend configuration in plain text in two separate files.</p>
+<p>The <code>.terraform/terraform.tfstate</code> file contains the backend configuration for the current working directory.</p>
+<p>All plan files capture the information in <code>.terraform/terraform.tfstate</code> at the time the plan was created. This helps ensure Terraform is applying the plan to correct set of infrastructure.</p>
+<p>When applying a plan that you previously saved to a file, Terraform uses the backend configuration stored in that file instead of the current backend settings. If that configuration contains time-limited credentials, they may expire before you finish applying the plan. Use environment variables to pass credentials when you need to use different values between the plan and apply steps.</p>
+<h4 id="ref-134-backend-types">Backend Types</h4>
+<p>The block label of the backend block (<code>"remote"</code>, in the example above) indicates which backend type to use. Terraform has a built-in selection of backends, and the configured backend must be available in the version of Terraform you are using.</p>
+<p>The arguments used in the block's body are specific to the chosen backend type; they configure where and how the backend will store the configuration's state, and in some cases configure other behavior.</p>
+<p>Some backends allow providing access credentials directly as part of the configuration for use in unusual situations, for pragmatic reasons. However, in normal use, we <em>do not</em> recommend including access credentials as part of the backend configuration. Instead, leave those arguments completely unset and provide credentials using the credentials files or environment variables that are conventional for the target system, as described in the documentation for each backend.</p>
+<p>Refer to the page for each backend type for full details and that type's configuration arguments.</p>
+<h2 id="ref-135-sources-and-reuse">Sources and reuse</h2>
+<p>The extended reference contains selected passages from the projects below. The excerpts have been reorganized, shortened and reformatted for CheatNotes. Their original authors retain copyright. Each adapted portion follows the license listed for its source. The starter examples and practice exercise are separate from those excerpts.</p>
+<ul>
+<li>hashicorp/terraform contributors — MPL 2.0</li>
+</ul>
+<p><a href="SOURCES.txt">Source list</a> · <a href="reference-sources.zip">License notices and source materials</a></p>
+
+<!-- POST BODY END -->
+</div>
+<nav class="more-guides" aria-label="Related guides"><strong>More in DevOps Tools</strong><div><a href="../ansible/">Ansible ↗</a><a href="../pulumi/">Pulumi ↗</a><a href="../prometheus/">Prometheus ↗</a><a href="../../#cat-8">View all 20</a></div></nav><div class="neighbors" role="navigation" aria-label="Adjacent cheat sheets"><a rel="prev" href="../pulumi/"><small>← Previous</small><strong>Pulumi</strong><span>DevOps Tools</span></a><a rel="next" href="../traefik/"><small>Next →</small><strong>Traefik</strong><span>DevOps Tools</span></a></div><a class="back" href="../../#library">← All cheat sheets</a></div>
+<aside id="outline"><b data-i="onThisPage">On this page</b><a href="#command-guide">Terraform commands</a><a href="#quick-reference">Quick reference</a><a href="#before-you-start">Before you start</a><a href="#starter-files">Starter files</a><a href="#prepare-and-review">Prepare and review</a><a href="#exercise-the-guardrail">Exercise the guardrail</a><a href="#troubleshooting">Troubleshooting</a><a href="#further-reading">Further reading</a><a href="#ref-1-practice-lab">Practice lab</a><a href="#ref-3-terraform-1-5-language-reference">Terraform 1.5 language reference</a><a href="#ref-4-commands-init-plan-apply">Commands · Init · Plan · Apply</a><a href="#ref-19-purpose-locals-syntax">Purpose · Locals · Syntax</a><a href="#ref-36-values-outputs-for-syntax">Values · Outputs · For · Syntax</a><a href="#ref-57-variables-expressions-types-behavior">Variables · Expressions · Types · Behavior</a><a href="#ref-84-strings-references-requirements">Strings · References · Requirements</a><a href="#ref-110-providers-configuration-conditionals-type-constraints">Providers · Configuration · Conditionals · Type constraints</a><a href="#ref-128-backends-configuration">Backends · Configuration</a><a href="#ref-135-sources-and-reuse">Sources and reuse</a></aside></div>
+<div class="floats"><button class="settings" aria-label="Reading settings" title="Settings"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 7h5m4 0h11M2 17h11m4 0h5"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg></button><a href="#top" aria-label="Back to top">↑</a></div>
+<dialog id="prefs"><div class="cap"><strong data-i="settings">Settings</strong><button data-close aria-label="Close">✕</button></div><div id="options"></div></dialog>
+<dialog id="zoom"><button data-close aria-label="Close">✕</button><img alt="Expanded diagram"></dialog>
+</main>
+<footer><div class="wrap"><div class="columns"><div><a class="brand" href="../../"><img src="../../assets/mark.svg" width="36" height="36" alt="">CheatNotes</a><p>Open-source references for programming, databases, and security.</p><a href="mailto:awjunaid@proton.me">awjunaid@proton.me</a></div><div><h2>Explore</h2><a href="../../#library">Cheat sheets</a><a href="../../#bookmarks">Bookmarks</a><a href="../../about/">About us</a></div><div><h2>Community</h2><a href="../../contribution/">Contribute</a><a href="../../contact/">Contact</a><a href="https://github.com/cheatnotes/cheatnotes">GitHub ↗</a></div><div><h2>Policies</h2><a href="../../privacy-policy/">Privacy policy</a><a href="../../terms-and-conditions/">Terms and conditions</a><a href="https://github.com/cheatnotes/cheatnotes/blob/main/SECURITY.md">Security policy ↗</a></div></div><div class="bottom"><span>© <span id="year">2026</span> Cheat Notes For Dummies</span><div><button id="sharelink">Copy page link</button><a href="#top">Back to top ↑</a></div></div></div></footer><div role="status" id="toast"></div><script defer src="../../assets/common.js"></script>
+<script src="../../assets/vendor/purify.js"></script>
+<script src="../../assets/vendor/marked.js"></script>
+<script src="../../assets/markdown.js"></script>
+<script src="../../assets/reader.js"></script><script>if(location.protocol==='file:')for(const a of document.links){const h=a.getAttribute('href');if(h && /^\.\.?\/[^#]*\/(?:#.*)?$|^\.\.?\/?(?:#.*)?$/.test(h))a.href=h.replace(/\/(?=#|$)/,'/index.html')}</script><script src="../../assets/header.js"></script><script src="../../assets/commands.js"></script><a class="support-fallback" href="https://www.buymeacoffee.com/awjunaid" target="_blank" rel="noopener noreferrer">Buy me a coffee ↗</a>
+<script defer data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="awjunaid" data-description="Support me on Buy me a coffee!" data-message="Support my work and help me create more free cybersecurity, programming, and technical resources." data-color="#FF5F5F" data-position="Right" data-x_margin="18" data-y_margin="18"></script></body></html>
