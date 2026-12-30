@@ -1,0 +1,1391 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="tR05lOekMlvyW2aQhkb6RSHb5uMJy-KS9ENMnnBA7nk" />
+<meta name="msvalidate.01" content="C478675322B3A175B29EBD6032D910E5" />
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TB678975"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qdrant Cheat Sheet | CheatNotes</title>
+<meta name="description" content="Qdrant cheat sheet. Create an in-memory vector collection, rank neighbors by cosine similarity and filter by payload.">
+<link rel="canonical" href="https://cheatnotes.github.io/cheatsheets/qdrant/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="theme-color" content="#f2fcf6">
+<meta name="application-name" content="CheatNotes">
+<meta name="author" content="CheatNotes">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="CheatNotes">
+<meta property="og:url" content="https://cheatnotes.github.io/cheatsheets/qdrant/">
+<meta property="og:title" content="Qdrant Cheat Sheet | CheatNotes">
+<meta property="og:description" content="Qdrant cheat sheet. Create an in-memory vector collection, rank neighbors by cosine similarity and filter by payload.">
+<meta property="og:image" content="https://cheatnotes.github.io/social-images/qdrant.png">
+<meta property="og:image:secure_url" content="https://cheatnotes.github.io/social-images/qdrant.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Qdrant Cheat Sheet by CheatNotes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Qdrant Cheat Sheet | CheatNotes">
+<meta name="twitter:description" content="Qdrant cheat sheet. Create an in-memory vector collection, rank neighbors by cosine similarity and filter by payload.">
+<meta name="twitter:image" content="https://cheatnotes.github.io/social-images/qdrant-twitter.png">
+<meta name="twitter:image:alt" content="Qdrant Cheat Sheet by CheatNotes">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Qdrant Cheat Sheet", "description": "Qdrant cheat sheet. Create an in-memory vector collection, rank neighbors by cosine similarity and filter by payload.", "url": "https://cheatnotes.github.io/cheatsheets/qdrant/", "mainEntityOfPage": "https://cheatnotes.github.io/cheatsheets/qdrant/", "author": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/"}, "image": "https://cheatnotes.github.io/social-images/qdrant.png", "inLanguage": "en", "keywords": ["Qdrant Cheat Sheet", "AI Development", "Qdrant examples", "Qdrant reference"], "articleSection": "AI Development", "publisher": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/", "logo": "https://cheatnotes.github.io/assets/apple-touch-icon.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CheatNotes", "item": "https://cheatnotes.github.io/"}, {"@type": "ListItem", "position": 2, "name": "AI Development", "item": "https://cheatnotes.github.io/#cat-10"}, {"@type": "ListItem", "position": 3, "name": "Qdrant Cheat Sheet", "item": "https://cheatnotes.github.io/cheatsheets/qdrant/"}]}]}</script>
+<link rel="stylesheet" href="../../assets/site.css"><meta name="keywords" content="Qdrant Cheat Sheet, AI Development, Qdrant examples, Qdrant reference"><link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/markdown.css">
+<link rel="stylesheet" href="../../assets/header.css">
+<link rel="stylesheet" href="../../assets/commands.css"></head>
+<body id="top">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TB678975" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<header class="mast"><div class="wrap">
+<a class="brand" href="../../" aria-label="CheatNotes home"><img src="../../assets/mark.svg" width="36" height="36" alt=""><span>Cheat<b>Notes</b></span></a>
+<nav aria-label="Main" id="main-nav"><a id="browse" aria-current="true" href="../../#library"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m16 6 4 14" />
+  <path d="M12 6v14" />
+  <path d="M8 8v12" />
+  <path d="M4 4v16" />
+</svg>Cheat sheets</a><a id="saved" href="../../#bookmarks"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+</svg>Bookmarks<span id="count"></span></a><a  href="../../contribution/">Contribute</a><a id="about" href="../../about/">About</a><a class="reach" href="../../contact/">Contact</a></nav>
+<div class="head-tools"><a class="head-find" aria-label="Search cheat sheets" title="Search cheat sheets" href="../../#find-"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" />
+</svg></a>
+<a class="github" href="https://github.com/cheatnotes/cheatnotes.github.io" target="_blank" rel="noopener" aria-label="GitHub repository"><img src="../../assets/github.svg" width="19" height="19" alt=""><span>GitHub</span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg></a>
+<button class="menu-btn" aria-controls="main-nav" aria-expanded="false" aria-label="Open navigation"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <line x1="4" x2="20" y1="12" y2="12" />
+  <line x1="4" x2="20" y1="6" y2="6" />
+  <line x1="4" x2="20" y1="18" y2="18" />
+</svg></button></div>
+</div></header>
+<main id="reader" data-slug="qdrant">
+<div id="progressline"></div>
+<div class="strip"><div class="crumbs"><a href="../../">Home</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><a href="../../#cat-10">AI Development</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><strong>Qdrant</strong></div>
+<div class="controls"><button id="sides" data-i="docsBtn">Docs</button><button id="tocToggle" data-i="onThisPage">On this page</button><button id="theme">Light</button><button class="settings" data-i="settings">Settings</button></div></div>
+<div class="columns3">
+<aside id="libraryside" aria-label="Cheat sheet navigation"><div class="libhead"><div class="tabbar"><button id="libtab" aria-pressed="true">Library · 182</button><button id="topictab" aria-pressed="false">Topics</button></div><label class="libsearch"><i class="glyph search-icon"></i><input type="search" id="filtertopic" autocomplete="off" aria-label="Search cheat sheets" placeholder="Search sheets…"></label></div><div id="directory"><details data-category="Programming"><summary>Programming<span>27</span></summary><a href="../assembly-language/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../c/"><img src="../../assets/c.svg" width="17" height="17" alt="">C</a><a href="../csharp/"><img src="../../assets/csharp.svg" width="17" height="17" alt="">C#</a><a href="../cpp/"><img src="../../assets/cplusplus.svg" width="17" height="17" alt="">C++</a><a href="../dart/"><img src="../../assets/dart.svg" width="17" height="17" alt="">Dart</a><a href="../erlang/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Erlang</a><a href="../fortran/"><img src="../../assets/icons/sigma.svg" width="17" height="17" alt="">Fortran</a><a href="../go/"><img src="../../assets/go.svg" width="17" height="17" alt="">Go</a><a href="../java/"><img src="../../assets/java.svg" width="17" height="17" alt="">Java</a><a href="../javascript/"><img src="../../assets/javascript.svg" width="17" height="17" alt="">JavaScript</a><a href="../json/"><img src="../../assets/icons/braces.svg" width="17" height="17" alt="">JSON</a><a href="../julia/"><img src="../../assets/icons/orbit.svg" width="17" height="17" alt="">Julia</a><a href="../kotlin/"><img src="../../assets/kotlin.svg" width="17" height="17" alt="">Kotlin</a><a href="../mastering-python/"><img src="../../assets/icons/book-marked.svg" width="17" height="17" alt="">Mastering Python</a><a href="../matlab/"><img src="../../assets/icons/chart-spline.svg" width="17" height="17" alt="">MATLAB</a><a href="../perl/"><img src="../../assets/perl.svg" width="17" height="17" alt="">Perl</a><a href="../php/"><img src="../../assets/php.svg" width="17" height="17" alt="">PHP</a><a href="../powershell-reference/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">PowerShell Essentials</a><a href="../python/"><img src="../../assets/python.svg" width="17" height="17" alt="">Python</a><a href="../r/"><img src="../../assets/icons/chart-scatter.svg" width="17" height="17" alt="">R</a><a href="../ruby/"><img src="../../assets/ruby.svg" width="17" height="17" alt="">Ruby</a><a href="../rust/"><img src="../../assets/rust.svg" width="17" height="17" alt="">Rust</a><a href="../secure-scripting/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">Secure Scripting</a><a href="../swift/"><img src="../../assets/swift.svg" width="17" height="17" alt="">Swift</a><a href="../typescript/"><img src="../../assets/typescript.svg" width="17" height="17" alt="">TypeScript</a><a href="../webassembly/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">WebAssembly</a><a href="../windows-batch/"><img src="../../assets/icons/file-code.svg" width="17" height="17" alt="">Windows Batch</a></details><details data-category="Databases"><summary>Databases<span>13</span></summary><a href="../database-controls/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Hardening</a><a href="../elasticsearch/"><img src="../../assets/elasticsearch.svg" width="17" height="17" alt="">Elasticsearch</a><a href="../mariadb/"><img src="../../assets/mariadb.svg" width="17" height="17" alt="">MariaDB</a><a href="../mongodb/"><img src="../../assets/mongodb.svg" width="17" height="17" alt="">MongoDB</a><a href="../mysql/"><img src="../../assets/mysql.svg" width="17" height="17" alt="">MySQL</a><a href="../nosql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">NoSQL</a><a href="../oracledb/"><img src="../../assets/oracle.svg" width="17" height="17" alt="">Oracle Database</a><a href="../postgresql/"><img src="../../assets/postgresql.svg" width="17" height="17" alt="">PostgreSQL</a><a href="../redis/"><img src="../../assets/redis.svg" width="17" height="17" alt="">Redis</a><a href="../query-design/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">Secure Query Design</a><a href="../sql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">SQL</a><a href="../mssql/"><img src="../../assets/microsoftsqlserver.svg" width="17" height="17" alt="">SQL Server</a><a href="../sqlite/"><img src="../../assets/sqlite.svg" width="17" height="17" alt="">SQLite</a></details><details data-category="Security"><summary>Security<span>25</span></summary><a href="../access-models/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Access Control Models</a><a href="../cryptography/"><img src="../../assets/icons/lock-keyhole.svg" width="17" height="17" alt="">Applied Cryptography</a><a href="../assessment-scope/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Assessment Scope</a><a href="../defensive-tools/"><img src="../../assets/icons/shield-plus.svg" width="17" height="17" alt="">Defensive Security Tools</a><a href="../dependency-audits/"><img src="../../assets/icons/package-check.svg" width="17" height="17" alt="">Dependency Audits</a><a href="../forensic-response/"><img src="../../assets/icons/fingerprint.svg" width="17" height="17" alt="">Forensic Response</a><a href="../framework-controls/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">Framework Security</a><a href="../hardware-controls/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Hardware Protection</a><a href="../js-sql-injection/"><img src="../../assets/icons/file-lock-2.svg" width="17" height="17" alt="">JavaScript SQL Safety</a><a href="../layer-2-security/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Layer 2 Security</a><a href="../layered-controls/"><img src="../../assets/icons/shield.svg" width="17" height="17" alt="">Layered Defenses</a><a href="../osint-ethics/"><img src="../../assets/icons/scale.svg" width="17" height="17" alt="">OSINT Ethics</a><a href="../owasp-checklist/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">OWASP Review Checklist</a><a href="../owasp-concepts/"><img src="../../assets/icons/book-open.svg" width="17" height="17" alt="">OWASP Risk Concepts</a><a href="../owasp-top-10/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">OWASP Top 10</a><a href="../privilege-review/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Privilege Review</a><a href="../responsible-reporting/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Responsible Disclosure</a><a href="../tool-governance/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Security Tool Controls</a><a href="../session-security/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Session Security</a><a href="../startup-audit/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">Startup Auditing</a><a href="../stored-sqli/"><img src="../../assets/icons/database-backup.svg" width="17" height="17" alt="">Stored SQL Injection Prevention</a><a href="../union-sql-injection-attack/"><img src="../../assets/icons/combine.svg" width="17" height="17" alt="">UNION SQL Injection Prevention</a><a href="../web-ctf/"><img src="../../assets/icons/flag.svg" width="17" height="17" alt="">Web CTF Defense</a><a href="../web-assessment/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Web Security Reviews</a><a href="../browser-security/"><img src="../../assets/icons/panels-top-left.svg" width="17" height="17" alt="">XSS Prevention</a></details><details data-category="Computer Science"><summary>Computer Science<span>11</span></summary><a href="../algorithms/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Algorithms &amp; Data Structures</a><a href="../assembly/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../binary-foundations/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Binary Foundations</a><a href="../computer-circuits/"><img src="../../assets/icons/circuit-board.svg" width="17" height="17" alt="">Computer Circuits</a><a href="../hardware/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Hardware</a><a href="../computer-organization/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Organization</a><a href="../computer-vision/"><img src="../../assets/icons/scan-eye.svg" width="17" height="17" alt="">Computer Vision</a><a href="../deep-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Deep Learning</a><a href="../large-language-models/"><img src="../../assets/icons/messages-square.svg" width="17" height="17" alt="">Large Language Models</a><a href="../local-mac/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Local MAC Addresses</a><a href="../machine-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Machine Learning</a></details><details data-category="Infrastructure"><summary>Infrastructure<span>13</span></summary><a href="../cisco-ios/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">Cisco IOS</a><a href="../cloud-systems/"><img src="../../assets/icons/cloud.svg" width="17" height="17" alt="">Cloud Systems</a><a href="../networking/"><img src="../../assets/icons/globe.svg" width="17" height="17" alt="">Computer Networking</a><a href="../container-controls/"><img src="../../assets/icons/container.svg" width="17" height="17" alt="">Container Security</a><a href="../devops/"><img src="../../assets/icons/infinity.svg" width="17" height="17" alt="">DevOps Engineering</a><a href="../industrial-security/"><img src="../../assets/icons/factory.svg" width="17" height="17" alt="">Industrial Security</a><a href="../ip-headers/"><img src="../../assets/icons/layers.svg" width="17" height="17" alt="">IP Packet Headers</a><a href="../network-boundaries/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Network Boundaries</a><a href="../service-ports/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Network Service Ports</a><a href="../tcp-ip/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">TCP/IP</a><a href="../tcpdump/"><img src="../../assets/icons/cable.svg" width="17" height="17" alt="">tcpdump</a><a href="../windows-cmd/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Windows CMD</a><a href="../wireshark/"><img src="../../assets/icons/activity.svg" width="17" height="17" alt="">Wireshark Filters</a></details><details data-category="Further Reading"><summary>Further Reading<span>8</span></summary><a href="../arp-defense/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">ARP Defense</a><a href="../database-systems/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Systems</a><a href="../kali-administration/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Kali Linux Administration</a><a href="../quantum-foundations/"><img src="../../assets/icons/atom.svg" width="17" height="17" alt="">Quantum Mechanics</a><a href="../search-operators/"><img src="../../assets/icons/search.svg" width="17" height="17" alt="">Search Operators</a><a href="../security-reporting/"><img src="../../assets/icons/file-check-2.svg" width="17" height="17" alt="">Security Assessment Reporting</a><a href="../social-engineering-defense/"><img src="../../assets/icons/users-round.svg" width="17" height="17" alt="">Social Engineering Defense</a><a href="../human-brain/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">The Human Brain</a></details><details data-category="Frameworks"><summary>Frameworks<span>20</span></summary><a href="../angular/"><img src="../../assets/icons/fw-angular.svg" width="17" height="17" alt="">Angular</a><a href="../aspnet-core/"><img src="../../assets/icons/fw-aspnet-core.svg" width="17" height="17" alt="">ASP.NET Core</a><a href="../astro/"><img src="../../assets/icons/fw-astro.svg" width="17" height="17" alt="">Astro</a><a href="../django/"><img src="../../assets/icons/fw-django.svg" width="17" height="17" alt="">Django</a><a href="../express/"><img src="../../assets/icons/fw-express.svg" width="17" height="17" alt="">Express.js</a><a href="../fastapi/"><img src="../../assets/icons/fw-fastapi.svg" width="17" height="17" alt="">FastAPI</a><a href="../fastify/"><img src="../../assets/icons/fw-fastify.svg" width="17" height="17" alt="">Fastify</a><a href="../flask/"><img src="../../assets/icons/fw-flask.svg" width="17" height="17" alt="">Flask</a><a href="../flutter/"><img src="../../assets/icons/fw-flutter.svg" width="17" height="17" alt="">Flutter</a><a href="../laravel/"><img src="../../assets/icons/fw-laravel.svg" width="17" height="17" alt="">Laravel</a><a href="../nestjs/"><img src="../../assets/icons/fw-nestjs.svg" width="17" height="17" alt="">NestJS</a><a href="../nextjs/"><img src="../../assets/icons/fw-nextjs.svg" width="17" height="17" alt="">Next.js</a><a href="../nuxt/"><img src="../../assets/icons/fw-nuxt.svg" width="17" height="17" alt="">Nuxt</a><a href="../react/"><img src="../../assets/icons/fw-react.svg" width="17" height="17" alt="">React</a><a href="../rails/"><img src="../../assets/icons/fw-rails.svg" width="17" height="17" alt="">Ruby on Rails</a><a href="../solidjs/"><img src="../../assets/icons/fw-solidjs.svg" width="17" height="17" alt="">SolidJS</a><a href="../spring-boot/"><img src="../../assets/icons/fw-spring-boot.svg" width="17" height="17" alt="">Spring Boot</a><a href="../svelte/"><img src="../../assets/icons/fw-svelte.svg" width="17" height="17" alt="">Svelte</a><a href="../sveltekit/"><img src="../../assets/icons/fw-sveltekit.svg" width="17" height="17" alt="">SvelteKit</a><a href="../vue/"><img src="../../assets/icons/fw-vue.svg" width="17" height="17" alt="">Vue.js</a></details><details data-category="DevOps Tools"><summary>DevOps Tools<span>20</span></summary><a href="../ansible/"><img src="../../assets/icons/ops-ansible.svg" width="17" height="17" alt="">Ansible</a><a href="../argo-cd/"><img src="../../assets/icons/ops-argo-cd.svg" width="17" height="17" alt="">Argo CD</a><a href="../caddy/"><img src="../../assets/icons/ops-caddy.svg" width="17" height="17" alt="">Caddy</a><a href="../circleci/"><img src="../../assets/icons/ops-circleci.svg" width="17" height="17" alt="">CircleCI</a><a href="../docker/"><img src="../../assets/icons/ops-docker.svg" width="17" height="17" alt="">Docker</a><a href="../git/"><img src="../../assets/icons/ops-git.svg" width="17" height="17" alt="">Git</a><a href="../github-actions/"><img src="../../assets/icons/ops-github-actions.svg" width="17" height="17" alt="">GitHub Actions</a><a href="../gitlab-ci/"><img src="../../assets/icons/ops-gitlab-ci.svg" width="17" height="17" alt="">GitLab CI/CD</a><a href="../grafana/"><img src="../../assets/icons/ops-grafana.svg" width="17" height="17" alt="">Grafana</a><a href="../helm/"><img src="../../assets/icons/ops-helm.svg" width="17" height="17" alt="">Helm</a><a href="../jenkins/"><img src="../../assets/icons/ops-jenkins.svg" width="17" height="17" alt="">Jenkins</a><a href="../kubernetes/"><img src="../../assets/icons/ops-kubernetes.svg" width="17" height="17" alt="">Kubernetes</a><a href="../nginx/"><img src="../../assets/icons/ops-nginx.svg" width="17" height="17" alt="">NGINX</a><a href="../opentelemetry/"><img src="../../assets/icons/ops-opentelemetry.svg" width="17" height="17" alt="">OpenTelemetry</a><a href="../opentofu/"><img src="../../assets/icons/ops-opentofu.svg" width="17" height="17" alt="">OpenTofu</a><a href="../podman/"><img src="../../assets/icons/ops-podman.svg" width="17" height="17" alt="">Podman</a><a href="../prometheus/"><img src="../../assets/icons/ops-prometheus.svg" width="17" height="17" alt="">Prometheus</a><a href="../pulumi/"><img src="../../assets/icons/ops-pulumi.svg" width="17" height="17" alt="">Pulumi</a><a href="../terraform/"><img src="../../assets/icons/ops-terraform.svg" width="17" height="17" alt="">Terraform</a><a href="../traefik/"><img src="../../assets/icons/ops-traefik.svg" width="17" height="17" alt="">Traefik</a></details><details data-category="Cloud"><summary>Cloud<span>20</span></summary><a href="../linode/"><img src="../../assets/icons/cl-linode.svg" width="17" height="17" alt="">Akamai Linode</a><a href="../alibaba-cloud/"><img src="../../assets/icons/cl-alibaba-cloud.svg" width="17" height="17" alt="">Alibaba Cloud</a><a href="../aws/"><img src="../../assets/icons/cl-aws.svg" width="17" height="17" alt="">AWS</a><a href="../backblaze/"><img src="../../assets/icons/cl-backblaze.svg" width="17" height="17" alt="">Backblaze B2</a><a href="../cloudflare/"><img src="../../assets/icons/cl-cloudflare.svg" width="17" height="17" alt="">Cloudflare Workers</a><a href="../digitalocean/"><img src="../../assets/icons/cl-digitalocean.svg" width="17" height="17" alt="">DigitalOcean</a><a href="../firebase/"><img src="../../assets/icons/cl-firebase.svg" width="17" height="17" alt="">Firebase Hosting</a><a href="../google-cloud/"><img src="../../assets/icons/cl-google-cloud.svg" width="17" height="17" alt="">Google Cloud</a><a href="../hetzner/"><img src="../../assets/icons/cl-hetzner.svg" width="17" height="17" alt="">Hetzner Cloud</a><a href="../ibm-cloud/"><img src="../../assets/icons/cl-ibm-cloud.svg" width="17" height="17" alt="">IBM Cloud</a><a href="../azure/"><img src="../../assets/icons/cl-azure.svg" width="17" height="17" alt="">Microsoft Azure</a><a href="../netlify/"><img src="../../assets/icons/cl-netlify.svg" width="17" height="17" alt="">Netlify</a><a href="../openstack/"><img src="../../assets/icons/cl-openstack.svg" width="17" height="17" alt="">OpenStack</a><a href="../oracle-cloud/"><img src="../../assets/icons/cl-oracle-cloud.svg" width="17" height="17" alt="">Oracle Cloud Infrastructure</a><a href="../railway/"><img src="../../assets/icons/cl-railway.svg" width="17" height="17" alt="">Railway</a><a href="../render/"><img src="../../assets/icons/cl-render.svg" width="17" height="17" alt="">Render</a><a href="../snowflake/"><img src="../../assets/icons/cl-snowflake.svg" width="17" height="17" alt="">Snowflake</a><a href="../supabase/"><img src="../../assets/icons/cl-supabase.svg" width="17" height="17" alt="">Supabase</a><a href="../vercel/"><img src="../../assets/icons/cl-vercel.svg" width="17" height="17" alt="">Vercel</a><a href="../vultr/"><img src="../../assets/icons/cl-vultr.svg" width="17" height="17" alt="">Vultr</a></details><details data-category="AI Development" open><summary>AI Development<span>25</span></summary><a href="../ai-agents/"><img src="../../assets/icons/cl-ai-agents.svg" width="17" height="17" alt="">AI Agents</a><a href="../ai-coding/"><img src="../../assets/icons/cl-ai-coding.svg" width="17" height="17" alt="">AI-Assisted Coding</a><a href="../claude/"><img src="../../assets/icons/ai-claude.svg" width="17" height="17" alt="">Claude API</a><a href="../claude-code/"><img src="../../assets/icons/ai-claude-code.svg" width="17" height="17" alt="">Claude Code</a><a href="../cursor/"><img src="../../assets/icons/ai-cursor.svg" width="17" height="17" alt="">Cursor</a><a href="../gemini/"><img src="../../assets/icons/ai-gemini.svg" width="17" height="17" alt="">Google Gemini API</a><a href="../gradio/"><img src="../../assets/icons/ai-gradio.svg" width="17" height="17" alt="">Gradio</a><a href="../hugging-face/"><img src="../../assets/icons/ai-hugging-face.svg" width="17" height="17" alt="">Hugging Face Transformers</a><a href="../keras/"><img src="../../assets/icons/ai-keras.svg" width="17" height="17" alt="">Keras</a><a href="../langchain/"><img src="../../assets/icons/ai-langchain.svg" width="17" height="17" alt="">LangChain</a><a href="../langgraph/"><img src="../../assets/icons/ai-langgraph.svg" width="17" height="17" alt="">LangGraph</a><a href="../mlflow/"><img src="../../assets/icons/ai-mlflow.svg" width="17" height="17" alt="">MLflow</a><a href="../mcp/"><img src="../../assets/icons/cl-mcp.svg" width="17" height="17" alt="">Model Context Protocol</a><a href="../n8n/"><img src="../../assets/icons/ai-n8n.svg" width="17" height="17" alt="">n8n</a><a href="../ollama/"><img src="../../assets/icons/ai-ollama.svg" width="17" height="17" alt="">Ollama</a><a href="../onnx/"><img src="../../assets/icons/ai-onnx.svg" width="17" height="17" alt="">ONNX Runtime</a><a href="../openai/"><img src="../../assets/icons/ai-openai.svg" width="17" height="17" alt="">OpenAI Responses API</a><a href="../opencv/"><img src="../../assets/icons/ai-opencv.svg" width="17" height="17" alt="">OpenCV</a><a href="../pytorch/"><img src="../../assets/icons/ai-pytorch.svg" width="17" height="17" alt="">PyTorch</a><a href="../qdrant/" aria-current="page" class="current"><img src="../../assets/icons/ai-qdrant.svg" width="17" height="17" alt="">Qdrant</a><a href="../rag/"><img src="../../assets/icons/cl-rag.svg" width="17" height="17" alt="">Retrieval-Augmented Generation</a><a href="../scikit-learn/"><img src="../../assets/icons/ai-scikit-learn.svg" width="17" height="17" alt="">scikit-learn</a><a href="../streamlit/"><img src="../../assets/icons/ai-streamlit.svg" width="17" height="17" alt="">Streamlit</a><a href="../tensorflow/"><img src="../../assets/icons/ai-tensorflow.svg" width="17" height="17" alt="">TensorFlow</a><a href="../token-efficiency/"><img src="../../assets/icons/cl-token-efficiency.svg" width="17" height="17" alt="">Token Efficiency</a></details></div><div id="topiclinks" hidden><a href="#command-guide">Qdrant commands</a><a href="#working-examples">Working examples</a><a href="#requirementstxt">requirements.txt</a><a href="#searchpy">search.py</a><a href="#checkpy">check.py</a><a href="#ref-1-practice-lab">Practice lab</a><a href="#ref-3-qdrant-and-fastembed">Qdrant and FastEmbed</a><a href="#ref-4-qdrant-qdrant-client-overview-fastembed-getting-started">Qdrant · qdrant-client overview / FastEmbed · Getting started</a><a href="#ref-25-fastembed-docs-docs-fastembed-colbert-with-fastembed-fastemb">FastEmbed · Docs · Docs · FastEmbed · Colbert with fastembed · FastEmbed · Fastembed GPU</a><a href="#ref-43-fastembed-fastembed-multi-gpu-fastembed-hindi-tamil-rag-with">FastEmbed · Fastembed multi GPU / FastEmbed · Hindi tamil rag with navarasa7b</a><a href="#ref-53-fastembed-hybrid-search-fastembed-splade-with-fastembed">FastEmbed · Hybrid search / FastEmbed · Splade with fastembed</a><a href="#ref-71-fastembed-binary-quantization-from-scratch-fastembed-retriev">FastEmbed · Binary quantization from scratch / FastEmbed · Retrieval with fastembed</a><a href="#ref-83-fastembed-usage-with-qdrant-client-local-collection">FastEmbed · Usage with qdrant / Client · Local collection</a><a href="#ref-89-client-qdrant-local-client-fastembed-common-client-qdrant-fa">Client · Qdrant local · Client · Fastembed common · Client · Qdrant fastembed</a><a href="#ref-93-client-models-models-text-embedding-sparse-text-embedding">Client · Models · Models · Text embedding · Sparse text embedding</a><a href="#ref-97-late-interaction-text-embedding-image-embedding">Late interaction text embedding · Image embedding</a><a href="#ref-100-sources-and-reuse">Sources and reuse</a></div><small role="status" id="none" hidden data-i="noMatches">No matches.</small></aside>
+<div id="paper"><div class="banner">
+<a class="eyebrow" href="../../#cat-10"><img src="../../assets/icons/ai-qdrant.svg" alt="">AI Development</a><h1>Qdrant Cheat Sheet<span>.</span></h1>
+<p>Create an in-memory vector collection, rank neighbors by cosine similarity and filter by payload.</p>
+<div class="controls"><span class="filetag">HTML</span><a href="README.md"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M10 12.5 8 15l2 2.5" />
+  <path d="m14 12.5 2 2.5-2 2.5" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z" />
+</svg><span data-i="viewSource">View source</span></a><a href="qdrant-cheat-sheet.pdf" download><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <polyline points="7 10 12 15 17 10" />
+  <line x1="12" x2="12" y1="15" y2="3" />
+</svg>PDF</a><a download="qdrant-starter.zip" href="starter.zip">Starter ZIP</a><a href="reference-sources.zip" download>Sources</a><button id="share" data-i="copyLink">Copy link</button><button id="mark">Bookmark</button></div></div>
+
+<div id="docbody" class="markdown-body">
+<!-- POST BODY START -->
+<p>Create an in-memory vector collection, rank neighbors by cosine similarity and filter by payload.</p>
+<p>Use hand-written two-dimensional vectors so every ranking decision is inspectable. No external server or embedding model is needed. The first coordinate represents code and the second represents operations.</p>
+<section id="cli-reference"><h2 id="command-guide">Qdrant commands</h2><p>The included Python examples use isolated memory collections. Server commands require Docker or a separate trusted Qdrant service. Bind test ports to loopback and keep real vectors out of the lab.</p><p>Start in the examples folder from Starter ZIP. Follow the setup steps once, then choose individual Bash commands by task. Check covers diagnostics. Change includes local writes, service actions and inference requests. Remove marks cleanup. Review file paths, permissions and usage costs before running a command.</p><p><a href="https://python-client.qdrant.tech/">Official reference</a> · 32 commands</p><div class="cli-jump"><a href="#working-examples">3 code examples ↓</a><a href="#cli-group-0">Prepare the workspace</a><a href="#cli-group-1">Run the three included examples</a><a href="#cli-group-2">Vector configuration</a><a href="#cli-group-3">Local REST service</a></div><div class="cli-group"><h3 id="cli-group-0">Prepare the workspace</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Use Python 3.12 for the included fixtures. Confirm the interpreter before installing dependencies.</p><pre><code class="language-bash">python --version</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Create a clean environment in the extracted examples folder to avoid dependency conflicts.</p><pre><code class="language-bash">python -m venv .venv</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Select the environment in Bash. Run the remaining Python commands in this shell.</p><pre><code class="language-bash">source .venv/bin/activate</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Verify that the shell resolves Python to the intended virtual environment.</p><pre><code class="language-bash">python -c &#x27;import sys; print(sys.executable)&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Install the direct dependency versions supplied with the examples. Resolve any platform-specific wheel differences before continuing.</p><pre><code class="language-bash">python -m pip install -r requirements.txt</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect the main distribution version, installation path and dependencies.</p><pre><code class="language-bash">python -m pip show qdrant-client</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Detect inconsistent installed package requirements before importing the library.</p><pre><code class="language-bash">python -m pip check</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Smoke-test the import without making an inference request.</p><pre><code class="language-bash">python -c &#x27;from qdrant_client import QdrantClient as Q, models as m; print(&quot;Import OK&quot;)&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Record the full resolved environment in a new file. Review private package URLs before sharing.</p><pre><code class="language-bash">python -m pip freeze &gt; lab-lock.txt</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Compare installed packages with the environment used to reproduce an issue.</p><pre><code class="language-bash">python -m pip list --format=columns</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-1">Run the three included examples</h3><div class="cli-item" data-effect="Change"><p><strong>Change</strong> Check syntax before running the nearest.py example. This does not execute application logic.</p><pre><code class="language-bash">python -m py_compile nearest.py</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Find the closest vector. Point one wins with a score close to one.</p><pre><code class="language-bash">python nearest.py</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Check syntax before running the filter.py example. This does not execute application logic.</p><pre><code class="language-bash">python -m py_compile filter.py</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Combine similarity and payload constraints. Only point two belongs to the selected category.</p><pre><code class="language-bash">python filter.py</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Check syntax before running the pages.py example. This does not execute application logic.</p><pre><code class="language-bash">python -m py_compile pages.py</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Consume scroll pages. Five IDs are emitted once each across three pages.</p><pre><code class="language-bash">python pages.py</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-2">Vector configuration</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect an empty in-process store before creating a collection.</p><pre><code class="language-bash">python -c &#x27;from qdrant_client import QdrantClient as Q, models as m; print(Q(&quot;:memory:&quot;).get_collections())&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> List the metrics supported by this client.</p><pre><code class="language-bash">python -c &#x27;from qdrant_client import QdrantClient as Q, models as m; print([d.value for d in m.Distance])&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Validate a three-dimensional collection definition.</p><pre><code class="language-bash">python -c &#x27;from qdrant_client import QdrantClient as Q, models as m; print(m.VectorParams(size=3,distance=m.Distance.COSINE))&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Validate one point with attached metadata.</p><pre><code class="language-bash">python -c &#x27;from qdrant_client import QdrantClient as Q, models as m; print(m.PointStruct(id=1,vector=[.1,.2],payload={&quot;tag&quot;:&quot;lab&quot;}))&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Review an exact-match payload filter.</p><pre><code class="language-bash">python -c &#x27;from qdrant_client import QdrantClient as Q, models as m; print(m.Filter(must=[m.FieldCondition(key=&quot;tag&quot;,match=m.MatchValue(value=&quot;lab&quot;))]))&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Request an exhaustive comparison for a small evaluation dataset.</p><pre><code class="language-bash">python -c &#x27;from qdrant_client import QdrantClient as Q, models as m; print(m.SearchParams(exact=True))&#x27;</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-3">Local REST service</h3><div class="cli-item" data-effect="Change"><p><strong>Change</strong> Retrieve the server image. Pin a reviewed version for repeatable deployments.</p><pre><code class="language-bash">docker pull qdrant/qdrant</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Launch a disposable REST server with no external listener.</p><pre><code class="language-bash">docker run -d --name vector-lab -p 127.0.0.1:6333:6333 qdrant/qdrant</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Wait for readiness before submitting data.</p><pre><code class="language-bash">curl -fsS http://127.0.0.1:6333/readyz</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> List collections on the local server.</p><pre><code class="language-bash">curl -fsS http://127.0.0.1:6333/collections</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Create a fresh two-dimensional collection.</p><pre><code class="language-bash">curl -fsS -X PUT http://127.0.0.1:6333/collections/lab -H &#x27;Content-Type: application/json&#x27; -d &#x27;{&quot;vectors&quot;:{&quot;size&quot;:2,&quot;distance&quot;:&quot;Cosine&quot;}}&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Insert or replace one fixture point and wait for completion.</p><pre><code class="language-bash">curl -fsS -X PUT &#x27;http://127.0.0.1:6333/collections/lab/points?wait=true&#x27; -H &#x27;Content-Type: application/json&#x27; -d &#x27;{&quot;points&quot;:[{&quot;id&quot;:1,&quot;vector&quot;:[1,0]}]}&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Run a similarity search against the stored vector.</p><pre><code class="language-bash">curl -fsS http://127.0.0.1:6333/collections/lab/points/query -H &#x27;Content-Type: application/json&#x27; -d &#x27;{&quot;query&quot;:[1,0],&quot;limit&quot;:1}&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect recent service diagnostics privately.</p><pre><code class="language-bash">docker logs --tail 30 vector-lab</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Stop the test server before cleanup.</p><pre><code class="language-bash">docker stop vector-lab</code></pre></div>
+<div class="cli-item" data-effect="Remove"><p><strong>Remove</strong> Remove the stopped lab container and its anonymous volumes after confirming all data is disposable.</p><pre><code class="language-bash">docker rm -v vector-lab</code></pre></div>
+</div></section>
+<section class="workshop"><h2 id="working-examples">Working examples</h2><p>Extract Starter ZIP and open the examples directory in a terminal. Each file runs independently with the dependencies described here. Use a fresh folder for scripts that write files. Leave RUN_LIVE and RUN_UI unset for the local tests.</p><p><strong>Install in an isolated Python 3.12 environment</strong></p><pre><code class="language-bash">python -m pip install qdrant-client==1.21.0</code></pre><h3 id="recipe-1">1. Find the closest vector</h3><p>Use an in-memory collection with two orthogonal unit vectors. A query parallel to the first vector should rank it highest under cosine similarity.</p><p>Save as <code>nearest.py</code> and run <code>python nearest.py</code>.</p><pre><code class="language-python">from qdrant_client import QdrantClient, models as m
+
+db = QdrantClient(&quot;:memory:&quot;)
+db.create_collection(&quot;lab&quot;, vectors_config=m.VectorParams(size=2, distance=m.Distance.COSINE))
+db.upsert(&quot;lab&quot;, points=[m.PointStruct(id=1, vector=[1., 0.]),
+                        m.PointStruct(id=2, vector=[0., 1.])])
+hit = db.query_points(&quot;lab&quot;, query=[1., 0.], limit=1).points[0]
+assert hit.id == 1
+print(hit.id, hit.score)</code></pre><blockquote><p><strong>Expected result</strong> · Point one wins with a score close to one.</p></blockquote><h3 id="recipe-2">2. Combine similarity and payload constraints</h3><p>Restrict candidates by a categorical payload before ranking. Even an exact vector match is excluded when its label fails the filter. Production authorization must also be enforced by the application.</p><p>Save as <code>filter.py</code> and run <code>python filter.py</code>.</p><pre><code class="language-python">from qdrant_client import QdrantClient, models as m
+
+db = QdrantClient(&quot;:memory:&quot;)
+db.create_collection(&quot;lab&quot;, vectors_config=m.VectorParams(size=2, distance=m.Distance.DOT))
+points = [m.PointStruct(id=i, vector=[v, 0.], payload={&quot;tag&quot;: tag})
+          for i, v, tag in [(1, 1., &quot;a&quot;), (2, .6, &quot;b&quot;)]]
+db.upsert(&quot;lab&quot;, points=points)
+cond = m.FieldCondition(key=&quot;tag&quot;, match=m.MatchValue(value=&quot;b&quot;))
+result = db.query_points(&quot;lab&quot;, query=[1., 0.], query_filter=m.Filter(must=[cond]))
+assert [p.id for p in result.points] == [2]
+print(result.points[0].payload)</code></pre><blockquote><p><strong>Expected result</strong> · Only point two belongs to the selected category.</p></blockquote><h3 id="recipe-3">3. Consume scroll pages</h3><p>A scroll cursor identifies the next page. Stop when the returned offset is None. Omit vectors to reduce the response size when auditing identifiers.</p><p>Save as <code>pages.py</code> and run <code>python pages.py</code>.</p><pre><code class="language-python">from qdrant_client import QdrantClient, models as m
+
+db = QdrantClient(&quot;:memory:&quot;)
+db.create_collection(&quot;lab&quot;, vectors_config=m.VectorParams(size=2, distance=m.Distance.DOT))
+db.upsert(&quot;lab&quot;, points=[m.PointStruct(id=i, vector=[1., 0.]) for i in range(5)])
+offset, ids = None, []
+while True:
+    points, offset = db.scroll(&quot;lab&quot;, offset=offset, limit=2, with_vectors=False)
+    ids.extend(p.id for p in points)
+    if offset is None:
+        break
+assert ids == list(range(5))
+print(ids)</code></pre><blockquote><p><strong>Expected result</strong> · Five IDs are emitted once each across three pages.</p></blockquote></section>
+<h2 id="quick-reference">Quick reference</h2>
+<table>
+<thead>
+<tr>
+<th>API or concept</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>VectorParams</code></td>
+<td>Dimension and distance metric</td>
+</tr>
+<tr>
+<td><code>PointStruct</code></td>
+<td>ID plus vector and metadata</td>
+</tr>
+<tr>
+<td><code>upsert</code></td>
+<td>Insert or replace a point</td>
+</tr>
+<tr>
+<td><code>query_points</code></td>
+<td>Retrieve nearest matches</td>
+</tr>
+<tr>
+<td><code>Filter</code></td>
+<td>Restrict eligible payloads</td>
+</tr>
+</tbody></table>
+<h2 id="set-up-the-example">Set up the example</h2>
+<p>Extract the Starter ZIP into a new folder. It contains the files shown below and GUIDE.md. Use Python 3.12 and a separate virtual environment. The activation command below uses a POSIX shell. On Windows PowerShell use <code>.\.venv\Scripts\Activate.ps1</code>.</p>
+<pre><code class="language-bash">python -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+</code></pre>
+<h3 id="requirementstxt">requirements.txt</h3>
+<pre><code class="language-text">qdrant-client&gt;=1.13,&lt;2
+</code></pre>
+<h2 id="worked-example">Worked example</h2>
+<h3 id="searchpy"><code>search.py</code></h3>
+<pre><code class="language-python">from qdrant_client import QdrantClient, models as m
+
+db = QdrantClient(":memory:")
+db.create_collection("notes", vectors_config=m.VectorParams(
+    size=2, distance=m.Distance.COSINE))
+rows = [
+    (1, [1.0, 0.0], "Python", "en"),
+    (2, [0.8, 0.2], "Code", "fr"),
+    (3, [0.0, 1.0], "Deploy", "en")
+]
+db.upsert("notes", points=[
+    m.PointStruct(id=i, vector=v, payload={"title": t, "lang": lang})
+    for i, v, t, lang in rows
+])
+
+def find(vector, lang=None):
+    condition = None
+    if lang:
+        condition = m.Filter(must=[m.FieldCondition(
+            key="lang", match=m.MatchValue(value=lang))])
+    return db.query_points("notes", query=vector, query_filter=condition,
+                           limit=3, with_payload=True).points
+
+if __name__ == "__main__":
+    for hit in find([1.0, 0.0]):
+        print(hit.payload["title"], round(hit.score, 3))
+</code></pre>
+<pre><code class="language-bash">python search.py
+</code></pre>
+<p>The first vector points exactly along the query. Expect scores near 1, 0.970 and 0. Filtering by language changes eligibility before the final top matches are returned.</p>
+<h2 id="verify-the-result">Verify the result</h2>
+<h3 id="checkpy"><code>check.py</code></h3>
+<pre><code class="language-python">from search import find
+
+assert [p.id for p in find([1., 0.], "en")] == [1, 3]
+assert [p.id for p in find([1., 0.], "fr")] == [2]
+assert find([1., 0.], "es") == []
+print("Filtered top result", find([0., 1.], "en")[0].payload)
+</code></pre>
+<pre><code class="language-bash">python check.py
+</code></pre>
+<p>The last query rotates toward operations and selects Deploy. A language with no eligible points returns an empty list. Do not silently remove the filter when that happens.</p>
+<h2 id="practice-exercise">Practice exercise</h2>
+<p>Add a point with ID 4 and vector [0.5, 0.5]. Predict its rank before querying. Compare the order for each axis and for the diagonal.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<p><strong>Dimension mismatch</strong> — The query and every stored vector must have exactly two coordinates in this collection.</p>
+<p><strong>Results disappear after restart</strong> — This exercise builds the collection in memory. To persist data use a path and check collection_exists before creating it again.</p>
+<h2 id="official-documentation">Official documentation</h2>
+<p><a href="https://qdrant.tech/documentation/quickstart/">Qdrant reference</a></p>
+
+<h2 id="ref-1-practice-lab">Practice lab</h2>
+<h3 id="ref-2-an-apparently-close-result-disappears">An apparently close result disappears</h3>
+<p>Query the same vector with and without the language constraint. Check payload types and whether the point was overwritten under the same ID. Compare the raw scores before applying any cutoff. Repeat with an empty eligible set.</p>
+<h2 id="ref-3-qdrant-and-fastembed">Qdrant and FastEmbed</h2>
+<p>FastEmbed supplies vectors for the examples below. Use the same embedding model, vector dimensions and distance assumptions on both sides of a search.</p>
+<p>The following sections adapt project documentation. Examples are independent excerpts and may require the surrounding setup in their linked sources.</p>
+<h2 id="ref-4-qdrant-qdrant-client-overview-fastembed-getting-started">Qdrant · qdrant-client overview / FastEmbed · Getting started</h2>
+<h3 id="ref-5-qdrant-qdrant-client-overview">Qdrant · qdrant-client overview</h3>
+<p><a href="https://github.com/qdrant/qdrant-client/blob/master/README.md">Source · qdrant/qdrant-client</a></p>
+<h4 id="ref-6-python-qdrant-client">Python Qdrant Client</h4>
+<p>Client library and SDK for the Qdrant vector search engine.</p>
+<p>Library contains type definitions for all Qdrant API and allows to make both Sync and Async requests.</p>
+<p>Client allows calls for all Qdrant API methods directly. It also provides some additional helper methods for frequently required operations, e.g. initial collection uploading.</p>
+<h4 id="ref-7-features">Features</h4>
+<p>Type hints for all API methods</p>
+<p>Local mode - use same API without running server</p>
+<p>REST and gRPC support</p>
+<h4 id="ref-8-local-mode">Local mode</h4>
+<p>Python client allows you to run same code in local mode without running Qdrant server.</p>
+<p>Simply initialize client like this:</p>
+<pre><code class="language-python">from qdrant_client import QdrantClient
+
+client = QdrantClient(":memory:")
+# or
+client = QdrantClient(path="path/to/db")  # Persists changes to disk
+</code></pre>
+<p>Local mode is useful for development, prototyping and testing.</p>
+<p>You can use it to run tests in your CI/CD pipeline.</p>
+<p>Run it in Colab or Jupyter Notebook, no extra dependencies required. See an example</p>
+<p>When you need to scale, simply switch to server mode.</p>
+<h4 id="ref-9-connect-to-qdrant-server">Connect to Qdrant server</h4>
+<p>To connect to Qdrant server, simply specify host and port:</p>
+<pre><code class="language-python">from qdrant_client import QdrantClient
+
+client = QdrantClient(host="localhost", port=6333)
+# or
+client = QdrantClient(url="http://localhost:6333")
+</code></pre>
+<p>You can run Qdrant server locally with docker:</p>
+<pre><code class="language-bash">docker run -p 6333:6333 qdrant/qdrant:latest
+</code></pre>
+<h4 id="ref-10-connect-to-qdrant-cloud">Connect to Qdrant cloud</h4>
+<p>You can register and use Qdrant Cloud to get a free tier account with 1GB RAM.</p>
+<h4 id="ref-11-inference-api">Inference API</h4>
+<p>Qdrant Client has Inference API that allows to seamlessly create embeddings and use them in Qdrant. Inference API can be used locally with FastEmbed or remotely with models available in Qdrant Cloud.</p>
+<h4 id="ref-12-local-inference-with-fastembed">Local Inference with FastEmbed</h4>
+<p>FastEmbed is a library for creating fast vector embeddings on CPU. It is based on ONNX Runtime and allows to run inference both on CPU and GPU.</p>
+<p>Qdrant Client can use FastEmbed to create embeddings and upload them to Qdrant. This allows to simplify API and make it more intuitive.</p>
+<p>FastEmbed can also utilise GPU for faster embeddings. To enable GPU support, install</p>
+<pre><code class="language-bash">pip install 'qdrant-client[fastembed-gpu]'
+</code></pre>
+<p>In order to set GPU, extend documents from the previous example with <code>options</code>.</p>
+<pre><code class="language-python">models.Document(text="To be computed on GPU", model=model_name, options={"cuda": True})
+</code></pre>
+<p><code>fastembed-gpu</code> and <code>fastembed</code> are mutually exclusive. You can only install one of them. &gt; &gt; If you previously installed <code>fastembed</code>, you might need to start from a fresh environment to install <code>fastembed-gpu</code>.</p>
+<h4 id="ref-13-remote-inference-with-qdrant-cloud">Remote inference with Qdrant Cloud</h4>
+<p>Qdrant Cloud provides a set of predefined models that can be used for inference without a need to install any additional libraries or host models locally. (Currently available only on paid plans.)</p>
+<p>remote inference requires images to be provided as base64 encoded strings or urls</p>
+<h4 id="ref-14-examples">Examples</h4>
+<p>Create a new collection</p>
+<pre><code class="language-python">from qdrant_client.models import Distance, VectorParams
+
+client.create_collection(
+    collection_name="my_collection",
+    vectors_config=VectorParams(size=100, distance=Distance.COSINE),
+)
+</code></pre>
+<p>Insert vectors into a collection</p>
+<pre><code class="language-python">import numpy as np
+
+from qdrant_client.models import PointStruct
+
+vectors = np.random.rand(100, 100)
+# NOTE: consider splitting the data into chunks to avoid hitting the server's payload size limit
+# or use `upload_collection` or `upload_points` methods which handle this for you
+# WARNING: uploading points one-by-one is not recommended due to requests overhead
+client.upsert(
+    collection_name="my_collection",
+    points=[
+        PointStruct(
+            id=idx,
+            vector=vector.tolist(),
+            payload={"color": "red", "rand_number": idx % 10}
+        )
+        for idx, vector in enumerate(vectors)
+    ]
+)
+</code></pre>
+<p>Search for similar vectors</p>
+<pre><code class="language-python">query_vector = np.random.rand(100)
+hits = client.query_points(
+    collection_name="my_collection",
+    query=query_vector,
+    limit=5  # Return 5 closest points
+)
+</code></pre>
+<p>Search for similar vectors with filtering condition</p>
+<h4 id="ref-15-async-client">Async client</h4>
+<p>Starting from version 1.6.1, all python client methods are available in async version.</p>
+<p>Both, gRPC and REST API are supported in async mode. More examples can be found here.</p>
+<h4 id="ref-16-development">Development</h4>
+<p>This project uses git hooks to run code formatters.</p>
+<p>Set up hooks with <code>pre-commit install</code> before making contributions.</p>
+<h3 id="ref-17-fastembed-fastembed-overview">FastEmbed · fastembed overview</h3>
+<p><a href="https://github.com/qdrant/fastembed/blob/main/README.md">Source · qdrant/fastembed</a></p>
+<p>FastEmbed is a lightweight, fast, Python library built for embedding generation. We support popular text models. Please open a GitHub issue if you want us to add a new model.</p>
+<p>The default text embedding (<code>TextEmbedding</code>) model is Flag Embedding, presented in the MTEB leaderboard. It supports "query" and "passage" prefixes for the input text. Here is an example for Retrieval Embedding Generation and how to use FastEmbed with Qdrant.</p>
+<p>Light: FastEmbed is a lightweight library with few external dependencies. We don't require a GPU and don't download GBs of PyTorch dependencies, and instead use the ONNX Runtime. This makes it a great candidate for serverless runtimes like AWS Lambda.</p>
+<p>Fast: FastEmbed is designed for speed. We use the ONNX Runtime, which is faster than PyTorch. We also use data parallelism for encoding large datasets.</p>
+<p>Accurate: FastEmbed is better than OpenAI Ada-002. We also support an ever-expanding set of models, including a few multilingual models.</p>
+<p>To install the FastEmbed library, pip works best. You can install it with or without GPU support:</p>
+<pre><code class="language-bash">pip install fastembed
+
+# or with GPU support
+
+pip install fastembed-gpu
+</code></pre>
+<p>Fastembed supports a variety of models for different tasks and modalities. The list of all the available models can be found here</p>
+<p>Dense text embedding can also be extended with models which are not in the list of supported models.</p>
+<pre><code class="language-python">from fastembed import TextEmbedding
+from fastembed.common.model_description import PoolingType, ModelSource
+
+TextEmbedding.add_custom_model(
+    model="intfloat/multilingual-e5-small",
+    pooling=PoolingType.MEAN,
+    normalization=True,
+    sources=ModelSource(hf="intfloat/multilingual-e5-small"),  # can be used with an `url` to load files from a private storage
+    dim=384,
+    model_file="onnx/model.onnx",  # can be used to load an already supported model with another optimization or quantization, e.g. onnx/model_O4.onnx
+)
+model = TextEmbedding(model_name="intfloat/multilingual-e5-small")
+embeddings = list(model.embed(documents))
+</code></pre>
+<p>Text cross encoders can also be extended with models which are not in the list of supported models.</p>
+<pre><code class="language-python">from fastembed.rerank.cross_encoder import TextCrossEncoder 
+from fastembed.common.model_description import ModelSource
+
+TextCrossEncoder.add_custom_model(
+    model="Xenova/ms-marco-MiniLM-L-4-v2",
+    model_file="onnx/model.onnx",
+    sources=ModelSource(hf="Xenova/ms-marco-MiniLM-L-4-v2"),
+)
+model = TextCrossEncoder(model_name="Xenova/ms-marco-MiniLM-L-4-v2")
+scores = list(model.rerank_pairs(
+    [("What is AI?", "Artificial intelligence is ..."), ("What is ML?", "Machine learning is ..."),]
+))
+</code></pre>
+<p>FastEmbed downloads model files the first time a model is initialized. By default, the cache directory is named <code>fastembed_cache</code> inside the system temporary directory. If that directory is cleaned up between runs, models may need to be downloaded again.</p>
+<p>To use a persistent cache directory, pass <code>cache_dir</code> when creating a model:</p>
+<pre><code class="language-python">import os
+
+from fastembed import TextEmbedding
+
+embedding_model = TextEmbedding(cache_dir=os.path.expanduser("~/.cache/fastembed"))
+</code></pre>
+<p>You can also set the <code>FASTEMBED_CACHE_PATH</code> environment variable to choose the default cache directory for model classes that do not receive an explicit <code>cache_dir</code>:</p>
+<pre><code class="language-bash">export FASTEMBED_CACHE_PATH=$HOME/.cache/fastembed
+</code></pre>
+<p>When running FastEmbed in a container, mount the cache directory as a volume so downloaded model files are kept when the container is recreated. The container user must be able to write to the volume.</p>
+<h4 id="ref-18-offline-loading">Offline loading</h4>
+<p>To prepare a model for a later run without network access, first populate a known cache directory while online:</p>
+<pre><code class="language-python">import os
+from fastembed import TextEmbedding
+
+model_name = "BAAI/bge-small-en-v1.5"
+cache_dir = os.path.expanduser("~/.cache/fastembed")
+
+# This run may download the model into cache_dir.
+model = TextEmbedding(model_name=model_name, cache_dir=cache_dir)
+</code></pre>
+<p>A subsequent run can use the same model and cache without downloading files:</p>
+<pre><code class="language-python">import os
+from fastembed import TextEmbedding
+
+model_name = "BAAI/bge-small-en-v1.5"
+cache_dir = os.path.expanduser("~/.cache/fastembed")
+
+model = TextEmbedding(
+    model_name=model_name,
+    cache_dir=cache_dir,
+    local_files_only=True,
+)
+</code></pre>
+<p>If the required model files are missing from that cache, initialization with <code>local_files_only=True</code> raises a <code>ValueError</code> instead of downloading them.</p>
+<p>For ONNX-backed models, <code>threads</code> sets the number of threads for the ONNX Runtime session in the calling process. With <code>embed(..., parallel=N)</code>, each worker process uses one thread. The CPU memory arena is on by default. FastEmbed releases the arena memory after calls with texts longer than 512 tokens, with batches larger than the default token budget, or with images, so most workloads can keep it on. Calls of shorter texts keep what they used, so the next call doesn't allocate it again. Set <code>enable_cpu_mem_arena=False</code> to turn the arena off. Benchmark runtime settings with your workload.</p>
+<pre><code class="language-python">from fastembed import TextEmbedding
+
+model = TextEmbedding(
+    model_name="BAAI/bge-small-en-v1.5",
+    threads=4,
+)
+</code></pre>
+<p>FastEmbed supports running on GPU devices. It requires installation of the <code>fastembed-gpu</code> package.</p>
+<p>Check our example for detailed instructions: CUDA 12 and 13, installing CUDA and cuDNN from pip, and troubleshooting of the common issues.</p>
+<h4 id="ref-19-on-apple-silicon">On Apple Silicon</h4>
+<p>The first load compiles the model for each length in <code>coreml_lengths</code> and caches it in <code>cache_dir</code>. This can take a few minutes for larger models. The default <code>cache_dir</code> is in the temporary directory, which macOS clears after a few days without use, so pass your own to keep the compiled models. With <code>lazy_load=True</code>, each length compiles on first use or on <code>warmup()</code>. Image models compile once, without lengths.</p>
+<p>Models without CoreML support run on the CPU, with a warning. So do batches of fewer than 4 texts or images, such as single queries, and texts longer than the largest length. Each length takes memory and disk space, so pick lengths that fit your data.</p>
+<h4 id="ref-20-usage-with-qdrant">Usage with Qdrant</h4>
+<p>You might have to use quotes <code>pip install 'qdrant-client[fastembed]'</code> on zsh.</p>
+<h3 id="ref-21-fastembed-getting-started">FastEmbed · Getting started</h3>
+<p><a href="https://github.com/qdrant/fastembed/blob/main/docs/Getting%20Started.ipynb">Source · qdrant/fastembed</a></p>
+<p>Here you will learn how to use the fastembed package to embed your data into a vector space. The package is designed to be easy to use and fast. It is built on top of the ONNX standard, which allows for fast inference on a variety of hardware (called Runtimes in ONNX).</p>
+<h4 id="ref-22-quick-start">Quick Start</h4>
+<p>The fastembed package is designed to be easy to use. We'll be using <code>TextEmbedding</code> class. It takes a list of strings as input and returns a generator of vectors.</p>
+<p>💡 You can learn more about generators from Python Wiki</p>
+<pre><code class="language-python">!pip install -Uqq fastembed
+</code></pre>
+<p>💡 Why do we use generators? &gt; &gt; We use them to save memory mostly. Instead of loading all the vectors into memory, we can load them one by one. This is useful when you have a large dataset and you don't want to load all the vectors at once.</p>
+<pre><code class="language-python">embeddings_generator = embedding_model.embed(documents)
+
+for doc, vector in zip(documents, embeddings_generator):
+    print("Document:", doc)
+    print(f"Vector of type: {type(vector)} with shape: {vector.shape}")
+</code></pre>
+<p>We're using BAAI/bge-small-en-v1.5 a state of the art Flag Embedding model. The model does better than OpenAI text-embedding-ada-002. We've made it even faster by converting it to ONNX format and quantizing the model for you.</p>
+<h4 id="ref-23-format-of-the-document-list">Format of the Document List</h4>
+<p>List of Strings: Your documents must be in a list, and each document must be a string</p>
+<p>Queries: Add "query:" at the beginning of each query string</p>
+<p>Passages: Add "passage:" at the beginning of each passage string</p>
+<h4 id="ref-24-beyond-the-default-model">Beyond the default model</h4>
+<p>The default model is built for speed and efficiency. If you need a more accurate model, you can use the <code>TextEmbedding</code> class to load any model from our list of available models. You can find the list of available models using <code>TextEmbedding.list_supported_models()</code>.</p>
+<pre><code class="language-python">multilingual_large_model = TextEmbedding("intfloat/multilingual-e5-large")
+</code></pre>
+<p>Next: Checkout how to use FastEmbed with Qdrant for similarity search: FastEmbed with Qdrant</p>
+<h2 id="ref-25-fastembed-docs-docs-fastembed-colbert-with-fastembed-fastemb">FastEmbed · Docs · Docs · FastEmbed · Colbert with fastembed · FastEmbed · Fastembed GPU</h2>
+<h3 id="ref-26-fastembed-docs-docs">FastEmbed · Docs · Docs</h3>
+<p><a href="https://github.com/qdrant/fastembed/blob/main/docs/index.md">Source · qdrant/fastembed</a></p>
+<p>ONNX Runtime for inference</p>
+<p>Better than OpenAI Ada-002</p>
+<p>Default is Flag Embedding, which has shown good results on the MTEB leaderboard</p>
+<p>List of supported models - including multilingual models</p>
+<p>Here is an example for Retrieval Embedding Generation and how to use FastEmbed with Qdrant.</p>
+<p>To install the FastEmbed library, pip works:</p>
+<pre><code class="language-bash">pip install fastembed
+</code></pre>
+<h4 id="ref-27-usage-with-qdrant">Usage with Qdrant</h4>
+<p>Might have to use <code>pip install 'qdrant-client[fastembed]'</code> on zsh.</p>
+<h3 id="ref-28-fastembed-colbert-with-fastembed">FastEmbed · Colbert with fastembed</h3>
+<p><a href="https://github.com/qdrant/fastembed/blob/main/docs/examples/ColBERT_with_FastEmbed.ipynb">Source · qdrant/fastembed</a></p>
+<h4 id="ref-29-late-interaction-text-embedding-models">Late Interaction Text Embedding Models</h4>
+<p>As of version 0.3.0 FastEmbed supports Late Interaction Text Embedding Models and currently available with one of the most popular embedding model of the family - ColBERT.</p>
+<p>Late Interaction Text Embedding Model is a kind of information retrieval model which performs query and documents interactions at the scoring stage. In order to better understand it, we can compare it to the models without interaction. For instance, if you take a sentence-transformer model, compute embeddings for your documents, compute embeddings for your queries, and just compare them by cosine similarity, then you're retrieving points without interaction.</p>
+<p>there is no interaction between queries and documents at the early stage (embedding generation) nor at the late stage (during scoring).</p>
+<p>we are trying to encapsulate all the document information in only one pooled embedding, and obviously, some information might be lost.</p>
+<p>Late Interaction Text Embedding models are trying to address it by computing embeddings for each token in queries and documents, and then finding the most similar ones via model specific operation, e.g. ColBERT (Contextual Late Interaction over BERT) uses MaxSim operation. With this approach we can have not only a better representation of the documents, but also make queries and documents more aware one of another.</p>
+<h4 id="ref-30-colbert-in-fastembed">ColBERT in FastEmbed</h4>
+<p>FastEmbed provides a simple way to use ColBERT model, similar to the ones it has with <code>TextEmbedding</code>.</p>
+<pre><code class="language-python">from fastembed import LateInteractionTextEmbedding
+
+LateInteractionTextEmbedding.list_supported_models()
+</code></pre>
+<p>NOTE*: ColBERT computes query and documents embeddings differently, make sure to use the corresponding methods.</p>
+<pre><code class="language-python">document_embeddings = list(
+    embedding_model.embed(documents)
+)  # embed and qury_embed return generators,
+# which we need to evaluate by writing them to a list
+query_embeddings = list(embedding_model.query_embed(queries))
+</code></pre>
+<p>Don't worry about query embeddings having the bigger shape in this case. ColBERT authors recommend to pad queries with [MASK] tokens to 32 tokens. They also recommends to truncate queries to 32 tokens, however we don't do that in FastEmbed, so you can put some straight into the queries.</p>
+<h4 id="ref-31-maxsim-operator">MaxSim operator</h4>
+<p>Qdrant will support ColBERT as of the next version (v1.10), however, at the moment, you can compute embedding similarities manually.</p>
+<h4 id="ref-32-use-case-recommendation">Use-case recommendation</h4>
+<p>Despite ColBERT allows to compute embeddings independently and spare some workload offline, it still computes more resources than no interaction models. Due to this, it might be more reasonable to use ColBERT not as a first-stage retriever, but as a re-ranker.</p>
+<p>The first-stage retriever would then be a no-interaction model, which e.g. retrieves first 100 or 500 examples, and leave the final ranking to the ColBERT model.</p>
+<pre><code class="language-python">
+</code></pre>
+<h3 id="ref-33-fastembed-fastembed-gpu">FastEmbed · Fastembed GPU</h3>
+<p><a href="https://github.com/qdrant/fastembed/blob/main/docs/examples/FastEmbed_GPU.ipynb">Source · qdrant/fastembed</a></p>
+<h4 id="ref-34-fastembed-on-gpu">FastEmbed on GPU</h4>
+<p>As of version 0.2.7 FastEmbed supports GPU acceleration.</p>
+<p>This notebook covers the installation process and usage of fastembed on GPU.</p>
+<h4 id="ref-35-installation">Installation</h4>
+<p>Fastembed depends on <code>onnxruntime</code> and inherits its scheme of GPU support.</p>
+<p>In order to use GPU with onnx models, you would need to have <code>onnxruntime-gpu</code> package, which substitutes all the <code>onnxruntime</code> functionality. Fastembed mimics this behavior and requires <code>fastembed-gpu</code> package to be installed.</p>
+<pre><code class="language-python">!pip install fastembed-gpu
+</code></pre>
+<p><code>onnxruntime-gpu</code> and <code>onnxruntime</code> can't be installed in the same environment. If you have <code>onnxruntime</code> installed, you would need to uninstall it before installing <code>onnxruntime-gpu</code>. Same is true for <code>fastembed</code> and <code>fastembed-gpu</code>.</p>
+<h4 id="ref-36-cuda-and-cudnn">CUDA and cuDNN</h4>
+<p>With cuDNN from pip, both need a Turing GPU (compute capability 7.5) or newer: cuDNN 9.11 and CUDA 13 dropped older GPUs.</p>
+<p>The <code>cuda</code> and <code>cudnn</code> extras of <code>onnxruntime-gpu</code> install both libraries from pip, and FastEmbed loads them before it creates a CUDA session, so you don't need a CUDA toolkit or <code>LD_LIBRARY_PATH</code>. With a driver of 580 or newer:</p>
+<pre><code class="language-python">!pip install -U fastembed-gpu "onnxruntime-gpu[cuda,cudnn]" -qqq
+</code></pre>
+<p>With an older driver, stay on CUDA 12 by keeping <code>onnxruntime-gpu</code> below 1.27. Use 1.24.4 or newer, which runs several models faster on the GPU (embeddinggemma-300m 4 to 7 times).</p>
+<pre><code class="language-python">!pip install fastembed-gpu "onnxruntime-gpu[cuda,cudnn]&gt;=1.24.4,&lt;1.27" -qqq
+</code></pre>
+<h4 id="ref-37-cuda-11-x-support">CUDA 11.x support</h4>
+<p><code>onnxruntime-gpu</code> supports CUDA 11 up to 1.20.1, which is available from the CUDA 11 package feed:</p>
+<pre><code class="language-python">!pip install onnxruntime-gpu -i https://aiinfra.pkgs.visualstudio.com/PublicPackages/_packaging/onnxruntime-cuda-11/pypi/simple/ -qq
+</code></pre>
+<p>Older FastEmbed versions suggested <code>pip install onnxruntime-gpu --extra-index-url</code> with the CUDA 12 package feed. pip installs the newest version from any index, so that command now installs the CUDA 13 build from PyPI.</p>
+<h4 id="ref-38-cuda-drivers">CUDA drivers</h4>
+<p>FastEmbed does not include NVIDIA drivers. With the pip extras above, the driver is all you need. Without them, install CUDA and cuDNN 9 yourself, as listed in the CUDA Execution Provider requirements, and make sure their libraries are on <code>LD_LIBRARY_PATH</code>.</p>
+<p>Without the pip extras, the CUDA toolkit for your <code>onnxruntime-gpu</code> (CUDA 12.x or 13.x) has to be installed if it hasn't yet been set up.</p>
+<h4 id="ref-39-example-of-setting-up-cuda-12-x-on-ubuntu-22-04">Example of setting up CUDA 12.x on Ubuntu 22.04</h4>
+<p>Make sure to download an archive which has been created for your particular platform, CPU architecture and OS distribution.</p>
+<p>For Ubuntu 22.04 with x86_64 CPU architecture the following archive has to be downloaded.</p>
+<p>Specific CUDA libraries can be found in the meta packages section in the CUDA installation guide.</p>
+<p>When installing CUDA, the environment variable might not be set by default. Make sure to add the following line to your environment variables:</p>
+<pre><code class="language-bash">LD_LIBRARY_PATH=/usr/local/cuda/lib64:$LD_LIBRARY_PATH
+</code></pre>
+<p>This will ensure that the CUDA libraries are properly linked.</p>
+<h4 id="ref-40-cudnn-9-x">CuDNN 9.x</h4>
+<p>CuDNN 9.x library can be installed via the following archive.</p>
+<h4 id="ref-41-example-of-setting-up-cudnn-9-x-on-ubuntu-22-04">Example of setting up CuDNN 9.x on Ubuntu 22.04</h4>
+<p>When installing CuDNN, you can choose a specific version, cudnn-cuda-12 or cudnn-cuda-13</p>
+<h4 id="ref-42-common-issues">Common issues</h4>
+<p>CUDA library is not installed:</p>
+<pre><code class="language-bash">FAIL : Failed to load library libonnxruntime_providers_cuda.so with error: libcublasLt.so.x: cannot open shared object file: No such file or directory
+</code></pre>
+<p>CuDNN library is not installed:</p>
+<pre><code class="language-bash">FAIL : Failed to load library libonnxruntime_providers_cuda.so with error: libcudnn.so.x: cannot open shared object file: No such file or directory
+</code></pre>
+<p>CUDA library path is not set:</p>
+<pre><code class="language-bash">FAIL : Failed to load library libonnxruntime_providers_cuda.so with error: libcufft.so.x: failed to map segment from shared object
+</code></pre>
+<p><code>nvidia-smi</code> shows the newest CUDA version the driver supports, and FastEmbed's warning names the CUDA version <code>onnxruntime-gpu</code> is built for. Install the CUDA 12 build, <code>pip install "onnxruntime-gpu[cuda,cudnn]&amp;gt;=1.21,&amp;lt;1.27"</code>, or update the driver. Then restart the kernel and create the model again.</p>
+<h2 id="ref-43-fastembed-fastembed-multi-gpu-fastembed-hindi-tamil-rag-with">FastEmbed · Fastembed multi GPU / FastEmbed · Hindi tamil rag with navarasa7b</h2>
+<h3 id="ref-44-fastembed-fastembed-multi-gpu">FastEmbed · Fastembed multi GPU</h3>
+<p><a href="https://github.com/qdrant/fastembed/blob/main/docs/examples/FastEmbed_Multi_GPU.ipynb">Source · qdrant/fastembed</a></p>
+<h4 id="ref-45-prerequisites">Prerequisites</h4>
+<p>Refer to this tutorial if you have issues with GPU dependencies</p>
+<p>Access to a multi-GPU server</p>
+<h4 id="ref-46-multi-gpu-using-cuda-argument-with-textembedding-model">Multi-GPU using cuda argument with TextEmbedding Model</h4>
+<p><code>device_ids=[0, 1]</code> specifies GPUs to use. Replace <code>[0, 1]</code> with available GPU IDs.</p>
+<p><code>parallel</code>: This parameter enables multi-GPU support by spawning child processes for each GPU specified in device_ids. To ensure proper utilization, the value of <code>parallel</code> must match the number of GPUs in device_ids. If using a single GPU, this parameter is not necessary.</p>
+<p><code>lazy_load</code>: Enabling <code>lazy_load</code> prevents redundant memory usage. Without <code>lazy_load</code>, the model is initially loaded into the memory of the first GPU by the main process. When child processes are spawned for each GPU, the model is reloaded on the first GPU, causing redundant memory consumption and inefficiencies.</p>
+<h3 id="ref-47-fastembed-fastembed-vs-hf-comparison">FastEmbed · Fastembed vs hf comparison</h3>
+<p><a href="https://github.com/qdrant/fastembed/blob/main/docs/examples/FastEmbed_vs_HF_Comparison.ipynb">Source · qdrant/fastembed</a></p>
+<p>Comparing the performance of Huggingface's 🤗 Transformers and ⚡ FastEmbed️ on a simple task on the following machine: Apple M2 Max, 32 GB RAM.</p>
+<p>Importing the necessary libraries for this comparison.</p>
+<pre><code class="language-python">!pip install matplotlib transformers torch -qq
+</code></pre>
+<p>data is a list of strings, each string is a document.</p>
+<pre><code class="language-python">documents: list[str] = [
+    "Chandrayaan-3 is India's third lunar mission",
+    "It aimed to land a rover on the Moon's surface - joining the US, China and Russia",
+    "The mission is a follow-up to Chandrayaan-2, which had partial success",
+    "Chandrayaan-3 will be launched by the Indian Space Research Organisation (ISRO)",
+    "The estimated cost of the mission is around $35 million",
+    "It will carry instruments to study the lunar surface and atmosphere",
+    "Chandrayaan-3 landed on the Moon's surface on 23rd August 2023",
+    "It consists of a lander named Vikram and a rover named Pragyan similar to Chandrayaan-2. Its propulsion module would act like an orbiter.",
+    "The propulsion module carries the lander and rover configuration until the spacecraft is in a 100-kilometre (62 mi) lunar orbit",
+    "The mission used GSLV Mk III rocket for its launch",
+    "Chandrayaan-3 was launched from the Satish Dhawan Space Centre in Sriharikota",
+    "Chandrayaan-3 was launched earlier in the year 2023",
+]
+len(documents)
+</code></pre>
+<p>We'll be using the Huggingface Transformers with PyTorch library to generate embeddings. We'll be using the same model across both libraries for a fair(er?) comparison.</p>
+<pre><code class="language-python">class HF:
+    """
+    HuggingFace Transformer implementation of FlagEmbedding
+    """
+
+    def __init__(self, model_id: str) -&gt; None:
+        self.model = AutoModel.from_pretrained(model_id)
+        self.tokenizer = AutoTokenizer.from_pretrained(model_id)
+
+    def embed(self, texts: list[str]):
+        encoded_input = self.tokenizer(
+            texts, max_length=512, padding=True, truncation=True, return_tensors="pt"
+        )
+        model_output = self.model(**encoded_input)
+        sentence_embeddings = model_output[0][:, 0]
+        sentence_embeddings = F.normalize(sentence_embeddings)
+        return sentence_embeddings
+
+
+model_id = "BAAI/bge-small-en-v1.5"
+hf = HF(model_id=model_id)
+hf.embed(documents).shape
+</code></pre>
+<p>Sorry, don't have a lot to set up here. We'll be using the default model, which is Flag Embedding, same as the Huggingface model.</p>
+<pre><code class="language-python">embedding_model = TextEmbedding(model_name=model_id)
+</code></pre>
+<p>Let's run the comparison and see the results.</p>
+<p>This is a very important question. Let's see if the embeddings are the same.</p>
+<pre><code class="language-python">def calculate_cosine_similarity(embeddings1: Tensor, embeddings2: Tensor) -&gt; float:
+    """
+    Calculate cosine similarity between two sets of embeddings
+    """
+    return F.cosine_similarity(embeddings1, embeddings2).mean().item()
+
+
+calculate_cosine_similarity(hf.embed(documents), Tensor(list(embedding_model.embed(documents))))
+</code></pre>
+<p>This indicates the embeddings are quite close to each with a cosine similarity of 0.99 for BAAI/bge-small-en and 0.92 for BAAI/bge-small-en-v1.5. This gives us confidence that the embeddings are the same and we are not sacrificing accuracy for speed.</p>
+<h3 id="ref-48-fastembed-hindi-tamil-rag-with-navarasa7b">FastEmbed · Hindi tamil rag with navarasa7b</h3>
+<p><a href="https://github.com/qdrant/fastembed/blob/main/docs/examples/Hindi_Tamil_RAG_with_Navarasa7B.ipynb">Source · qdrant/fastembed</a></p>
+<h4 id="ref-49-hindi-and-tamil-question-answer-rag">Hindi and Tamil Question Answer / RAG</h4>
+<p>In this notebook, we use new Navarasa LLMs from TeluguLLM to create a Hindi and Tamil Question Answering system. Since we're using a 7B model with PEFT, this notebook is run on Google Colab with an A100. If you're working with a smaller machine, I'd encourage to try the 2B model instead.</p>
+<pre><code class="language-python">!pip install -U fastembed datasets qdrant-client peft transformers accelerate bitsandbytes -qq
+</code></pre>
+<h4 id="ref-50-setting-up">Setting Up</h4>
+<p>We'll download the dataset, our LLM model weights and embedding model weights next</p>
+<pre><code class="language-python">embedding_model = "sentence-transformers/paraphrase-multilingual-mpnet-base-v2"
+model_id = "Telugu-LLM-Labs/Indic-gemma-2b-finetuned-sft-Navarasa"
+</code></pre>
+<p>This dataset has questions and contexts which have corresponding answers. The answers must be found by the LLM. This is an extractive Question Answering problem.</p>
+<p>In order to do this, we'll setup an embedding model from FastEmbed. And then add it to Qdrant in memory mode, which is powered by Numpy.</p>
+<pre><code class="language-python">embedding_model = TextEmbedding(model_name=embedding_model)
+</code></pre>
+<p>We'll use the 7B model here, the 2B model isn't great and was suffering from reading comprehension challenges.</p>
+<h4 id="ref-51-downloading-the-navarasa-llm">Downloading the Navarasa LLM</h4>
+<p>We'll download the Navarasa LLM from TeluguLLM-Labs. This is a 7B model with PEFT.</p>
+<pre><code class="language-python">model = AutoPeftModelForCausalLM.from_pretrained(
+    model_id,
+    load_in_4bit=False,
+    token=hf_token,
+)
+tokenizer = AutoTokenizer.from_pretrained(model_id)
+</code></pre>
+<h4 id="ref-52-selecting-a-question">Selecting a Question</h4>
+<p>I've randomly selected a question here, with a specific and we then find the answer to it. We have the correct answer for it too -- so we can compare the two when you run the code.</p>
+<pre><code class="language-python">idx = 997
+
+question = questions[idx]
+print(question)
+search_context = search_client.search(
+    query_vector=embed_text(question), collection_name="hindi_tamil_contexts", limit=2
+)
+</code></pre>
+<h2 id="ref-53-fastembed-hybrid-search-fastembed-splade-with-fastembed">FastEmbed · Hybrid search / FastEmbed · Splade with fastembed</h2>
+<h3 id="ref-54-fastembed-hybrid-search">FastEmbed · Hybrid search</h3>
+<p><a href="https://github.com/qdrant/fastembed/blob/main/docs/examples/Hybrid_Search.ipynb">Source · qdrant/fastembed</a></p>
+<p>This notebook demonstrates the usage of Hybrid Search with FastEmbed &amp; Qdrant.</p>
+<p>Setup: Download and install the required dependencies</p>
+<p>Preview data: Load and preview the data</p>
+<p>Create Sparse Embeddings: Create SPLADE++ embeddings for the data</p>
+<p>Create Dense Embeddings: Create BGE-Large-en-v1.5 embeddings for the data</p>
+<p>Indexing: Index the embeddings using Qdrant</p>
+<p>Search: Perform Hybrid Search using FastEmbed &amp; Qdrant</p>
+<p>Ranking: Rank the search results with Reciprocal Rank Fusion (RRF)</p>
+<h4 id="ref-55-setup">Setup</h4>
+<p>In order to get started, you need a few dependencies, and we'll install them next:</p>
+<pre><code class="language-python">!pip install -qU qdrant-client fastembed datasets transformers
+</code></pre>
+<h4 id="ref-56-create-sparse-embeddings">Create Sparse Embeddings</h4>
+<p>The previous output is a SparseEmbedding object for the first document in our list.</p>
+<p>It contains two arrays: values and indices.</p>
+<p>The 'values' array represents the weights of the features (tokens) in the document.</p>
+<p>The 'indices' array represents the indices of these features in the model's vocabulary.</p>
+<p>Each pair of corresponding values and indices represents a token and its weight in the document.</p>
+<p>This is still a little abstract, so let's use the tokenizer vocab to make sense of these indices.</p>
+<pre><code class="language-python">SparseTextEmbedding.list_supported_models()
+</code></pre>
+<h4 id="ref-57-create-dense-embeddings">Create Dense Embeddings</h4>
+<p>Notice that FastEmbed uses data parallelism to speed up the embedding generation process.</p>
+<p>This improves throughput and reduces the time it takes to generate embeddings for large datasets.</p>
+<p>For our small dataset here, on my local machine -- it reduces the time from user's 6 min 15 seconds to a wall time of about 3 min 6 seconds, or about 2x faster. This is a function of the number of CPU cores available on the machine, CPU usage and other factors -- so your mileage may vary.</p>
+<pre><code class="language-python">df["sparse_embedding"]
+</code></pre>
+<h4 id="ref-58-about-qdrant">About Qdrant</h4>
+<p>Qdrant is a vector similarity search engine that allows you to index and search high-dimensional vectors. It supports both sparse and dense embeddings, and it's a great tool for building search engines.</p>
+<p>Here, we use the memory mode which is Numpy under the hood for demonstration purposes. In production, you can use the Docker or Cloud for full DB support.</p>
+<pre><code class="language-python">collection_name = "esci"
+client.create_collection(
+    collection_name,
+    vectors_config={
+        "text-dense": VectorParams(
+            size=1024,  # OpenAI Embeddings
+            distance=Distance.COSINE,
+        )
+    },
+    sparse_vectors_config={
+        "text-sparse": SparseVectorParams(
+            index=SparseIndexParams(
+                on_disk=False,
+            )
+        )
+    },
+)
+</code></pre>
+<h4 id="ref-59-ranking">Ranking</h4>
+<p>We'll combine the results from the two models using Reciprocal Rank Fusion (RRF). You can</p>
+<p>It is a simple and effective method for combining search results.</p>
+<p>It is robust to the differences in the ranking scores of the two or more ranking lists.</p>
+<p>It is easy to implement and requires minimal tuning (only one parameter: alpha, which we don't tune here).</p>
+<p>Based on this, let's convert our sparse and dense results into rank lists. And then, we'll use the Reciprocal Rank Fusion (RRF) algorithm to combine them.</p>
+<pre><code class="language-python">def rank_list(search_result: list[ScoredPoint]):
+    return [(point.id, rank + 1) for rank, point in enumerate(search_result)]
+
+
+dense_rank_list, sparse_rank_list = rank_list(search_results[0]), rank_list(search_results[1])
+</code></pre>
+<p>Next, let's check the ESCI (Exact, Substitute, Compliment, and Irrelvant) label for the results against the source data.</p>
+<pre><code class="language-python">ids = [item[0] for item in rrf_rank_list]
+df[df["query"] == query_text]
+
+for idx in ids:
+    print(df.iloc[idx]["esci_label"])
+</code></pre>
+<p>This was amazing! We pulled only Exact results with k=10. This is a great result for a small dataset like this with out of the box vectors which are not even fine-tuned for e-Commerce.</p>
+<pre><code class="language-python">len(rrf_rank_list)
+</code></pre>
+<h4 id="ref-60-conclusion">Conclusion</h4>
+<p>In this notebook, we demonstrated the usage of Hybrid Search with FastEmbed &amp; Qdrant. We used FastEmbed to create Sparse and Dense embeddings for the data and indexed them using Qdrant. We then performed Hybrid Search using FastEmbed &amp; Qdrant and ranked the search results using Reciprocal Rank Fusion (RRF).</p>
+<h3 id="ref-61-fastembed-image-embedding">FastEmbed · Image embedding</h3>
+<p><a href="https://github.com/qdrant/fastembed/blob/main/docs/examples/Image_Embedding.ipynb">Source · qdrant/fastembed</a></p>
+<h4 id="ref-62-image-embedding">Image Embedding</h4>
+<p>As of version 0.3.0 fastembed supports computation of image embeddings.</p>
+<p>The process is as easy and straightforward as with text embeddings. Let's see how it works.</p>
+<pre><code class="language-python">from fastembed import ImageEmbedding
+
+model = ImageEmbedding("Qdrant/resnet50-onnx")
+
+embeddings_generator = model.embed(
+    ["../../tests/misc/image.jpeg", "../../tests/misc/small_image.jpeg"]
+)
+embeddings_list = list(embeddings_generator)
+embeddings_list
+</code></pre>
+<h4 id="ref-63-preprocessing">Preprocessing</h4>
+<p>Preprocessing is encapsulated in the ImageEmbedding class, applied operations are identical to the ones provided by Hugging Face Transformers. You don't need to think about batching, opening/closing files, resizing images, etc., Fastembed will take care of it.</p>
+<h4 id="ref-64-supported-models">Supported models</h4>
+<p>List of supported image embedding models can either be found here or by calling the <code>ImageEmbedding.list_supported_models()</code> method.</p>
+<pre><code class="language-python">ImageEmbedding.list_supported_models()
+</code></pre>
+<h3 id="ref-65-fastembed-splade-with-fastembed">FastEmbed · Splade with fastembed</h3>
+<p><a href="https://github.com/qdrant/fastembed/blob/main/docs/examples/SPLADE_with_FastEmbed.ipynb">Source · qdrant/fastembed</a></p>
+<h4 id="ref-66-introduction-to-splade-with-fastembed">Introduction to SPLADE with FastEmbed</h4>
+<p>In this notebook, we will explore how to generate Sparse Vectors -- in particular a variant of the SPLADE.</p>
+<p>💡 The original naver/SPLADE models were licensed CC BY-NC-SA 4.0 -- Not for Commercial Use. This SPLADE++ model is Apache License and hence, licensed for commercial use.</p>
+<h4 id="ref-67-outline">Outline</h4>
+<p>Setting up the environment</p>
+<p>Generating SPLADE vectors with FastEmbed</p>
+<p>Observations and Design Choices</p>
+<p>SPLADE was a novel method for <em>learning</em> sparse vectors for text representation. This model beats BM25 -- the underlying approach for the Elastic/Lucene family of implementations. Thus making it highly effective for tasks such as information retrieval, document classification, and more.</p>
+<p>The key advantage of SPLADE is its ability to generate sparse vectors, which are more efficient and interpretable than dense vectors. This makes SPLADE a powerful tool for handling large-scale text data.</p>
+<h4 id="ref-68-setting-up-the-environment">Setting up the environment</h4>
+<p>This notebook uses few dependencies, which are installed below:</p>
+<pre><code class="language-python"># !pip install -q fastembed
+</code></pre>
+<p>You can find the list of all supported Sparse Embedding models by calling this API: <code>SparseTextEmbedding.list_supported_models()</code></p>
+<pre><code class="language-python"># Let's print the first 5 features and their weights for better understanding.
+for i in range(5):
+    print(
+        f"Token at index {sparse_embeddings_list[0].indices[i]} has weight {sparse_embeddings_list[0].values[i]}"
+    )
+</code></pre>
+<h4 id="ref-69-observations-and-model-design-choices">Observations and Model Design Choices</h4>
+<p>The relative order of importance is quite useful. The most important tokens in the sentence have the highest weights.</p>
+<p>Term Expansion: The model can expand the terms in the document. This means that the model can generate weights for tokens that are not present in the document but are related to the tokens in the document. This is a powerful feature that allows the model to capture the context of the document. Here, you'll see that the model has added the tokens '3' from 'third' and 'moon' from 'lunar' to the sparse vector.</p>
+<h4 id="ref-70-design-choices">Design Choices</h4>
+<p>The weights are not normalized. This means that the sum of the weights is not 1 or 100. This is a common practice in sparse embeddings, as it allows the model to capture the importance of each token in the document.</p>
+<p>Tokens are included in the sparse vector only if they are present in the model's vocabulary. This means that the model will not generate a weight for tokens that it has not seen during training.</p>
+<p>Tokens do not map to words directly -- allowing you to gracefully handle typo errors and out-of-vocabulary tokens.</p>
+<h2 id="ref-71-fastembed-binary-quantization-from-scratch-fastembed-retriev">FastEmbed · Binary quantization from scratch / FastEmbed · Retrieval with fastembed</h2>
+<h3 id="ref-72-fastembed-binary-quantization-from-scratch">FastEmbed · Binary quantization from scratch</h3>
+<p><a href="https://github.com/qdrant/fastembed/blob/main/docs/experimental/Binary%20Quantization%20from%20Scratch.ipynb">Source · qdrant/fastembed</a></p>
+<p>Loading Data: OpenAI embeddings are loaded from a parquet files (we can load upto 1M embedding) and concatenated into one array.</p>
+<p>Binary Conversion: A new array with the same shape is initialized with zeros, and the positive values in the original vectors are set to 1.</p>
+<p>Accuracy Function: The accuracy function compares original vectors with binary vectors for a given index, limit, and oversampling rate. The comparison is done using dot products and logical XOR, sorting the results, and measuring the intersection.</p>
+<p>Testing: The accuracy is tested for different oversampling rates (1, 2, 4), revealing a correctness of 0.96 for an oversampling of 4.</p>
+<p>We will use the accuracy function to compare the original vectors with the binary vectors for a given index, limit, and oversampling rate. The comparison is done using dot products and logical XOR, sorting the results, and measuring the intersection.</p>
+<pre><code class="language-python">def accuracy(idx, limit: int, oversampling: int):
+    scores = np.dot(openai_vectors, openai_vectors[idx])
+    dot_results = np.argsort(scores)[-limit:][::-1]
+
+    bin_scores = n_dim - np.logical_xor(openai_bin, openai_bin[idx]).sum(axis=1)
+    bin_results = np.argsort(bin_scores)[-(limit * oversampling) :][::-1]
+
+    return len(set(dot_results).intersection(set(bin_results))) / limit
+</code></pre>
+<h4 id="ref-73-binary-conversion">㆓ Binary Conversion</h4>
+<p>Here, we will use 0 as the threshold for the binary conversion. All values greater than 0 will be set to 1, and others will remain 0. This is a simple and effective way to convert continuous values into binary values for OpenAI embeddings.</p>
+<pre><code class="language-python">results = pd.DataFrame(results)
+results
+</code></pre>
+<h3 id="ref-74-fastembed-binary-quantization-with-qdrant">FastEmbed · Binary quantization with qdrant</h3>
+<p><a href="https://github.com/qdrant/fastembed/blob/main/docs/qdrant/Binary_Quantization_with_Qdrant.ipynb">Source · qdrant/fastembed</a></p>
+<p>In the world of large-scale data retrieval and processing, efficiency is crucial. With the exponential growth of data, the ability to retrieve information quickly and accurately can significantly affect system performance. This blog post explores a technique known as binary quantization applied to OpenAI embeddings, demonstrating how it can enhance retrieval latency by 20x or more.</p>
+<p>OpenAI embeddings are numerical representations of textual information. They transform text into a vector space where semantically similar texts are mapped close together. This mathematical representation enables computers to understand and process human language more effectively.</p>
+<h4 id="ref-75-binary-quantization">Binary Quantization</h4>
+<p>Load Embeddings: OpenAI embeddings are loaded from parquet files.</p>
+<p>Binary Transformation: The continuous valued vectors are converted into binary form. Here, values greater than 0 are set to 1, and others remain 0.</p>
+<p>Comparison &amp; Retrieval: Binary vectors are used for comparison using logical XOR operations and other efficient algorithms.</p>
+<p>Binary Quantization is a promising approach to improve retrieval speeds and reduce memory footprint of vector search engines. In this notebook we will show how to use Qdrant to perform binary quantization of vectors and perform fast similarity search on the resulting index.</p>
+<h4 id="ref-76-table-of-contents">Table of Contents</h4>
+<p>Download and Slice Dataset</p>
+<h4 id="ref-77-2-download-and-slice-dataset">2. Download and Slice Dataset</h4>
+<p>We will be using the dbpedia-entities dataset from the HuggingFace Datasets library. This contains 100K vectors of 1536 dimensions each</p>
+<pre><code class="language-python">dataset = datasets.load_dataset(
+    "Qdrant/dbpedia-entities-openai3-text-embedding-3-small-1536-100K", split="train"
+)
+len(dataset)
+</code></pre>
+<h4 id="ref-78-preparing-a-query-dataset">Preparing a query dataset</h4>
+<p>For the purpose of this illustration, we'll take a few vectors which we know are already in the index and query them. We should get the same vectors back as results from the Qdrant index.</p>
+<pre><code class="language-python">query_indices = random.sample(range(len(dataset)), 100)
+query_dataset = dataset[query_indices]
+query_indices
+</code></pre>
+<p>It might seem that with oversampling=1.0 and limit=1 Qdrant retrieves only 1 point, and it does not matter whether we rescore it or not, it should stay the same, but with a different score (from original vectors).</p>
+<p>HNSW is an approximate algorithm, and it might return different results for the same query.</p>
+<p>Qdrant stores points in segments. When we do a query for 1 point, Qdrant looks for this one point in each segment, and then chooses the best match.</p>
+<p>In this example we had 8 segments, Qdrant found 8 points with binary scores, replaced their scores with original vectors scores, and selected the best one from them, which led to a better accuracy.</p>
+<h3 id="ref-79-fastembed-retrieval-with-fastembed">FastEmbed · Retrieval with fastembed</h3>
+<p><a href="https://github.com/qdrant/fastembed/blob/main/docs/qdrant/Retrieval_with_FastEmbed.ipynb">Source · qdrant/fastembed</a></p>
+<p>Setup: Installing the necessary packages.</p>
+<p>Importing Libraries: Importing FastEmbed and other libraries.</p>
+<p>Data Preparation: Example data and embedding generation.</p>
+<p>Querying: Defining a function to search documents based on a query.</p>
+<p>Running Queries: Running example queries.</p>
+<h4 id="ref-80-setup">Setup</h4>
+<p>First, we need to install the dependencies. <code>fastembed</code> to create embeddings and perform retrieval.</p>
+<pre><code class="language-python"># !pip install fastembed --quiet --upgrade
+</code></pre>
+<p>Importing the necessary libraries:</p>
+<pre><code class="language-python">import numpy as np
+
+from fastembed import TextEmbedding
+</code></pre>
+<h4 id="ref-81-data-preparation">Data Preparation</h4>
+<p>We initialize the embedding model and generate embeddings for the documents.</p>
+<h4 id="ref-82-querying">Querying</h4>
+<p>We'll define a function to print the top k documents based on a query, and prepare a sample query.</p>
+<pre><code class="language-python">query = "Who was Maharana Pratap?"
+query_embedding = next(iter(embedding_model.query_embed(query)))
+plain_query_embedding = next(iter(embedding_model.embed(query)))
+
+
+def print_top_k(query_embedding, embeddings, documents, k=5):
+    # use numpy to calculate the cosine similarity between the query and the documents
+    scores = np.dot(embeddings, query_embedding)
+    # sort the scores in descending order
+    sorted_scores = np.argsort(scores)[::-1]
+    # print the top 5
+    for i in range(k):
+        print(f"Rank {i + 1}: {documents[sorted_scores[i]]}")
+</code></pre>
+<p>The <code>query_embed</code> is specifically designed for queries, leading to more relevant and context-aware results. The retrieved documents tend to align closely with the query's intent.</p>
+<p>In contrast, <code>embed</code> is a more general-purpose representation that might not capture the nuances of the query as effectively. The retrieved documents using plain embeddings might be less relevant or ordered differently compared to the results obtained using query embeddings.</p>
+<p>Conclusion: Using query and passage embeddings leads to more relevant and context-aware results.</p>
+<h2 id="ref-83-fastembed-usage-with-qdrant-client-local-collection">FastEmbed · Usage with qdrant / Client · Local collection</h2>
+<h3 id="ref-84-fastembed-usage-with-qdrant">FastEmbed · Usage with qdrant</h3>
+<p><a href="https://github.com/qdrant/fastembed/blob/main/docs/qdrant/Usage_With_Qdrant.ipynb">Source · qdrant/fastembed</a></p>
+<h4 id="ref-85-usage-with-qdrant">Usage With Qdrant</h4>
+<p>This notebook demonstrates how to use FastEmbed and Qdrant to perform vector search and retrieval. Qdrant is an open-source vector similarity search engine that is used to store, organize, and query collections of high-dimensional vectors.</p>
+<p>We will use the Qdrant to add a collection of documents to the engine and then query the collection to retrieve the most relevant documents.</p>
+<p>Setup: Installing necessary packages, including the Qdrant Client and FastEmbed.</p>
+<h4 id="ref-86-setup">Setup</h4>
+<p>First, we need to install the dependencies. <code>fastembed</code> to create embeddings and perform retrieval, and <code>qdrant-client</code> to interact with the Qdrant database.</p>
+<pre><code class="language-python">!pip install 'qdrant-client[fastembed]' --quiet --upgrade
+</code></pre>
+<p>The <code>add</code> creates a collection if it does not already exist. Now, we can add the documents to the collection:</p>
+<pre><code class="language-python">client = QdrantClient(":memory:")
+client.add(collection_name="test_collection", documents=documents)
+</code></pre>
+<p>These are the ids of the documents we just added. We don't have a use for them in this tutorial, but they can be used to update or delete documents.</p>
+<pre><code class="language-python"># Prepare your documents, metadata, and IDs
+docs = ["Qdrant has Langchain integrations", "Qdrant also has Llama Index integrations"]
+metadata = [
+    {"source": "Langchain-docs"},
+    {"source": "Linkedin-docs"},
+]
+ids = [42, 2]
+
+# Use the new add method
+client.add(collection_name="demo_collection", documents=docs, metadata=metadata, ids=ids)
+</code></pre>
+<p>Behind the scenes, Qdrant Client uses the FastEmbed library to make a passage embedding and then uses the Qdrant API to upsert the documents with metadata, put together as a Points into the collection.</p>
+<pre><code class="language-python">search_result = client.query(
+    collection_name="demo_collection", query_text="This is a query document"
+)
+print(search_result)
+</code></pre>
+<p>Remember to properly handle the closing of the client connection and further customization of the query parameters according to your specific needs.</p>
+<p>The official Qdrant Python client documentation can be found here</p>
+<h3 id="ref-87-client-qdrant-client">Client · Qdrant client</h3>
+<p><a href="https://pypi.org/project/qdrant-client/1.21.0/">Source · qdrant-client 1.21.0</a></p>
+<p>Module file · <code>qdrant_client/qdrant_client.py</code></p>
+<p><strong><code>QdrantClient</code></strong></p>
+<p>Entry point to communicate with Qdrant service via REST or gRPC API.</p>
+<p>It combines interface classes and endpoint implementation. Additionally, it provides custom implementations for frequently used methods like initial collection upload.</p>
+<p>All methods in QdrantClient accept both gRPC and REST structures as an input. Conversion will be performed automatically.</p>
+<p><code>Args</code> — If <code>":memory:"</code> - use in-memory Qdrant instance. If <code>str</code> - use it as a <code>url</code> parameter. If <code>None</code> - use default values for <code>host</code> and <code>port</code>.</p>
+<p><code>url</code> — either host or str of "Optional[scheme], host, Optional[port], Optional[prefix]".</p>
+<p><code>port</code> — Port of the REST API interface. Default: 6333 Also used when <code>url</code> has no port. Set to <code>None</code> to use the scheme's default port (80 for http, 443 for https), for example behind a reverse proxy.</p>
+<p><code>grpc_port</code> — Port of the gRPC interface. Default: 6334</p>
+<p><code>prefer_grpc</code> — If <code>true</code> - use gPRC interface whenever possible in custom methods.</p>
+<p><code>https</code> — If <code>true</code> - use HTTPS(SSL) protocol. Default: <code>None</code></p>
+<p><code>api_key</code> — API key for authentication in Qdrant Cloud. Default: <code>None</code> prefix: If not <code>None</code> - add <code>prefix</code> to the REST URL path.</p>
+<p><code>Default</code> — <code>None</code> timeout: Timeout for REST and gRPC API requests.</p>
+<p><code>Default</code> — 5 seconds for both REST and gRPC (when timeout is None)</p>
+<p><code>host</code> — Host name of Qdrant service. If url and host are None, set to 'localhost'.</p>
+<p><code>path</code> — Persistence path for QdrantLocal. Default: <code>None</code></p>
+<p><code>force_disable_check_same_thread</code> — Only use this if you can guarantee that you can resolve the thread safety outside QdrantClient.</p>
+<p><code>auth_token_provider</code> — Callback function to get Bearer access token. If given, the function will be called before each request to get the token.</p>
+<p><code>check_compatibility</code> — If <code>true</code> - check compatibility with the server version. Default: <code>true</code></p>
+<p><code>grpc_options</code> — a mapping of gRPC channel options</p>
+<p><code>cloud_inference</code> — If <code>true</code> - do inference of <code>models.Document</code> and other models in Qdrant Cloud. Default: <code>False</code>.</p>
+<p><code>local_inference_batch_size</code> — inference batch size used by fastembed when using local inference with <code>models.Document</code> and other models.</p>
+<p><code>pool_size</code> — connection pool size, Default: None. Default value for gRPC connection pool is 3, rest default is inherited from <code>httpx</code> (default: 100)</p>
+<p><code>headers</code> — Custom headers to send with every request. kwargs: Additional arguments passed directly into REST client initialization</p>
+<p><strong><code>QdrantClient.close</code></strong></p>
+<p>Closes the connection to Qdrant</p>
+<p><code>grpc_grace</code> — Grace period for gRPC connection close. Default: None</p>
+<p><strong><code>QdrantClient.grpc_collections</code></strong></p>
+<p>gRPC client for collections methods</p>
+<p><strong><code>QdrantClient.grpc_points</code></strong></p>
+<p>gRPC client for points methods</p>
+<p><strong><code>QdrantClient.query_batch_points</code></strong></p>
+<p>Perform any search, recommend, discovery, context search operations in batch, and mitigate network overhead</p>
+<p><code>collection_name</code> — Name of the collection</p>
+<p><code>requests</code> — List of query requests</p>
+<p><code>consistency</code> — - int - number of replicas to query, values should present in all queried replicas - 'majority' - query all replicas, but return values present in the majority of replicas - 'quorum' - query the majority of replicas, return values present in all of them - 'all' - query all replicas, and return values present in all replicas timeout: Overrides global timeout for this search. Unit is seconds.</p>
+<p><code>on_error</code> — Use "fail_query" to return query-specific errors in each response's error field. By default ("fail_batch"), one error fails the whole batch.</p>
+<p><strong><code>QdrantClient.query_points</code></strong></p>
+<p>Universal endpoint to run any available operation, such as search, recommendation, discovery, context search.</p>
+<p><code>Args</code> — query: Query for the chosen search type operation. - If <code>str</code> - use string as UUID of the existing point as a search query. - If <code>int</code> - use integer as ID of the existing point as a search query. - If <code>list[float]</code> - use as a dense vector for nearest search. - If <code>list[list[float]]</code> - use as a multi-vector for nearest search. - If <code>SparseVector</code> - use as a sparse vector for nearest search. - If <code>Query</code> - use as a query for specific search type. - If <code>NumpyArray</code> - use as a dense vector for nearest search. - If <code>Document</code> - infer vector from the document text and use it for nearest search (requires <code>fastembed</code> package installed). - If <code>None</code> - return first <code>limit</code> points from the collection.</p>
+<p><code>prefetch</code> — prefetch queries to make a selection of the data to be used with the main query</p>
+<p><code>query_filter</code> — - If <code>None</code> - search among all vectors</p>
+<p><code>limit</code> — How many results return</p>
+<p><code>offset</code> — May be used to paginate results.</p>
+<p><code>Note</code> — large offset values may cause performance issues.</p>
+<p><code>with_payload</code> — - If <code>True</code> - attach all payload - If <code>False</code> - do not attach any payload - If List of string - include only specified fields - If <code>PayloadSelector</code> - use explicit rules</p>
+<p><code>with_vectors</code> — - If <code>False</code> - Do not attach vector. - If List of string - include only specified fields - Default: <code>False</code></p>
+<p><code>with_prefetch_scores</code> — Missing hits are None. Unscored hits have a None score.</p>
+<p><code>score_threshold</code> — If defined, less similar results will not be returned. Score of the returned result might be higher or smaller than the threshold depending on the Distance function used. E.g. for cosine similarity only higher scores will be returned.</p>
+<p><code>using</code> — If <code>None</code> - use default vectors or provided in named vector structures.</p>
+<p><code>lookup_from</code> — discovery and context queries. If <code>None</code> - current collection will be used.</p>
+<p><code>consistency</code> — - int - number of replicas to query, values should present in all queried replicas - 'majority' - query all replicas, but return values present in the majority of replicas - 'quorum' - query the majority of replicas, return values present in all of them - 'all' - query all replicas, and return values present in all replicas</p>
+<p><code>shard_key_selector</code> — If <code>None</code> - query all shards. Only works for collections with <code>custom</code> sharding method. timeout: Overrides global timeout for this search. Unit is seconds.</p>
+<p><strong><code>QdrantClient.query_points_groups</code></strong></p>
+<p>Universal endpoint to group on any available operation, such as search, recommendation, discovery, context search.</p>
+<p><code>group_size</code> — How many results return for each group</p>
+<p><code>group_by</code> — Name of the payload field to group by. Field must be of type "keyword" or "integer". Nested fields are specified using dot notation, e.g. "nested_field.subfield".</p>
+<p><code>with_lookup</code> — If specified, each group will contain a record from the specified collection with the same id as the group id. In addition, the parameter allows to specify which parts of the record should be returned, like in <code>with_payload</code> and <code>with_vectors</code> parameters.</p>
+<p><code>lookup_from</code> — If <code>None</code> - current collection will be used.</p>
+<p><strong><code>QdrantClient.search_matrix_pairs</code></strong></p>
+<p>Compute distance matrix for sampled points with a pair-based output format.</p>
+<p><code>limit</code> — How many neighbors per sample to find.</p>
+<p><code>sample</code> — How many points to select and search within.</p>
+<p><code>using</code> — Name of the vectors to use for search. If <code>None</code>, use default vectors.</p>
+<p><code>consistency</code> — Read consistency of the search. Defines how many replicas should be queried before returning the result. Values: - int: Number of replicas to query, values should be present in all queried replicas. - 'majority': Query all replicas, but return values present in the majority of replicas. - 'quorum': Query the majority of replicas, return values present in all of them. - 'all': Query all replicas, and return values present in all replicas.</p>
+<p><code>timeout</code> — Overrides global timeout for this search. Unit is seconds.</p>
+<p><code>shard_key_selector</code> — This parameter allows specifying which shards should be queried. If <code>None</code>, query all shards. Only works for collections with the <code>custom</code> sharding method.</p>
+<p><strong><code>QdrantClient.search_matrix_offsets</code></strong></p>
+<p>Compute distance matrix for sampled points with an offset-based output format.</p>
+<p><code>consistency</code> — Read consistency of the search. Defines how many replicas should be queried before returning the result. Values: - int: Number of replicas to query, values should present in all queried replicas. - 'majority': Query all replicas, but return values present in the majority of replicas. - 'quorum': Query the majority of replicas, return values present in all of them. - 'all': Query all replicas and return values present in all replicas.</p>
+<p><strong><code>QdrantClient.scroll</code></strong></p>
+<p>Scroll over all (matching) points in the collection.</p>
+<p>This method provides a way to iterate over all stored points with some optional filtering condition. Scroll does not apply any similarity estimations, it will return points sorted by id in ascending order.</p>
+<p><code>scroll_filter</code> — If provided - only returns points matching filtering conditions</p>
+<p><code>limit</code> — How many points to return</p>
+<p><code>order_by</code> — Order the records by a payload key. If <code>None</code> - order by id</p>
+<p><code>offset</code> — If provided - skip points with ids less than given <code>offset</code></p>
+<p><code>with_vectors</code> — - If <code>False</code> (default) - Do not attach vector. - If List of string - include only specified fields</p>
+<p><code>shard_key_selector</code> — If <code>None</code> - query all shards. Only works for collections with <code>custom</code> sharding method.</p>
+<p>timeout: Overrides global timeout for this operation. Unit is seconds.</p>
+<p><strong><code>QdrantClient.count</code></strong></p>
+<p>Count points in the collection.</p>
+<p>Count points in the collection matching the given filter.</p>
+<p><code>exact</code> — If <code>False</code> - provide the approximate count of points matching the filter. Works faster.</p>
+<p><strong><code>QdrantClient.facet</code></strong></p>
+<p>Facet counts for the collection. For a specific payload key, returns unique values along with their counts. Higher counts come first in the results.</p>
+<p><code>key</code> — Payload field to facet</p>
+<p><code>limit</code> — Maximum number of hits to return</p>
+<p><code>exact</code> — If <code>True</code> - provide the exact count of points matching the filter. If <code>False</code> - provide the approximate count of points matching the filter. Works faster.</p>
+<p><strong><code>QdrantClient.upsert</code></strong></p>
+<p>Update or insert a new point into the collection.</p>
+<p>If point with given ID already exists - it will be overwritten.</p>
+<p><code>collection_name</code> — To which collection to insert</p>
+<p><code>points</code> — Batch or list of points to insert</p>
+<p><code>wait</code> — Await for the results to be processed.</p>
+<p><code>shard_key_selector</code> — If multiple shard_keys are provided, the update will be written to each of them. Only works for collections with <code>custom</code> sharding method.</p>
+<p><code>update_filter</code> — If specified, only points that match this filter will be updated, others will be inserted</p>
+<p><code>update_mode</code> — Allows to alter default upsert behavior, instead of inserting a point if it does not exist, or updating it if it does, can be set to insert-only or update-only strategies.</p>
+<p><code>timeout</code> — If timeout is reached, server will return <code>WAIT_TIMEOUT</code> status, meaning that operation was accepted but not yet applied</p>
+<p><strong><code>QdrantClient.update_vectors</code></strong></p>
+<p>Update specified vectors in the collection. Keeps payload and unspecified vectors unchanged.</p>
+<p><code>points</code> — List of (id, vector) pairs to update. Vector might be a list of numbers or a dict of named vectors.</p>
+<p><strong><code>QdrantClient.retrieve</code></strong></p>
+<p>Retrieve stored points by IDs</p>
+<p><code>ids</code> — list of IDs to lookup</p>
+<p><code>with_vectors</code> — - If <code>False</code> - Do not attach vector. - If List of string - Attach only specified vectors. - Default: <code>False</code></p>
+<p><strong><code>QdrantClient.set_payload</code></strong></p>
+<p>Modifies payload of the specified points.</p>
+<p><strong><code>QdrantClient.overwrite_payload</code></strong></p>
+<p>Overwrites payload of the specified points After this operation is applied, only the specified payload will be present in the point. The existing payload, even if the key is not specified in the payload, will be deleted.</p>
+<p><strong><code>QdrantClient.clear_payload</code></strong></p>
+<p>Delete all payload for selected points</p>
+<p><code>wait</code> — Await for the results to be processed. - If <code>true</code>, result will be returned only when all changes are applied - If <code>false</code>, result will be returned immediately after the confirmation of receiving.</p>
+<p><strong><code>QdrantClient.batch_update_points</code></strong></p>
+<p>Batch update points in the collection.</p>
+<p><code>update_operations</code> — List of update operations</p>
+<p><strong><code>QdrantClient.update_collection_aliases</code></strong></p>
+<p>Operation for performing changes of collection aliases.</p>
+<p>Alias changes are atomic, meaning that no collection modifications can happen between alias operations.</p>
+<p><code>Args</code> — timeout: Wait for operation commit timeout in seconds. If timeout is reached - request will return with service error.</p>
+<p><strong><code>QdrantClient.get_collections</code></strong></p>
+<p>Get list name of all existing collections</p>
+<p><strong><code>QdrantClient.get_collection</code></strong></p>
+<p>Get detailed information about specified existing collection</p>
+<p><strong><code>QdrantClient.collection_exists</code></strong></p>
+<p>Check whether collection already exists</p>
+<p><strong><code>QdrantClient.update_collection</code></strong></p>
+<p>Update parameters of the collection</p>
+<p><code>optimizers_config</code> — Override for optimizer configuration</p>
+<p><code>collection_params</code> — Override for collection parameters</p>
+<p><code>vectors_config</code> — Override for vector-specific configuration</p>
+<p><code>hnsw_config</code> — Override for HNSW index params</p>
+<p><code>quantization_config</code> — Override for quantization params</p>
+<p><code>timeout</code> — If timeout is reached - request will return with service error.</p>
+<p><code>sparse_vectors_config</code> — Override for sparse vector-specific configuration</p>
+<p><code>strict_mode_config</code> — Override for strict mode configuration</p>
+<p><code>metadata</code> — Arbitrary JSON-like metadata for the collection, will be merged with already stored metadata</p>
+<p><code>rescoring_strategy</code> — "by_segment", "by_shard" or "auto" (the server's recommended strategy). Takes effect on the next search, nothing is rebuilt. Returns: Operation result</p>
+<p><strong><code>QdrantClient.create_collection</code></strong></p>
+<p>Create empty collection with given parameters</p>
+<p><code>Args</code> — vectors_config: Configuration of the vector storage. Vector params contains size and distance for the vector storage. If dict is passed, service will create a vector storage for each key in the dict. If single VectorParams is passed, service will create a single anonymous vector storage.</p>
+<p><code>sparse_vectors_config</code> — The service will create a sparse vector storage for each key in the dict.</p>
+<h3 id="ref-88-client-local-collection">Client · Local collection</h3>
+<p><a href="https://pypi.org/project/qdrant-client/1.21.0/">Source · qdrant-client 1.21.0</a></p>
+<p>Module file · <code>qdrant_client/local/local_collection.py</code></p>
+<p><strong><code>validate_dense_vector</code></strong></p>
+<p>Reject empty, nested and NaN dense vectors, as the server does at write time.</p>
+<p><strong><code>validate_vector_dimension</code></strong></p>
+<p>Reject a vector whose size does not match the collection's, as the server does.</p>
+<p>Without this a wrong-size dense vector reached numpy and died with a raw broadcast error part-way through the write, and a wrong-size multivector was stored silently.</p>
+<p><strong><code>validate_multivector</code></strong></p>
+<p>Reject empty multivectors, empty sub-vectors and NaN values, as the server does.</p>
+<p><strong><code>QueryError</code></strong></p>
+<p>A failure that can be returned for one query in a batch.</p>
+<p><strong><code>LocalCollection</code></strong></p>
+<p>LocalCollection is a class that represents a collection of vectors in the local storage.</p>
+<p><code>location</code> — path to the collection directory. If None, the collection will be created in memory.</p>
+<p><code>force_disable_check_same_thread</code> — force disable check_same_thread for sqlite3 connection. default: False</p>
+<p><strong><code>LocalCollection.query_points</code></strong></p>
+<p>Queries points in the local collection, resolving any prefetches first.</p>
+<p>Assumes all vectors have been homogenized so that there are no ids in the inputs</p>
+<p><strong><code>set_prefetch_limit_iteratively</code></strong></p>
+<p>Set.limit on all nested Prefetch objects without recursion.</p>
+<h2 id="ref-89-client-qdrant-local-client-fastembed-common-client-qdrant-fa">Client · Qdrant local · Client · Fastembed common · Client · Qdrant fastembed</h2>
+<h3 id="ref-90-client-qdrant-local">Client · Qdrant local</h3>
+<p><a href="https://pypi.org/project/qdrant-client/1.21.0/">Source · qdrant-client 1.21.0</a></p>
+<p>Module file · <code>qdrant_client/local/qdrant_local.py</code></p>
+<p><strong><code>QdrantLocal</code></strong></p>
+<p>Everything Qdrant server can do, but locally.</p>
+<p>Use this implementation to run vector search without running a Qdrant server. Everything that works with local Qdrant will work with server Qdrant as well.</p>
+<p>Use for small-scale data, demos, and tests. If you need more speed or size, use Qdrant server.</p>
+<p><code>location</code> — Where to store data. Can be a path to a directory or <code>:memory:</code> for in-memory storage.</p>
+<p><code>force_disable_check_same_thread</code> — Disable SQLite check_same_thread check. Use only if you know what you are doing.</p>
+<p><strong><code>QdrantLocal.create_collection</code></strong></p>
+<p>Create a local collection after validating its name and vector configuration.</p>
+<h3 id="ref-91-client-fastembed-common">Client · Fastembed common</h3>
+<p><a href="https://pypi.org/project/qdrant-client/1.21.0/">Source · qdrant-client 1.21.0</a></p>
+<p>Module file · <code>qdrant_client/fastembed_common.py</code></p>
+<p><strong><code>FastEmbedMisc.list_text_models</code></strong></p>
+<p>Lists the supported dense text models.</p>
+<p>Requires invocation of TextEmbedding.list_supported_models() to support custom models.</p>
+<p><strong><code>FastEmbedMisc.list_image_models</code></strong></p>
+<p>Lists the supported image dense models.</p>
+<p>Custom image models are not supported yet, but calls to ImageEmbedding.list_supported_models() is done each time in order for preserving the same style as with TextEmbedding.</p>
+<p><strong><code>FastEmbedMisc.list_late_interaction_text_models</code></strong></p>
+<p>Lists the supported late interaction text models.</p>
+<p>Custom late interaction models are not supported yet, but calls to LateInteractionTextEmbedding.list_supported_models() is done each time in order for preserving the same style as with TextEmbedding.</p>
+<p><strong><code>FastEmbedMisc.list_late_interaction_multimodal_models</code></strong></p>
+<p>Lists the supported late interaction multimodal models.</p>
+<p>Custom late interaction multimodal models are not supported yet, but calls to LateInteractionMultimodalEmbedding.list_supported_models() is done each time in order for preserving the same style as with TextEmbedding.</p>
+<p><strong><code>FastEmbedMisc.list_sparse_models</code></strong></p>
+<p>Lists the supported sparse models.</p>
+<p>Custom sparse models are not supported yet, but calls to SparseTextEmbedding.list_supported_models() is done each time in order for preserving the same style as with TextEmbedding.</p>
+<p><strong><code>FastEmbedMisc.is_supported_text_model</code></strong></p>
+<p>Checks if the model is supported by fastembed.</p>
+<p><code>model_name</code> — The name of the model to check.</p>
+<p><code>bool</code> — True if the model is supported, False otherwise.</p>
+<h3 id="ref-92-client-qdrant-fastembed">Client · Qdrant fastembed</h3>
+<p><a href="https://pypi.org/project/qdrant-client/1.21.0/">Source · qdrant-client 1.21.0</a></p>
+<p>Module file · <code>qdrant_client/qdrant_fastembed.py</code></p>
+<p><strong><code>QdrantFastembedMixin.list_sparse_models</code></strong></p>
+<p>Lists the supported sparse text models.</p>
+<p><strong><code>QdrantFastembedMixin.get_embedding_size</code></strong></p>
+<p>Get the size of the embeddings produced by the specified model.</p>
+<p><code>int</code> — the size of the embeddings produced by the model.</p>
+<h2 id="ref-93-client-models-models-text-embedding-sparse-text-embedding">Client · Models · Models · Text embedding · Sparse text embedding</h2>
+<h3 id="ref-94-client-models-models">Client · Models · Models</h3>
+<p><a href="https://pypi.org/project/qdrant-client/1.21.0/">Source · qdrant-client 1.21.0</a></p>
+<p>Module file · <code>qdrant_client/http/models/models.py</code></p>
+<p><strong><code>BatchErrorMode</code></strong></p>
+<p>Defines how an error in one of the queries of a batch affects the whole batch * <code>fail_batch</code> - default, an error in any query fails the whole batch request * <code>fail_query</code> - an error caused by a query itself (e.g. a referenced point is not found) fails only that query. Its result is returned with empty <code>points</code> and the <code>error</code> field set, other queries are executed normally. Errors not related to a specific query (e.g. timeout, unavailable shards, strict mode) still fail the whole batch.</p>
+<p><strong><code>Bm25Config</code></strong></p>
+<p>Configuration of the local bm25 models.</p>
+<p><strong><code>ChangeAliasesOperation</code></strong></p>
+<p>Operation for performing changes of collection aliases. Alias changes are atomic, meaning that no collection modifications can happen between alias operations.</p>
+<p><strong><code>ClusterStatusOneOf1</code></strong></p>
+<p>Description of enabled cluster</p>
+<p><strong><code>CollectionClusterInfo</code></strong></p>
+<p>Current clustering distribution for the collection</p>
+<p><strong><code>CollectionConfig</code></strong></p>
+<p>Information about the collection configuration</p>
+<p><strong><code>CollectionExistence</code></strong></p>
+<p>State of existence of a collection, true = exists, false = does not exist</p>
+<p><strong><code>CollectionInfo</code></strong></p>
+<p>Current statistics and configuration of the collection</p>
+<p><strong><code>CollectionStatus</code></strong></p>
+<p>Current state of the collection. <code>Green</code> - all good. <code>Yellow</code> - optimization is running, 'Grey' - optimizations are possible but not triggered, <code>Red</code> - some operations failed and was not recovered</p>
+<p><strong><code>ContainerRuntime</code></strong></p>
+<p>Container runtime Qdrant is running under (<code>none</code> if bare metal).</p>
+<p><strong><code>CountRequest</code></strong></p>
+<p>Count Request Counts the number of points which satisfy the given filter. If filter is not provided, the count of all points in the collection will be returned.</p>
+<p><strong><code>CreateCollection</code></strong></p>
+<p>Operation for creating new collection and (optionally) specify index params</p>
+<p><strong><code>Dbsf</code></strong></p>
+<p>Parameters for Distribution-Based Score Fusion</p>
+<p><strong><code>DeleteAlias</code></strong></p>
+<p>Delete alias if exists</p>
+<p><strong><code>DeletePayload</code></strong></p>
+<p>This data structure is used in API interface and applied across multiple shards</p>
+<p><strong><code>DenseVectorConfig</code></strong></p>
+<p>Configuration for creating a new dense named vector. Only includes properties that define the vector space and cannot be changed after creation. Storage type, index type, and quantization are inferred.</p>
+<p><strong><code>DenseVectorNameConfig</code></strong></p>
+<p>Wrapper for dense vector creation config.</p>
+<p><strong><code>Distance</code></strong></p>
+<p>Type of internal tags, build from payload Distance function types used to compare vectors</p>
+<p><strong><code>Document</code></strong></p>
+<p>Text document to be embedded into a vector by the specified model. The <code>qdrant/bm25</code> model is computed by Qdrant itself and works everywhere. Other models require Qdrant Cloud Inference.</p>
+<p><strong><code>FieldCondition</code></strong></p>
+<p>All possible payload filtering conditions</p>
+<p><strong><code>Fusion</code></strong></p>
+<p>Fusion algorithm allows to combine results of multiple prefetches. Available fusion algorithms: * <code>rrf</code> - Reciprocal Rank Fusion (with default parameters) * <code>dbsf</code> - Distribution-Based Score Fusion</p>
+<p><strong><code>GeoBoundingBox</code></strong></p>
+<p>Geo filter request Matches coordinates inside the rectangle, described by coordinates of lop-left and bottom-right edges</p>
+<p><strong><code>GeoLineString</code></strong></p>
+<p>Ordered sequence of GeoPoints representing the line</p>
+<p><strong><code>GeoPoint</code></strong></p>
+<p>Geo point payload schema</p>
+<p><strong><code>GeoPolygon</code></strong></p>
+<p>Geo filter request Matches coordinates inside the polygon, defined by <code>exterior</code> and <code>interiors</code></p>
+<p><strong><code>GeoRadius</code></strong></p>
+<p>Geo filter request Matches coordinates inside the circle of <code>radius</code> and center with coordinates <code>center</code></p>
+<p><strong><code>HardwareUsage</code></strong></p>
+<p>Usage of the hardware resources, spent to process the request</p>
+<p><strong><code>HasVectorCondition</code></strong></p>
+<p>Filter points which have specific vector assigned</p>
+<p><strong><code>HnswConfig</code></strong></p>
+<p>Config of HNSW index</p>
+<p><strong><code>IdTrackerParams</code></strong></p>
+<p>Params of the point id tracker</p>
+<p><strong><code>IdfCorpusParams</code></strong></p>
+<p>IDF statistics computed over the points matching a corpus filter.</p>
+<p><strong><code>IdfScope</code></strong></p>
+<p>Named IDF scope without a corpus filter.</p>
+<p><strong><code>Image</code></strong></p>
+<p>Image to be embedded into a vector by the specified model. Requires Qdrant Cloud Inference.</p>
+<p><strong><code>IndexesOneOf</code></strong></p>
+<p>Do not use any index, scan whole vector collection during search. Guarantee 100% precision, but may be time consuming on large collections.</p>
+<p><strong><code>IndexesOneOf1</code></strong></p>
+<p>Use filterable HNSW index for approximate search. Is very fast even on a very huge collections, but require additional space to store index and additional time to build it.</p>
+<p><strong><code>IndexingAlgorithm</code></strong></p>
+<p>Algorithm that builds the HNSW graph. Searches work the same way on graphs built by any of them. * <code>auto</code> - Pick per segment: PiPNN for the main graph of large segments with vectors it supports, HNSW otherwise. Default. * <code>hnsw</code> - Insert the points one by one into the graph. <code>ef_construct</code> controls the quality.</p>
+<p><strong><code>IndexingEffort</code></strong></p>
+<p>How much work the graph build may spend on quality. Higher efforts take longer to build and give more accurate searches. Sets the parameters of graphs built by PiPNN, and the default <code>ef_construct</code> of graphs built by HNSW. An <code>ef_construct</code> set explicitly takes precedence.</p>
+<p><strong><code>InferenceObject</code></strong></p>
+<p>Custom object to be embedded into a vector by the specified model. Requires Qdrant Cloud Inference.</p>
+<p><strong><code>IoBackend</code></strong></p>
+<p>Universal I/O backend that is used to read files. Decided when the component is opened based on <code>storage.performance.io_uring</code> option, component memory placement and kernel io_uring support. Options: * <code>Mmap</code> - Reads are served by the page cache through a memory mapping. * <code>IoUring</code> - Reads are submitted to the kernel with io_uring.</p>
+<p><strong><code>IsEmptyCondition</code></strong></p>
+<p>Select points with empty payload for a specified field</p>
+<p><strong><code>IsNullCondition</code></strong></p>
+<p>Select points with null payload for a specified field</p>
+<p><strong><code>LookupLocation</code></strong></p>
+<p>Defines a location to use for looking up the vector. Specifies collection and vector field name.</p>
+<p><strong><code>LowMemoryModeOneOf</code></strong></p>
+<p>No special handling. Every component loads as persisted.</p>
+<p><strong><code>LowMemoryModeOneOf1</code></strong></p>
+<p>Load RAM-friendly components as their on-disk variants where possible: * Quantization is loaded as if <code>always_ram = false</code>. * Payload field indexes are loaded as if <code>on_disk = true</code>. * Payload storage is loaded as the mmap variant (lazy populate).</p>
+<p><strong><code>LowMemoryModeOneOf2</code></strong></p>
+<p>Same as [<code>LowMemoryMode::NoResident</code>], plus mmap page population is skipped on load (for original vectors, HNSW graph and payload storage).</p>
+<p><strong><code>MatchAny</code></strong></p>
+<p>Exact match on any of the given values</p>
+<p><strong><code>MatchExcept</code></strong></p>
+<p>Should have at least one value not matching the any given values</p>
+<p><strong><code>MatchPhrase</code></strong></p>
+<p>Full-text phrase match of the string.</p>
+<p><strong><code>MatchPrefix</code></strong></p>
+<p>Match keyword values that start with the given string. Byte-wise (hence, for valid UTF-8, character-wise) and case-sensitive, consistent with exact keyword matching. Served efficiently by a keyword index created with the <code>prefix</code> option.</p>
+<p><strong><code>MatchSubstring</code></strong></p>
+<p>Match keyword values that contain the given string. Byte-wise (hence, for valid UTF-8, character-wise) and case-sensitive, consistent with exact keyword and prefix matching. Served by a keyword index with the <code>prefix</code> option, through a scan of its key dictionary; without one, falls back to reading the payload.</p>
+<p><strong><code>MatchText</code></strong></p>
+<p>Full-text match of the strings.</p>
+<p><strong><code>MatchTextAny</code></strong></p>
+<p>Full-text match of at least one token of the string.</p>
+<p><strong><code>MatchValue</code></strong></p>
+<p>Exact match of the given value</p>
+<p><strong><code>MaxExpression</code></strong></p>
+<p>Largest of the given expressions. Requires at least one operand.</p>
+<p><strong><code>Memory</code></strong></p>
+<p>Memory placement of a component's data. Data is always persisted on disk regardless of this setting; it only controls how the data is held in RAM. Options: * <code>Cold</code> - Data is not pre-loaded from disk to RAM. Preferred for rarely queried components or components larger than RAM size. First request might be slow, but data is cached with usage. * <code>Cached</code> - Data is pre-loaded into disk-cache RAM on start. First request is fast, but data may be evicted if there is not enough memory and some other component's data is used more frequently. * <code>Pinned</code> - Data is loaded in RAM and never evicted. First request is fast, but the component must fit in RAM at all times. Recommended for frequently queried small components like quantized vectors or primary indexes.</p>
+<p><strong><code>MessageSendErrors</code></strong></p>
+<p>Message send failures for a particular peer</p>
+<p><strong><code>MinExpression</code></strong></p>
+<p>Smallest of the given expressions. Requires at least one operand.</p>
+<p><strong><code>Mmr</code></strong></p>
+<p>Maximal Marginal Relevance (MMR) algorithm for re-ranking the points.</p>
+<p><strong><code>Modifier</code></strong></p>
+<p>If used, include weight modification, which will be applied to sparse vectors at query time: None - no modification (default) Idf - inverse document frequency, based on statistics of the collection</p>
+<p><strong><code>Nested</code></strong></p>
+<p>Select points with payload for a specified nested field</p>
+<p><strong><code>NoStemmer</code></strong></p>
+<p>Tag selecting the explicit 'no stemming' algorithm.</p>
+<p><strong><code>OptimizationsResponse</code></strong></p>
+<p>Optimizations progress for the collection</p>
+<p><strong><code>OptimizersStatusOneOf</code></strong></p>
+<p>Optimizers are reporting as expected</p>
+<p><strong><code>OptimizersStatusOneOf1</code></strong></p>
+<p>Something wrong happened with optimizers</p>
+<p><strong><code>PayloadIndexInfo</code></strong></p>
+<p>Display payload field type &amp; index information</p>
+<p><strong><code>PayloadSchemaType</code></strong></p>
+<p>All possible names of payload types</p>
+<p><strong><code>PayloadStorageParams</code></strong></p>
+<p>Params of the payload storage</p>
+<p><strong><code>PeerInfo</code></strong></p>
+<p>Information of a peer in the cluster</p>
+<p><strong><code>PeerMetadata</code></strong></p>
+<p>Metadata describing extra properties for each peer</p>
+<p><strong><code>PeerQuotaUsage</code></strong></p>
+<p>What one peer reports about the quota it is enforcing.</p>
+<p><strong><code>PrefetchResult</code></strong></p>
+<p>Result of a point in a single prefetch of a query</p>
+<p><strong><code>QuantizationSearchParams</code></strong></p>
+<p>Additional parameters of the search</p>
+<p><strong><code>QueryBatchError</code></strong></p>
+<p>Error of a single query in a batch</p>
+<p><strong><code>QueryBatchErrorCode</code></strong></p>
+<p>Category of an error of a single query in a batch * <code>point_not_found</code> - a point referenced by the query (e.g. as a recommend example) does not exist * <code>not_found</code> - some other object referenced by the query does not exist * <code>bad_request</code> - the query is invalid * <code>other</code> - any other error</p>
+<p><strong><code>QuotaConfig</code></strong></p>
+<p>Cluster-wide limits on node resources. An unset limit means the corresponding resource is not capped. Limits are only enforced while <code>enabled</code> is true.</p>
+<p><strong><code>QuotaExceeded</code></strong></p>
+<p>Which of the enforced limits a node is currently refusing work over. Reported per resource because they are freed by different actions: disk by deleting or optimizing, memory by unloading. A single flag would not say which one to go and fix. <code>true</code> outlasts the reading that caused it: a resource that reaches its limit stays flagged until it has fallen a margin below, so that one resting near the limit does not flip the node in and out of service. Expect to see it set while the reported utilization is already back under the configured limit. A field is <code>null</code> when the node is not enforcing that resource — the quota is disabled, no limit is set for it, or it cannot be measured here. That is deliberately distinct from <code>false</code>: a resource that can never trip must not be reported as one that is within its limits, or it invites an alert that can never fire.</p>
+<p><strong><code>QuotaStatus</code></strong></p>
+<p>Quota configuration in effect, and how close each peer is to it. The configuration is cluster-wide; the utilization is not. <code>usage</code> is the node that served the request, and <code>peers</code> is what every peer that answered reports about itself — memory and disk are node-local, so one peer being under its limit says nothing about the others.</p>
+<p><strong><code>QuotaTelemetry</code></strong></p>
+<p>What a node reports about the quota it is enforcing. Carries the verdict rather than the raw utilization, because the point of reporting it is to know whether this node is currently refusing writes — which depends on the limits as well as the readings.</p>
+<p><strong><code>QuotaUsage</code></strong></p>
+<p>Utilization of the quota-managed resources on this node alone — memory and disk are node-local, so a peer under its limit says nothing about the rest of the cluster. A field is <code>null</code> when the platform does not expose the underlying stat.</p>
+<p><strong><code>RaftInfo</code></strong></p>
+<p>Summary information about the current raft state</p>
+<p><strong><code>RecommendStrategy</code></strong></p>
+<p>How to use positive and negative examples to find the results, default is <code>average_vector</code>: * <code>average_vector</code> - Average positive and negative vectors and create a single query with the formula <code>query = avg_pos + avg_pos - avg_neg</code>. Then performs normal search. * <code>best_score</code> - Uses custom search objective. Each candidate is compared against all examples, its score is then chosen from the <code>max(max_pos_score, max_neg_score)</code>. If the <code>max_neg_score</code> is chosen then it is squared and negated, otherwise it is just the <code>max_pos_score</code>. * <code>sum_scores</code> - Uses custom search objective. Compares against all inputs, sums all the scores. Scores against positive vectors are added, against negatives are subtracted.</p>
+<p><strong><code>RenameAlias</code></strong></p>
+<p>Change alias to a new one</p>
+<p><strong><code>ReplicaState</code></strong></p>
+<p>State of the single shard within a replica set.</p>
+<p><strong><code>RescoringStrategy</code></strong></p>
+<p>How a search that rescores quantized results with the original vectors splits the rescoring work across the segments of a shard. Transitional setting: it lets existing collections keep their search results while new collections use <code>by_shard</code>. It is expected to be deprecated in a future release. * <code>auto</code> - Not chosen by the user: the strategy recommended by this Qdrant version. <code>by_shard</code>, except that a segment whose original vectors are kept in RAM (not <code>memory: cold</code>) rescores by itself its probabilistic share of <code>oversampling * limit</code>, when the search is sampled over several segments. Default for new collections. Not shown in collection info. * <code>by_segment</code> - Each segment returns up to <code>limit</code> points, raised to <code>hnsw_ef</code>, and rescores <code>oversampling</code> times that many candidates. A shard with many segments reads many more original vectors than <code>oversampling * limit</code>. Collections created before this setting existed use it. * <code>by_shard</code> - <code>oversampling</code> applies to the shard: segments return their best candidates by quantized score, the shard keeps the best <code>oversampling * limit</code> of them and rescores only those with the original vectors.</p>
+<h3 id="ref-95-text-embedding">Text embedding</h3>
+<p><a href="https://pypi.org/project/fastembed/0.10.0/">Source · fastembed 0.10.0</a></p>
+<p>Module file · <code>fastembed/text/text_embedding.py</code></p>
+<p><strong><code>TextEmbedding.list_supported_models</code></strong></p>
+<p>Lists the supported models.</p>
+<p><strong><code>TextEmbedding</code></strong></p>
+<p><code>model_name</code> — The name of the model to use.</p>
+<p><code>cache_dir</code> — The path to the cache directory. Can be set using the <code>FASTEMBED_CACHE_PATH</code> env variable. Defaults to <code>fastembed_cache</code> in the system's temp directory.</p>
+<p><code>threads</code> — The number of threads single onnxruntime session can use.</p>
+<p><code>providers</code> — The list of onnxruntime providers to use. Mutually exclusive with the <code>cuda</code> and <code>device_ids</code> arguments.</p>
+<p><code>cuda</code> — Whether to use cuda for inference. Mutually exclusive with <code>providers</code>. Defaults to Device.AUTO.</p>
+<p><code>device_ids</code> — The list of device ids to use for data parallel processing in workers.</p>
+<p><code>local_files_only</code> — Only use the files in the cache, never download them. Defaults to False.</p>
+<p><code>specific_model_path</code> — A local directory with the model files to load instead of downloading the model.</p>
+<p><code>enable_cpu_mem_arena</code> — For onnx models, whether onnxruntime uses its CPU memory arena. Defaults to onnxruntime's own default.</p>
+<p><code>max_batch_tokens</code> — For onnx models, the most padded tokens in a batch of long texts; a batch still holds at most <code>batch_size</code> texts. Defaults to 2048, 0 turns the limit off.</p>
+<p><code>mmap</code> — For static models (minishlab potion), whether to memory-map the embedding matrix instead of reading it into memory. Defaults to False.</p>
+<p><code>coreml_lengths</code> — For CoreML, the token lengths to compile. Longer texts run on the CPU, batched by <code>max_batch_tokens</code> as without CoreML. Each length takes its own memory and load time, while more lengths pad less. Lengths over the model's limit are replaced by the limit, e.g. 77 for CLIP. The constructor loads all of them, or with <code>lazy_load=True</code> each on first use. Defaults to (64, 256, 512).</p>
+<p><strong><code>TextEmbedding.embedding_size</code></strong></p>
+<p>Get the embedding size of the current model</p>
+<p><strong><code>TextEmbedding.get_embedding_size</code></strong></p>
+<p>Get the embedding size of the passed model</p>
+<p><code>int</code> — The size of the embedding.</p>
+<p><strong><code>TextEmbedding.embed</code></strong></p>
+<p>Encode a list of documents into list of embeddings. We use mean pooling with attention so that the model can handle variable-length inputs.</p>
+<p><code>documents</code> — Iterator of documents or single document to embed</p>
+<p><code>batch_size</code> — Batch size for encoding -- higher values will use more memory, but be faster</p>
+<p><code>parallel</code> — If 0, use all available cores. If None, don't use data-parallel processing, use default onnxruntime threading instead. Ignored with CoreML, which runs in this process.</p>
+<p><strong><code>TextEmbedding.query_embed</code></strong></p>
+<p><code>query</code> — The query to embed, or an iterable e.g. list of queries.</p>
+<p><strong><code>TextEmbedding.passage_embed</code></strong></p>
+<p>Embeds a list of text passages into a list of embeddings.</p>
+<p><code>Args</code> — kwargs: Additional keyword argument to pass to the embed method.</p>
+<p>Yields: Iterable[SparseEmbedding]: The sparse embeddings.</p>
+<p><strong><code>TextEmbedding.warmup</code></strong></p>
+<p>Loads the model and, for CoreML, loads <code>lengths</code> (all by default) up front, compiling them the first time. Without <code>lazy_load=True</code>, the constructor already loads them all.</p>
+<p><code>lengths</code> must be among the model's CoreML lengths, after the model's limit applies.</p>
+<p><strong><code>TextEmbedding.token_count</code></strong></p>
+<p>Returns the number of tokens in the texts.</p>
+<p><code>texts</code> — The list of texts to embed.</p>
+<p><code>batch_size</code> — Batch size for encoding</p>
+<p><code>int</code> — Sum of number of tokens in the texts.</p>
+<h3 id="ref-96-sparse-text-embedding">Sparse text embedding</h3>
+<p><a href="https://pypi.org/project/fastembed/0.10.0/">Source · fastembed 0.10.0</a></p>
+<p>Module file · <code>fastembed/sparse/sparse_text_embedding.py</code></p>
+<p><strong><code>SparseTextEmbedding.embed</code></strong></p>
+<p><code>parallel</code> — If 0, use all available cores. If None, don't use data-parallel processing, use default onnxruntime threading instead.</p>
+<p><strong><code>SparseTextEmbedding.warmup</code></strong></p>
+<p>For models with CoreML support, e.g. miniCOIL, loads the model and, for CoreML, loads <code>lengths</code> (all by default) up front, compiling them the first time. Without <code>lazy_load=True</code>, the constructor already loads them all. Other models load on first use.</p>
+<h2 id="ref-97-late-interaction-text-embedding-image-embedding">Late interaction text embedding · Image embedding</h2>
+<h3 id="ref-98-late-interaction-text-embedding">Late interaction text embedding</h3>
+<p><a href="https://pypi.org/project/fastembed/0.10.0/">Source · fastembed 0.10.0</a></p>
+<p>Module file · <code>fastembed/late_interaction/late_interaction_text_embedding.py</code></p>
+<p><strong><code>LateInteractionTextEmbedding.token_count</code></strong></p>
+<p><code>is_doc</code> — Whether the texts are documents (disable embedding a query with include_mask=True).</p>
+<p><code>include_extension</code> — Turn on to count DOC / QUERY marker tokens, and [MASK] token in query mode.</p>
+<h3 id="ref-99-image-embedding">Image embedding</h3>
+<p><a href="https://pypi.org/project/fastembed/0.10.0/">Source · fastembed 0.10.0</a></p>
+<p>Module file · <code>fastembed/image/image_embedding.py</code></p>
+<p><strong><code>ImageEmbedding.embed</code></strong></p>
+<p>Encode a list of images into list of embeddings.</p>
+<p><code>images</code> — Iterator of image paths or single image path to embed</p>
+<p><strong><code>ImageEmbedding.warmup</code></strong></p>
+<p>Loads the model and, for CoreML, compiles it the first time. Without <code>lazy_load=True</code>, the constructor already does.</p>
+<h2 id="ref-100-sources-and-reuse">Sources and reuse</h2>
+<p>The extended reference contains selected passages from the projects below. The excerpts have been reorganized, shortened and reformatted for CheatNotes. Their original authors retain copyright. Each adapted portion follows the license listed for its source. The starter examples and practice exercise are separate from those excerpts.</p>
+<ul>
+<li>qdrant/qdrant-client contributors — Apache 2.0</li>
+<li>qdrant/fastembed contributors — Apache 2.0</li>
+<li>qdrant-client 1.21.0 contributors — Apache 2.0</li>
+<li>fastembed 0.10.0 contributors — Apache 2.0</li>
+</ul>
+<p><a href="SOURCES.txt">Source list</a> · <a href="reference-sources.zip">License notices and source materials</a></p>
+
+<!-- POST BODY END -->
+</div>
+<nav class="more-guides" aria-label="Related guides"><strong>More in AI Development</strong><div><a href="../gemini/">Google Gemini API ↗</a><a href="../claude/">Claude API ↗</a><a href="../openai/">OpenAI Responses API ↗</a><a href="../../#cat-10">View all 25</a></div></nav><div class="neighbors" role="navigation" aria-label="Adjacent cheat sheets"><a rel="prev" href="../pytorch/"><small>← Previous</small><strong>PyTorch</strong><span>AI Development</span></a><a rel="next" href="../rag/"><small>Next →</small><strong>Retrieval-Augmented Generation</strong><span>AI Development</span></a></div><a class="back" href="../../#library">← All cheat sheets</a></div>
+<aside id="outline"><b data-i="onThisPage">On this page</b><a href="#command-guide">Qdrant commands</a><a href="#working-examples">Working examples</a><a href="#quick-reference">Quick reference</a><a href="#set-up-the-example">Set up the example</a><a href="#worked-example">Worked example</a><a href="#verify-the-result">Verify the result</a><a href="#practice-exercise">Practice exercise</a><a href="#troubleshooting">Troubleshooting</a><a href="#official-documentation">Official documentation</a><a href="#ref-1-practice-lab">Practice lab</a><a href="#ref-3-qdrant-and-fastembed">Qdrant and FastEmbed</a><a href="#ref-4-qdrant-qdrant-client-overview-fastembed-getting-started">Qdrant · qdrant-client overview / FastEmbed · Getting started</a><a href="#ref-25-fastembed-docs-docs-fastembed-colbert-with-fastembed-fastemb">FastEmbed · Docs · Docs · FastEmbed · Colbert with fastembed · FastEmbed · Fastembed GPU</a><a href="#ref-43-fastembed-fastembed-multi-gpu-fastembed-hindi-tamil-rag-with">FastEmbed · Fastembed multi GPU / FastEmbed · Hindi tamil rag with navarasa7b</a><a href="#ref-53-fastembed-hybrid-search-fastembed-splade-with-fastembed">FastEmbed · Hybrid search / FastEmbed · Splade with fastembed</a><a href="#ref-71-fastembed-binary-quantization-from-scratch-fastembed-retriev">FastEmbed · Binary quantization from scratch / FastEmbed · Retrieval with fastembed</a><a href="#ref-83-fastembed-usage-with-qdrant-client-local-collection">FastEmbed · Usage with qdrant / Client · Local collection</a><a href="#ref-89-client-qdrant-local-client-fastembed-common-client-qdrant-fa">Client · Qdrant local · Client · Fastembed common · Client · Qdrant fastembed</a><a href="#ref-93-client-models-models-text-embedding-sparse-text-embedding">Client · Models · Models · Text embedding · Sparse text embedding</a><a href="#ref-97-late-interaction-text-embedding-image-embedding">Late interaction text embedding · Image embedding</a><a href="#ref-100-sources-and-reuse">Sources and reuse</a></aside></div>
+<div class="floats"><button class="settings" aria-label="Reading settings" title="Settings"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 7h5m4 0h11M2 17h11m4 0h5"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg></button><a href="#top" aria-label="Back to top">↑</a></div>
+<dialog id="prefs"><div class="cap"><strong data-i="settings">Settings</strong><button data-close aria-label="Close">✕</button></div><div id="options"></div></dialog>
+<dialog id="zoom"><button data-close aria-label="Close">✕</button><img alt="Expanded diagram"></dialog>
+</main>
+<footer><div class="wrap"><div class="columns"><div><a class="brand" href="../../"><img src="../../assets/mark.svg" width="36" height="36" alt="">CheatNotes</a><p>Open-source references for programming, databases, and security.</p><a href="mailto:awjunaid@proton.me">awjunaid@proton.me</a></div><div><h2>Explore</h2><a href="../../#library">Cheat sheets</a><a href="../../#bookmarks">Bookmarks</a><a href="../../about/">About us</a></div><div><h2>Community</h2><a href="../../contribution/">Contribute</a><a href="../../contact/">Contact</a><a href="https://github.com/cheatnotes/cheatnotes">GitHub ↗</a></div><div><h2>Policies</h2><a href="../../privacy-policy/">Privacy policy</a><a href="../../terms-and-conditions/">Terms and conditions</a><a href="https://github.com/cheatnotes/cheatnotes/blob/main/SECURITY.md">Security policy ↗</a></div></div><div class="bottom"><span>© <span id="year">2026</span> Cheat Notes For Dummies</span><div><button id="sharelink">Copy page link</button><a href="#top">Back to top ↑</a></div></div></div></footer><div role="status" id="toast"></div><script defer src="../../assets/common.js"></script>
+<script src="../../assets/vendor/purify.js"></script>
+<script src="../../assets/vendor/marked.js"></script>
+<script src="../../assets/markdown.js"></script>
+<script src="../../assets/reader.js"></script><script>if(location.protocol==='file:')for(const a of document.links){const h=a.getAttribute('href');if(h && /^\.\.?\/[^#]*\/(?:#.*)?$|^\.\.?\/?(?:#.*)?$/.test(h))a.href=h.replace(/\/(?=#|$)/,'/index.html')}</script><script src="../../assets/header.js"></script><script src="../../assets/commands.js"></script><a class="support-fallback" href="https://www.buymeacoffee.com/awjunaid" target="_blank" rel="noopener noreferrer">Buy me a coffee ↗</a>
+<script defer data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="awjunaid" data-description="Support me on Buy me a coffee!" data-message="Support my work and help me create more free cybersecurity, programming, and technical resources." data-color="#FF5F5F" data-position="Right" data-x_margin="18" data-y_margin="18"></script></body></html>

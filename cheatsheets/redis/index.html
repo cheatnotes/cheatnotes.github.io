@@ -1,0 +1,1736 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="tR05lOekMlvyW2aQhkb6RSHb5uMJy-KS9ENMnnBA7nk" />
+<meta name="msvalidate.01" content="C478675322B3A175B29EBD6032D910E5" />
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TB678975"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redis Cheat Sheet | CheatNotes</title>
+<meta name="description" content="Redis cheat sheet. Commands for strings, hashes, sets, sorted sets, and key expiration. Browse the guide or download the PDF.">
+<link rel="canonical" href="https://cheatnotes.github.io/cheatsheets/redis/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="theme-color" content="#f2fcf6">
+<meta name="application-name" content="CheatNotes">
+<meta name="author" content="CheatNotes">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="CheatNotes">
+<meta property="og:url" content="https://cheatnotes.github.io/cheatsheets/redis/">
+<meta property="og:title" content="Redis Cheat Sheet | CheatNotes">
+<meta property="og:description" content="Redis cheat sheet. Commands for strings, hashes, sets, sorted sets, and key expiration. Browse the guide or download the PDF.">
+<meta property="og:image" content="https://cheatnotes.github.io/social-images/redis.png">
+<meta property="og:image:secure_url" content="https://cheatnotes.github.io/social-images/redis.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Redis Cheat Sheet by CheatNotes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Redis Cheat Sheet | CheatNotes">
+<meta name="twitter:description" content="Redis cheat sheet. Commands for strings, hashes, sets, sorted sets, and key expiration. Browse the guide or download the PDF.">
+<meta name="twitter:image" content="https://cheatnotes.github.io/social-images/redis-twitter.png">
+<meta name="twitter:image:alt" content="Redis Cheat Sheet by CheatNotes">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Redis Cheat Sheet", "description": "Redis cheat sheet. Commands for strings, hashes, sets, sorted sets, and key expiration. Browse the guide or download the PDF.", "url": "https://cheatnotes.github.io/cheatsheets/redis/", "mainEntityOfPage": "https://cheatnotes.github.io/cheatsheets/redis/", "author": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/"}, "image": "https://cheatnotes.github.io/social-images/redis.png", "inLanguage": "en", "keywords": ["Redis Cheat Sheet", "Databases", "Redis examples", "Introduction & Key Concepts", "Installation & Setup", "Basic Commands", "Strings", "Lists"], "articleSection": "Databases", "publisher": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/", "logo": "https://cheatnotes.github.io/assets/apple-touch-icon.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CheatNotes", "item": "https://cheatnotes.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Databases", "item": "https://cheatnotes.github.io/#cat-2"}, {"@type": "ListItem", "position": 3, "name": "Redis Cheat Sheet", "item": "https://cheatnotes.github.io/cheatsheets/redis/"}]}]}</script>
+<link rel="stylesheet" href="../../assets/site.css"><meta name="keywords" content="Redis Cheat Sheet, Databases, Redis examples, Introduction &amp; Key Concepts, Installation &amp; Setup, Basic Commands, Strings, Lists"><link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/markdown.css">
+<link rel="stylesheet" href="../../assets/header.css">
+<link rel="stylesheet" href="../../assets/commands.css"></head>
+<body id="top">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TB678975" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<header class="mast"><div class="wrap">
+<a class="brand" href="../../" aria-label="CheatNotes home"><img src="../../assets/mark.svg" width="36" height="36" alt=""><span>Cheat<b>Notes</b></span></a>
+<nav aria-label="Main" id="main-nav"><a id="browse" aria-current="true" href="../../#library"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m16 6 4 14" />
+  <path d="M12 6v14" />
+  <path d="M8 8v12" />
+  <path d="M4 4v16" />
+</svg>Cheat sheets</a><a id="saved" href="../../#bookmarks"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+</svg>Bookmarks<span id="count"></span></a><a  href="../../contribution/">Contribute</a><a id="about" href="../../about/">About</a><a class="reach" href="../../contact/">Contact</a></nav>
+<div class="head-tools"><a class="head-find" aria-label="Search cheat sheets" title="Search cheat sheets" href="../../#find-"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" />
+</svg></a>
+<a class="github" href="https://github.com/cheatnotes/cheatnotes.github.io" target="_blank" rel="noopener" aria-label="GitHub repository"><img src="../../assets/github.svg" width="19" height="19" alt=""><span>GitHub</span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg></a>
+<button class="menu-btn" aria-controls="main-nav" aria-expanded="false" aria-label="Open navigation"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <line x1="4" x2="20" y1="12" y2="12" />
+  <line x1="4" x2="20" y1="6" y2="6" />
+  <line x1="4" x2="20" y1="18" y2="18" />
+</svg></button></div>
+</div></header>
+<main id="reader" data-slug="redis">
+<div id="progressline"></div>
+<div class="strip"><div class="crumbs"><a href="../../">Home</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><a href="../../#cat-2">Databases</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><strong>Redis</strong></div>
+<div class="controls"><button id="sides" data-i="docsBtn">Docs</button><button id="tocToggle" data-i="onThisPage">On this page</button><button id="theme">Light</button><button class="settings" data-i="settings">Settings</button></div></div>
+<div class="columns3">
+<aside id="libraryside" aria-label="Cheat sheet navigation"><div class="libhead"><div class="tabbar"><button id="libtab" aria-pressed="true">Library · 182</button><button id="topictab" aria-pressed="false">Topics</button></div><label class="libsearch"><i class="glyph search-icon"></i><input type="search" id="filtertopic" autocomplete="off" aria-label="Search cheat sheets" placeholder="Search sheets…"></label></div><div id="directory"><details data-category="Programming"><summary>Programming<span>27</span></summary><a href="../assembly-language/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../c/"><img src="../../assets/c.svg" width="17" height="17" alt="">C</a><a href="../csharp/"><img src="../../assets/csharp.svg" width="17" height="17" alt="">C#</a><a href="../cpp/"><img src="../../assets/cplusplus.svg" width="17" height="17" alt="">C++</a><a href="../dart/"><img src="../../assets/dart.svg" width="17" height="17" alt="">Dart</a><a href="../erlang/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Erlang</a><a href="../fortran/"><img src="../../assets/icons/sigma.svg" width="17" height="17" alt="">Fortran</a><a href="../go/"><img src="../../assets/go.svg" width="17" height="17" alt="">Go</a><a href="../java/"><img src="../../assets/java.svg" width="17" height="17" alt="">Java</a><a href="../javascript/"><img src="../../assets/javascript.svg" width="17" height="17" alt="">JavaScript</a><a href="../json/"><img src="../../assets/icons/braces.svg" width="17" height="17" alt="">JSON</a><a href="../julia/"><img src="../../assets/icons/orbit.svg" width="17" height="17" alt="">Julia</a><a href="../kotlin/"><img src="../../assets/kotlin.svg" width="17" height="17" alt="">Kotlin</a><a href="../mastering-python/"><img src="../../assets/icons/book-marked.svg" width="17" height="17" alt="">Mastering Python</a><a href="../matlab/"><img src="../../assets/icons/chart-spline.svg" width="17" height="17" alt="">MATLAB</a><a href="../perl/"><img src="../../assets/perl.svg" width="17" height="17" alt="">Perl</a><a href="../php/"><img src="../../assets/php.svg" width="17" height="17" alt="">PHP</a><a href="../powershell-reference/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">PowerShell Essentials</a><a href="../python/"><img src="../../assets/python.svg" width="17" height="17" alt="">Python</a><a href="../r/"><img src="../../assets/icons/chart-scatter.svg" width="17" height="17" alt="">R</a><a href="../ruby/"><img src="../../assets/ruby.svg" width="17" height="17" alt="">Ruby</a><a href="../rust/"><img src="../../assets/rust.svg" width="17" height="17" alt="">Rust</a><a href="../secure-scripting/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">Secure Scripting</a><a href="../swift/"><img src="../../assets/swift.svg" width="17" height="17" alt="">Swift</a><a href="../typescript/"><img src="../../assets/typescript.svg" width="17" height="17" alt="">TypeScript</a><a href="../webassembly/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">WebAssembly</a><a href="../windows-batch/"><img src="../../assets/icons/file-code.svg" width="17" height="17" alt="">Windows Batch</a></details><details data-category="Databases" open><summary>Databases<span>13</span></summary><a href="../database-controls/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Hardening</a><a href="../elasticsearch/"><img src="../../assets/elasticsearch.svg" width="17" height="17" alt="">Elasticsearch</a><a href="../mariadb/"><img src="../../assets/mariadb.svg" width="17" height="17" alt="">MariaDB</a><a href="../mongodb/"><img src="../../assets/mongodb.svg" width="17" height="17" alt="">MongoDB</a><a href="../mysql/"><img src="../../assets/mysql.svg" width="17" height="17" alt="">MySQL</a><a href="../nosql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">NoSQL</a><a href="../oracledb/"><img src="../../assets/oracle.svg" width="17" height="17" alt="">Oracle Database</a><a href="../postgresql/"><img src="../../assets/postgresql.svg" width="17" height="17" alt="">PostgreSQL</a><a href="../redis/" aria-current="page" class="current"><img src="../../assets/redis.svg" width="17" height="17" alt="">Redis</a><a href="../query-design/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">Secure Query Design</a><a href="../sql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">SQL</a><a href="../mssql/"><img src="../../assets/microsoftsqlserver.svg" width="17" height="17" alt="">SQL Server</a><a href="../sqlite/"><img src="../../assets/sqlite.svg" width="17" height="17" alt="">SQLite</a></details><details data-category="Security"><summary>Security<span>25</span></summary><a href="../access-models/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Access Control Models</a><a href="../cryptography/"><img src="../../assets/icons/lock-keyhole.svg" width="17" height="17" alt="">Applied Cryptography</a><a href="../assessment-scope/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Assessment Scope</a><a href="../defensive-tools/"><img src="../../assets/icons/shield-plus.svg" width="17" height="17" alt="">Defensive Security Tools</a><a href="../dependency-audits/"><img src="../../assets/icons/package-check.svg" width="17" height="17" alt="">Dependency Audits</a><a href="../forensic-response/"><img src="../../assets/icons/fingerprint.svg" width="17" height="17" alt="">Forensic Response</a><a href="../framework-controls/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">Framework Security</a><a href="../hardware-controls/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Hardware Protection</a><a href="../js-sql-injection/"><img src="../../assets/icons/file-lock-2.svg" width="17" height="17" alt="">JavaScript SQL Safety</a><a href="../layer-2-security/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Layer 2 Security</a><a href="../layered-controls/"><img src="../../assets/icons/shield.svg" width="17" height="17" alt="">Layered Defenses</a><a href="../osint-ethics/"><img src="../../assets/icons/scale.svg" width="17" height="17" alt="">OSINT Ethics</a><a href="../owasp-checklist/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">OWASP Review Checklist</a><a href="../owasp-concepts/"><img src="../../assets/icons/book-open.svg" width="17" height="17" alt="">OWASP Risk Concepts</a><a href="../owasp-top-10/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">OWASP Top 10</a><a href="../privilege-review/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Privilege Review</a><a href="../responsible-reporting/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Responsible Disclosure</a><a href="../tool-governance/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Security Tool Controls</a><a href="../session-security/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Session Security</a><a href="../startup-audit/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">Startup Auditing</a><a href="../stored-sqli/"><img src="../../assets/icons/database-backup.svg" width="17" height="17" alt="">Stored SQL Injection Prevention</a><a href="../union-sql-injection-attack/"><img src="../../assets/icons/combine.svg" width="17" height="17" alt="">UNION SQL Injection Prevention</a><a href="../web-ctf/"><img src="../../assets/icons/flag.svg" width="17" height="17" alt="">Web CTF Defense</a><a href="../web-assessment/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Web Security Reviews</a><a href="../browser-security/"><img src="../../assets/icons/panels-top-left.svg" width="17" height="17" alt="">XSS Prevention</a></details><details data-category="Computer Science"><summary>Computer Science<span>11</span></summary><a href="../algorithms/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Algorithms &amp; Data Structures</a><a href="../assembly/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../binary-foundations/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Binary Foundations</a><a href="../computer-circuits/"><img src="../../assets/icons/circuit-board.svg" width="17" height="17" alt="">Computer Circuits</a><a href="../hardware/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Hardware</a><a href="../computer-organization/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Organization</a><a href="../computer-vision/"><img src="../../assets/icons/scan-eye.svg" width="17" height="17" alt="">Computer Vision</a><a href="../deep-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Deep Learning</a><a href="../large-language-models/"><img src="../../assets/icons/messages-square.svg" width="17" height="17" alt="">Large Language Models</a><a href="../local-mac/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Local MAC Addresses</a><a href="../machine-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Machine Learning</a></details><details data-category="Infrastructure"><summary>Infrastructure<span>13</span></summary><a href="../cisco-ios/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">Cisco IOS</a><a href="../cloud-systems/"><img src="../../assets/icons/cloud.svg" width="17" height="17" alt="">Cloud Systems</a><a href="../networking/"><img src="../../assets/icons/globe.svg" width="17" height="17" alt="">Computer Networking</a><a href="../container-controls/"><img src="../../assets/icons/container.svg" width="17" height="17" alt="">Container Security</a><a href="../devops/"><img src="../../assets/icons/infinity.svg" width="17" height="17" alt="">DevOps Engineering</a><a href="../industrial-security/"><img src="../../assets/icons/factory.svg" width="17" height="17" alt="">Industrial Security</a><a href="../ip-headers/"><img src="../../assets/icons/layers.svg" width="17" height="17" alt="">IP Packet Headers</a><a href="../network-boundaries/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Network Boundaries</a><a href="../service-ports/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Network Service Ports</a><a href="../tcp-ip/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">TCP/IP</a><a href="../tcpdump/"><img src="../../assets/icons/cable.svg" width="17" height="17" alt="">tcpdump</a><a href="../windows-cmd/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Windows CMD</a><a href="../wireshark/"><img src="../../assets/icons/activity.svg" width="17" height="17" alt="">Wireshark Filters</a></details><details data-category="Further Reading"><summary>Further Reading<span>8</span></summary><a href="../arp-defense/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">ARP Defense</a><a href="../database-systems/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Systems</a><a href="../kali-administration/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Kali Linux Administration</a><a href="../quantum-foundations/"><img src="../../assets/icons/atom.svg" width="17" height="17" alt="">Quantum Mechanics</a><a href="../search-operators/"><img src="../../assets/icons/search.svg" width="17" height="17" alt="">Search Operators</a><a href="../security-reporting/"><img src="../../assets/icons/file-check-2.svg" width="17" height="17" alt="">Security Assessment Reporting</a><a href="../social-engineering-defense/"><img src="../../assets/icons/users-round.svg" width="17" height="17" alt="">Social Engineering Defense</a><a href="../human-brain/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">The Human Brain</a></details><details data-category="Frameworks"><summary>Frameworks<span>20</span></summary><a href="../angular/"><img src="../../assets/icons/fw-angular.svg" width="17" height="17" alt="">Angular</a><a href="../aspnet-core/"><img src="../../assets/icons/fw-aspnet-core.svg" width="17" height="17" alt="">ASP.NET Core</a><a href="../astro/"><img src="../../assets/icons/fw-astro.svg" width="17" height="17" alt="">Astro</a><a href="../django/"><img src="../../assets/icons/fw-django.svg" width="17" height="17" alt="">Django</a><a href="../express/"><img src="../../assets/icons/fw-express.svg" width="17" height="17" alt="">Express.js</a><a href="../fastapi/"><img src="../../assets/icons/fw-fastapi.svg" width="17" height="17" alt="">FastAPI</a><a href="../fastify/"><img src="../../assets/icons/fw-fastify.svg" width="17" height="17" alt="">Fastify</a><a href="../flask/"><img src="../../assets/icons/fw-flask.svg" width="17" height="17" alt="">Flask</a><a href="../flutter/"><img src="../../assets/icons/fw-flutter.svg" width="17" height="17" alt="">Flutter</a><a href="../laravel/"><img src="../../assets/icons/fw-laravel.svg" width="17" height="17" alt="">Laravel</a><a href="../nestjs/"><img src="../../assets/icons/fw-nestjs.svg" width="17" height="17" alt="">NestJS</a><a href="../nextjs/"><img src="../../assets/icons/fw-nextjs.svg" width="17" height="17" alt="">Next.js</a><a href="../nuxt/"><img src="../../assets/icons/fw-nuxt.svg" width="17" height="17" alt="">Nuxt</a><a href="../react/"><img src="../../assets/icons/fw-react.svg" width="17" height="17" alt="">React</a><a href="../rails/"><img src="../../assets/icons/fw-rails.svg" width="17" height="17" alt="">Ruby on Rails</a><a href="../solidjs/"><img src="../../assets/icons/fw-solidjs.svg" width="17" height="17" alt="">SolidJS</a><a href="../spring-boot/"><img src="../../assets/icons/fw-spring-boot.svg" width="17" height="17" alt="">Spring Boot</a><a href="../svelte/"><img src="../../assets/icons/fw-svelte.svg" width="17" height="17" alt="">Svelte</a><a href="../sveltekit/"><img src="../../assets/icons/fw-sveltekit.svg" width="17" height="17" alt="">SvelteKit</a><a href="../vue/"><img src="../../assets/icons/fw-vue.svg" width="17" height="17" alt="">Vue.js</a></details><details data-category="DevOps Tools"><summary>DevOps Tools<span>20</span></summary><a href="../ansible/"><img src="../../assets/icons/ops-ansible.svg" width="17" height="17" alt="">Ansible</a><a href="../argo-cd/"><img src="../../assets/icons/ops-argo-cd.svg" width="17" height="17" alt="">Argo CD</a><a href="../caddy/"><img src="../../assets/icons/ops-caddy.svg" width="17" height="17" alt="">Caddy</a><a href="../circleci/"><img src="../../assets/icons/ops-circleci.svg" width="17" height="17" alt="">CircleCI</a><a href="../docker/"><img src="../../assets/icons/ops-docker.svg" width="17" height="17" alt="">Docker</a><a href="../git/"><img src="../../assets/icons/ops-git.svg" width="17" height="17" alt="">Git</a><a href="../github-actions/"><img src="../../assets/icons/ops-github-actions.svg" width="17" height="17" alt="">GitHub Actions</a><a href="../gitlab-ci/"><img src="../../assets/icons/ops-gitlab-ci.svg" width="17" height="17" alt="">GitLab CI/CD</a><a href="../grafana/"><img src="../../assets/icons/ops-grafana.svg" width="17" height="17" alt="">Grafana</a><a href="../helm/"><img src="../../assets/icons/ops-helm.svg" width="17" height="17" alt="">Helm</a><a href="../jenkins/"><img src="../../assets/icons/ops-jenkins.svg" width="17" height="17" alt="">Jenkins</a><a href="../kubernetes/"><img src="../../assets/icons/ops-kubernetes.svg" width="17" height="17" alt="">Kubernetes</a><a href="../nginx/"><img src="../../assets/icons/ops-nginx.svg" width="17" height="17" alt="">NGINX</a><a href="../opentelemetry/"><img src="../../assets/icons/ops-opentelemetry.svg" width="17" height="17" alt="">OpenTelemetry</a><a href="../opentofu/"><img src="../../assets/icons/ops-opentofu.svg" width="17" height="17" alt="">OpenTofu</a><a href="../podman/"><img src="../../assets/icons/ops-podman.svg" width="17" height="17" alt="">Podman</a><a href="../prometheus/"><img src="../../assets/icons/ops-prometheus.svg" width="17" height="17" alt="">Prometheus</a><a href="../pulumi/"><img src="../../assets/icons/ops-pulumi.svg" width="17" height="17" alt="">Pulumi</a><a href="../terraform/"><img src="../../assets/icons/ops-terraform.svg" width="17" height="17" alt="">Terraform</a><a href="../traefik/"><img src="../../assets/icons/ops-traefik.svg" width="17" height="17" alt="">Traefik</a></details><details data-category="Cloud"><summary>Cloud<span>20</span></summary><a href="../linode/"><img src="../../assets/icons/cl-linode.svg" width="17" height="17" alt="">Akamai Linode</a><a href="../alibaba-cloud/"><img src="../../assets/icons/cl-alibaba-cloud.svg" width="17" height="17" alt="">Alibaba Cloud</a><a href="../aws/"><img src="../../assets/icons/cl-aws.svg" width="17" height="17" alt="">AWS</a><a href="../backblaze/"><img src="../../assets/icons/cl-backblaze.svg" width="17" height="17" alt="">Backblaze B2</a><a href="../cloudflare/"><img src="../../assets/icons/cl-cloudflare.svg" width="17" height="17" alt="">Cloudflare Workers</a><a href="../digitalocean/"><img src="../../assets/icons/cl-digitalocean.svg" width="17" height="17" alt="">DigitalOcean</a><a href="../firebase/"><img src="../../assets/icons/cl-firebase.svg" width="17" height="17" alt="">Firebase Hosting</a><a href="../google-cloud/"><img src="../../assets/icons/cl-google-cloud.svg" width="17" height="17" alt="">Google Cloud</a><a href="../hetzner/"><img src="../../assets/icons/cl-hetzner.svg" width="17" height="17" alt="">Hetzner Cloud</a><a href="../ibm-cloud/"><img src="../../assets/icons/cl-ibm-cloud.svg" width="17" height="17" alt="">IBM Cloud</a><a href="../azure/"><img src="../../assets/icons/cl-azure.svg" width="17" height="17" alt="">Microsoft Azure</a><a href="../netlify/"><img src="../../assets/icons/cl-netlify.svg" width="17" height="17" alt="">Netlify</a><a href="../openstack/"><img src="../../assets/icons/cl-openstack.svg" width="17" height="17" alt="">OpenStack</a><a href="../oracle-cloud/"><img src="../../assets/icons/cl-oracle-cloud.svg" width="17" height="17" alt="">Oracle Cloud Infrastructure</a><a href="../railway/"><img src="../../assets/icons/cl-railway.svg" width="17" height="17" alt="">Railway</a><a href="../render/"><img src="../../assets/icons/cl-render.svg" width="17" height="17" alt="">Render</a><a href="../snowflake/"><img src="../../assets/icons/cl-snowflake.svg" width="17" height="17" alt="">Snowflake</a><a href="../supabase/"><img src="../../assets/icons/cl-supabase.svg" width="17" height="17" alt="">Supabase</a><a href="../vercel/"><img src="../../assets/icons/cl-vercel.svg" width="17" height="17" alt="">Vercel</a><a href="../vultr/"><img src="../../assets/icons/cl-vultr.svg" width="17" height="17" alt="">Vultr</a></details><details data-category="AI Development"><summary>AI Development<span>25</span></summary><a href="../ai-agents/"><img src="../../assets/icons/cl-ai-agents.svg" width="17" height="17" alt="">AI Agents</a><a href="../ai-coding/"><img src="../../assets/icons/cl-ai-coding.svg" width="17" height="17" alt="">AI-Assisted Coding</a><a href="../claude/"><img src="../../assets/icons/ai-claude.svg" width="17" height="17" alt="">Claude API</a><a href="../claude-code/"><img src="../../assets/icons/ai-claude-code.svg" width="17" height="17" alt="">Claude Code</a><a href="../cursor/"><img src="../../assets/icons/ai-cursor.svg" width="17" height="17" alt="">Cursor</a><a href="../gemini/"><img src="../../assets/icons/ai-gemini.svg" width="17" height="17" alt="">Google Gemini API</a><a href="../gradio/"><img src="../../assets/icons/ai-gradio.svg" width="17" height="17" alt="">Gradio</a><a href="../hugging-face/"><img src="../../assets/icons/ai-hugging-face.svg" width="17" height="17" alt="">Hugging Face Transformers</a><a href="../keras/"><img src="../../assets/icons/ai-keras.svg" width="17" height="17" alt="">Keras</a><a href="../langchain/"><img src="../../assets/icons/ai-langchain.svg" width="17" height="17" alt="">LangChain</a><a href="../langgraph/"><img src="../../assets/icons/ai-langgraph.svg" width="17" height="17" alt="">LangGraph</a><a href="../mlflow/"><img src="../../assets/icons/ai-mlflow.svg" width="17" height="17" alt="">MLflow</a><a href="../mcp/"><img src="../../assets/icons/cl-mcp.svg" width="17" height="17" alt="">Model Context Protocol</a><a href="../n8n/"><img src="../../assets/icons/ai-n8n.svg" width="17" height="17" alt="">n8n</a><a href="../ollama/"><img src="../../assets/icons/ai-ollama.svg" width="17" height="17" alt="">Ollama</a><a href="../onnx/"><img src="../../assets/icons/ai-onnx.svg" width="17" height="17" alt="">ONNX Runtime</a><a href="../openai/"><img src="../../assets/icons/ai-openai.svg" width="17" height="17" alt="">OpenAI Responses API</a><a href="../opencv/"><img src="../../assets/icons/ai-opencv.svg" width="17" height="17" alt="">OpenCV</a><a href="../pytorch/"><img src="../../assets/icons/ai-pytorch.svg" width="17" height="17" alt="">PyTorch</a><a href="../qdrant/"><img src="../../assets/icons/ai-qdrant.svg" width="17" height="17" alt="">Qdrant</a><a href="../rag/"><img src="../../assets/icons/cl-rag.svg" width="17" height="17" alt="">Retrieval-Augmented Generation</a><a href="../scikit-learn/"><img src="../../assets/icons/ai-scikit-learn.svg" width="17" height="17" alt="">scikit-learn</a><a href="../streamlit/"><img src="../../assets/icons/ai-streamlit.svg" width="17" height="17" alt="">Streamlit</a><a href="../tensorflow/"><img src="../../assets/icons/ai-tensorflow.svg" width="17" height="17" alt="">TensorFlow</a><a href="../token-efficiency/"><img src="../../assets/icons/cl-token-efficiency.svg" width="17" height="17" alt="">Token Efficiency</a></details></div><div id="topiclinks" hidden><a href="#command-guide">Redis commands</a><a href="#working-examples">Query examples</a><a href="#sec-linux-ubuntudebian">Linux (Ubuntu/Debian)</a><a href="#sec-macos">macOS</a><a href="#sec-docker">Docker</a><a href="#sec-connect-to-redis">Connect to Redis</a><a href="#sec-bitmaps-string-as-bit-array">Bitmaps (String as bit array)</a><a href="#sec-hyperloglog-approx-cardinality">HyperLogLog (Approx cardinality)</a><a href="#sec-key-management">Key Management</a><a href="#sec-ttl-time-to-live">TTL (Time To Live)</a><a href="#sec-basic-transaction-commands">Basic Transaction Commands</a><a href="#sec-optimistic-locking-cas">Optimistic Locking (CAS)</a><a href="#sec-basic-script">Basic Script</a><a href="#sec-script-structure">Script Structure</a><a href="#sec-script-management">Script Management</a><a href="#sec-best-practices">Best Practices</a><a href="#sec-commands">Commands</a><a href="#sec-example-terminal-1---subscriber">Example (terminal 1 - subscriber)</a><a href="#sec-example-terminal-2---publisher">Example (terminal 2 - publisher)</a><a href="#sec-example-with-redisjson">Example with RedisJSON</a><a href="#sec-load-module">Load Module</a><a href="#sec-rdb-redis-database-file---snapshots">RDB (Redis Database File) - Snapshots</a><a href="#sec-aof-append-only-file---write-ahead-log">AOF (Append Only File) - Write-ahead log</a><a href="#sec-hybrid-redis-40">Hybrid (Redis 4.0+)</a><a href="#sec-replication-master--slave">Replication (Master → Slave)</a><a href="#sec-sentinel-high-availability">Sentinel (High Availability)</a><a href="#sec-memory-optimization">Memory Optimization</a><a href="#sec-memory-optimizations">Memory Optimizations</a><a href="#sec-performance-configs">Performance Configs</a><a href="#sec-slow-log">Slow Log</a><a href="#sec-connection-pooling-client-side">Connection Pooling (Client side)</a><a href="#sec-pipeline-batch-commands">Pipeline (Batch commands)</a><a href="#sec-authentication">Authentication</a><a href="#sec-ssltls-redis-60">SSL/TLS (Redis 6.0+)</a><a href="#sec-network-security">Network Security</a><a href="#sec-dangerous-commands-renamedisable">Dangerous Commands (Rename/Disable)</a><a href="#sec-built-in-commands">Built-in Commands</a><a href="#sec-command-statistics">Command Statistics</a><a href="#sec-monitor-traffic-warning-performance-impact">Monitor Traffic (⚠️ Performance impact)</a><a href="#sec-external-monitoring-tools">External Monitoring Tools</a><a href="#sec-debugging">Debugging</a><a href="#sec-logging">Logging</a><a href="#sec-example-python">Example (Python)</a><a href="#sec-most-useful-commands">Most Useful Commands</a><a href="#sec-key-patterns">Key Patterns</a></div><small role="status" id="none" hidden data-i="noMatches">No matches.</small></aside>
+<div id="paper"><div class="banner">
+<a class="eyebrow" href="../../#cat-2"><img src="../../assets/redis.svg" alt="">Databases</a><h1>Redis Cheat Sheet<span>.</span></h1>
+<p>Commands for strings, hashes, sets, sorted sets, and key expiration.</p>
+<div class="controls"><span class="filetag">HTML</span><a href="README.md"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M10 12.5 8 15l2 2.5" />
+  <path d="m14 12.5 2 2.5-2 2.5" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z" />
+</svg><span data-i="viewSource">View source</span></a><a href="redis-cheat-sheet.pdf" download><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <polyline points="7 10 12 15 17 10" />
+  <line x1="12" x2="12" y1="15" y2="3" />
+</svg>PDF</a><a href="starter.zip" download>Starter ZIP</a><button id="share" data-i="copyLink">Copy link</button><button id="mark">Bookmark</button></div></div>
+
+<div id="docbody" class="markdown-body">
+<!-- POST BODY START -->
+<section id="cli-reference"><h2 id="command-guide">Redis commands</h2><p>Open the examples folder from Starter ZIP in Bash. Redis 7+ and redis-cli on a disposable localhost instance. Use a dedicated empty database. The command files are redis-cli input. They write reserved cn:lab keys and set five-minute expirations. Run each example independently. Use practice data only.</p><p>Check covers reads and calculations. Change marks writes and exports. Each terminal command starts a new client. Use only databases you are authorized to access.</p><p><a href="https://redis.io/docs/latest/develop/tools/cli/">Official reference</a> · 30 commands</p><div class="cli-jump"><a href="#working-examples">3 query examples ↓</a><a href="#cli-group-0">Run the examples</a><a href="#cli-group-1">Connection and lifetime</a><a href="#cli-group-2">Hashes and scores</a><a href="#cli-group-3">Short-lived practice values</a></div><div class="cli-group"><h3 id="cli-group-0">Run the examples</h3><div class="cli-item" data-effect="Change"><p><strong>Change</strong> Reserve an expiring counter. GET returns 7. TTL is positive and at most 300 immediately after the run.</p><pre><code class="language-bash">redis-cli --raw &lt; counter.redis</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Read selected hash fields. The final values are Ada and editor.</p><pre><code class="language-bash">redis-cli --raw &lt; profile.redis</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Read the leaderboard. Ada 12 then Bo 9.</p><pre><code class="language-bash">redis-cli --raw &lt; scores.redis</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-1">Connection and lifetime</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check whether the installed client supports the output options shown here.</p><pre><code class="language-bash">redis-cli --version</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Expect PONG from a reachable server that accepts the current session.</p><pre><code class="language-bash">redis-cli PING</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Read server seconds and microseconds when comparing expiration behavior.</p><pre><code class="language-bash">redis-cli TIME</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Count keys in the currently selected practice database.</p><pre><code class="language-bash">redis-cli DBSIZE</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Distinguish an absent counter from a zero value.</p><pre><code class="language-bash">redis-cli EXISTS cn:lab:units</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Confirm that numeric counters use the string data type.</p><pre><code class="language-bash">redis-cli TYPE cn:lab:units</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Read the current counter without extending its lifetime.</p><pre><code class="language-bash">redis-cli GET cn:lab:units</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Interpret -2 as missing and -1 as present without expiry.</p><pre><code class="language-bash">redis-cli TTL cn:lab:units</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect the remaining time with millisecond precision.</p><pre><code class="language-bash">redis-cli PTTL cn:lab:units</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Measure the number of stored bytes rather than the represented number.</p><pre><code class="language-bash">redis-cli STRLEN cn:lab:units</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Read two keys in one trip. Missing values retain their position.</p><pre><code class="language-bash">redis-cli MGET cn:lab:units cn:lab:missing</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-2">Hashes and scores</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Read just one field from the profile created earlier.</p><pre><code class="language-bash">redis-cli HGET cn:lab:user name</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Request fields in the desired display order.</p><pre><code class="language-bash">redis-cli HMGET cn:lab:user role name</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Count fields without returning all values.</p><pre><code class="language-bash">redis-cli HLEN cn:lab:user</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Distinguish an absent field from an empty string.</p><pre><code class="language-bash">redis-cli HEXISTS cn:lab:user role</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect field names in the small sample hash.</p><pre><code class="language-bash">redis-cli HKEYS cn:lab:user</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Read all field and value pairs for the small practice record.</p><pre><code class="language-bash">redis-cli HGETALL cn:lab:user</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Count distinct players in the scoreboard.</p><pre><code class="language-bash">redis-cli ZCARD cn:lab:points</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Look up one score without transferring the ranking.</p><pre><code class="language-bash">redis-cli ZSCORE cn:lab:points Ada</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Read the zero-based position from the high end of the scoreboard.</p><pre><code class="language-bash">redis-cli ZREVRANK cn:lab:points Ada</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Count players in an inclusive score interval.</p><pre><code class="language-bash">redis-cli ZCOUNT cn:lab:points 8 12</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Review every score in the small example in ascending order.</p><pre><code class="language-bash">redis-cli ZRANGE cn:lab:points 0 -1 WITHSCORES</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Return members selected by score rather than rank.</p><pre><code class="language-bash">redis-cli ZRANGE cn:lab:points 8 12 BYSCORE</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-3">Short-lived practice values</h3><div class="cli-item" data-effect="Change"><p><strong>Change</strong> Create a one-minute notice only when the sample key is absent.</p><pre><code class="language-bash">redis-cli SET cn:lab:notice ready EX 60 NX</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Update an existing notice without removing its expiry.</p><pre><code class="language-bash">redis-cli SET cn:lab:notice done XX KEEPTTL</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Confirm whether the conditional update took effect before the key expired.</p><pre><code class="language-bash">redis-cli GET cn:lab:notice</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Iterate over this practice namespace. Results can change during iteration.</p><pre><code class="language-bash">redis-cli --scan --pattern &#x27;cn:lab:*&#x27;</code></pre></div>
+</div></section><section class="workshop"><h2 id="working-examples">Query examples</h2><p>Open the examples folder from Starter ZIP in Bash. Redis 7+ and redis-cli on a disposable localhost instance. Use a dedicated empty database. The command files are redis-cli input. They write reserved cn:lab keys and set five-minute expirations. Run each example independently. Use practice data only.</p><h3 id="recipe-1">1. Reserve an expiring counter</h3><p>SET initializes a known value with a five-minute lifetime. INCRBY changes the numeric value atomically and preserves the existing expiry. TTL is measured in seconds and falls as the clock advances.</p><p>Save as <code>counter.redis</code></p><pre><code class="language-bash">SET cn:lab:units 4 EX 300
+INCRBY cn:lab:units 3
+GET cn:lab:units
+TTL cn:lab:units</code></pre><p><strong>Run</strong></p><pre><code class="language-bash">redis-cli --raw &lt; counter.redis</code></pre><blockquote><p><strong>Expected result</strong> · GET returns 7. TTL is positive and at most 300 immediately after the run.</p></blockquote><h3 id="recipe-2">2. Read selected hash fields</h3><p>Queue initialization and expiry together. HMGET returns values in the order requested even if the hash stores fields differently. The final two lines are the requested values.</p><p>Save as <code>profile.redis</code></p><pre><code class="language-bash">MULTI
+HSET cn:lab:user name Ada role editor
+EXPIRE cn:lab:user 300
+EXEC
+HMGET cn:lab:user name role</code></pre><p><strong>Run</strong></p><pre><code class="language-bash">redis-cli --raw &lt; profile.redis</code></pre><blockquote><p><strong>Expected result</strong> · The final values are Ada and editor.</p></blockquote><h3 id="recipe-3">3. Read the leaderboard</h3><p>Use sorted-set scores for points and distinct member names for players. REV returns the highest scores first. The final rank index is inclusive so zero through one returns two members.</p><p>Save as <code>scores.redis</code></p><pre><code class="language-bash">MULTI
+ZADD cn:lab:points 12 Ada 9 Bo 5 Cy
+EXPIRE cn:lab:points 300
+EXEC
+ZRANGE cn:lab:points 0 1 REV WITHSCORES</code></pre><p><strong>Run</strong></p><pre><code class="language-bash">redis-cli --raw &lt; scores.redis</code></pre><blockquote><p><strong>Expected result</strong> · Ada 12 then Bo 9.</p></blockquote></section>
+
+<details class="sourceintro"><summary>Original title and contents</summary>
+<p><strong>Redis Comprehensive Cheatsheet</strong></p>
+<p><strong>Table of Contents</strong></p>
+<ol type="1">
+<li>Introduction &amp; Key Concepts</li>
+<li>Installation &amp; Setup</li>
+<li>Basic Commands</li>
+<li>Strings</li>
+<li>Lists</li>
+<li>Sets</li>
+<li>Hashes</li>
+<li>Sorted Sets</li>
+<li>Bitmaps &amp; HyperLogLog</li>
+<li>Geospatial</li>
+<li>Streams</li>
+<li>Keys &amp; Expiration</li>
+<li>Transactions</li>
+<li>Lua Scripting</li>
+<li>Pub/Sub Messaging</li>
+<li>Redis Modules</li>
+<li>Persistence</li>
+<li>Replication &amp; Sentinel</li>
+<li>Redis Cluster</li>
+<li>Performance Optimization</li>
+<li>Security</li>
+<li>Monitoring &amp; Debugging</li>
+<li>Client Libraries</li>
+</ol>
+<hr />
+</details>
+
+<blockquote>
+<p><strong>Comprehensive Redis cheatsheet covering all data types (Strings, Lists, Sets, Hashes, Sorted Sets, Streams), commands, transactions, Lua scripting, Pub/Sub, replication, clustering, persistence, security, monitoring, and optimization. Perfect for developers and DB admins seeking a complete quick-reference guide.</strong></p>
+</blockquote>
+<h2 id="sec-1-introduction--key-concepts">1. Introduction &amp; Key Concepts</h2>
+<ul>
+<li><strong>In-memory</strong> data structure store</li>
+<li>Used as: Database, Cache, Message Broker</li>
+<li><strong>Single-threaded</strong> (main operations) → Atomic by design</li>
+<li>Supports <strong>persistence</strong> (RDB snapshots + AOF logs)</li>
+<li><strong>Replication</strong> (Master-Slave), <strong>Clustering</strong> (Sharding)</li>
+<li><strong>Data types</strong>: String, List, Set, Hash, Sorted Set, Bitmap, HyperLogLog, Geospatial, Stream</li>
+</ul>
+<p><strong>Default ports</strong>: 6379 (non-TLS), 6380 (TLS)</p>
+
+<h2 id="sec-2-installation--setup">2. Installation &amp; Setup</h2>
+<h3 id="sec-linux-ubuntudebian">Linux (Ubuntu/Debian)</h3>
+<pre><code class="language-bash">sudo apt update
+sudo apt install redis-server
+sudo systemctl start redis-server
+sudo systemctl enable redis-server</code></pre><h3 id="sec-macos">macOS</h3>
+<pre><code class="language-bash">brew install redis
+brew services start redis</code></pre><h3 id="sec-docker">Docker</h3>
+<pre><code class="language-bash">docker run --name redis -d -p 6379:6379 redis
+docker exec -it redis redis-cli</code></pre><h3 id="sec-connect-to-redis">Connect to Redis</h3>
+<pre><code class="language-bash">redis-cli -h 127.0.0.1 -p 6379 -a password
+redis-cli --tls --cert client.crt --key client.key --cacert ca.crt</code></pre><h2 id="sec-3-basic-commands">3. Basic Commands</h2>
+<div class="tablebox"><table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>Example</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>PING</code></td>
+<td><code>PING</code> → <code>PONG</code></td>
+<td>Check connection</td>
+</tr>
+<tr class="even">
+<td><code>SELECT</code></td>
+<td><code>SELECT 0</code></td>
+<td>Switch database (0-15)</td>
+</tr>
+<tr class="odd">
+<td><code>DBSIZE</code></td>
+<td><code>DBSIZE</code></td>
+<td>Number of keys</td>
+</tr>
+<tr class="even">
+<td><code>FLUSHDB</code></td>
+<td><code>FLUSHDB</code></td>
+<td>Delete all keys in current DB</td>
+</tr>
+<tr class="odd">
+<td><code>FLUSHALL</code></td>
+<td><code>FLUSHALL</code></td>
+<td>Delete all keys in all DBs</td>
+</tr>
+<tr class="even">
+<td><code>INFO</code></td>
+<td><code>INFO server</code></td>
+<td>Server stats/info</td>
+</tr>
+<tr class="odd">
+<td><code>CONFIG GET</code></td>
+<td><code>CONFIG GET maxmemory</code></td>
+<td>Get config value</td>
+</tr>
+<tr class="even">
+<td><code>CONFIG SET</code></td>
+<td><code>CONFIG SET maxmemory 2gb</code></td>
+<td>Set config value</td>
+</tr>
+<tr class="odd">
+<td><code>MONITOR</code></td>
+<td><code>MONITOR</code></td>
+<td>Watch commands in real-time</td>
+</tr>
+<tr class="even">
+<td><code>ECHO</code></td>
+<td><code>ECHO "hello"</code></td>
+<td>Print message</td>
+</tr>
+</tbody>
+</table>
+
+</div><h2 id="sec-4-strings">4. Strings</h2>
+<p>Max size: <strong>512 MB</strong></p>
+<div class="tablebox"><table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>Example</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>SET</code></td>
+<td><code>SET user:1 "John"</code></td>
+<td>Set value</td>
+</tr>
+<tr class="even">
+<td><code>SETNX</code></td>
+<td><code>SETNX lock "1"</code></td>
+<td>Set if not exists</td>
+</tr>
+<tr class="odd">
+<td><code>SETEX</code></td>
+<td><code>SETEX session 60 "abc"</code></td>
+<td>Set with expiry (sec)</td>
+</tr>
+<tr class="even">
+<td><code>PSETEX</code></td>
+<td><code>PSETEX session 60000 "abc"</code></td>
+<td>Set with expiry (ms)</td>
+</tr>
+<tr class="odd">
+<td><code>GET</code></td>
+<td><code>GET user:1</code></td>
+<td>Get value</td>
+</tr>
+<tr class="even">
+<td><code>GETSET</code></td>
+<td><code>GETSET counter 0</code></td>
+<td>Get old, set new</td>
+</tr>
+<tr class="odd">
+<td><code>MSET</code></td>
+<td><code>MSET a 1 b 2 c 3</code></td>
+<td>Set multiple</td>
+</tr>
+<tr class="even">
+<td><code>MGET</code></td>
+<td><code>MGET a b c</code></td>
+<td>Get multiple</td>
+</tr>
+<tr class="odd">
+<td><code>INCR</code></td>
+<td><code>INCR counter</code></td>
+<td>Increment by 1</td>
+</tr>
+<tr class="even">
+<td><code>INCRBY</code></td>
+<td><code>INCRBY counter 10</code></td>
+<td>Increment by N</td>
+</tr>
+<tr class="odd">
+<td><code>DECR</code></td>
+<td><code>DECR counter</code></td>
+<td>Decrement by 1</td>
+</tr>
+<tr class="even">
+<td><code>DECRBY</code></td>
+<td><code>DECRBY counter 5</code></td>
+<td>Decrement by N</td>
+</tr>
+<tr class="odd">
+<td><code>INCRBYFLOAT</code></td>
+<td><code>INCRBYFLOAT price 1.99</code></td>
+<td>Float increment</td>
+</tr>
+<tr class="even">
+<td><code>APPEND</code></td>
+<td><code>APPEND message " world"</code></td>
+<td>Append to value</td>
+</tr>
+<tr class="odd">
+<td><code>STRLEN</code></td>
+<td><code>STRLEN user:1</code></td>
+<td>Length of value</td>
+</tr>
+<tr class="even">
+<td><code>SETRANGE</code></td>
+<td><code>SETRANGE key 5 "Redis"</code></td>
+<td>Overwrite at offset</td>
+</tr>
+<tr class="odd">
+<td><code>GETRANGE</code></td>
+<td><code>GETRANGE key 0 3</code></td>
+<td>Substring</td>
+</tr>
+</tbody>
+</table>
+</div><p><strong>Use cases</strong>: Caching, counters, session store, distributed locks</p>
+
+<h2 id="sec-5-lists">5. Lists</h2>
+<p><strong>Ordered</strong> sequence (linked list). Operations on head/tail: <strong>O(1)</strong></p>
+<div class="tablebox"><table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>Example</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>LPUSH</code></td>
+<td><code>LPUSH queue "task1"</code></td>
+<td>Prepend</td>
+</tr>
+<tr class="even">
+<td><code>RPUSH</code></td>
+<td><code>RPUSH queue "task1"</code></td>
+<td>Append</td>
+</tr>
+<tr class="odd">
+<td><code>LPOP</code></td>
+<td><code>LPOP queue</code></td>
+<td>Remove &amp; return first</td>
+</tr>
+<tr class="even">
+<td><code>RPOP</code></td>
+<td><code>RPOP queue</code></td>
+<td>Remove &amp; return last</td>
+</tr>
+<tr class="odd">
+<td><code>LINDEX</code></td>
+<td><code>LINDEX queue 0</code></td>
+<td>Get element at index</td>
+</tr>
+<tr class="even">
+<td><code>LRANGE</code></td>
+<td><code>LRANGE queue 0 -1</code></td>
+<td>Get range (0=first, -1=last)</td>
+</tr>
+<tr class="odd">
+<td><code>LLEN</code></td>
+<td><code>LLEN queue</code></td>
+<td>Length</td>
+</tr>
+<tr class="even">
+<td><code>LREM</code></td>
+<td><code>LREM queue 2 "task1"</code></td>
+<td>Remove count occurrences</td>
+</tr>
+<tr class="odd">
+<td><code>LTRIM</code></td>
+<td><code>LTRIM queue 0 100</code></td>
+<td>Keep range only</td>
+</tr>
+<tr class="even">
+<td><code>LPUSHX</code></td>
+<td><code>LPUSHX queue "new"</code></td>
+<td>Prepend if exists</td>
+</tr>
+<tr class="odd">
+<td><code>RPUSHX</code></td>
+<td><code>RPUSHX queue "new"</code></td>
+<td>Append if exists</td>
+</tr>
+<tr class="even">
+<td><code>LSET</code></td>
+<td><code>LSET queue 1 "new"</code></td>
+<td>Set at index</td>
+</tr>
+<tr class="odd">
+<td><code>LINSERT</code></td>
+<td><code>LINSERT queue BEFORE "task1" "new"</code></td>
+<td>Insert before/after</td>
+</tr>
+<tr class="even">
+<td><code>RPOPLPUSH</code></td>
+<td><code>RPOPLPUSH queue1 queue2</code></td>
+<td>Pop from one, push to another</td>
+</tr>
+<tr class="odd">
+<td><code>BLPOP</code></td>
+<td><code>BLPOP queue 10</code></td>
+<td>Blocking left pop (timeout sec)</td>
+</tr>
+<tr class="even">
+<td><code>BRPOP</code></td>
+<td><code>BRPOP queue 10</code></td>
+<td>Blocking right pop</td>
+</tr>
+<tr class="odd">
+<td><code>BRPOPLPUSH</code></td>
+<td><code>BRPOPLPUSH queue1 queue2 10</code></td>
+<td>Blocking version</td>
+</tr>
+</tbody>
+</table>
+</div><p><strong>Use cases</strong>: Message queues, activity streams, history tracking</p>
+
+<h2 id="sec-6-sets">6. Sets</h2>
+<p><strong>Unordered</strong> unique strings. Operations: <strong>O(1)</strong> for add/remove/check</p>
+<div class="tablebox"><table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>Example</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>SADD</code></td>
+<td><code>SADD tags "redis"</code></td>
+<td>Add member(s)</td>
+</tr>
+<tr class="even">
+<td><code>SREM</code></td>
+<td><code>SREM tags "redis"</code></td>
+<td>Remove member(s)</td>
+</tr>
+<tr class="odd">
+<td><code>SISMEMBER</code></td>
+<td><code>SISMEMBER tags "redis"</code></td>
+<td>Check existence</td>
+</tr>
+<tr class="even">
+<td><code>SMEMBERS</code></td>
+<td><code>SMEMBERS tags</code></td>
+<td>Get all members</td>
+</tr>
+<tr class="odd">
+<td><code>SCARD</code></td>
+<td><code>SCARD tags</code></td>
+<td>Cardinality (size)</td>
+</tr>
+<tr class="even">
+<td><code>SPOP</code></td>
+<td><code>SPOP tags 2</code></td>
+<td>Remove &amp; return random members</td>
+</tr>
+<tr class="odd">
+<td><code>SRANDMEMBER</code></td>
+<td><code>SRANDMEMBER tags 2</code></td>
+<td>Get random members (no remove)</td>
+</tr>
+<tr class="even">
+<td><code>SINTER</code></td>
+<td><code>SINTER set1 set2</code></td>
+<td>Intersection</td>
+</tr>
+<tr class="odd">
+<td><code>SINTERSTORE</code></td>
+<td><code>SINTERSTORE dest set1 set2</code></td>
+<td>Store intersection</td>
+</tr>
+<tr class="even">
+<td><code>SUNION</code></td>
+<td><code>SUNION set1 set2</code></td>
+<td>Union</td>
+</tr>
+<tr class="odd">
+<td><code>SUNIONSTORE</code></td>
+<td><code>SUNIONSTORE dest set1 set2</code></td>
+<td>Store union</td>
+</tr>
+<tr class="even">
+<td><code>SDIFF</code></td>
+<td><code>SDIFF set1 set2</code></td>
+<td>Difference (set1 - set2)</td>
+</tr>
+<tr class="odd">
+<td><code>SDIFFSTORE</code></td>
+<td><code>SDIFFSTORE dest set1 set2</code></td>
+<td>Store difference</td>
+</tr>
+<tr class="even">
+<td><code>SMOVE</code></td>
+<td><code>SMOVE src dest "member"</code></td>
+<td>Move member</td>
+</tr>
+<tr class="odd">
+<td><code>SSCAN</code></td>
+<td><code>SSCALL tags 0 MATCH redis*</code></td>
+<td>Iterate (cursor-based)</td>
+</tr>
+</tbody>
+</table>
+</div><p><strong>Use cases</strong>: Tags, unique visitors, relationships (friends, followers), set operations for analytics</p>
+
+<h2 id="sec-7-hashs">7. Hashs</h2>
+<p><strong>Field-value pairs</strong> inside a key (like nested map)</p>
+<div class="tablebox"><table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>Example</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>HSET</code></td>
+<td><code>HSET user:100 name "Alice" age 30</code></td>
+<td>Set field(s)</td>
+</tr>
+<tr class="even">
+<td><code>HSETNX</code></td>
+<td><code>HSETNX user:100 email "a@b.com"</code></td>
+<td>Set if field not exists</td>
+</tr>
+<tr class="odd">
+<td><code>HGET</code></td>
+<td><code>HGET user:100 name</code></td>
+<td>Get field</td>
+</tr>
+<tr class="even">
+<td><code>HMGET</code></td>
+<td><code>HMGET user:100 name age</code></td>
+<td>Get multiple fields</td>
+</tr>
+<tr class="odd">
+<td><code>HGETALL</code></td>
+<td><code>HGETALL user:100</code></td>
+<td>Get all fields &amp; values</td>
+</tr>
+<tr class="even">
+<td><code>HMSET</code></td>
+<td><code>HMSET user:100 name "Bob" age 25</code></td>
+<td>Set multiple (deprecated, use HSET)</td>
+</tr>
+<tr class="odd">
+<td><code>HINCRBY</code></td>
+<td><code>HINCRBY user:100 age 1</code></td>
+<td>Increment integer field</td>
+</tr>
+<tr class="even">
+<td><code>HINCRBYFLOAT</code></td>
+<td><code>HINCRBYFLOAT acct:1 balance 10.5</code></td>
+<td>Increment float</td>
+</tr>
+<tr class="odd">
+<td><code>HDEL</code></td>
+<td><code>HDEL user:100 age</code></td>
+<td>Delete field(s)</td>
+</tr>
+<tr class="even">
+<td><code>HEXISTS</code></td>
+<td><code>HEXISTS user:100 name</code></td>
+<td>Check field existence</td>
+</tr>
+<tr class="odd">
+<td><code>HLEN</code></td>
+<td><code>HLEN user:100</code></td>
+<td>Number of fields</td>
+</tr>
+<tr class="even">
+<td><code>HKEYS</code></td>
+<td><code>HKEYS user:100</code></td>
+<td>Get all field names</td>
+</tr>
+<tr class="odd">
+<td><code>HVALS</code></td>
+<td><code>HVALS user:100</code></td>
+<td>Get all field values</td>
+</tr>
+<tr class="even">
+<td><code>HSTRLEN</code></td>
+<td><code>HSTRLEN user:100 name</code></td>
+<td>Length of field's value</td>
+</tr>
+<tr class="odd">
+<td><code>HSCAN</code></td>
+<td><code>HSCAN user:100 0 MATCH name*</code></td>
+<td>Iterate fields</td>
+</tr>
+</tbody>
+</table>
+</div><p><strong>Use cases</strong>: Storing objects (users, profiles, sessions), caching DB rows</p>
+
+<h2 id="sec-8-sorted-sets">8. Sorted Sets</h2>
+<p>Uniquelike <strong>Set</strong> but each member has a <strong>score</strong> → ordered by score</p>
+<div class="tablebox"><table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>Example</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>ZADD</code></td>
+<td><code>ZADD leaderboard 100 "Alice" 95 "Bob"</code></td>
+<td>Add with scores</td>
+</tr>
+<tr class="even">
+<td><code>ZADD (options)</code></td>
+<td><code>ZADD leaderboard NX 100 "Alice"</code></td>
+<td>NX (new only), XX (exists only), GT (greater than), LT (less than)</td>
+</tr>
+<tr class="odd">
+<td><code>ZRANGE</code></td>
+<td><code>ZRANGE leaderboard 0 -1 WITHSCORES</code></td>
+<td>By index (low to high)</td>
+</tr>
+<tr class="even">
+<td><code>ZREVRANGE</code></td>
+<td><code>ZREVRANGE leaderboard 0 -1 WITHSCORES</code></td>
+<td>Reverse (high to low)</td>
+</tr>
+<tr class="odd">
+<td><code>ZRANGEBYSCORE</code></td>
+<td><code>ZRANGEBYSCORE leaderboard 80 100 WITHSCORES</code></td>
+<td>By score range</td>
+</tr>
+<tr class="even">
+<td><code>ZREVRANGEBYSCORE</code></td>
+<td><code>ZREVRANGEBYSCORE leaderboard 100 80</code></td>
+<td>Reverse by score</td>
+</tr>
+<tr class="odd">
+<td><code>ZSCORE</code></td>
+<td><code>ZSCORE leaderboard "Alice"</code></td>
+<td>Get score</td>
+</tr>
+<tr class="even">
+<td><code>ZINCRBY</code></td>
+<td><code>ZINCRBY leaderboard 5 "Alice"</code></td>
+<td>Increment score</td>
+</tr>
+<tr class="odd">
+<td><code>ZRANK</code></td>
+<td><code>ZRANK leaderboard "Alice"</code></td>
+<td>Rank (lowest score)</td>
+</tr>
+<tr class="even">
+<td><code>ZREVRANK</code></td>
+<td><code>ZREVRANK leaderboard "Alice"</code></td>
+<td>Rank (highest score)</td>
+</tr>
+<tr class="odd">
+<td><code>ZREM</code></td>
+<td><code>ZREM leaderboard "Bob"</code></td>
+<td>Remove member(s)</td>
+</tr>
+<tr class="even">
+<td><code>ZCARD</code></td>
+<td><code>ZCARD leaderboard</code></td>
+<td>Count members</td>
+</tr>
+<tr class="odd">
+<td><code>ZCOUNT</code></td>
+<td><code>ZCOUNT leaderboard 80 100</code></td>
+<td>Count by score range</td>
+</tr>
+<tr class="even">
+<td><code>ZREMRANGEBYRANK</code></td>
+<td><code>ZREMRANGEBYRANK leaderboard 0 10</code></td>
+<td>Remove by rank</td>
+</tr>
+<tr class="odd">
+<td><code>ZREMRANGEBYSCORE</code></td>
+<td><code>ZREMRANGEBYSCORE leaderboard 0 50</code></td>
+<td>Remove by score</td>
+</tr>
+<tr class="even">
+<td><code>ZUNIONSTORE</code></td>
+<td><code>ZUNIONSTORE out 2 zset1 zset2 WEIGHTS 2 1</code></td>
+<td>Union of sorted sets</td>
+</tr>
+<tr class="odd">
+<td><code>ZINTERSTORE</code></td>
+<td><code>ZINTERSTORE out 2 zset1 zset2</code></td>
+<td>Intersection</td>
+</tr>
+<tr class="even">
+<td><code>ZPOPMIN</code></td>
+<td><code>ZPOPMIN leaderboard 1</code></td>
+<td>Pop lowest score</td>
+</tr>
+<tr class="odd">
+<td><code>ZPOPMAX</code></td>
+<td><code>ZPOPMAX leaderboard 1</code></td>
+<td>Pop highest score</td>
+</tr>
+<tr class="even">
+<td><code>BZPOPMIN</code></td>
+<td><code>BZPOPMIN leaderboard 10</code></td>
+<td>Blocking pop min</td>
+</tr>
+<tr class="odd">
+<td><code>BZPOPMAX</code></td>
+<td><code>BZPOPMAX leaderboard 10</code></td>
+<td>Blocking pop max</td>
+</tr>
+</tbody>
+</table>
+</div><p><strong>Use cases</strong>: Leaderboards, rate limiting, priority queues, time-series data with scores as timestamps</p>
+
+<h2 id="sec-9-bitmaps--hyperloglog">9. Bitmaps &amp; HyperLogLog</h2>
+<h3 id="sec-bitmaps-string-as-bit-array">Bitmaps (String as bit array)</h3>
+<div class="tablebox"><table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>Example</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>SETBIT</code></td>
+<td><code>SETBIT online:2025-01-15 1001 1</code></td>
+<td>Set bit at offset</td>
+</tr>
+<tr class="even">
+<td><code>GETBIT</code></td>
+<td><code>GETBIT online:2025-01-15 1001</code></td>
+<td>Get bit</td>
+</tr>
+<tr class="odd">
+<td><code>BITCOUNT</code></td>
+<td><code>BITCOUNT online:2025-01-15</code></td>
+<td>Count 1 bits</td>
+</tr>
+<tr class="even">
+<td><code>BITOP</code></td>
+<td><code>BITOP OR dest src1 src2</code></td>
+<td>AND, OR, XOR, NOT</td>
+</tr>
+<tr class="odd">
+<td><code>BITPOS</code></td>
+<td><code>BITPOS key 1</code></td>
+<td>Find first 1 bit</td>
+</tr>
+<tr class="even">
+<td><code>BITFIELD</code></td>
+<td><code>BITFIELD key GET u8 0</code></td>
+<td>Advanced bit operations</td>
+</tr>
+</tbody>
+</table>
+</div><p><strong>Use cases</strong>: User activity tracking, real-time analytics, feature flags</p>
+<h3 id="sec-hyperloglog-approx-cardinality">HyperLogLog (Approx cardinality)</h3>
+<div class="tablebox"><table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>Example</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>PFADD</code></td>
+<td><code>PFADD unique_visitors "ip1" "ip2"</code></td>
+<td>Add elements</td>
+</tr>
+<tr class="even">
+<td><code>PFCOUNT</code></td>
+<td><code>PFCOUNT unique_visitors</code></td>
+<td>Approx count (error ~0.81%)</td>
+</tr>
+<tr class="odd">
+<td><code>PFMERGE</code></td>
+<td><code>PFMERGE dest src1 src2</code></td>
+<td>Merge multiple HLLs</td>
+</tr>
+</tbody>
+</table>
+</div><p><strong>Use cases</strong>: Unique visitor counting, search term distinct counts</p>
+
+<h2 id="sec-10-geospatial">10. Geospatial</h2>
+<p>Based on Sorted Sets, stores <strong>longitude, latitude</strong> with member</p>
+<div class="tablebox"><table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>Example</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>GEOADD</code></td>
+<td><code>GEOADD cities 13.361389 38.115556 "Palermo" 15.087269 37.502669 "Catania"</code></td>
+<td>Add locations</td>
+</tr>
+<tr class="even">
+<td><code>GEOPOS</code></td>
+<td><code>GEOPOS cities Palermo</code></td>
+<td>Get coordinates</td>
+</tr>
+<tr class="odd">
+<td><code>GEODIST</code></td>
+<td><code>GEODIST cities Palermo Catania km</code></td>
+<td>Distance (m, km, mi, ft)</td>
+</tr>
+<tr class="even">
+<td><code>GEORADIUS</code></td>
+<td><code>GEORADIUS cities 15 37 100 km WITHDIST COUNT 5</code></td>
+<td>Query by center</td>
+</tr>
+<tr class="odd">
+<td><code>GEORADIUSBYMEMBER</code></td>
+<td><code>GEORADIUSBYMEMBER cities Palermo 100 km</code></td>
+<td>Query around member</td>
+</tr>
+<tr class="even">
+<td><code>GEOSEARCH</code></td>
+<td><code>GEOSEARCH cities FROMLONLAT 15 37 BYRADIUS 100 km</code></td>
+<td>Newer version (Redis 6.2+)</td>
+</tr>
+<tr class="odd">
+<td><code>GEOSEARCHSTORE</code></td>
+<td><code>GEOSEARCHSTORE dest cities ...</code></td>
+<td>Store result</td>
+</tr>
+</tbody>
+</table>
+</div><p><strong>Use cases</strong>: Nearby restaurants, delivery zone check, location-based services</p>
+
+<h2 id="sec-11-streams">11. Streams</h2>
+<p><strong>Append-only log</strong> (like Kafka). Redis 5.0+</p>
+<div class="tablebox"><table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>Example</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>XADD</code></td>
+<td><code>XADD mystream * sensor-id 1234 temperature 22.5</code></td>
+<td>Add entry (* = auto ID)</td>
+</tr>
+<tr class="even">
+<td><code>XREAD</code></td>
+<td><code>XREAD COUNT 2 STREAMS mystream 0</code></td>
+<td>Read entries</td>
+</tr>
+<tr class="odd">
+<td><code>XREAD</code> (blocking)</td>
+<td><code>XREAD BLOCK 5000 STREAMS mystream $</code></td>
+<td>Block until new entry</td>
+</tr>
+<tr class="even">
+<td><code>XRANGE</code></td>
+<td><code>XRANGE mystream - +</code></td>
+<td>Range by IDs</td>
+</tr>
+<tr class="odd">
+<td><code>XREVRANGE</code></td>
+<td><code>XREVRANGE mystream + -</code></td>
+<td>Reverse range</td>
+</tr>
+<tr class="even">
+<td><code>XLEN</code></td>
+<td><code>XLEN mystream</code></td>
+<td>Length</td>
+</tr>
+<tr class="odd">
+<td><code>XDEL</code></td>
+<td><code>XDEL mystream 123456789-0</code></td>
+<td>Delete entry</td>
+</tr>
+<tr class="even">
+<td><code>XTRIM</code></td>
+<td><code>XTRIM mystream MAXLEN ~ 1000</code></td>
+<td>Trim stream</td>
+</tr>
+<tr class="odd">
+<td><code>XGROUP CREATE</code></td>
+<td><code>XGROUP CREATE mystream mygroup 0</code></td>
+<td>Create consumer group</td>
+</tr>
+<tr class="even">
+<td><code>XREADGROUP</code></td>
+<td><code>XREADGROUP GROUP mygroup consumer1 COUNT 10 STREAMS mystream &gt;</code></td>
+<td>Read from group</td>
+</tr>
+<tr class="odd">
+<td><code>XACK</code></td>
+<td><code>XACK mystream mygroup 123456789-0</code></td>
+<td>Acknowledge</td>
+</tr>
+<tr class="even">
+<td><code>XPENDING</code></td>
+<td><code>XPENDING mystream mygroup</code></td>
+<td>Pending entries</td>
+</tr>
+<tr class="odd">
+<td><code>XCLAIM</code></td>
+<td><code>XCLAIM mystream mygroup consumer1 3600000 id1</code></td>
+<td>Claim stale entries</td>
+</tr>
+<tr class="even">
+<td><code>XINFO</code></td>
+<td><code>XINFO STREAM mystream</code></td>
+<td>Stream info</td>
+</tr>
+</tbody>
+</table>
+</div><p><strong>Use cases</strong>: Event sourcing, message queues (with consumer groups), real-time data pipelines</p>
+
+<h2 id="sec-12-keys--expiration">12. Keys &amp; Expiration</h2>
+<h3 id="sec-key-management">Key Management</h3>
+<div class="tablebox"><table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>Example</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>DEL</code></td>
+<td><code>DEL key1 key2</code></td>
+<td>Delete keys</td>
+</tr>
+<tr class="even">
+<td><code>UNLINK</code></td>
+<td><code>UNLINK key</code></td>
+<td>Non-blocking delete</td>
+</tr>
+<tr class="odd">
+<td><code>EXISTS</code></td>
+<td><code>EXISTS key</code></td>
+<td>Check existence</td>
+</tr>
+<tr class="even">
+<td><code>TYPE</code></td>
+<td><code>TYPE key</code></td>
+<td>Data type</td>
+</tr>
+<tr class="odd">
+<td><code>RENAME</code></td>
+<td><code>RENAME old new</code></td>
+<td>Rename key</td>
+</tr>
+<tr class="even">
+<td><code>RENAMENX</code></td>
+<td><code>RENAMENX old new</code></td>
+<td>Rename if new not exists</td>
+</tr>
+<tr class="odd">
+<td><code>KEYS</code></td>
+<td><code>KEYS user:*</code></td>
+<td><strong>⚠️ Avoid in production</strong></td>
+</tr>
+<tr class="even">
+<td><code>SCAN</code></td>
+<td><code>SCAN 0 MATCH user:* COUNT 100</code></td>
+<td><strong>Cursor-based iteration</strong></td>
+</tr>
+<tr class="odd">
+<td><code>RANDOMKEY</code></td>
+<td><code>RANDOMKEY</code></td>
+<td>Get random key</td>
+</tr>
+<tr class="even">
+<td><code>SORT</code></td>
+<td><code>SORT list ALPHA LIMIT 0 5</code></td>
+<td>Sort list/set</td>
+</tr>
+<tr class="odd">
+<td><code>COPY</code></td>
+<td><code>COPY src dst</code></td>
+<td>Copy key</td>
+</tr>
+<tr class="even">
+<td><code>OBJECT</code></td>
+<td><code>OBJECT ENCODING key</code></td>
+<td>Internal encoding</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="sec-ttl-time-to-live">TTL (Time To Live)</h3>
+<div class="tablebox"><table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>Example</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>EXPIRE</code></td>
+<td><code>EXPIRE key 60</code></td>
+<td>Set expiry (seconds)</td>
+</tr>
+<tr class="even">
+<td><code>PEXPIRE</code></td>
+<td><code>PEXPIRE key 60000</code></td>
+<td>Set expiry (milliseconds)</td>
+</tr>
+<tr class="odd">
+<td><code>EXPIREAT</code></td>
+<td><code>EXPIREAT key 1735689600</code></td>
+<td>Expire at Unix timestamp</td>
+</tr>
+<tr class="even">
+<td><code>TTL</code></td>
+<td><code>TTL key</code></td>
+<td>Remaining TTL (sec, -1 = no expiry, -2 = missing)</td>
+</tr>
+<tr class="odd">
+<td><code>PTTL</code></td>
+<td><code>PTTL key</code></td>
+<td>Remaining TTL (ms)</td>
+</tr>
+<tr class="even">
+<td><code>PERSIST</code></td>
+<td><code>PERSIST key</code></td>
+<td>Remove expiry</td>
+</tr>
+</tbody>
+</table>
+
+</div><h2 id="sec-13-transactions">13. Transactions</h2>
+<p><strong>Atomic</strong>, <strong>isolated</strong>, <strong>not rollback-capable</strong></p>
+<h3 id="sec-basic-transaction-commands">Basic Transaction Commands</h3>
+<pre><code class="language-redis">MULTI              # Start transaction
+SET account:1 100
+SET account:2 200
+INCRBY account:1 50
+DECRBY account:2 50
+EXEC               # Execute (or DISCARD to cancel)</code></pre><h3 id="sec-optimistic-locking-cas">Optimistic Locking (CAS)</h3>
+<pre><code class="language-redis">WATCH account:1    # Monitor key for changes
+val = GET account:1
+MULTI
+SET account:1 val+1
+EXEC               # Fails if account:1 changed</code></pre><div class="tablebox"><table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>MULTI</code></td>
+<td>Start transaction</td>
+</tr>
+<tr class="even">
+<td><code>EXEC</code></td>
+<td>Execute all commands</td>
+</tr>
+<tr class="odd">
+<td><code>DISCARD</code></td>
+<td>Abort transaction</td>
+</tr>
+<tr class="even">
+<td><code>WATCH</code></td>
+<td>Monitor keys for changes</td>
+</tr>
+<tr class="odd">
+<td><code>UNWATCH</code></td>
+<td>Unwatch all keys</td>
+</tr>
+</tbody>
+</table>
+
+</div><h2 id="sec-14-lua-scripting">14. Lua Scripting</h2>
+<p><strong>Atomic execution</strong> of complex logic. <strong>EVAL</strong> and <strong>SCRIPT</strong> commands</p>
+<h3 id="sec-basic-script">Basic Script</h3>
+<pre><code class="language-redis">EVAL "return redis.call('SET', KEYS[1], ARGV[1])" 1 mykey "hello"</code></pre><h3 id="sec-script-structure">Script Structure</h3>
+<pre><code class="language-lua">-- KEYS[1], KEYS[2], ... for key names
+-- ARGV[1], ARGV[2], ... for arguments
+
+local key = KEYS[1]
+local limit = tonumber(ARGV[1])
+local current = tonumber(redis.call('GET', key) or 0)
+
+if current &lt; limit then
+    redis.call('INCR', key)
+    return 1
+else
+    return 0
+end</code></pre><h3 id="sec-script-management">Script Management</h3>
+<div class="tablebox"><table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>Example</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>EVAL</code></td>
+<td><code>EVAL "script" 1 key arg</code></td>
+<td>Execute script</td>
+</tr>
+<tr class="even">
+<td><code>EVALSHA</code></td>
+<td><code>EVALSHA sha1 1 key arg</code></td>
+<td>Execute cached script</td>
+</tr>
+<tr class="odd">
+<td><code>SCRIPT LOAD</code></td>
+<td><code>SCRIPT LOAD "script"</code></td>
+<td>Cache script → returns SHA</td>
+</tr>
+<tr class="even">
+<td><code>SCRIPT EXISTS</code></td>
+<td><code>SCRIPT EXISTS sha1</code></td>
+<td>Check if cached</td>
+</tr>
+<tr class="odd">
+<td><code>SCRIPT FLUSH</code></td>
+<td><code>SCRIPT FLUSH</code></td>
+<td>Clear script cache</td>
+</tr>
+<tr class="even">
+<td><code>SCRIPT KILL</code></td>
+<td><code>SCRIPT KILL</code></td>
+<td>Kill running script (if no writes)</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="sec-best-practices">Best Practices</h3>
+<ul>
+<li>Use <strong>EVALSHA</strong> after SCRIPT LOAD (reduces bandwidth)</li>
+<li>Keep scripts short (avoid loops over large datasets)</li>
+<li>Scripts block Redis (no other commands run)</li>
+<li>Use <code>redis.replicate_commands()</code> for non-deterministic writes (Redis 3.2+)</li>
+</ul>
+
+<h2 id="sec-15-pubsub-messaging">15. Pub/Sub Messaging</h2>
+<p><strong>Fire-and-forget</strong> pattern. Messages not persisted.</p>
+<h3 id="sec-commands">Commands</h3>
+<div class="tablebox"><table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>Example</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>SUBSCRIBE</code></td>
+<td><code>SUBSCRIBE channel1 channel2</code></td>
+<td>Subscribe to channels</td>
+</tr>
+<tr class="even">
+<td><code>PSUBSCRIBE</code></td>
+<td><code>PSUBSCRIBE news.*</code></td>
+<td>Pattern subscribe</td>
+</tr>
+<tr class="odd">
+<td><code>PUBLISH</code></td>
+<td><code>PUBLISH channel1 "hello"</code></td>
+<td>Send message</td>
+</tr>
+<tr class="even">
+<td><code>UNSUBSCRIBE</code></td>
+<td><code>UNSUBSCRIBE channel1</code></td>
+<td>Unsubscribe</td>
+</tr>
+<tr class="odd">
+<td><code>PUNSUBSCRIBE</code></td>
+<td><code>PUNSUBSCRIBE news.*</code></td>
+<td>Pattern unsub</td>
+</tr>
+<tr class="even">
+<td><code>PUBSUB CHANNELS</code></td>
+<td><code>PUBSUB CHANNELS news.*</code></td>
+<td>List active channels</td>
+</tr>
+<tr class="odd">
+<td><code>PUBSUB NUMSUB</code></td>
+<td><code>PUBSUB NUMSUB channel1</code></td>
+<td>Subscriber count</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="sec-example-terminal-1---subscriber">Example (terminal 1 - subscriber)</h3>
+<pre><code class="language-redis">SUBSCRIBE notifications
+Reading messages... (press Ctrl-C to quit)
+1) "subscribe"
+2) "notifications"
+3) (integer) 1</code></pre><h3 id="sec-example-terminal-2---publisher">Example (terminal 2 - publisher)</h3>
+<pre><code class="language-redis">PUBLISH notifications "Hello world"
+(integer) 1</code></pre><p><strong>Use cases</strong>: Real-time notifications, chat systems, live feeds</p>
+
+<h2 id="sec-16-redis-modules">16. Redis Modules</h2>
+<p>Extend Redis functionality. <strong>Enterprise &amp; OSS</strong> modules</p>
+<div class="tablebox"><table>
+<thead>
+<tr class="header">
+<th>Module</th>
+<th>Description</th>
+<th>Commands</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>RediSearch</strong></td>
+<td>Full-text search, secondary indexing</td>
+<td><code>FT.CREATE</code>, <code>FT.SEARCH</code>, <code>FT.AGGREGATE</code></td>
+</tr>
+<tr class="even">
+<td><strong>RedisJSON</strong></td>
+<td>JSON document storage</td>
+<td><code>JSON.SET</code>, <code>JSON.GET</code>, <code>JSON.ARRAPPEND</code></td>
+</tr>
+<tr class="odd">
+<td><strong>RedisTimeSeries</strong></td>
+<td>Time-series data</td>
+<td><code>TS.CREATE</code>, <code>TS.ADD</code>, <code>TS.RANGE</code></td>
+</tr>
+<tr class="even">
+<td><strong>RedisBloom</strong></td>
+<td>Probabilistic data structures</td>
+<td><code>BF.ADD</code>, <code>CF.ADD</code>, <code>CMS.INCRBY</code>, <code>TOPK.ADD</code></td>
+</tr>
+<tr class="odd">
+<td><strong>RedisGraph</strong></td>
+<td>Graph database (deprecated)</td>
+<td><code>GRAPH.QUERY</code></td>
+</tr>
+<tr class="even">
+<td><strong>RedisAI</strong></td>
+<td>ML model serving</td>
+<td><code>AI.MODELSET</code>, <code>AI.TENSORSET</code></td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="sec-example-with-redisjson">Example with RedisJSON</h3>
+<pre><code class="language-redis">JSON.SET user:1 $ '{"name": "Alice", "age": 30}'
+JSON.GET user:1 $.name
+JSON.ARRAPPEND user:1 $.tags '"redis"'</code></pre><h3 id="sec-load-module">Load Module</h3>
+<pre><code class="language-bash">redis-server --loadmodule /path/to/module.so</code></pre><h2 id="sec-17-persistence">17. Persistence</h2>
+<h3 id="sec-rdb-redis-database-file---snapshots">RDB (Redis Database File) - Snapshots</h3>
+<p><strong>Pros</strong>: Compact, faster restarts<br>
+<strong>Cons</strong>: Potential data loss between snapshots</p>
+<p><strong>Configure in redis.conf</strong>:</p>
+<pre><code class="language-conf">save 900 1      # Save if at least 1 key changed in 900 sec
+save 300 10     # Save if 10 keys changed in 300 sec
+save 60 10000   # Save if 10000 keys changed in 60 sec
+
+dbfilename dump.rdb
+dir /var/lib/redis
+
+stop-writes-on-bgsave-error yes
+rdbcompression yes
+rdbchecksum yes</code></pre><p><strong>Commands</strong>:</p>
+<pre><code class="language-redis">SAVE      # Blocking save
+BGSAVE    # Background save (fork)
+LASTSAVE  # Last save timestamp</code></pre><h3 id="sec-aof-append-only-file---write-ahead-log">AOF (Append Only File) - Write-ahead log</h3>
+<p><strong>Pros</strong>: More durable (loss: 1 sec max)<br>
+<strong>Cons</strong>: Larger files, slower restores</p>
+<p><strong>Configuration</strong>:</p>
+<pre><code class="language-conf">appendonly yes
+appendfilename "appendonly.aof"
+appendfsync always    # Every write (slowest, safest)
+appendfsync everysec  # Every second (recommended)
+appendfsync no        # OS decides (fastest, least safe)
+
+auto-aof-rewrite-percentage 100
+auto-aof-rewrite-min-size 64mb</code></pre><p><strong>Commands</strong>:</p>
+<pre><code class="language-redis">BGREWRITEAOF   # Rewrite AOF (compact)</code></pre><h3 id="sec-hybrid-redis-40">Hybrid (Redis 4.0+)</h3>
+<pre><code class="language-conf">aof-use-rdb-preamble yes   # RDB header + incremental AOF</code></pre><h2 id="sec-18-replication--sentinel">18. Replication &amp; Sentinel</h2>
+<h3 id="sec-replication-master--slave">Replication (Master → Slave)</h3>
+<p><strong>Master</strong> <code>redis.conf</code>:</p>
+<pre><code class="language-conf">replica-read-only yes</code></pre><p><strong>Slave</strong> <code>redis.conf</code>:</p>
+<pre><code class="language-conf">replicaof 192.168.1.100 6379
+masterauth yourpassword
+replica-read-only yes</code></pre><p><strong>Commands</strong>:</p>
+<pre><code class="language-redis">INFO replication                    # Show replication status
+REPLICAOF 192.168.1.100 6379        # Set up replication
+REPLICAOF NO ONE                    # Promote to master
+WAIT 1 5000                         # Wait for replication (replicas, timeout ms)</code></pre><h3 id="sec-sentinel-high-availability">Sentinel (High Availability)</h3>
+<p><strong>Sentinel config</strong> <code>sentinel.conf</code>:</p>
+<pre><code class="language-conf">sentinel monitor mymaster 127.0.0.1 6379 2
+sentinel down-after-milliseconds mymaster 5000
+sentinel failover-timeout mymaster 60000
+sentinel parallel-syncs mymaster 1
+sentinel auth-pass mymaster yourpassword</code></pre><p><strong>Commands</strong>:</p>
+<pre><code class="language-redis">SENTINEL masters
+SENTINEL slaves mymaster
+SENTINEL get-master-addr-by-name mymaster
+SENTINEL failover mymaster
+SENTINEL reset mymaster</code></pre><p><strong>Run Sentinel</strong>:</p>
+<pre><code class="language-bash">redis-sentinel /path/to/sentinel.conf</code></pre><h2 id="sec-19-redis-cluster">19. Redis Cluster</h2>
+<p><strong>Horizontal scaling</strong> with sharding. <strong>16384 hash slots</strong>.</p>
+<ul>
+<li>Minimum <strong>3 masters, 3 slaves</strong> for production</li>
+</ul>
+<p><strong>Create Cluster</strong>:</p>
+<pre><code class="language-bash">redis-cli --cluster create 127.0.0.1:7000 127.0.0.1:7001 \
+  127.0.0.1:7002 127.0.0.1:7003 \
+  127.0.0.1:7004 127.0.0.1:7005 \
+  --cluster-replicas 1</code></pre><p><strong>Cluster Commands</strong>:</p>
+<pre><code class="language-redis">CLUSTER INFO                 # Cluster state
+CLUSTER NODES                # Node information
+CLUSTER SLOTS                # Slot mapping
+CLUSTER MEET host port       # Add node
+CLUSTER FORGET node-id       # Remove node
+CLUSTER ADDSLOTS slot        # Assign slots to master
+CLUSTER KEYSLOT key          # Hash slot for key
+CLUSTER COUNTKEYSINSLOT slot # Keys in slot</code></pre><p><strong>Resharding</strong>:</p>
+<pre><code class="language-bash">redis-cli --cluster reshard 127.0.0.1:7000 --cluster-from node-id --cluster-to node-id --cluster-slots 1000</code></pre><p><strong>Important</strong>: Multi-key operations only work if keys are in same slot (use <strong>Hash Tags</strong>):</p>
+<pre><code class="language-redis">SET {user:123}.name "Alice"
+SET {user:123}.age "30"</code></pre><h2 id="sec-20-performance-optimization">20. Performance Optimization</h2>
+<h3 id="sec-memory-optimization">Memory Optimization</h3>
+<div class="tablebox"><table>
+<thead>
+<tr class="header">
+<th>Setting</th>
+<th>Recommended</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>maxmemory</code></td>
+<td><code>4gb</code> (example)</td>
+<td>Maximum memory usage</td>
+</tr>
+<tr class="even">
+<td><code>maxmemory-policy</code></td>
+<td><code>allkeys-lru</code></td>
+<td>Eviction policy</td>
+</tr>
+<tr class="odd">
+<td><code>maxmemory-samples</code></td>
+<td><code>5</code></td>
+<td>LRU sampling size</td>
+</tr>
+</tbody>
+</table>
+</div><p><strong>Eviction Policies</strong>:</p>
+<ul>
+<li><code>noeviction</code> - Return error on maxmemory</li>
+<li><code>allkeys-lru</code> - Evict least recently used</li>
+<li><code>allkeys-lfu</code> - Least frequently used</li>
+<li><code>volatile-lru</code> - Among keys with expiry</li>
+<li><code>allkeys-random</code> - Random eviction</li>
+<li><code>volatile-ttl</code> - Evict shortest TTL first</li>
+</ul>
+<h3 id="sec-memory-optimizations">Memory Optimizations</h3>
+<p><strong>Use smaller data types</strong>:</p>
+<pre><code class="language-redis"># Instead of many small keys
+HSET user:1 name "Alice" age 30
+
+# Use integers when possible
+SET counter:1 123
+
+# Use ziplist (small hashes/lists)
+hash-max-ziplist-entries 512
+hash-max-ziplist-value 64</code></pre><h3 id="sec-performance-configs">Performance Configs</h3>
+<div class="tablebox"><table>
+<thead>
+<tr class="header">
+<th>Setting</th>
+<th>Value</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>tcp-backlog</code></td>
+<td><code>511</code></td>
+<td>Connection backlog</td>
+</tr>
+<tr class="even">
+<td><code>timeout</code></td>
+<td><code>0</code></td>
+<td>Close idle clients</td>
+</tr>
+<tr class="odd">
+<td><code>tcp-keepalive</code></td>
+<td><code>300</code></td>
+<td>TCP keepalive</td>
+</tr>
+<tr class="even">
+<td><code>io-threads</code></td>
+<td><code>4</code></td>
+<td>I/O threads (non-CPU bound)</td>
+</tr>
+<tr class="odd">
+<td><code>io-threads-do-reads</code></td>
+<td><code>yes</code></td>
+<td>Enable read threads</td>
+</tr>
+<tr class="even">
+<td><code>auto-aof-rewrite-percentage</code></td>
+<td><code>100</code></td>
+<td>AOF rewrite trigger</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="sec-slow-log">Slow Log</h3>
+<pre><code class="language-redis">CONFIG SET slowlog-log-slower-than 10000  # microseconds
+CONFIG SET slowlog-max-len 128
+
+SLOWLOG GET 10
+SLOWLOG LEN
+SLOWLOG RESET</code></pre><h3 id="sec-connection-pooling-client-side">Connection Pooling (Client side)</h3>
+<ul>
+<li>Keep connections open, reuse them</li>
+<li>Typical pool size: 10-50 per instance</li>
+</ul>
+<h3 id="sec-pipeline-batch-commands">Pipeline (Batch commands)</h3>
+<pre><code class="language-python"># Python example
+pipe = redis.pipeline()
+pipe.incr('counter1')
+pipe.incr('counter2')
+pipe.incr('counter3')
+results = pipe.execute()</code></pre><h2 id="sec-21-security">21. Security</h2>
+<h3 id="sec-authentication">Authentication</h3>
+<p><strong>In redis.conf</strong>:</p>
+<pre><code class="language-conf">requirepass yourstrongpassword
+masterauth yourstrongpassword  # For replicas</code></pre><p><strong>Command-line</strong>:</p>
+<pre><code class="language-redis">AUTH yourstrongpassword</code></pre><p><strong>ACL (Redis 6.0+)</strong>:</p>
+<pre><code class="language-redis"># Create user
+ACL SETUSER alice ON &gt;password ~* +@all
+
+# Restrict commands
+ACL SETUSER monitor OFF &gt;temp123 +INFO +PING
+
+# Restrict keys
+ACL SETUSER app1 ON &gt;pass ~cached:* +get +set
+
+# List users
+ACL LIST
+ACL USERS
+
+# Who am I
+ACL WHOAMI</code></pre><p><strong>ACL File</strong> (redis.conf):</p>
+<pre><code class="language-conf">user alice on #password ~* +@all
+user bob off +@dangerous</code></pre><h3 id="sec-ssltls-redis-60">SSL/TLS (Redis 6.0+)</h3>
+<p><strong>Redis config</strong>:</p>
+<pre><code class="language-conf">tls-port 6380
+port 0
+tls-cert-file /path/to/redis.crt
+tls-key-file /path/to/redis.key
+tls-ca-cert-file /path/to/ca.crt
+tls-auth-clients yes</code></pre><h3 id="sec-network-security">Network Security</h3>
+<pre><code class="language-conf">bind 127.0.0.1 192.168.1.100   # Listen on specific IPs
+protected-mode yes              # Protect if no bind &amp; no password</code></pre><h3 id="sec-dangerous-commands-renamedisable">Dangerous Commands (Rename/Disable)</h3>
+<pre><code class="language-conf">rename-command FLUSHALL ""
+rename-command CONFIG "RENAME_CONFIG"
+rename-command SHUTDOWN "SHUTDOWN_SAFE"</code></pre><h2 id="sec-22-monitoring--debugging">22. Monitoring &amp; Debugging</h2>
+<h3 id="sec-built-in-commands">Built-in Commands</h3>
+<pre><code class="language-redis">INFO                 # All stats
+INFO stats           # Command stats, rejections
+INFO memory          # Memory usage
+INFO clients         # Client connections
+INFO persistence     # RDB/AOF status
+INFO replication     # Master/slave status
+INFO keyspace        # Keys per DB
+INFO commandstats    # Command latency/calls
+
+CLIENT LIST          # Connected clients
+CLIENT KILL addr:port # Kill client
+
+MEMORY STATS         # Memory breakdown
+MEMORY USAGE key     # Memory used by key
+MEMORY DOCTOR        # Memory diagnostics
+
+LATENCY LATEST       # Latency spikes
+LATENCY HISTORY command
+LATENCY RESET
+
+COMMAND STATS        # Command statistics
+COMMAND INFO ...     # Command details</code></pre><h3 id="sec-command-statistics">Command Statistics</h3>
+<pre><code class="language-redis">CONFIG RESETSTAT     # Reset all stats
+INFO commandstats    # View command stats</code></pre><h3 id="sec-monitor-traffic-warning-performance-impact">Monitor Traffic (⚠️ Performance impact)</h3>
+<pre><code class="language-redis">MONITOR</code></pre><h3 id="sec-external-monitoring-tools">External Monitoring Tools</h3>
+<ul>
+<li><strong>Redis Insight</strong> (GUI)</li>
+<li><strong>Prometheus</strong> + Redis Exporter</li>
+<li><strong>Datadog</strong>, <strong>New Relic</strong>, <strong>Dynatrace</strong></li>
+<li><code>redis-cli --stat</code> (real-time)</li>
+<li><code>redis-cli --latency -h host -p 6379</code></li>
+<li><code>redis-cli --bigkeys</code> (scan large keys)</li>
+<li><code>redis-cli --hotkeys</code> (with LFU policy)</li>
+</ul>
+<h3 id="sec-debugging">Debugging</h3>
+<pre><code class="language-redis">DEBUG OBJECT key
+DEBUG SEGFAULT         # (Intentional crash)
+PING           # Check if alive</code></pre><h3 id="sec-logging">Logging</h3>
+<p><strong>redis.conf</strong>:</p>
+<pre><code class="language-conf">loglevel notice        # debug, verbose, notice, warning
+logfile /var/log/redis/redis-server.log
+syslog-enabled yes
+syslog-ident redis</code></pre><h2 id="sec-23-client-libraries">23. Client Libraries</h2>
+<div class="tablebox"><table>
+<thead>
+<tr class="header">
+<th>Language</th>
+<th>Library</th>
+<th>Connection String</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Python</strong></td>
+<td>redis-py</td>
+<td><code>redis.Redis(host='localhost', port=6379, db=0)</code></td>
+</tr>
+<tr class="even">
+<td><strong>Node.js</strong></td>
+<td>ioredis</td>
+<td><code>new Redis({host:'localhost', port:6379})</code></td>
+</tr>
+<tr class="odd">
+<td><strong>Java</strong></td>
+<td>Jedis / Lettuce</td>
+<td><code>new Jedis('localhost', 6379)</code></td>
+</tr>
+<tr class="even">
+<td><strong>Go</strong></td>
+<td>go-redis</td>
+<td><code>redis.NewClient(&amp;redis.Options{Addr:"localhost:6379"})</code></td>
+</tr>
+<tr class="odd">
+<td><strong>Ruby</strong></td>
+<td>redis-rb</td>
+<td><code>Redis.new(host:"localhost", port:6379)</code></td>
+</tr>
+<tr class="even">
+<td><strong>PHP</strong></td>
+<td>Predis / phpredis</td>
+<td><code>new Predis\Client('tcp://localhost:6379')</code></td>
+</tr>
+<tr class="odd">
+<td><strong>C#</strong></td>
+<td>StackExchange.Redis</td>
+<td><code>ConnectionMultiplexer.Connect("localhost:6379")</code></td>
+</tr>
+<tr class="even">
+<td><strong>Rust</strong></td>
+<td>redis-rs</td>
+<td><code>redis::Client::open("redis://localhost/")</code></td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="sec-example-python">Example (Python)</h3>
+<pre><code class="language-python">import redis
+
+r = redis.Redis(
+    host='localhost',
+    port=6379,
+    password='yourpass',
+    decode_responses=True,
+    socket_keepalive=True,
+    retry_on_timeout=True
+)
+
+# Basic operations
+r.set('key', 'value')
+print(r.get('key'))
+
+# Pipeline
+pipe = r.pipeline()
+pipe.incr('counter')
+pipe.expire('counter', 60)
+pipe.execute()
+
+# Pub/Sub
+pubsub = r.pubsub()
+pubsub.subscribe('channel')
+for message in pubsub.listen():
+    print(message)</code></pre><h2 id="sec-quick-reference-card">Quick Reference Card</h2>
+<h3 id="sec-most-useful-commands">Most Useful Commands</h3>
+<div class="tablebox"><table>
+<thead>
+<tr class="header">
+<th>Task</th>
+<th>Command</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Connect</strong></td>
+<td><code>redis-cli -a password</code></td>
+</tr>
+<tr class="even">
+<td><strong>Check health</strong></td>
+<td><code>PING</code></td>
+</tr>
+<tr class="odd">
+<td><strong>Get all keys</strong></td>
+<td><code>KEYS *</code> (dev only) or <code>SCAN 0</code></td>
+</tr>
+<tr class="even">
+<td><strong>Flush all</strong></td>
+<td><code>FLUSHALL</code> / <code>FLUSHDB</code></td>
+</tr>
+<tr class="odd">
+<td><strong>Backup</strong></td>
+<td><code>BGSAVE</code> / <code>LASTSAVE</code></td>
+</tr>
+<tr class="even">
+<td><strong>Config</strong></td>
+<td><code>CONFIG GET *</code> / <code>CONFIG SET param value</code></td>
+</tr>
+<tr class="odd">
+<td><strong>Stats</strong></td>
+<td><code>INFO stats</code> / <code>INFO memory</code></td>
+</tr>
+<tr class="even">
+<td><strong>Slow queries</strong></td>
+<td><code>SLOWLOG GET 10</code></td>
+</tr>
+<tr class="odd">
+<td><strong>Big keys</strong></td>
+<td><code>redis-cli --bigkeys</code></td>
+</tr>
+<tr class="even">
+<td><strong>Monitor</strong></td>
+<td><code>MONITOR</code> (careful)</td>
+</tr>
+<tr class="odd">
+<td><strong>Shutdown</strong></td>
+<td><code>SHUTDOWN SAVE</code> / <code>SHUTDOWN NOSAVE</code></td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="sec-key-patterns">Key Patterns</h3>
+<div class="tablebox"><table>
+<thead>
+<tr class="header">
+<th>Pattern</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Cache</td>
+<td><code>cache:user:123</code> → TTL 3600</td>
+</tr>
+<tr class="even">
+<td>Session</td>
+<td><code>session:abc123</code> → TTL 7200</td>
+</tr>
+<tr class="odd">
+<td>Counter</td>
+<td><code>stats:pageviews:homepage</code></td>
+</tr>
+<tr class="even">
+<td>Queue</td>
+<td><code>queue:tasks</code> (list)</td>
+</tr>
+<tr class="odd">
+<td>Lock</td>
+<td><code>lock:resource:123</code> → SETNX + TTL</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+<!-- POST BODY END -->
+</div>
+<nav class="more-guides" aria-label="Related guides"><strong>More in Databases</strong><div><a href="../mssql/">SQL Server ↗</a><a href="../oracledb/">Oracle Database ↗</a><a href="../elasticsearch/">Elasticsearch ↗</a><a href="../../#cat-2">View all 13</a></div></nav><div class="neighbors" role="navigation" aria-label="Adjacent cheat sheets"><a rel="prev" href="../postgresql/"><small>← Previous</small><strong>PostgreSQL</strong><span>Databases</span></a><a rel="next" href="../query-design/"><small>Next →</small><strong>Secure Query Design</strong><span>Databases</span></a></div><a class="back" href="../../#library">← All cheat sheets</a></div>
+<aside id="outline"><b data-i="onThisPage">On this page</b><a href="#command-guide">Redis commands</a><a href="#working-examples">Query examples</a><a href="#sec-1-introduction--key-concepts">1. Introduction &amp; Key Concepts</a><a href="#sec-2-installation--setup">2. Installation &amp; Setup</a><a href="#sec-3-basic-commands">3. Basic Commands</a><a href="#sec-4-strings">4. Strings</a><a href="#sec-5-lists">5. Lists</a><a href="#sec-6-sets">6. Sets</a><a href="#sec-7-hashs">7. Hashs</a><a href="#sec-8-sorted-sets">8. Sorted Sets</a><a href="#sec-9-bitmaps--hyperloglog">9. Bitmaps &amp; HyperLogLog</a><a href="#sec-10-geospatial">10. Geospatial</a><a href="#sec-11-streams">11. Streams</a><a href="#sec-12-keys--expiration">12. Keys &amp; Expiration</a><a href="#sec-13-transactions">13. Transactions</a><a href="#sec-14-lua-scripting">14. Lua Scripting</a><a href="#sec-15-pubsub-messaging">15. Pub/Sub Messaging</a><a href="#sec-16-redis-modules">16. Redis Modules</a><a href="#sec-17-persistence">17. Persistence</a><a href="#sec-18-replication--sentinel">18. Replication &amp; Sentinel</a><a href="#sec-19-redis-cluster">19. Redis Cluster</a><a href="#sec-20-performance-optimization">20. Performance Optimization</a><a href="#sec-21-security">21. Security</a><a href="#sec-22-monitoring--debugging">22. Monitoring &amp; Debugging</a><a href="#sec-23-client-libraries">23. Client Libraries</a><a href="#sec-quick-reference-card">Quick Reference Card</a></aside></div>
+<div class="floats"><button class="settings" aria-label="Reading settings" title="Settings"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 7h5m4 0h11M2 17h11m4 0h5"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg></button><a href="#top" aria-label="Back to top">↑</a></div>
+<dialog id="prefs"><div class="cap"><strong data-i="settings">Settings</strong><button data-close aria-label="Close">✕</button></div><div id="options"></div></dialog>
+<dialog id="zoom"><button data-close aria-label="Close">✕</button><img alt="Expanded diagram"></dialog>
+</main>
+<footer><div class="wrap"><div class="columns"><div><a class="brand" href="../../"><img src="../../assets/mark.svg" width="36" height="36" alt="">CheatNotes</a><p>Open-source references for programming, databases, and security.</p><a href="mailto:awjunaid@proton.me">awjunaid@proton.me</a></div><div><h2>Explore</h2><a href="../../#library">Cheat sheets</a><a href="../../#bookmarks">Bookmarks</a><a href="../../about/">About us</a></div><div><h2>Community</h2><a href="../../contribution/">Contribute</a><a href="../../contact/">Contact</a><a href="https://github.com/cheatnotes/cheatnotes">GitHub ↗</a></div><div><h2>Policies</h2><a href="../../privacy-policy/">Privacy policy</a><a href="../../terms-and-conditions/">Terms and conditions</a><a href="https://github.com/cheatnotes/cheatnotes/blob/main/SECURITY.md">Security policy ↗</a></div></div><div class="bottom"><span>© <span id="year">2026</span> Cheat Notes For Dummies</span><div><button id="sharelink">Copy page link</button><a href="#top">Back to top ↑</a></div></div></div></footer><div role="status" id="toast"></div><script defer src="../../assets/common.js"></script>
+<script src="../../assets/vendor/purify.js"></script>
+<script src="../../assets/vendor/marked.js"></script>
+<script src="../../assets/markdown.js"></script>
+<script src="../../assets/reader.js"></script><script>if(location.protocol==='file:')for(const a of document.links){const h=a.getAttribute('href');if(h && /^\.\.?\/[^#]*\/(?:#.*)?$|^\.\.?\/?(?:#.*)?$/.test(h))a.href=h.replace(/\/(?=#|$)/,'/index.html')}</script><script src="../../assets/header.js"></script><script src="../../assets/commands.js"></script><a class="support-fallback" href="https://www.buymeacoffee.com/awjunaid" target="_blank" rel="noopener noreferrer">Buy me a coffee ↗</a>
+<script defer data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="awjunaid" data-description="Support me on Buy me a coffee!" data-message="Support my work and help me create more free cybersecurity, programming, and technical resources." data-color="#FF5F5F" data-position="Right" data-x_margin="18" data-y_margin="18"></script></body></html>

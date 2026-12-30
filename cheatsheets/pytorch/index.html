@@ -1,0 +1,1498 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="tR05lOekMlvyW2aQhkb6RSHb5uMJy-KS9ENMnnBA7nk" />
+<meta name="msvalidate.01" content="C478675322B3A175B29EBD6032D910E5" />
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TB678975"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PyTorch Cheat Sheet | CheatNotes</title>
+<meta name="description" content="PyTorch cheat sheet. Train a binary classifier with logits, check accuracy and restore a saved state dictionary on CPU.">
+<link rel="canonical" href="https://cheatnotes.github.io/cheatsheets/pytorch/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="theme-color" content="#f2fcf6">
+<meta name="application-name" content="CheatNotes">
+<meta name="author" content="CheatNotes">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="CheatNotes">
+<meta property="og:url" content="https://cheatnotes.github.io/cheatsheets/pytorch/">
+<meta property="og:title" content="PyTorch Cheat Sheet | CheatNotes">
+<meta property="og:description" content="PyTorch cheat sheet. Train a binary classifier with logits, check accuracy and restore a saved state dictionary on CPU.">
+<meta property="og:image" content="https://cheatnotes.github.io/social-images/pytorch.png">
+<meta property="og:image:secure_url" content="https://cheatnotes.github.io/social-images/pytorch.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PyTorch Cheat Sheet by CheatNotes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PyTorch Cheat Sheet | CheatNotes">
+<meta name="twitter:description" content="PyTorch cheat sheet. Train a binary classifier with logits, check accuracy and restore a saved state dictionary on CPU.">
+<meta name="twitter:image" content="https://cheatnotes.github.io/social-images/pytorch-twitter.png">
+<meta name="twitter:image:alt" content="PyTorch Cheat Sheet by CheatNotes">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "PyTorch Cheat Sheet", "description": "PyTorch cheat sheet. Train a binary classifier with logits, check accuracy and restore a saved state dictionary on CPU.", "url": "https://cheatnotes.github.io/cheatsheets/pytorch/", "mainEntityOfPage": "https://cheatnotes.github.io/cheatsheets/pytorch/", "author": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/"}, "image": "https://cheatnotes.github.io/social-images/pytorch.png", "inLanguage": "en", "keywords": ["PyTorch Cheat Sheet", "AI Development", "PyTorch examples", "PyTorch reference"], "articleSection": "AI Development", "publisher": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/", "logo": "https://cheatnotes.github.io/assets/apple-touch-icon.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CheatNotes", "item": "https://cheatnotes.github.io/"}, {"@type": "ListItem", "position": 2, "name": "AI Development", "item": "https://cheatnotes.github.io/#cat-10"}, {"@type": "ListItem", "position": 3, "name": "PyTorch Cheat Sheet", "item": "https://cheatnotes.github.io/cheatsheets/pytorch/"}]}]}</script>
+<link rel="stylesheet" href="../../assets/site.css"><meta name="keywords" content="PyTorch Cheat Sheet, AI Development, PyTorch examples, PyTorch reference"><link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/markdown.css">
+<link rel="stylesheet" href="../../assets/header.css">
+<link rel="stylesheet" href="../../assets/commands.css"></head>
+<body id="top">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TB678975" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<header class="mast"><div class="wrap">
+<a class="brand" href="../../" aria-label="CheatNotes home"><img src="../../assets/mark.svg" width="36" height="36" alt=""><span>Cheat<b>Notes</b></span></a>
+<nav aria-label="Main" id="main-nav"><a id="browse" aria-current="true" href="../../#library"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m16 6 4 14" />
+  <path d="M12 6v14" />
+  <path d="M8 8v12" />
+  <path d="M4 4v16" />
+</svg>Cheat sheets</a><a id="saved" href="../../#bookmarks"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+</svg>Bookmarks<span id="count"></span></a><a  href="../../contribution/">Contribute</a><a id="about" href="../../about/">About</a><a class="reach" href="../../contact/">Contact</a></nav>
+<div class="head-tools"><a class="head-find" aria-label="Search cheat sheets" title="Search cheat sheets" href="../../#find-"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" />
+</svg></a>
+<a class="github" href="https://github.com/cheatnotes/cheatnotes.github.io" target="_blank" rel="noopener" aria-label="GitHub repository"><img src="../../assets/github.svg" width="19" height="19" alt=""><span>GitHub</span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg></a>
+<button class="menu-btn" aria-controls="main-nav" aria-expanded="false" aria-label="Open navigation"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <line x1="4" x2="20" y1="12" y2="12" />
+  <line x1="4" x2="20" y1="6" y2="6" />
+  <line x1="4" x2="20" y1="18" y2="18" />
+</svg></button></div>
+</div></header>
+<main id="reader" data-slug="pytorch">
+<div id="progressline"></div>
+<div class="strip"><div class="crumbs"><a href="../../">Home</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><a href="../../#cat-10">AI Development</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><strong>PyTorch</strong></div>
+<div class="controls"><button id="sides" data-i="docsBtn">Docs</button><button id="tocToggle" data-i="onThisPage">On this page</button><button id="theme">Light</button><button class="settings" data-i="settings">Settings</button></div></div>
+<div class="columns3">
+<aside id="libraryside" aria-label="Cheat sheet navigation"><div class="libhead"><div class="tabbar"><button id="libtab" aria-pressed="true">Library · 182</button><button id="topictab" aria-pressed="false">Topics</button></div><label class="libsearch"><i class="glyph search-icon"></i><input type="search" id="filtertopic" autocomplete="off" aria-label="Search cheat sheets" placeholder="Search sheets…"></label></div><div id="directory"><details data-category="Programming"><summary>Programming<span>27</span></summary><a href="../assembly-language/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../c/"><img src="../../assets/c.svg" width="17" height="17" alt="">C</a><a href="../csharp/"><img src="../../assets/csharp.svg" width="17" height="17" alt="">C#</a><a href="../cpp/"><img src="../../assets/cplusplus.svg" width="17" height="17" alt="">C++</a><a href="../dart/"><img src="../../assets/dart.svg" width="17" height="17" alt="">Dart</a><a href="../erlang/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Erlang</a><a href="../fortran/"><img src="../../assets/icons/sigma.svg" width="17" height="17" alt="">Fortran</a><a href="../go/"><img src="../../assets/go.svg" width="17" height="17" alt="">Go</a><a href="../java/"><img src="../../assets/java.svg" width="17" height="17" alt="">Java</a><a href="../javascript/"><img src="../../assets/javascript.svg" width="17" height="17" alt="">JavaScript</a><a href="../json/"><img src="../../assets/icons/braces.svg" width="17" height="17" alt="">JSON</a><a href="../julia/"><img src="../../assets/icons/orbit.svg" width="17" height="17" alt="">Julia</a><a href="../kotlin/"><img src="../../assets/kotlin.svg" width="17" height="17" alt="">Kotlin</a><a href="../mastering-python/"><img src="../../assets/icons/book-marked.svg" width="17" height="17" alt="">Mastering Python</a><a href="../matlab/"><img src="../../assets/icons/chart-spline.svg" width="17" height="17" alt="">MATLAB</a><a href="../perl/"><img src="../../assets/perl.svg" width="17" height="17" alt="">Perl</a><a href="../php/"><img src="../../assets/php.svg" width="17" height="17" alt="">PHP</a><a href="../powershell-reference/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">PowerShell Essentials</a><a href="../python/"><img src="../../assets/python.svg" width="17" height="17" alt="">Python</a><a href="../r/"><img src="../../assets/icons/chart-scatter.svg" width="17" height="17" alt="">R</a><a href="../ruby/"><img src="../../assets/ruby.svg" width="17" height="17" alt="">Ruby</a><a href="../rust/"><img src="../../assets/rust.svg" width="17" height="17" alt="">Rust</a><a href="../secure-scripting/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">Secure Scripting</a><a href="../swift/"><img src="../../assets/swift.svg" width="17" height="17" alt="">Swift</a><a href="../typescript/"><img src="../../assets/typescript.svg" width="17" height="17" alt="">TypeScript</a><a href="../webassembly/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">WebAssembly</a><a href="../windows-batch/"><img src="../../assets/icons/file-code.svg" width="17" height="17" alt="">Windows Batch</a></details><details data-category="Databases"><summary>Databases<span>13</span></summary><a href="../database-controls/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Hardening</a><a href="../elasticsearch/"><img src="../../assets/elasticsearch.svg" width="17" height="17" alt="">Elasticsearch</a><a href="../mariadb/"><img src="../../assets/mariadb.svg" width="17" height="17" alt="">MariaDB</a><a href="../mongodb/"><img src="../../assets/mongodb.svg" width="17" height="17" alt="">MongoDB</a><a href="../mysql/"><img src="../../assets/mysql.svg" width="17" height="17" alt="">MySQL</a><a href="../nosql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">NoSQL</a><a href="../oracledb/"><img src="../../assets/oracle.svg" width="17" height="17" alt="">Oracle Database</a><a href="../postgresql/"><img src="../../assets/postgresql.svg" width="17" height="17" alt="">PostgreSQL</a><a href="../redis/"><img src="../../assets/redis.svg" width="17" height="17" alt="">Redis</a><a href="../query-design/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">Secure Query Design</a><a href="../sql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">SQL</a><a href="../mssql/"><img src="../../assets/microsoftsqlserver.svg" width="17" height="17" alt="">SQL Server</a><a href="../sqlite/"><img src="../../assets/sqlite.svg" width="17" height="17" alt="">SQLite</a></details><details data-category="Security"><summary>Security<span>25</span></summary><a href="../access-models/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Access Control Models</a><a href="../cryptography/"><img src="../../assets/icons/lock-keyhole.svg" width="17" height="17" alt="">Applied Cryptography</a><a href="../assessment-scope/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Assessment Scope</a><a href="../defensive-tools/"><img src="../../assets/icons/shield-plus.svg" width="17" height="17" alt="">Defensive Security Tools</a><a href="../dependency-audits/"><img src="../../assets/icons/package-check.svg" width="17" height="17" alt="">Dependency Audits</a><a href="../forensic-response/"><img src="../../assets/icons/fingerprint.svg" width="17" height="17" alt="">Forensic Response</a><a href="../framework-controls/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">Framework Security</a><a href="../hardware-controls/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Hardware Protection</a><a href="../js-sql-injection/"><img src="../../assets/icons/file-lock-2.svg" width="17" height="17" alt="">JavaScript SQL Safety</a><a href="../layer-2-security/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Layer 2 Security</a><a href="../layered-controls/"><img src="../../assets/icons/shield.svg" width="17" height="17" alt="">Layered Defenses</a><a href="../osint-ethics/"><img src="../../assets/icons/scale.svg" width="17" height="17" alt="">OSINT Ethics</a><a href="../owasp-checklist/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">OWASP Review Checklist</a><a href="../owasp-concepts/"><img src="../../assets/icons/book-open.svg" width="17" height="17" alt="">OWASP Risk Concepts</a><a href="../owasp-top-10/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">OWASP Top 10</a><a href="../privilege-review/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Privilege Review</a><a href="../responsible-reporting/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Responsible Disclosure</a><a href="../tool-governance/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Security Tool Controls</a><a href="../session-security/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Session Security</a><a href="../startup-audit/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">Startup Auditing</a><a href="../stored-sqli/"><img src="../../assets/icons/database-backup.svg" width="17" height="17" alt="">Stored SQL Injection Prevention</a><a href="../union-sql-injection-attack/"><img src="../../assets/icons/combine.svg" width="17" height="17" alt="">UNION SQL Injection Prevention</a><a href="../web-ctf/"><img src="../../assets/icons/flag.svg" width="17" height="17" alt="">Web CTF Defense</a><a href="../web-assessment/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Web Security Reviews</a><a href="../browser-security/"><img src="../../assets/icons/panels-top-left.svg" width="17" height="17" alt="">XSS Prevention</a></details><details data-category="Computer Science"><summary>Computer Science<span>11</span></summary><a href="../algorithms/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Algorithms &amp; Data Structures</a><a href="../assembly/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../binary-foundations/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Binary Foundations</a><a href="../computer-circuits/"><img src="../../assets/icons/circuit-board.svg" width="17" height="17" alt="">Computer Circuits</a><a href="../hardware/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Hardware</a><a href="../computer-organization/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Organization</a><a href="../computer-vision/"><img src="../../assets/icons/scan-eye.svg" width="17" height="17" alt="">Computer Vision</a><a href="../deep-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Deep Learning</a><a href="../large-language-models/"><img src="../../assets/icons/messages-square.svg" width="17" height="17" alt="">Large Language Models</a><a href="../local-mac/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Local MAC Addresses</a><a href="../machine-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Machine Learning</a></details><details data-category="Infrastructure"><summary>Infrastructure<span>13</span></summary><a href="../cisco-ios/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">Cisco IOS</a><a href="../cloud-systems/"><img src="../../assets/icons/cloud.svg" width="17" height="17" alt="">Cloud Systems</a><a href="../networking/"><img src="../../assets/icons/globe.svg" width="17" height="17" alt="">Computer Networking</a><a href="../container-controls/"><img src="../../assets/icons/container.svg" width="17" height="17" alt="">Container Security</a><a href="../devops/"><img src="../../assets/icons/infinity.svg" width="17" height="17" alt="">DevOps Engineering</a><a href="../industrial-security/"><img src="../../assets/icons/factory.svg" width="17" height="17" alt="">Industrial Security</a><a href="../ip-headers/"><img src="../../assets/icons/layers.svg" width="17" height="17" alt="">IP Packet Headers</a><a href="../network-boundaries/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Network Boundaries</a><a href="../service-ports/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Network Service Ports</a><a href="../tcp-ip/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">TCP/IP</a><a href="../tcpdump/"><img src="../../assets/icons/cable.svg" width="17" height="17" alt="">tcpdump</a><a href="../windows-cmd/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Windows CMD</a><a href="../wireshark/"><img src="../../assets/icons/activity.svg" width="17" height="17" alt="">Wireshark Filters</a></details><details data-category="Further Reading"><summary>Further Reading<span>8</span></summary><a href="../arp-defense/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">ARP Defense</a><a href="../database-systems/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Systems</a><a href="../kali-administration/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Kali Linux Administration</a><a href="../quantum-foundations/"><img src="../../assets/icons/atom.svg" width="17" height="17" alt="">Quantum Mechanics</a><a href="../search-operators/"><img src="../../assets/icons/search.svg" width="17" height="17" alt="">Search Operators</a><a href="../security-reporting/"><img src="../../assets/icons/file-check-2.svg" width="17" height="17" alt="">Security Assessment Reporting</a><a href="../social-engineering-defense/"><img src="../../assets/icons/users-round.svg" width="17" height="17" alt="">Social Engineering Defense</a><a href="../human-brain/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">The Human Brain</a></details><details data-category="Frameworks"><summary>Frameworks<span>20</span></summary><a href="../angular/"><img src="../../assets/icons/fw-angular.svg" width="17" height="17" alt="">Angular</a><a href="../aspnet-core/"><img src="../../assets/icons/fw-aspnet-core.svg" width="17" height="17" alt="">ASP.NET Core</a><a href="../astro/"><img src="../../assets/icons/fw-astro.svg" width="17" height="17" alt="">Astro</a><a href="../django/"><img src="../../assets/icons/fw-django.svg" width="17" height="17" alt="">Django</a><a href="../express/"><img src="../../assets/icons/fw-express.svg" width="17" height="17" alt="">Express.js</a><a href="../fastapi/"><img src="../../assets/icons/fw-fastapi.svg" width="17" height="17" alt="">FastAPI</a><a href="../fastify/"><img src="../../assets/icons/fw-fastify.svg" width="17" height="17" alt="">Fastify</a><a href="../flask/"><img src="../../assets/icons/fw-flask.svg" width="17" height="17" alt="">Flask</a><a href="../flutter/"><img src="../../assets/icons/fw-flutter.svg" width="17" height="17" alt="">Flutter</a><a href="../laravel/"><img src="../../assets/icons/fw-laravel.svg" width="17" height="17" alt="">Laravel</a><a href="../nestjs/"><img src="../../assets/icons/fw-nestjs.svg" width="17" height="17" alt="">NestJS</a><a href="../nextjs/"><img src="../../assets/icons/fw-nextjs.svg" width="17" height="17" alt="">Next.js</a><a href="../nuxt/"><img src="../../assets/icons/fw-nuxt.svg" width="17" height="17" alt="">Nuxt</a><a href="../react/"><img src="../../assets/icons/fw-react.svg" width="17" height="17" alt="">React</a><a href="../rails/"><img src="../../assets/icons/fw-rails.svg" width="17" height="17" alt="">Ruby on Rails</a><a href="../solidjs/"><img src="../../assets/icons/fw-solidjs.svg" width="17" height="17" alt="">SolidJS</a><a href="../spring-boot/"><img src="../../assets/icons/fw-spring-boot.svg" width="17" height="17" alt="">Spring Boot</a><a href="../svelte/"><img src="../../assets/icons/fw-svelte.svg" width="17" height="17" alt="">Svelte</a><a href="../sveltekit/"><img src="../../assets/icons/fw-sveltekit.svg" width="17" height="17" alt="">SvelteKit</a><a href="../vue/"><img src="../../assets/icons/fw-vue.svg" width="17" height="17" alt="">Vue.js</a></details><details data-category="DevOps Tools"><summary>DevOps Tools<span>20</span></summary><a href="../ansible/"><img src="../../assets/icons/ops-ansible.svg" width="17" height="17" alt="">Ansible</a><a href="../argo-cd/"><img src="../../assets/icons/ops-argo-cd.svg" width="17" height="17" alt="">Argo CD</a><a href="../caddy/"><img src="../../assets/icons/ops-caddy.svg" width="17" height="17" alt="">Caddy</a><a href="../circleci/"><img src="../../assets/icons/ops-circleci.svg" width="17" height="17" alt="">CircleCI</a><a href="../docker/"><img src="../../assets/icons/ops-docker.svg" width="17" height="17" alt="">Docker</a><a href="../git/"><img src="../../assets/icons/ops-git.svg" width="17" height="17" alt="">Git</a><a href="../github-actions/"><img src="../../assets/icons/ops-github-actions.svg" width="17" height="17" alt="">GitHub Actions</a><a href="../gitlab-ci/"><img src="../../assets/icons/ops-gitlab-ci.svg" width="17" height="17" alt="">GitLab CI/CD</a><a href="../grafana/"><img src="../../assets/icons/ops-grafana.svg" width="17" height="17" alt="">Grafana</a><a href="../helm/"><img src="../../assets/icons/ops-helm.svg" width="17" height="17" alt="">Helm</a><a href="../jenkins/"><img src="../../assets/icons/ops-jenkins.svg" width="17" height="17" alt="">Jenkins</a><a href="../kubernetes/"><img src="../../assets/icons/ops-kubernetes.svg" width="17" height="17" alt="">Kubernetes</a><a href="../nginx/"><img src="../../assets/icons/ops-nginx.svg" width="17" height="17" alt="">NGINX</a><a href="../opentelemetry/"><img src="../../assets/icons/ops-opentelemetry.svg" width="17" height="17" alt="">OpenTelemetry</a><a href="../opentofu/"><img src="../../assets/icons/ops-opentofu.svg" width="17" height="17" alt="">OpenTofu</a><a href="../podman/"><img src="../../assets/icons/ops-podman.svg" width="17" height="17" alt="">Podman</a><a href="../prometheus/"><img src="../../assets/icons/ops-prometheus.svg" width="17" height="17" alt="">Prometheus</a><a href="../pulumi/"><img src="../../assets/icons/ops-pulumi.svg" width="17" height="17" alt="">Pulumi</a><a href="../terraform/"><img src="../../assets/icons/ops-terraform.svg" width="17" height="17" alt="">Terraform</a><a href="../traefik/"><img src="../../assets/icons/ops-traefik.svg" width="17" height="17" alt="">Traefik</a></details><details data-category="Cloud"><summary>Cloud<span>20</span></summary><a href="../linode/"><img src="../../assets/icons/cl-linode.svg" width="17" height="17" alt="">Akamai Linode</a><a href="../alibaba-cloud/"><img src="../../assets/icons/cl-alibaba-cloud.svg" width="17" height="17" alt="">Alibaba Cloud</a><a href="../aws/"><img src="../../assets/icons/cl-aws.svg" width="17" height="17" alt="">AWS</a><a href="../backblaze/"><img src="../../assets/icons/cl-backblaze.svg" width="17" height="17" alt="">Backblaze B2</a><a href="../cloudflare/"><img src="../../assets/icons/cl-cloudflare.svg" width="17" height="17" alt="">Cloudflare Workers</a><a href="../digitalocean/"><img src="../../assets/icons/cl-digitalocean.svg" width="17" height="17" alt="">DigitalOcean</a><a href="../firebase/"><img src="../../assets/icons/cl-firebase.svg" width="17" height="17" alt="">Firebase Hosting</a><a href="../google-cloud/"><img src="../../assets/icons/cl-google-cloud.svg" width="17" height="17" alt="">Google Cloud</a><a href="../hetzner/"><img src="../../assets/icons/cl-hetzner.svg" width="17" height="17" alt="">Hetzner Cloud</a><a href="../ibm-cloud/"><img src="../../assets/icons/cl-ibm-cloud.svg" width="17" height="17" alt="">IBM Cloud</a><a href="../azure/"><img src="../../assets/icons/cl-azure.svg" width="17" height="17" alt="">Microsoft Azure</a><a href="../netlify/"><img src="../../assets/icons/cl-netlify.svg" width="17" height="17" alt="">Netlify</a><a href="../openstack/"><img src="../../assets/icons/cl-openstack.svg" width="17" height="17" alt="">OpenStack</a><a href="../oracle-cloud/"><img src="../../assets/icons/cl-oracle-cloud.svg" width="17" height="17" alt="">Oracle Cloud Infrastructure</a><a href="../railway/"><img src="../../assets/icons/cl-railway.svg" width="17" height="17" alt="">Railway</a><a href="../render/"><img src="../../assets/icons/cl-render.svg" width="17" height="17" alt="">Render</a><a href="../snowflake/"><img src="../../assets/icons/cl-snowflake.svg" width="17" height="17" alt="">Snowflake</a><a href="../supabase/"><img src="../../assets/icons/cl-supabase.svg" width="17" height="17" alt="">Supabase</a><a href="../vercel/"><img src="../../assets/icons/cl-vercel.svg" width="17" height="17" alt="">Vercel</a><a href="../vultr/"><img src="../../assets/icons/cl-vultr.svg" width="17" height="17" alt="">Vultr</a></details><details data-category="AI Development" open><summary>AI Development<span>25</span></summary><a href="../ai-agents/"><img src="../../assets/icons/cl-ai-agents.svg" width="17" height="17" alt="">AI Agents</a><a href="../ai-coding/"><img src="../../assets/icons/cl-ai-coding.svg" width="17" height="17" alt="">AI-Assisted Coding</a><a href="../claude/"><img src="../../assets/icons/ai-claude.svg" width="17" height="17" alt="">Claude API</a><a href="../claude-code/"><img src="../../assets/icons/ai-claude-code.svg" width="17" height="17" alt="">Claude Code</a><a href="../cursor/"><img src="../../assets/icons/ai-cursor.svg" width="17" height="17" alt="">Cursor</a><a href="../gemini/"><img src="../../assets/icons/ai-gemini.svg" width="17" height="17" alt="">Google Gemini API</a><a href="../gradio/"><img src="../../assets/icons/ai-gradio.svg" width="17" height="17" alt="">Gradio</a><a href="../hugging-face/"><img src="../../assets/icons/ai-hugging-face.svg" width="17" height="17" alt="">Hugging Face Transformers</a><a href="../keras/"><img src="../../assets/icons/ai-keras.svg" width="17" height="17" alt="">Keras</a><a href="../langchain/"><img src="../../assets/icons/ai-langchain.svg" width="17" height="17" alt="">LangChain</a><a href="../langgraph/"><img src="../../assets/icons/ai-langgraph.svg" width="17" height="17" alt="">LangGraph</a><a href="../mlflow/"><img src="../../assets/icons/ai-mlflow.svg" width="17" height="17" alt="">MLflow</a><a href="../mcp/"><img src="../../assets/icons/cl-mcp.svg" width="17" height="17" alt="">Model Context Protocol</a><a href="../n8n/"><img src="../../assets/icons/ai-n8n.svg" width="17" height="17" alt="">n8n</a><a href="../ollama/"><img src="../../assets/icons/ai-ollama.svg" width="17" height="17" alt="">Ollama</a><a href="../onnx/"><img src="../../assets/icons/ai-onnx.svg" width="17" height="17" alt="">ONNX Runtime</a><a href="../openai/"><img src="../../assets/icons/ai-openai.svg" width="17" height="17" alt="">OpenAI Responses API</a><a href="../opencv/"><img src="../../assets/icons/ai-opencv.svg" width="17" height="17" alt="">OpenCV</a><a href="../pytorch/" aria-current="page" class="current"><img src="../../assets/icons/ai-pytorch.svg" width="17" height="17" alt="">PyTorch</a><a href="../qdrant/"><img src="../../assets/icons/ai-qdrant.svg" width="17" height="17" alt="">Qdrant</a><a href="../rag/"><img src="../../assets/icons/cl-rag.svg" width="17" height="17" alt="">Retrieval-Augmented Generation</a><a href="../scikit-learn/"><img src="../../assets/icons/ai-scikit-learn.svg" width="17" height="17" alt="">scikit-learn</a><a href="../streamlit/"><img src="../../assets/icons/ai-streamlit.svg" width="17" height="17" alt="">Streamlit</a><a href="../tensorflow/"><img src="../../assets/icons/ai-tensorflow.svg" width="17" height="17" alt="">TensorFlow</a><a href="../token-efficiency/"><img src="../../assets/icons/cl-token-efficiency.svg" width="17" height="17" alt="">Token Efficiency</a></details></div><div id="topiclinks" hidden><a href="#command-guide">PyTorch commands</a><a href="#working-examples">Working examples</a><a href="#requirementstxt">requirements.txt</a><a href="#trainpy">train.py</a><a href="#checkpy">check.py</a><a href="#ref-1-practice-lab">Practice lab</a><a href="#ref-3-pytorch-reference">PyTorch reference</a><a href="#ref-4-saving-loading-models-nn-tutorial-data-loading-tutorial">Saving loading models · Nn tutorial · Data loading tutorial</a><a href="#ref-22-transfer-learning-tutorial-neural-networks-tutorial-tensor-t">Transfer learning tutorial · Neural networks tutorial · Tensor tutorial</a><a href="#ref-43-autograd-tutorial-buildmodel-tutorial-optimization-tutorial">Autograd tutorial · Buildmodel tutorial · Optimization tutorial</a><a href="#ref-60-quickstart-tutorial-data-tutorial-autogradqs-tutorial">Quickstart tutorial · Data tutorial · Autogradqs tutorial</a><a href="#ref-82-basics-saveloadrun-tutorial-transforms-tutorial">Basics · Saveloadrun tutorial · Transforms tutorial</a><a href="#ref-95-tensorqs-tutorial-trainingyt-tensors-deeper-tutorial">Tensorqs tutorial · Trainingyt · Tensors deeper tutorial</a><a href="#ref-111-autogradyt-tutorial-introyt-index-modelsyt-tutorial">Autogradyt tutorial · Introyt index · Modelsyt tutorial</a><a href="#ref-123-sources-and-reuse">Sources and reuse</a></div><small role="status" id="none" hidden data-i="noMatches">No matches.</small></aside>
+<div id="paper"><div class="banner">
+<a class="eyebrow" href="../../#cat-10"><img src="../../assets/icons/ai-pytorch.svg" alt="">AI Development</a><h1>PyTorch Cheat Sheet<span>.</span></h1>
+<p>Train a binary classifier with logits, check accuracy and restore a saved state dictionary on CPU.</p>
+<div class="controls"><span class="filetag">HTML</span><a href="README.md"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M10 12.5 8 15l2 2.5" />
+  <path d="m14 12.5 2 2.5-2 2.5" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z" />
+</svg><span data-i="viewSource">View source</span></a><a href="pytorch-cheat-sheet.pdf" download><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <polyline points="7 10 12 15 17 10" />
+  <line x1="12" x2="12" y1="15" y2="3" />
+</svg>PDF</a><a download="pytorch-starter.zip" href="starter.zip">Starter ZIP</a><a href="reference-sources.zip" download>Sources</a><button id="share" data-i="copyLink">Copy link</button><button id="mark">Bookmark</button></div></div>
+
+<div id="docbody" class="markdown-body">
+<!-- POST BODY START -->
+<p>Train a binary classifier with logits, check accuracy and restore a saved state dictionary on CPU.</p>
+<p>Predict whether a point lies above the line x + y = 0. A single linear layer is sufficient. Keep the batch dimension even when predicting one point. A CPU build of PyTorch is enough.</p>
+<section id="cli-reference"><h2 id="command-guide">PyTorch commands</h2><p>Use a CPU wheel unless a compatible accelerator is available. The tested CPU build uses PyTorch 2.8. Select the official wheel for your hardware when installing.</p><p>Start in the examples folder from Starter ZIP. Follow the setup steps once, then choose individual Bash commands by task. Check covers diagnostics. Change includes local writes, service actions and inference requests. Remove marks cleanup. Review file paths, permissions and usage costs before running a command.</p><p><a href="https://docs.pytorch.org/docs/stable/index.html">Official reference</a> · 30 commands</p><div class="cli-jump"><a href="#working-examples">3 code examples ↓</a><a href="#cli-group-0">Prepare the workspace</a><a href="#cli-group-1">Run the three included examples</a><a href="#cli-group-2">Runtime and tensor operations</a><a href="#cli-group-3">Training and diagnostics</a></div><div class="cli-group"><h3 id="cli-group-0">Prepare the workspace</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Use Python 3.12 for the included fixtures. Confirm the interpreter before installing dependencies.</p><pre><code class="language-bash">python --version</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Create a clean environment in the extracted examples folder to avoid dependency conflicts.</p><pre><code class="language-bash">python -m venv .venv</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Select the environment in Bash. Run the remaining Python commands in this shell.</p><pre><code class="language-bash">source .venv/bin/activate</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Verify that the shell resolves Python to the intended virtual environment.</p><pre><code class="language-bash">python -c &#x27;import sys; print(sys.executable)&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Install the direct dependency versions supplied with the examples. Resolve any platform-specific wheel differences before continuing.</p><pre><code class="language-bash">python -m pip install -r requirements.txt</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect the main distribution version, installation path and dependencies.</p><pre><code class="language-bash">python -m pip show torch</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Detect inconsistent installed package requirements before importing the library.</p><pre><code class="language-bash">python -m pip check</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Smoke-test the import without making an inference request.</p><pre><code class="language-bash">python -c &#x27;import torch; print(&quot;Import OK&quot;)&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Record the full resolved environment in a new file. Review private package URLs before sharing.</p><pre><code class="language-bash">python -m pip freeze &gt; lab-lock.txt</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Compare installed packages with the environment used to reproduce an issue.</p><pre><code class="language-bash">python -m pip list --format=columns</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-1">Run the three included examples</h3><div class="cli-item" data-effect="Change"><p><strong>Change</strong> Check syntax before running the batches.py example. This does not execute application logic.</p><pre><code class="language-bash">python -m py_compile batches.py</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Check tensor shapes and labels. Batch shapes are (2, 2) and (1, 2).</p><pre><code class="language-bash">python batches.py</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Check syntax before running the fit.py example. This does not execute application logic.</p><pre><code class="language-bash">python -m py_compile fit.py</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Fit a one-weight regressor. The learned weight rounds to 3.0.</p><pre><code class="language-bash">python fit.py</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Check syntax before running the weights.py example. This does not execute application logic.</p><pre><code class="language-bash">python -m py_compile weights.py</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Reload weights for inference. The original and restored predictions match.</p><pre><code class="language-bash">python weights.py</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-2">Runtime and tensor operations</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Test whether CUDA is available in this process.</p><pre><code class="language-bash">python -c &#x27;import torch; print(torch.cuda.is_available())&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check how many GPU devices are visible before launching workers.</p><pre><code class="language-bash">python -c &#x27;import torch; print(torch.cuda.device_count())&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Find the CPU thread budget used for tensor operations.</p><pre><code class="language-bash">python -c &#x27;import torch; print(torch.get_num_threads())&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Review build flags and math libraries when comparing throughput.</p><pre><code class="language-bash">python -c &#x27;import torch; print(torch.__config__.show())&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect how adjacent tensor elements map to storage.</p><pre><code class="language-bash">python -c &#x27;import torch; print(torch.arange(6).reshape(2,3).stride())&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Generate a reproducible local shuffle without changing the global generator.</p><pre><code class="language-bash">python -c &#x27;import torch; print(torch.randperm(5, generator=torch.Generator().manual_seed(9)))&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Normalize along the class dimension.</p><pre><code class="language-bash">python -c &#x27;import torch; print(torch.softmax(torch.tensor([0.,2.]), dim=0))&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Read the largest two scores and their original indices.</p><pre><code class="language-bash">python -c &#x27;import torch; print(torch.topk(torch.tensor([.1,.7,.2]), 2))&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Confirm automatic differentiation returns six.</p><pre><code class="language-bash">python -c &#x27;import torch; x=torch.tensor(3.,requires_grad=True); (x*x).backward(); print(x.grad)&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect the parameter names expected in a checkpoint.</p><pre><code class="language-bash">python -c &#x27;import torch; print(torch.nn.Linear(4,2).state_dict().keys())&#x27;</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-3">Training and diagnostics</h3><div class="cli-item" data-effect="Change"><p><strong>Change</strong> Compare single-thread CPU behavior on the included training script.</p><pre><code class="language-bash">OMP_NUM_THREADS=1 python fit.py</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Exercise the launcher with one local process. The example does not synchronize multiple workers.</p><pre><code class="language-bash">torchrun --standalone --nproc-per-node=1 fit.py</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Collect runtime and driver details. Redact machine information before sharing.</p><pre><code class="language-bash">python -m torch.utils.collect_env</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Profile a trusted script with both Python and PyTorch profilers. It runs the program multiple times.</p><pre><code class="language-bash">python -m torch.utils.bottleneck fit.py</code></pre></div>
+</div></section>
+<section class="workshop"><h2 id="working-examples">Working examples</h2><p>Extract Starter ZIP and open the examples directory in a terminal. Each file runs independently with the dependencies described here. Use a fresh folder for scripts that write files. Leave RUN_LIVE and RUN_UI unset for the local tests.</p><p><strong>Install in an isolated Python 3.12 environment</strong></p><pre><code class="language-bash">python -m pip install torch==2.8.0</code></pre><h3 id="recipe-1">1. Check tensor shapes and labels</h3><p>TensorDataset keeps each feature row paired with its target. DataLoader adds a batch dimension. Keep shuffling disabled here so the final smaller batch is predictable.</p><p>Save as <code>batches.py</code> and run <code>python batches.py</code>.</p><pre><code class="language-python">import torch
+from torch.utils.data import TensorDataset, DataLoader
+
+x = torch.arange(6).reshape(3, 2).float()
+y = torch.tensor([0, 1, 1])
+loader = DataLoader(TensorDataset(x, y), batch_size=2)
+for features, labels in loader:
+    assert len(features) == len(labels)
+    print(tuple(features.shape), labels.tolist())</code></pre><blockquote><p><strong>Expected result</strong> · Batch shapes are (2, 2) and (1, 2).</p></blockquote><h3 id="recipe-2">2. Fit a one-weight regressor</h3><p>Zero the gradients on each iteration because backward accumulates them. Starting from zero makes the example deterministic. The mean squared error should approach zero.</p><p>Save as <code>fit.py</code> and run <code>python fit.py</code>.</p><pre><code class="language-python">import torch
+
+model = torch.nn.Linear(1, 1, bias=False)
+torch.nn.init.zeros_(model.weight)
+x = torch.tensor([[1.], [2.]])
+opt = torch.optim.SGD(model.parameters(), lr=0.1)
+for _ in range(25):
+    opt.zero_grad()
+    loss = ((model(x) - 3 * x) ** 2).mean()
+    loss.backward()
+    opt.step()
+assert abs(model.weight.item() - 3) &lt; 1e-4
+print(round(model.weight.item(), 3))</code></pre><blockquote><p><strong>Expected result</strong> · The learned weight rounds to 3.0.</p></blockquote><h3 id="recipe-3">3. Reload weights for inference</h3><p>Save parameters to memory and load them into the same architecture on CPU. Evaluation mode controls layer behavior while inference mode disables gradient bookkeeping.</p><p>Save as <code>weights.py</code> and run <code>python weights.py</code>.</p><pre><code class="language-python">import io
+import torch
+
+m = torch.nn.Linear(2, 1).eval()
+buf = io.BytesIO()
+torch.save(m.state_dict(), buf)
+buf.seek(0)
+copy = torch.nn.Linear(2, 1)
+copy.load_state_dict(torch.load(buf, map_location=&quot;cpu&quot;, weights_only=True))
+copy.eval()
+with torch.inference_mode():
+    x = torch.ones(1, 2)
+    torch.testing.assert_close(m(x), copy(x))
+print(&quot;Weights verified&quot;)</code></pre><blockquote><p><strong>Expected result</strong> · The original and restored predictions match.</p></blockquote></section>
+<h2 id="quick-reference">Quick reference</h2>
+<table>
+<thead>
+<tr>
+<th>API or concept</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>nn.Linear</code></td>
+<td>Affine layer</td>
+</tr>
+<tr>
+<td><code>BCEWithLogitsLoss</code></td>
+<td>Binary loss on raw scores</td>
+</tr>
+<tr>
+<td><code>zero_grad</code></td>
+<td>Clear accumulated gradients</td>
+</tr>
+<tr>
+<td><code>backward</code></td>
+<td>Compute parameter gradients</td>
+</tr>
+<tr>
+<td><code>inference_mode</code></td>
+<td>Skip gradient bookkeeping</td>
+</tr>
+</tbody></table>
+<h2 id="set-up-the-example">Set up the example</h2>
+<p>Extract the Starter ZIP into a new folder. It contains the files shown below and GUIDE.md. Use Python 3.12 and a separate virtual environment. The activation command below uses a POSIX shell. On Windows PowerShell use <code>.\.venv\Scripts\Activate.ps1</code>.</p>
+<pre><code class="language-bash">python -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+</code></pre>
+<h3 id="requirementstxt">requirements.txt</h3>
+<pre><code class="language-text">torch==2.8.0
+</code></pre>
+<h2 id="worked-example">Worked example</h2>
+<h3 id="trainpy"><code>train.py</code></h3>
+<pre><code class="language-python">import torch
+from torch import nn
+
+torch.manual_seed(7)
+x = torch.tensor([[-2., -1.], [-1., 0.], [1., 0.], [2., 1.]])
+y = torch.tensor([[0.], [0.], [1.], [1.]])
+model = nn.Linear(2, 1)
+loss_fn = nn.BCEWithLogitsLoss()
+optimizer = torch.optim.SGD(model.parameters(), lr=0.2)
+
+for epoch in range(120):
+    optimizer.zero_grad(set_to_none=True)
+    logits = model(x)
+    loss = loss_fn(logits, y)
+    loss.backward()
+    optimizer.step()
+    if epoch % 40 == 0:
+        print(epoch, round(loss.item(), 4))
+
+model.eval()
+with torch.inference_mode():
+    predicted = (model(x) &gt;= 0).float()
+    print("Training accuracy", (predicted == y).float().mean().item())
+torch.save(model.state_dict(), "linear.pt")
+</code></pre>
+<pre><code class="language-bash">python train.py
+</code></pre>
+<p>Expect training accuracy 1.0. A zero logit corresponds to probability 0.5. The loss already combines sigmoid and binary cross entropy, so applying sigmoid before the loss distorts training.</p>
+<h2 id="verify-the-result">Verify the result</h2>
+<h3 id="checkpy"><code>check.py</code></h3>
+<pre><code class="language-python">import torch
+
+model = torch.nn.Linear(2, 1)
+state = torch.load("linear.pt", map_location="cpu", weights_only=True)
+model.load_state_dict(state)
+model.eval()
+with torch.inference_mode():
+    p = model(torch.tensor([[-3., 0.], [3., 0.]])).sigmoid()
+    print(p.flatten().tolist())
+    assert p[0].item() &lt; 0.5 &lt; p[1].item()
+</code></pre>
+<pre><code class="language-bash">python check.py
+</code></pre>
+<p>Run training first. The checkpoint contains parameters, so the new layer must match the saved architecture. The second point should have the higher probability.</p>
+<h2 id="practice-exercise">Practice exercise</h2>
+<p>Evaluate the model on [0, 3] and [0, −3]. The training set contains little independent variation in the second coordinate. Add pairs close to the boundary to improve coverage.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<p><strong>Size mismatch</strong> — The label tensor and logits must both have shape (4, 1). Use unsqueeze on a one-dimensional label vector.</p>
+<p><strong>Loss jumps between steps</strong> — Check that gradients are cleared before backward and try a smaller learning rate.</p>
+<h2 id="official-documentation">Official documentation</h2>
+<p><a href="https://docs.pytorch.org/tutorials/beginner/basics/optimization_tutorial.html">PyTorch reference</a></p>
+
+<h2 id="ref-1-practice-lab">Practice lab</h2>
+<h3 id="ref-2-a-restored-model-disagrees-with-training">A restored model disagrees with training</h3>
+<p>Save a fixed input and its raw logits before writing the state dictionary. Rebuild the same layer shapes and call eval before comparing results. Inspect device, dtype and feature order. Compare logits before applying any probability threshold.</p>
+<h2 id="ref-3-pytorch-reference">PyTorch reference</h2>
+<p>The following sections adapt project documentation. Examples are independent excerpts and may require the surrounding setup in their linked sources.</p>
+<h2 id="ref-4-saving-loading-models-nn-tutorial-data-loading-tutorial">Saving loading models · Nn tutorial · Data loading tutorial</h2>
+<h3 id="ref-5-saving-loading-models">Saving loading models</h3>
+<p><a href="https://github.com/pytorch/tutorials/blob/main/beginner_source/saving_loading_models.py">Source · pytorch/tutorials</a></p>
+<h4 id="ref-6-saving-and-loading-models">Saving and Loading Models</h4>
+<p>This document provides solutions to a variety of use cases regarding the saving and loading of PyTorch models. Feel free to read the whole document, or just skip to the code you need for a desired use case.</p>
+<p>torch.save: Saves a serialized object to disk. This function uses Python’s pickle utility for serialization. Models, tensors, and dictionaries of all kinds of objects can be saved using this function.</p>
+<p>torch.load: Uses pickle\ ’s unpickling facilities to deserialize pickled object files to memory. This function also facilitates the device to load the data into (see Saving &amp; Loading Model Across Devices).</p>
+<p>torch.nn.Module.load_state_dict: Loads a model’s parameter dictionary using a deserialized <em>state_dict</em>.</p>
+<p>Saving &amp; Loading Model for Inference</p>
+<p>Saving &amp; Loading a General Checkpoint</p>
+<p>Saving Multiple Models in One File</p>
+<p>Warmstarting Model Using Parameters from a Different Model</p>
+<p>Saving &amp; Loading Model Across Devices</p>
+<pre><code class="language-python">
+</code></pre>
+<p>In PyTorch, the learnable parameters (i.e. weights and biases) of an <code>torch.nn.Module</code> model are contained in the model’s <em>parameters</em> (accessed with <code>model.parameters()</code>). A <em>state_dict</em> is simply a Python dictionary object that maps each layer to its parameter tensor. Note that only layers with learnable parameters (convolutional layers, linear layers, etc.) and registered buffers (batchnorm's running_mean) have entries in the model’s <em>state_dict</em>. Optimizer objects (<code>torch.optim</code>) also have a <em>state_dict</em>, which contains information about the optimizer's state, as well as the hyperparameters used.</p>
+<p>Because <em>state_dict</em> objects are Python dictionaries, they can be easily saved, updated, altered, and restored, adding a great deal of modularity to PyTorch models and optimizers.</p>
+<h4 id="ref-7-example">Example</h4>
+<p>Let’s take a look at the <em>state_dict</em> from the simple model used in the Training a classifier tutorial.</p>
+<pre><code class="language-sh">Model's state_dict:
+conv1.weight     torch.Size([6, 3, 5, 5])
+conv1.bias   torch.Size([6])
+conv2.weight     torch.Size([16, 6, 5, 5])
+conv2.bias   torch.Size([16])
+fc1.weight   torch.Size([120, 400])
+fc1.bias     torch.Size([120])
+fc2.weight   torch.Size([84, 120])
+fc2.bias     torch.Size([84])
+fc3.weight   torch.Size([10, 84])
+fc3.bias     torch.Size([10])
+
+Optimizer's state_dict:
+state    {}
+param_groups     [{'lr': 0.001, 'momentum': 0.9, 'dampening': 0, 'weight_decay': 0, 'nesterov': False, 'params': [4675713712, 4675713784, 4675714000, 4675714072, 4675714216, 4675714288, 4675714432, 4675714504, 4675714648, 4675714720]}]
+</code></pre>
+<h4 id="ref-8-save-load-state-dict-recommended">Save/Load state_dict (Recommended)</h4>
+<p>When saving a model for inference, it is only necessary to save the trained model’s learned parameters. Saving the model’s <em>state_dict</em> with the <code>torch.save()</code> function will give you the most flexibility for restoring the model later, which is why it is the recommended method for saving models.</p>
+<p>A common PyTorch convention is to save models using either a <code>.pt</code> or <code>.pth</code> file extension.</p>
+<p>Remember that you must call <code>model.eval()</code> to set dropout and batch normalization layers to evaluation mode before running inference. Failing to do this will yield inconsistent inference results.</p>
+<p>Notice that the <code>load_state_dict()</code> function takes a dictionary object, NOT a path to a saved object. This means that you must deserialize the saved <em>state_dict</em> before you pass it to the <code>load_state_dict()</code> function. For example, you CANNOT load using <code>model.load_state_dict(PATH)</code>.</p>
+<h4 id="ref-9-save-load-entire-model">Save/Load Entire Model</h4>
+<p>This save/load process uses the most intuitive syntax and involves the least amount of code. Saving a model in this way will save the entire module using Python’s pickle module. The disadvantage of this approach is that the serialized data is bound to the specific classes and the exact directory structure used when the model is saved. The reason for this is because pickle does not save the model class itself. Rather, it saves a path to the file containing the class, which is used during load time. Because of this, your code can break in various ways when used in other projects or after refactors.</p>
+<p>Saving an Exported Program</p>
+<h4 id="ref-10-load">Load</h4>
+<p>When saving a general checkpoint, to be used for either inference or resuming training, you must save more than just the model’s <em>state_dict</em>. It is important to also save the optimizer's <em>state_dict</em>, as this contains buffers and parameters that are updated as the model trains. Other items that you may want to save are the epoch you left off on, the latest recorded training loss, external <code>torch.nn.Embedding</code> layers, etc. As a result, such a checkpoint is often 23 times larger than the model alone.</p>
+<p>To save multiple components, organize them in a dictionary and use <code>torch.save()</code> to serialize the dictionary. A common PyTorch convention is to save these checkpoints using the <code>.tar</code> file extension.</p>
+<p>To load the items, first initialize the model and optimizer, then load the dictionary locally using <code>torch.load()</code>. From here, you can easily access the saved items by simply querying the dictionary as you would expect.</p>
+<p>Remember that you must call <code>model.eval()</code> to set dropout and batch normalization layers to evaluation mode before running inference. Failing to do this will yield inconsistent inference results. If you wish to resuming training, call <code>model.train()</code> to ensure these layers are in training mode.</p>
+<p>When saving a model comprised of multiple <code>torch.nn.Modules</code>, such as a GAN, a sequence-to-sequence model, or an ensemble of models, you follow the same approach as when you are saving a general checkpoint. In other words, save a dictionary of each model’s <em>state_dict</em> and corresponding optimizer. As mentioned before, you can save any other items that may aid you in resuming training by simply appending them to the dictionary.</p>
+<p>A common PyTorch convention is to save these checkpoints using the <code>.tar</code> file extension.</p>
+<p>To load the models, first initialize the models and optimizers, then load the dictionary locally using <code>torch.load()</code>. From here, you can easily access the saved items by simply querying the dictionary as you would expect.</p>
+<h3 id="ref-11-nn-tutorial">Nn tutorial</h3>
+<p><a href="https://github.com/pytorch/tutorials/blob/main/beginner_source/nn_tutorial.py">Source · pytorch/tutorials</a></p>
+<p>Authors: Jeremy Howard, fast.ai. Thanks to Rachel Thomas and Francisco Ingham.</p>
+<p>PyTorch provides the elegantly designed modules and classes torch.nn, torch.optim, Dataset, and DataLoader to help you create and train neural networks. In order to fully utilize their power and customize them for your problem, you need to really understand exactly what they're doing. To develop this understanding, we will first train basic neural net on the MNIST data set without using any features from these models; we will initially only use the most basic PyTorch tensor functionality. Then, we will incrementally add one feature from <code>torch.nn</code>, <code>torch.optim</code>, <code>Dataset</code>, or <code>DataLoader</code> at a time, showing exactly what each piece does, and how it works to make the code either more concise, or more flexible.</p>
+<h4 id="ref-12-mnist-data-setup">MNIST data setup</h4>
+<p>We will use the classic MNIST dataset, which consists of black-and-white images of hand-drawn digits (between 0 and 9).</p>
+<p>We will use pathlib for dealing with paths (part of the Python 3 standard library), and will download the dataset using requests. We will only import modules when we use them, so you can see exactly what's being used at each point.</p>
+<pre><code class="language-python">from pathlib import Path
+import requests
+
+DATA_PATH = Path("data")
+PATH = DATA_PATH / "mnist"
+
+PATH.mkdir(parents=True, exist_ok=True)
+
+URL = "https://github.com/pytorch/tutorials/raw/main/_static/"
+FILENAME = "mnist.pkl.gz"
+
+if not (PATH / FILENAME).exists():
+        content = requests.get(URL + FILENAME).content
+        (PATH / FILENAME).open("wb").write(content)
+</code></pre>
+<p><code>pyplot.show()</code> only if not on Colab</p>
+<pre><code class="language-python">try:
+    import google.colab
+except ImportError:
+    pyplot.show()
+print(x_train.shape)
+</code></pre>
+<h4 id="ref-13-neural-net-from-scratch-without-torch-nn">Neural net from scratch (without torch.nn)</h4>
+<p>Let's first create a model using nothing but PyTorch tensor operations. We're assuming you're already familiar with the basics of neural networks. (If you're not, you can learn them at course.fast.ai).</p>
+<p>PyTorch provides methods to create random or zero-filled tensors, which we will use to create our weights and bias for a simple linear model. These are just regular tensors, with one very special addition: we tell PyTorch that they require a gradient. This causes PyTorch to record all of the operations done on the tensor, so that it can calculate the gradient during back-propagation <em>automatically</em>!</p>
+<p>For the weights, we set <code>requires_grad</code> after the initialization, since we don't want that step included in the gradient. (Note that a trailing <code>_</code> in PyTorch signifies that the operation is performed in-place.)</p>
+<pre><code class="language-python">import math
+
+weights = torch.randn(784, 10) / math.sqrt(784)
+weights.requires_grad_()
+bias = torch.zeros(10, requires_grad=True)
+</code></pre>
+<p>Let's implement negative log-likelihood to use as the loss function (again, we can just use standard Python):</p>
+<pre><code class="language-python">def nll(input, target):
+    return -input[range(target.shape[0]), target].mean()
+
+loss_func = nll
+</code></pre>
+<p>select a mini-batch of data (of size <code>bs</code>)</p>
+<p>use the model to make predictions</p>
+<p><code>loss.backward()</code> updates the gradients of the model, in this case, <code>weights</code> and <code>bias</code>.</p>
+<p>We now use these gradients to update the weights and bias. We do this within the <code>torch.no_grad()</code> context manager, because we do not want these actions to be recorded for our next calculation of the gradient. You can</p>
+<p>We then set the gradients to zero, so that we are ready for the next loop. Otherwise, our gradients would record a running tally of all the operations that had happened (i.e. <code>loss.backward()</code> <em>adds</em> the gradients to whatever is already stored, rather than replacing them).</p>
+<pre><code class="language-python">from IPython.core.debugger import set_trace
+
+lr = 0.5  # learning rate
+epochs = 2  # how many epochs to train for
+
+for epoch in range(epochs):
+    for i in range((n - 1) // bs + 1):
+        #         set_trace()
+        start_i = i * bs
+        end_i = start_i + bs
+        xb = x_train[start_i:end_i]
+        yb = y_train[start_i:end_i]
+        pred = model(xb)
+        loss = loss_func(pred, yb)
+
+        loss.backward()
+        with torch.no_grad():
+            weights -= weights.grad * lr
+            bias -= bias.grad * lr
+            weights.grad.zero_()
+            bias.grad.zero_()
+</code></pre>
+<p>Let's check the loss and accuracy and compare those to what we got earlier. We expect that the loss will have decreased and accuracy to have increased, and they have.</p>
+<pre><code class="language-python">print(loss_func(model(xb), yb), accuracy(model(xb), yb))
+</code></pre>
+<h4 id="ref-14-using-torch-nn-functional">Using torch.nn.functional</h4>
+<p>We will now refactor our code, so that it does the same thing as before, only we'll start taking advantage of PyTorch's <code>nn</code> classes to make it more concise and flexible. At each step from here, we should be making our code one or more of: shorter, more understandable, and/or more flexible.</p>
+<p>The first and easiest step is to make our code shorter by replacing our hand-written activation and loss functions with those from <code>torch.nn.functional</code> (which is generally imported into the namespace <code>F</code> by convention). This module contains all the functions in the <code>torch.nn</code> library (whereas other parts of the library contain classes). As well as a wide range of loss and activation functions, you'll also find here some convenient functions for creating neural nets, such as pooling functions. (There are also functions for doing convolutions, linear layers, etc, but as we'll see, these are usually better handled using other parts of the library.)</p>
+<p>If you're using negative log likelihood loss and log softmax activation, then Pytorch provides a single function <code>F.cross_entropy</code> that combines the two. So we can even remove the activation function from our model.</p>
+<pre><code class="language-python">import torch.nn.functional as F
+
+loss_func = F.cross_entropy
+
+def model(xb):
+    return xb @ weights + bias
+</code></pre>
+<h4 id="ref-15-refactor-using-nn-module">Refactor using nn.Module</h4>
+<p>Next up, we'll use <code>nn.Module</code> and <code>nn.Parameter</code>, for a clearer and more concise training loop. We subclass <code>nn.Module</code> (which itself is a class and able to keep track of state). In this case, we want to create a class that holds our weights, bias, and method for the forward step. <code>nn.Module</code> has a number of attributes and methods (such as <code>.parameters()</code> and <code>.zero_grad()</code>) which we will be using.</p>
+<pre><code class="language-python">from torch import nn
+
+class Mnist_Logistic(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.weights = nn.Parameter(torch.randn(784, 10) / math.sqrt(784))
+        self.bias = nn.Parameter(torch.zeros(10))
+
+    def forward(self, xb):
+        return xb @ self.weights + self.bias
+</code></pre>
+<p>We'll wrap our little training loop in a <code>fit</code> function so we can run it again later.</p>
+<h4 id="ref-16-refactor-using-nn-linear">Refactor using nn.Linear</h4>
+<p>We continue to refactor our code. Instead of manually defining and initializing <code>self.weights</code> and <code>self.bias</code>, and calculating <code>xb @ self.weights + self.bias</code>, we will instead use the Pytorch class nn.Linear for a linear layer, which does all that for us. Pytorch has many types of predefined layers that can greatly simplify our code, and often makes it faster too.</p>
+<h3 id="ref-17-data-loading-tutorial">Data loading tutorial</h3>
+<p><a href="https://github.com/pytorch/tutorials/blob/main/beginner_source/data_loading_tutorial.py">Source · pytorch/tutorials</a></p>
+<h4 id="ref-18-writing-custom-datasets-dataloaders-and-transforms">Writing Custom Datasets, DataLoaders and Transforms</h4>
+<p>A lot of effort in solving any machine learning problem goes into preparing the data. PyTorch provides many tools to make data loading easy and hopefully, to make your code more readable. In this tutorial, we will see how to load and preprocess/augment data from a non trivial dataset.</p>
+<p><code>scikit-image</code>: For image io and transforms</p>
+<p><code>pandas</code>: For easier csv parsing</p>
+<pre><code class="language-python">import os
+import torch
+import pandas as pd
+from skimage import io, transform
+import numpy as np
+import matplotlib.pyplot as plt
+from torch.utils.data import Dataset, DataLoader
+from torchvision import transforms, utils
+</code></pre>
+<p>Over all, 68 different landmark points are annotated for each face.</p>
+<p>Show image with landmarks</p>
+<pre><code class="language-python">    plt.imshow(image)
+    plt.scatter(landmarks[:, 0], landmarks[:, 1], s=10, marker='.', c='r')
+    plt.pause(0.001)  # pause a bit so that plots are updated
+
+plt.figure()
+show_landmarks(io.imread(os.path.join('data/faces/', img_name)),
+               landmarks)
+plt.show()
+</code></pre>
+<h4 id="ref-19-dataset-class">Dataset class</h4>
+<p><code>len</code> so that <code>len(dataset)</code> returns the size of the dataset.</p>
+<p><code>getitem</code> to support the indexing such that <code>dataset[i]</code> can be used to get i\ th sample.</p>
+<p>Let's create a dataset class for our face landmarks dataset. We will read the csv in <code>init</code> but leave the reading of images to <code>getitem</code>. This is memory efficient because all the images are not stored in the memory at once but read as required.</p>
+<p>Sample of our dataset will be a dict <code>{'image': image, 'landmarks': landmarks}</code>. Our dataset will take an optional argument <code>transform</code> so that any required processing can be applied on the sample. We will see the usefulness of <code>transform</code> in the next section.</p>
+<pre><code class="language-python">class FaceLandmarksDataset(Dataset):
+</code></pre>
+<p>Arguments: csv_file (string): Path to the csv file with annotations. root_dir (string): Directory with all the images. transform (callable, optional): Optional transform to be applied on a sample.</p>
+<pre><code class="language-python">        self.landmarks_frame = pd.read_csv(csv_file)
+        self.root_dir = root_dir
+        self.transform = transform
+
+    def __len__(self):
+        return len(self.landmarks_frame)
+
+    def __getitem__(self, idx):
+        if torch.is_tensor(idx):
+            idx = idx.tolist()
+
+        img_name = os.path.join(self.root_dir,
+                                self.landmarks_frame.iloc[idx, 0])
+        image = io.imread(img_name)
+        landmarks = self.landmarks_frame.iloc[idx, 1:]
+        landmarks = np.array([landmarks], dtype=float).reshape(-1, 2)
+        sample = {'image': image, 'landmarks': landmarks}
+
+        if self.transform:
+            sample = self.transform(sample)
+
+        return sample
+</code></pre>
+<h4 id="ref-20-transforms">Transforms</h4>
+<p><code>Rescale</code>: to scale the image</p>
+<p><code>RandomCrop</code>: to crop from image randomly. This is data augmentation.</p>
+<p><code>ToTensor</code>: to convert the numpy images to torch images (we need to swap axes).</p>
+<p>We will write them as callable classes instead of simple functions so that parameters of the transform need not be passed every time it's called. For this, we just need to implement <code>call</code> method and if required, <code>init</code> method. We can then use a transform like this:</p>
+<pre><code class="language-python">tsfm = Transform(params)
+transformed_sample = tsfm(sample)
+</code></pre>
+<p>Observe below how these transforms had to be applied both on the image and landmarks.</p>
+<pre><code class="language-python">class Rescale(object):
+</code></pre>
+<p>Rescale the image in a sample to a given size.</p>
+<p>Args: output_size (tuple or int): Desired output size. If tuple, output is matched to output_size. If int, smaller of image edges is matched to output_size keeping aspect ratio the same.</p>
+<p>Crop randomly the image in a sample.</p>
+<p>Args: output_size (tuple or int): Desired output size. If int, square crop is made.</p>
+<p>Convert ndarrays in sample to Tensors.</p>
+<pre><code class="language-python">    def __call__(self, sample):
+        image, landmarks = sample['image'], sample['landmarks']
+
+        # swap color axis because
+        # numpy image: H x W x C
+        # torch image: C x H x W
+        image = image.transpose((2, 0, 1))
+        return {'image': torch.from_numpy(image),
+                'landmarks': torch.from_numpy(landmarks)}
+</code></pre>
+<p>Apply each of the above transforms on sample.</p>
+<pre><code class="language-python">fig = plt.figure()
+sample = face_dataset[65]
+for i, tsfrm in enumerate([scale, crop, composed]):
+    transformed_sample = tsfrm(sample)
+
+    ax = plt.subplot(1, 3, i + 1)
+    plt.tight_layout()
+    ax.set_title(type(tsfrm).__name__)
+    show_landmarks(**transformed_sample)
+
+plt.show()
+</code></pre>
+<h4 id="ref-21-iterating-through-the-dataset">Iterating through the dataset</h4>
+<p>An image is read from the file on the fly</p>
+<p>Transforms are applied on the read image</p>
+<p>Since one of the transforms is random, data is augmented on sampling</p>
+<p>We can iterate over the created dataset with a <code>for i in range</code> loop as before.</p>
+<p>Load the data in parallel using <code>multiprocessing</code> workers.</p>
+<p><code>torch.utils.data.DataLoader</code> is an iterator which provides all these features. Parameters used below should be clear. One parameter of interest is <code>collate_fn</code>. You can specify how exactly the samples need to be batched using <code>collate_fn</code>. However, default collate should work fine for most use cases.</p>
+<p>Helper function to show a batch</p>
+<p>Show image with landmarks for a batch of samples.</p>
+<p>if you are using Windows, uncomment the next line and indent the for loop. you might need to go back and change <code>num_workers</code> to 0.</p>
+<p>For an example with training code, please see transfer_learning_tutorial.</p>
+<h2 id="ref-22-transfer-learning-tutorial-neural-networks-tutorial-tensor-t">Transfer learning tutorial · Neural networks tutorial · Tensor tutorial</h2>
+<h3 id="ref-23-transfer-learning-tutorial">Transfer learning tutorial</h3>
+<p><a href="https://github.com/pytorch/tutorials/blob/main/beginner_source/transfer_learning_tutorial.py">Source · pytorch/tutorials</a></p>
+<h4 id="ref-24-transfer-learning-for-computer-vision-tutorial">Transfer Learning for Computer Vision Tutorial</h4>
+<p>In practice, very few people train an entire Convolutional Network from scratch (with random initialization), because it is relatively rare to have a dataset of sufficient size. Instead, it is common to pretrain a ConvNet on a very large dataset (e.g. ImageNet, which contains 1.2 million images with 1000 categories), and then use the ConvNet either as an initialization or a fixed feature extractor for the task of interest.</p>
+<p>Finetuning the ConvNet: Instead of random initialization, we initialize the network with a pretrained network, like the one that is trained on imagenet 1000 dataset. Rest of the training looks as usual.</p>
+<p>ConvNet as fixed feature extractor: Here, we will freeze the weights for all of the network except that of the final fully connected layer. This last fully connected layer is replaced with a new one with random weights and only this layer is trained.</p>
+<h4 id="ref-25-load-data">Load Data</h4>
+<p>We will use torchvision and torch.utils.data packages for loading the data.</p>
+<p>The problem we're going to solve today is to train a model to classify ants and bees. We have about 120 training images each for ants and bees. There are 75 validation images for each class. Usually, this is a very small dataset to generalize upon, if trained from scratch. Since we are using transfer learning, we should be able to generalize reasonably well.</p>
+<p>This dataset is a very small subset of imagenet.</p>
+<p>Download the data from here and extract it to the current directory.</p>
+<p>Data augmentation and normalization for training Just normalization for validation</p>
+<p>We want to be able to train our model on an accelerator such as CUDA, MPS, MTIA, or XPU. If the current accelerator is available, we will use it. Otherwise, we use the CPU.</p>
+<h4 id="ref-26-visualize-a-few-images">Visualize a few images</h4>
+<p>Let's visualize a few training images so as to understand the data augmentations.</p>
+<pre><code class="language-python">def imshow(inp, title=None):
+</code></pre>
+<p>Display image for Tensor.</p>
+<pre><code class="language-python">    inp = inp.numpy().transpose((1, 2, 0))
+    mean = np.array([0.485, 0.456, 0.406])
+    std = np.array([0.229, 0.224, 0.225])
+    inp = std * inp + mean
+    inp = np.clip(inp, 0, 1)
+    plt.imshow(inp)
+    if title is not None:
+        plt.title(title)
+    plt.pause(0.001)  # pause a bit so that plots are updated
+</code></pre>
+<p>Get a batch of training data</p>
+<pre><code class="language-python">inputs, classes = next(iter(dataloaders['train']))
+</code></pre>
+<p>Make a grid from batch</p>
+<pre><code class="language-python">out = torchvision.utils.make_grid(inputs)
+
+imshow(out, title=[class_names[x] for x in classes])
+</code></pre>
+<h4 id="ref-27-training-the-model">Training the model</h4>
+<p>Scheduling the learning rate</p>
+<p>Saving the best model</p>
+<p>In the following, parameter <code>scheduler</code> is an LR scheduler object from <code>torch.optim.lr_scheduler</code>.</p>
+<h4 id="ref-28-visualizing-the-model-predictions">Visualizing the model predictions</h4>
+<p>Generic function to display predictions for a few images</p>
+<h4 id="ref-29-finetuning-the-convnet">Finetuning the ConvNet</h4>
+<p>Load a pretrained model and reset final fully connected layer.</p>
+<pre><code class="language-python">model_ft = models.resnet18(weights='IMAGENET1K_V1')
+num_ftrs = model_ft.fc.in_features
+</code></pre>
+<p>Here the size of each output sample is set to 2. Alternatively, it can be generalized to <code>nn.Linear(num_ftrs, len(class_names))</code>.</p>
+<pre><code class="language-python">model_ft.fc = nn.Linear(num_ftrs, 2)
+
+model_ft = model_ft.to(device)
+
+criterion = nn.CrossEntropyLoss()
+</code></pre>
+<p>Observe that all parameters are being optimized</p>
+<pre><code class="language-python">optimizer_ft = optim.SGD(model_ft.parameters(), lr=0.001, momentum=0.9)
+</code></pre>
+<p>Decay LR by a factor of 0.1 every 7 epochs</p>
+<pre><code class="language-python">exp_lr_scheduler = lr_scheduler.StepLR(optimizer_ft, step_size=7, gamma=0.1)
+</code></pre>
+<h4 id="ref-30-train-and-evaluate">Train and evaluate</h4>
+<p>It should take around 15-25 min on CPU. On GPU though, it takes less than a minute.</p>
+<h4 id="ref-31-convnet-as-fixed-feature-extractor">ConvNet as fixed feature extractor</h4>
+<p>Here, we need to freeze all the network except the final layer. We need to set <code>requires_grad = False</code> to freeze the parameters so that the gradients are not computed in <code>backward()</code>.</p>
+<p>You can</p>
+<p>Parameters of newly constructed modules have requires_grad=True by default</p>
+<p>Observe that only parameters of final layer are being optimized as opposed to before.</p>
+<h4 id="ref-32-train-and-evaluate">Train and evaluate</h4>
+<p>On CPU this will take about half the time compared to previous scenario. This is expected as gradients don't need to be computed for most of the network. However, forward does need to be computed.</p>
+<h4 id="ref-33-inference-on-custom-images">Inference on custom images</h4>
+<p>Use the trained model to make predictions on custom images and visualize the predicted class labels along with the images.</p>
+<h4 id="ref-34-further-learning">Further Learning</h4>
+<p>If you would like to learn more about the applications of transfer learning, checkout our Quantized Transfer Learning for Computer Vision Tutorial.</p>
+<h3 id="ref-35-neural-networks-tutorial">Neural networks tutorial</h3>
+<p><a href="https://github.com/pytorch/tutorials/blob/main/beginner_source/blitz/neural_networks_tutorial.py">Source · pytorch/tutorials</a></p>
+<h4 id="ref-36-neural-networks">Neural Networks</h4>
+<p>Neural networks can be constructed using the <code>torch.nn</code> package.</p>
+<p>Now that you had a glimpse of <code>autograd</code>, <code>nn</code> depends on <code>autograd</code> to define models and differentiate them. An <code>nn.Module</code> contains layers, and a method <code>forward(input)</code> that returns the <code>output</code>.</p>
+<p>It is a simple feed-forward network. It takes the input, feeds it through several layers one after the other, and then finally gives the output.</p>
+<p>Define the neural network that has some learnable parameters (or weights)</p>
+<p>Iterate over a dataset of inputs</p>
+<p>Process input through the network</p>
+<p>Compute the loss (how far is the output from being correct)</p>
+<p>Propagate gradients back into the network’s parameters</p>
+<p>Update the weights of the network, typically using a simple update rule: <code>weight = weight - learning_rate * gradient</code></p>
+<h4 id="ref-37-define-the-network">Define the network</h4>
+<p>The learnable parameters of a model are returned by <code>net.parameters()</code></p>
+<pre><code class="language-python">params = list(net.parameters())
+print(len(params))
+print(params[0].size())  # conv1's .weight
+</code></pre>
+<p><code>torch.nn</code> only supports mini-batches. The entire <code>torch.nn</code> package only supports inputs that are a mini-batch of samples, and not a single sample.</p>
+<p>For example, <code>nn.Conv2d</code> will take in a 4D Tensor of <code>nSamples x nChannels x Height x Width</code>.</p>
+<p>If you have a single sample, just use <code>input.unsqueeze(0)</code> to add a fake batch dimension.</p>
+<p>Before proceeding further, let's recap all the classes you’ve seen so far.</p>
+<p><code>torch.Tensor</code> - A <em>multi-dimensional array</em> with support for autograd operations like <code>backward()</code>. Also <em>holds the gradient</em> w.r.t. the tensor.</p>
+<p><code>nn.Module</code> - Neural network module. <em>Convenient way of encapsulating parameters</em>, with helpers for moving them to GPU, exporting, loading, etc.</p>
+<p><code>nn.Parameter</code> - A kind of Tensor, that is <em>automatically registered as a parameter when assigned as an attribute to a</em> <code>Module</code>.</p>
+<p><code>autograd.Function</code> - Implements <em>forward and backward definitions of an autograd operation</em>. Every <code>Tensor</code> operation creates at least a single <code>Function</code> node that connects to functions that created a <code>Tensor</code> and <em>encodes its history</em>.</p>
+<p>Defining a neural network</p>
+<p>Processing inputs and calling backward</p>
+<p>Updating the weights of the network</p>
+<h4 id="ref-38-loss-function">Loss Function</h4>
+<p>A loss function takes the (output, target) pair of inputs, and computes a value that estimates how far away the output is from the target.</p>
+<p>There are several different loss functions under the nn package. A simple loss is: <code>nn.MSELoss</code> which computes the mean-squared error between the output and the target.</p>
+<pre><code class="language-python">output = net(input)
+target = torch.randn(10)  # a dummy target, for example
+target = target.view(1, -1)  # make it the same shape as output
+criterion = nn.MSELoss()
+
+loss = criterion(output, target)
+print(loss)
+</code></pre>
+<p>So, when we call <code>loss.backward()</code>, the whole graph is differentiated w.r.t. the neural net parameters, and all Tensors in the graph that have <code>requires_grad=True</code> will have their <code>.grad</code> Tensor accumulated with the gradient.</p>
+<p>For illustration, let us follow a few steps backward:</p>
+<pre><code class="language-python">print(loss.grad_fn)  # MSELoss
+print(loss.grad_fn.next_functions[0][0])  # Linear
+print(loss.grad_fn.next_functions[0][0].next_functions[0][0])  # ReLU
+</code></pre>
+<h4 id="ref-39-backprop">Backprop</h4>
+<p>To backpropagate the error all we have to do is to <code>loss.backward()</code>. You need to clear the existing gradients though, else gradients will be accumulated to existing gradients.</p>
+<p>The neural network package contains various modules and loss functions that form the building blocks of deep neural networks. A full list with documentation is here.</p>
+<h4 id="ref-40-update-the-weights">Update the weights</h4>
+<p>The simplest update rule used in practice is the Stochastic Gradient Descent (SGD):</p>
+<pre><code class="language-python">weight = weight - learning_rate * gradient
+</code></pre>
+<p>We can implement this using simple Python code:</p>
+<pre><code class="language-python">learning_rate = 0.01
+for f in net.parameters():
+    with torch.no_grad():
+        f -= f.grad * learning_rate
+</code></pre>
+<p>However, as you use neural networks, you want to use various different update rules such as SGD, Nesterov-SGD, Adam, RMSProp, etc. To enable this, we built a small package: <code>torch.optim</code> that implements all these methods. Using it is very simple:</p>
+<pre><code class="language-python">import torch.optim as optim
+
+# create your optimizer
+optimizer = optim.SGD(net.parameters(), lr=0.01)
+
+# in your training loop:
+optimizer.zero_grad()   # zero the gradient buffers
+output = net(input)
+loss = criterion(output, target)
+loss.backward()
+optimizer.step()    # Does the update
+</code></pre>
+<p>Observe how gradient buffers had to be manually set to zero using <code>optimizer.zero_grad()</code>. This is because gradients are accumulated as explained in the <code>Backprop</code>_ section.</p>
+<h3 id="ref-41-tensor-tutorial">Tensor tutorial</h3>
+<p><a href="https://github.com/pytorch/tutorials/blob/main/beginner_source/blitz/tensor_tutorial.py">Source · pytorch/tutorials</a></p>
+<h4 id="ref-42-tensors">Tensors</h4>
+<p>Tensors are a specialized data structure that are very similar to arrays and matrices. In PyTorch, we use tensors to encode the inputs and outputs of a model, as well as the model’s parameters.</p>
+<p>Tensors are similar to NumPy’s ndarrays, except that tensors can run on GPUs or other specialized hardware to accelerate computing. If you’re familiar with ndarrays, you’ll be right at home with the Tensor API. If not, follow along in this quick API walkthrough.</p>
+<pre><code class="language-python">import torch
+import numpy as np
+</code></pre>
+<p>Tensors can be created from NumPy arrays (and vice versa - see bridge-to-np-label).</p>
+<pre><code class="language-python">np_array = np.array(data)
+x_np = torch.from_numpy(np_array)
+</code></pre>
+<p>The new tensor retains the properties (shape, datatype) of the argument tensor, unless explicitly overridden.</p>
+<pre><code class="language-python">x_ones = torch.ones_like(x_data) # retains the properties of x_data
+print(f"Ones Tensor: \n {x_ones} \n")
+
+x_rand = torch.rand_like(x_data, dtype=torch.float) # overrides the datatype of x_data
+print(f"Random Tensor: \n {x_rand} \n")
+</code></pre>
+<p><code>shape</code> is a tuple of tensor dimensions. In the functions below, it determines the dimensionality of the output tensor.</p>
+<pre><code class="language-python">shape = (2, 3,)
+rand_tensor = torch.rand(shape)
+ones_tensor = torch.ones(shape)
+zeros_tensor = torch.zeros(shape)
+
+print(f"Random Tensor: \n {rand_tensor} \n")
+print(f"Ones Tensor: \n {ones_tensor} \n")
+print(f"Zeros Tensor: \n {zeros_tensor}")
+</code></pre>
+<p>We move our tensor to the GPU if available</p>
+<pre><code class="language-python">device = torch.accelerator.current_accelerator().type if torch.accelerator.is_available() else 'cpu'
+tensor = tensor.to(device)
+print(f"Device tensor is stored on: {tensor.device}")
+</code></pre>
+<p>This computes the element-wise product</p>
+<pre><code class="language-python">print(f"tensor.mul(tensor) \n {tensor.mul(tensor)} \n")
+</code></pre>
+<p>This computes the matrix multiplication between two tensors</p>
+<pre><code class="language-python">print(f"tensor.matmul(tensor.T) \n {tensor.matmul(tensor.T)} \n")
+</code></pre>
+<h2 id="ref-43-autograd-tutorial-buildmodel-tutorial-optimization-tutorial">Autograd tutorial · Buildmodel tutorial · Optimization tutorial</h2>
+<h3 id="ref-44-autograd-tutorial">Autograd tutorial</h3>
+<p><a href="https://github.com/pytorch/tutorials/blob/main/beginner_source/blitz/autograd_tutorial.py">Source · pytorch/tutorials</a></p>
+<h4 id="ref-45-a-gentle-introduction-to-torch-autograd">A Gentle Introduction to torch.autograd</h4>
+<p><code>torch.autograd</code> is PyTorch’s automatic differentiation engine that powers neural network training. In this section, you will get a conceptual understanding of how autograd helps a neural network train.</p>
+<pre><code class="language-python">prediction = model(data) # forward pass
+</code></pre>
+<p>When we call <code>.backward()</code> on <code>Q</code>, autograd calculates these gradients and stores them in the respective tensors' <code>.grad</code> attribute.</p>
+<p>We need to explicitly pass a <code>gradient</code> argument in <code>Q.backward()</code> because it is a vector. <code>gradient</code> is a tensor of the same shape as <code>Q</code>, and it represents the gradient of Q w.r.t. itself, i.e.</p>
+<p>Equivalently, we can also aggregate Q into a scalar and call backward implicitly, like <code>Q.sum().backward()</code>.</p>
+<pre><code class="language-python">external_grad = torch.tensor([1., 1.])
+Q.backward(gradient=external_grad)
+</code></pre>
+<p>check if collected gradients are correct</p>
+<pre><code class="language-python">print(9*a**2 == a.grad)
+print(-2*b == b.grad)
+</code></pre>
+<h4 id="ref-46-optional-reading-vector-calculus-using-autograd">Optional Reading - Vector Calculus using autograd</h4>
+<p>In finetuning, we freeze most of the model and typically only modify the classifier layers to make predictions on new labels. Let's walk through a small example to demonstrate this. As before, we load a pretrained resnet18 model, and freeze all the parameters.</p>
+<pre><code class="language-python">from torch import nn, optim
+
+model = resnet18(weights=ResNet18_Weights.DEFAULT)
+</code></pre>
+<p>Freeze all the parameters in the network</p>
+<pre><code class="language-python">for param in model.parameters():
+    param.requires_grad = False
+</code></pre>
+<p>Optimize only the classifier</p>
+<pre><code class="language-python">optimizer = optim.SGD(model.parameters(), lr=1e-2, momentum=0.9)
+</code></pre>
+<p>The same exclusionary functionality is available as a context manager in torch.no_grad()</p>
+<h3 id="ref-47-buildmodel-tutorial">Buildmodel tutorial</h3>
+<p><a href="https://github.com/pytorch/tutorials/blob/main/beginner_source/basics/buildmodel_tutorial.py">Source · pytorch/tutorials</a></p>
+<h4 id="ref-48-build-the-neural-network">Build the Neural Network</h4>
+<p>Neural networks comprise of layers/modules that perform operations on data. The torch.nn namespace provides all the building blocks you need to build your own neural network. Every module in PyTorch subclasses the nn.Module. A neural network is a module itself that consists of other modules (layers). This nested structure allows for building and managing complex architectures easily.</p>
+<h4 id="ref-49-define-the-class">Define the Class</h4>
+<p>We define our neural network by subclassing <code>nn.Module</code>, and initialize the neural network layers in <code>init</code>. Every <code>nn.Module</code> subclass implements the operations on input data in the <code>forward</code> method.</p>
+<pre><code class="language-python">class NeuralNetwork(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.flatten = nn.Flatten()
+        self.linear_relu_stack = nn.Sequential(
+            nn.Linear(28*28, 512),
+            nn.ReLU(),
+            nn.Linear(512, 512),
+            nn.ReLU(),
+            nn.Linear(512, 10),
+        )
+
+    def forward(self, x):
+        x = self.flatten(x)
+        logits = self.linear_relu_stack(x)
+        return logits
+</code></pre>
+<p>Calling the model on the input returns a 2-dimensional tensor with dim=0 corresponding to each output of 10 raw predicted values for each class, and dim=1 corresponding to the individual values of each output. We get the prediction probabilities by passing it through an instance of the <code>nn.Softmax</code> module.</p>
+<pre><code class="language-python">X = torch.rand(1, 28, 28, device=device)
+logits = model(X)
+pred_probab = nn.Softmax(dim=1)(logits)
+y_pred = pred_probab.argmax(1)
+print(f"Predicted class: {y_pred}")
+</code></pre>
+<h4 id="ref-50-model-layers">Model Layers</h4>
+<p>Let's break down the layers in the FashionMNIST model. To illustrate it, we will take a sample minibatch of 3 images of size 28x28 and see what happens to it as we pass it through the network.</p>
+<pre><code class="language-python">input_image = torch.rand(3,28,28)
+print(input_image.size())
+</code></pre>
+<h4 id="ref-51-nn-flatten">nn.Flatten</h4>
+<p>We initialize the nn.Flatten layer to convert each 2D 28x28 image into a contiguous array of 784 pixel values ( the minibatch dimension (at dim=0) is maintained).</p>
+<pre><code class="language-python">flatten = nn.Flatten()
+flat_image = flatten(input_image)
+print(flat_image.size())
+</code></pre>
+<h4 id="ref-52-nn-linear">nn.Linear</h4>
+<p>The linear layer is a module that applies a linear transformation on the input using its stored weights and biases.</p>
+<pre><code class="language-python">layer1 = nn.Linear(in_features=28*28, out_features=20)
+hidden1 = layer1(flat_image)
+print(hidden1.size())
+</code></pre>
+<h4 id="ref-53-nn-relu">nn.ReLU</h4>
+<p>Non-linear activations are what create the complex mappings between the model's inputs and outputs. They are applied after linear transformations to introduce <em>nonlinearity</em>, helping neural networks learn a wide variety of phenomena.</p>
+<p>In this model, we use nn.ReLU between our linear layers, but there's other activations to introduce non-linearity in your model.</p>
+<pre><code class="language-python">print(f"Before ReLU: {hidden1}\n\n")
+hidden1 = nn.ReLU()(hidden1)
+print(f"After ReLU: {hidden1}")
+</code></pre>
+<h4 id="ref-54-nn-sequential">nn.Sequential</h4>
+<p>nn.Sequential is an ordered container of modules. The data is passed through all the modules in the same order as defined. You can use sequential containers to put together a quick network like <code>seq_modules</code>.</p>
+<pre><code class="language-python">seq_modules = nn.Sequential(
+    flatten,
+    layer1,
+    nn.ReLU(),
+    nn.Linear(20, 10)
+)
+input_image = torch.rand(3,28,28)
+logits = seq_modules(input_image)
+</code></pre>
+<h4 id="ref-55-model-parameters">Model Parameters</h4>
+<p>Many layers inside a neural network are <em>parameterized</em>, i.e. have associated weights and biases that are optimized during training. Subclassing <code>nn.Module</code> automatically tracks all fields defined inside your model object, and makes all parameters accessible using your model's <code>parameters()</code> or <code>named_parameters()</code> methods.</p>
+<p>In this example, we iterate over each parameter, and print its size and a preview of its values.</p>
+<pre><code class="language-python">print(f"Model structure: {model}\n\n")
+
+for name, param in model.named_parameters():
+    print(f"Layer: {name} | Size: {param.size()} | Values : {param[:2]} \n")
+</code></pre>
+<h3 id="ref-56-optimization-tutorial">Optimization tutorial</h3>
+<p><a href="https://github.com/pytorch/tutorials/blob/main/beginner_source/basics/optimization_tutorial.py">Source · pytorch/tutorials</a></p>
+<h4 id="ref-57-hyperparameters">Hyperparameters</h4>
+<p>Number of Epochs - the number of times to iterate over the dataset</p>
+<p>Batch Size - the number of data samples propagated through the network before the parameters are updated</p>
+<p>Learning Rate - how much to update models parameters at each batch/epoch. Smaller values yield slow learning speed, while large values may result in unpredictable behavior during training.</p>
+<pre><code class="language-python">learning_rate = 1e-3
+batch_size = 64
+epochs = 5
+</code></pre>
+<h4 id="ref-58-optimization-loop">Optimization Loop</h4>
+<p>Once we set our hyperparameters, we can then train and optimize our model with an optimization loop. Each iteration of the optimization loop is called an epoch.</p>
+<p>The Train Loop - iterate over the training dataset and try to converge to optimal parameters.</p>
+<p>The Validation/Test Loop - iterate over the test dataset to check if model performance is improving.</p>
+<p>Let's briefly familiarize ourselves with some of the concepts used in the training loop. Jump ahead to see the full-impl-label of the optimization loop.</p>
+<p>Initialize the loss function</p>
+<pre><code class="language-python">loss_fn = nn.CrossEntropyLoss()
+</code></pre>
+<p>Call <code>optimizer.zero_grad()</code> to reset the gradients of model parameters. Gradients by default add up; to prevent double-counting, we explicitly zero them at each iteration.</p>
+<p>Backpropagate the prediction loss with a call to <code>loss.backward()</code>. PyTorch deposits the gradients of the loss w.r.t. each parameter.</p>
+<p>Once we have our gradients, we call <code>optimizer.step()</code> to adjust the parameters by the gradients collected in the backward pass.</p>
+<h4 id="ref-59-full-implementation">Full Implementation</h4>
+<p>We define <code>train_loop</code> that loops over our optimization code, and <code>test_loop</code> that evaluates the model's performance against our test data.</p>
+<pre><code class="language-python">loss_fn = nn.CrossEntropyLoss()
+optimizer = torch.optim.SGD(model.parameters(), lr=learning_rate)
+
+epochs = 10
+for t in range(epochs):
+    print(f"Epoch {t+1}\n-------------------------------")
+    train_loop(train_dataloader, model, loss_fn, optimizer)
+    test_loop(test_dataloader, model, loss_fn)
+print("Done!")
+</code></pre>
+<p>Warmstart Training a Model</p>
+<h2 id="ref-60-quickstart-tutorial-data-tutorial-autogradqs-tutorial">Quickstart tutorial · Data tutorial · Autogradqs tutorial</h2>
+<h3 id="ref-61-quickstart-tutorial">Quickstart tutorial</h3>
+<p><a href="https://github.com/pytorch/tutorials/blob/main/beginner_source/basics/quickstart_tutorial.py">Source · pytorch/tutorials</a></p>
+<h4 id="ref-62-quickstart">Quickstart</h4>
+<p>This section runs through the API for common tasks in machine learning. Refer to the links in each section to dive deeper.</p>
+<h4 id="ref-63-working-with-data">Working with data</h4>
+<p>PyTorch has two primitives to work with data: <code>torch.utils.data.DataLoader</code> and <code>torch.utils.data.Dataset</code>. <code>Dataset</code> stores the samples and their corresponding labels, and <code>DataLoader</code> wraps an iterable around the <code>Dataset</code>.</p>
+<pre><code class="language-python">import torch
+from torch import nn
+from torch.utils.data import DataLoader
+from torchvision import datasets
+from torchvision.transforms import v2
+</code></pre>
+<p>The <code>torchvision.datasets</code> module contains <code>Dataset</code> objects for many real-world vision data like CIFAR, COCO (full list here). In this tutorial, we use the FashionMNIST dataset. Every TorchVision <code>Dataset</code> includes two arguments: <code>transform</code> and <code>target_transform</code> to modify the samples and labels respectively.</p>
+<p>Download training data from open datasets.</p>
+<pre><code class="language-python">training_data = datasets.FashionMNIST(
+    root="data",
+    train=True,
+    download=True,
+    transform=v2.Compose([v2.ToImage(), v2.ToDtype(torch.float32, scale=True)]),
+)
+</code></pre>
+<p>Download test data from open datasets.</p>
+<pre><code class="language-python">test_data = datasets.FashionMNIST(
+    root="data",
+    train=False,
+    download=True,
+    transform=v2.Compose([v2.ToImage(), v2.ToDtype(torch.float32, scale=True)]),
+)
+</code></pre>
+<h4 id="ref-64-creating-models">Creating Models</h4>
+<p>To define a neural network in PyTorch, we create a class that inherits from nn.Module. We define the layers of the network in the <code>init</code> function and specify how data will pass through the network in the <code>forward</code> function. To accelerate operations in the neural network, we move it to the accelerator such as CUDA, MPS, MTIA, or XPU. If the current accelerator is available, we will use it. Otherwise, we use the CPU.</p>
+<h4 id="ref-65-optimizing-the-model-parameters">Optimizing the Model Parameters</h4>
+<p>To train a model, we need a loss function and an optimizer.</p>
+<pre><code class="language-python">loss_fn = nn.CrossEntropyLoss()
+optimizer = torch.optim.SGD(model.parameters(), lr=1e-3)
+</code></pre>
+<h4 id="ref-66-saving-models">Saving Models</h4>
+<p>A common way to save a model is to serialize the internal state dictionary (containing the model parameters).</p>
+<pre><code class="language-python">torch.save(model.state_dict(), "model.pth")
+print("Saved PyTorch Model State to model.pth")
+</code></pre>
+<h4 id="ref-67-loading-models">Loading Models</h4>
+<p>The process for loading a model includes re-creating the model structure and loading the state dictionary into it.</p>
+<pre><code class="language-python">model = NeuralNetwork().to(device)
+model.load_state_dict(torch.load("model.pth", weights_only=True))
+</code></pre>
+<h3 id="ref-68-data-tutorial">Data tutorial</h3>
+<p><a href="https://github.com/pytorch/tutorials/blob/main/beginner_source/basics/data_tutorial.py">Source · pytorch/tutorials</a></p>
+<p>PyTorch domain libraries provide a number of pre-loaded datasets (such as FashionMNIST) that subclass <code>torch.utils.data.Dataset</code> and implement functions specific to the particular data. They can be used to prototype and benchmark your model. You can find them here: Image Datasets, Text Datasets, and Audio Datasets</p>
+<h4 id="ref-69-loading-a-dataset">Loading a Dataset</h4>
+<p>Here is an example of how to load the Fashion-MNIST dataset from TorchVision. Fashion-MNIST is a dataset of Zalando’s article images consisting of 60,000 training examples and 10,000 test examples. Each example comprises a 28×28 grayscale image and an associated label from one of 10 classes.</p>
+<p><code>download=True</code> downloads the data from the internet if it's not available at <code>root</code>.</p>
+<p><code>transform</code> and <code>target_transform</code> specify the feature and label transformations</p>
+<pre><code class="language-python">import torch
+from torch.utils.data import Dataset
+from torchvision import datasets
+from torchvision.transforms import v2
+import matplotlib.pyplot as plt
+
+
+training_data = datasets.FashionMNIST(
+    root="data",
+    train=True,
+    download=True,
+    transform=v2.Compose([v2.ToImage(), v2.ToDtype(torch.float32, scale=True)])
+)
+
+test_data = datasets.FashionMNIST(
+    root="data",
+    train=False,
+    download=True,
+    transform=v2.Compose([v2.ToImage(), v2.ToDtype(torch.float32, scale=True)])
+)
+</code></pre>
+<h4 id="ref-70-iterating-and-visualizing-the-dataset">Iterating and Visualizing the Dataset</h4>
+<p>We can index <code>Datasets</code> manually like a list: <code>training_data[index]</code>. We use <code>matplotlib</code> to visualize some samples in our training data.</p>
+<pre><code class="language-python">labels_map = {
+    0: "T-Shirt",
+    1: "Trouser",
+    2: "Pullover",
+    3: "Dress",
+    4: "Coat",
+    5: "Sandal",
+    6: "Shirt",
+    7: "Sneaker",
+    8: "Bag",
+    9: "Ankle Boot",
+}
+figure = plt.figure(figsize=(8, 8))
+cols, rows = 3, 3
+for i in range(1, cols * rows + 1):
+    sample_idx = torch.randint(len(training_data), size=(1,)).item()
+    img, label = training_data[sample_idx]
+    figure.add_subplot(rows, cols, i)
+    plt.title(labels_map[label])
+    plt.axis("off")
+    plt.imshow(img.squeeze(), cmap="gray")
+plt.show()
+</code></pre>
+<h4 id="ref-71-creating-a-custom-dataset-for-your-files">Creating a Custom Dataset for your files</h4>
+<p>A custom Dataset class must implement three functions: <code>init</code>, <code>len</code>, and <code>getitem</code>. Take a look at this implementation; the FashionMNIST images are stored in a directory <code>img_dir</code>, and their labels are stored separately in a CSV file <code>annotations_file</code>.</p>
+<p>In the next sections, we'll break down what's happening in each of these functions.</p>
+<h4 id="ref-72-init"><strong>init</strong></h4>
+<p>The init function is run once when instantiating the Dataset object. We initialize the directory containing the images, the annotations file, and both transforms (covered in more detail in the next section).</p>
+<pre><code class="language-python">def __init__(self, annotations_file, img_dir, transform=None, target_transform=None):
+    self.img_labels = pd.read_csv(annotations_file)
+    self.img_dir = img_dir
+    self.transform = transform
+    self.target_transform = target_transform
+</code></pre>
+<h4 id="ref-73-len"><strong>len</strong></h4>
+<p>The len function returns the number of samples in our dataset.</p>
+<pre><code class="language-python">def __len__(self):
+    return len(self.img_labels)
+</code></pre>
+<h4 id="ref-74-getitem"><strong>getitem</strong></h4>
+<p>The getitem function loads and returns a sample from the dataset at the given index <code>idx</code>. Based on the index, it identifies the image's location on disk, converts that to a tensor using <code>decode_image</code>, retrieves the corresponding label from the csv data in <code>self.img_labels</code>, calls the transform functions on them (if applicable), and returns the tensor image and corresponding label in a tuple.</p>
+<pre><code class="language-python">def __getitem__(self, idx):
+    img_path = os.path.join(self.img_dir, self.img_labels.iloc[idx, 0])
+    image = decode_image(img_path)
+    label = self.img_labels.iloc[idx, 1]
+    if self.transform:
+        image = self.transform(image)
+    if self.target_transform:
+        label = self.target_transform(label)
+    return image, label
+</code></pre>
+<h4 id="ref-75-preparing-your-data-for-training-with-dataloaders">Preparing your data for training with DataLoaders</h4>
+<p>The <code>Dataset</code> retrieves our dataset's features and labels one sample at a time. While training a model, we typically want to pass samples in "minibatches", reshuffle the data at every epoch to reduce model overfitting, and use Python's <code>multiprocessing</code> to speed up data retrieval.</p>
+<p><code>DataLoader</code> is an iterable that abstracts this complexity for us in an easy API.</p>
+<pre><code class="language-python">from torch.utils.data import DataLoader
+
+train_dataloader = DataLoader(training_data, batch_size=64, shuffle=True)
+test_dataloader = DataLoader(test_data, batch_size=64, shuffle=True)
+</code></pre>
+<h4 id="ref-76-iterate-through-the-dataloader">Iterate through the DataLoader</h4>
+<p>We have loaded that dataset into the <code>DataLoader</code> and can iterate through the dataset as needed. Each iteration below returns a batch of <code>train_features</code> and <code>train_labels</code> (containing <code>batch_size=64</code> features and labels respectively). Because we specified <code>shuffle=True</code>, after we iterate over all batches the data is shuffled (for finer-grained control over the data loading order, take a look at Samplers).</p>
+<p>Display image and label.</p>
+<pre><code class="language-python">train_features, train_labels = next(iter(train_dataloader))
+print(f"Feature batch shape: {train_features.size()}")
+print(f"Labels batch shape: {train_labels.size()}")
+img = train_features[0].squeeze()
+label = train_labels[0]
+plt.imshow(img, cmap="gray")
+plt.show()
+print(f"Label: {label}")
+</code></pre>
+<p>torch.utils.data API</p>
+<h3 id="ref-77-autogradqs-tutorial">Autogradqs tutorial</h3>
+<p><a href="https://github.com/pytorch/tutorials/blob/main/beginner_source/basics/autogradqs_tutorial.py">Source · pytorch/tutorials</a></p>
+<h4 id="ref-78-automatic-differentiation-with-torch-autograd">Automatic Differentiation with torch.autograd</h4>
+<p>When training neural networks, the most frequently used algorithm is back propagation. In this algorithm, parameters (model weights) are adjusted according to the gradient of the loss function with respect to the given parameter.</p>
+<p>To compute those gradients, PyTorch has a built-in differentiation engine called <code>torch.autograd</code>. It supports automatic computation of gradient for any computational graph.</p>
+<p>Consider the simplest one-layer neural network, with input <code>x</code>, parameters <code>w</code> and <code>b</code>, and some loss function. It can be defined in PyTorch in the following manner:</p>
+<pre><code class="language-python">import torch
+
+x = torch.ones(5)  # input tensor
+y = torch.zeros(3)  # expected output
+w = torch.randn(5, 3, requires_grad=True)
+b = torch.randn(3, requires_grad=True)
+z = torch.matmul(x, w)+b
+loss = torch.nn.functional.binary_cross_entropy_with_logits(z, y)
+</code></pre>
+<h4 id="ref-79-tensors-functions-and-computational-graph">Tensors, Functions and Computational graph</h4>
+<p>In this network, <code>w</code> and <code>b</code> are parameters, which we need to optimize. Thus, we need to be able to compute the gradients of loss function with respect to those variables. In order to do that, we set the <code>requires_grad</code> property of those tensors.</p>
+<h4 id="ref-80-disabling-gradient-tracking">Disabling Gradient Tracking</h4>
+<p>By default, all tensors with <code>requires_grad=True</code> are tracking their computational history and support gradient computation. However, there are some cases when we do not need to do that, for example, when we have trained the model and just want to apply it to some input data, i.e. we only want to do <em>forward</em> computations through the network. We can stop tracking computations by surrounding our computation code with <code>torch.no_grad()</code> block:</p>
+<pre><code class="language-python">z = torch.matmul(x, w)+b
+print(z.requires_grad)
+
+with torch.no_grad():
+    z = torch.matmul(x, w)+b
+print(z.requires_grad)
+</code></pre>
+<p>To mark some parameters in your neural network as frozen parameters.</p>
+<p>To speed up computations when you are only doing forward pass, because computations on tensors that do not track gradients would be more efficient.</p>
+<h4 id="ref-81-more-on-computational-graphs">More on Computational Graphs</h4>
+<p>Conceptually, autograd keeps a record of data (tensors) and all executed operations (along with the resulting new tensors) in a directed acyclic graph (DAG) consisting of Function objects. In this DAG, leaves are the input tensors, roots are the output tensors. By tracing this graph from roots to leaves, you can automatically compute the gradients using the chain rule.</p>
+<p>run the requested operation to compute a resulting tensor</p>
+<p>maintain the operation’s <em>gradient function</em> in the DAG.</p>
+<p>accumulates them in the respective tensor’s <code>.grad</code> attribute</p>
+<p>using the chain rule, propagates all the way to the leaf tensors.</p>
+<p>In many cases, we have a scalar loss function, and we need to compute the gradient with respect to some parameters. However, there are cases when the output function is an arbitrary tensor. In this case, PyTorch allows you to compute so-called Jacobian product, and not the actual gradient.</p>
+<pre><code class="language-python">inp = torch.eye(4, 5, requires_grad=True)
+out = (inp+1).pow(2).t()
+out.backward(torch.ones_like(out), retain_graph=True)
+print(f"First call\n{inp.grad}")
+out.backward(torch.ones_like(out), retain_graph=True)
+print(f"\nSecond call\n{inp.grad}")
+inp.grad.zero_()
+out.backward(torch.ones_like(out), retain_graph=True)
+print(f"\nCall after zeroing gradients\n{inp.grad}")
+</code></pre>
+<h2 id="ref-82-basics-saveloadrun-tutorial-transforms-tutorial">Basics · Saveloadrun tutorial · Transforms tutorial</h2>
+<h3 id="ref-83-basics">Basics</h3>
+<p><a href="https://github.com/pytorch/tutorials/blob/main/beginner_source/basics/intro.py">Source · pytorch/tutorials</a></p>
+<h4 id="ref-84-learn-the-basics">Learn the Basics</h4>
+<p>Authors: Suraj Subramanian, Seth Juarez, Cassie Breviu, Dmitry Soshnikov, Ari Bornstein</p>
+<p>Most machine learning workflows involve working with data, creating models, optimizing model parameters, and saving the trained models. This tutorial introduces you to a complete ML workflow implemented in PyTorch, with links to learn more about each of these concepts.</p>
+<p>We'll use the FashionMNIST dataset to train a neural network that predicts if an input image belongs to one of the following classes: T-shirt/top, Trouser, Pullover, Dress, Coat, Sandal, Shirt, Sneaker, Bag, or Ankle boot.</p>
+<h4 id="ref-85-running-the-tutorial-code">Running the Tutorial Code</h4>
+<p>In the cloud: This is the easiest way to get started! Each section has a "Run in Google Colab" link at the top, which opens an integrated notebook in Google Colab with the code in a fully-hosted environment.</p>
+<p>Locally: This option requires you to set up PyTorch and TorchVision first on your local machine (installation instructions). Download the notebook or copy the code into your favorite IDE.</p>
+<h4 id="ref-86-how-to-use-this-guide">How to Use this Guide</h4>
+<p>If you're familiar with other deep learning frameworks, check out the 0. Quickstart first to quickly familiarize yourself with PyTorch's API.</p>
+<p>If you're new to deep learning frameworks, head right into the first section of our step-by-step guide: 1. Tensors.</p>
+<h3 id="ref-87-saveloadrun-tutorial">Saveloadrun tutorial</h3>
+<p><a href="https://github.com/pytorch/tutorials/blob/main/beginner_source/basics/saveloadrun_tutorial.py">Source · pytorch/tutorials</a></p>
+<h4 id="ref-88-saving-and-loading-model-weights">Saving and Loading Model Weights</h4>
+<p>PyTorch models store the learned parameters in an internal state dictionary, called <code>state_dict</code>. These can be persisted via the <code>torch.save</code> method:</p>
+<pre><code class="language-python">model = models.vgg16(weights='IMAGENET1K_V1')
+torch.save(model.state_dict(), 'model_weights.pth')
+</code></pre>
+<p>In the code below, we set <code>weights_only=True</code> to limit the functions executed during unpickling to only those necessary for loading weights. Using <code>weights_only=True</code> is considered a best practice when loading weights.</p>
+<pre><code class="language-python">model = models.vgg16() # we do not specify ``weights``, i.e. create untrained model
+model.load_state_dict(torch.load('model_weights.pth', weights_only=True))
+model.eval()
+</code></pre>
+<h4 id="ref-89-saving-and-loading-models-with-shapes">Saving and Loading Models with Shapes</h4>
+<p>When loading model weights, we needed to instantiate the model class first, because the class defines the structure of a network. We might want to save the structure of this class together with the model, in which case we can pass <code>model</code> (and not <code>model.state_dict()</code>) to the saving function:</p>
+<pre><code class="language-python">torch.save(model, 'model.pth')
+</code></pre>
+<p>As described in Saving and loading torch.nn.Modules, saving <code>state_dict</code> is considered the best practice. However, below we use <code>weights_only=False</code> because this involves loading the model, which is a legacy use case for <code>torch.save</code>.</p>
+<pre><code class="language-python">model = torch.load('model.pth', weights_only=False)
+</code></pre>
+<h4 id="ref-90-related-tutorials">Related Tutorials</h4>
+<p>Saving and Loading a General Checkpoint in PyTorch</p>
+<p>Tips for loading an nn.Module from a checkpoint</p>
+<h3 id="ref-91-transforms-tutorial">Transforms tutorial</h3>
+<p><a href="https://github.com/pytorch/tutorials/blob/main/beginner_source/basics/transforms_tutorial.py">Source · pytorch/tutorials</a></p>
+<h4 id="ref-92-transforms">Transforms</h4>
+<p>Data does not always come in its final processed form that is required for training machine learning algorithms. We use transforms to perform some manipulation of the data and make it suitable for training.</p>
+<p>All TorchVision datasets have two parameters -<code>transform</code> to modify the features and <code>target_transform</code> to modify the labels - that accept callables containing the transformation logic. The torchvision.transforms module offers several commonly-used transforms out of the box.</p>
+<p>The FashionMNIST features are in PIL Image format, and the labels are integers. For training, we need the features as normalized tensors, and the labels as one-hot encoded tensors. To make these transformations, we use the <code>torchvision.transforms.v2</code> API along with <code>torch.nn.functional.one_hot</code>.</p>
+<pre><code class="language-python">import torch
+import torch.nn.functional as F
+from torchvision import datasets
+from torchvision.transforms import v2
+
+ds = datasets.FashionMNIST(
+    root="data",
+    train=True,
+    download=True,
+    transform=v2.Compose([v2.ToImage(), v2.ToDtype(torch.float32, scale=True)]),
+    target_transform=v2.Lambda(
+        lambda y: F.one_hot(torch.tensor(y), num_classes=10).float()
+    ),
+)
+</code></pre>
+<h4 id="ref-93-toimage-and-todtype">ToImage() and ToDtype()</h4>
+<p>The <code>torchvision.transforms.v2</code> API replaces the legacy <code>ToTensor</code> transform with a two-step pipeline. v2.ToImage converts a PIL image or NumPy <code>ndarray</code> into a <code>torchvision.tv_tensors.Image</code> tensor, and v2.ToDtype with <code>scale=True</code> casts it to <code>float32</code> and scales the pixel intensity values to the range [0., 1.].</p>
+<h4 id="ref-94-lambda-transforms">Lambda Transforms</h4>
+<p>Lambda transforms apply any user-defined lambda function. Here, we use torch.nn.functional.one_hot to turn the integer label into a one-hot encoded tensor of size 10 (the number of labels in our dataset), then cast it to <code>float</code> to match the expected dtype.</p>
+<pre><code class="language-python">target_transform = v2.Lambda(
+    lambda y: F.one_hot(torch.tensor(y), num_classes=10).float()
+)
+</code></pre>
+<h2 id="ref-95-tensorqs-tutorial-trainingyt-tensors-deeper-tutorial">Tensorqs tutorial · Trainingyt · Tensors deeper tutorial</h2>
+<h3 id="ref-96-tensorqs-tutorial">Tensorqs tutorial</h3>
+<p><a href="https://github.com/pytorch/tutorials/blob/main/beginner_source/basics/tensorqs_tutorial.py">Source · pytorch/tutorials</a></p>
+<h4 id="ref-97-tensors">Tensors</h4>
+<p>Tensors are similar to NumPy’s ndarrays, except that tensors can run on GPUs or other hardware accelerators. In fact, tensors and NumPy arrays can often share the same underlying memory, eliminating the need to copy data (see bridge-to-np-label). Tensors are also optimized for automatic differentiation (we'll see more about that later in the Autograd section). If you’re familiar with ndarrays, you’ll be right at home with the Tensor API. If not, follow along!</p>
+<p>We move our tensor to the current accelerator if available</p>
+<pre><code class="language-python">if torch.accelerator.is_available():
+    tensor = tensor.to(torch.accelerator.current_accelerator())
+</code></pre>
+<p>This computes the matrix multiplication between two tensors. y1, y2, y3 will have the same value <code>tensor.T</code> returns the transpose of a tensor</p>
+<pre><code class="language-python">y1 = tensor @ tensor.T
+y2 = tensor.matmul(tensor.T)
+
+y3 = torch.rand_like(y1)
+torch.matmul(tensor, tensor.T, out=y3)
+</code></pre>
+<p>This computes the element-wise product. z1, z2, z3 will have the same value</p>
+<pre><code class="language-python">z1 = tensor * tensor
+z2 = tensor.mul(tensor)
+
+z3 = torch.rand_like(tensor)
+torch.mul(tensor, tensor, out=z3)
+</code></pre>
+<h3 id="ref-98-trainingyt">Trainingyt</h3>
+<p><a href="https://github.com/pytorch/tutorials/blob/main/beginner_source/introyt/trainingyt.py">Source · pytorch/tutorials</a></p>
+<h4 id="ref-99-training-with-pytorch">Training with PyTorch</h4>
+<p>Follow along with the video below or on youtube.</p>
+<h4 id="ref-100-introduction">Introduction</h4>
+<p>Building models with the neural network layers and functions of the torch.nn module</p>
+<p>The mechanics of automated gradient computation, which is central to gradient-based model training</p>
+<p>Using TensorBoard to visualize training progress and other activities</p>
+<p>We’ll get familiar with the dataset and dataloader abstractions, and how they ease the process of feeding data to your model during a training loop</p>
+<p>We’ll discuss specific loss functions and when to use them</p>
+<p>We’ll look at PyTorch optimizers, which implement algorithms to adjust model weights based on the outcome of a loss function</p>
+<p>Finally, we’ll pull all of these together and see a full PyTorch training loop in action.</p>
+<h4 id="ref-101-dataset-and-dataloader">Dataset and DataLoader</h4>
+<p>The <code>Dataset</code> and <code>DataLoader</code> classes encapsulate the process of pulling your data from storage and exposing it to your training loop in batches.</p>
+<p>The <code>Dataset</code> is responsible for accessing and processing single instances of data.</p>
+<p>The <code>DataLoader</code> pulls instances of data from the <code>Dataset</code> (either automatically or with a sampler that you define), collects them in batches, and returns them for consumption by your training loop. The <code>DataLoader</code> works with all kinds of datasets, regardless of the type of data they contain.</p>
+<p>For this tutorial, we’ll be using the Fashion-MNIST dataset provided by TorchVision. We use <code>torchvision.transforms.v2.Normalize()</code> to zero-center and normalize the distribution of the image tile content, and download both training and validation data splits.</p>
+<p>Create datasets for training &amp; validation, download if necessary</p>
+<pre><code class="language-python">training_set = torchvision.datasets.FashionMNIST('./data', train=True, transform=transform, download=True)
+validation_set = torchvision.datasets.FashionMNIST('./data', train=False, transform=transform, download=True)
+</code></pre>
+<p>Create data loaders for our datasets; shuffle for training, not for validation</p>
+<pre><code class="language-python">training_loader = torch.utils.data.DataLoader(training_set, batch_size=4, shuffle=True)
+validation_loader = torch.utils.data.DataLoader(validation_set, batch_size=4, shuffle=False)
+</code></pre>
+<p>Helper function for inline image display</p>
+<pre><code class="language-python">def matplotlib_imshow(img, one_channel=False):
+    if one_channel:
+        img = img.mean(dim=0)
+    img = img / 2 + 0.5     # unnormalize
+    npimg = img.numpy()
+    if one_channel:
+        plt.imshow(npimg, cmap="Greys")
+    else:
+        plt.imshow(np.transpose(npimg, (1, 2, 0)))
+
+dataiter = iter(training_loader)
+images, labels = next(dataiter)
+</code></pre>
+<p>Create a grid from the images and show them</p>
+<pre><code class="language-python">img_grid = torchvision.utils.make_grid(images)
+matplotlib_imshow(img_grid, one_channel=True)
+print('  '.join(classes[labels[j]] for j in range(4)))
+</code></pre>
+<h4 id="ref-102-the-model">The Model</h4>
+<p>The model we’ll use in this example is a variant of LeNet-5 - it should be familiar if you’ve watched the previous videos in this series.</p>
+<pre><code class="language-python">import torch.nn as nn
+import torch.nn.functional as F
+</code></pre>
+<p>PyTorch models inherit from torch.nn.Module</p>
+<pre><code class="language-python">class GarmentClassifier(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.conv1 = nn.Conv2d(1, 6, 5)
+        self.pool = nn.MaxPool2d(2, 2)
+        self.conv2 = nn.Conv2d(6, 16, 5)
+        self.fc1 = nn.Linear(16 * 4 * 4, 120)
+        self.fc2 = nn.Linear(120, 84)
+        self.fc3 = nn.Linear(84, 10)
+
+    def forward(self, x):
+        x = self.pool(F.relu(self.conv1(x)))
+        x = self.pool(F.relu(self.conv2(x)))
+        x = x.view(-1, 16 * 4 * 4)
+        x = F.relu(self.fc1(x))
+        x = F.relu(self.fc2(x))
+        x = self.fc3(x)
+        return x
+    
+
+model = GarmentClassifier()
+</code></pre>
+<h4 id="ref-103-loss-function">Loss Function</h4>
+<p>For this example, we’ll be using a cross-entropy loss. For demonstration purposes, we’ll create batches of dummy output and label values, run them through the loss function, and examine the result.</p>
+<pre><code class="language-python">loss_fn = torch.nn.CrossEntropyLoss()
+</code></pre>
+<p>NB: Loss functions expect data in batches, so we're creating batches of 4 Represents the model's confidence in each of the 10 classes for a given input</p>
+<pre><code class="language-python">dummy_outputs = torch.rand(4, 10)
+</code></pre>
+<p>Represents the correct class among the 10 being tested</p>
+<h4 id="ref-104-optimizer">Optimizer</h4>
+<p>For this example, we’ll be using simple stochastic gradient descent with momentum.</p>
+<p>Learning rate determines the size of the steps the optimizer takes. What does a different learning rate do to the your training results, in terms of accuracy and convergence time?</p>
+<p>Momentum nudges the optimizer in the direction of strongest gradient over multiple steps. What does changing this value do to your results?</p>
+<p>Try some different optimization algorithms, such as averaged SGD, Adagrad, or Adam. How do your results differ?</p>
+<p>Optimizers specified in the torch.optim package</p>
+<h4 id="ref-105-the-training-loop">The Training Loop</h4>
+<p>Gets a batch of training data from the DataLoader</p>
+<p>Zeros the optimizer’s gradients</p>
+<p>Performs an inference - that is, gets predictions from the model for an input batch</p>
+<p>Calculates the loss for that set of predictions vs. the labels on the dataset</p>
+<p>Calculates the backward gradients over the learning weights</p>
+<p>Tells the optimizer to perform one learning step - that is, adjust the model’s learning weights based on the observed gradients for this batch, according to the optimization algorithm we chose</p>
+<p>It reports on the loss for every 1000 batches.</p>
+<p>Finally, it reports the average per-batch loss for the last 1000 batches, for comparison with a validation run</p>
+<p>Initializing in a separate cell so we can easily add more epochs to the same run</p>
+<p>Once you’ve loaded the model, it’s ready for whatever you need it for - more training, inference, or analysis.</p>
+<p>Note that if your model has constructor parameters that affect model structure, you’ll need to provide them and configure the model identically to the state in which it was saved.</p>
+<h4 id="ref-106-other-resources">Other Resources</h4>
+<p>Docs on the data utilities, including Dataset and DataLoader, at pytorch.org</p>
+<p>A note on the use of pinned memory for GPU training</p>
+<p>Documentation on the datasets available in TorchVision, TorchText, and TorchAudio</p>
+<p>Documentation on the loss functions available in PyTorch</p>
+<p>Documentation on the torch.optim package, which includes optimizers and related tools, such as learning rate scheduling</p>
+<p>A detailed tutorial on saving and loading models</p>
+<p>The Tutorials section of pytorch.org contains tutorials on a broad variety of training tasks, including classification in different domains, generative adversarial networks, reinforcement learning, and more</p>
+<h3 id="ref-107-tensors-deeper-tutorial">Tensors deeper tutorial</h3>
+<p><a href="https://github.com/pytorch/tutorials/blob/main/beginner_source/introyt/tensors_deeper_tutorial.py">Source · pytorch/tutorials</a></p>
+<h4 id="ref-108-introduction-to-pytorch-tensors">Introduction to PyTorch Tensors</h4>
+<p>Tensors are the central data abstraction in PyTorch. This interactive notebook provides an in-depth introduction to the <code>torch.Tensor</code> class.</p>
+<p>First things first, let’s import the PyTorch module. We’ll also add Python’s math module to facilitate some of the examples.</p>
+<pre><code class="language-python">import torch
+import math
+</code></pre>
+<h4 id="ref-109-creating-tensors">Creating Tensors</h4>
+<p>The simplest way to create a tensor is with the <code>torch.empty()</code> call:</p>
+<pre><code class="language-python">x = torch.empty(3, 4)
+print(type(x))
+print(x)
+</code></pre>
+<p>We created a tensor using one of the numerous factory methods attached to the <code>torch</code> module.</p>
+<p>The tensor itself is 2-dimensional, having 3 rows and 4 columns.</p>
+<p>The type of the object returned is <code>torch.Tensor</code>, which is an alias for <code>torch.FloatTensor</code>; by default, PyTorch tensors are populated with 32-bit floating point numbers. (More on data types below.)</p>
+<p>You will probably see some random-looking values when printing your tensor. The <code>torch.empty()</code> call allocates memory for the tensor, but does not initialize it with any values - so what you’re seeing is whatever was in memory at the time of allocation.</p>
+<p>You will sometimes see a 1-dimensional tensor called a <em>vector.</em></p>
+<p>Likewise, a 2-dimensional tensor is often referred to as a <em>matrix.</em></p>
+<p>Anything with more than two dimensions is generally just called a tensor.</p>
+<p>More often than not, you’ll want to initialize your tensor with some value. Common cases are all zeros, all ones, or random values, and the <code>torch</code> module provides factory methods for all of these:</p>
+<pre><code class="language-python">zeros = torch.zeros(2, 3)
+print(zeros)
+
+ones = torch.ones(2, 3)
+print(ones)
+
+torch.manual_seed(1729)
+random = torch.rand(2, 3)
+print(random)
+</code></pre>
+<p>Random Tensors and Seeding</p>
+<p>Below that, we call the <code>.empty_like()</code>, <code>.zeros_like()</code>, <code>.ones_like()</code>, and <code>.rand_like()</code> methods. Using the <code>.shape</code> property, we can verify that each of these methods returns a tensor of identical dimensionality and extent.</p>
+<p>The last way to create a tensor that will cover is to specify its data directly from a PyTorch collection:</p>
+<pre><code class="language-python">some_constants = torch.tensor([[3.1415926, 2.71828], [1.61803, 0.0072897]])
+print(some_constants)
+
+some_integers = torch.tensor((2, 3, 5, 7, 11, 13, 17, 19))
+print(some_integers)
+
+more_integers = torch.tensor(((2, 4, 6), [3, 6, 9]))
+print(more_integers)
+</code></pre>
+<p>Another thing to notice about printing <code>a</code> is that, unlike when we left <code>dtype</code> as the default (32-bit floating point), printing the tensor also specifies its <code>dtype</code>.</p>
+<p>You may have also spotted that we went from specifying the tensor’s shape as a series of integer arguments, to grouping those arguments in a tuple. This is not strictly necessary - PyTorch will take a series of initial, unlabeled integer arguments as a tensor shape - but when adding the optional arguments, it can make your intent more readable.</p>
+<p>The other way to set the datatype is with the <code>.to()</code> method. In the cell above, we create a random floating point tensor <code>b</code> in the usual way. Following that, we create <code>c</code> by converting <code>b</code> to a 32-bit integer with the <code>.to()</code> method. Note that <code>c</code> contains all the same values as <code>b</code>, but truncated to integers.</p>
+<p>Now that you know some of the ways to create a tensor… what can you do with them?</p>
+<p>Let’s look at basic arithmetic first, and how tensors interact with simple scalars:</p>
+<pre><code class="language-python">ones = torch.zeros(2, 2) + 1
+twos = torch.ones(2, 2) * 2
+threes = (torch.ones(2, 2) * 7 - 1) / 2
+fours = twos**2
+sqrt2s = twos**0.5
+
+print(ones)
+print(twos)
+print(threes)
+print(fours)
+print(sqrt2s)
+</code></pre>
+<p>Similar operations between two tensors also behave like you’d intuitively expect:</p>
+<pre><code class="language-python">powers2 = twos ** torch.tensor([[1, 2], [3, 4]])
+print(powers2)
+
+fives = ones + fours
+print(fives)
+
+dozens = threes * fours
+print(dozens)
+</code></pre>
+<p>a = torch.rand(2, 3) b = torch.rand(3, 2)</p>
+<p>In Brief: Tensor Broadcasting</p>
+<p>Broadcasting is a way to perform an operation between tensors that have similarities in their shapes. In the example above, the one-row, four-column tensor is multiplied by <em>both rows</em> of the two-row, four-column tensor.</p>
+<p>This is an important operation in Deep Learning. The common example is multiplying a tensor of learning weights by a <em>batch</em> of input tensors, applying the operation to each instance in the batch separately, and returning a tensor of identical shape - just like our (2, 4) * (1, 4) example above returned a tensor of shape (2, 4).</p>
+<p>Each tensor must have at least one dimension - no empty tensors.</p>
+<p>Comparing the dimension sizes of the two tensors, <em>going from last to first:</em></p>
+<p>Each dimension must be equal, <em>or</em></p>
+<p>One of the dimensions must be of size 1, <em>or</em></p>
+<p>The dimension does not exist in one of the tensors</p>
+<p>Tensors of identical shape, of course, are trivially “broadcastable”, as you saw earlier.</p>
+<p>Here are some examples of situations that honor the above rules and allow broadcasting:</p>
+<pre><code class="language-python">a = torch.ones(4, 3, 2)
+
+b = a * torch.rand(3, 2)  # 3rd &amp; 2nd dims identical to a, dim 1 absent
+print(b)
+
+c = a * torch.rand(3, 1)  # 3rd dim = 1, 2nd dim identical to a
+print(c)
+
+d = a * torch.rand(1, 2)  # 3rd dim identical to a, 2nd dim = 1
+print(d)
+</code></pre>
+<p>The multiplication operation that created <code>b</code> was broadcast over every “layer” of <code>a</code>.</p>
+<p>For <code>c</code>, the operation was broadcast over every layer and row of <code>a</code> - every 3-element column is identical.</p>
+<p>For <code>d</code>, we switched it around - now every <em>row</em> is identical, across layers and columns.</p>
+<p>b = a * torch.rand(4, 3) # dimensions must match last-to-first</p>
+<p>c = a * torch.rand( 2, 3) # both 3rd &amp; 2nd dims different</p>
+<p>d = a * torch.rand((0, )) # can't broadcast with an empty tensor</p>
+<p>trigonometric functions and their inverses</p>
+<pre><code class="language-python">angles = torch.tensor([0, math.pi / 4, math.pi / 2, 3 * math.pi / 4])
+sines = torch.sin(angles)
+inverses = torch.asin(sines)
+print("\nSine and arcsine:")
+print(angles)
+print(sines)
+print(inverses)
+</code></pre>
+<p>vector and linear algebra operations</p>
+<p>Altering Tensors in Place</p>
+<h4 id="ref-110-copying-tensors">Copying Tensors</h4>
+<p>In many cases, this will be what you want.* For example, if your model has multiple computation paths in its <code>forward()</code> method, and <em>both</em> the original tensor and its clone contribute to the model’s output, then to enable model learning you want autograd turned on for both tensors. If your source tensor has autograd enabled (which it generally will if it’s a set of learning weights or derived from a computation involving the weights), then you’ll get the result you want.</p>
+<h2 id="ref-111-autogradyt-tutorial-introyt-index-modelsyt-tutorial">Autogradyt tutorial · Introyt index · Modelsyt tutorial</h2>
+<h3 id="ref-112-autogradyt-tutorial">Autogradyt tutorial</h3>
+<p><a href="https://github.com/pytorch/tutorials/blob/main/beginner_source/introyt/autogradyt_tutorial.py">Source · pytorch/tutorials</a></p>
+<h4 id="ref-113-the-fundamentals-of-autograd">The Fundamentals of Autograd</h4>
+<p>PyTorch’s <em>Autograd</em> feature is part of what make PyTorch flexible and fast for building machine learning projects. It allows for the rapid and easy computation of multiple partial derivatives (also referred to as <em>gradients)</em> over a complex computation. This operation is central to backpropagation-based neural network learning.</p>
+<p>The power of autograd comes from the fact that it traces your computation dynamically <em>at runtime,</em> meaning that if your model has decision branches, or loops whose lengths are not known until runtime, the computation will still be traced correctly, and you’ll get correct gradients to drive learning. This, combined with the fact that your models are built in Python, offers far more flexibility than frameworks that rely on static analysis of a more rigidly-structured model for computing gradients.</p>
+<p>In training a model, we want to minimize the loss. In the idealized case of a perfect model, that means adjusting its learning weights - that is, the adjustable parameters of the function - such that loss is zero for all inputs. In the real world, it means an iterative process of nudging the learning weights until we see that we get a tolerable loss for a wide variety of inputs.</p>
+<p>In particular, the gradients over the learning weights are of interest to us - they tell us <em>what direction to change each weight</em> to get the loss function closer to zero.</p>
+<p>Since the number of such local derivatives (each corresponding to a separate path through the model’s computation graph) will tend to go up exponentially with the depth of a neural network, so does the complexity in computing them. This is where autograd comes in: It tracks the history of every computation. Every computed tensor in your PyTorch model carries a history of its input tensors and the function used to create it. Combined with the fact that PyTorch functions meant to act on tensors each have a built-in implementation for computing their own derivatives, this greatly speeds the computation of the local derivatives needed for learning.</p>
+<h4 id="ref-114-a-simple-example">A Simple Example</h4>
+<p>That was a lot of theory - but what does it look like to use autograd in practice?</p>
+<p>Let’s perform some more computations:</p>
+<pre><code class="language-python">c = 2 * b
+print(c)
+
+d = c + 1
+print(d)
+</code></pre>
+<p>Be aware that only <em>leaf nodes</em> of the computation have their gradients computed. If you tried, for example, <code>print(c.grad)</code> you’d get back <code>None</code>. In this simple example, only the input is a leaf node, so only it has gradients computed.</p>
+<h4 id="ref-115-autograd-in-training">Autograd in Training</h4>
+<p>If we look at the layers of the model, we can examine the values of the weights, and verify that no gradients have been computed yet:</p>
+<pre><code class="language-python">print(model.layer2.weight[0][0:10])  # just a small slice
+print(model.layer2.weight.grad)
+</code></pre>
+<p>One important thing about the process: After calling <code>optimizer.step()</code>, you need to call <code>optimizer.zero_grad()</code>, or else every time you run <code>loss.backward()</code>, the gradients on the learning weights will accumulate:</p>
+<pre><code class="language-python">print(model.layer2.weight.grad[0][0:10])
+
+for i in range(0, 5):
+    prediction = model(some_input)
+    loss = (ideal_output - prediction).pow(2).sum()
+    loss.backward()
+
+print(model.layer2.weight.grad[0][0:10])
+
+optimizer.zero_grad(set_to_none=False)
+
+print(model.layer2.weight.grad[0][0:10])
+</code></pre>
+<h4 id="ref-116-turning-autograd-off-and-on">Turning Autograd Off and On</h4>
+<p>There are situations where you will need fine-grained control over whether autograd is enabled. There are multiple ways to do this, depending on the situation.</p>
+<p>The simplest is to change the <code>requires_grad</code> flag on a tensor directly:</p>
+<pre><code class="language-python">a = torch.ones(2, 3, requires_grad=True)
+print(a)
+
+b1 = 2 * a
+print(b1)
+
+a.requires_grad = False
+b2 = 2 * a
+print(b2)
+</code></pre>
+<p>If you only need autograd turned off temporarily, a better way is to use the <code>torch.no_grad()</code>:</p>
+<pre><code class="language-python">a = torch.ones(2, 3, requires_grad=True) * 2
+b = torch.ones(2, 3, requires_grad=True) * 3
+
+c1 = a + b
+print(c1)
+
+with torch.no_grad():
+    c2 = a + b
+
+print(c2)
+
+c3 = a * b
+print(c3)
+</code></pre>
+<p>Finally, you may have a tensor that requires gradient tracking, but you want a copy that does not. For this we have the <code>Tensor</code> object’s <code>detach()</code> method - it creates a copy of the tensor that is <em>detached</em> from the computation history:</p>
+<pre><code class="language-python">x = torch.rand(5, requires_grad=True)
+y = x.detach()
+
+print(x)
+print(y)
+</code></pre>
+<p>Autograd and In-place Operations</p>
+<h4 id="ref-117-autograd-profiler">Autograd Profiler</h4>
+<p>Autograd tracks every step of your computation in detail. Such a computation history, combined with timing information, would make a handy profiler - and autograd has that feature baked in. Here’s a quick example usage:</p>
+<pre><code class="language-python">device = torch.device("cpu")
+run_on_gpu = False
+if torch.cuda.is_available():
+    device = torch.device("cuda")
+    run_on_gpu = True
+
+x = torch.randn(2, 3, requires_grad=True)
+y = torch.rand(2, 3, requires_grad=True)
+z = torch.ones(2, 3, requires_grad=True)
+
+with torch.autograd.profiler.profile(use_device="cuda" if run_on_gpu else None) as prf:
+    for _ in range(1000):
+        z = (z / x) * y
+
+print(prf.key_averages().table(sort_by="self_cpu_time_total"))
+</code></pre>
+<p>which is really just a one-column Jacobian.</p>
+<p>More concretely, imagine the first function as your PyTorch model (with potentially many inputs and many outputs) and the second function as a loss function (with the model’s output as input, and the loss value as the scalar output).</p>
+<p>The resulting column vector is the <em>gradient of the second function with respect to the inputs of the first</em> - or in the case of our model and loss function, the gradient of the loss with respect to the model inputs.</p>
+<p><code>torch.autograd</code> is an engine for computing these products. This is how we accumulate the gradients over the learning weights during the backward pass.</p>
+<p>For this reason, the <code>backward()</code> call can <em>also</em> take an optional vector input. This vector represents a set of gradients over the tensor, which are multiplied by the Jacobian of the autograd-traced tensor that precedes it. Let’s try a specific example with a small vector:</p>
+<pre><code class="language-python">x = torch.randn(3, requires_grad=True)
+
+y = x * 2
+while y.data.norm() &lt; 1000:
+    y = y * 2
+
+print(y)
+</code></pre>
+<h3 id="ref-118-introyt-index">Introyt index</h3>
+<p><a href="https://github.com/pytorch/tutorials/blob/main/beginner_source/introyt/introyt_index.py">Source · pytorch/tutorials</a></p>
+<h4 id="ref-119-running-the-tutorial-code">Running the Tutorial Code</h4>
+<p>On the cloud: This is the easiest way to get started! Each section has a Colab link at the top, which opens a notebook with the code in a fully-hosted environment. Pro tip: Use Colab with a GPU runtime to speed up operations <em>Runtime &gt; Change runtime type &gt; GPU</em></p>
+<p>Locally: This option requires you to set up PyTorch and torchvision on your local machine (installation instructions). Download the notebook or copy the code into your favorite IDE.</p>
+<h3 id="ref-120-modelsyt-tutorial">Modelsyt tutorial</h3>
+<p><a href="https://github.com/pytorch/tutorials/blob/main/beginner_source/introyt/modelsyt_tutorial.py">Source · pytorch/tutorials</a></p>
+<h4 id="ref-121-torch-nn-module-and-torch-nn-parameter">torch.nn.Module and torch.nn.Parameter</h4>
+<p>In this video, we’ll be discussing some of the tools PyTorch makes available for building deep learning networks.</p>
+<p>Except for <code>Parameter</code>, the classes we discuss in this video are all subclasses of <code>torch.nn.Module</code>. This is the PyTorch base class meant to encapsulate behaviors specific to PyTorch Models and their components.</p>
+<p>One important behavior of <code>torch.nn.Module</code> is registering parameters. If a particular <code>Module</code> subclass has learning weights, these weights are expressed as instances of <code>torch.nn.Parameter</code>. The <code>Parameter</code> class is a subclass of <code>torch.Tensor</code>, with the special behavior that when they are assigned as attributes of a <code>Module</code>, they are added to the list of that modules parameters. These parameters may be accessed through the <code>parameters()</code> method on the <code>Module</code> class.</p>
+<h4 id="ref-122-common-layer-types">Common Layer Types</h4>
+<p>One other important feature to note: When we checked the weights of our layer with <code>lin.weight</code>, it reported itself as a <code>Parameter</code> (which is a subclass of <code>Tensor</code>), and let us know that it’s tracking gradients with autograd. This is a default behavior for <code>Parameter</code> that differs from <code>Tensor</code>.</p>
+<p>Linear layers are used widely in deep learning models. One of the most common places you’ll see them is in classifier models, which will usually have one or more linear layers at the end, where the last layer will have <em>n</em> outputs, where <em>n</em> is the number of classes the classifier addresses.</p>
+<p>LeNet5 is meant to take in a 1x32x32 black &amp; white image. The first argument to a convolutional layer’s constructor is the number of input channels. Here, it is 1. If we were building this model to look at 3-color channels, it would be 3.</p>
+<p>A convolutional layer is like a window that scans over the image, looking for a pattern it recognizes. These patterns are called <em>features,</em> and one of the parameters of a convolutional layer is the number of features we would like it to learn. This is the second argument to the constructor is the number of output features. Here, we’re asking our layer to learn 6 features.</p>
+<p>Just above, I likened the convolutional layer to a window - but how big is the window? The third argument is the window or kernel size. Here, the “5” means we’ve chosen a 5x5 kernel. (If you want a kernel with height different from width, you can specify a tuple for this argument - e.g., <code>(3, 5)</code> to get a 3x5 convolution kernel.)</p>
+<p>The output of a convolutional layer is an <em>activation map</em> - a spatial representation of the presence of features in the input tensor. <code>conv1</code> will give us an output tensor of 6x28x28; 6 is the number of features, and 28 is the height and width of our map. (The 28 comes from the fact that when scanning a 5-pixel window over a 32-pixel row, there are only 28 valid positions.)</p>
+<p>We then pass the output of the convolution through a ReLU activation function (more on activation functions later), then through a max pooling layer. The max pooling layer takes features near each other in the activation map and groups them together. It does this by reducing the tensor, merging every 2x2 group of cells in the output into a single cell, and assigning that cell the maximum value of the 4 cells that went into it. This gives us a lower-resolution version of the activation map, with dimensions 6x14x14.</p>
+<p>Our next convolutional layer, <code>conv2</code>, expects 6 input channels (corresponding to the 6 features sought by the first layer), has 16 output channels, and a 3x3 kernel. It puts out a 16x12x12 activation map, which is again reduced by a max pooling layer to 16x6x6. Prior to passing this output to the linear layers, it is reshaped to a 16 * 6 * 6 = 576-element vector for consumption by the next layer.</p>
+<p>There are convolutional layers for addressing 1D, 2D, and 3D tensors. There are also many more optional arguments for a conv layer constructor, including stride length(e.g., only scanning every second or every third position) in the input, padding (so you can scan out to the edges of the input), and more. See the documentation for more information.</p>
+<p><code>vocab_size</code> is the number of words in the input vocabulary. Each word is a one-hot vector (or unit vector) in a <code>vocab_size</code>-dimensional space.</p>
+<p><code>tagset_size</code> is the number of tags in the output set.</p>
+<p><code>embedding_dim</code> is the size of the <em>embedding</em> space for the vocabulary. An embedding maps a vocabulary onto a low-dimensional space, where words with similar meanings are close together in the space.</p>
+<p><code>hidden_dim</code> is the size of the LSTM’s memory.</p>
+<p>The input will be a sentence with the words represented as indices of one-hot vectors. The embedding layer will then map these down to an <code>embedding_dim</code>-dimensional space. The LSTM takes this sequence of embeddings and iterates over it, fielding an output vector of length <code>hidden_dim</code>. The final linear layer acts as a classifier; applying <code>log_softmax()</code> to the output of the final layer converts the output into a normalized set of estimated probabilities that a given word maps to a given tag.</p>
+<h2 id="ref-123-sources-and-reuse">Sources and reuse</h2>
+<p>The extended reference contains selected passages from the projects below. The excerpts have been reorganized, shortened and reformatted for CheatNotes. Their original authors retain copyright. Each adapted portion follows the license listed for its source. The starter examples and practice exercise are separate from those excerpts.</p>
+<ul>
+<li>pytorch/tutorials contributors — BSD</li>
+</ul>
+<p><a href="SOURCES.txt">Source list</a> · <a href="reference-sources.zip">License notices and source materials</a></p>
+
+<!-- POST BODY END -->
+</div>
+<nav class="more-guides" aria-label="Related guides"><strong>More in AI Development</strong><div><a href="../hugging-face/">Hugging Face Transformers ↗</a><a href="../keras/">Keras ↗</a><a href="../scikit-learn/">scikit-learn ↗</a><a href="../../#cat-10">View all 25</a></div></nav><div class="neighbors" role="navigation" aria-label="Adjacent cheat sheets"><a rel="prev" href="../opencv/"><small>← Previous</small><strong>OpenCV</strong><span>AI Development</span></a><a rel="next" href="../qdrant/"><small>Next →</small><strong>Qdrant</strong><span>AI Development</span></a></div><a class="back" href="../../#library">← All cheat sheets</a></div>
+<aside id="outline"><b data-i="onThisPage">On this page</b><a href="#command-guide">PyTorch commands</a><a href="#working-examples">Working examples</a><a href="#quick-reference">Quick reference</a><a href="#set-up-the-example">Set up the example</a><a href="#worked-example">Worked example</a><a href="#verify-the-result">Verify the result</a><a href="#practice-exercise">Practice exercise</a><a href="#troubleshooting">Troubleshooting</a><a href="#official-documentation">Official documentation</a><a href="#ref-1-practice-lab">Practice lab</a><a href="#ref-3-pytorch-reference">PyTorch reference</a><a href="#ref-4-saving-loading-models-nn-tutorial-data-loading-tutorial">Saving loading models · Nn tutorial · Data loading tutorial</a><a href="#ref-22-transfer-learning-tutorial-neural-networks-tutorial-tensor-t">Transfer learning tutorial · Neural networks tutorial · Tensor tutorial</a><a href="#ref-43-autograd-tutorial-buildmodel-tutorial-optimization-tutorial">Autograd tutorial · Buildmodel tutorial · Optimization tutorial</a><a href="#ref-60-quickstart-tutorial-data-tutorial-autogradqs-tutorial">Quickstart tutorial · Data tutorial · Autogradqs tutorial</a><a href="#ref-82-basics-saveloadrun-tutorial-transforms-tutorial">Basics · Saveloadrun tutorial · Transforms tutorial</a><a href="#ref-95-tensorqs-tutorial-trainingyt-tensors-deeper-tutorial">Tensorqs tutorial · Trainingyt · Tensors deeper tutorial</a><a href="#ref-111-autogradyt-tutorial-introyt-index-modelsyt-tutorial">Autogradyt tutorial · Introyt index · Modelsyt tutorial</a><a href="#ref-123-sources-and-reuse">Sources and reuse</a></aside></div>
+<div class="floats"><button class="settings" aria-label="Reading settings" title="Settings"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 7h5m4 0h11M2 17h11m4 0h5"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg></button><a href="#top" aria-label="Back to top">↑</a></div>
+<dialog id="prefs"><div class="cap"><strong data-i="settings">Settings</strong><button data-close aria-label="Close">✕</button></div><div id="options"></div></dialog>
+<dialog id="zoom"><button data-close aria-label="Close">✕</button><img alt="Expanded diagram"></dialog>
+</main>
+<footer><div class="wrap"><div class="columns"><div><a class="brand" href="../../"><img src="../../assets/mark.svg" width="36" height="36" alt="">CheatNotes</a><p>Open-source references for programming, databases, and security.</p><a href="mailto:awjunaid@proton.me">awjunaid@proton.me</a></div><div><h2>Explore</h2><a href="../../#library">Cheat sheets</a><a href="../../#bookmarks">Bookmarks</a><a href="../../about/">About us</a></div><div><h2>Community</h2><a href="../../contribution/">Contribute</a><a href="../../contact/">Contact</a><a href="https://github.com/cheatnotes/cheatnotes">GitHub ↗</a></div><div><h2>Policies</h2><a href="../../privacy-policy/">Privacy policy</a><a href="../../terms-and-conditions/">Terms and conditions</a><a href="https://github.com/cheatnotes/cheatnotes/blob/main/SECURITY.md">Security policy ↗</a></div></div><div class="bottom"><span>© <span id="year">2026</span> Cheat Notes For Dummies</span><div><button id="sharelink">Copy page link</button><a href="#top">Back to top ↑</a></div></div></div></footer><div role="status" id="toast"></div><script defer src="../../assets/common.js"></script>
+<script src="../../assets/vendor/purify.js"></script>
+<script src="../../assets/vendor/marked.js"></script>
+<script src="../../assets/markdown.js"></script>
+<script src="../../assets/reader.js"></script><script>if(location.protocol==='file:')for(const a of document.links){const h=a.getAttribute('href');if(h && /^\.\.?\/[^#]*\/(?:#.*)?$|^\.\.?\/?(?:#.*)?$/.test(h))a.href=h.replace(/\/(?=#|$)/,'/index.html')}</script><script src="../../assets/header.js"></script><script src="../../assets/commands.js"></script><a class="support-fallback" href="https://www.buymeacoffee.com/awjunaid" target="_blank" rel="noopener noreferrer">Buy me a coffee ↗</a>
+<script defer data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="awjunaid" data-description="Support me on Buy me a coffee!" data-message="Support my work and help me create more free cybersecurity, programming, and technical resources." data-color="#FF5F5F" data-position="Right" data-x_margin="18" data-y_margin="18"></script></body></html>
