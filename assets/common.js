@@ -11,7 +11,7 @@
  by('print')?.addEventListener('click',()=>window.print());
  document.querySelectorAll('[data-copy]').forEach(el=>el.onclick=()=>copy(el.dataset.copy));
  document.querySelectorAll('[data-snippet]').forEach(el=>el.onclick=()=>copy(el.closest('.snippet').querySelector('pre').textContent));
- const anchors=[...document.querySelectorAll('aside a')];
+ const anchors=[...document.querySelectorAll('.layout aside a')];
  if(anchors.length){
   const mark=()=>{
    const active=anchors.filter(a=>by(a.hash.slice(1)).getBoundingClientRect().top<=100).pop()||anchors[0];
