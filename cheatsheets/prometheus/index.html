@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="tR05lOekMlvyW2aQhkb6RSHb5uMJy-KS9ENMnnBA7nk" />
+<meta name="msvalidate.01" content="C478675322B3A175B29EBD6032D910E5" />
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TB678975"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prometheus Cheat Sheet | CheatNotes</title>
+<meta name="description" content="Prometheus cheat sheet. Scrape local metrics, inspect targets and calculate rates from counters with PromQL.">
+<link rel="canonical" href="https://cheatnotes.github.io/cheatsheets/prometheus/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="theme-color" content="#f2fcf6">
+<meta name="application-name" content="CheatNotes">
+<meta name="author" content="CheatNotes">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="CheatNotes">
+<meta property="og:url" content="https://cheatnotes.github.io/cheatsheets/prometheus/">
+<meta property="og:title" content="Prometheus Cheat Sheet | CheatNotes">
+<meta property="og:description" content="Prometheus cheat sheet. Scrape local metrics, inspect targets and calculate rates from counters with PromQL.">
+<meta property="og:image" content="https://cheatnotes.github.io/social-images/prometheus.png">
+<meta property="og:image:secure_url" content="https://cheatnotes.github.io/social-images/prometheus.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Prometheus Cheat Sheet by CheatNotes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Prometheus Cheat Sheet | CheatNotes">
+<meta name="twitter:description" content="Prometheus cheat sheet. Scrape local metrics, inspect targets and calculate rates from counters with PromQL.">
+<meta name="twitter:image" content="https://cheatnotes.github.io/social-images/prometheus-twitter.png">
+<meta name="twitter:image:alt" content="Prometheus Cheat Sheet by CheatNotes">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Prometheus Cheat Sheet", "description": "Prometheus cheat sheet. Scrape local metrics, inspect targets and calculate rates from counters with PromQL.", "url": "https://cheatnotes.github.io/cheatsheets/prometheus/", "mainEntityOfPage": "https://cheatnotes.github.io/cheatsheets/prometheus/", "author": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/"}, "image": "https://cheatnotes.github.io/social-images/prometheus.png", "inLanguage": "en", "keywords": ["Prometheus Cheat Sheet", "DevOps Tools", "Prometheus examples", "Prometheus reference"], "articleSection": "DevOps Tools", "publisher": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/", "logo": "https://cheatnotes.github.io/assets/apple-touch-icon.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CheatNotes", "item": "https://cheatnotes.github.io/"}, {"@type": "ListItem", "position": 2, "name": "DevOps Tools", "item": "https://cheatnotes.github.io/#cat-8"}, {"@type": "ListItem", "position": 3, "name": "Prometheus Cheat Sheet", "item": "https://cheatnotes.github.io/cheatsheets/prometheus/"}]}]}</script>
+<link rel="stylesheet" href="../../assets/site.css"><meta name="keywords" content="Prometheus Cheat Sheet, DevOps Tools, Prometheus examples, Prometheus reference"><link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/markdown.css">
+<link rel="stylesheet" href="../../assets/header.css">
+<link rel="stylesheet" href="../../assets/commands.css"></head>
+<body id="top">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TB678975" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<header class="mast"><div class="wrap">
+<a class="brand" href="../../" aria-label="CheatNotes home"><img src="../../assets/mark.svg" width="36" height="36" alt=""><span>Cheat<b>Notes</b></span></a>
+<nav aria-label="Main" id="main-nav"><a id="browse" aria-current="true" href="../../#library"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m16 6 4 14" />
+  <path d="M12 6v14" />
+  <path d="M8 8v12" />
+  <path d="M4 4v16" />
+</svg>Cheat sheets</a><a id="saved" href="../../#bookmarks"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+</svg>Bookmarks<span id="count"></span></a><a  href="../../contribution/">Contribute</a><a id="about" href="../../about/">About</a><a class="reach" href="../../contact/">Contact</a></nav>
+<div class="head-tools"><a class="head-find" aria-label="Search cheat sheets" title="Search cheat sheets" href="../../#find-"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" />
+</svg></a>
+<a class="github" href="https://github.com/cheatnotes/cheatnotes.github.io" target="_blank" rel="noopener" aria-label="GitHub repository"><img src="../../assets/github.svg" width="19" height="19" alt=""><span>GitHub</span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg></a>
+<button class="menu-btn" aria-controls="main-nav" aria-expanded="false" aria-label="Open navigation"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <line x1="4" x2="20" y1="12" y2="12" />
+  <line x1="4" x2="20" y1="6" y2="6" />
+  <line x1="4" x2="20" y1="18" y2="18" />
+</svg></button></div>
+</div></header>
+<main id="reader" data-slug="prometheus">
+<div id="progressline"></div>
+<div class="strip"><div class="crumbs"><a href="../../">Home</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><a href="../../#cat-8">DevOps Tools</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><strong>Prometheus</strong></div>
+<div class="controls"><button id="sides" data-i="docsBtn">Docs</button><button id="tocToggle" data-i="onThisPage">On this page</button><button id="theme">Light</button><button class="settings" data-i="settings">Settings</button></div></div>
+<div class="columns3">
+<aside id="libraryside" aria-label="Cheat sheet navigation"><div class="libhead"><div class="tabbar"><button id="libtab" aria-pressed="true">Library · 182</button><button id="topictab" aria-pressed="false">Topics</button></div><label class="libsearch"><i class="glyph search-icon"></i><input type="search" id="filtertopic" autocomplete="off" aria-label="Search cheat sheets" placeholder="Search sheets…"></label></div><div id="directory"><details data-category="Programming"><summary>Programming<span>27</span></summary><a href="../assembly-language/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../c/"><img src="../../assets/c.svg" width="17" height="17" alt="">C</a><a href="../csharp/"><img src="../../assets/csharp.svg" width="17" height="17" alt="">C#</a><a href="../cpp/"><img src="../../assets/cplusplus.svg" width="17" height="17" alt="">C++</a><a href="../dart/"><img src="../../assets/dart.svg" width="17" height="17" alt="">Dart</a><a href="../erlang/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Erlang</a><a href="../fortran/"><img src="../../assets/icons/sigma.svg" width="17" height="17" alt="">Fortran</a><a href="../go/"><img src="../../assets/go.svg" width="17" height="17" alt="">Go</a><a href="../java/"><img src="../../assets/java.svg" width="17" height="17" alt="">Java</a><a href="../javascript/"><img src="../../assets/javascript.svg" width="17" height="17" alt="">JavaScript</a><a href="../json/"><img src="../../assets/icons/braces.svg" width="17" height="17" alt="">JSON</a><a href="../julia/"><img src="../../assets/icons/orbit.svg" width="17" height="17" alt="">Julia</a><a href="../kotlin/"><img src="../../assets/kotlin.svg" width="17" height="17" alt="">Kotlin</a><a href="../mastering-python/"><img src="../../assets/icons/book-marked.svg" width="17" height="17" alt="">Mastering Python</a><a href="../matlab/"><img src="../../assets/icons/chart-spline.svg" width="17" height="17" alt="">MATLAB</a><a href="../perl/"><img src="../../assets/perl.svg" width="17" height="17" alt="">Perl</a><a href="../php/"><img src="../../assets/php.svg" width="17" height="17" alt="">PHP</a><a href="../powershell-reference/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">PowerShell Essentials</a><a href="../python/"><img src="../../assets/python.svg" width="17" height="17" alt="">Python</a><a href="../r/"><img src="../../assets/icons/chart-scatter.svg" width="17" height="17" alt="">R</a><a href="../ruby/"><img src="../../assets/ruby.svg" width="17" height="17" alt="">Ruby</a><a href="../rust/"><img src="../../assets/rust.svg" width="17" height="17" alt="">Rust</a><a href="../secure-scripting/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">Secure Scripting</a><a href="../swift/"><img src="../../assets/swift.svg" width="17" height="17" alt="">Swift</a><a href="../typescript/"><img src="../../assets/typescript.svg" width="17" height="17" alt="">TypeScript</a><a href="../webassembly/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">WebAssembly</a><a href="../windows-batch/"><img src="../../assets/icons/file-code.svg" width="17" height="17" alt="">Windows Batch</a></details><details data-category="Databases"><summary>Databases<span>13</span></summary><a href="../database-controls/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Hardening</a><a href="../elasticsearch/"><img src="../../assets/elasticsearch.svg" width="17" height="17" alt="">Elasticsearch</a><a href="../mariadb/"><img src="../../assets/mariadb.svg" width="17" height="17" alt="">MariaDB</a><a href="../mongodb/"><img src="../../assets/mongodb.svg" width="17" height="17" alt="">MongoDB</a><a href="../mysql/"><img src="../../assets/mysql.svg" width="17" height="17" alt="">MySQL</a><a href="../nosql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">NoSQL</a><a href="../oracledb/"><img src="../../assets/oracle.svg" width="17" height="17" alt="">Oracle Database</a><a href="../postgresql/"><img src="../../assets/postgresql.svg" width="17" height="17" alt="">PostgreSQL</a><a href="../redis/"><img src="../../assets/redis.svg" width="17" height="17" alt="">Redis</a><a href="../query-design/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">Secure Query Design</a><a href="../sql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">SQL</a><a href="../mssql/"><img src="../../assets/microsoftsqlserver.svg" width="17" height="17" alt="">SQL Server</a><a href="../sqlite/"><img src="../../assets/sqlite.svg" width="17" height="17" alt="">SQLite</a></details><details data-category="Security"><summary>Security<span>25</span></summary><a href="../access-models/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Access Control Models</a><a href="../cryptography/"><img src="../../assets/icons/lock-keyhole.svg" width="17" height="17" alt="">Applied Cryptography</a><a href="../assessment-scope/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Assessment Scope</a><a href="../defensive-tools/"><img src="../../assets/icons/shield-plus.svg" width="17" height="17" alt="">Defensive Security Tools</a><a href="../dependency-audits/"><img src="../../assets/icons/package-check.svg" width="17" height="17" alt="">Dependency Audits</a><a href="../forensic-response/"><img src="../../assets/icons/fingerprint.svg" width="17" height="17" alt="">Forensic Response</a><a href="../framework-controls/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">Framework Security</a><a href="../hardware-controls/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Hardware Protection</a><a href="../js-sql-injection/"><img src="../../assets/icons/file-lock-2.svg" width="17" height="17" alt="">JavaScript SQL Safety</a><a href="../layer-2-security/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Layer 2 Security</a><a href="../layered-controls/"><img src="../../assets/icons/shield.svg" width="17" height="17" alt="">Layered Defenses</a><a href="../osint-ethics/"><img src="../../assets/icons/scale.svg" width="17" height="17" alt="">OSINT Ethics</a><a href="../owasp-checklist/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">OWASP Review Checklist</a><a href="../owasp-concepts/"><img src="../../assets/icons/book-open.svg" width="17" height="17" alt="">OWASP Risk Concepts</a><a href="../owasp-top-10/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">OWASP Top 10</a><a href="../privilege-review/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Privilege Review</a><a href="../responsible-reporting/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Responsible Disclosure</a><a href="../tool-governance/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Security Tool Controls</a><a href="../session-security/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Session Security</a><a href="../startup-audit/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">Startup Auditing</a><a href="../stored-sqli/"><img src="../../assets/icons/database-backup.svg" width="17" height="17" alt="">Stored SQL Injection Prevention</a><a href="../union-sql-injection-attack/"><img src="../../assets/icons/combine.svg" width="17" height="17" alt="">UNION SQL Injection Prevention</a><a href="../web-ctf/"><img src="../../assets/icons/flag.svg" width="17" height="17" alt="">Web CTF Defense</a><a href="../web-assessment/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Web Security Reviews</a><a href="../browser-security/"><img src="../../assets/icons/panels-top-left.svg" width="17" height="17" alt="">XSS Prevention</a></details><details data-category="Computer Science"><summary>Computer Science<span>11</span></summary><a href="../algorithms/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Algorithms &amp; Data Structures</a><a href="../assembly/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../binary-foundations/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Binary Foundations</a><a href="../computer-circuits/"><img src="../../assets/icons/circuit-board.svg" width="17" height="17" alt="">Computer Circuits</a><a href="../hardware/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Hardware</a><a href="../computer-organization/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Organization</a><a href="../computer-vision/"><img src="../../assets/icons/scan-eye.svg" width="17" height="17" alt="">Computer Vision</a><a href="../deep-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Deep Learning</a><a href="../large-language-models/"><img src="../../assets/icons/messages-square.svg" width="17" height="17" alt="">Large Language Models</a><a href="../local-mac/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Local MAC Addresses</a><a href="../machine-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Machine Learning</a></details><details data-category="Infrastructure"><summary>Infrastructure<span>13</span></summary><a href="../cisco-ios/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">Cisco IOS</a><a href="../cloud-systems/"><img src="../../assets/icons/cloud.svg" width="17" height="17" alt="">Cloud Systems</a><a href="../networking/"><img src="../../assets/icons/globe.svg" width="17" height="17" alt="">Computer Networking</a><a href="../container-controls/"><img src="../../assets/icons/container.svg" width="17" height="17" alt="">Container Security</a><a href="../devops/"><img src="../../assets/icons/infinity.svg" width="17" height="17" alt="">DevOps Engineering</a><a href="../industrial-security/"><img src="../../assets/icons/factory.svg" width="17" height="17" alt="">Industrial Security</a><a href="../ip-headers/"><img src="../../assets/icons/layers.svg" width="17" height="17" alt="">IP Packet Headers</a><a href="../network-boundaries/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Network Boundaries</a><a href="../service-ports/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Network Service Ports</a><a href="../tcp-ip/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">TCP/IP</a><a href="../tcpdump/"><img src="../../assets/icons/cable.svg" width="17" height="17" alt="">tcpdump</a><a href="../windows-cmd/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Windows CMD</a><a href="../wireshark/"><img src="../../assets/icons/activity.svg" width="17" height="17" alt="">Wireshark Filters</a></details><details data-category="Further Reading"><summary>Further Reading<span>8</span></summary><a href="../arp-defense/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">ARP Defense</a><a href="../database-systems/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Systems</a><a href="../kali-administration/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Kali Linux Administration</a><a href="../quantum-foundations/"><img src="../../assets/icons/atom.svg" width="17" height="17" alt="">Quantum Mechanics</a><a href="../search-operators/"><img src="../../assets/icons/search.svg" width="17" height="17" alt="">Search Operators</a><a href="../security-reporting/"><img src="../../assets/icons/file-check-2.svg" width="17" height="17" alt="">Security Assessment Reporting</a><a href="../social-engineering-defense/"><img src="../../assets/icons/users-round.svg" width="17" height="17" alt="">Social Engineering Defense</a><a href="../human-brain/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">The Human Brain</a></details><details data-category="Frameworks"><summary>Frameworks<span>20</span></summary><a href="../angular/"><img src="../../assets/icons/fw-angular.svg" width="17" height="17" alt="">Angular</a><a href="../aspnet-core/"><img src="../../assets/icons/fw-aspnet-core.svg" width="17" height="17" alt="">ASP.NET Core</a><a href="../astro/"><img src="../../assets/icons/fw-astro.svg" width="17" height="17" alt="">Astro</a><a href="../django/"><img src="../../assets/icons/fw-django.svg" width="17" height="17" alt="">Django</a><a href="../express/"><img src="../../assets/icons/fw-express.svg" width="17" height="17" alt="">Express.js</a><a href="../fastapi/"><img src="../../assets/icons/fw-fastapi.svg" width="17" height="17" alt="">FastAPI</a><a href="../fastify/"><img src="../../assets/icons/fw-fastify.svg" width="17" height="17" alt="">Fastify</a><a href="../flask/"><img src="../../assets/icons/fw-flask.svg" width="17" height="17" alt="">Flask</a><a href="../flutter/"><img src="../../assets/icons/fw-flutter.svg" width="17" height="17" alt="">Flutter</a><a href="../laravel/"><img src="../../assets/icons/fw-laravel.svg" width="17" height="17" alt="">Laravel</a><a href="../nestjs/"><img src="../../assets/icons/fw-nestjs.svg" width="17" height="17" alt="">NestJS</a><a href="../nextjs/"><img src="../../assets/icons/fw-nextjs.svg" width="17" height="17" alt="">Next.js</a><a href="../nuxt/"><img src="../../assets/icons/fw-nuxt.svg" width="17" height="17" alt="">Nuxt</a><a href="../react/"><img src="../../assets/icons/fw-react.svg" width="17" height="17" alt="">React</a><a href="../rails/"><img src="../../assets/icons/fw-rails.svg" width="17" height="17" alt="">Ruby on Rails</a><a href="../solidjs/"><img src="../../assets/icons/fw-solidjs.svg" width="17" height="17" alt="">SolidJS</a><a href="../spring-boot/"><img src="../../assets/icons/fw-spring-boot.svg" width="17" height="17" alt="">Spring Boot</a><a href="../svelte/"><img src="../../assets/icons/fw-svelte.svg" width="17" height="17" alt="">Svelte</a><a href="../sveltekit/"><img src="../../assets/icons/fw-sveltekit.svg" width="17" height="17" alt="">SvelteKit</a><a href="../vue/"><img src="../../assets/icons/fw-vue.svg" width="17" height="17" alt="">Vue.js</a></details><details data-category="DevOps Tools" open><summary>DevOps Tools<span>20</span></summary><a href="../ansible/"><img src="../../assets/icons/ops-ansible.svg" width="17" height="17" alt="">Ansible</a><a href="../argo-cd/"><img src="../../assets/icons/ops-argo-cd.svg" width="17" height="17" alt="">Argo CD</a><a href="../caddy/"><img src="../../assets/icons/ops-caddy.svg" width="17" height="17" alt="">Caddy</a><a href="../circleci/"><img src="../../assets/icons/ops-circleci.svg" width="17" height="17" alt="">CircleCI</a><a href="../docker/"><img src="../../assets/icons/ops-docker.svg" width="17" height="17" alt="">Docker</a><a href="../git/"><img src="../../assets/icons/ops-git.svg" width="17" height="17" alt="">Git</a><a href="../github-actions/"><img src="../../assets/icons/ops-github-actions.svg" width="17" height="17" alt="">GitHub Actions</a><a href="../gitlab-ci/"><img src="../../assets/icons/ops-gitlab-ci.svg" width="17" height="17" alt="">GitLab CI/CD</a><a href="../grafana/"><img src="../../assets/icons/ops-grafana.svg" width="17" height="17" alt="">Grafana</a><a href="../helm/"><img src="../../assets/icons/ops-helm.svg" width="17" height="17" alt="">Helm</a><a href="../jenkins/"><img src="../../assets/icons/ops-jenkins.svg" width="17" height="17" alt="">Jenkins</a><a href="../kubernetes/"><img src="../../assets/icons/ops-kubernetes.svg" width="17" height="17" alt="">Kubernetes</a><a href="../nginx/"><img src="../../assets/icons/ops-nginx.svg" width="17" height="17" alt="">NGINX</a><a href="../opentelemetry/"><img src="../../assets/icons/ops-opentelemetry.svg" width="17" height="17" alt="">OpenTelemetry</a><a href="../opentofu/"><img src="../../assets/icons/ops-opentofu.svg" width="17" height="17" alt="">OpenTofu</a><a href="../podman/"><img src="../../assets/icons/ops-podman.svg" width="17" height="17" alt="">Podman</a><a href="../prometheus/" aria-current="page" class="current"><img src="../../assets/icons/ops-prometheus.svg" width="17" height="17" alt="">Prometheus</a><a href="../pulumi/"><img src="../../assets/icons/ops-pulumi.svg" width="17" height="17" alt="">Pulumi</a><a href="../terraform/"><img src="../../assets/icons/ops-terraform.svg" width="17" height="17" alt="">Terraform</a><a href="../traefik/"><img src="../../assets/icons/ops-traefik.svg" width="17" height="17" alt="">Traefik</a></details><details data-category="Cloud"><summary>Cloud<span>20</span></summary><a href="../linode/"><img src="../../assets/icons/cl-linode.svg" width="17" height="17" alt="">Akamai Linode</a><a href="../alibaba-cloud/"><img src="../../assets/icons/cl-alibaba-cloud.svg" width="17" height="17" alt="">Alibaba Cloud</a><a href="../aws/"><img src="../../assets/icons/cl-aws.svg" width="17" height="17" alt="">AWS</a><a href="../backblaze/"><img src="../../assets/icons/cl-backblaze.svg" width="17" height="17" alt="">Backblaze B2</a><a href="../cloudflare/"><img src="../../assets/icons/cl-cloudflare.svg" width="17" height="17" alt="">Cloudflare Workers</a><a href="../digitalocean/"><img src="../../assets/icons/cl-digitalocean.svg" width="17" height="17" alt="">DigitalOcean</a><a href="../firebase/"><img src="../../assets/icons/cl-firebase.svg" width="17" height="17" alt="">Firebase Hosting</a><a href="../google-cloud/"><img src="../../assets/icons/cl-google-cloud.svg" width="17" height="17" alt="">Google Cloud</a><a href="../hetzner/"><img src="../../assets/icons/cl-hetzner.svg" width="17" height="17" alt="">Hetzner Cloud</a><a href="../ibm-cloud/"><img src="../../assets/icons/cl-ibm-cloud.svg" width="17" height="17" alt="">IBM Cloud</a><a href="../azure/"><img src="../../assets/icons/cl-azure.svg" width="17" height="17" alt="">Microsoft Azure</a><a href="../netlify/"><img src="../../assets/icons/cl-netlify.svg" width="17" height="17" alt="">Netlify</a><a href="../openstack/"><img src="../../assets/icons/cl-openstack.svg" width="17" height="17" alt="">OpenStack</a><a href="../oracle-cloud/"><img src="../../assets/icons/cl-oracle-cloud.svg" width="17" height="17" alt="">Oracle Cloud Infrastructure</a><a href="../railway/"><img src="../../assets/icons/cl-railway.svg" width="17" height="17" alt="">Railway</a><a href="../render/"><img src="../../assets/icons/cl-render.svg" width="17" height="17" alt="">Render</a><a href="../snowflake/"><img src="../../assets/icons/cl-snowflake.svg" width="17" height="17" alt="">Snowflake</a><a href="../supabase/"><img src="../../assets/icons/cl-supabase.svg" width="17" height="17" alt="">Supabase</a><a href="../vercel/"><img src="../../assets/icons/cl-vercel.svg" width="17" height="17" alt="">Vercel</a><a href="../vultr/"><img src="../../assets/icons/cl-vultr.svg" width="17" height="17" alt="">Vultr</a></details><details data-category="AI Development"><summary>AI Development<span>25</span></summary><a href="../ai-agents/"><img src="../../assets/icons/cl-ai-agents.svg" width="17" height="17" alt="">AI Agents</a><a href="../ai-coding/"><img src="../../assets/icons/cl-ai-coding.svg" width="17" height="17" alt="">AI-Assisted Coding</a><a href="../claude/"><img src="../../assets/icons/ai-claude.svg" width="17" height="17" alt="">Claude API</a><a href="../claude-code/"><img src="../../assets/icons/ai-claude-code.svg" width="17" height="17" alt="">Claude Code</a><a href="../cursor/"><img src="../../assets/icons/ai-cursor.svg" width="17" height="17" alt="">Cursor</a><a href="../gemini/"><img src="../../assets/icons/ai-gemini.svg" width="17" height="17" alt="">Google Gemini API</a><a href="../gradio/"><img src="../../assets/icons/ai-gradio.svg" width="17" height="17" alt="">Gradio</a><a href="../hugging-face/"><img src="../../assets/icons/ai-hugging-face.svg" width="17" height="17" alt="">Hugging Face Transformers</a><a href="../keras/"><img src="../../assets/icons/ai-keras.svg" width="17" height="17" alt="">Keras</a><a href="../langchain/"><img src="../../assets/icons/ai-langchain.svg" width="17" height="17" alt="">LangChain</a><a href="../langgraph/"><img src="../../assets/icons/ai-langgraph.svg" width="17" height="17" alt="">LangGraph</a><a href="../mlflow/"><img src="../../assets/icons/ai-mlflow.svg" width="17" height="17" alt="">MLflow</a><a href="../mcp/"><img src="../../assets/icons/cl-mcp.svg" width="17" height="17" alt="">Model Context Protocol</a><a href="../n8n/"><img src="../../assets/icons/ai-n8n.svg" width="17" height="17" alt="">n8n</a><a href="../ollama/"><img src="../../assets/icons/ai-ollama.svg" width="17" height="17" alt="">Ollama</a><a href="../onnx/"><img src="../../assets/icons/ai-onnx.svg" width="17" height="17" alt="">ONNX Runtime</a><a href="../openai/"><img src="../../assets/icons/ai-openai.svg" width="17" height="17" alt="">OpenAI Responses API</a><a href="../opencv/"><img src="../../assets/icons/ai-opencv.svg" width="17" height="17" alt="">OpenCV</a><a href="../pytorch/"><img src="../../assets/icons/ai-pytorch.svg" width="17" height="17" alt="">PyTorch</a><a href="../qdrant/"><img src="../../assets/icons/ai-qdrant.svg" width="17" height="17" alt="">Qdrant</a><a href="../rag/"><img src="../../assets/icons/cl-rag.svg" width="17" height="17" alt="">Retrieval-Augmented Generation</a><a href="../scikit-learn/"><img src="../../assets/icons/ai-scikit-learn.svg" width="17" height="17" alt="">scikit-learn</a><a href="../streamlit/"><img src="../../assets/icons/ai-streamlit.svg" width="17" height="17" alt="">Streamlit</a><a href="../tensorflow/"><img src="../../assets/icons/ai-tensorflow.svg" width="17" height="17" alt="">TensorFlow</a><a href="../token-efficiency/"><img src="../../assets/icons/cl-token-efficiency.svg" width="17" height="17" alt="">Token Efficiency</a></details></div><div id="topiclinks" hidden><a href="#command-guide">Prometheus commands</a><a href="#prometheusyml">prometheus.yml</a><a href="#ref-1-practice-lab">Practice lab</a><a href="#ref-3-prometheus-reference">Prometheus reference</a><a href="#ref-4-getting-started">Getting started</a><a href="#ref-15-management-api">Management API</a><a href="#ref-20-storage">Storage</a><a href="#ref-29-alerting-rules">Alerting rules</a><a href="#ref-34-configuration-configuration">Configuration · Configuration</a><a href="#ref-41-recording-rules">Recording rules</a><a href="#ref-48-basics">Basics</a><a href="#ref-59-examples">Examples</a><a href="#ref-63-functions">Functions</a><a href="#ref-84-operators">Operators</a><a href="#ref-92-sources-and-reuse">Sources and reuse</a></div><small role="status" id="none" hidden data-i="noMatches">No matches.</small></aside>
+<div id="paper"><div class="banner">
+<a class="eyebrow" href="../../#cat-8"><img src="../../assets/icons/ops-prometheus.svg" alt="">DevOps Tools</a><h1>Prometheus Cheat Sheet<span>.</span></h1>
+<p>Scrape local metrics, inspect targets and calculate rates from counters with PromQL.</p>
+<div class="controls"><span class="filetag">HTML</span><a href="README.md"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M10 12.5 8 15l2 2.5" />
+  <path d="m14 12.5 2 2.5-2 2.5" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z" />
+</svg><span data-i="viewSource">View source</span></a><a href="prometheus-cheat-sheet.pdf" download><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <polyline points="7 10 12 15 17 10" />
+  <line x1="12" x2="12" y1="15" y2="3" />
+</svg>PDF</a><a download="prometheus-starter.zip" href="starter.zip">Starter ZIP</a><a href="reference-sources.zip" download>Sources</a><button id="share" data-i="copyLink">Copy link</button><button id="mark">Bookmark</button></div></div>
+
+<div id="docbody" class="markdown-body">
+<!-- POST BODY START -->
+<p>Scrape local metrics, inspect targets and calculate rates from counters with PromQL.</p>
+<section id="cli-reference"><h2 id="command-guide">Prometheus commands</h2><p>Use promtool from the same Prometheus distribution as the server. These examples assume a private local instance. Check configuration and rule tests before sending a reload. Query limits matter on high-cardinality systems.</p><p>Choose individual Bash examples by task. These are independent recipes, not a script to run in order. Replace sample names and IDs before use. Check covers inspection and diagnostics. Change includes local writes, service actions and deployments. Remove marks cleanup that can delete data. Verify the target and backups first.</p><p><a href="https://prometheus.io/docs/prometheus/latest/command-line/promtool/">Official reference</a> · 30 commands</p><div class="cli-jump"><a href="#cli-group-0">Validate and run</a><a href="#cli-group-1">Health and targets</a><a href="#cli-group-2">PromQL and maintenance</a></div><div class="cli-group"><h3 id="cli-group-0">Validate and run</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check server build information.</p><pre><code class="language-bash">prometheus --version</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check CLI compatibility.</p><pre><code class="language-bash">promtool --version</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Validate configuration and referenced files.</p><pre><code class="language-bash">promtool check config prometheus.yml</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check alert and recording rule syntax.</p><pre><code class="language-bash">promtool check rules alerts.yml</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Run rule unit tests against synthetic series.</p><pre><code class="language-bash">promtool test rules rules.test.yml</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Validate the web TLS and authentication file.</p><pre><code class="language-bash">promtool check web-config web.yml</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Lint a saved exposition sample.</p><pre><code class="language-bash">promtool check metrics &lt; metrics.txt</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Trace discovered labels for the node scrape job.</p><pre><code class="language-bash">promtool check service-discovery prometheus.yml node</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Start a foreground server with a separate data directory on an unused port.</p><pre><code class="language-bash">prometheus --config.file=prometheus.yml --storage.tsdb.path=./lab-tsdb --web.listen-address=127.0.0.1:9090 --storage.tsdb.retention.time=7d</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Set the local HTTP base for the remaining commands.</p><pre><code class="language-bash">export PROM=http://127.0.0.1:9090</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-1">Health and targets</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check whether the process responds.</p><pre><code class="language-bash">curl -fsS &quot;$PROM/-/healthy&quot;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Confirm readiness for queries.</p><pre><code class="language-bash">curl -fsS &quot;$PROM/-/ready&quot;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Verify which release is serving requests.</p><pre><code class="language-bash">curl -fsS &quot;$PROM/api/v1/status/buildinfo&quot;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Look for scrape errors and last scrape times.</p><pre><code class="language-bash">curl -fsS &quot;$PROM/api/v1/targets?state=active&quot;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect evaluation state.</p><pre><code class="language-bash">curl -fsS &quot;$PROM/api/v1/rules&quot;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Review pending and firing alerts.</p><pre><code class="language-bash">curl -fsS &quot;$PROM/api/v1/alerts&quot;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check discovered alert destinations.</p><pre><code class="language-bash">curl -fsS &quot;$PROM/api/v1/alertmanagers&quot;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> List job labels before filtering queries.</p><pre><code class="language-bash">curl -fsS &quot;$PROM/api/v1/label/job/values&quot;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Identify expensive metric names and labels.</p><pre><code class="language-bash">curl -fsS &quot;$PROM/api/v1/status/tsdb&quot;</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-2">PromQL and maintenance</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Find failing scrape targets. Missing targets require separate discovery checks.</p><pre><code class="language-bash">promtool query instant &quot;$PROM&quot; &#x27;up == 0&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Count observed targets by job.</p><pre><code class="language-bash">promtool query instant &quot;$PROM&quot; &#x27;count by (job) (up)&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Calculate request rates for an exported counter.</p><pre><code class="language-bash">promtool query instant &quot;$PROM&quot; &#x27;sum by (job) (rate(http_requests_total[5m]))&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Estimate pooled p95 latency from a classic histogram.</p><pre><code class="language-bash">promtool query instant &quot;$PROM&quot; &#x27;histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket[5m])))&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Collect instant results as JSON with proper URL encoding.</p><pre><code class="language-bash">curl -fsSG &quot;$PROM/api/v1/query&quot; --data-urlencode &#x27;query=sum(up) by (job)&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect fifteen minutes of data in thirty-second steps.</p><pre><code class="language-bash">curl -fsSG &quot;$PROM/api/v1/query_range&quot; --data-urlencode &#x27;query=up&#x27; --data &quot;start=$(($(date +%s)-900))&quot; --data &quot;end=$(date +%s)&quot; --data &#x27;step=30s&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> List blocks in an offline copy.</p><pre><code class="language-bash">promtool tsdb list ./offline-copy</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Analyze churn away from production storage.</p><pre><code class="language-bash">promtool tsdb analyze ./offline-copy</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Reload validated files only when the protected lifecycle endpoint was deliberately enabled.</p><pre><code class="language-bash">curl -fsS -X POST &quot;$PROM/-/reload&quot;</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Use the service reload action instead if the unit implements it.</p><pre><code class="language-bash">systemctl reload prometheus</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check the service log after configuration changes.</p><pre><code class="language-bash">journalctl -u prometheus -n 80 --no-pager</code></pre></div>
+</div></section>
+<h2 id="quick-reference">Quick reference</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>job_name</code></td>
+<td>Group of scrape targets</td>
+</tr>
+<tr>
+<td><code>up</code></td>
+<td>Last scrape success</td>
+</tr>
+<tr>
+<td><code>rate</code></td>
+<td>Per-second counter increase</td>
+</tr>
+<tr>
+<td><code>instance</code></td>
+<td>Target address label</td>
+</tr>
+</tbody></table>
+<h2 id="before-you-start">Before you start</h2>
+<p>Prometheus and promtool on the same host. Start in a new folder with port 9090 free. This example scrapes the server itself.</p>
+<p>Extract the Starter ZIP or save the files below with the indicated paths. Shell examples use a POSIX terminal.</p>
+<h2 id="starter-files">Starter files</h2>
+<h3 id="prometheusyml"><code>prometheus.yml</code></h3>
+<pre><code class="language-yaml">global:
+  scrape_interval: 5s
+  scrape_timeout: 3s
+scrape_configs:
+  - job_name: notes
+    static_configs:
+      - targets: ["127.0.0.1:9090"]
+        labels:
+          environment: local
+</code></pre>
+<h2 id="check-and-start-the-server">Check and start the server</h2>
+<pre><code class="language-bash">promtool check config prometheus.yml
+prometheus --config.file=prometheus.yml \
+  --storage.tsdb.path=./notes-data \
+  --web.listen-address=127.0.0.1:9090
+</code></pre>
+<p>Leave the process running. Open <code>/targets</code> on this server after two scrape intervals. The notes job should be UP with an environment label of local.</p>
+<h2 id="query-from-a-second-terminal">Query from a second terminal</h2>
+<pre><code class="language-bash">promtool query instant http://127.0.0.1:9090 'up{job="notes"}'
+promtool query instant http://127.0.0.1:9090 'sum by (job) (rate(prometheus_http_requests_total{job="notes"}[1m]))'
+</code></pre>
+<p>The first result should be 1. The second estimates requests per second across handlers. Apply rate to individual counters before summing so resets are handled per series.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<p><strong>Empty rate</strong> — Wait for several samples and check the raw metric name. A range needs at least two data points.</p>
+<p><strong>Target down</strong> — Read the target error. In a container, loopback refers to that container’s own network namespace.</p>
+<h2 id="further-reading">Further reading</h2>
+<p><a href="https://prometheus.io/docs/prometheus/latest/getting_started/">Prometheus documentation</a></p>
+
+<h2 id="ref-1-practice-lab">Practice lab</h2>
+<h3 id="ref-2-a-dashboard-shows-a-misleading-zero">A dashboard shows a misleading zero</h3>
+<p>Query the raw counter, the target health series and the calculated rate independently. Widen the range until several scrapes are present. Compare rate before aggregation with aggregation before rate after one target restarts. Missing observations need their own alert.</p>
+<h2 id="ref-3-prometheus-reference">Prometheus reference</h2>
+<p>The following sections adapt project documentation. Examples are independent excerpts and may require the surrounding setup in their linked sources.</p>
+<h2 id="ref-4-getting-started">Getting started</h2>
+<p><a href="https://github.com/prometheus/prometheus/blob/main/docs/getting_started.md">Source · prometheus/prometheus</a></p>
+<p>This guide is a "Hello World"-style tutorial which shows how to install, configure, and use a simple Prometheus instance. You will download and run Prometheus locally, configure it to scrape itself and an example application, then work with queries, rules, and graphs to use collected time series data.</p>
+<h3 id="ref-5-downloading-and-running-prometheus">Downloading and running Prometheus</h3>
+<p>Download the latest release of Prometheus for your platform, then extract and run it:</p>
+<pre><code class="language-bash">tar xvfz prometheus-*.tar.gz
+cd prometheus-*/
+</code></pre>
+<p>Before starting Prometheus, let's configure it.</p>
+<h3 id="ref-6-configuring-prometheus-to-monitor-itself">Configuring Prometheus to monitor itself</h3>
+<p>Prometheus collects metrics from <em>targets</em> by scraping metrics HTTP endpoints. Since Prometheus exposes data in the same manner about itself, it can also scrape and monitor its own health.</p>
+<p>While a Prometheus server that collects only data about itself is not very useful, it is a good starting example. Save the following basic Prometheus configuration as a file named <code>prometheus.yml</code>:</p>
+<pre><code class="language-yaml">global:
+  scrape_interval:     15s # By default, scrape targets every 15 seconds.
+
+  # Attach these labels to any time series or alerts when communicating with
+  # external systems (federation, remote storage, Alertmanager).
+  external_labels:
+    monitor: 'codelab-monitor'
+
+# A scrape configuration containing exactly one endpoint to scrape:
+# Here it's Prometheus itself.
+scrape_configs:
+  # The job name is added as a label `job=&lt;job_name&gt;` to any timeseries scraped from this config.
+  - job_name: 'prometheus'
+
+    # Override the global default and scrape targets from this job every 5 seconds.
+    scrape_interval: 5s
+
+    static_configs:
+      - targets: ['localhost:9090']
+</code></pre>
+<p>For a complete specification of configuration options, see the configuration documentation.</p>
+<h3 id="ref-7-starting-prometheus">Starting Prometheus</h3>
+<p>To start Prometheus with your newly created configuration file, change to the directory containing the Prometheus binary and run:</p>
+<pre><code class="language-bash"># Start Prometheus.
+# By default, Prometheus stores its database in ./data (flag --storage.tsdb.path).
+./prometheus --config.file=prometheus.yml
+</code></pre>
+<p>Prometheus should start up. You should also be able to browse to a status page about itself at localhost:9090. Give it a couple of seconds to collect data about itself from its own HTTP metrics endpoint.</p>
+<p>You can also verify that Prometheus is serving metrics about itself by navigating to its metrics endpoint: localhost:9090/metrics</p>
+<h3 id="ref-8-using-the-expression-browser">Using the expression browser</h3>
+<p>Let us explore data that Prometheus has collected about itself. To use Prometheus's built-in expression browser, navigate to and choose the "Graph" tab.</p>
+<p>As you can gather from localhost:9090/metrics, one metric that Prometheus exports about itself is named <code>prometheus_target_interval_length_seconds</code> (the actual amount of time between target scrapes). Enter the below into the expression console and then click "Execute":</p>
+<pre><code>prometheus_target_interval_length_seconds
+</code></pre>
+<p>This should return a number of different time series (along with the latest value recorded for each), each with the metric name <code>prometheus_target_interval_length_seconds</code>, but with different labels. These labels designate different latency percentiles and target group intervals.</p>
+<p>If we are interested only in 99th percentile latencies, we could use this query:</p>
+<pre><code>prometheus_target_interval_length_seconds{quantile="0.99"}
+</code></pre>
+<p>To count the number of returned time series, you could write:</p>
+<pre><code>count(prometheus_target_interval_length_seconds)
+</code></pre>
+<p>For more about the expression language, see the expression language documentation.</p>
+<h3 id="ref-9-using-the-graphing-interface">Using the graphing interface</h3>
+<p>To graph expressions, navigate to and use the "Graph" tab.</p>
+<p>For example, enter the following expression to graph the per-second rate of chunks being created in the self-scraped Prometheus:</p>
+<pre><code>rate(prometheus_tsdb_head_chunks_created_total[1m])
+</code></pre>
+<p>Experiment with the graph range parameters and other settings.</p>
+<h3 id="ref-10-starting-up-some-sample-targets">Starting up some sample targets</h3>
+<p>Let's add additional targets for Prometheus to scrape.</p>
+<h3 id="ref-11-configure-prometheus-to-monitor-the-sample-targets">Configure Prometheus to monitor the sample targets</h3>
+<p>Now we will configure Prometheus to scrape these new targets. Let's group all three endpoints into one job called <code>node</code>. We will imagine that the first two endpoints are production targets, while the third one represents a canary instance. To model this in Prometheus, we can add several groups of endpoints to a single job, adding extra labels to each group of targets. In this example, we will add the <code>group="production"</code> label to the first group of targets, while adding <code>group="canary"</code> to the second.</p>
+<p>To achieve this, add the following job definition to the <code>scrape_configs</code> section in your <code>prometheus.yml</code> and restart your Prometheus instance:</p>
+<pre><code class="language-yaml">scrape_configs:
+  - job_name:       'node'
+
+    # Override the global default and scrape targets from this job every 5 seconds.
+    scrape_interval: 5s
+
+    static_configs:
+      - targets: ['localhost:8080', 'localhost:8081']
+        labels:
+          group: 'production'
+
+      - targets: ['localhost:8082']
+        labels:
+          group: 'canary'
+</code></pre>
+<p>Go to the expression browser and verify that Prometheus now has information about time series that these example endpoints expose, such as <code>node_cpu_seconds_total</code>.</p>
+<p>To check that Prometheus is scraping the new targets, go to localhost:9090/targets, or open the Status menu and select Target health. Under the <code>node</code> job you should see the three endpoints, each with a state of <code>UP</code>. Following the configuration above, <code>localhost:8080</code> and <code>localhost:8081</code> are labeled <code>group="production"</code> and <code>localhost:8082</code> is labeled <code>group="canary"</code>. If an endpoint shows <code>DOWN</code>, make sure the corresponding Node Exporter is still running on that port.</p>
+<p>To browse every metric name that is currently available, open the query options menu (the three-dots button to the right of the expression input) and select Explore metrics.</p>
+<h3 id="ref-12-configure-rules-for-aggregating-scraped-data-into-new-time-s">Configure rules for aggregating scraped data into new time series</h3>
+<p>Try graphing this expression.</p>
+<p>Restart Prometheus with the new configuration and verify that a new time series with the metric name <code>job_instance_mode:node_cpu_seconds:avg_rate5m</code> is now available by querying it through the expression browser or graphing it.</p>
+<h3 id="ref-13-reloading-configuration">Reloading configuration</h3>
+<p>As mentioned in the configuration documentation a Prometheus instance can have its configuration reloaded without restarting the process by using the SIGHUP signal. If you're running on Linux this can be performed by using kill -s SIGHUP , replacing  with your Prometheus process ID.</p>
+<h3 id="ref-14-shutting-down-your-instance-gracefully">Shutting down your instance gracefully</h3>
+<p>While Prometheus does have recovery mechanisms in the case that there is an abrupt process failure it is recommended to use signals or interrupts for a clean shutdown of a Prometheus instance. On Linux, this can be done by sending the <code>SIGTERM</code> or <code>SIGINT</code> signals to the Prometheus process. For example, you can use <code>kill -s </code>, replacing <code>with the signal name and</code> with the Prometheus process ID. Alternatively, you can press the interrupt character at the controlling terminal, which by default is <code>^C</code> (Control-C).</p>
+<h2 id="ref-15-management-api">Management API</h2>
+<p><a href="https://github.com/prometheus/prometheus/blob/main/docs/management_api.md">Source · prometheus/prometheus</a></p>
+<p>Prometheus provides a set of management APIs to facilitate automation and integration.</p>
+<h3 id="ref-16-health-check">Health check</h3>
+<p>This endpoint always returns 200 and should be used to check Prometheus health.</p>
+<h3 id="ref-17-readiness-check">Readiness check</h3>
+<p>This endpoint returns 200 when Prometheus is ready to serve traffic (i.e. respond to queries).</p>
+<h3 id="ref-18-reload">Reload</h3>
+<p>This endpoint triggers a reload of the Prometheus configuration and rule files. It's disabled by default and can be enabled via the <code>--web.enable-lifecycle</code> flag.</p>
+<p>Alternatively, a configuration reload can be triggered by sending a <code>SIGHUP</code> to the Prometheus process.</p>
+<h3 id="ref-19-quit">Quit</h3>
+<p>This endpoint triggers a graceful shutdown of Prometheus. It's disabled by default and can be enabled via the <code>--web.enable-lifecycle</code> flag.</p>
+<p>Alternatively, a graceful shutdown can be triggered by sending a <code>SIGTERM</code> to the Prometheus process.</p>
+<h2 id="ref-20-storage">Storage</h2>
+<p><a href="https://github.com/prometheus/prometheus/blob/main/docs/storage.md">Source · prometheus/prometheus</a></p>
+<p>Prometheus includes a local on-disk time series database, but also optionally integrates with remote storage systems.</p>
+<h3 id="ref-21-local-storage">Local storage</h3>
+<p>Prometheus's local time series database stores data in a custom, highly efficient format on local storage.</p>
+<h3 id="ref-22-on-disk-layout">On-disk layout</h3>
+<p>Ingested samples are grouped into two-hour blocks. Each block consists of a directory that contains a chunks subdirectory with all the time series samples for that time window, a metadata file, and an index file (which maps metric names and labels to the time series in the chunks directory). The samples in the chunks directory are organized into one or more segment files, each up to 512 MB by default. When series are deleted via the API, the deletion records are stored in separate tombstone files rather than being immediately removed from the chunk segments.</p>
+<p>The current block for incoming samples is kept in memory and is not fully persisted. It is secured against crashes by a write-ahead log (WAL) that can be replayed when the Prometheus server restarts. Write-ahead log files are stored in the <code>wal</code> directory in 128MB segments. These files contain raw data that has not yet been compacted; thus they are significantly larger than regular block files. Prometheus will retain a minimum of three write-ahead log files. High-traffic servers may retain more than three WAL files in order to keep at least two hours of raw data.</p>
+<p>Note that a limitation of local storage is that it is not clustered or replicated. Thus, it is not arbitrarily scalable or durable in the face of drive or node outages and should be managed like any other single node database. With proper architecture, it is possible to retain years of data in local storage.</p>
+<p>Snapshots are recommended for backups. Backups made without snapshots run the risk of losing data that was recorded since the last TSDB block was created, which typically happens every two hours, covering the last three hours of samples. Excluding the WAL files (the <code>chunks_head/</code>, <code>wal/</code>, and <code>wbl/</code> directories in <code>storage.tsdb.path</code>) on backup or restore will ensure a coherent backup, in any case, at the cost of losing the time range covered by the WAL files.</p>
+<p>Alternatively, external storage may be used via the remote read/write APIs. Careful evaluation is required for these systems as they vary greatly in durability, performance, and efficiency.</p>
+<p>For further details on file format, see TSDB format.</p>
+<h3 id="ref-23-compaction">Compaction</h3>
+<p>The initial two-hour blocks are eventually compacted into longer blocks in the background.</p>
+<p>Compaction will create larger blocks containing data spanning up to 10% of the retention time, or 31 days, whichever is smaller. Because both the source blocks and the new compacted block must coexist on disk, on-disk size can briefly exceed <code>storage.tsdb.retention.size</code>; the excess is released when the next retention cleanup removes the source blocks.</p>
+<h3 id="ref-24-operational-aspects">Operational aspects</h3>
+<p><code>--storage.tsdb.path</code>: Where Prometheus writes its database. Defaults to <code>data/</code>.</p>
+<p><code>--storage.tsdb.retention.time</code>: How long to retain samples in storage. If neither this flag nor <code>storage.tsdb.retention.size</code> is set, the retention time defaults to <code>15d</code>. Supported units: y, w, d, h, m, s, ms.</p>
+<p><code>--storage.tsdb.retention.size</code>: The maximum number of bytes of storage blocks to retain. The oldest data will be removed first. Defaults to <code>0</code> or disabled. Units supported: B, KB, MB, GB, TB, PB, EB. Ex: "512MB". Based on powers-of-2, so 1KB is 1024B. Only the persistent blocks are deleted to honor this retention although WAL and m-mapped chunks are counted in the total size. So the minimum requirement for the disk is the peak space taken by the <code>wal</code> (the WAL and Checkpoint) and <code>chunks_head</code> (m-mapped Head chunks) directory combined (peaks every 2 hours).</p>
+<p><code>--storage.tsdb.wal-compression</code>: Enables compression of the write-ahead log (WAL). Depending on your data, you can expect the WAL size to be halved with little extra CPU load. This flag was introduced in 2.11.0 and enabled by default in 2.20.0. Note that once enabled, downgrading Prometheus to a version below 2.11.0 will require deleting the WAL.</p>
+<p>Prometheus stores an average of only 1-2 bytes per sample. Thus, to plan the capacity of a Prometheus server, you can use the rough formula:</p>
+<pre><code>needed_disk_space = retention_time_seconds * ingested_samples_per_second * bytes_per_sample
+</code></pre>
+<p>To lower the rate of ingested samples, you can either reduce the number of time series you scrape (fewer targets or fewer series per target), or you can increase the scrape interval. However, reducing the number of series is likely more effective, due to compression of samples within a series.</p>
+<p>If your local storage becomes corrupted to the point where Prometheus will not start it is recommended to backup the storage directory and restore the corrupted block directories from your backups. If you do not have backups the last resort is to remove the corrupted files. For example you can try removing individual block directories or the write-ahead-log (WAL) files. Note that this means losing the data for the time range those blocks or WAL covers.</p>
+<p>CAUTION: Non-POSIX compliant filesystems are not supported for Prometheus' local storage as unrecoverable corruptions may happen. NFS filesystems (including AWS's EFS) are not supported. NFS could be POSIX-compliant, but most implementations are not. It is strongly recommended to use a local filesystem for reliability.</p>
+<p>If both time and size retention policies are specified, whichever triggers first will be used.</p>
+<p>Expired block cleanup happens in the background. It may take up to two hours to remove expired blocks. Blocks must be fully expired before they are removed.</p>
+<h3 id="ref-25-right-sizing-retention-size">Right-Sizing Retention Size</h3>
+<p>If you are utilizing <code>storage.tsdb.retention.size</code> to set a size limit, you will want to consider the right size for this value relative to the storage you have allocated for Prometheus. It is wise to reduce the retention size to provide a buffer, ensuring that older entries will be removed before the allocated storage for Prometheus becomes full.</p>
+<p>At present, we recommend setting the retention size to, at most, 80-85% of your allocated Prometheus disk space. The remaining 15-20% buffer covers the temporary extra space required by in-progress compactions (see Compaction), which keep both the source blocks and the newly compacted block on disk at the same time before the old blocks are removed.</p>
+<h3 id="ref-26-monitoring-wal-disk-usage">Monitoring WAL disk usage</h3>
+<p>Track <code>prometheus_tsdb_wal_storage_size_bytes</code>, which measures the WAL directory including checkpoints, alongside free space on the filesystem that holds <code>storage.tsdb.path</code>.</p>
+<p><code>prometheus_tsdb_compactions_failed_total</code>: failed head compactions prevent WAL truncation from running.</p>
+<p><code>prometheus_tsdb_checkpoint_deletions_failed_total</code>: failed deletion of old checkpoints leaves leftover checkpoints that continue to increase <code>prometheus_tsdb_wal_storage_size_bytes</code>.</p>
+<h3 id="ref-27-remote-storage-integrations">Remote storage integrations</h3>
+<p>Prometheus's local storage is limited to a single node's scalability and durability. Instead of trying to solve clustered storage in Prometheus itself, Prometheus offers a set of interfaces that allow integrating with remote storage systems.</p>
+<h3 id="ref-28-overview">Overview</h3>
+<p>Prometheus can write samples that it ingests to a remote URL in a Remote Write format.</p>
+<p>Prometheus can receive samples from other clients in a Remote Write format.</p>
+<p>Prometheus can read (back) sample data from a remote URL in a Remote Read format.</p>
+<p>Prometheus can return sample data requested by clients in a Remote Read format.</p>
+<p>The remote read and write protocols both use a snappy-compressed protocol buffer encoding over HTTP. The Remote Write 2.0 receiver also accepts <code>gzip</code> and <code>zstd</code> <code>Content-Encoding</code> values. The read protocol is not yet considered as stable API.</p>
+<p>The write protocol has a stable specification for 1.0 version and experimental specification for 2.0 version, both supported by Prometheus server.</p>
+<p>Note that on the read path, Prometheus only fetches raw series data for a set of label selectors and time ranges from the remote end. All PromQL evaluation on the raw data still happens in Prometheus itself. This means that remote read queries have some scalability limit, since all necessary data needs to be loaded into the querying Prometheus server first and then processed there. However, supporting fully distributed evaluation of PromQL was deemed infeasible for the time being.</p>
+<p>Prometheus also serves both protocols. The built-in remote write receiver can be enabled by setting the <code>--web.enable-remote-write-receiver</code> command line flag. When enabled, the remote write receiver endpoint is <code>/api/v1/write</code>. The remote read endpoint is available on <code>/api/v1/read</code>.</p>
+<h2 id="ref-29-alerting-rules">Alerting rules</h2>
+<p><a href="https://github.com/prometheus/prometheus/blob/main/docs/configuration/alerting_rules.md">Source · prometheus/prometheus</a></p>
+<p>Alerting rules allow you to define alert conditions based on Prometheus expression language expressions and to send notifications about firing alerts to an external service. Whenever the alert expression results in one or more vector elements at a given point in time, the alert counts as active for these elements' label sets.</p>
+<h3 id="ref-30-defining-alerting-rules">Defining alerting rules</h3>
+<p>Alerting rules are configured in Prometheus in the same way as recording rules.</p>
+<p>An example rules file with an alert would be:</p>
+<pre><code class="language-yaml">groups:
+- name: example
+  labels:
+    team: myteam
+  rules:
+  - alert: HighRequestLatency
+    expr: job:request_latency_seconds:mean5m{job="myjob"} &gt; 0.5
+    for: 10m
+    keep_firing_for: 5m
+    labels:
+      severity: page
+    annotations:
+      summary: High request latency
+</code></pre>
+<p>The optional <code>for</code> clause causes Prometheus to wait for a certain duration between first encountering a new expression output vector element and counting an alert as firing for this element. In this case, Prometheus will check that the alert continues to be active during each evaluation for 10 minutes before firing the alert. Elements that are active, but not firing yet, are in the pending state. Alerting rules without the <code>for</code> clause will become active on the first evaluation.</p>
+<p>There is also an optional <code>keep_firing_for</code> clause that tells Prometheus to keep this alert firing for the specified duration after the firing condition was last met. This can be used to prevent situations such as flapping alerts, false resolutions due to lack of data loss, etc. Alerting rules without the <code>keep_firing_for</code> clause will deactivate on the first evaluation where the condition is not met (assuming any optional <code>for</code> duration described above has been satisfied).</p>
+<p>The <code>labels</code> clause allows specifying a set of additional labels to be attached to the alert. Any existing conflicting labels will be overwritten. The label values can be templated. Reserved metric schema labels (<code>name</code>, <code>type</code>, <code>unit</code>) from the rule expression or <code>labels</code> are stripped from alerts and from the synthetic <code>ALERTS</code> and <code>ALERTS_FOR_STATE</code> series. When <code>--enable-feature=type-and-unit-labels</code> or <code>--enable-feature=metadata-wal-records</code> is enabled, <code>ALERTS</code> and <code>ALERTS_FOR_STATE</code> are recorded as <code>gauge</code> metrics.</p>
+<p>The <code>annotations</code> clause specifies a set of informational labels that can be used to store longer additional information such as alert descriptions or runbook links. The annotation values can be templated.</p>
+<h3 id="ref-31-templating">Templating</h3>
+<p>Label and annotation values can be templated using console templates. The <code>$labels</code> variable holds the label key/value pairs of an alert instance. The configured external labels can be accessed via the <code>$externalLabels</code> variable. The <code>$value</code> variable holds the evaluated value of an alert instance.</p>
+<h3 id="ref-32-inspecting-alerts-during-runtime">Inspecting alerts during runtime</h3>
+<p>To manually inspect which alerts are active (pending or firing), navigate to the "Alerts" tab of your Prometheus instance. This will show you the exact label sets for which each defined alert is currently active.</p>
+<p>For pending and firing alerts, Prometheus also stores synthetic time series of the form <code>ALERTS{alertname="", alertstate="", }</code>. The sample value is set to <code>1</code> as long as the alert is in the indicated active (pending or firing) state, and the series is marked stale when this is no longer the case.</p>
+<h3 id="ref-33-sending-alert-notifications">Sending alert notifications</h3>
+<p>Prometheus's alerting rules are good at figuring what is broken <em>right now</em>, but they are not a fully-fledged notification solution. Another layer is needed to add summarization, notification rate limiting, silencing and alert dependencies on top of the simple alert definitions. In Prometheus's ecosystem, the Alertmanager takes on this role. Thus, Prometheus may be configured to periodically send information about alert states to an Alertmanager instance, which then takes care of dispatching the right notifications. Prometheus can be configured to automatically discover available Alertmanager instances through its service discovery integrations.</p>
+<h2 id="ref-34-configuration-configuration">Configuration · Configuration</h2>
+<p><a href="https://github.com/prometheus/prometheus/blob/main/docs/configuration/configuration.md">Source · prometheus/prometheus</a></p>
+<h3 id="ref-35-configuration">Configuration</h3>
+<p>Prometheus is configured via command-line flags and a configuration file. While the command-line flags configure immutable system parameters (such as storage locations, amount of data to keep on disk and in memory, etc.), the configuration file defines everything related to scraping jobs and their instances, as well as which rule files to load.</p>
+<p>To view all available command-line flags, run <code>./prometheus -h</code>.</p>
+<p>Prometheus can reload its configuration at runtime. If the new configuration is not well-formed, the changes will not be applied. A configuration reload is triggered by sending a <code>SIGHUP</code> to the Prometheus process or sending a HTTP POST request to the <code>/-/reload</code> endpoint (when the <code>--web.enable-lifecycle</code> flag is enabled). This will also reload any configured rule files.</p>
+<h3 id="ref-36-configuration-file">Configuration file</h3>
+<p>To specify which configuration file to load, use the <code>--config.file</code> flag.</p>
+<p>The file is written in YAML format, defined by the scheme described below. Brackets indicate that a parameter is optional. For non-list parameters the value is set to the specified default.</p>
+<p>The other placeholders are specified separately.</p>
+<p>A valid example file can be found here.</p>
+<p>The global configuration specifies parameters that are valid in all other configuration contexts. They also serve as defaults for other configuration sections.</p>
+<p>A <code>scrape_config</code> section specifies a set of targets and parameters describing how to scrape them. In the general case, one scrape configuration specifies a single job. In advanced configurations, this may change.</p>
+<p>Targets may be statically configured via the <code>static_configs</code> parameter or dynamically discovered using one of the supported service-discovery mechanisms.</p>
+<p>Additionally, <code>relabel_configs</code> allow advanced modifications to any target and its labels before scraping.</p>
+<p>Where  must be unique across all scrape configurations.</p>
+<p>A <code>http_config</code> allows configuring HTTP requests.</p>
+<p>A <code>tls_config</code> allows configuring TLS connections.</p>
+<p>OAuth 2.0 authentication using the client credentials or password grant type. Prometheus fetches an access token from the specified endpoint with the given client access and credentials.</p>
+<p>AWS SD configurations allow retrieving scrape targets from AWS services. This is a unified service discovery that supports multiple AWS service types through the <code>role</code> parameter.</p>
+<h3 id="ref-37-ec2">ec2</h3>
+<p>The <code>ec2</code> role discovers targets from AWS EC2 instances. The private IP address is used by default, but may be changed to the public IP address with relabeling.</p>
+<p><code>__meta_ec2_ami</code>: the EC2 Amazon Machine Image</p>
+<p><code>__meta_ec2_architecture</code>: the architecture of the instance</p>
+<p><code>__meta_ec2_availability_zone</code>: the availability zone in which the instance is running</p>
+<p><code>__meta_ec2_availability_zone_id</code>: the availability zone ID in which the instance is running (requires <code>ec2:DescribeAvailabilityZones</code>)</p>
+<p><code>__meta_ec2_instance_lifecycle</code>: the lifecycle of the EC2 instance, set only for 'spot' or 'scheduled' instances, absent otherwise</p>
+<p><code>__meta_ec2_instance_state</code>: the state of the EC2 instance</p>
+<p><code>__meta_ec2_instance_type</code>: the type of the EC2 instance</p>
+<p><code>__meta_ec2_ipv6_addresses</code>: comma separated list of IPv6 addresses assigned to the instance's network interfaces, if present</p>
+<p><code>__meta_ec2_owner_id</code>: the ID of the AWS account that owns the EC2 instance</p>
+<p><code>__meta_ec2_platform</code>: the Operating System platform, set to 'windows' on Windows servers, absent otherwise</p>
+<p><code>__meta_ec2_default_ipv6_address</code>: the first primary IPv6 address found if present, otherwise first non-primary IPv6 address, if present</p>
+<p><code>__meta_ec2_primary_ipv6_addresses</code>: comma separated list of the Primary IPv6 addresses of the instance, if present. The list is ordered based on the position of each corresponding network interface in the attachment order.</p>
+<p><code>__meta_ec2_primary_subnet_id</code>: the subnet ID of the primary network interface, if available</p>
+<p><code>__meta_ec2_private_dns_name</code>: the private DNS name of the instance, if available</p>
+<p><code>__meta_ec2_private_ip</code>: the private IP address of the instance, if present</p>
+<p><code>__meta_ec2_public_dns_name</code>: the public DNS name of the instance, if available</p>
+<p><code>__meta_ec2_public_ip</code>: the public IP address of the instance, if available</p>
+<p><code>__meta_ec2_region</code>: the region of the instance</p>
+<p><code>__meta_ec2_subnet_id</code>: comma separated list of subnets IDs in which the instance is running, if available</p>
+<p><code>__meta_ec2_tag_</code>: each tag value of the instance</p>
+<p><code>__meta_ec2_vpc_id</code>: the ID of the VPC in which the instance is running, if available</p>
+<h3 id="ref-38-lightsail">lightsail</h3>
+<p>The <code>lightsail</code> role discovers targets from AWS Lightsail instances. The private IP address is used by default, but may be changed to the public IP address with relabeling.</p>
+<p><code>__meta_lightsail_availability_zone</code>: the availability zone in which the instance is running</p>
+<p><code>__meta_lightsail_blueprint_id</code>: the Lightsail blueprint ID</p>
+<p><code>__meta_lightsail_bundle_id</code>: the Lightsail bundle ID</p>
+<p><code>__meta_lightsail_instance_name</code>: the name of the Lightsail instance</p>
+<p><code>__meta_lightsail_instance_state</code>: the state of the Lightsail instance</p>
+<p><code>__meta_lightsail_instance_support_code</code>: the support code of the Lightsail instance</p>
+<p><code>__meta_lightsail_ipv6_addresses</code>: comma separated list of IPv6 addresses assigned to the instance's network interfaces, if present</p>
+<p><code>__meta_lightsail_private_ip</code>: the private IP address of the instance</p>
+<p><code>__meta_lightsail_public_ip</code>: the public IP address of the instance, if available</p>
+<p><code>__meta_lightsail_region</code>: the region of the instance</p>
+<p><code>__meta_lightsail_tag_</code>: each tag value of the instance</p>
+<h3 id="ref-39-ecs">ecs</h3>
+<p>The <code>ecs</code> role discovers targets from AWS ECS containers.</p>
+<p>awsvpc mode (Fargate and EC2 with ENI): Uses the task's private IP address from its elastic network interface</p>
+<p>bridge mode (EC2): Uses the EC2 host instance's private IP address</p>
+<p>host mode (EC2): Uses the EC2 host instance's private IP address</p>
+<p>The private IP address is used by default, but may be changed to the public IP address with relabeling.</p>
+<p><code>ecs:DescribeContainerInstances</code> (required for EC2 launch type tasks)</p>
+<p><code>ec2:DescribeInstances</code> (required for EC2 launch type tasks)</p>
+<p><code>ec2:DescribeNetworkInterfaces</code> (required to get public IP for awsvpc mode tasks)</p>
+<p><code>__meta_ecs_cluster</code>: the name of the ECS cluster</p>
+<p><code>__meta_ecs_cluster_arn</code>: the ARN of the ECS cluster</p>
+<p><code>__meta_ecs_service</code>: the name of the ECS service</p>
+<p><code>__meta_ecs_service_arn</code>: the ARN of the ECS service</p>
+<p><code>__meta_ecs_service_status</code>: the status of the ECS service</p>
+<p><code>__meta_ecs_task_group</code>: the ECS task group (typically service:service-name)</p>
+<p><code>__meta_ecs_task_arn</code>: the ARN of the ECS task</p>
+<p><code>__meta_ecs_task_definition</code>: the ARN of the ECS task definition</p>
+<p><code>__meta_ecs_ip_address</code>: the private IP address of the task</p>
+<p><code>__meta_ecs_launch_type</code>: the launch type of the task (EC2 or Fargate)</p>
+<p><code>__meta_ecs_desired_status</code>: the desired status of the task</p>
+<p><code>__meta_ecs_last_status</code>: the last known status of the task</p>
+<p><code>__meta_ecs_health_status</code>: the health status of the task</p>
+<p><code>__meta_ecs_platform_family</code>: the platform family (e.g., Linux, Windows)</p>
+<p><code>__meta_ecs_subnet_id</code>: the subnet ID where the task is running</p>
+<p><code>__meta_ecs_availability_zone</code>: the availability zone where the task is running</p>
+<p><code>__meta_ecs_public_ip</code>: the public IP address (from ENI for awsvpc mode, from EC2 instance for bridge/host mode), if available</p>
+<p><code>__meta_ecs_network_mode</code>: the network mode of the task (awsvpc or bridge)</p>
+<p><code>__meta_ecs_container_instance_arn</code>: the ARN of the container instance (EC2 launch type only)</p>
+<p><code>__meta_ecs_ec2_instance_id</code>: the EC2 instance ID (EC2 launch type only)</p>
+<p><code>__meta_ecs_ec2_instance_type</code>: the EC2 instance type (EC2 launch type only)</p>
+<p><code>__meta_ecs_ec2_instance_private_ip</code>: the private IP address of the EC2 instance (EC2 launch type only)</p>
+<p><code>__meta_ecs_ec2_instance_public_ip</code>: the public IP address of the EC2 instance, if available (EC2 launch type only)</p>
+<p><code>__meta_ecs_tag_cluster_</code>: each cluster tag value, keyed by tag name</p>
+<p><code>__meta_ecs_tag_service_</code>: each service tag value, keyed by tag name</p>
+<p><code>__meta_ecs_tag_task_</code>: each task tag value, keyed by tag name</p>
+<p><code>__meta_ecs_tag_ec2_</code>: each EC2 instance tag value, keyed by tag name (EC2 launch type only)</p>
+<h3 id="ref-40-msk">msk</h3>
+<p>The <code>msk</code> role discovers targets from AWS MSK (Managed Streaming for Apache Kafka) provisioned clusters.</p>
+<p>This service discovery only works with provisioned clusters. Serverless clusters are not supported as they do not expose individual broker nodes.</p>
+<p>Broker nodes: Kafka broker instances (supports both ZooKeeper-based and KRaft-based clusters)</p>
+<p>KRaft Controller nodes: Controller instances (KRaft-based clusters only)</p>
+<p>JMX Exporter: Available on both broker and KRaft controller nodes (when enabled)</p>
+<p>Node Exporter: Available on broker nodes only (when enabled)</p>
+<p><code>__meta_msk_cluster_name</code>: the name of the MSK cluster</p>
+<p><code>__meta_msk_cluster_arn</code>: the ARN of the MSK cluster</p>
+<p><code>__meta_msk_cluster_state</code>: the state of the MSK cluster (e.g., ACTIVE, CREATING, DELETING)</p>
+<p><code>__meta_msk_cluster_type</code>: the type of the MSK cluster (always PROVISIONED, as serverless clusters are skipped)</p>
+<p><code>__meta_msk_cluster_version</code>: the current version of the MSK cluster</p>
+<p><code>__meta_msk_cluster_kafka_version</code>: the Kafka version running on the cluster</p>
+<p><code>__meta_msk_cluster_jmx_exporter_enabled</code>: whether JMX exporter is enabled on the cluster; this label is absent (not <code>false</code>) when Open Monitoring is not enabled on the cluster</p>
+<p><code>__meta_msk_cluster_configuration_arn</code>: the ARN of the MSK configuration; this label is absent when the cluster is not using custom config</p>
+<p><code>__meta_msk_cluster_configuration_revision</code>: the revision of the MSK configuration; this label is absent when the cluster is not using custom config</p>
+<p><code>__meta_msk_cluster_tag_</code>: each cluster tag value, keyed by tag name</p>
+<p><code>__meta_msk_node_type</code>: the type of the node (BROKER or CONTROLLER)</p>
+<p><code>__meta_msk_node_arn</code>: the ARN of the node</p>
+<p><code>__meta_msk_node_added_time</code>: the time the node was added to the cluster</p>
+<p><code>__meta_msk_node_instance_type</code>: the instance type of the node</p>
+<p><code>__meta_msk_node_attached_eni</code>: the ID of the attached ENI</p>
+<p><code>__meta_msk_broker_id</code>: the broker ID (broker nodes only)</p>
+<p><code>__meta_msk_broker_endpoint_index</code>: the index of the broker endpoint (broker nodes only)</p>
+<p><code>__meta_msk_broker_client_subnet</code>: the client subnet of the broker (broker nodes only)</p>
+<p><code>__meta_msk_broker_client_vpc_ip</code>: the VPC IP address of the broker (broker nodes only)</p>
+<p><code>__meta_msk_broker_node_exporter_enabled</code>: whether node exporter is enabled on brokers (broker nodes only); this label is absent (not <code>false</code>) when Open Monitoring is not enabled on the cluster</p>
+<h2 id="ref-41-recording-rules">Recording rules</h2>
+<p><a href="https://github.com/prometheus/prometheus/blob/main/docs/configuration/recording_rules.md">Source · prometheus/prometheus</a></p>
+<h3 id="ref-42-configuring-rules">Configuring rules</h3>
+<p>Prometheus supports two types of rules which may be configured and then evaluated at regular intervals: recording rules and alerting rules. To include rules in Prometheus, create a file containing the necessary rule statements and have Prometheus load the file via the <code>rule_files</code> field in the Prometheus configuration. Rule files use YAML.</p>
+<p>The rule files can be reloaded at runtime by sending <code>SIGHUP</code> to the Prometheus process. The changes are only applied if all rule files are well-formatted.</p>
+<h3 id="ref-43-syntax-checking-rules">Syntax-checking rules</h3>
+<p>To quickly check whether a rule file is syntactically correct without starting a Prometheus server, you can use Prometheus's <code>promtool</code> command-line utility tool:</p>
+<pre><code class="language-bash">promtool check rules /path/to/example.rules.yml
+</code></pre>
+<p>The <code>promtool</code> binary is part of the <code>prometheus</code> archive offered on the project's download page.</p>
+<p>When the file is syntactically valid, the checker prints a textual representation of the parsed rules to standard output and then exits with a <code>0</code> return status.</p>
+<p>If there are any syntax errors or invalid input arguments, it prints an error message to standard error and exits with a <code>1</code> return status.</p>
+<h3 id="ref-44-recording-rules">Recording rules</h3>
+<p>Recording rules allow you to precompute frequently needed or computationally expensive expressions and save their result as a new set of time series. Querying the precomputed result will then often be much faster than executing the original expression every time it is needed. This is especially useful for dashboards, which need to query the same expression repeatedly every time they refresh.</p>
+<p>Recording and alerting rules exist in a rule group. Rules within a group are run sequentially at a regular interval, with the same evaluation time. The names of recording rules must be valid metric names. The names of alerting rules must be valid label values.</p>
+<p>The syntax of a rule file is:</p>
+<pre><code class="language-yaml">groups:
+  [ - &lt;rule_group&gt; ]
+</code></pre>
+<p>A simple example rules file would be:</p>
+<pre><code class="language-yaml">groups:
+  - name: example
+    rules:
+    - record: code:prometheus_http_requests_total:sum
+      expr: sum by (code) (prometheus_http_requests_total)
+</code></pre>
+<p>When <code>--enable-feature=auto-recording-metadata</code> is enabled (alongside <code>--enable-feature=metadata-wal-records</code> or <code>--enable-feature=type-and-unit-labels</code>), Prometheus automatically deduces <code>type</code> and <code>unit</code> for recorded series at evaluation time and uses any compatible fields under <code>metadata:</code> as overrides.</p>
+<h3 id="ref-45-limiting-alerts-and-series">Limiting alerts and series</h3>
+<p>A limit for alerts produced by alerting rules and series produced recording rules can be configured per-group. When the limit is exceeded, <em>all</em> series produced by the rule are discarded, and if it's an alerting rule, <em>all</em> alerts for the rule, active, pending, or inactive, are cleared as well. The event will be recorded as an error in the evaluation, and as such no stale markers are written.</p>
+<h3 id="ref-46-rule-query-offset">Rule query offset</h3>
+<p>This is useful to ensure the underlying metrics have been received and stored in Prometheus. Metric availability delays are more likely to occur when Prometheus is running as a remote write target due to the nature of distributed systems, but can also occur when there's anomalies with scraping and/or short evaluation intervals.</p>
+<h3 id="ref-47-failed-rule-evaluations-due-to-slow-evaluation">Failed rule evaluations due to slow evaluation</h3>
+<p>If a rule group hasn't finished evaluating before its next evaluation is supposed to start (as defined by the <code>evaluation_interval</code>), the next evaluation will be skipped. Subsequent evaluations of the rule group will continue to be skipped until the initial evaluation either completes or times out. When this happens, there will be a gap in the metric produced by the recording rule. The <code>rule_group_iterations_missed_total</code> metric will be incremented for each missed iteration of the rule group.</p>
+<h2 id="ref-48-basics">Basics</h2>
+<p><a href="https://github.com/prometheus/prometheus/blob/main/docs/querying/basics.md">Source · prometheus/prometheus</a></p>
+<p>Prometheus provides a functional query language called PromQL (Prometheus Query Language) that lets the user select and aggregate time series data in real time.</p>
+<p>When you send a query request to Prometheus, it can be an <em>instant query</em>, evaluated at one point in time, or a <em>range query</em> at equally-spaced steps between a start and an end time. PromQL works exactly the same in each case; the range query is just like an instant query run multiple times at different timestamps.</p>
+<p>In the Prometheus UI, the "Table" tab is for instant queries and the "Graph" tab is for range queries.</p>
+<p>Other programs can fetch the result of a PromQL expression via the HTTP API.</p>
+<h3 id="ref-49-examples">Examples</h3>
+<p>This document is a Prometheus basic language reference. For learning, it may be easier to start with a couple of examples.</p>
+<h3 id="ref-50-samples">Samples</h3>
+<p>The value of a sample at a given timestamp returned by PromQL may be a float or a native histogram. A float sample is a simple floating point number, whereas a native histograms sample contains a full histogram including count, sum, and buckets.</p>
+<p>Note that the term “histogram sample” in the PromQL documentation always refers to a native histogram. The term "classic histogram" refers to a set of time series containing float samples with the <code>_bucket</code>, <code>_count</code>, and <code>_sum</code> suffixes that together describe a histogram. From the perspective of PromQL, these contain just float samples, there are no “classic histogram samples”.</p>
+<p>Both float samples and histogram samples can have a counter or a gauge “flavor”. Float samples with a counter or gauge flavor are generally simply called “counters” or “gauges”, respectively, while their histogram counterparts are called “counter histograms” or “gauge histograms”. Float samples do not store their flavor, leaving it to the user to take their flavor into account when writing PromQL queries. (By convention, time series containing float counters have a name ending on <code>_total</code> to help with the distinction.)</p>
+<p>Since histogram samples “know” their counter or gauge flavor, this allows reliable warnings about mismatched operations. For example, applying the <code>rate</code> function to gauge floats will most likely produce a nonsensical result, but the query will be processed without complains. However, if applied to gauge histograms, the result of the query will be annotated with a warning.</p>
+<h3 id="ref-51-expression-language-data-types">Expression language data types</h3>
+<p>Instant vector - a set of time series containing a single sample for each time series, all sharing the same timestamp</p>
+<p>Range vector - a set of time series containing a range of data points over time for each time series</p>
+<p>Scalar - a simple numeric floating point value</p>
+<p>String - a simple string value; currently unused</p>
+<p>Depending on the use case (e.g. when graphing vs. displaying the output of an expression), only some of these types are legal as the result of a user-specified expression. For instant queries, any of the above data types are allowed as the root of the expression. Range queries only support scalar-typed and instant-vector-typed expressions.</p>
+<p>Both vectors and time series may contain a mix of float samples and histogram samples.</p>
+<h3 id="ref-52-reconciliation-of-histogram-bucket-layouts">Reconciliation of histogram bucket layouts</h3>
+<p>Native histograms can have different bucket layouts, but they are generally convertible to compatible versions to apply binary and aggregation operations to them. Functions acting on range vectors that are applicable to native histograms also perform such reconciliation. In binary operations this reconciliation is performed pairwise, in aggregation operations and functions all histogram samples are reconciled to one compatible bucket layout.</p>
+<p>Not all bucket layouts can be reconciled, if incompatible histograms are encountered in an operation, the corresponding output vector element is removed from the result, flagged with a warn-level annotation. More details can be found in the native histogram specification.</p>
+<h3 id="ref-53-literals">Literals</h3>
+<p>The following section describes literal values of various kinds. Note that there is no “histogram literal”.</p>
+<h3 id="ref-54-string-literals">String literals</h3>
+<p>String literals are designated by single quotes, double quotes or backticks.</p>
+<p>Conversely, escape characters are not parsed in string literals designated by backticks. It is important to note that, unlike Go, Prometheus does not discard newlines inside backticks.</p>
+<p>label_replace(up, "host", "$1", "instance", "(.*).example.com") label_replace(up, "host", "$1", "instance", <code>(.*).example.com</code>)</p>
+<h3 id="ref-55-float-literals-and-time-durations">Float literals and time durations</h3>
+<p>Additionally, underscores (<code>_</code>) can be used in between decimal or hexadecimal digits to improve readability.</p>
+<p><code>m</code> – minutes – 1m equals 60s (ignoring leap seconds)</p>
+<p><code>d</code> – days – 1d equals 24h (ignoring so-called daylight saving time)</p>
+<p><code>y</code> – years – 1y equals 365d (ignoring leap days)</p>
+<p>Suffixing a decimal integer number with one of the units above is a different representation of the equivalent number of seconds as a bare float literal.</p>
+<p>Multiple units can be combined by concatenation of suffixed integers. Units must be ordered from the longest to the shortest. A given unit must only appear once per float literal.</p>
+<h3 id="ref-56-duration-expressions">Duration expressions</h3>
+<p>Arithmetic expressions can be used wherever a time duration is expected, that is in range vector selectors and in offset durations.</p>
+<p>rate(http_requests_total[5m * 2]) # 10 minute range rate(http_requests_total[(5+2) * 1m]) # 7 minute range</p>
+<p>http_requests_total offset (1h / 2) # 30 minute offset http_requests_total offset ((2 ^ 3) * 1m) # 8 minute offset</p>
+<p>When using <code>offset</code> with a duration expression, you must wrap the expression in parentheses. Without parentheses, only the first duration value is used in the offset calculation.</p>
+<p><code>step()</code> resolves to the step width of a range query, and to <code>0s</code> for an instant query.</p>
+<p><code>range()</code> resolves to the full range of a range query (end time − start time), and to <code>0s</code> for an instant query. This is particularly useful in combination with <code>@ end()</code> to look back over the entire query range, e.g. <code>max_over_time(metric[range()] @ end())</code>.</p>
+<p><code>min_of(, )</code> returns the smaller of the two durations, which is useful for capping a duration at a maximum value.</p>
+<p><code>max_of(, )</code> returns the larger of the two durations, which is useful for enforcing a minimum value.</p>
+<p>For example, <code>max_of(step(), 5s)</code> ensures the duration is never shorter than <code>5s</code>, while <code>min_of(range(), 1h)</code> caps the duration at <code>1h</code>.</p>
+<p>Like the scalar functions, <code>min_of</code> and <code>max_of</code> ignore a <code>NaN</code> argument if the other argument is not <code>NaN</code>. If both arguments are <code>NaN</code>, the result is <code>NaN</code>. A duration expression whose final result is <code>NaN</code> or infinite is rejected.</p>
+<p>Duration expressions are not supported in the <code>@</code> modifier.</p>
+<p><code>5m * 2</code> is equivalent to <code>10m</code> or <code>600s</code>.</p>
+<p><code>10m - 1m</code> is equivalent to <code>9m</code> or <code>540s</code>.</p>
+<p><code>(5+2) * 1m</code> is equivalent to <code>7m</code> or <code>420s</code>.</p>
+<p><code>1h / 2</code> is equivalent to <code>30m</code> or <code>1800s</code>.</p>
+<p><code>4h % 3h</code> is equivalent to <code>1h</code> or <code>3600s</code>.</p>
+<p><code>(2 ^ 3) * 1m</code> is equivalent to <code>8m</code> or <code>480s</code>.</p>
+<p><code>step() + 1</code> is equivalent to the query step width increased by <code>1s</code>.</p>
+<p><code>max_of(step(), 5s)</code> is equivalent to the larger of the query step width and <code>5s</code>.</p>
+<p><code>min_of(2 * step() + 5s, 5m)</code> is equivalent to the smaller of twice the query step increased by <code>5s</code> and <code>5m</code>.</p>
+<h3 id="ref-57-time-series-selectors">Time series selectors</h3>
+<p>These are the basic building-blocks that instruct PromQL what data to fetch.</p>
+<h3 id="ref-58-instant-vector-selectors">Instant vector selectors</h3>
+<p>Instant vector selectors allow the selection of a set of time series and a single sample value for each at a given timestamp (point in time). In the simplest form, only a metric name is specified, which results in an instant vector containing elements for all time series that have this metric name.</p>
+<p>The value returned will be that of the most recent sample at or before the query's evaluation timestamp (in the case of an instant query) or the current step within the query (in the case of a range query). The <code>@</code> modifier allows overriding the timestamp relative to which the selection takes place. Time series are only returned if their most recent sample is less than the lookback period ago.</p>
+<p>http_requests_total{job="prometheus",group="canary"}</p>
+<p><code>=</code>: Select labels that are exactly equal to the provided string.</p>
+<p><code>!=</code>: Select labels that are not equal to the provided string.</p>
+<h2 id="ref-59-examples">Examples</h2>
+<p><a href="https://github.com/prometheus/prometheus/blob/main/docs/querying/examples.md">Source · prometheus/prometheus</a></p>
+<h3 id="ref-60-simple-time-series-selection">Simple time series selection</h3>
+<p>http_requests_total{job="apiserver", handler="/api/comments"}</p>
+<p>http_requests_total{job="apiserver", handler="/api/comments"}[5m]</p>
+<p>Note that an expression resulting in a range vector cannot be graphed directly, but viewed in the tabular ("Console") view of the expression browser.</p>
+<h3 id="ref-61-subquery">Subquery</h3>
+<p>Return the 5-minute rate of the <code>http_requests_total</code> metric for the past 30 minutes, with a resolution of 1 minute.</p>
+<p>This is an example of a nested subquery. The subquery for the <code>deriv</code> function uses the default resolution. Note that using subqueries unnecessarily is unwise.</p>
+<h3 id="ref-62-using-functions-operators-etc">Using functions, operators, etc.</h3>
+<p>sum by (job) ( rate(http_requests_total[5m]) )</p>
+<p>sum by (app, proc) ( instance_memory_limit_bytes - instance_memory_usage_bytes ) / 1024 / 1024</p>
+<p>topk(3, sum by (app, proc) (rate(instance_cpu_time_ns[5m])))</p>
+<p>integral((absent(metric_name) or vector(0))[1d:5m])</p>
+<p>The <code>or vector(0)</code> supplies zero when the metric is present, so the integral does not connect separate periods of absence across healthy periods.</p>
+<h2 id="ref-63-functions">Functions</h2>
+<p><a href="https://github.com/prometheus/prometheus/blob/main/docs/querying/functions.md">Source · prometheus/prometheus</a></p>
+<p>Some functions have default arguments, e.g. <code>year(v=vector(time()) instant-vector)</code>. This means that there is one argument <code>v</code> which is an instant vector, which if not provided it will default to the value of the expression <code>vector(time())</code>.</p>
+<h3 id="ref-64-abs">abs()</h3>
+<p><code>abs(v instant-vector)</code> returns a vector containing all float samples in the input vector converted to their absolute value. Histogram samples in the input vector are ignored silently.</p>
+<h3 id="ref-65-absent">absent()</h3>
+<p><code>absent(v instant-vector)</code> returns an empty vector if the vector passed to it has any elements (float samples or histogram samples) and a 1-element vector with the value 1 if the vector passed to it has no elements.</p>
+<p>This is useful for alerting on when no time series exist for a given metric name and label combination.</p>
+<pre><code>absent(nonexistent{job="myjob"})
+# =&gt; {job="myjob"}
+
+absent(nonexistent{job="myjob",instance=~".*"})
+# =&gt; {job="myjob"}
+
+absent(sum(nonexistent{job="myjob"}))
+# =&gt; {}
+</code></pre>
+<p>In the first two examples, <code>absent()</code> tries to be smart about deriving labels of the 1-element output vector from the input vector.</p>
+<h3 id="ref-66-absent-over-time">absent_over_time()</h3>
+<p><code>absent_over_time(v range-vector)</code> returns an empty vector if the range vector passed to it has any elements (float samples or histogram samples) and a 1-element vector with the value 1 if the range vector passed to it has no elements.</p>
+<p>This is useful for alerting on when no time series exist for a given metric name and label combination for a certain amount of time.</p>
+<pre><code>absent_over_time(nonexistent{job="myjob"}[1h])
+# =&gt; {job="myjob"}
+
+absent_over_time(nonexistent{job="myjob",instance=~".*"}[1h])
+# =&gt; {job="myjob"}
+
+absent_over_time(sum(nonexistent{job="myjob"})[1h:])
+# =&gt; {}
+</code></pre>
+<p>In the first two examples, <code>absent_over_time()</code> tries to be smart about deriving labels of the 1-element output vector from the input vector.</p>
+<h3 id="ref-67-ceil">ceil()</h3>
+<p><code>ceil(v instant-vector)</code> returns a vector containing all float samples in the input vector rounded up to the nearest integer value greater than or equal to their original value. Histogram samples in the input vector are ignored silently.</p>
+<h3 id="ref-68-changes">changes()</h3>
+<p>For each input time series, <code>changes(v range-vector)</code> returns the number of times its value has changed within the provided time range as an instant vector. A float sample followed by a histogram sample, or vice versa, counts as a change. A counter histogram sample followed by a gauge histogram sample with otherwise exactly the same values, or vice versa, does not count as a change.</p>
+<h3 id="ref-69-clamp">clamp()</h3>
+<p><code>clamp(v instant-vector, min scalar, max scalar)</code> clamps the values of all float samples in <code>v</code> to have a lower limit of <code>min</code> and an upper limit of <code>max</code>. Histogram samples in the input vector are ignored silently.</p>
+<p>Return an empty vector if <code>min &amp;gt; max</code></p>
+<p>The function returns <code>NaN</code> if <code>min</code> or <code>max</code> is <code>NaN</code></p>
+<p>Float samples are unchanged if <code>min</code> is <code>-Inf</code> and <code>max</code> is <code>+Inf</code></p>
+<h3 id="ref-70-clamp-max">clamp_max()</h3>
+<p><code>clamp_max(v instant-vector, max scalar)</code> clamps the values of all float samples in <code>v</code> to have an upper limit of <code>max</code>. Histogram samples in the input vector are ignored silently.</p>
+<p>The function returns <code>NaN</code> if the <code>max</code> argument is <code>NaN</code></p>
+<p>Float samples are unchanged if <code>max</code> is <code>+Inf</code></p>
+<p>All float samples are set to <code>-Inf</code> if <code>max</code> is <code>-Inf</code></p>
+<h3 id="ref-71-clamp-min">clamp_min()</h3>
+<p><code>clamp_min(v instant-vector, min scalar)</code> clamps the values of all float samples in <code>v</code> to have a lower limit of <code>min</code>. Histogram samples in the input vector are ignored silently.</p>
+<p>The function returns <code>NaN</code> if the <code>min</code> argument is <code>NaN</code></p>
+<p>Float samples are unchanged if <code>min</code> is <code>-Inf</code></p>
+<p>All float samples are set to <code>+Inf</code> if <code>min</code> is <code>+Inf</code></p>
+<h3 id="ref-72-day-of-month">day_of_month()</h3>
+<p><code>day_of_month(v=vector(time()) instant-vector)</code> interprets float samples in <code>v</code> as timestamps (number of seconds since January 1, 1970 UTC) and returns the day of the month (in UTC) for each of those timestamps. Returned values are from 1 to 31. Histogram samples in the input vector are ignored silently.</p>
+<h3 id="ref-73-day-of-week">day_of_week()</h3>
+<p><code>day_of_week(v=vector(time()) instant-vector)</code> interprets float samples in <code>v</code> as timestamps (number of seconds since January 1, 1970 UTC) and returns the day of the week (in UTC) for each of those timestamps. Returned values are from 0 to 6, where 0 means Sunday etc. Histogram samples in the input vector are ignored silently.</p>
+<h3 id="ref-74-day-of-year">day_of_year()</h3>
+<p><code>day_of_year(v=vector(time()) instant-vector)</code> interprets float samples in <code>v</code> as timestamps (number of seconds since January 1, 1970 UTC) and returns the day of the year (in UTC) for each of those timestamps. Returned values are from 1 to 365 for non-leap years, and 1 to 366 in leap years. Histogram samples in the input vector are ignored silently.</p>
+<h3 id="ref-75-days-in-month">days_in_month()</h3>
+<p><code>days_in_month(v=vector(time()) instant-vector)</code> interprets float samples in <code>v</code> as timestamps (number of seconds since January 1, 1970 UTC) and returns the number of days in the month of each of those timestamps (in UTC). Returned values are from 28 to 31. Histogram samples in the input vector are ignored silently.</p>
+<h3 id="ref-76-delta">delta()</h3>
+<p><code>delta(v range-vector)</code> calculates the difference between the first and last value of each time series element in a range vector <code>v</code>, returning an instant vector with the given deltas and equivalent labels. The delta is extrapolated to cover the full time range as specified in the range vector selector, so that it is possible to get a non-integer result even if the sample values are all integers.</p>
+<p><code>delta</code> acts on histogram samples by calculating a new histogram where each component (sum and count of observations, buckets) is the difference between the respective component in the first and last native histogram in <code>v</code>. However, each element in <code>v</code> that contains a mix of float samples and histogram samples within the range will be omitted from the result vector, flagged by a warn-level annotation.</p>
+<p><code>delta</code> should only be used with gauges (for both floats and histograms).</p>
+<h3 id="ref-77-deriv">deriv()</h3>
+<p><code>deriv(v range-vector)</code> calculates the per-second derivative of each float time series in the range vector <code>v</code>, using simple linear regression. The range vector must have at least two float samples in order to perform the calculation. When <code>+Inf</code> or <code>-Inf</code> are found in the range vector, the slope and offset value calculated will be <code>NaN</code>.</p>
+<p><code>deriv</code> should only be used with gauges and only works for float samples. Elements in the range vector that contain only histogram samples are ignored entirely. For elements that contain a mix of float and histogram samples, only the float samples are used as input, which is flagged by an info-level annotation.</p>
+<h3 id="ref-78-end">end()</h3>
+<p>This function has to be enabled via the feature flag <code>--enable-feature=promql-experimental-functions</code>.</p>
+<p><code>end()</code> returns the end timestamp of the current query range evaluation as the number of seconds since January 1, 1970 UTC. For instant queries, this is equal to the evaluation timestamp.</p>
+<h3 id="ref-79-double-exponential-smoothing">double_exponential_smoothing()</h3>
+<p><code>double_exponential_smoothing(v range-vector, sf scalar, tf scalar)</code> produces a smoothed value for each float time series in the range in <code>v</code>. The lower the smoothing factor <code>sf</code>, the more importance is given to old data. The higher the trend factor <code>tf</code>, the more trends in the data is considered. Both <code>sf</code> and <code>tf</code> must be between 0 and 1. For additional details, refer to NIST Engineering Statistics Handbook. In Prometheus V2 this function was called <code>holt_winters</code>. This caused confusion since the Holt-Winters method usually refers to triple exponential smoothing. Double exponential smoothing as implemented here is also referred to as "Holt Linear".</p>
+<p><code>double_exponential_smoothing</code> should only be used with gauges and only works for float samples. Elements in the range vector that contain only histogram samples are ignored entirely. For elements that contain a mix of float and histogram samples, only the float samples are used as input, which is flagged by an info-level annotation.</p>
+<h3 id="ref-80-floor">floor()</h3>
+<p><code>floor(v instant-vector)</code> returns a vector containing all float samples in the input vector rounded down to the nearest integer value smaller than or equal to their original value. Histogram samples in the input vector are ignored silently.</p>
+<h3 id="ref-81-histogram-avg">histogram_avg()</h3>
+<p><code>histogram_avg(v instant-vector)</code> returns the arithmetic average of observed values stored in each native histogram sample in <code>v</code>. Float samples are ignored and do not show up in the returned vector.</p>
+<h3 id="ref-82-histogram-count-and-histogram-sum">histogram_count() and histogram_sum()</h3>
+<p><code>histogram_count(v instant-vector)</code> returns the count of observations stored in each native histogram sample in <code>v</code>. Float samples are ignored and do not show up in the returned vector.</p>
+<p>Similarly, <code>histogram_sum(v instant-vector)</code> returns the sum of observations stored in each native histogram sample.</p>
+<h3 id="ref-83-histogram-fraction">histogram_fraction()</h3>
+<p><code>histogram_fraction(lower scalar, upper scalar, b instant-vector)</code> returns the estimated fraction of observations between the provided lower and upper values for each classic or native histogram contained in <code>b</code>. Float samples in <code>b</code> are considered the counts of observations in each bucket of one or more classic histograms, while native histogram samples in <code>b</code> are treated each individually as a separate histogram. This works in the same way as for <code>histogram_quantile()</code>. (See there for more details.)</p>
+<p>If the provided lower and upper values do not coincide with bucket boundaries, the calculated fraction is an estimate, using the same interpolation method as for <code>histogram_quantile()</code>. (See there for more details.) Especially with classic histograms, it is easy to accidentally pick lower or upper values that are very far away from any bucket boundary, leading to large margins of error. Rather than using <code>histogram_fraction()</code> with classic histograms, it is often a more robust approach to directly act on the bucket series when calculating fractions. See the calculation of the Apdex score as a typical example.</p>
+<h2 id="ref-84-operators">Operators</h2>
+<p><a href="https://github.com/prometheus/prometheus/blob/main/docs/querying/operators.md">Source · prometheus/prometheus</a></p>
+<p>PromQL supports unary, binary, and aggregation operators.</p>
+<h3 id="ref-85-unary-operator">Unary operator</h3>
+<p>The only unary operator in PromQL is <code>-</code> (unary minus). It can be applied to a scalar or an instant vector. In the former case, it returns a scalar with inverted sign. In the latter case, it returns an instant vector with inverted sign for each element. The sign of a histogram sample is inverted by inverting the sign of all bucket populations and the count and the sum of observations. The resulting histogram sample is always considered a gauge histogram.</p>
+<p>A histogram with any negative bucket population or a negative count of observations should only be used as an intermediate result. If such a negative histogram is the final outcome of a recording rule, the rule evaluation will fail. Negative histograms cannot be represented by any of the exchange formats (exposition, remote-write, OTLP), so they cannot ingested into Prometheus in any way and are only created by PromQL expressions.</p>
+<h3 id="ref-86-binary-operators">Binary operators</h3>
+<p>Binary operators cover basic logical and arithmetic operations. For operations between two instant vectors, the matching behavior can be modified.</p>
+<h3 id="ref-87-arithmetic-binary-operators">Arithmetic binary operators</h3>
+<p>Binary arithmetic operators are defined between scalar/scalar, vector/scalar, and vector/vector value pairs. They follow the usual IEEE 754 floating point arithmetic, including the handling of special values like <code>NaN</code>, <code>+Inf</code>, and <code>-Inf</code>.</p>
+<p>Between two scalars, the behavior is straightforward: they evaluate to another scalar that is the result of the operator applied to both scalar operands.</p>
+<p>Between an instant vector and a scalar, the operator is applied to the value of every data sample in the vector.</p>
+<p>If the data sample is a float, the operation is performed between that float and the scalar. For example, if an instant vector of float samples is multiplied by 2, the result is another vector of float samples in which every sample value of the original vector is multiplied by 2.</p>
+<p>For <code>*</code>, all bucket populations and the count and the sum of observations are multiplied by the scalar. If the scalar is negative, the resulting histogram is considered a gauge histogram. Otherwise, the counter vs. gauge flavor of the input histogram sample is retained.</p>
+<p>For <code>/</code>, the histogram sample has to be on the left hand side (LHS), followed by the scalar on the right hand side (RHS). All bucket populations and the count and the sum of observations are then divided by the scalar. A division by zero results in a histogram with no regular buckets and the zero bucket population and the count and sum of observations all set to <code>+Inf</code>, <code>-Inf</code>, or <code>NaN</code>, depending on their values in the input histogram (positive, negative, or zero/<code>NaN</code>, respectively). If the scalar is negative, the resulting histogram is considered a gauge histogram. Otherwise, the counter vs. gauge flavor of the input histogram sample is retained.</p>
+<p>For <code>/</code> with a scalar on the LHS and a histogram sample on the RHS, and similarly for all other arithmetic binary operators in any combination of a scalar and a histogram sample, there is no result and the corresponding element is removed from the resulting vector. Such a removal is flagged by an info-level annotation.</p>
+<p>Between two instant vectors, a binary arithmetic operator is applied to each entry in the LHS vector and its matching element in the RHS vector. The result is propagated into the result vector with the grouping labels becoming the output label set. By default, series for which no matching entry in the opposite vector can be found are not part of the result. This behavior can be adjusted using fill modifiers.</p>
+<p>If two float samples are matched, the arithmetic operator is applied to the two input values.</p>
+<p>If two histogram samples are matched, only <code>+</code> and <code>-</code> are valid operations, each adding or subtracting all matching bucket populations and the count and the sum of observations. All other operations result in the removal of the corresponding element from the output vector, flagged by an info-level annotation. The <code>+</code> and <code>-</code> operations should generally only be applied to gauge histograms, but PromQL allows them for counter histograms, too, to cover specific use cases, for which special attention is required to avoid problems with unaligned counter resets. (Certain incompatibilities of counter resets can be detected by PromQL and are flagged with a warn-level annotations.) Adding two counter histograms results in a counter histogram. All other combination of operands and all subtractions result in a gauge histogram.</p>
+<p>In any arithmetic binary operation involving vectors, the metric name (as well as <code>type</code> and <code>unit</code>, when the <code>type-and-unit-labels</code> feature flag is enabled) is dropped. This occurs even if <code>name</code>, <code>type</code>, or <code>unit</code> are explicitly mentioned in <code>on</code> (see for further discussion).</p>
+<p>For any arithmetic binary operation that may result in a negative histogram, take into account the respective note above.</p>
+<h3 id="ref-88-trigonometric-binary-operators">Trigonometric binary operators</h3>
+<p>Trigonometric operators allow trigonometric functions to be executed on two vectors using vector matching, which isn't available with normal functions. They act in the same manner as arithmetic operators. They only operate on float samples. Operations involving histogram samples result in the removal of the corresponding vector elements from the output vector, flagged by an info-level annotation.</p>
+<h3 id="ref-89-bitwise-binary-operators">Bitwise binary operators</h3>
+<p>These act like arithmetic operators, supporting scalar/scalar, vector/scalar, and vector/vector operands with the usual vector matching and group modifiers. Operands must be nonnegative integers up to <code>2^53 - 1</code>; any other value (fractional, negative, out-of-range, infinite, or <code>NaN</code>) produces <code>NaN</code>. Operations involving histogram samples remove the corresponding vector elements and emit an info-level annotation. The metric name is dropped from the result.</p>
+<p>For example, check whether the flag with value 64 is set:</p>
+<pre><code class="language-promql">(node_timex_status bitand 64) != 0
+</code></pre>
+<h3 id="ref-90-histogram-trim-operators">Histogram trim operators</h3>
+<p><code>&amp;lt;/</code> (trim upper): removes all observations above a threshold value</p>
+<p><code>&amp;gt;/</code> (trim lower): removes all observations below a threshold value</p>
+<p>Histogram trim operators are defined between vector/scalar and vector/vector value pairs, where the left hand side is a native histogram (either exponential or NHCB), and the right hand side is a float threshold value.</p>
+<p>In case the threshold value is not aligned to one of the bucket boundaries of the histogram, either linear (for NHCB and zero buckets of exponential histogram) or exponential (for non zero bucket of exponential histogram) interpolation is applied to compute the estimated count of observations that remain in the bucket containing the threshold.</p>
+<p>In case when some observations get trimmed, the new sum of observation values is recomputed (approximately) based on the remaining observations.</p>
+<h3 id="ref-91-comparison-binary-operators">Comparison binary operators</h3>
+<p>Comparison operators are defined between scalar/scalar, vector/scalar, and vector/vector value pairs. By default they filter. Their behavior can be modified by providing <code>bool</code> after the operator, which will return <code>0</code> or <code>1</code> for the value rather than filtering.</p>
+<p>Between two scalars, the <code>bool</code> modifier must be provided and these operators result in another scalar that is either <code>0</code> (<code>false</code>) or <code>1</code> (<code>true</code>), depending on the comparison result.</p>
+<p>Between an instant vector and a scalar, these operators are applied to the value of every data sample in the vector, and vector elements between which the comparison result is false get dropped from the result vector. These operations only work with float samples in the vector. For histogram samples, the corresponding element is removed from the result vector, flagged by an info-level annotation.</p>
+<p>Between two instant vectors, these operators behave as a filter by default, applied to matching entries. Vector elements for which the expression is not true or which do not find a match on the other side of the expression get dropped from the result, while the others are propagated into a result vector with the grouping labels becoming the output label set.</p>
+<p>Matches between two float samples work as usual.</p>
+<p>Matches between a float sample and a histogram sample are invalid, and the corresponding element is removed from the result vector, flagged by an info-level annotation.</p>
+<h2 id="ref-92-sources-and-reuse">Sources and reuse</h2>
+<p>The extended reference contains selected passages from the projects below. The excerpts have been reorganized, shortened and reformatted for CheatNotes. Their original authors retain copyright. Each adapted portion follows the license listed for its source. The starter examples and practice exercise are separate from those excerpts.</p>
+<ul>
+<li>prometheus/prometheus contributors — Apache 2.0</li>
+</ul>
+<p><a href="SOURCES.txt">Source list</a> · <a href="reference-sources.zip">License notices and source materials</a></p>
+
+<!-- POST BODY END -->
+</div>
+<nav class="more-guides" aria-label="Related guides"><strong>More in DevOps Tools</strong><div><a href="../nginx/">NGINX ↗</a><a href="../caddy/">Caddy ↗</a><a href="../opentelemetry/">OpenTelemetry ↗</a><a href="../../#cat-8">View all 20</a></div></nav><div class="neighbors" role="navigation" aria-label="Adjacent cheat sheets"><a rel="prev" href="../podman/"><small>← Previous</small><strong>Podman</strong><span>DevOps Tools</span></a><a rel="next" href="../pulumi/"><small>Next →</small><strong>Pulumi</strong><span>DevOps Tools</span></a></div><a class="back" href="../../#library">← All cheat sheets</a></div>
+<aside id="outline"><b data-i="onThisPage">On this page</b><a href="#command-guide">Prometheus commands</a><a href="#quick-reference">Quick reference</a><a href="#before-you-start">Before you start</a><a href="#starter-files">Starter files</a><a href="#check-and-start-the-server">Check and start the server</a><a href="#query-from-a-second-terminal">Query from a second terminal</a><a href="#troubleshooting">Troubleshooting</a><a href="#further-reading">Further reading</a><a href="#ref-1-practice-lab">Practice lab</a><a href="#ref-3-prometheus-reference">Prometheus reference</a><a href="#ref-4-getting-started">Getting started</a><a href="#ref-15-management-api">Management API</a><a href="#ref-20-storage">Storage</a><a href="#ref-29-alerting-rules">Alerting rules</a><a href="#ref-34-configuration-configuration">Configuration · Configuration</a><a href="#ref-41-recording-rules">Recording rules</a><a href="#ref-48-basics">Basics</a><a href="#ref-59-examples">Examples</a><a href="#ref-63-functions">Functions</a><a href="#ref-84-operators">Operators</a><a href="#ref-92-sources-and-reuse">Sources and reuse</a></aside></div>
+<div class="floats"><button class="settings" aria-label="Reading settings" title="Settings"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 7h5m4 0h11M2 17h11m4 0h5"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg></button><a href="#top" aria-label="Back to top">↑</a></div>
+<dialog id="prefs"><div class="cap"><strong data-i="settings">Settings</strong><button data-close aria-label="Close">✕</button></div><div id="options"></div></dialog>
+<dialog id="zoom"><button data-close aria-label="Close">✕</button><img alt="Expanded diagram"></dialog>
+</main>
+<footer><div class="wrap"><div class="columns"><div><a class="brand" href="../../"><img src="../../assets/mark.svg" width="36" height="36" alt="">CheatNotes</a><p>Open-source references for programming, databases, and security.</p><a href="mailto:awjunaid@proton.me">awjunaid@proton.me</a></div><div><h2>Explore</h2><a href="../../#library">Cheat sheets</a><a href="../../#bookmarks">Bookmarks</a><a href="../../about/">About us</a></div><div><h2>Community</h2><a href="../../contribution/">Contribute</a><a href="../../contact/">Contact</a><a href="https://github.com/cheatnotes/cheatnotes">GitHub ↗</a></div><div><h2>Policies</h2><a href="../../privacy-policy/">Privacy policy</a><a href="../../terms-and-conditions/">Terms and conditions</a><a href="https://github.com/cheatnotes/cheatnotes/blob/main/SECURITY.md">Security policy ↗</a></div></div><div class="bottom"><span>© <span id="year">2026</span> Cheat Notes For Dummies</span><div><button id="sharelink">Copy page link</button><a href="#top">Back to top ↑</a></div></div></div></footer><div role="status" id="toast"></div><script defer src="../../assets/common.js"></script>
+<script src="../../assets/vendor/purify.js"></script>
+<script src="../../assets/vendor/marked.js"></script>
+<script src="../../assets/markdown.js"></script>
+<script src="../../assets/reader.js"></script><script>if(location.protocol==='file:')for(const a of document.links){const h=a.getAttribute('href');if(h && /^\.\.?\/[^#]*\/(?:#.*)?$|^\.\.?\/?(?:#.*)?$/.test(h))a.href=h.replace(/\/(?=#|$)/,'/index.html')}</script><script src="../../assets/header.js"></script><script src="../../assets/commands.js"></script><a class="support-fallback" href="https://www.buymeacoffee.com/awjunaid" target="_blank" rel="noopener noreferrer">Buy me a coffee ↗</a>
+<script defer data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="awjunaid" data-description="Support me on Buy me a coffee!" data-message="Support my work and help me create more free cybersecurity, programming, and technical resources." data-color="#FF5F5F" data-position="Right" data-x_margin="18" data-y_margin="18"></script></body></html>

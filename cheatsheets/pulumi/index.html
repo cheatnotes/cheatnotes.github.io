@@ -1,0 +1,886 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="tR05lOekMlvyW2aQhkb6RSHb5uMJy-KS9ENMnnBA7nk" />
+<meta name="msvalidate.01" content="C478675322B3A175B29EBD6032D910E5" />
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TB678975"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pulumi Cheat Sheet | CheatNotes</title>
+<meta name="description" content="Pulumi cheat sheet. Build a YAML infrastructure project, isolate stack settings and export a local preview URL.">
+<link rel="canonical" href="https://cheatnotes.github.io/cheatsheets/pulumi/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="theme-color" content="#f2fcf6">
+<meta name="application-name" content="CheatNotes">
+<meta name="author" content="CheatNotes">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="CheatNotes">
+<meta property="og:url" content="https://cheatnotes.github.io/cheatsheets/pulumi/">
+<meta property="og:title" content="Pulumi Cheat Sheet | CheatNotes">
+<meta property="og:description" content="Pulumi cheat sheet. Build a YAML infrastructure project, isolate stack settings and export a local preview URL.">
+<meta property="og:image" content="https://cheatnotes.github.io/social-images/pulumi.png">
+<meta property="og:image:secure_url" content="https://cheatnotes.github.io/social-images/pulumi.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pulumi Cheat Sheet by CheatNotes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pulumi Cheat Sheet | CheatNotes">
+<meta name="twitter:description" content="Pulumi cheat sheet. Build a YAML infrastructure project, isolate stack settings and export a local preview URL.">
+<meta name="twitter:image" content="https://cheatnotes.github.io/social-images/pulumi-twitter.png">
+<meta name="twitter:image:alt" content="Pulumi Cheat Sheet by CheatNotes">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Pulumi Cheat Sheet", "description": "Pulumi cheat sheet. Build a YAML infrastructure project, isolate stack settings and export a local preview URL.", "url": "https://cheatnotes.github.io/cheatsheets/pulumi/", "mainEntityOfPage": "https://cheatnotes.github.io/cheatsheets/pulumi/", "author": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/"}, "image": "https://cheatnotes.github.io/social-images/pulumi.png", "inLanguage": "en", "keywords": ["Pulumi Cheat Sheet", "DevOps Tools", "Pulumi examples", "Pulumi reference"], "articleSection": "DevOps Tools", "publisher": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/", "logo": "https://cheatnotes.github.io/assets/apple-touch-icon.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CheatNotes", "item": "https://cheatnotes.github.io/"}, {"@type": "ListItem", "position": 2, "name": "DevOps Tools", "item": "https://cheatnotes.github.io/#cat-8"}, {"@type": "ListItem", "position": 3, "name": "Pulumi Cheat Sheet", "item": "https://cheatnotes.github.io/cheatsheets/pulumi/"}]}]}</script>
+<link rel="stylesheet" href="../../assets/site.css"><meta name="keywords" content="Pulumi Cheat Sheet, DevOps Tools, Pulumi examples, Pulumi reference"><link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/markdown.css">
+<link rel="stylesheet" href="../../assets/header.css">
+<link rel="stylesheet" href="../../assets/commands.css"></head>
+<body id="top">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TB678975" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<header class="mast"><div class="wrap">
+<a class="brand" href="../../" aria-label="CheatNotes home"><img src="../../assets/mark.svg" width="36" height="36" alt=""><span>Cheat<b>Notes</b></span></a>
+<nav aria-label="Main" id="main-nav"><a id="browse" aria-current="true" href="../../#library"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m16 6 4 14" />
+  <path d="M12 6v14" />
+  <path d="M8 8v12" />
+  <path d="M4 4v16" />
+</svg>Cheat sheets</a><a id="saved" href="../../#bookmarks"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+</svg>Bookmarks<span id="count"></span></a><a  href="../../contribution/">Contribute</a><a id="about" href="../../about/">About</a><a class="reach" href="../../contact/">Contact</a></nav>
+<div class="head-tools"><a class="head-find" aria-label="Search cheat sheets" title="Search cheat sheets" href="../../#find-"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" />
+</svg></a>
+<a class="github" href="https://github.com/cheatnotes/cheatnotes.github.io" target="_blank" rel="noopener" aria-label="GitHub repository"><img src="../../assets/github.svg" width="19" height="19" alt=""><span>GitHub</span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg></a>
+<button class="menu-btn" aria-controls="main-nav" aria-expanded="false" aria-label="Open navigation"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <line x1="4" x2="20" y1="12" y2="12" />
+  <line x1="4" x2="20" y1="6" y2="6" />
+  <line x1="4" x2="20" y1="18" y2="18" />
+</svg></button></div>
+</div></header>
+<main id="reader" data-slug="pulumi">
+<div id="progressline"></div>
+<div class="strip"><div class="crumbs"><a href="../../">Home</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><a href="../../#cat-8">DevOps Tools</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><strong>Pulumi</strong></div>
+<div class="controls"><button id="sides" data-i="docsBtn">Docs</button><button id="tocToggle" data-i="onThisPage">On this page</button><button id="theme">Light</button><button class="settings" data-i="settings">Settings</button></div></div>
+<div class="columns3">
+<aside id="libraryside" aria-label="Cheat sheet navigation"><div class="libhead"><div class="tabbar"><button id="libtab" aria-pressed="true">Library · 182</button><button id="topictab" aria-pressed="false">Topics</button></div><label class="libsearch"><i class="glyph search-icon"></i><input type="search" id="filtertopic" autocomplete="off" aria-label="Search cheat sheets" placeholder="Search sheets…"></label></div><div id="directory"><details data-category="Programming"><summary>Programming<span>27</span></summary><a href="../assembly-language/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../c/"><img src="../../assets/c.svg" width="17" height="17" alt="">C</a><a href="../csharp/"><img src="../../assets/csharp.svg" width="17" height="17" alt="">C#</a><a href="../cpp/"><img src="../../assets/cplusplus.svg" width="17" height="17" alt="">C++</a><a href="../dart/"><img src="../../assets/dart.svg" width="17" height="17" alt="">Dart</a><a href="../erlang/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Erlang</a><a href="../fortran/"><img src="../../assets/icons/sigma.svg" width="17" height="17" alt="">Fortran</a><a href="../go/"><img src="../../assets/go.svg" width="17" height="17" alt="">Go</a><a href="../java/"><img src="../../assets/java.svg" width="17" height="17" alt="">Java</a><a href="../javascript/"><img src="../../assets/javascript.svg" width="17" height="17" alt="">JavaScript</a><a href="../json/"><img src="../../assets/icons/braces.svg" width="17" height="17" alt="">JSON</a><a href="../julia/"><img src="../../assets/icons/orbit.svg" width="17" height="17" alt="">Julia</a><a href="../kotlin/"><img src="../../assets/kotlin.svg" width="17" height="17" alt="">Kotlin</a><a href="../mastering-python/"><img src="../../assets/icons/book-marked.svg" width="17" height="17" alt="">Mastering Python</a><a href="../matlab/"><img src="../../assets/icons/chart-spline.svg" width="17" height="17" alt="">MATLAB</a><a href="../perl/"><img src="../../assets/perl.svg" width="17" height="17" alt="">Perl</a><a href="../php/"><img src="../../assets/php.svg" width="17" height="17" alt="">PHP</a><a href="../powershell-reference/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">PowerShell Essentials</a><a href="../python/"><img src="../../assets/python.svg" width="17" height="17" alt="">Python</a><a href="../r/"><img src="../../assets/icons/chart-scatter.svg" width="17" height="17" alt="">R</a><a href="../ruby/"><img src="../../assets/ruby.svg" width="17" height="17" alt="">Ruby</a><a href="../rust/"><img src="../../assets/rust.svg" width="17" height="17" alt="">Rust</a><a href="../secure-scripting/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">Secure Scripting</a><a href="../swift/"><img src="../../assets/swift.svg" width="17" height="17" alt="">Swift</a><a href="../typescript/"><img src="../../assets/typescript.svg" width="17" height="17" alt="">TypeScript</a><a href="../webassembly/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">WebAssembly</a><a href="../windows-batch/"><img src="../../assets/icons/file-code.svg" width="17" height="17" alt="">Windows Batch</a></details><details data-category="Databases"><summary>Databases<span>13</span></summary><a href="../database-controls/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Hardening</a><a href="../elasticsearch/"><img src="../../assets/elasticsearch.svg" width="17" height="17" alt="">Elasticsearch</a><a href="../mariadb/"><img src="../../assets/mariadb.svg" width="17" height="17" alt="">MariaDB</a><a href="../mongodb/"><img src="../../assets/mongodb.svg" width="17" height="17" alt="">MongoDB</a><a href="../mysql/"><img src="../../assets/mysql.svg" width="17" height="17" alt="">MySQL</a><a href="../nosql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">NoSQL</a><a href="../oracledb/"><img src="../../assets/oracle.svg" width="17" height="17" alt="">Oracle Database</a><a href="../postgresql/"><img src="../../assets/postgresql.svg" width="17" height="17" alt="">PostgreSQL</a><a href="../redis/"><img src="../../assets/redis.svg" width="17" height="17" alt="">Redis</a><a href="../query-design/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">Secure Query Design</a><a href="../sql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">SQL</a><a href="../mssql/"><img src="../../assets/microsoftsqlserver.svg" width="17" height="17" alt="">SQL Server</a><a href="../sqlite/"><img src="../../assets/sqlite.svg" width="17" height="17" alt="">SQLite</a></details><details data-category="Security"><summary>Security<span>25</span></summary><a href="../access-models/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Access Control Models</a><a href="../cryptography/"><img src="../../assets/icons/lock-keyhole.svg" width="17" height="17" alt="">Applied Cryptography</a><a href="../assessment-scope/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Assessment Scope</a><a href="../defensive-tools/"><img src="../../assets/icons/shield-plus.svg" width="17" height="17" alt="">Defensive Security Tools</a><a href="../dependency-audits/"><img src="../../assets/icons/package-check.svg" width="17" height="17" alt="">Dependency Audits</a><a href="../forensic-response/"><img src="../../assets/icons/fingerprint.svg" width="17" height="17" alt="">Forensic Response</a><a href="../framework-controls/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">Framework Security</a><a href="../hardware-controls/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Hardware Protection</a><a href="../js-sql-injection/"><img src="../../assets/icons/file-lock-2.svg" width="17" height="17" alt="">JavaScript SQL Safety</a><a href="../layer-2-security/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Layer 2 Security</a><a href="../layered-controls/"><img src="../../assets/icons/shield.svg" width="17" height="17" alt="">Layered Defenses</a><a href="../osint-ethics/"><img src="../../assets/icons/scale.svg" width="17" height="17" alt="">OSINT Ethics</a><a href="../owasp-checklist/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">OWASP Review Checklist</a><a href="../owasp-concepts/"><img src="../../assets/icons/book-open.svg" width="17" height="17" alt="">OWASP Risk Concepts</a><a href="../owasp-top-10/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">OWASP Top 10</a><a href="../privilege-review/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Privilege Review</a><a href="../responsible-reporting/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Responsible Disclosure</a><a href="../tool-governance/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Security Tool Controls</a><a href="../session-security/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Session Security</a><a href="../startup-audit/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">Startup Auditing</a><a href="../stored-sqli/"><img src="../../assets/icons/database-backup.svg" width="17" height="17" alt="">Stored SQL Injection Prevention</a><a href="../union-sql-injection-attack/"><img src="../../assets/icons/combine.svg" width="17" height="17" alt="">UNION SQL Injection Prevention</a><a href="../web-ctf/"><img src="../../assets/icons/flag.svg" width="17" height="17" alt="">Web CTF Defense</a><a href="../web-assessment/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Web Security Reviews</a><a href="../browser-security/"><img src="../../assets/icons/panels-top-left.svg" width="17" height="17" alt="">XSS Prevention</a></details><details data-category="Computer Science"><summary>Computer Science<span>11</span></summary><a href="../algorithms/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Algorithms &amp; Data Structures</a><a href="../assembly/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../binary-foundations/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Binary Foundations</a><a href="../computer-circuits/"><img src="../../assets/icons/circuit-board.svg" width="17" height="17" alt="">Computer Circuits</a><a href="../hardware/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Hardware</a><a href="../computer-organization/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Organization</a><a href="../computer-vision/"><img src="../../assets/icons/scan-eye.svg" width="17" height="17" alt="">Computer Vision</a><a href="../deep-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Deep Learning</a><a href="../large-language-models/"><img src="../../assets/icons/messages-square.svg" width="17" height="17" alt="">Large Language Models</a><a href="../local-mac/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Local MAC Addresses</a><a href="../machine-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Machine Learning</a></details><details data-category="Infrastructure"><summary>Infrastructure<span>13</span></summary><a href="../cisco-ios/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">Cisco IOS</a><a href="../cloud-systems/"><img src="../../assets/icons/cloud.svg" width="17" height="17" alt="">Cloud Systems</a><a href="../networking/"><img src="../../assets/icons/globe.svg" width="17" height="17" alt="">Computer Networking</a><a href="../container-controls/"><img src="../../assets/icons/container.svg" width="17" height="17" alt="">Container Security</a><a href="../devops/"><img src="../../assets/icons/infinity.svg" width="17" height="17" alt="">DevOps Engineering</a><a href="../industrial-security/"><img src="../../assets/icons/factory.svg" width="17" height="17" alt="">Industrial Security</a><a href="../ip-headers/"><img src="../../assets/icons/layers.svg" width="17" height="17" alt="">IP Packet Headers</a><a href="../network-boundaries/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Network Boundaries</a><a href="../service-ports/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Network Service Ports</a><a href="../tcp-ip/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">TCP/IP</a><a href="../tcpdump/"><img src="../../assets/icons/cable.svg" width="17" height="17" alt="">tcpdump</a><a href="../windows-cmd/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Windows CMD</a><a href="../wireshark/"><img src="../../assets/icons/activity.svg" width="17" height="17" alt="">Wireshark Filters</a></details><details data-category="Further Reading"><summary>Further Reading<span>8</span></summary><a href="../arp-defense/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">ARP Defense</a><a href="../database-systems/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Systems</a><a href="../kali-administration/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Kali Linux Administration</a><a href="../quantum-foundations/"><img src="../../assets/icons/atom.svg" width="17" height="17" alt="">Quantum Mechanics</a><a href="../search-operators/"><img src="../../assets/icons/search.svg" width="17" height="17" alt="">Search Operators</a><a href="../security-reporting/"><img src="../../assets/icons/file-check-2.svg" width="17" height="17" alt="">Security Assessment Reporting</a><a href="../social-engineering-defense/"><img src="../../assets/icons/users-round.svg" width="17" height="17" alt="">Social Engineering Defense</a><a href="../human-brain/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">The Human Brain</a></details><details data-category="Frameworks"><summary>Frameworks<span>20</span></summary><a href="../angular/"><img src="../../assets/icons/fw-angular.svg" width="17" height="17" alt="">Angular</a><a href="../aspnet-core/"><img src="../../assets/icons/fw-aspnet-core.svg" width="17" height="17" alt="">ASP.NET Core</a><a href="../astro/"><img src="../../assets/icons/fw-astro.svg" width="17" height="17" alt="">Astro</a><a href="../django/"><img src="../../assets/icons/fw-django.svg" width="17" height="17" alt="">Django</a><a href="../express/"><img src="../../assets/icons/fw-express.svg" width="17" height="17" alt="">Express.js</a><a href="../fastapi/"><img src="../../assets/icons/fw-fastapi.svg" width="17" height="17" alt="">FastAPI</a><a href="../fastify/"><img src="../../assets/icons/fw-fastify.svg" width="17" height="17" alt="">Fastify</a><a href="../flask/"><img src="../../assets/icons/fw-flask.svg" width="17" height="17" alt="">Flask</a><a href="../flutter/"><img src="../../assets/icons/fw-flutter.svg" width="17" height="17" alt="">Flutter</a><a href="../laravel/"><img src="../../assets/icons/fw-laravel.svg" width="17" height="17" alt="">Laravel</a><a href="../nestjs/"><img src="../../assets/icons/fw-nestjs.svg" width="17" height="17" alt="">NestJS</a><a href="../nextjs/"><img src="../../assets/icons/fw-nextjs.svg" width="17" height="17" alt="">Next.js</a><a href="../nuxt/"><img src="../../assets/icons/fw-nuxt.svg" width="17" height="17" alt="">Nuxt</a><a href="../react/"><img src="../../assets/icons/fw-react.svg" width="17" height="17" alt="">React</a><a href="../rails/"><img src="../../assets/icons/fw-rails.svg" width="17" height="17" alt="">Ruby on Rails</a><a href="../solidjs/"><img src="../../assets/icons/fw-solidjs.svg" width="17" height="17" alt="">SolidJS</a><a href="../spring-boot/"><img src="../../assets/icons/fw-spring-boot.svg" width="17" height="17" alt="">Spring Boot</a><a href="../svelte/"><img src="../../assets/icons/fw-svelte.svg" width="17" height="17" alt="">Svelte</a><a href="../sveltekit/"><img src="../../assets/icons/fw-sveltekit.svg" width="17" height="17" alt="">SvelteKit</a><a href="../vue/"><img src="../../assets/icons/fw-vue.svg" width="17" height="17" alt="">Vue.js</a></details><details data-category="DevOps Tools" open><summary>DevOps Tools<span>20</span></summary><a href="../ansible/"><img src="../../assets/icons/ops-ansible.svg" width="17" height="17" alt="">Ansible</a><a href="../argo-cd/"><img src="../../assets/icons/ops-argo-cd.svg" width="17" height="17" alt="">Argo CD</a><a href="../caddy/"><img src="../../assets/icons/ops-caddy.svg" width="17" height="17" alt="">Caddy</a><a href="../circleci/"><img src="../../assets/icons/ops-circleci.svg" width="17" height="17" alt="">CircleCI</a><a href="../docker/"><img src="../../assets/icons/ops-docker.svg" width="17" height="17" alt="">Docker</a><a href="../git/"><img src="../../assets/icons/ops-git.svg" width="17" height="17" alt="">Git</a><a href="../github-actions/"><img src="../../assets/icons/ops-github-actions.svg" width="17" height="17" alt="">GitHub Actions</a><a href="../gitlab-ci/"><img src="../../assets/icons/ops-gitlab-ci.svg" width="17" height="17" alt="">GitLab CI/CD</a><a href="../grafana/"><img src="../../assets/icons/ops-grafana.svg" width="17" height="17" alt="">Grafana</a><a href="../helm/"><img src="../../assets/icons/ops-helm.svg" width="17" height="17" alt="">Helm</a><a href="../jenkins/"><img src="../../assets/icons/ops-jenkins.svg" width="17" height="17" alt="">Jenkins</a><a href="../kubernetes/"><img src="../../assets/icons/ops-kubernetes.svg" width="17" height="17" alt="">Kubernetes</a><a href="../nginx/"><img src="../../assets/icons/ops-nginx.svg" width="17" height="17" alt="">NGINX</a><a href="../opentelemetry/"><img src="../../assets/icons/ops-opentelemetry.svg" width="17" height="17" alt="">OpenTelemetry</a><a href="../opentofu/"><img src="../../assets/icons/ops-opentofu.svg" width="17" height="17" alt="">OpenTofu</a><a href="../podman/"><img src="../../assets/icons/ops-podman.svg" width="17" height="17" alt="">Podman</a><a href="../prometheus/"><img src="../../assets/icons/ops-prometheus.svg" width="17" height="17" alt="">Prometheus</a><a href="../pulumi/" aria-current="page" class="current"><img src="../../assets/icons/ops-pulumi.svg" width="17" height="17" alt="">Pulumi</a><a href="../terraform/"><img src="../../assets/icons/ops-terraform.svg" width="17" height="17" alt="">Terraform</a><a href="../traefik/"><img src="../../assets/icons/ops-traefik.svg" width="17" height="17" alt="">Traefik</a></details><details data-category="Cloud"><summary>Cloud<span>20</span></summary><a href="../linode/"><img src="../../assets/icons/cl-linode.svg" width="17" height="17" alt="">Akamai Linode</a><a href="../alibaba-cloud/"><img src="../../assets/icons/cl-alibaba-cloud.svg" width="17" height="17" alt="">Alibaba Cloud</a><a href="../aws/"><img src="../../assets/icons/cl-aws.svg" width="17" height="17" alt="">AWS</a><a href="../backblaze/"><img src="../../assets/icons/cl-backblaze.svg" width="17" height="17" alt="">Backblaze B2</a><a href="../cloudflare/"><img src="../../assets/icons/cl-cloudflare.svg" width="17" height="17" alt="">Cloudflare Workers</a><a href="../digitalocean/"><img src="../../assets/icons/cl-digitalocean.svg" width="17" height="17" alt="">DigitalOcean</a><a href="../firebase/"><img src="../../assets/icons/cl-firebase.svg" width="17" height="17" alt="">Firebase Hosting</a><a href="../google-cloud/"><img src="../../assets/icons/cl-google-cloud.svg" width="17" height="17" alt="">Google Cloud</a><a href="../hetzner/"><img src="../../assets/icons/cl-hetzner.svg" width="17" height="17" alt="">Hetzner Cloud</a><a href="../ibm-cloud/"><img src="../../assets/icons/cl-ibm-cloud.svg" width="17" height="17" alt="">IBM Cloud</a><a href="../azure/"><img src="../../assets/icons/cl-azure.svg" width="17" height="17" alt="">Microsoft Azure</a><a href="../netlify/"><img src="../../assets/icons/cl-netlify.svg" width="17" height="17" alt="">Netlify</a><a href="../openstack/"><img src="../../assets/icons/cl-openstack.svg" width="17" height="17" alt="">OpenStack</a><a href="../oracle-cloud/"><img src="../../assets/icons/cl-oracle-cloud.svg" width="17" height="17" alt="">Oracle Cloud Infrastructure</a><a href="../railway/"><img src="../../assets/icons/cl-railway.svg" width="17" height="17" alt="">Railway</a><a href="../render/"><img src="../../assets/icons/cl-render.svg" width="17" height="17" alt="">Render</a><a href="../snowflake/"><img src="../../assets/icons/cl-snowflake.svg" width="17" height="17" alt="">Snowflake</a><a href="../supabase/"><img src="../../assets/icons/cl-supabase.svg" width="17" height="17" alt="">Supabase</a><a href="../vercel/"><img src="../../assets/icons/cl-vercel.svg" width="17" height="17" alt="">Vercel</a><a href="../vultr/"><img src="../../assets/icons/cl-vultr.svg" width="17" height="17" alt="">Vultr</a></details><details data-category="AI Development"><summary>AI Development<span>25</span></summary><a href="../ai-agents/"><img src="../../assets/icons/cl-ai-agents.svg" width="17" height="17" alt="">AI Agents</a><a href="../ai-coding/"><img src="../../assets/icons/cl-ai-coding.svg" width="17" height="17" alt="">AI-Assisted Coding</a><a href="../claude/"><img src="../../assets/icons/ai-claude.svg" width="17" height="17" alt="">Claude API</a><a href="../claude-code/"><img src="../../assets/icons/ai-claude-code.svg" width="17" height="17" alt="">Claude Code</a><a href="../cursor/"><img src="../../assets/icons/ai-cursor.svg" width="17" height="17" alt="">Cursor</a><a href="../gemini/"><img src="../../assets/icons/ai-gemini.svg" width="17" height="17" alt="">Google Gemini API</a><a href="../gradio/"><img src="../../assets/icons/ai-gradio.svg" width="17" height="17" alt="">Gradio</a><a href="../hugging-face/"><img src="../../assets/icons/ai-hugging-face.svg" width="17" height="17" alt="">Hugging Face Transformers</a><a href="../keras/"><img src="../../assets/icons/ai-keras.svg" width="17" height="17" alt="">Keras</a><a href="../langchain/"><img src="../../assets/icons/ai-langchain.svg" width="17" height="17" alt="">LangChain</a><a href="../langgraph/"><img src="../../assets/icons/ai-langgraph.svg" width="17" height="17" alt="">LangGraph</a><a href="../mlflow/"><img src="../../assets/icons/ai-mlflow.svg" width="17" height="17" alt="">MLflow</a><a href="../mcp/"><img src="../../assets/icons/cl-mcp.svg" width="17" height="17" alt="">Model Context Protocol</a><a href="../n8n/"><img src="../../assets/icons/ai-n8n.svg" width="17" height="17" alt="">n8n</a><a href="../ollama/"><img src="../../assets/icons/ai-ollama.svg" width="17" height="17" alt="">Ollama</a><a href="../onnx/"><img src="../../assets/icons/ai-onnx.svg" width="17" height="17" alt="">ONNX Runtime</a><a href="../openai/"><img src="../../assets/icons/ai-openai.svg" width="17" height="17" alt="">OpenAI Responses API</a><a href="../opencv/"><img src="../../assets/icons/ai-opencv.svg" width="17" height="17" alt="">OpenCV</a><a href="../pytorch/"><img src="../../assets/icons/ai-pytorch.svg" width="17" height="17" alt="">PyTorch</a><a href="../qdrant/"><img src="../../assets/icons/ai-qdrant.svg" width="17" height="17" alt="">Qdrant</a><a href="../rag/"><img src="../../assets/icons/cl-rag.svg" width="17" height="17" alt="">Retrieval-Augmented Generation</a><a href="../scikit-learn/"><img src="../../assets/icons/ai-scikit-learn.svg" width="17" height="17" alt="">scikit-learn</a><a href="../streamlit/"><img src="../../assets/icons/ai-streamlit.svg" width="17" height="17" alt="">Streamlit</a><a href="../tensorflow/"><img src="../../assets/icons/ai-tensorflow.svg" width="17" height="17" alt="">TensorFlow</a><a href="../token-efficiency/"><img src="../../assets/icons/cl-token-efficiency.svg" width="17" height="17" alt="">Token Efficiency</a></details></div><div id="topiclinks" hidden><a href="#command-guide">Pulumi commands</a><a href="#pulumiyaml">Pulumi.yaml</a><a href="#ref-1-practice-lab">Practice lab</a><a href="#ref-3-pulumi-reference">Pulumi reference</a><a href="#ref-4-config-stacks-unit">Config · Stacks · Unit</a><a href="#ref-23-projects-names-providers">Projects · Names · Providers</a><a href="#ref-38-resources-components-all">Resources · Components · All</a><a href="#ref-50-state-and-backends-apply-inputs-outputs">State and backends · Apply · Inputs outputs</a><a href="#ref-56-project-file-helpers-hooks">Project file · Helpers · Hooks</a><a href="#ref-75-parent-aliases-dynamic-providers">Parent · Aliases · Dynamic providers</a><a href="#ref-86-sources-and-reuse">Sources and reuse</a></div><small role="status" id="none" hidden data-i="noMatches">No matches.</small></aside>
+<div id="paper"><div class="banner">
+<a class="eyebrow" href="../../#cat-8"><img src="../../assets/icons/ops-pulumi.svg" alt="">DevOps Tools</a><h1>Pulumi Cheat Sheet<span>.</span></h1>
+<p>Build a YAML infrastructure project, isolate stack settings and export a local preview URL.</p>
+<div class="controls"><span class="filetag">HTML</span><a href="README.md"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M10 12.5 8 15l2 2.5" />
+  <path d="m14 12.5 2 2.5-2 2.5" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z" />
+</svg><span data-i="viewSource">View source</span></a><a href="pulumi-cheat-sheet.pdf" download><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <polyline points="7 10 12 15 17 10" />
+  <line x1="12" x2="12" y1="15" y2="3" />
+</svg>PDF</a><a download="pulumi-starter.zip" href="starter.zip">Starter ZIP</a><a href="reference-sources.zip" download>Sources</a><button id="share" data-i="copyLink">Copy link</button><button id="mark">Bookmark</button></div></div>
+
+<div id="docbody" class="markdown-body">
+<!-- POST BODY START -->
+<p>Build a YAML infrastructure project, isolate stack settings and export a local preview URL.</p>
+<section id="cli-reference"><h2 id="command-guide">Pulumi commands</h2><p>Work in a Pulumi project with its language dependencies installed. Use a dedicated lab stack. Previews run application code, so inspect the project before executing it. Keep exported state private.</p><p>Choose individual Bash examples by task. These are independent recipes, not a script to run in order. Replace sample names and IDs before use. Check covers inspection and diagnostics. Change includes local writes, service actions and deployments. Remove marks cleanup that can delete data. Verify the target and backups first.</p><p><a href="https://www.pulumi.com/docs/iac/cli/commands/">Official reference</a> · 31 commands</p><div class="cli-jump"><a href="#cli-group-0">Backend and stack</a><a href="#cli-group-1">Configuration and updates</a><a href="#cli-group-2">Recovery and cleanup</a></div><div class="cli-group"><h3 id="cli-group-0">Backend and stack</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Print the installed CLI version.</p><pre><code class="language-bash">pulumi version</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect runtime, backend and plugin information.</p><pre><code class="language-bash">pulumi about</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Connect to the hosted backend.</p><pre><code class="language-bash">pulumi login</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Switch to a local backend for isolated experiments.</p><pre><code class="language-bash">pulumi login --local</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Confirm the backend URL and current account.</p><pre><code class="language-bash">pulumi whoami -v</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect installed resource plugins.</p><pre><code class="language-bash">pulumi plugin ls</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Generate a project in an empty directory without deploying.</p><pre><code class="language-bash">pulumi new typescript --generate-only</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> List stacks for the project.</p><pre><code class="language-bash">pulumi stack ls</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Create and select a lab stack.</p><pre><code class="language-bash">pulumi stack init lab</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Select an existing stack.</p><pre><code class="language-bash">pulumi stack select lab</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect the active stack.</p><pre><code class="language-bash">pulumi stack</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Read stable resource identifiers.</p><pre><code class="language-bash">pulumi stack --show-urns</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-1">Configuration and updates</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> List settings with secrets masked.</p><pre><code class="language-bash">pulumi config</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Set the region in stack configuration.</p><pre><code class="language-bash">pulumi config set aws:region us-east-1</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Enter a secret interactively.</p><pre><code class="language-bash">pulumi config set --secret dbPassword</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check a nonsecret value.</p><pre><code class="language-bash">pulumi config get aws:region</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Read a detailed proposed update.</p><pre><code class="language-bash">pulumi preview --diff</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Fail a verification job on unexpected drift.</p><pre><code class="language-bash">pulumi preview --expect-no-changes</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Compare with refreshed provider observations.</p><pre><code class="language-bash">pulumi preview --refresh</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Review and approve the update interactively.</p><pre><code class="language-bash">pulumi up --stack lab</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Read exported stack outputs.</p><pre><code class="language-bash">pulumi stack output</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Extract one application URL.</p><pre><code class="language-bash">pulumi stack output url</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Identify previous update results.</p><pre><code class="language-bash">pulumi stack history</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-2">Recovery and cleanup</h3><div class="cli-item" data-effect="Change"><p><strong>Change</strong> Write a protected checkpoint before repairs.</p><pre><code class="language-bash">pulumi stack export --file lab-backup.json</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Review observed resource drift.</p><pre><code class="language-bash">pulumi refresh --preview-only</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Approve updates to recorded state after review.</p><pre><code class="language-bash">pulumi refresh</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Adopt an existing bucket with a compatible provider and integrate generated code.</p><pre><code class="language-bash">pulumi import aws:s3/bucket:Bucket assets my-lab-bucket</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Clear an interrupted update only after confirming no operator is still writing.</p><pre><code class="language-bash">pulumi cancel --stack lab</code></pre></div>
+<div class="cli-item" data-effect="Remove"><p><strong>Remove</strong> Remove the region override. Review defaults before the next update.</p><pre><code class="language-bash">pulumi config rm aws:region</code></pre></div>
+<div class="cli-item" data-effect="Remove"><p><strong>Remove</strong> Review the interactive destruction plan and proceed only for a disposable stack.</p><pre><code class="language-bash">pulumi destroy --stack lab</code></pre></div>
+<div class="cli-item" data-effect="Remove"><p><strong>Remove</strong> Remove an empty stack after checking retained resources.</p><pre><code class="language-bash">pulumi stack rm lab</code></pre></div>
+</div></section>
+<h2 id="quick-reference">Quick reference</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>project</code></td>
+<td>Program definition</td>
+</tr>
+<tr>
+<td><code>stack</code></td>
+<td>Independent configuration and state</td>
+</tr>
+<tr>
+<td><code>config</code></td>
+<td>Named setting</td>
+</tr>
+<tr>
+<td><code>outputs</code></td>
+<td>Published stack results</td>
+</tr>
+</tbody></table>
+<h2 id="before-you-start">Before you start</h2>
+<p>Pulumi CLI with the YAML runtime. Use a fresh folder and the local backend. Follow the CLI prompt to set a stack passphrase. The example provisions no cloud resources.</p>
+<p>Extract the Starter ZIP or save the files below with the indicated paths. Shell examples use a POSIX terminal.</p>
+<h2 id="starter-files">Starter files</h2>
+<h3 id="pulumiyaml"><code>Pulumi.yaml</code></h3>
+<pre><code class="language-yaml">name: notes-demo
+runtime: yaml
+description: Local endpoint configuration
+config:
+  channel:
+    type: string
+  port:
+    type: string
+outputs:
+  endpoint: "http://127.0.0.1:${port}/${channel}"
+</code></pre>
+<h2 id="create-a-local-stack">Create a local stack</h2>
+<pre><code class="language-bash">pulumi login --local
+pulumi stack init preview
+pulumi config set channel beta
+pulumi config set port 8080
+pulumi preview
+</code></pre>
+<p>Local login changes the selected backend. Record your original backend before switching. The preview should show the stack and its endpoint.</p>
+<h2 id="compare-desired-and-saved-values">Compare desired and saved values</h2>
+<pre><code class="language-bash">pulumi up
+pulumi stack output endpoint
+pulumi config set port 8081
+pulumi preview --diff
+pulumi stack output endpoint
+</code></pre>
+<p>Approve the first update after reviewing it. The stored output still uses 8080 until you apply the next update. Configuration alone does not move a live service.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<p><strong>Stack missing</strong> — Check <code>pulumi whoami -v</code> and <code>pulumi stack ls</code> for the current backend.</p>
+<p><strong>Missing setting</strong> — Run <code>pulumi config</code> in the selected stack. Use separate values for each environment.</p>
+<h2 id="further-reading">Further reading</h2>
+<p><a href="https://www.pulumi.com/docs/iac/concepts/config/">Pulumi documentation</a></p>
+
+<h2 id="ref-1-practice-lab">Practice lab</h2>
+<h3 id="ref-2-a-preview-differs-between-stacks">A preview differs between stacks</h3>
+<p>Select each stack in turn and compare configuration names, provider settings and exported values. Trace one output through the program. Keep resource names deterministic and confirm that reading a stack output still returns the last applied value after an unapplied configuration edit.</p>
+<h2 id="ref-3-pulumi-reference">Pulumi reference</h2>
+<p>The following sections adapt project documentation. Examples are independent excerpts and may require the surrounding setup in their linked sources.</p>
+<h2 id="ref-4-config-stacks-unit">Config · Stacks · Unit</h2>
+<h3 id="ref-5-config">Config</h3>
+<p><a href="https://github.com/pulumi/docs/blob/master/content/docs/iac/concepts/config.md">Source · pulumi/docs</a></p>
+<p>Different stacks for a single project often need different values. You might want a different size for your AWS EC2 instance, or a different number of servers for your Kubernetes cluster, between your development and production stacks.</p>
+<p>Pulumi offers a configuration system for managing such differences. Instead of hard-coding the differences, you can store and retrieve configuration values using a combination of the CLI and the programming model.</p>
+<p>The key-value pairs for any given stack are stored in your project's stack settings file, which is automatically named <code>Pulumi..yaml</code>. Stack configuration files should be committed to version control because their values drive the behavior of your Pulumi program.</p>
+<h4 id="ref-6-configuration-options">Configuration options</h4>
+<p>You can use both the CLI and the programming model for your Pulumi configuration.</p>
+<p>The CLI offers a <code>config</code> command with <code>set</code> and <code>get</code> subcommands for managing key-value pairs.</p>
+<p>The programming model offers a <code>Config</code> object with getters for retrieving values.</p>
+<p>All shell environment variables are passed to the running program and can be read with standard runtime APIs, such as <code>process.env</code> in Node.js and <code>os.environ</code> in Python, which can also drive dynamic behavior. Prefer configuration, however, because it's designed for multi-stack collaborative scenarios.</p>
+<h4 id="ref-7-configuration-keys">Configuration keys</h4>
+<p>Configuration keys use the format <code>[:]</code>, with a colon delimiting the optional namespace and the actual key name. When a key name is used without a colon, Pulumi uses the current project name from <code>Pulumi.yaml</code> as the namespace.</p>
+<p>This namespacing allows the AWS package to accept a configuration value for <code>aws:region</code> without conflicting with other packages using the common key name <code>region</code>. It also allows custom components to define their own key spaces without risk of conflicting with other components, packages, or projects.</p>
+<h4 id="ref-8-setting-and-getting-configuration-values">Setting and getting configuration values</h4>
+<p>pulumi config set [value] sets a configuration entry  to [value].</p>
+<p>pulumi config get  gets an existing configuration value with the key .</p>
+<p><code>pulumi config</code> gets all configuration key-value pairs in the current stack (as JSON if <code>--json</code> is passed).</p>
+<p>When using the config set command, any existing value for  is overwritten without warning.</p>
+<p>For example, to set and then get the current AWS region in the <code>aws</code> package, run the following:</p>
+<pre><code class="language-bash">$ pulumi config set aws:region us-west-2
+$ pulumi config get aws:region
+us-west-2
+</code></pre>
+<p>To set and get configuration in the current project (named <code>broome-proj</code>, for example), use the key name on its own:</p>
+<pre><code class="language-bash">$ pulumi config set name BroomeLLC
+$ pulumi config get name
+BroomeLLC
+</code></pre>
+<p>If you omit <code>[value]</code> when setting a configuration key, the CLI prompts for it interactively. You can also pipe the value in on standard input, which helps with multiline values or any value that would otherwise need escaping on the command line:</p>
+<pre><code class="language-bash">$ cat my_key.pub | pulumi config set publicKey
+</code></pre>
+<h4 id="ref-9-using-the-config-flag-with-pulumi-new">Using the config flag with pulumi new</h4>
+<p>Configuration keys and values can be passed when using <code>pulumi new</code>.</p>
+<p>To pass a single key/value config pair use:</p>
+<pre><code class="language-bash">$ pulumi new template-name --config="key=value"
+</code></pre>
+<p>To pass multiple key/value config pairs use:</p>
+<pre><code class="language-bash">$ pulumi new template-name --config="key=value" --config="key=value"
+</code></pre>
+<p>And a complete example showing how to pass in the AWS region:</p>
+<pre><code class="language-bash">$ pulumi new aws-typescript --config="aws:region=us-west-2"
+</code></pre>
+<h4 id="ref-10-accessing-configuration-from-code">Accessing configuration from code</h4>
+<p>Configuration values can be retrieved for a given stack using either or. returns if the configuration value was not provided, and raises an exception with an explanatory error message, stopping the deployment until the value is set with the CLI.</p>
+<p>Configuration values can only be read during program execution, not set. To programmatically manage stack configurations (like setting config values or creating stacks dynamically), use Automation API. Automation API provides full programmatic control over Pulumi operations, including writing configuration values to stack files and managing stack lifecycle.</p>
+<p>For potentially secret config, use or, which return the config value as an <code>Output</code> that carries both the value and its secret-ness, so the value is encrypted whenever it's serialized (see secrets for more on managing secret values).</p>
+<h3 id="ref-11-stacks">Stacks</h3>
+<p><a href="https://github.com/pulumi/docs/blob/master/content/docs/iac/concepts/stacks.md">Source · pulumi/docs</a></p>
+<p>Every Pulumi program is deployed to a <em>stack</em>. A stack is an isolated, independently configurable instance of a Pulumi program. Stacks are commonly used to denote different phases of development (such as <code>development</code>, <code>staging</code>, and <code>production</code>) or feature branches (such as <code>feature-x-dev</code>).</p>
+<p>A project can have as many stacks as you need. By default, Pulumi creates a stack for you when you start a new project using the <code>pulumi new</code> command.</p>
+<h4 id="ref-12-create-a-stack">Create a stack</h4>
+<p>To create a new stack, use <code>pulumi stack init stackName</code>. This creates an empty stack <code>stackName</code> and sets it as the <em>active</em> stack. The project that the stack is associated with is determined by finding the nearest <code>Pulumi.yaml</code> file.</p>
+<p>The stack name must be unique within a project. Stack names may only contain alphanumeric characters, hyphens, underscores, or periods.</p>
+<pre><code class="language-bash">$ pulumi stack init staging
+</code></pre>
+<p><code>stackName</code>: Identifies the stack <code>stackName</code> in the current user account or default organization, and the project specified by the nearest <code>Pulumi.yaml</code> project file.</p>
+<p><code>orgName/stackName</code>: Identifies the stack <code>stackName</code> in the organization <code>orgName</code>, and the project specified by the nearest <code>Pulumi.yaml</code> project file.</p>
+<p><code>orgName/projectName/stackName</code>: Identifies the stack <code>stackName</code> in the organization <code>orgName</code> and the project <code>projectName</code>. <code>projectName</code> must match the project specified by the nearest <code>Pulumi.yaml</code> project file.</p>
+<p>For DIY backend, the <code>orgName</code> portion of the stack name must always be the constant value <code>organization</code>.</p>
+<p>Additionally, backends initialized with a Pulumi CLI older than v3.61.0 support only the first format (<code>stackName</code>), and Pulumi v3.275.0 and later can't use them until they're upgraded. See Scoping for how to upgrade them.</p>
+<p>Given the stack <code>my-org/my-project/dev</code>, the following are all equivalent if the current organization is <code>my-org</code> and the current project is <code>my-project</code>:</p>
+<pre><code>my-org/my-project/dev
+my-org/dev
+dev
+</code></pre>
+<p>In some contexts, stack names will be presented in their fully qualified format (<code>orgName/projectName/stackName</code>) even if provided using shorthand (<code>stackName</code> or <code>orgName/stackName</code>) as input.</p>
+<p>While stacks with applied configuration settings will often be accompanied by <code>Pulumi..yaml</code> files, <code>pulumi stack init</code> creates one only when the stack's secrets provider stores its settings there, such as the passphrase provider's encryption salt or a cloud KMS provider's encrypted key. Otherwise, these files are created and managed with <code>pulumi config</code>. For information on how to populate your stack configuration files, see Configuration.</p>
+<h4 id="ref-13-listing-stacks">Listing stacks</h4>
+<p>To see the list of stacks associated with the current project (the nearest <code>Pulumi.yaml</code> file), use <code>pulumi stack ls</code>.</p>
+<pre><code class="language-bash">$ pulumi stack ls
+NAME                                      LAST UPDATE              RESOURCE COUNT
+jane-dev                                  4 hours ago              97
+staging*                                  n/a                      n/a
+broomellc/test                            2 weeks ago              121
+</code></pre>
+<p>Stack names in the listing will be partially qualified if they are associated with an organization or project different from the default for the context.</p>
+<h4 id="ref-14-select-a-stack">Select a stack</h4>
+<p>The top-level <code>pulumi</code> operations <code>config</code>, <code>preview</code>, <code>update</code> and <code>destroy</code> operate on the <em>active</em> stack. To change the active stack, run <code>pulumi stack select</code>.</p>
+<pre><code class="language-bash">$ pulumi stack select jane-dev
+
+$ pulumi stack ls
+NAME                                      LAST UPDATE              RESOURCE COUNT
+jane-dev*                                 4 hours ago              97
+staging                                   n/a                      n/a
+broomellc/test                            2 weeks ago              121
+</code></pre>
+<p>To select a stack that is part of an organization, use the fully qualified stack name, either <code>orgName/stackName</code> or <code>orgName/projectName/stackName</code>:</p>
+<pre><code class="language-bash">$ pulumi stack select mycompany/prod
+
+$ pulumi stack ls
+NAME                                      LAST UPDATE              RESOURCE COUNT
+mycompany/prod*                            4 hours ago              97
+mycompany/staging                          4 hours ago              97
+dev                                       n/a                      n/a
+</code></pre>
+<h4 id="ref-15-rename-a-stack">Rename a stack</h4>
+<p>To rename an existing stack, run <code>pulumi stack rename </code>. The new name may be an unqualified stack name or a fully qualified name in the form <code>//</code>:</p>
+<pre><code class="language-bash">$ pulumi stack rename production
+$ pulumi stack rename myorg/myproject/production
+</code></pre>
+<p>Renaming a stack changes the value of the stack name returned to your program (for example, <code>pulumi.getStack()</code> in TypeScript/JavaScript or <code>pulumi.get_stack()</code> in Python). If that value is used to name any resources, the next <code>pulumi up</code> will attempt to replace those resources. Review the proposed changes carefully before proceeding, and consider whether a rename is the right operation or whether you should create a new stack instead.</p>
+<h4 id="ref-16-cross-project-renames">Cross-project renames</h4>
+<p>When the new stack name includes a different project name (for example, renaming from <code>myorg/old-project/prod</code> to <code>myorg/new-project/prod</code>), two additional manual steps are required after running <code>pulumi stack rename</code>.</p>
+<p>Update the project name in <code>Pulumi.yaml</code>. The <code>name</code> field in <code>Pulumi.yaml</code> must match the project component of the fully qualified stack name. Edit the file to reflect the new project name before running <code>pulumi up</code>:</p>
+<pre><code class="language-yaml">    name: new-project  # was: old-project
+    runtime: nodejs
+</code></pre>
+<p>Update project-namespaced configuration keys. Pulumi configuration keys are scoped by project name. Keys set without an explicit namespace are stored with the project name as the prefix, so a key named <code>database</code> in a project called <code>old-project</code> is recorded as <code>old-project:database</code> inside <code>Pulumi..yaml</code>. After a cross-project rename, those keys still carry the old project prefix and will not be visible to the program running under the new project name.</p>
+<h3 id="ref-17-unit">Unit</h3>
+<p><a href="https://github.com/pulumi/docs/blob/master/content/docs/iac/guides/testing/unit.md">Source · pulumi/docs</a></p>
+<p>Pulumi programs are authored in a general-purpose language like TypeScript, Python, Go,.NET, or Java. The full power of that language is available to you, including its tooling, libraries, and testing frameworks.</p>
+<p>When running an update, your Pulumi program talks to the Pulumi CLI to orchestrate the deployment. The idea of <em>unit tests</em> is to cut this communication channel and replace the engine with mocks. The mocks answer those commands from within the same OS process, returning placeholder data for each call your program makes.</p>
+<p>Because mocks don't do any real work, unit tests run fast. They're also deterministic, since nothing about them depends on the behavior of an external system.</p>
+<h4 id="ref-18-get-started">Get started</h4>
+<p>This guide builds a sample test suite against AWS resources, but the same capabilities and workflow apply to any Pulumi provider. To follow along, complete the get-started guide to set up a Pulumi program in the language of your choice.</p>
+<p>Unit tests are supported in every general-purpose Pulumi language runtime.</p>
+<h4 id="ref-19-sample-program">Sample program</h4>
+<p>Instances have a <code>Name</code> tag.</p>
+<p>Instances must not use an inline <code>userData</code> script. They must use a virtual machine image instead.</p>
+<p>Instances must not have SSH open to the internet.</p>
+<p>Mock-based unit testing needs a general-purpose language runtime, so for declarative Pulumi programs written in YAML or HCL, see integration testing instead.</p>
+<p>The program allocates a security group and an instance, and it looks the instance's AMI up with <code>getAmi</code> rather than hard-coding one. It also breaks all three of those rules, and the tests you write next catch each one.</p>
+<h4 id="ref-20-install-the-unit-testing-framework">Install the unit testing framework</h4>
+<p>Use whichever test framework and assertion library you prefer.</p>
+<p>This guide uses Mocha as the test framework, run through tsx so that it executes your TypeScript directly. Install both as development dependencies of your program:</p>
+<pre><code class="language-bash">npm install --save-dev mocha @types/mocha tsx
+</code></pre>
+<p>This guide uses Python's built-in <code>unittest</code> framework, so there's nothing to install.</p>
+<p>This guide uses the built-in <code>go test</code> command, along with testify for assertions:</p>
+<pre><code class="language-bash">go get github.com/stretchr/testify/assert
+</code></pre>
+<p>This guide uses the NUnit test framework to define and run the tests, and FluentAssertions for assertions. The mocks themselves come from the <code>Pulumi.Testing</code> namespace in the Pulumi SDK, so there's no mocking library to add.</p>
+<p>Install the corresponding NuGet packages to your program:</p>
+<pre><code class="language-bash">dotnet add package NUnit
+dotnet add package NUnit3TestAdapter
+dotnet add package FluentAssertions
+dotnet add package Microsoft.NET.Test.Sdk
+dotnet add package Pulumi
+dotnet add package Pulumi.Aws
+</code></pre>
+<p>Microsoft.NET.Test.Sdk generates its own Main method, which replaces your program's entry point, so pulumi up would no longer run your program. To keep your program's entry point, add this line to a  in your .csproj:</p>
+<pre><code class="language-xml">&lt;GenerateProgramFile&gt;false&lt;/GenerateProgramFile&gt;
+</code></pre>
+<p>This guide uses JUnit 5 as the testing framework. Add the following dependencies to your <code>pom.xml</code>:</p>
+<pre><code class="language-xml">&lt;dependency&gt;
+    &lt;groupId&gt;org.junit.jupiter&lt;/groupId&gt;
+    &lt;artifactId&gt;junit-jupiter-api&lt;/artifactId&gt;
+    &lt;version&gt;5.10.0&lt;/version&gt;
+    &lt;scope&gt;test&lt;/scope&gt;
+&lt;/dependency&gt;
+&lt;dependency&gt;
+    &lt;groupId&gt;org.junit.jupiter&lt;/groupId&gt;
+    &lt;artifactId&gt;junit-jupiter-engine&lt;/artifactId&gt;
+    &lt;version&gt;5.10.0&lt;/version&gt;
+    &lt;scope&gt;test&lt;/scope&gt;
+&lt;/dependency&gt;
+</code></pre>
+<h4 id="ref-21-add-the-mocks">Add the mocks</h4>
+<p>Mocks stand in for the Pulumi CLI, answering your program from inside the same process. They have two handlers: <code>newResource</code> for each resource your program registers, and <code>call</code> for each provider function it invokes, which includes the sample program's AMI lookup.</p>
+<p>Here is the whole file, followed by a breakdown of each handler.</p>
+<pre><code class="language-python">import pulumi
+
+class MyMocks(pulumi.runtime.Mocks):
+    def new_resource(self, args: pulumi.runtime.MockResourceArgs):
+        return [args.name + "_id", args.inputs]
+
+    def call(self, args: pulumi.runtime.MockCallArgs):
+        if args.token == "aws:ec2/getAmi:getAmi":
+            return {
+                "id": "ami-0eb1f3cdeeb8eed2a",
+                "architecture": "x86_64",
+            }
+        return {}
+</code></pre>
+<p>When returning explicit output properties from <code>new_resource</code>, property names must use camelCase (e.g., <code>"publicIp"</code>, <code>"instanceState"</code>) rather than snake_case. This is because Pulumi uses camelCase for its internal property serialization regardless of the programming language. For example, use <code>"publicIp"</code> rather than <code>"public_ip"</code>.</p>
+<pre><code class="language-go">import (
+	"github.com/pulumi/pulumi/sdk/v3/go/common/resource"
+	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+)
+
+type mocks int
+
+func (mocks) NewResource(args pulumi.MockResourceArgs) (string, resource.PropertyMap, error) {
+	return args.Name + "_id", args.Inputs, nil
+}
+
+func (mocks) Call(args pulumi.MockCallArgs) (resource.PropertyMap, error) {
+	if args.Token == "aws:ec2/getAmi:getAmi" {
+		return resource.NewPropertyMapFromMap(map[string]interface{}{
+			"id":           "ami-0eb1f3cdeeb8eed2a",
+			"architecture": "x86_64",
+		}), nil
+	}
+	return args.Args, nil
+}
+</code></pre>
+<p>The full mocks interface is defined on the Node.js runtime API reference page.</p>
+<h4 id="ref-22-mocking-resources">Mocking resources</h4>
+<p>Input properties, such as <code>tags</code>, <code>userData</code>, and <code>ingress</code>, are set by your program and arrive on the mock's arguments. Returning them unchanged is usually what you want.</p>
+<p>Output properties, such as <code>arn</code>, <code>publicIp</code>, and <code>instanceState</code>, are computed by the cloud provider. The mock has to return them explicitly, or they come back undefined.</p>
+<p>The tests later in this guide read both kinds, which is why the mock branches on the resource type: each type needs its own set of output properties.</p>
+<h2 id="ref-23-projects-names-providers">Projects · Names · Providers</h2>
+<h3 id="ref-24-projects">Projects</h3>
+<p><a href="https://github.com/pulumi/docs/blob/master/content/docs/iac/concepts/projects/_index.md">Source · pulumi/docs</a></p>
+<p>A Pulumi project is any folder that contains a <code>Pulumi.yaml</code> project file. At runtime, the nearest parent folder containing a <code>Pulumi.yaml</code> file determines the current project. Projects are created with the <code>pulumi new</code> command.</p>
+<h4 id="ref-25-the-project-file-pulumi-yaml">The project file (Pulumi.yaml)</h4>
+<p>The project file specifies which runtime to use and determines where to look for the program that should be executed during deployments. Supported runtimes are <code>nodejs</code>, <code>python</code>, <code>dotnet</code>, <code>go</code>, <code>java</code>, <code>yaml</code>, <code>hcl</code>, and <code>bun</code>.</p>
+<p>Project files also contain metadata about your project. The project file must begin with a capital <code>P</code>, although either <code>.yml</code> or <code>.yaml</code> extension will work.</p>
+<p>A typical <code>Pulumi.yaml</code> file looks like the following. The <code>runtime</code> value depends on the language you choose:</p>
+<pre><code class="language-yaml">name: webserver
+runtime: nodejs
+description: A minimal Pulumi program.
+</code></pre>
+<p>Each language has its own conventions for locating the program's entrypoint. For TypeScript, the working directory should contain a <code>package.json</code> file that points to an entrypoint such as <code>index.ts</code>. For Python, the entrypoint is a <code>main.py</code> file. Go,.NET, and Java follow the conventions of their respective build tools. For HCL, the working directory should contain one or more <code>.tf</code> files.</p>
+<p>The following are other examples of <code>Pulumi.yaml</code> files that define project configurations for other use cases.</p>
+<h4 id="ref-26-compiled-languages-with-a-pre-built-executable">Compiled languages with a pre-built executable</h4>
+<p>For Go,.NET, and Java, you can point the runtime at a pre-built executable or assembly with the <code>binary</code> option. This skips the build step at deployment time:</p>
+<pre><code class="language-yaml">name: my-project
+description: A precompiled Go Pulumi program.
+runtime:
+  name: go
+  options:
+    binary: mybinary
+</code></pre>
+<p>To build this JAR, see Pre-built JAR files.</p>
+<h4 id="ref-27-inline-resources-with-the-yaml-runtime">Inline resources with the YAML runtime</h4>
+<p>A <code>Pulumi.yaml</code> file for a YAML program can include its resources inline:</p>
+<pre><code class="language-yaml">name: my-project
+runtime: yaml
+resources:
+  bucket:
+    type: aws:s3:Bucket
+</code></pre>
+<h4 id="ref-28-root-relative-paths">Root-relative paths</h4>
+<p>The path returned is an absolute path. When using this in resource properties, ensure it's relative to the working directory. This prevents diffs from running the project on multiple machines with different roots.</p>
+<h4 id="ref-29-getting-the-current-project-programmatically">Getting the current project programmatically</h4>
+<p>The function returns the name of the currently deploying project. This can be useful for naming or tagging resources.</p>
+<pre><code class="language-typescript">const project = pulumi.getProject();
+</code></pre>
+<p>To get the name of the currently deploying stack instead, see Getting the current stack programmatically.</p>
+<h4 id="ref-30-stack-settings-files">Stack settings files</h4>
+<p>Each stack that is created in a project will have a file named <code>Pulumi..yaml</code> that contains the configuration specific to this stack. This file typically resides in the root of the project directory.</p>
+<p>For stacks that are actively developed by multiple members of a team, the recommended practice is to check them into source control as a means of collaboration. Since secret values are encrypted, it is safe to check in these stack settings. When using ephemeral stacks, the stack settings are typically not checked into source control.</p>
+<h3 id="ref-31-names">Names</h3>
+<p><a href="https://github.com/pulumi/docs/blob/master/content/docs/iac/concepts/resources/names.md">Source · pulumi/docs</a></p>
+<p>Logical name — the name you give the resource in your program. Pulumi uses it for state tracking and URN generation.</p>
+<p>Physical name — the name Pulumi assigns in the cloud provider, usually derived from the logical name plus a random suffix.</p>
+<p>Physical ID — the identifier the cloud provider returns after creating the resource (e.g., an AWS ARN or a GCP self-link). Exposed as <code>resource.id</code>.</p>
+<p>URN — a Pulumi-internal globally unique identifier derived from the stack, project, resource type, and logical name. Exposed as <code>resource.urn</code>.</p>
+<p>The sections below explain each form in detail. For a quick reference on which identity form to use in a given context, see the identity summary table.</p>
+<p>Pulumi auto-names most resources by default, using the logical name and a random suffix to construct a unique physical name for a resource. You can provide explicit names to override this default, and you can customize or disable auto-naming globally, per provider, or per resource type.</p>
+<p>Be careful when you change a resource's name because changing the name of a resource will create a new resource and delete the old/original resource. If you'd like to rename a resource without destroying the old one, refer to the aliases resource option.</p>
+<h4 id="ref-32-logical-names">Logical names</h4>
+<p>Every resource managed by Pulumi has a logical name that you specify as an argument to its constructor. For instance, the logical name of this IAM role is <code>my-role</code>:</p>
+<pre><code class="language-typescript">let role = new aws.iam.Role("my-role");
+</code></pre>
+<p>In Pulumi YAML, you always use the logical name of a resource (e.g., <code>my-role</code> in the above) to refer to it. Unlike other languages, Pulumi YAML has no distinct variable names.</p>
+<p>A resource's second label is its logical name, so this role's logical name is <code>my_role</code>. (<code>aws_iam_role</code> requires an assume-role policy. This example and the ones below read it from an <code>aws_iam_policy_document</code> data source named <code>assume_role</code>, which isn't shown.)</p>
+<pre><code class="language-hcl">resource "aws_iam_role" "my_role" {
+  assume_role_policy = data.aws_iam_policy_document.assume_role.json
+}
+</code></pre>
+<p>The label is also how the rest of the program refers to the resource, as <code>aws_iam_role.my_role</code>. To give the resource a logical name that differs from its label — to match the <code>my-role</code> the other languages use here, for instance — set <code>name</code> in the resource's <code>pulumi</code> block:</p>
+<pre><code class="language-hcl">resource "aws_iam_role" "my_role" {
+  assume_role_policy = data.aws_iam_policy_document.assume_role.json
+
+  pulumi {
+    name = "my-role"
+  }
+}
+</code></pre>
+<p>As a default prefix for the resource’s physical name, assigned by the cloud provider.</p>
+<p>To construct the Uniform Resource Name (URN) used to track the resource across updates.</p>
+<p>Pulumi uses the logical name to track the identity of a resource through multiple deployments of the same program and uses it to choose between creating new resources or updating existing ones.</p>
+<p>The variable names assigned to resource objects are not used for either logical or physical resource naming. The variable only refers to that resource in the program. For example, in this code:</p>
+<pre><code class="language-typescript">var foo = new aws.Thing("my-thing");
+</code></pre>
+<p>The variable name <code>foo</code> has no bearing at all on the resulting infrastructure. You could change it to another name, run <code>pulumi up</code>, and the result would be no changes. The only exception is if you export that variable, in which case the name of the export would change to the new name.</p>
+<h4 id="ref-33-physical-names-and-auto-naming">Physical names and auto-naming</h4>
+<p>A resource’s logical and physical names may not match. In fact, most physical resource names in Pulumi are, by default, auto-named. As a result, even if your IAM role has a logical name of <code>my-role</code>, the physical name will typically look something like <code>my-role-d7c2fa0</code>. The suffix appended to the end of the name is random.</p>
+<p>It ensures that two stacks for the same project can be deployed without their resources colliding. The suffix lets you create multiple instances of your project — many development or testing stacks, for example, or a deployment in a new region.</p>
+<h3 id="ref-34-providers">Providers</h3>
+<p><a href="https://github.com/pulumi/docs/blob/master/content/docs/iac/concepts/providers/_index.md">Source · pulumi/docs</a></p>
+<p>A resource provider handles communications with a cloud or SaaS service to create, read, update, and delete the resources you define in your Pulumi programs.</p>
+<p>Providers are composed of two parts: an executable, which makes the actual call to the cloud provider's API, and an SDK, which allows you to consume the provider in the language of your Pulumi program. When you run your Pulumi program, Pulumi passes your code to a language host such as Node.js, waits to be notified of resource registrations, assembles a model of your desired state, and calls on the provider executable to produce that state. The resource provider translates those requests into API calls to the cloud service. To see how providers fit into the larger picture, see How Pulumi IaC works.</p>
+<p>Providers are a specific type of plugin called a resource plugin.</p>
+<h4 id="ref-35-types-of-providers">Types of providers</h4>
+<p>Bridged providers take a Terraform or OpenTofu provider as an underlying dependency and use the Pulumi Terraform Bridge to translate the underlying provider's schema into a Pulumi schema. The AWS and Google Cloud providers are examples.</p>
+<p>Native providers are not bridged. They are generated from a cloud or service's API specification, which produces both the resource definitions and the CRUD calls that manage those resources. The Azure Native and Kubernetes providers are examples.</p>
+<p>Some providers are also parameterized providers, accepting parameters at install time to generate a local SDK in the language of your Pulumi program. The Any Terraform Provider is a parameterized bridged provider that can wrap any Terraform or OpenTofu provider, even ones without a pre-built Pulumi package. The Azure Native provider supports parameters to generate an SDK that targets a specific Azure API version, useful because Azure publishes many API versions for a given service, and the Kubernetes provider uses them to generate typed SDKs for custom resource definitions. See Installing a Parameterized Provider for details.</p>
+<p>Pulumi also supports dynamic providers in TypeScript and Python, which let you declare custom resources inline within a Pulumi program without authoring or installing a separate provider package.</p>
+<p>The Pulumi Registry is the catalog of publicly available providers. Together, bridging, native generation, parameterization, and dynamic providers let a Pulumi program reach the full breadth of the infrastructure-as-code ecosystem and extend it with capabilities like API-version-specific SDKs and inline custom resource declarations.</p>
+<p>Some organizations also maintain their own private providers, though this is relatively uncommon. More commonly, organizations using Pulumi build components that consume one or more providers to create reusable abstractions, and distribute those components through Pulumi IDP.</p>
+<h4 id="ref-36-installing-providers">Installing providers</h4>
+<p>Adding a reference to a provider's SDK using a package manager in the language of your Pulumi program (e.g., npm in Node.js). This method is more common and is used for nearly all packages in the Pulumi Registry.</p>
+<p>Using the <code>pulumi package add</code> command. This method is most commonly used for parameterized providers, such as the Any Terraform Provider. The <code>pulumi package add</code> command generates a local SDK on disk (as opposed to downloading a pre-generated SDK from a package feed like npm) and allows you to consume any provider in the OpenTofu registry (or any Terraform-registry-compatible source) in your Pulumi program, even if there is no corresponding provider in the Pulumi Registry.</p>
+<h4 id="ref-37-installing-a-provider-via-a-package-manager">Installing a provider via a package manager</h4>
+<p>After installing the provider using your package manager, you reference the provider in your Pulumi program to define the desired state of the resources for that provider. The first time you run <code>pulumi preview</code> or <code>pulumi up</code>, the Pulumi CLI installs any required providers that are not already in your plugin cache.</p>
+<h2 id="ref-38-resources-components-all">Resources · Components · All</h2>
+<h3 id="ref-39-resources">Resources</h3>
+<p><a href="https://github.com/pulumi/docs/blob/master/content/docs/iac/concepts/resources/_index.md">Source · pulumi/docs</a></p>
+<p>Resources represent the fundamental units that make up your cloud infrastructure, such as a compute instance, a storage bucket, or a Kubernetes cluster.</p>
+<p><code>CustomResource</code>: A custom resource is a cloud resource managed by a resource provider such as AWS, Microsoft Azure, Google Cloud or Kubernetes.</p>
+<p><code>ComponentResource</code>: A component resource is a logical grouping of other resources that creates a larger, higher-level abstraction that encapsulates its implementation details.</p>
+<p>A resource’s desired state is declared by constructing an instance of the resource:</p>
+<pre><code class="language-typescript">let res = new Resource(name, args, options);
+</code></pre>
+<p>All resources have a required <code>name</code> argument, which must be unique across resources of the same kind in a <code>stack</code>. This <em>logical name</em> influences the <em>physical name</em> assigned by your infrastructure’s cloud provider. Pulumi auto-names physical resources by default, so the physical name and the logical name may differ. This auto-naming behavior can be overridden, if required.</p>
+<p>The <code>args</code> argument is an object with a set of named property input values that are used to initialize the resource. These can be normal raw values—such as strings, integers, lists, and maps—or outputs from other resources. Each resource has a number of named input properties that control the behavior of the resulting infrastructure. To determine what arguments a resource supports, refer to that resource’s API documentation in the Registry.</p>
+<p>The <code>options</code> argument is optional, but lets you control certain aspects of the resource. For example, you can show explicit dependencies, use a custom provider configuration, or import existing infrastructure.</p>
+<h4 id="ref-40-related-topics">Related topics</h4>
+<p>Resource Names - Learn more about resource names and how to use them.</p>
+<p>Resource Options - Learn how to use resource options to modify the way that resources are managed by Pulumi.</p>
+<p>Components - Learn what a component resource is, how to author a new component resource, how to create child resources, and more.</p>
+<p>Providers - Learn how a resource provider handles communications with a cloud service to create, read, update, and delete the resources you define in your Pulumi programs.</p>
+<p>Dynamic Providers - Learn how to use dynamic providers and use cases for them.</p>
+<p>Getter Functions - Learn how a Pulumi resource uses its <code>get</code> function to retrieve a reference to an existing instance of the resource.</p>
+<p>Provider Functions - Learn how to use the functions included with Pulumi packages.</p>
+<h3 id="ref-41-components">Components</h3>
+<p><a href="https://github.com/pulumi/docs/blob/master/content/docs/iac/concepts/components/_index.md">Source · pulumi/docs</a></p>
+<p>A component is a logical grouping of Pulumi resources that is exposed as a single Pulumi resource. Components encapsulate related resources and their configuration, letting consumers create complex infrastructure through a simple, well-defined interface—without needing to know the implementation details.</p>
+<p>A component can live anywhere code lives: defined inline in a Pulumi program, shared through a language-ecosystem library, or distributed as part of a Pulumi package whose plugin lets it be consumed from any Pulumi language. Pulumi packages are the most common distribution format for components intended for broad reuse, and a single package can contain multiple components alongside custom resources and functions — but a component is not required to be part of a package.</p>
+<p><code>awsx.ec2.Vpc</code> — creates a complete VPC with subnets, route tables, and gateways preconfigured to AWS best practices.</p>
+<p><code>awsx.ecs.FargateService</code> — creates an ECS service for Fargate and, optionally, its task definition.</p>
+<p><code>awsx.ecr.Repository</code> — creates an ECR repository with image scanning and lifecycle policies.</p>
+<p>An <code>AcmeCorpVirtualMachine</code> component that enforces your company's tagging requirements on every VM it creates.</p>
+<p>A <code>SecureS3Bucket</code> component that bakes in encryption, versioning, and access logging so consumers get a compliant bucket by default.</p>
+<p>Platform teams can use components to codify infrastructure best practices, security policies, and compliance requirements as reusable building blocks. When published to the Pulumi IDP Private Registry, packages containing components become discoverable across the organization and can be consumed by any team without needing to understand the underlying implementation.</p>
+<p>Components are analogous to Terraform modules and AWS CDK Constructs. Pulumi also lets you consume Terraform modules and CDK constructs directly in your Pulumi programs. See Use a Terraform Module and Pulumi CDK Adapter.</p>
+<h4 id="ref-42-consuming-components">Consuming components</h4>
+<p>How you consume a component depends on how it has been distributed.</p>
+<h4 id="ref-43-local-components">Local components</h4>
+<p>Components that live in the same repository as your Pulumi program are consumed by importing or referencing the class using your language's standard import mechanism—no additional installation steps are needed.</p>
+<h4 id="ref-44-native-language-packages">Native language packages</h4>
+<p>Some components are distributed as native language packages—standard packages published to a language registry (npm, PyPI, NuGet, Maven, etc.) without a Pulumi plugin. Because they have no cross-language support, they can only be consumed in the language in which they were authored. Add them to your project via your native package manager:</p>
+<pre><code class="language-bash">npm install @my-org/my-component
+</code></pre>
+<p>The equivalent is a plain HCL module, consumable only from HCL. No package manager is involved: name the module's source and <code>pulumi install</code> fetches it, caching it under <code>/.pulumi/modules/</code>.</p>
+<pre><code class="language-hcl">module "my_component" {
+  source = "github.com/my-org/my-component"
+}
+</code></pre>
+<h4 id="ref-45-pulumi-packages-without-pre-published-sdks">Pulumi packages without pre-published SDKs</h4>
+<p>Components distributed as Pulumi packages can be consumed in any language using the <code>pulumi package add</code> command. Pulumi generates an SDK for your language on-the-fly and wires it into your project:</p>
+<pre><code class="language-bash">pulumi package add github.com/my-org/my-component@v1.0.0
+</code></pre>
+<p>Under the hood, Pulumi fetches the package source (e.g. from GitHub), generates a local SDK from the component's schema, and makes the generated SDK available for import in your program.</p>
+<p>Runtime requirements: because Pulumi generates the SDK from a live plugin, the plugin must be executable on your machine. The requirements are the same as for any Pulumi program written in the plugin's authoring language — see the language SDK docs for the toolchain each language expects.</p>
+<p>You can also point <code>pulumi package add</code> at a local directory instead of a Git URL — useful for monorepos, rapid iteration, or components that don't need to be published:</p>
+<pre><code class="language-bash">pulumi package add /path/to/local/secure-s3-component
+</code></pre>
+<p>Pulumi identifies the folder as a component package and follows the same steps as above, reading the schema from disk instead of fetching it from a Git repository.</p>
+<h4 id="ref-46-pulumi-packages-with-pre-published-sdks">Pulumi packages with pre-published SDKs</h4>
+<p>Some Pulumi packages have pre-generated SDKs published for each language, allowing consumers to install them directly via their native package manager without running <code>pulumi package add</code>. Because the SDK is already compiled and published, no additional runtime is required beyond your own language toolchain. Pulumi-published packages such as AWSx are distributed this way. Your organization may also opt to publish SDKs for each language; see Pre-publishing SDKs.</p>
+<h3 id="ref-47-all">All</h3>
+<p><a href="https://github.com/pulumi/docs/blob/master/content/docs/iac/concepts/inputs-outputs/all.md">Source · pulumi/docs</a></p>
+<p>If you need to access and use multiple outputs together, the <code>all</code> function acts like an <code>apply</code> across many resources, allowing you to retrieve and use multiple outputs at the same time. The <code>all</code> function waits for all output values to become available and then provides them as <em>plain values</em> to the function.</p>
+<p>This can be used to compute an entirely new output value, such as creating a new string by adding or concatenating outputs from two different resources together, or by creating a new data structure that uses their values. Just like with <code>apply</code>, the result of <code>all</code> is itself an Output.</p>
+<p>Creating resources inside an <code>all</code> callback should be avoided whenever possible. Resources created inside <code>all</code> will not appear in <code>pulumi preview</code> unless all output values are already known. This means the preview output may not match the actual changes when <code>pulumi up</code> is run, making it difficult to understand what changes will be made to your infrastructure.</p>
+<p>If you need to create a resource that depends on output values, pass the outputs directly as inputs to the resource instead of using <code>all</code>. Pulumi will automatically handle the dependency tracking and ensure resources are created in the correct order.</p>
+<h4 id="ref-48-creating-a-new-string">Creating a new string</h4>
+<p>Outputs that return to the engine as strings cannot be used directly in operations such as string concatenation until the output value has returned to Pulumi. In these scenarios, you'll need to wait for the value to return using <code>apply</code>.</p>
+<p>To demonstrate, let’s say you have created a server resource and a database resource, and their output values are as follows:</p>
+<pre><code class="language-python"># Example outputs for the server resource
+{
+    "name": "myDbServer",
+    "ipAddress": "10.0.0.0/24"
+}
+
+# Example outputs for the database resource
+{
+    "name": "myExampleDatabase",
+    "engine": "sql-db"
+}
+</code></pre>
+<p>From the outputs of these resources, you want to create a database connection string that uses the following format:</p>
+<pre><code class="language-bash">Server=tcp:&lt;YourServerName&gt;.database.windows.net;initial catalog=&lt;YourDatabaseName&gt;;
+</code></pre>
+<p>The <code>all</code> function works by returning an output that represents the combination of multiple outputs. Based on the example output values provided above, the final value of the generated connection string will resemble the following:</p>
+<pre><code class="language-bash">Server=tcp:myDbServer.database.windows.net;initial catalog=myExampleDatabase;
+</code></pre>
+<p>YAML and HCL have no <code>all</code> function, and don't need one. Reference several outputs in one expression, and Pulumi resolves it once they're all known:</p>
+<pre><code class="language-yaml">variables:
+  connectionString: Server=tcp:${sqlServer.name}.database.windows.net;initial catalog=${database.name};
+</code></pre>
+<h4 id="ref-49-using-string-interpolation">Using string interpolation</h4>
+<p>You can use string interpolation to do things like export a stack output or provide a dynamically computed string as a new resource argument. For a full reference of the interpolation helpers available in each language, see Using output helpers.</p>
+<h2 id="ref-50-state-and-backends-apply-inputs-outputs">State and backends · Apply · Inputs outputs</h2>
+<h3 id="ref-51-state-and-backends">State and backends</h3>
+<p><a href="https://github.com/pulumi/docs/blob/master/content/docs/iac/concepts/state-and-backends.md">Source · pulumi/docs</a></p>
+<p>Pulumi stores metadata about your infrastructure so that it can manage your cloud resources. This metadata is called <em>state</em>. Each stack has its own state, and state is how Pulumi knows when and how to create, read, delete, or update cloud resources.</p>
+<p>Pulumi stores state in a <em>backend</em> of your choosing. A backend is an API and storage endpoint used by the CLI to coordinate updates, and read and write stack state whenever appropriate. Backend options include Pulumi Cloud — a secure, reliable hosted application with policies and safeguards for team collaboration — along with object storage in AWS S3, Microsoft Azure Blob Storage, Google Cloud Storage, any AWS S3 compatible server such as Minio or Ceph, a PostgreSQL database, or a local filesystem.</p>
+<p>The default experience is to use the hosted Pulumi Cloud, which takes care of the state and backend details for you. Conversely, when using cloud storage or a local filesystem as your backend, you gain control over where your state is located at the expense of having to handle security, state management, auditing, and other concerns Pulumi Cloud would otherwise handle for you.</p>
+<p>Pulumi state does not include your cloud credentials. Credentials are kept local to your client — wherever the CLI runs — even when using the managed Pulumi Cloud backend. Pulumi <em>does</em> store configuration and secrets, but encrypts those secrets using your chosen encryption provider. To learn more, see Configuration and secrets.</p>
+<h4 id="ref-52-choosing-a-state-backend">Choosing a state backend</h4>
+<p>Pulumi Cloud: a managed backend using the online or self-hosted Pulumi Cloud application. Pulumi Cloud is the default backend: after installing the CLI, the CLI prompts you to sign in the first time you run <code>pulumi login</code>.</p>
+<p>DIY backend: a "Do It Yourself" backend that stores state in an object store you manage—AWS S3, Azure Blob Storage, Google Cloud Storage, an S3-compatible server such as Minio or Ceph, a PostgreSQL database, or your local filesystem.</p>
+<p>Pulumi's SDK works with all backends, although some details differ between them. For a full comparison of the two options—including the operational concerns each one entails—see Pulumi Cloud vs. OSS. For DIY backend setup instructions, see Using a DIY backend.</p>
+<h4 id="ref-53-logging-into-and-out-of-state-backends">Logging into and out of state backends</h4>
+<p>The <code>login</code> command logs you into a backend:</p>
+<pre><code class="language-sh">$ pulumi login
+</code></pre>
+<p>The <code>logout</code> command logs you out of the current backend.</p>
+<pre><code class="language-sh">$ pulumi logout
+</code></pre>
+<p>This removes the credentials for the current backend from <code>/.pulumi/credentials.json</code>, and you must log in again before performing any further stack or state operations. To remove credentials for all backends at once, use <code>pulumi logout --all</code>.</p>
+<p>To change backends, run <code>pulumi logout</code> followed by <code>pulumi login</code>.</p>
+<p>When you're logged out, the basic form of <code>login</code> uses Pulumi Cloud by default. When you're already logged in, it stays on the current backend. If you wish to log in to a specific backend, pass the backend-specific URL as the sole argument:</p>
+<pre><code class="language-sh">$ pulumi login &lt;backend-url&gt;
+</code></pre>
+<p>Set the <code>PULUMI_BACKEND_URL</code> environment variable.</p>
+<p>Set the <code>backend</code> property in the project's <code>Pulumi.yaml</code> config file:</p>
+<pre><code class="language-yaml">name: my-project
+runtime: nodejs
+backend:
+  url: &lt;backend-url&gt;
+</code></pre>
+<p>If you forget to log in, Pulumi prompts you automatically before you do anything that requires stacks or state.</p>
+<p>After logging in, your credentials are recorded in the <code>/.pulumi/credentials.json</code> file, and all later operations use the chosen backend. From time to time, Pulumi prints a helpful URL to your update or stack pages. For example, after an update completes, it prints a link to that update's details. You can always go there to see a full history of updates.</p>
+<p>If you ever want to check what user is logged in, use the <code>whoami</code> command. To additionally see what backend is currently being used, pass the <code>--verbose</code> (or <code>-v</code>) flag:</p>
+<pre><code class="language-sh">$ pulumi whoami -v
+User: &lt;your-username&gt;
+Backend URL: https://app.pulumi.com/&lt;your-username&gt;
+</code></pre>
+<h3 id="ref-54-apply">Apply</h3>
+<p><a href="https://github.com/pulumi/docs/blob/master/content/docs/iac/concepts/inputs-outputs/apply.md">Source · pulumi/docs</a></p>
+<p>The <code>apply</code> method is used to access the plain value of a single output and perform operations on it. Because outputs are asynchronous values that only become known after a resource has finished provisioning, you cannot directly access or manipulate their values using standard language operations (like printing or string concatenation). The <code>apply</code> method solves this by waiting for the output value to become available and then executing a function with that plain value.</p>
+<p>Printing output values for debugging Pulumi programs</p>
+<p>Accessing nested values in complex types (outputs that are objects or dictionaries)</p>
+<p>Transforming an output by referencing its plain value</p>
+<p>Converting inputs to outputs to call <code>apply</code> on a value typed as <code>Input</code></p>
+<p>The <code>apply</code> method is designed for accessing single output values. If you need to access multiple output values across multiple resources, use Pulumi's <code>all</code> method instead.</p>
+<p>Seeing placeholder text like <code>Calling [toString] on an [Output] is not supported</code> in a log line, a generated file, or a resource property instead of the value you expected? See Output value errors for a rundown of this and other symptoms of treating an output as if it were already a plain value.</p>
+<p>Creating resources inside an <code>apply</code> should be avoided whenever possible. Resources created inside <code>apply</code> will not appear in <code>pulumi preview</code> unless the output's value is already known. This means the preview output may not match the actual changes when <code>pulumi up</code> is run, making it difficult to understand what changes will be made to your infrastructure.</p>
+<p>If you need to create a resource that depends on an output value, pass the output directly as an input to the resource instead of using <code>apply</code>. Pulumi will automatically handle the dependency tracking and ensure resources are created in the correct order.</p>
+<p>You cannot create stack outputs (using <code>export</code> in TypeScript/JavaScript, <code>pulumi.export()</code> in Python, <code>ctx.Export()</code> in Go, etc.) inside an <code>apply</code>. Stack outputs must be created at the top level of your Pulumi program. If you need to export a value that depends on an output, you can export the output directly—Pulumi will automatically handle resolving the value when the stack output is accessed.</p>
+<p>YAML and HCL have no <code>apply</code> method, and don't need one. Reference an output directly, such as <code>${myResource.myProperty}</code> in YAML or <code>aws_s3_bucket.site.arn</code> in HCL, and Pulumi resolves the value once it's known and tracks the dependency.</p>
+<p>However, if you run the program as shown with <code>pulumi up</code>, you will receive something like the following CLI output:</p>
+<pre><code class="language-bash"># Example CLI output (truncated)
+Diagnostics:
+  pulumi:pulumi:Stack (aws-js-dev):
+    OutputImpl {
+      __pulumiOutput: true,
+      resources: [Function (anonymous)],
+      allResources: [Function (anonymous)],
+      isKnown: Promise { &lt;pending&gt; },
+      isSecret: Promise { &lt;pending&gt; },
+      promise: [Function (anonymous)],
+      toString: [Function (anonymous)],
+      toJSON: [Function (anonymous)]
+    }
+</code></pre>
+<p>This is where comes into play: When a Pulumi program is executed with <code>pulumi up</code>, the function will wait for the resource to be created and for its properties to be resolved before printing the desired value of the property.</p>
+<p>The function <code>ApplyT</code> spawns a goroutine to await the availability of the implicated dependencies. Its callback can also return an error, which fails the update; see Handling errors in apply for the details and for the cancellation-aware variant.</p>
+<h3 id="ref-55-inputs-outputs">Inputs outputs</h3>
+<p><a href="https://github.com/pulumi/docs/blob/master/content/docs/iac/concepts/inputs-outputs/_index.md">Source · pulumi/docs</a></p>
+<p>Pulumi resources use special types to define their properties, called Inputs and Outputs. These special Pulumi types wrap "plain" values like strings or integers, and are what allow Pulumi to declaratively manage your infrastructure resources.</p>
+<p>Pulumi IaC programs use special types called inputs and outputs to keep track of the dependencies between resources. Inputs and outputs, combined with your Pulumi stack's state file, are what allow Pulumi IaC programs to be <em>declarative</em>. In other words, you only need to tell Pulumi the desired state of your resources, and Pulumi figures out what needs to change, and in what order those operations need to happen, to turn your declared desired state into the actual state of your resources.</p>
+<p>Inputs are values that you <em>can</em> supply to a resource. Inputs may be required or optional: For example, the <code>vpcId</code> input is required on the <code>aws.ec2.Subnet</code> resource because a subnet must belong to a particular VPC. In contrast, the <code>forceDestroy</code> attribute on an <code>aws.s3.Bucket</code> resource (which allows you to delete a bucket that has objects in it) is optional and defaults to <code>false</code>.</p>
+<p>When specifying inputs to a Pulumi resource, you can always use the plain version of the type. For example, any input that is defined as <code>pulumi.Input</code> will accept a plain <code>string</code> value.</p>
+<p>Outputs are values that are only known after a resource is created. For example, if you are creating an <code>aws.ec2.Vpc</code> resource, the VPC ID is an output — you cannot choose this value, and AWS only reports it after the VPC is created.</p>
+<p>When running <code>pulumi up</code>, Pulumi ensures that no subnets are created until the VPC has been created and its VPC ID is known. If you are running your Pulumi program for the first time, this means Pulumi waits until the VPC is created. If you ran your program before and are now adding an additional subnet, that subnet will be created immediately because the VPC ID is already known. (The value is stored in your Pulumi state file.)</p>
+<p>If you were running a <code>pulumi destroy</code> command to delete all the resources in your program, Pulumi would ensure that the VPC is not deleted until <em>all</em> subnets in your Pulumi program have been deleted.</p>
+<p>Most dependencies between resources are automatically tracked by virtue of one resource's output being another resource's input. However, there may be other dependencies between resources that are not defined by this output-to-input relationship. For these cases, you can use the <code>dependsOn</code> resource option to explicitly define a dependency between resources.</p>
+<p>Input and Output types are defined for each supported Pulumi language in the corresponding Pulumi SDK for that language. For example, in TypeScript, the Pulumi Node SDK has definitions for the types <code>pulumi.Input</code> and <code>pulumi.Output</code>. The Pulumi SDK is typically imported by default whenever you create a new Pulumi program, e.g. with <code>pulumi new typescript</code>, <code>pulumi new python</code>, etc.</p>
+<p>Pulumi inputs and outputs are what allow Pulumi IaC programs to manage your resources declaratively despite being written in imperative, general-purpose programming languages.</p>
+<p>In imperative programming, you write step-by-step instructions telling the computer exactly how to perform a task, in the exact order those steps must occur. For example, in a traditional imperative program, you might write code that says "first create a VPC, wait for it to be created, get its ID, then create a subnet using that ID."</p>
+<h2 id="ref-56-project-file-helpers-hooks">Project file · Helpers · Hooks</h2>
+<h3 id="ref-57-project-file">Project file</h3>
+<p><a href="https://github.com/pulumi/docs/blob/master/content/docs/iac/concepts/projects/project-file.md">Source · pulumi/docs</a></p>
+<p>Every Pulumi program has a project file, <code>Pulumi.yaml</code>, which specifies metadata about your project, such as the project name and language runtime. The project file must begin with a capital <code>P</code> and have an extension of either <code>.yml</code> or <code>.yaml</code>.</p>
+<p>For Pulumi programs specifically written in Pulumi YAML, the project file not only serves as a configuration and metadata repository but also contains the program's infrastructure definition itself. For instance, <code>resources</code>, <code>variables</code>, and <code>outputs</code> are top-level properties that define your infrastructure. To learn more, see Pulumi YAML.</p>
+<h4 id="ref-58-about-main">About main</h4>
+<p>For all languages, <code>main</code> can point to a directory to have Pulumi load the program from that directory instead of the directory containing <code>Pulumi.yaml</code>.</p>
+<p>Some languages also support using <code>main</code> to point to a specific file to change what the runtime considers the program entrypoint.</p>
+<p>For Node.js projects, <code>main</code> can point to a <code>.ts</code> or <code>.js</code> file and behaves similarly to setting the <code>main</code> attribute in <code>package.json</code>. When the <code>main</code> property is set in <code>Pulumi.yaml</code>, it may be omitted from <code>package.json</code> (and vice-versa). When it exists in both <code>Pulumi.yaml</code> and <code>package.json</code>, the value in <code>Pulumi.yaml</code> takes precedence.</p>
+<p>For Python projects, <code>main</code> can point to a module file (e.g., <code>example.py</code>) and the file will be passed to <code>python</code>.</p>
+<p>For.NET projects, <code>main</code> can point to a.NET project file (e.g., <code>example.csproj</code>) and the file will be passed to <code>dotnet run</code>.</p>
+<p>For YAML projects, <code>main</code> can point to another YAML file (it must be named <code>Main.yaml</code> but it can be in a sub-folder of the project folder) containing the <code>variables</code>, <code>resources</code>, and <code>output</code> properties. The <code>config</code> property can exist in either the <code>Pulumi.yaml</code> or the referenced file.</p>
+<p>For all other languages, the actual filename is ignored, and the system behaves as though <code>main</code> referred to the file's containing directory.</p>
+<h4 id="ref-59-runtime-options">runtime options</h4>
+<p>The runtime attribute has an additional property called <code>options</code> where you can further specify runtime configuration.</p>
+<h4 id="ref-60-about-nodeargs">About nodeargs</h4>
+<p>Arguments specified here are passed to <code>node</code> when running the Pulumi program. For example, <code>nodeargs: "--trace-warnings"</code> will result in <code>node</code> being invoked as <code>node --trace-warnings</code>.</p>
+<h4 id="ref-61-about-buildtarget">About buildTarget</h4>
+<p>If specified, Go sources in <code>$CWD</code> will be compiled with <code>go build</code> to the specified path before being run.</p>
+<p>If unspecified, Go sources in <code>$CWD</code> will be compiled with <code>go build</code> to a temporary executable that is deleted after running.</p>
+<p>Cannot be specified with the <code>binary</code> runtime option.</p>
+<h4 id="ref-62-about-binary">About binary</h4>
+<p>For Go, cannot be specified with the <code>buildTarget</code> runtime option.</p>
+<p>For.NET, if not specified, a.NET project in <code>$CWD</code> will be invoked with <code>dotnet run</code>.</p>
+<p>For Java, see Pre-built JAR files to build the JAR.</p>
+<h4 id="ref-63-about-virtualenv">About virtualenv</h4>
+<p>New Python projects created with <code>pulumi new</code> have this option set by default. If not specified, Pulumi invokes the <code>python3</code> command it finds on <code>$PATH</code> (falling back to <code>python</code>) to run the Python program. To use a virtual environment without the <code>virtualenv</code> option, run <code>pulumi</code> commands (such as <code>pulumi up</code>) from an activated virtual environment shell. Or, if using a tool like Pipenv, prefix <code>pulumi</code> commands with <code>pipenv run pulumi...</code>.</p>
+<h4 id="ref-64-packages-options">packages options</h4>
+<p><code>packages</code> is a map of package names to either <code>package add</code> arguments or structured package declarations. It specifies the packages that the program uses. The command <code>pulumi install</code> installs these packages and generates the corresponding SDKs for them.</p>
+<h4 id="ref-65-how-packages-get-here">How packages get here</h4>
+<p>Terraform and OpenTofu providers consumed through the Any Terraform Provider</p>
+<p>Components shared from a Git repository or a local directory</p>
+<p>Packages that do publish an SDK, such as <code>@pulumi/aws</code> on npm or <code>pulumi-aws</code> on PyPI, are installed with your language's package manager and don't appear here. For more on the difference, see Consuming packages.</p>
+<p>Commit <code>Pulumi.yaml</code> to source control. When a teammate or CI job checks out the project, <code>pulumi install</code> reads this section and regenerates each local SDK, so everyone builds against the same package versions. To upgrade a package, re-run <code>pulumi package add</code> with the new version. See Updating local SDKs.</p>
+<h4 id="ref-66-string-shorthand">String shorthand</h4>
+<p>Each package value can be a plain string in the same format as the argument to <code>pulumi package add</code>, for example <code>"aws@6.0.0"</code>. The string is split on <code>@</code> into a source and optional version. <code>pulumi package add</code> writes this form whenever a package needs no parameters (unless every existing entry already uses the structured form), as with a component added from a Git repository or a local directory:</p>
+<pre><code class="language-yaml">packages:
+  # Added with: pulumi package add https://github.com/my-org/static-page@v1.0.0
+  static-page: https://github.com/my-org/static-page@v1.0.0
+  # Added with: pulumi package add ./components/networking
+  networking: ./components/networking
+</code></pre>
+<h3 id="ref-67-helpers">Helpers</h3>
+<p><a href="https://github.com/pulumi/docs/blob/master/content/docs/iac/concepts/inputs-outputs/helpers.md">Source · pulumi/docs</a></p>
+<p>Pulumi's SDKs include helper functions designed for the most common output manipulation tasks: constructing strings from output values and working with JSON. These helpers wrap <code>apply</code>, which transforms the value inside a single output, and <code>all</code>, which combines several outputs into one, but expose a more concise interface that closely mirrors each language's native string and JSON facilities.</p>
+<p>Use a helper when you need to build a string from one or more outputs or serialize a data structure that contains outputs to JSON. Use <code>apply</code> or <code>all</code> directly when the transformation you need goes beyond building a string or converting to and from JSON.</p>
+<h4 id="ref-68-string-interpolation">String interpolation</h4>
+<p>Pulumi's string interpolation helpers let you construct a string from one or more output values without calling <code>apply</code> or <code>all</code> explicitly. The helpers work for both a single output and multiple outputs, so they serve as a shorthand regardless of how many values you are combining.</p>
+<p><code>pulumi.concat()</code> — Concatenates a list of strings and outputs into a single <code>Output</code>. Useful when you are building a string from a dynamic list of values rather than a fixed template.</p>
+<p><code>pulumi.Output.format()</code> — Works like Python's <code>str.format()</code>, accepting a format string with positional or keyword placeholders. This is the most idiomatic option for Python programs.</p>
+<p><code>pulumi.Output.concat()</code> — Concatenates a list of strings and outputs into a single <code>Output[str]</code>.</p>
+<p><code>pulumi.Sprintf()</code> — Works like Go's <code>fmt.Sprintf()</code>, accepting a format string and a variadic list of arguments that may be plain values or Pulumi outputs. Returns a <code>pulumi.StringOutput</code>.</p>
+<p><code>Output.Format()</code> — Works like C#'s interpolated string syntax. Pass a C# interpolated string containing <code>Output</code> values, and <code>Output.Format</code> returns a single <code>Output</code>.</p>
+<p><code>Output.format()</code> — Works like Java's <code>String.format()</code>, accepting a format string with <code>%s</code> placeholders and a list of arguments that may be plain values or Pulumi outputs. Returns an <code>Output</code>.</p>
+<p>Pulumi YAML supports string interpolation natively. Use <code>${...}</code> syntax directly within any string value to reference resource outputs or variables:</p>
+<pre><code class="language-yaml">outputs:
+  s3Url: s3://${bucket.id}/${bucketObject.key}
+</code></pre>
+<h4 id="ref-69-json-helpers">JSON helpers</h4>
+<p>Many cloud resources accept JSON strings as inputs — IAM policies, Lambda function configurations, S3 bucket policies, and others. Pulumi's JSON helpers let you work with data structures that contain outputs without needing to call <code>apply</code> manually to extract the underlying values.</p>
+<h4 id="ref-70-converting-outputs-to-json-strings">Converting outputs to JSON strings</h4>
+<p>If you need to produce a JSON string from a data structure that contains one or more output values, use one of the JSON stringify helpers. These helpers accept a mix of plain values and Pulumi outputs, serialize the entire structure to JSON, and return an <code>Output</code> suitable for passing to another resource as an input.</p>
+<p><code>pulumi.jsonStringify()</code> — Accepts a value or output object and returns an <code>Output</code> of its JSON representation. Equivalent in behavior to <code>JSON.stringify()</code>.</p>
+<p><code>pulumi.Output.json_dumps()</code> — Accepts a value or output and returns an <code>Output[str]</code> of its JSON representation. Equivalent in behavior to <code>json.dumps()</code>.</p>
+<p><code>pulumi.JSONMarshal()</code> — Accepts a <code>pulumi.Input</code> value and marshals it to a JSON string output using Go's <code>encoding/json</code> package.</p>
+<p><code>Output.JsonSerialize()</code> — Accepts an <code>Output</code> and returns an <code>Output</code> of its JSON representation using <code>System.Text.Json</code>.</p>
+<p><code>fn::toJSON</code> — Converts a value into its JSON representation. Because Pulumi YAML resolves resource outputs automatically, you can pass values that reference other resources directly, without an <code>apply</code>-style helper.</p>
+<p>Java has no JSON stringify helper. Use <code>apply</code> with a JSON library such as Jackson or Gson to serialize output values to a JSON string.</p>
+<h4 id="ref-71-converting-json-strings-to-outputs">Converting JSON strings to outputs</h4>
+<p>If you have an output in the form of a JSON string and need to read individual fields from it or pass it to a function that expects a plain object, use one of the JSON parse helpers. These accept an output containing a JSON string and return a deserialized output.</p>
+<p><code>pulumi.jsonParse()</code> — Accepts an <code>Output</code> and returns an <code>Output</code> of the parsed value. Equivalent in behavior to <code>JSON.parse()</code>.</p>
+<p><code>pulumi.Output.json_loads()</code> — Accepts an <code>Output[str]</code> and returns a deserialized output. Equivalent in behavior to <code>json.loads()</code>.</p>
+<p><code>pulumi.JSONUnmarshal()</code> — Accepts a <code>pulumi.StringInput</code> containing JSON and returns a <code>pulumi.AnyOutput</code> of the deserialized value using Go's <code>encoding/json</code> package.</p>
+<p><code>Output.JsonDeserialize()</code> — Accepts an <code>Output</code> containing JSON and returns an <code>Output</code> of the deserialized value using <code>System.Text.Json</code>.</p>
+<h3 id="ref-72-hooks">Hooks</h3>
+<p><a href="https://github.com/pulumi/docs/blob/master/content/docs/iac/concepts/resources/options/hooks.md">Source · pulumi/docs</a></p>
+<p>The <code>hooks</code> resource option provides a set of resource hooks linked to a resource. Hooks are used to execute custom logic at specific points in the resource lifecycle, such as before or after creation, update, or deletion.</p>
+<p>Resource hooks are available in TypeScript, JavaScript, Python, Go, and.NET.</p>
+<p>Create hooks* are called before or after a resource is created. This may occur during the initial creation of a resource or when a resource requires replacement, for example because of a change to an immutable property.</p>
+<p>Update hooks* are called before or after a resource is updated in-place.</p>
+<p>Delete hooks* are called before or after a resource is deleted. This may occur during the deletion of a resource due to a <code>destroy</code> or that resource's removal from the program, or as part of a resource replacement, for example because of a change to an immutable property.</p>
+<p>Alongside these before and after hooks, error hooks run when a resource operation fails and can ask the engine to retry it.</p>
+<p>Before Pulumi v3.238.0, after hooks that returned an error logged a warning and the deployment continued. Starting with v3.238.0, an after-hook failure fails the deployment by default. Use the <code>ignoreErrors</code> hook option to restore the previous behavior, or pass <code>--continue-on-error</code> to <code>pulumi up</code>/<code>pulumi destroy</code> to keep processing other resources after a hook failure.</p>
+<h4 id="ref-73-ignoring-hook-errors">Ignoring hook errors</h4>
+<p>By default, when any hook (before or after) returns an error, the Pulumi deployment fails. For after hooks, the underlying resource operation has already succeeded by the time the hook runs, so its result is recorded in the state before the deployment fails.</p>
+<p>If a hook failure should not be treated as fatal — for example, a best-effort notification or audit step — set the <code>ignoreErrors</code> option when constructing the hook. Errors from that hook are logged as warnings and the deployment continues.</p>
+<pre><code class="language-typescript">import * as pulumi from "@pulumi/pulumi";
+
+const notifyHook = new pulumi.ResourceHook("notify", async args =&gt; {
+    // Best-effort notification. Failures here should not fail the deployment.
+    await sendNotification(args);
+}, {
+    ignoreErrors: true,
+});
+</code></pre>
+<p>To keep applying other resources after a hook failure on a single update, you can also run <code>pulumi up</code> (or <code>pulumi destroy</code>) with the <code>--continue-on-error</code> flag. This applies to the whole deployment, not only to hooks.</p>
+<h4 id="ref-74-deletions-and-delete-hooks">Deletions and delete hooks</h4>
+<p>Deleting some resources with <code>pulumi up</code>. When removing resources from your program, first remove <em>only</em> the resources you wish to delete, <em>leaving any delete hooks in place</em>. On the next <code>pulumi up</code>, Pulumi deletes the resources and runs any relevant delete hooks. Once this operation is complete, you can then remove the delete hooks from your program.</p>
+<p>Deleting a whole stack with <code>pulumi destroy</code>. You must pass the <code>--run-program</code> flag to instruct Pulumi to run your program and register any hooks that are to be executed. If Pulumi detects that you are trying to <code>destroy</code> a stack that contains hooks <em>without</em> the <code>--run-program</code> flag, it fails with an error. See Running your program on refresh and destroy for other situations where the flag is useful.</p>
+<h2 id="ref-75-parent-aliases-dynamic-providers">Parent · Aliases · Dynamic providers</h2>
+<h3 id="ref-76-parent">Parent</h3>
+<p><a href="https://github.com/pulumi/docs/blob/master/content/docs/iac/concepts/resources/options/parent.md">Source · pulumi/docs</a></p>
+<p>The child inherits additional resource options from its parent.</p>
+<p>The Pulumi CLI shows the parent/child hierarchy in CLI output.</p>
+<p>By default, resources are parented to the implicitly created <code>pulumi:pulumi:Stack</code> resource which is at the root of all Pulumi stacks. The most common use of explicitly setting the <code>parent</code> property is when authoring a Component Resource. Resources that are part of a component should be explicitly parented to the component itself. This ensures that all resources within a component share desirable lifecycle behavior. You can also create multiple levels of nesting within a component to improve the visual display in the CLI.</p>
+<h4 id="ref-77-parent-relationships-in-the-cli">Parent relationships in the CLI</h4>
+<p>Specifying a resource's parent can help visually organize resources in the CLI. For example, the following <code>pulumi up</code> output shows an AWS Virtual Private Cloud (VPC) with two child subnets (and also shows the VPC's child relationship to the implicit <code>pulumi:pulumi:Stack</code> resource):</p>
+<pre><code class="language-bash">Previewing update (dev):
+
+    Type                    Name                             Plan
+    pulumi:pulumi:Stack     parent-demo-dev
++   ├─ aws:ec2:Vpc          default-vpc-866580ff             create
++   │  ├─ aws:ec2:Subnet    default-vpc-866580ff-public-1    create
++   │  └─ aws:ec2:Subnet    default-vpc-866580ff-public-0    create
+</code></pre>
+<h4 id="ref-78-inherited-resource-options">Inherited resource options</h4>
+<p>A child resource inherits the following resource options from its <code>parent</code> unless the child sets the option explicitly. This is the complete list; other resource options are not inherited.</p>
+<p><code>provider</code>: Child resources inherit their parent's provider to ensure that child resources are created in the same cloud context (account, region, etc.) as their parent.</p>
+<p><code>aliases</code>: Aliases are inherited so that changing the type of a parent resource correctly changes the qualified type of a child resource, and changing the name of a parent resource correctly changes the name prefix of child resources.</p>
+<p><code>protect</code>: Child resources inherit their parent's protection bit to ensure that deletions execute correctly. Children are deleted before their parent, so inheriting protection ensures that if a parent is marked as protected, none of its children will be deleted (because deleting the protected parent would fail).</p>
+<p><code>retainOnDelete</code>: Child resources inherit their parent's <code>retainOnDelete</code> so that the resources inside a retained component are retained too. Setting <code>retainOnDelete</code> on a component resource has no effect on the component itself, which has no physical infrastructure to keep, but it applies to every child that doesn't set the option explicitly. A child can set <code>retainOnDelete: false</code> to opt out.</p>
+<p><code>transforms</code>: Transforms applied to a parent will run on the parent and on all child resources. This allows a transform to be applied to a component to intercept and modify any resources created by its children. As a special case, Stack transforms will be applied to <em>all</em> resources (since all resources ultimately are parented directly or indirectly by the root stack resource).</p>
+<p><code>transformations</code>: Transformations applied to a parent will run on the parent and on all child resources. This allows a transformation to be applied to a component to intercept and modify any resources created by its children. As a special case, Stack transformations will be applied to <em>all</em> resources (since all resources ultimately are parented directly or indirectly by the root stack resource). Prefer <code>transforms</code> over <code>transformations</code> as the latter is deprecated.</p>
+<p><code>deletedWith</code>: Child resources inherit their parent's <code>deletedWith</code> so that when a parent is being removed alongside the resource named in its <code>deletedWith</code>, child deletions are skipped as well. This matches how containing resources (such as a Kubernetes namespace or a cloud resource group) cascade-delete their contents in the backing provider — individual child deletes are unnecessary, and skipping them also speeds up <code>pulumi destroy</code>.</p>
+<p>The Pulumi engine, not the language SDK, applies inheritance for <code>provider</code>, <code>protect</code>, <code>retainOnDelete</code>, and <code>deletedWith</code>. As a result, SDK source code is not a reliable way to tell which options a child inherits.</p>
+<h3 id="ref-79-aliases">Aliases</h3>
+<p><a href="https://github.com/pulumi/docs/blob/master/content/docs/iac/concepts/resources/options/aliases.md">Source · pulumi/docs</a></p>
+<p>The <code>aliases</code> resource option provides a list of aliases for a resource or component resource. If you’re changing the name, type, or parent path of a resource or component resource, you can add the old name to the list of aliases for a resource to ensure that existing resources will be migrated to the new name instead of being deleted and replaced with the new named resource.</p>
+<p>Aliases are frequently used when refactoring Pulumi programs.</p>
+<p>For example, imagine we change a database resource’s name from <code>old-name-for-db</code> to <code>new-name-for-db</code>. By default, when we run <code>pulumi up</code>, we see that the old resource is deleted and the new one created. If we annotate that resource with the aliases option, however, the resource is updated in-place. Pulumi identifies resources by their URN, which encodes the resource name, so the alias tells Pulumi to treat the old URN as equivalent to the new one:</p>
+<pre><code class="language-typescript">let db = new Database("new-name-for-db", {/*...*/},
+    { aliases: [{ name: "old-name-for-db" }] });
+</code></pre>
+<p>HCL also supports Terraform's standard <code>moved</code> blocks for renaming resources.</p>
+<p>The aliases option accepts a list of old identifiers. If a resource has been renamed multiple times, it can have many aliases. The list of aliases may contain old <code>Alias</code> objects and/or old resource URNs.</p>
+<p>In HCL, a plain string alias must be a full URN; to alias by name alone, use the object form <code>{ name = "..." }</code>.</p>
+<h4 id="ref-80-aliasing-by-parent">Aliasing by parent</h4>
+<p>If a resource was moved to a different parent component resource, use the <code>parent</code> field to reference the old parent resource so that Pulumi can map the old URN to the new one:</p>
+<pre><code class="language-typescript">let db = new Database("db", {/*...*/},
+    { aliases: [{ parent: oldParentResource }] });
+</code></pre>
+<p>In HCL, the old parent is identified by its URN (<code>parent_urn</code>) rather than by a resource reference. Use <code>{ no_parent = true }</code> to alias a resource that previously had no parent.</p>
+<h4 id="ref-81-aliasing-by-stack-and-project">Aliasing by stack and project</h4>
+<p>If a resource was moved from another stack or project, use the <code>stack</code> and/or <code>project</code> fields to refer to the old identity:</p>
+<pre><code class="language-typescript">let db = new Database("db", {/*...*/},
+    { aliases: [{ stack: "old-stack", project: "old-project" }] });
+</code></pre>
+<h4 id="ref-82-aliasing-by-type">Aliasing by type</h4>
+<p>If a resource's type was changed (for example, when migrating to a different provider resource type), use the <code>type</code> field to specify the old type:</p>
+<pre><code class="language-typescript">let db = new Database("db", {/*...*/},
+    { aliases: [{ type: "aws:rds/instance:Instance" }] });
+</code></pre>
+<p>Aliases are implicitly inherited from a parent so that if a parent is moved (new name, new type, etc.) all children will also be aliased appropriately. This includes both updating the parent type in the qualified type in the child's URN, as well as updating the child name prefix if the name starts with the parent name. If there are aliases for both the parent and the child, all combinations of parent and child aliases are computed, allowing any combination of these previous parent and child identities to be treated as the same as the new identity. This process is inherited through any number of levels of parent/child relationships.</p>
+<p>Once a resource has been migrated on all stacks, the alias can be removed from the resource declaration.</p>
+<h4 id="ref-83-see-also">See also</h4>
+<p>Refactoring with aliases — a workflow guide for the most common refactors (renames, re-parenting, wrapping resources in a component, type changes, and cross-stack moves) and how to retire an alias once every stack has rolled forward.</p>
+<h3 id="ref-84-dynamic-providers">Dynamic providers</h3>
+<p><a href="https://github.com/pulumi/docs/blob/master/content/docs/iac/concepts/providers/dynamic-providers.md">Source · pulumi/docs</a></p>
+<p>The dynamic resource provider construct can be used to build a local provider for simple APIs and use-cases. Dynamic resource providers are only able to be used in Pulumi programs written in the same language as the dynamic resource provider. But, they are lighter weight than custom providers and for many use-cases are sufficient to leverage the Pulumi state model. For more sophisticated APIs, one can create a bridged or native provider.</p>
+<p>Dynamic providers are supported only in TypeScript and Python.</p>
+<p>A dynamic provider is often not the best tool for the job. An existing provider, Any Terraform Provider, or the Command Provider is frequently a better fit. Before authoring one, work through the decision diagram in the guide to confirm you actually need one.</p>
+<p>You want to create some new custom resource types.</p>
+<p>You want to use a cloud provider that Pulumi doesn't support.</p>
+<p>All dynamic providers must conform to certain interface requirements. You must at least implement the <code>create</code> function but, in practice, you will probably also want to implement the <code>update</code> and <code>delete</code> functions as well. For the full interface, see Author a Dynamic Provider.</p>
+<p>For example, if creating a dynamic resource provider for WordPress, you would probably want to create new blogs, update existing blogs, and destroy them. The mechanics of how these operations happen would be essentially the same as if you used one of the standard resource providers. The difference is that the calls that would've been made on the standard resource provider by the Pulumi engine would now be made on your dynamic resource provider and it, in turn, would make the API calls to WordPress.</p>
+<p>Dynamic providers are defined by first implementing the <code>pulumi.dynamic.ResourceProvider</code> interface. This interface supports all CRUD operations, but only the create function is required. A minimal implementation might look like this:</p>
+<pre><code class="language-typescript">const myProvider: pulumi.dynamic.ResourceProvider = {
+    async create(inputs) {
+        return { id: "foo", outs: {}};
+    }
+}
+</code></pre>
+<p>Extend <code>pulumi.dynamic.Resource</code>, which is a subclass of <code>pulumi.CustomResource</code>:</p>
+<pre><code class="language-typescript">class MyResource extends pulumi.dynamic.Resource {
+    constructor(name: string, props: {}, opts?: pulumi.CustomResourceOptions) {
+        super(myProvider, name, props, opts);
+    }
+}
+</code></pre>
+<p>Subclass <code>pulumi.dynamic.Resource</code>, which is a subclass of <code>pulumi.CustomResource</code>:</p>
+<pre><code class="language-python">from pulumi import ResourceOptions
+from pulumi.dynamic import Resource
+from typing import Any, Optional
+
+class MyResource(Resource):
+    def __init__(self, name: str, props: Any, opts: Optional[ResourceOptions] = None):
+         super().__init__(MyProvider(), name, props, opts)
+</code></pre>
+<p>We can now create instances of the new <code>MyResource</code> resource type in our program with <code>new MyResource("name", args)</code>, just like we would any custom resource. Pulumi understands how to use the custom provider logic appropriately.</p>
+<p>In all cases, Pulumi first calls the check method with the resource arguments to give the provider a chance to verify that the arguments are valid.</p>
+<p>If Pulumi determines the resource has not yet been created, it will call the create method on the resource provider interface.</p>
+<p>If another Pulumi deployment happens and the resource already exists, Pulumi will call the diff method to determine whether a change can be made in place or whether a replacement is needed.</p>
+<p>If a replacement is needed, Pulumi will call create for the new resource and then call delete for the old resource.</p>
+<p>If no replacement is needed, Pulumi will call update.</p>
+<p>If Pulumi needs to read an existing resource without managing it directly, it will call read. (Note: <code>read</code> is not currently implemented for dynamic providers.)</p>
+<h4 id="ref-85-how-dynamic-providers-work">How Dynamic Providers Work</h4>
+<p>Dynamic providers are a flexible and low-level mechanism that allow you to include arbitrary code directly into the deployment process. While most code in a Pulumi program runs while the desired state of the resources is constructed (in other words, as the resource graph is built), the code inside a dynamic provider's implementation, such as <code>create</code> or <code>update</code>, runs during resource provisioning, while the resource graph is being turned into a set of CRUD operations scheduled against the cloud provider.</p>
+<p>These two phases of execution run in separate processes. The construction of a <code>new MyResource</code> happens inside the language-specific process running in your Pulumi program. In contrast, your implementations of create or update are executed by a special resource provider binary called, e.g., <code>pulumi-resource-pulumi-nodejs</code>. This binary is what actually implements the Pulumi resource provider gRPC interface and it speaks directly to the Pulumi engine.</p>
+<h2 id="ref-86-sources-and-reuse">Sources and reuse</h2>
+<p>The extended reference contains selected passages from the projects below. The excerpts have been reorganized, shortened and reformatted for CheatNotes. Their original authors retain copyright. Each adapted portion follows the license listed for its source. The starter examples and practice exercise are separate from those excerpts.</p>
+<ul>
+<li>pulumi/docs contributors — Apache 2.0</li>
+</ul>
+<p><a href="SOURCES.txt">Source list</a> · <a href="reference-sources.zip">License notices and source materials</a></p>
+
+<!-- POST BODY END -->
+</div>
+<nav class="more-guides" aria-label="Related guides"><strong>More in DevOps Tools</strong><div><a href="../grafana/">Grafana ↗</a><a href="../nginx/">NGINX ↗</a><a href="../caddy/">Caddy ↗</a><a href="../../#cat-8">View all 20</a></div></nav><div class="neighbors" role="navigation" aria-label="Adjacent cheat sheets"><a rel="prev" href="../prometheus/"><small>← Previous</small><strong>Prometheus</strong><span>DevOps Tools</span></a><a rel="next" href="../terraform/"><small>Next →</small><strong>Terraform</strong><span>DevOps Tools</span></a></div><a class="back" href="../../#library">← All cheat sheets</a></div>
+<aside id="outline"><b data-i="onThisPage">On this page</b><a href="#command-guide">Pulumi commands</a><a href="#quick-reference">Quick reference</a><a href="#before-you-start">Before you start</a><a href="#starter-files">Starter files</a><a href="#create-a-local-stack">Create a local stack</a><a href="#compare-desired-and-saved-values">Compare desired and saved values</a><a href="#troubleshooting">Troubleshooting</a><a href="#further-reading">Further reading</a><a href="#ref-1-practice-lab">Practice lab</a><a href="#ref-3-pulumi-reference">Pulumi reference</a><a href="#ref-4-config-stacks-unit">Config · Stacks · Unit</a><a href="#ref-23-projects-names-providers">Projects · Names · Providers</a><a href="#ref-38-resources-components-all">Resources · Components · All</a><a href="#ref-50-state-and-backends-apply-inputs-outputs">State and backends · Apply · Inputs outputs</a><a href="#ref-56-project-file-helpers-hooks">Project file · Helpers · Hooks</a><a href="#ref-75-parent-aliases-dynamic-providers">Parent · Aliases · Dynamic providers</a><a href="#ref-86-sources-and-reuse">Sources and reuse</a></aside></div>
+<div class="floats"><button class="settings" aria-label="Reading settings" title="Settings"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 7h5m4 0h11M2 17h11m4 0h5"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg></button><a href="#top" aria-label="Back to top">↑</a></div>
+<dialog id="prefs"><div class="cap"><strong data-i="settings">Settings</strong><button data-close aria-label="Close">✕</button></div><div id="options"></div></dialog>
+<dialog id="zoom"><button data-close aria-label="Close">✕</button><img alt="Expanded diagram"></dialog>
+</main>
+<footer><div class="wrap"><div class="columns"><div><a class="brand" href="../../"><img src="../../assets/mark.svg" width="36" height="36" alt="">CheatNotes</a><p>Open-source references for programming, databases, and security.</p><a href="mailto:awjunaid@proton.me">awjunaid@proton.me</a></div><div><h2>Explore</h2><a href="../../#library">Cheat sheets</a><a href="../../#bookmarks">Bookmarks</a><a href="../../about/">About us</a></div><div><h2>Community</h2><a href="../../contribution/">Contribute</a><a href="../../contact/">Contact</a><a href="https://github.com/cheatnotes/cheatnotes">GitHub ↗</a></div><div><h2>Policies</h2><a href="../../privacy-policy/">Privacy policy</a><a href="../../terms-and-conditions/">Terms and conditions</a><a href="https://github.com/cheatnotes/cheatnotes/blob/main/SECURITY.md">Security policy ↗</a></div></div><div class="bottom"><span>© <span id="year">2026</span> Cheat Notes For Dummies</span><div><button id="sharelink">Copy page link</button><a href="#top">Back to top ↑</a></div></div></div></footer><div role="status" id="toast"></div><script defer src="../../assets/common.js"></script>
+<script src="../../assets/vendor/purify.js"></script>
+<script src="../../assets/vendor/marked.js"></script>
+<script src="../../assets/markdown.js"></script>
+<script src="../../assets/reader.js"></script><script>if(location.protocol==='file:')for(const a of document.links){const h=a.getAttribute('href');if(h && /^\.\.?\/[^#]*\/(?:#.*)?$|^\.\.?\/?(?:#.*)?$/.test(h))a.href=h.replace(/\/(?=#|$)/,'/index.html')}</script><script src="../../assets/header.js"></script><script src="../../assets/commands.js"></script><a class="support-fallback" href="https://www.buymeacoffee.com/awjunaid" target="_blank" rel="noopener noreferrer">Buy me a coffee ↗</a>
+<script defer data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="awjunaid" data-description="Support me on Buy me a coffee!" data-message="Support my work and help me create more free cybersecurity, programming, and technical resources." data-color="#FF5F5F" data-position="Right" data-x_margin="18" data-y_margin="18"></script></body></html>

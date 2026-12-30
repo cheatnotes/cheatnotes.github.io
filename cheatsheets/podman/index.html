@@ -1,0 +1,773 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="tR05lOekMlvyW2aQhkb6RSHb5uMJy-KS9ENMnnBA7nk" />
+<meta name="msvalidate.01" content="C478675322B3A175B29EBD6032D910E5" />
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TB678975"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Podman Cheat Sheet | CheatNotes</title>
+<meta name="description" content="Podman cheat sheet. Run a rootless web container, mount local content read-only and inspect port mappings.">
+<link rel="canonical" href="https://cheatnotes.github.io/cheatsheets/podman/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="theme-color" content="#f2fcf6">
+<meta name="application-name" content="CheatNotes">
+<meta name="author" content="CheatNotes">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="CheatNotes">
+<meta property="og:url" content="https://cheatnotes.github.io/cheatsheets/podman/">
+<meta property="og:title" content="Podman Cheat Sheet | CheatNotes">
+<meta property="og:description" content="Podman cheat sheet. Run a rootless web container, mount local content read-only and inspect port mappings.">
+<meta property="og:image" content="https://cheatnotes.github.io/social-images/podman.png">
+<meta property="og:image:secure_url" content="https://cheatnotes.github.io/social-images/podman.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Podman Cheat Sheet by CheatNotes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Podman Cheat Sheet | CheatNotes">
+<meta name="twitter:description" content="Podman cheat sheet. Run a rootless web container, mount local content read-only and inspect port mappings.">
+<meta name="twitter:image" content="https://cheatnotes.github.io/social-images/podman-twitter.png">
+<meta name="twitter:image:alt" content="Podman Cheat Sheet by CheatNotes">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Podman Cheat Sheet", "description": "Podman cheat sheet. Run a rootless web container, mount local content read-only and inspect port mappings.", "url": "https://cheatnotes.github.io/cheatsheets/podman/", "mainEntityOfPage": "https://cheatnotes.github.io/cheatsheets/podman/", "author": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/"}, "image": "https://cheatnotes.github.io/social-images/podman.png", "inLanguage": "en", "keywords": ["Podman Cheat Sheet", "DevOps Tools", "Podman examples", "Podman reference"], "articleSection": "DevOps Tools", "publisher": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/", "logo": "https://cheatnotes.github.io/assets/apple-touch-icon.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CheatNotes", "item": "https://cheatnotes.github.io/"}, {"@type": "ListItem", "position": 2, "name": "DevOps Tools", "item": "https://cheatnotes.github.io/#cat-8"}, {"@type": "ListItem", "position": 3, "name": "Podman Cheat Sheet", "item": "https://cheatnotes.github.io/cheatsheets/podman/"}]}]}</script>
+<link rel="stylesheet" href="../../assets/site.css"><meta name="keywords" content="Podman Cheat Sheet, DevOps Tools, Podman examples, Podman reference"><link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/markdown.css">
+<link rel="stylesheet" href="../../assets/header.css">
+<link rel="stylesheet" href="../../assets/commands.css"></head>
+<body id="top">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TB678975" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<header class="mast"><div class="wrap">
+<a class="brand" href="../../" aria-label="CheatNotes home"><img src="../../assets/mark.svg" width="36" height="36" alt=""><span>Cheat<b>Notes</b></span></a>
+<nav aria-label="Main" id="main-nav"><a id="browse" aria-current="true" href="../../#library"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m16 6 4 14" />
+  <path d="M12 6v14" />
+  <path d="M8 8v12" />
+  <path d="M4 4v16" />
+</svg>Cheat sheets</a><a id="saved" href="../../#bookmarks"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+</svg>Bookmarks<span id="count"></span></a><a  href="../../contribution/">Contribute</a><a id="about" href="../../about/">About</a><a class="reach" href="../../contact/">Contact</a></nav>
+<div class="head-tools"><a class="head-find" aria-label="Search cheat sheets" title="Search cheat sheets" href="../../#find-"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" />
+</svg></a>
+<a class="github" href="https://github.com/cheatnotes/cheatnotes.github.io" target="_blank" rel="noopener" aria-label="GitHub repository"><img src="../../assets/github.svg" width="19" height="19" alt=""><span>GitHub</span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg></a>
+<button class="menu-btn" aria-controls="main-nav" aria-expanded="false" aria-label="Open navigation"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <line x1="4" x2="20" y1="12" y2="12" />
+  <line x1="4" x2="20" y1="6" y2="6" />
+  <line x1="4" x2="20" y1="18" y2="18" />
+</svg></button></div>
+</div></header>
+<main id="reader" data-slug="podman">
+<div id="progressline"></div>
+<div class="strip"><div class="crumbs"><a href="../../">Home</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><a href="../../#cat-8">DevOps Tools</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><strong>Podman</strong></div>
+<div class="controls"><button id="sides" data-i="docsBtn">Docs</button><button id="tocToggle" data-i="onThisPage">On this page</button><button id="theme">Light</button><button class="settings" data-i="settings">Settings</button></div></div>
+<div class="columns3">
+<aside id="libraryside" aria-label="Cheat sheet navigation"><div class="libhead"><div class="tabbar"><button id="libtab" aria-pressed="true">Library · 182</button><button id="topictab" aria-pressed="false">Topics</button></div><label class="libsearch"><i class="glyph search-icon"></i><input type="search" id="filtertopic" autocomplete="off" aria-label="Search cheat sheets" placeholder="Search sheets…"></label></div><div id="directory"><details data-category="Programming"><summary>Programming<span>27</span></summary><a href="../assembly-language/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../c/"><img src="../../assets/c.svg" width="17" height="17" alt="">C</a><a href="../csharp/"><img src="../../assets/csharp.svg" width="17" height="17" alt="">C#</a><a href="../cpp/"><img src="../../assets/cplusplus.svg" width="17" height="17" alt="">C++</a><a href="../dart/"><img src="../../assets/dart.svg" width="17" height="17" alt="">Dart</a><a href="../erlang/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Erlang</a><a href="../fortran/"><img src="../../assets/icons/sigma.svg" width="17" height="17" alt="">Fortran</a><a href="../go/"><img src="../../assets/go.svg" width="17" height="17" alt="">Go</a><a href="../java/"><img src="../../assets/java.svg" width="17" height="17" alt="">Java</a><a href="../javascript/"><img src="../../assets/javascript.svg" width="17" height="17" alt="">JavaScript</a><a href="../json/"><img src="../../assets/icons/braces.svg" width="17" height="17" alt="">JSON</a><a href="../julia/"><img src="../../assets/icons/orbit.svg" width="17" height="17" alt="">Julia</a><a href="../kotlin/"><img src="../../assets/kotlin.svg" width="17" height="17" alt="">Kotlin</a><a href="../mastering-python/"><img src="../../assets/icons/book-marked.svg" width="17" height="17" alt="">Mastering Python</a><a href="../matlab/"><img src="../../assets/icons/chart-spline.svg" width="17" height="17" alt="">MATLAB</a><a href="../perl/"><img src="../../assets/perl.svg" width="17" height="17" alt="">Perl</a><a href="../php/"><img src="../../assets/php.svg" width="17" height="17" alt="">PHP</a><a href="../powershell-reference/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">PowerShell Essentials</a><a href="../python/"><img src="../../assets/python.svg" width="17" height="17" alt="">Python</a><a href="../r/"><img src="../../assets/icons/chart-scatter.svg" width="17" height="17" alt="">R</a><a href="../ruby/"><img src="../../assets/ruby.svg" width="17" height="17" alt="">Ruby</a><a href="../rust/"><img src="../../assets/rust.svg" width="17" height="17" alt="">Rust</a><a href="../secure-scripting/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">Secure Scripting</a><a href="../swift/"><img src="../../assets/swift.svg" width="17" height="17" alt="">Swift</a><a href="../typescript/"><img src="../../assets/typescript.svg" width="17" height="17" alt="">TypeScript</a><a href="../webassembly/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">WebAssembly</a><a href="../windows-batch/"><img src="../../assets/icons/file-code.svg" width="17" height="17" alt="">Windows Batch</a></details><details data-category="Databases"><summary>Databases<span>13</span></summary><a href="../database-controls/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Hardening</a><a href="../elasticsearch/"><img src="../../assets/elasticsearch.svg" width="17" height="17" alt="">Elasticsearch</a><a href="../mariadb/"><img src="../../assets/mariadb.svg" width="17" height="17" alt="">MariaDB</a><a href="../mongodb/"><img src="../../assets/mongodb.svg" width="17" height="17" alt="">MongoDB</a><a href="../mysql/"><img src="../../assets/mysql.svg" width="17" height="17" alt="">MySQL</a><a href="../nosql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">NoSQL</a><a href="../oracledb/"><img src="../../assets/oracle.svg" width="17" height="17" alt="">Oracle Database</a><a href="../postgresql/"><img src="../../assets/postgresql.svg" width="17" height="17" alt="">PostgreSQL</a><a href="../redis/"><img src="../../assets/redis.svg" width="17" height="17" alt="">Redis</a><a href="../query-design/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">Secure Query Design</a><a href="../sql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">SQL</a><a href="../mssql/"><img src="../../assets/microsoftsqlserver.svg" width="17" height="17" alt="">SQL Server</a><a href="../sqlite/"><img src="../../assets/sqlite.svg" width="17" height="17" alt="">SQLite</a></details><details data-category="Security"><summary>Security<span>25</span></summary><a href="../access-models/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Access Control Models</a><a href="../cryptography/"><img src="../../assets/icons/lock-keyhole.svg" width="17" height="17" alt="">Applied Cryptography</a><a href="../assessment-scope/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Assessment Scope</a><a href="../defensive-tools/"><img src="../../assets/icons/shield-plus.svg" width="17" height="17" alt="">Defensive Security Tools</a><a href="../dependency-audits/"><img src="../../assets/icons/package-check.svg" width="17" height="17" alt="">Dependency Audits</a><a href="../forensic-response/"><img src="../../assets/icons/fingerprint.svg" width="17" height="17" alt="">Forensic Response</a><a href="../framework-controls/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">Framework Security</a><a href="../hardware-controls/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Hardware Protection</a><a href="../js-sql-injection/"><img src="../../assets/icons/file-lock-2.svg" width="17" height="17" alt="">JavaScript SQL Safety</a><a href="../layer-2-security/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Layer 2 Security</a><a href="../layered-controls/"><img src="../../assets/icons/shield.svg" width="17" height="17" alt="">Layered Defenses</a><a href="../osint-ethics/"><img src="../../assets/icons/scale.svg" width="17" height="17" alt="">OSINT Ethics</a><a href="../owasp-checklist/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">OWASP Review Checklist</a><a href="../owasp-concepts/"><img src="../../assets/icons/book-open.svg" width="17" height="17" alt="">OWASP Risk Concepts</a><a href="../owasp-top-10/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">OWASP Top 10</a><a href="../privilege-review/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Privilege Review</a><a href="../responsible-reporting/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Responsible Disclosure</a><a href="../tool-governance/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Security Tool Controls</a><a href="../session-security/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Session Security</a><a href="../startup-audit/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">Startup Auditing</a><a href="../stored-sqli/"><img src="../../assets/icons/database-backup.svg" width="17" height="17" alt="">Stored SQL Injection Prevention</a><a href="../union-sql-injection-attack/"><img src="../../assets/icons/combine.svg" width="17" height="17" alt="">UNION SQL Injection Prevention</a><a href="../web-ctf/"><img src="../../assets/icons/flag.svg" width="17" height="17" alt="">Web CTF Defense</a><a href="../web-assessment/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Web Security Reviews</a><a href="../browser-security/"><img src="../../assets/icons/panels-top-left.svg" width="17" height="17" alt="">XSS Prevention</a></details><details data-category="Computer Science"><summary>Computer Science<span>11</span></summary><a href="../algorithms/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Algorithms &amp; Data Structures</a><a href="../assembly/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../binary-foundations/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Binary Foundations</a><a href="../computer-circuits/"><img src="../../assets/icons/circuit-board.svg" width="17" height="17" alt="">Computer Circuits</a><a href="../hardware/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Hardware</a><a href="../computer-organization/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Organization</a><a href="../computer-vision/"><img src="../../assets/icons/scan-eye.svg" width="17" height="17" alt="">Computer Vision</a><a href="../deep-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Deep Learning</a><a href="../large-language-models/"><img src="../../assets/icons/messages-square.svg" width="17" height="17" alt="">Large Language Models</a><a href="../local-mac/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Local MAC Addresses</a><a href="../machine-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Machine Learning</a></details><details data-category="Infrastructure"><summary>Infrastructure<span>13</span></summary><a href="../cisco-ios/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">Cisco IOS</a><a href="../cloud-systems/"><img src="../../assets/icons/cloud.svg" width="17" height="17" alt="">Cloud Systems</a><a href="../networking/"><img src="../../assets/icons/globe.svg" width="17" height="17" alt="">Computer Networking</a><a href="../container-controls/"><img src="../../assets/icons/container.svg" width="17" height="17" alt="">Container Security</a><a href="../devops/"><img src="../../assets/icons/infinity.svg" width="17" height="17" alt="">DevOps Engineering</a><a href="../industrial-security/"><img src="../../assets/icons/factory.svg" width="17" height="17" alt="">Industrial Security</a><a href="../ip-headers/"><img src="../../assets/icons/layers.svg" width="17" height="17" alt="">IP Packet Headers</a><a href="../network-boundaries/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Network Boundaries</a><a href="../service-ports/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Network Service Ports</a><a href="../tcp-ip/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">TCP/IP</a><a href="../tcpdump/"><img src="../../assets/icons/cable.svg" width="17" height="17" alt="">tcpdump</a><a href="../windows-cmd/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Windows CMD</a><a href="../wireshark/"><img src="../../assets/icons/activity.svg" width="17" height="17" alt="">Wireshark Filters</a></details><details data-category="Further Reading"><summary>Further Reading<span>8</span></summary><a href="../arp-defense/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">ARP Defense</a><a href="../database-systems/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Systems</a><a href="../kali-administration/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Kali Linux Administration</a><a href="../quantum-foundations/"><img src="../../assets/icons/atom.svg" width="17" height="17" alt="">Quantum Mechanics</a><a href="../search-operators/"><img src="../../assets/icons/search.svg" width="17" height="17" alt="">Search Operators</a><a href="../security-reporting/"><img src="../../assets/icons/file-check-2.svg" width="17" height="17" alt="">Security Assessment Reporting</a><a href="../social-engineering-defense/"><img src="../../assets/icons/users-round.svg" width="17" height="17" alt="">Social Engineering Defense</a><a href="../human-brain/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">The Human Brain</a></details><details data-category="Frameworks"><summary>Frameworks<span>20</span></summary><a href="../angular/"><img src="../../assets/icons/fw-angular.svg" width="17" height="17" alt="">Angular</a><a href="../aspnet-core/"><img src="../../assets/icons/fw-aspnet-core.svg" width="17" height="17" alt="">ASP.NET Core</a><a href="../astro/"><img src="../../assets/icons/fw-astro.svg" width="17" height="17" alt="">Astro</a><a href="../django/"><img src="../../assets/icons/fw-django.svg" width="17" height="17" alt="">Django</a><a href="../express/"><img src="../../assets/icons/fw-express.svg" width="17" height="17" alt="">Express.js</a><a href="../fastapi/"><img src="../../assets/icons/fw-fastapi.svg" width="17" height="17" alt="">FastAPI</a><a href="../fastify/"><img src="../../assets/icons/fw-fastify.svg" width="17" height="17" alt="">Fastify</a><a href="../flask/"><img src="../../assets/icons/fw-flask.svg" width="17" height="17" alt="">Flask</a><a href="../flutter/"><img src="../../assets/icons/fw-flutter.svg" width="17" height="17" alt="">Flutter</a><a href="../laravel/"><img src="../../assets/icons/fw-laravel.svg" width="17" height="17" alt="">Laravel</a><a href="../nestjs/"><img src="../../assets/icons/fw-nestjs.svg" width="17" height="17" alt="">NestJS</a><a href="../nextjs/"><img src="../../assets/icons/fw-nextjs.svg" width="17" height="17" alt="">Next.js</a><a href="../nuxt/"><img src="../../assets/icons/fw-nuxt.svg" width="17" height="17" alt="">Nuxt</a><a href="../react/"><img src="../../assets/icons/fw-react.svg" width="17" height="17" alt="">React</a><a href="../rails/"><img src="../../assets/icons/fw-rails.svg" width="17" height="17" alt="">Ruby on Rails</a><a href="../solidjs/"><img src="../../assets/icons/fw-solidjs.svg" width="17" height="17" alt="">SolidJS</a><a href="../spring-boot/"><img src="../../assets/icons/fw-spring-boot.svg" width="17" height="17" alt="">Spring Boot</a><a href="../svelte/"><img src="../../assets/icons/fw-svelte.svg" width="17" height="17" alt="">Svelte</a><a href="../sveltekit/"><img src="../../assets/icons/fw-sveltekit.svg" width="17" height="17" alt="">SvelteKit</a><a href="../vue/"><img src="../../assets/icons/fw-vue.svg" width="17" height="17" alt="">Vue.js</a></details><details data-category="DevOps Tools" open><summary>DevOps Tools<span>20</span></summary><a href="../ansible/"><img src="../../assets/icons/ops-ansible.svg" width="17" height="17" alt="">Ansible</a><a href="../argo-cd/"><img src="../../assets/icons/ops-argo-cd.svg" width="17" height="17" alt="">Argo CD</a><a href="../caddy/"><img src="../../assets/icons/ops-caddy.svg" width="17" height="17" alt="">Caddy</a><a href="../circleci/"><img src="../../assets/icons/ops-circleci.svg" width="17" height="17" alt="">CircleCI</a><a href="../docker/"><img src="../../assets/icons/ops-docker.svg" width="17" height="17" alt="">Docker</a><a href="../git/"><img src="../../assets/icons/ops-git.svg" width="17" height="17" alt="">Git</a><a href="../github-actions/"><img src="../../assets/icons/ops-github-actions.svg" width="17" height="17" alt="">GitHub Actions</a><a href="../gitlab-ci/"><img src="../../assets/icons/ops-gitlab-ci.svg" width="17" height="17" alt="">GitLab CI/CD</a><a href="../grafana/"><img src="../../assets/icons/ops-grafana.svg" width="17" height="17" alt="">Grafana</a><a href="../helm/"><img src="../../assets/icons/ops-helm.svg" width="17" height="17" alt="">Helm</a><a href="../jenkins/"><img src="../../assets/icons/ops-jenkins.svg" width="17" height="17" alt="">Jenkins</a><a href="../kubernetes/"><img src="../../assets/icons/ops-kubernetes.svg" width="17" height="17" alt="">Kubernetes</a><a href="../nginx/"><img src="../../assets/icons/ops-nginx.svg" width="17" height="17" alt="">NGINX</a><a href="../opentelemetry/"><img src="../../assets/icons/ops-opentelemetry.svg" width="17" height="17" alt="">OpenTelemetry</a><a href="../opentofu/"><img src="../../assets/icons/ops-opentofu.svg" width="17" height="17" alt="">OpenTofu</a><a href="../podman/" aria-current="page" class="current"><img src="../../assets/icons/ops-podman.svg" width="17" height="17" alt="">Podman</a><a href="../prometheus/"><img src="../../assets/icons/ops-prometheus.svg" width="17" height="17" alt="">Prometheus</a><a href="../pulumi/"><img src="../../assets/icons/ops-pulumi.svg" width="17" height="17" alt="">Pulumi</a><a href="../terraform/"><img src="../../assets/icons/ops-terraform.svg" width="17" height="17" alt="">Terraform</a><a href="../traefik/"><img src="../../assets/icons/ops-traefik.svg" width="17" height="17" alt="">Traefik</a></details><details data-category="Cloud"><summary>Cloud<span>20</span></summary><a href="../linode/"><img src="../../assets/icons/cl-linode.svg" width="17" height="17" alt="">Akamai Linode</a><a href="../alibaba-cloud/"><img src="../../assets/icons/cl-alibaba-cloud.svg" width="17" height="17" alt="">Alibaba Cloud</a><a href="../aws/"><img src="../../assets/icons/cl-aws.svg" width="17" height="17" alt="">AWS</a><a href="../backblaze/"><img src="../../assets/icons/cl-backblaze.svg" width="17" height="17" alt="">Backblaze B2</a><a href="../cloudflare/"><img src="../../assets/icons/cl-cloudflare.svg" width="17" height="17" alt="">Cloudflare Workers</a><a href="../digitalocean/"><img src="../../assets/icons/cl-digitalocean.svg" width="17" height="17" alt="">DigitalOcean</a><a href="../firebase/"><img src="../../assets/icons/cl-firebase.svg" width="17" height="17" alt="">Firebase Hosting</a><a href="../google-cloud/"><img src="../../assets/icons/cl-google-cloud.svg" width="17" height="17" alt="">Google Cloud</a><a href="../hetzner/"><img src="../../assets/icons/cl-hetzner.svg" width="17" height="17" alt="">Hetzner Cloud</a><a href="../ibm-cloud/"><img src="../../assets/icons/cl-ibm-cloud.svg" width="17" height="17" alt="">IBM Cloud</a><a href="../azure/"><img src="../../assets/icons/cl-azure.svg" width="17" height="17" alt="">Microsoft Azure</a><a href="../netlify/"><img src="../../assets/icons/cl-netlify.svg" width="17" height="17" alt="">Netlify</a><a href="../openstack/"><img src="../../assets/icons/cl-openstack.svg" width="17" height="17" alt="">OpenStack</a><a href="../oracle-cloud/"><img src="../../assets/icons/cl-oracle-cloud.svg" width="17" height="17" alt="">Oracle Cloud Infrastructure</a><a href="../railway/"><img src="../../assets/icons/cl-railway.svg" width="17" height="17" alt="">Railway</a><a href="../render/"><img src="../../assets/icons/cl-render.svg" width="17" height="17" alt="">Render</a><a href="../snowflake/"><img src="../../assets/icons/cl-snowflake.svg" width="17" height="17" alt="">Snowflake</a><a href="../supabase/"><img src="../../assets/icons/cl-supabase.svg" width="17" height="17" alt="">Supabase</a><a href="../vercel/"><img src="../../assets/icons/cl-vercel.svg" width="17" height="17" alt="">Vercel</a><a href="../vultr/"><img src="../../assets/icons/cl-vultr.svg" width="17" height="17" alt="">Vultr</a></details><details data-category="AI Development"><summary>AI Development<span>25</span></summary><a href="../ai-agents/"><img src="../../assets/icons/cl-ai-agents.svg" width="17" height="17" alt="">AI Agents</a><a href="../ai-coding/"><img src="../../assets/icons/cl-ai-coding.svg" width="17" height="17" alt="">AI-Assisted Coding</a><a href="../claude/"><img src="../../assets/icons/ai-claude.svg" width="17" height="17" alt="">Claude API</a><a href="../claude-code/"><img src="../../assets/icons/ai-claude-code.svg" width="17" height="17" alt="">Claude Code</a><a href="../cursor/"><img src="../../assets/icons/ai-cursor.svg" width="17" height="17" alt="">Cursor</a><a href="../gemini/"><img src="../../assets/icons/ai-gemini.svg" width="17" height="17" alt="">Google Gemini API</a><a href="../gradio/"><img src="../../assets/icons/ai-gradio.svg" width="17" height="17" alt="">Gradio</a><a href="../hugging-face/"><img src="../../assets/icons/ai-hugging-face.svg" width="17" height="17" alt="">Hugging Face Transformers</a><a href="../keras/"><img src="../../assets/icons/ai-keras.svg" width="17" height="17" alt="">Keras</a><a href="../langchain/"><img src="../../assets/icons/ai-langchain.svg" width="17" height="17" alt="">LangChain</a><a href="../langgraph/"><img src="../../assets/icons/ai-langgraph.svg" width="17" height="17" alt="">LangGraph</a><a href="../mlflow/"><img src="../../assets/icons/ai-mlflow.svg" width="17" height="17" alt="">MLflow</a><a href="../mcp/"><img src="../../assets/icons/cl-mcp.svg" width="17" height="17" alt="">Model Context Protocol</a><a href="../n8n/"><img src="../../assets/icons/ai-n8n.svg" width="17" height="17" alt="">n8n</a><a href="../ollama/"><img src="../../assets/icons/ai-ollama.svg" width="17" height="17" alt="">Ollama</a><a href="../onnx/"><img src="../../assets/icons/ai-onnx.svg" width="17" height="17" alt="">ONNX Runtime</a><a href="../openai/"><img src="../../assets/icons/ai-openai.svg" width="17" height="17" alt="">OpenAI Responses API</a><a href="../opencv/"><img src="../../assets/icons/ai-opencv.svg" width="17" height="17" alt="">OpenCV</a><a href="../pytorch/"><img src="../../assets/icons/ai-pytorch.svg" width="17" height="17" alt="">PyTorch</a><a href="../qdrant/"><img src="../../assets/icons/ai-qdrant.svg" width="17" height="17" alt="">Qdrant</a><a href="../rag/"><img src="../../assets/icons/cl-rag.svg" width="17" height="17" alt="">Retrieval-Augmented Generation</a><a href="../scikit-learn/"><img src="../../assets/icons/ai-scikit-learn.svg" width="17" height="17" alt="">scikit-learn</a><a href="../streamlit/"><img src="../../assets/icons/ai-streamlit.svg" width="17" height="17" alt="">Streamlit</a><a href="../tensorflow/"><img src="../../assets/icons/ai-tensorflow.svg" width="17" height="17" alt="">TensorFlow</a><a href="../token-efficiency/"><img src="../../assets/icons/cl-token-efficiency.svg" width="17" height="17" alt="">Token Efficiency</a></details></div><div id="topiclinks" hidden><a href="#command-guide">Podman commands</a><a href="#siteindexhtml">site/index.html</a><a href="#ref-1-practice-lab">Practice lab</a><a href="#ref-3-podman-reference">Podman reference</a><a href="#ref-4-podman-1">Podman.1</a><a href="#ref-31-basic-networking">Basic networking</a><a href="#ref-44-rootless-tutorial">Rootless tutorial</a><a href="#ref-61-podman-systemd-unit-5">Podman systemd.unit.5</a><a href="#ref-77-podman-volume-create-1">Podman volume create.1</a><a href="#ref-89-sources-and-reuse">Sources and reuse</a></div><small role="status" id="none" hidden data-i="noMatches">No matches.</small></aside>
+<div id="paper"><div class="banner">
+<a class="eyebrow" href="../../#cat-8"><img src="../../assets/icons/ops-podman.svg" alt="">DevOps Tools</a><h1>Podman Cheat Sheet<span>.</span></h1>
+<p>Run a rootless web container, mount local content read-only and inspect port mappings.</p>
+<div class="controls"><span class="filetag">HTML</span><a href="README.md"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M10 12.5 8 15l2 2.5" />
+  <path d="m14 12.5 2 2.5-2 2.5" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z" />
+</svg><span data-i="viewSource">View source</span></a><a href="podman-cheat-sheet.pdf" download><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <polyline points="7 10 12 15 17 10" />
+  <line x1="12" x2="12" y1="15" y2="3" />
+</svg>PDF</a><a download="podman-starter.zip" href="starter.zip">Starter ZIP</a><a href="reference-sources.zip" download>Sources</a><button id="share" data-i="copyLink">Copy link</button><button id="mark">Bookmark</button></div></div>
+
+<div id="docbody" class="markdown-body">
+<!-- POST BODY START -->
+<p>Run a rootless web container, mount local content read-only and inspect port mappings.</p>
+<section id="cli-reference"><h2 id="command-guide">Podman commands</h2><p>Run rootless whenever possible. Use the same user for inspection and cleanup because rootful and rootless stores are separate. Machine commands apply to VM-backed installations.</p><p>Choose individual Bash examples by task. These are independent recipes, not a script to run in order. Replace sample names and IDs before use. Check covers inspection and diagnostics. Change includes local writes, service actions and deployments. Remove marks cleanup that can delete data. Verify the target and backups first.</p><p><a href="https://docs.podman.io/en/latest/Commands.html">Official reference</a> · 36 commands</p><div class="cli-jump"><a href="#cli-group-0">Host and registry</a><a href="#cli-group-1">Pods and containers</a><a href="#cli-group-2">Persistent resources</a></div><div class="cli-group"><h3 id="cli-group-0">Host and registry</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check client and service versions.</p><pre><code class="language-bash">podman version</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect storage and network backends.</p><pre><code class="language-bash">podman info --debug</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Show configured remote services.</p><pre><code class="language-bash">podman system connection list</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> See managed virtual machines.</p><pre><code class="language-bash">podman machine list</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Create a development virtual machine.</p><pre><code class="language-bash">podman machine init dev</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Boot the named VM.</p><pre><code class="language-bash">podman machine start dev</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Authenticate interactively.</p><pre><code class="language-bash">podman login quay.io</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Avoid short-name ambiguity.</p><pre><code class="language-bash">podman pull docker.io/library/nginx:alpine</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Compare cached image IDs.</p><pre><code class="language-bash">podman images --digests</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Build a local image.</p><pre><code class="language-bash">podman build -t localhost/site:1 -f Containerfile .</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Export a trusted build.</p><pre><code class="language-bash">podman save -o site.tar localhost/site:1</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Restore from an archive.</p><pre><code class="language-bash">podman load -i site.tar</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Publish to your own registry namespace.</p><pre><code class="language-bash">podman push localhost/site:1 docker://quay.io/example/site:1</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-1">Pods and containers</h3><div class="cli-item" data-effect="Change"><p><strong>Change</strong> Publish a port on the pod network namespace.</p><pre><code class="language-bash">podman pod create --name demo -p 127.0.0.1:8080:80</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Join the pod with an HTTP server.</p><pre><code class="language-bash">podman run -d --name web --pod demo docker.io/library/nginx:alpine</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check pod status.</p><pre><code class="language-bash">podman pod ps</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Map containers to pods.</p><pre><code class="language-bash">podman ps -a --pod</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect pod configuration.</p><pre><code class="language-bash">podman pod inspect demo</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check startup messages.</p><pre><code class="language-bash">podman logs --tail 50 web</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Validate the server configuration.</p><pre><code class="language-bash">podman exec web nginx -t</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> List the container processes.</p><pre><code class="language-bash">podman top web</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Read a single usage sample where cgroups allow it.</p><pre><code class="language-bash">podman stats --no-stream</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Read just the lifecycle state.</p><pre><code class="language-bash">podman inspect --format &#x27;{{.State.Status}}&#x27; web</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Export a starting Kubernetes manifest for review.</p><pre><code class="language-bash">podman kube generate demo &gt; demo.yaml</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Stop all pod members together.</p><pre><code class="language-bash">podman pod stop demo</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Start the existing pod.</p><pre><code class="language-bash">podman pod start demo</code></pre></div>
+<div class="cli-item" data-effect="Remove"><p><strong>Remove</strong> Remove a stopped pod and its containers.</p><pre><code class="language-bash">podman pod rm demo</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Recreate the reviewed workload after resolving name conflicts.</p><pre><code class="language-bash">podman kube play demo.yaml</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-2">Persistent resources</h3><div class="cli-item" data-effect="Change"><p><strong>Change</strong> Create a named volume.</p><pre><code class="language-bash">podman volume create cache</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check volume ownership and path.</p><pre><code class="language-bash">podman volume inspect cache</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Create an isolated application network.</p><pre><code class="language-bash">podman network create backplane</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> List available networks.</p><pre><code class="language-bash">podman network ls</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect rootless user namespace mappings on Linux.</p><pre><code class="language-bash">podman unshare cat /proc/self/uid_map</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Summarize storage usage.</p><pre><code class="language-bash">podman system df</code></pre></div>
+<div class="cli-item" data-effect="Remove"><p><strong>Remove</strong> Remove an unused scratch volume and its data.</p><pre><code class="language-bash">podman volume rm cache</code></pre></div>
+<div class="cli-item" data-effect="Remove"><p><strong>Remove</strong> Remove an unused network.</p><pre><code class="language-bash">podman network rm backplane</code></pre></div>
+</div></section>
+<h2 id="quick-reference">Quick reference</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--rm</code></td>
+<td>Remove container on exit</td>
+</tr>
+<tr>
+<td><code>:ro</code></td>
+<td>Read-only mount</td>
+</tr>
+<tr>
+<td><code>:Z</code></td>
+<td>Private SELinux label</td>
+</tr>
+<tr>
+<td><code>--name</code></td>
+<td>Stable local handle</td>
+</tr>
+</tbody></table>
+<h2 id="before-you-start">Before you start</h2>
+<p>A Linux user with rootless Podman configured and curl installed. Work inside the extracted starter folder.</p>
+<p>Extract the Starter ZIP or save the files below with the indicated paths. Shell examples use a POSIX terminal.</p>
+<h2 id="starter-files">Starter files</h2>
+<h3 id="siteindexhtml"><code>site/index.html</code></h3>
+<pre><code class="language-html">&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+&lt;title&gt;Build status&lt;/title&gt;
+&lt;h1&gt;Build passed&lt;/h1&gt;
+&lt;/html&gt;
+</code></pre>
+<h2 id="publish-the-site">Publish the site</h2>
+<pre><code class="language-bash">podman info --format '{{.Host.Security.Rootless}}'
+podman run --rm -d --name notes-preview \
+  -p 127.0.0.1:8081:80 \
+  -v "$PWD/site:/usr/share/nginx/html:ro,Z" \
+  docker.io/library/nginx:alpine
+curl -fsS http://127.0.0.1:8081/
+</code></pre>
+<p>Check that rootless mode reports true and the response contains the heading. The mount hides the image’s default content for this container.</p>
+<h2 id="watch-a-local-edit">Watch a local edit</h2>
+<pre><code class="language-bash">printf '&lt;h1&gt;Build 42&lt;/h1&gt;\n' &gt; site/build.html
+podman port notes-preview
+curl -fsS http://127.0.0.1:8081/build.html
+podman stop notes-preview
+</code></pre>
+<p>The container can read host changes immediately. The new page stays on disk after the temporary container exits.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<p><strong>Permission denied</strong> — Ensure the site directory is traversable and files are readable. Apply private relabeling only to this disposable directory.</p>
+<p><strong>Image resolution</strong> — Use the fully qualified registry path to avoid short-name prompts.</p>
+<h2 id="further-reading">Further reading</h2>
+<p><a href="https://docs.podman.io/en/latest/markdown/podman-run.1.html">Podman documentation</a></p>
+
+<h2 id="ref-1-practice-lab">Practice lab</h2>
+<h3 id="ref-2-a-bind-mount-looks-empty">A bind mount looks empty</h3>
+<p>Use a disposable folder with one known file. Compare the absolute host path, the mount destination and the effective user in the container. Check namespace mapping and labels before changing permissions. Verify that the read-only mount still prevents a write.</p>
+<h2 id="ref-3-podman-reference">Podman reference</h2>
+<p>The following sections adapt project documentation. Examples are independent excerpts and may require the surrounding setup in their linked sources.</p>
+<h2 id="ref-4-podman-1">Podman.1</h2>
+<p><a href="https://github.com/containers/podman/blob/main/docs/source/markdown/podman.1.md">Source · containers/podman</a></p>
+<h3 id="ref-5-name">NAME</h3>
+<p>podman - Simple management tool for pods, containers and images</p>
+<h3 id="ref-6-description">DESCRIPTION</h3>
+<p>Podman (Pod Manager) is a fully featured container engine that is a simple daemonless tool. Podman provides a Docker-CLI comparable command line that eases the transition from other container engines and allows the management of pods, containers and images. Simply put: <code>alias docker=podman</code>. Most Podman commands can be run as a regular user, without requiring additional privileges.</p>
+<p>Podman uses Buildah(1) internally to create container images. Both tools share image (not container) storage, hence each can use or manipulate images (but not containers) created by the other.</p>
+<p>Default settings for flags are defined in <code>containers.conf</code>. Most settings for Remote connections use the server's containers.conf, except when documented in man pages.</p>
+<p>To manage containers, pods, volumes, networks, and images declaratively via systemd, use quadlet files. See podman-quadlet(1) and podman-systemd.unit(5).</p>
+<p>The CDI spec directory path. When used multiple times, paths from later options have higher precedence.</p>
+<p>Default paths are <code>/etc/cdi</code> and <code>/var/run/cdi</code> in order of increasing precedence. This can be configured using <code>engine.cdi_spec_dirs</code> in <code>containers.conf</code>.</p>
+<p>The CGroup manager to use for container cgroups. Supported values are cgroupfs or systemd. Default is <em>systemd</em> unless overridden in the containers.conf file.</p>
+<p>Setting this flag can cause certain commands to break when called on containers previously created by the other CGroup manager type.</p>
+<p>cgroupfs doesn't work in Rootless mode and container cgroups aren't used.</p>
+<h3 id="ref-7-config">--config</h3>
+<p>Location of config file. Mainly for docker compatibility, only the authentication parts of the config are supported.</p>
+<h3 id="ref-8-conmon">--conmon</h3>
+<p>Path of the conmon binary (Default path is configured in <code>containers.conf</code>)</p>
+<h3 id="ref-9-connection-c">--connection, -c</h3>
+<p>Connection to use for remote podman, including Mac and Windows (excluding WSL2) machines, (Default connection is configured in <code>containers.conf</code>) Setting this option switches the --remote option to true. Remote connections use local containers.conf for default.</p>
+<p>Backend to use for storing events. Allowed values are file, journald, and none. When <em>file</em> is specified, the events are stored under <code>/events/events.log</code> (see --tmpdir below).</p>
+<p>Each <code>*.json</code> file in the path configures a hook for Podman containers. For more details on the syntax of the JSON files and the semantics of hook injection, see <code>oci-hooks(5)</code>. Podman and libpod currently support both the 1.0.0 and 0.1.0 hook schemas, although the 0.1.0 schema is deprecated.</p>
+<p>This option may be set multiple times; paths from later options have higher precedence (<code>oci-hooks(5)</code> discusses directory precedence).</p>
+<p>For the annotation conditions, libpod uses any annotations set in the generated OCI configuration.</p>
+<p>For the bind-mount conditions, only mounts explicitly requested by the caller via <code>--volume</code> are considered. Bind mounts that libpod inserts by default (e.g. <code>/dev/shm</code>) are not considered.</p>
+<p>If <code>--hooks-dir</code> is unset for root callers, Podman and libpod currently default to <code>/usr/share/containers/oci/hooks.d</code> and <code>/etc/containers/oci/hooks.d</code> in order of increasing precedence. Using these defaults is deprecated. Migrate to explicitly setting <code>--hooks-dir</code>.</p>
+<p>Podman and libpod currently support an additional <code>precreate</code> state which is called before the runtime's <code>create</code> operation. Unlike the other stages, which receive the container state on their standard input, <code>precreate</code> hooks receive the proposed runtime configuration on their standard input. They may alter that configuration as they see fit, and write the altered form to their standard output.</p>
+<p>the <code>precreate</code> hook allows powerful changes to occur, such as adding additional mounts to the runtime configuration. That power also makes it easy to break things. Before reporting libpod errors, try running a container with <code>precreate</code> hooks disabled to see if the problem is due to one of the hooks.</p>
+<p>Path to ssh identity file. If the identity file has been encrypted, podman prompts the user for the passphrase. If no identity file is provided and no user is given, podman defaults to the user running the podman command. Podman prompts for the login password on the remote server.</p>
+<p>environment variable <code>CONTAINER_SSHKEY</code>, if <code>CONTAINER_HOST</code> is found</p>
+<p><code>containers.conf</code> Remote connections use local containers.conf for default.</p>
+<p>Path of the imagestore where images are stored. By default, the storage library stores all the images in the graphroot but if an imagestore is provided, then the storage library will store newly pulled images in the provided imagestore and keep using the graphroot for everything else. If the user is using the overlay driver, then the images which were already part of the graphroot will still be accessible.</p>
+<p>This will override <em>imagestore</em> option in <code>containers-storage.conf(5)</code>, refer to <code>containers-storage.conf(5)</code> for more details.</p>
+<p>Log messages at and above specified level: debug, info, warn, error, fatal or panic (default: <em>warn</em>)</p>
+<p>Load the specified <code>containers.conf(5)</code> module. Can be an absolute or relative path. Please refer to <code>containers.conf(5)</code> for details.</p>
+<p>This flag is not supported on the remote client, including Mac and Windows (excluding WSL2) machines. Further note that the flag is a root-level flag and must be specified before any Podman sub-command.</p>
+<p>Path to the directory where network configuration files are located. The default is "/etc/containers/networks" as root and "$graphroot/networks" as rootless.</p>
+<p>Redirect the output of podman to the specified path without affecting the container output or its logs. This parameter can be used to capture the output from any of podman's commands directly into a file and enable suppression of podman's output by specifying /dev/null as the path. To explicitly disable the container logging, the --log-driver option should be used.</p>
+<h3 id="ref-10-remote-r">--remote, -r</h3>
+<p>When true, access to the Podman service is remote. Defaults to false. Settings can be modified in the containers.conf file. If the CONTAINER_HOST environment variable is set, the --remote option defaults to true.</p>
+<p>Storage root dir in which data, including images, is stored (default: "/var/lib/containers/storage" for UID 0, "$HOME/.local/share/containers/storage" for other users). Default root dir configured in <code>containers-storage.conf(5)</code>.</p>
+<p>This option causes the <code>storage.options.</code> settings in <code>containers-storage.conf(5)</code> and the <code>STORAGE_OPTS</code> environment variable to be ignored. The user must specify additional options via the <code>--storage-opt</code> flag.</p>
+<p>Storage state directory where all state information is stored (default: "/run/containers/storage" for UID 0, "/run/user/$UID/run" for other users). Default state dir configured in <code>containers-storage.conf(5)</code>.</p>
+<p>Name of the OCI runtime as specified in containers.conf or absolute path to the OCI compatible binary used to run containers. Remote clients can use --runtime on podman create and podman run.</p>
+<p>Adds global flags for the container runtime. Can be specified multiple times. To list the supported flags, please consult the manpages of the selected container runtime (the default runtime is <code>crun</code>, the manpage to consult is <code>crun(8)</code>).</p>
+<p>Default runtime flags can be set with the <code>engine.runtime_flags.</code> settings in <code>containers.conf(5)</code>. Note that setting --runtime-flag causes any flags set in containers.conf to be ignored.</p>
+<p>Do not pass the leading <code>--</code> to the flag. To pass the runc flag <code>--log-format json</code> to podman build, the option given can be <code>--runtime-flag log-format=json</code>.</p>
+<p>This option allows the user to change the ssh mode, meaning that rather than using the default golang mode, one can instead use --ssh=native to use the installed ssh binary and config file declared in containers.conf.</p>
+<p>Storage driver. The default storage driver is configured in <code>containers-storage.conf(5)</code>. The <code>STORAGE_DRIVER</code> environment variable overrides the default. The --storage-driver specified driver overrides all.</p>
+<p>Specify a storage driver option. Default storage driver options are configured in <code>containers-storage.conf(5)</code>. The <code>STORAGE_OPTS</code> environment variable overrides the default. The --storage-opt specified options override all. Specify --storage-opt="" so no storage options is used.</p>
+<p>The <code>--root</code> and <code>--storage-driver</code> options clear the default storage options, ignoring the default storage driver options from <code>containers-storage.conf(5)</code> and the <code>STORAGE_OPTS</code> environment variable.</p>
+<h3 id="ref-11-syslog">--syslog</h3>
+<p>Output logging information to syslog as well as the console (default <em>false</em>).</p>
+<p>On remote clients, including Mac and Windows (excluding WSL2) machines, logging is directed to the file $HOME/.config/containers/podman.log.</p>
+<p>Path to a PEM file containing the certificate authority bundle to verify the server's certificate against.</p>
+<p>Path to a PEM file containing the TLS client certificate to present to the server. <code>--tls-key</code> must also be provided.</p>
+<p>Path to a <code>containers-tls-details.yaml(5)</code> file, affecting TLS behavior.</p>
+<p>This option affects Podman’s <code>login</code>, <code>logout</code>, <code>pull</code>, <code>push</code> and <code>run</code> operations when contacting a registry; for remote operation, the option must be set both on the client and the server. Effect on other operations is unspecified and may change over time. There is currently no plan to extend coverage further.</p>
+<p>If not set, defaults to a reasonable default that may change over time (depending on system’s global policy, version of the program, version of the Go language, and the like).</p>
+<p>Users should generally not use this option unless they have a process to ensure that the configuration will be kept up to date.</p>
+<p>Path to a PEM file containing the private key matching <code>--tls-cert</code>. <code>--tls-cert</code> must also be provided.</p>
+<p>Path to the tmp directory, for libpod runtime content. Defaults to <code>$XDG_RUNTIME_DIR/libpod/tmp</code> as rootless and <code>/run/libpod/tmp</code> as rootful.</p>
+<p>NOTE --tmpdir is not used for the temporary storage of downloaded images. Use the environment variable <code>TMPDIR</code> to change the temporary storage location of downloaded container images. Podman defaults to <code>/var/tmp</code>.</p>
+<h3 id="ref-12-transient-store">--transient-store</h3>
+<p>Enables a global transient storage mode where all container metadata is stored on non-persistent media (i.e. in the location specified by <code>--runroot</code>). This mode allows starting containers faster, as well as guaranteeing a fresh state on boot in case of unclean shutdowns or other problems. However it is not compatible with a traditional model where containers persist across reboots.</p>
+<p>Only the Podman database (container and volume metadata) is stored transiently. Volume data on disk is not affected and persists across reboots. After a reboot, previously created volumes will not appear in podman volume ls because their database entries were lost, but the underlying data remains in the volume storage directory. If a container later creates a volume with the same name, it will reuse the existing data. To clean up leftover volume data that is no longer tracked by the database, use podman system prune --external.</p>
+<p>It should be used consistently across all Podman commands and not mixed with regular (non-transient) usage within the same environment.</p>
+<p>Default value for this is configured in <code>containers-storage.conf(5)</code>.</p>
+<p>URL to access Podman service (default from <code>containers.conf</code>, rootless <code>unix:///run/user/$UID/podman/podman.sock</code> or as root <code>unix:///run/podman/podman.sock</code>). Setting this option switches the --remote option to true.</p>
+<p><code>CONTAINER_HOST</code> is of the format <code>://[&amp;lt;user[:]@]:</code></p>
+<p><code>ssh</code> (default): a local unix(7) socket on the named <code>host</code> and <code>port</code>, reachable via SSH</p>
+<p><code>tcp</code>: an unencrypted, unauthenticated TCP connection to the named <code>host</code> and <code>port</code></p>
+<p><code>unix</code>: a local unix(7) socket at the specified <code>path</code>, or the default for the user</p>
+<p><code>user</code> defaults to either <code>root</code> or the current running user (<code>ssh</code> only)</p>
+<p><code>password</code> has no default (<code>ssh</code> only)</p>
+<p><code>host</code> must be provided and is either the IP or name of the machine hosting the Podman service (<code>ssh</code> and <code>tcp</code>)</p>
+<p><code>path</code> defaults to either <code>/run/podman/podman.sock</code>, or <code>/run/user/$UID/podman/podman.sock</code> if running rootless (<code>unix</code>), or must be explicitly specified (<code>ssh</code>)</p>
+<p><code>engine.service_destinations</code> table in containers.conf, excluding the /usr/share/containers directory</p>
+<p>Remote connections use local containers.conf for default.</p>
+<p>Volume directory where builtin volume information is stored (default: "/var/lib/containers/storage/volumes" for UID 0, "$HOME/.local/share/containers/storage/volumes" for other users). Default volume path can be overridden in <code>containers.conf</code>.</p>
+<h3 id="ref-13-environment-variables">Environment Variables</h3>
+<p>Podman can set up environment variables from env of [engine] table in containers.conf. These variables can be overridden by passing environment variables before the <code>podman</code> commands.</p>
+<h3 id="ref-14-containers-conf">CONTAINERS_CONF</h3>
+<p>Set default locations of containers.conf file</p>
+<h3 id="ref-15-containers-registries-conf">CONTAINERS_REGISTRIES_CONF</h3>
+<p>Set default location of the registries.conf file.</p>
+<h3 id="ref-16-containers-storage-conf">CONTAINERS_STORAGE_CONF</h3>
+<p>Set default location of the storage.conf file.</p>
+<h3 id="ref-17-container-connection">CONTAINER_CONNECTION</h3>
+<p>Override default <code>--connection</code> value to access Podman service. Automatically enables the --remote option.</p>
+<h3 id="ref-18-container-host">CONTAINER_HOST</h3>
+<p>Set default <code>--url</code> value to access Podman service. Automatically enables --remote option.</p>
+<h3 id="ref-19-container-sshkey">CONTAINER_SSHKEY</h3>
+<p>Set default <code>--identity</code> path to ssh key file value used to access Podman service.</p>
+<h3 id="ref-20-podman-connections-conf">PODMAN_CONNECTIONS_CONF</h3>
+<p>The path to the file where the system connections and farms created with <code>podman system connection add</code> and <code>podman farm add</code> are stored, by default it uses <code>/.config/containers/podman-connections.json</code>.</p>
+<h3 id="ref-21-storage-opts">STORAGE_OPTS</h3>
+<p>Set default <code>--storage-opt</code> value. Overrides storage driver options in <code>containers-storage.conf(5)</code>. Ignored when the <code>--root</code> or <code>--storage-driver</code> options are set.</p>
+<h3 id="ref-22-tmpdir">TMPDIR</h3>
+<p>Set the temporary storage location of downloaded container images. Podman defaults to <code>/var/tmp</code>.</p>
+<h3 id="ref-23-xdg-config-home">XDG_CONFIG_HOME</h3>
+<p>In Rootless mode configuration files are read from <code>XDG_CONFIG_HOME</code> when specified, otherwise in the home directory of the user under <code>$HOME/.config/containers</code>.</p>
+<h3 id="ref-24-xdg-data-home">XDG_DATA_HOME</h3>
+<p>In Rootless mode images are pulled under <code>XDG_DATA_HOME</code> when specified, otherwise in the home directory of the user under <code>$HOME/.local/share/containers/storage</code>.</p>
+<h3 id="ref-25-xdg-runtime-dir">XDG_RUNTIME_DIR</h3>
+<p>In Rootless mode temporary configuration data is stored in <code>${XDG_RUNTIME_DIR}/containers</code>.</p>
+<h3 id="ref-26-podman-no-pause-process">PODMAN_NO_PAUSE_PROCESS</h3>
+<p>In Rootless mode, when set to a value other than "0", Podman does not use a pause process. Namespace file handles are stored to allow rejoining the existing user and mount namespace if they are still alive.</p>
+<h3 id="ref-27-remote-access">Remote Access</h3>
+<p>The Podman command can be used with remote services using the <code>--remote</code> flag. Connections can be made using local unix domain sockets, ssh or directly to tcp sockets. When specifying the podman --remote flag, only the global options <code>--url</code>, <code>--identity</code>, <code>--log-level</code>, <code>--connection</code> are used.</p>
+<p>Connection information can also be managed using the containers.conf file.</p>
+<h3 id="ref-28-exit-codes">Exit Codes</h3>
+<p>125 The error is with podman <em>itself</em></p>
+<p>126 Executing a <em>container command</em> and the <em>command</em> cannot be invoked</p>
+<p>127 Executing a <em>container command</em> and the <em>command</em> cannot be found</p>
+<p>Exit code otherwise, <code>podman</code> returns the exit code of the <em>container command</em></p>
+<h3 id="ref-29-configuration-files">CONFIGURATION FILES</h3>
+<p>Podman has builtin defaults for command line options. These defaults can be overridden using the containers.conf configuration files.</p>
+<p>For a complete list of supported paths and their override order, see containers.conf(5). Podman merges its builtin defaults with the specified fields from these files, if they exist. Fields specified in the users file override the administrator's file, which overrides the distribution's file, which overrides the built-in defaults.</p>
+<p>Podman uses builtin defaults if no containers.conf file is found.</p>
+<p>If the CONTAINERS_CONF environment variable is set, then its value is used for the containers.conf file rather than the default.</p>
+<p>The mounts.conf file specifies volume mount directories that are automatically mounted inside containers when executing the <code>podman run</code> or <code>podman start</code> commands.</p>
+<p>For a complete list of supported paths and details, see containers-mounts.conf(5).</p>
+<p>Signature verification policy files are used to specify policy, e.g. trusted keys, applicable when deciding whether to accept an image, or individual signatures of that image, as valid. For details, see containers-policy.json(5).</p>
+<p>registries.conf is the configuration file which specifies which container registries is consulted when completing image names which do not include a registry or domain portion.</p>
+<p>For a complete list of supported paths, including user-specific and system-wide defaults, see containers-registries.conf(5).</p>
+<p>If the CONTAINERS_REGISTRIES_CONF environment variable is set, then its value is used for the registries.conf file rather than the default.</p>
+<p>storage.conf is the storage configuration file for all tools using containers/storage</p>
+<p>The storage configuration file specifies all of the available container storage options for tools using shared container storage.</p>
+<p>When Podman runs in rootless mode, for a complete list of supported paths, including user-specific and system-wide defaults, see containers-storage.conf(5).</p>
+<p>If the CONTAINERS_STORAGE_CONF environment variable is set, then its value is used for the storage.conf file rather than the default.</p>
+<h3 id="ref-30-rootless-mode">Rootless mode</h3>
+<p>Podman can also be used as non-root user. When podman runs in rootless mode, a user namespace is automatically created for the user, defined in <code>/etc/subuid</code> and <code>/etc/subgid</code>.</p>
+<p>Containers created by a non-root user are not visible to other users and are not seen or managed by Podman running as root.</p>
+<p>It is required to have multiple UIDS/GIDS set for a user. Be sure the user is present in the files <code>/etc/subuid</code> and <code>/etc/subgid</code>.</p>
+<p>Execute the following commands to add the ranges to the files</p>
+<p>Or just add the content manually.</p>
+<p>whitespace in any row of <code>/etc/subuid</code> or <code>/etc/subgid</code>, including trailing blanks, may cause the entry to be ignored.</p>
+<p>Images are pulled under <code>XDG_DATA_HOME</code> when specified, otherwise in the home directory of the user under <code>.local/share/containers/storage</code>.</p>
+<p>Currently pasta is required to be installed to create a network device, otherwise rootless containers need to run in the network namespace of the host.</p>
+<p>In certain environments like HPC (High Performance Computing), users cannot take advantage of the additional UIDs and GIDs from the <code>/etc/subuid</code> and <code>/etc/subgid</code> systems. However, in this environment, rootless Podman can operate with a single UID. To make this work, set the <code>ignore_chown_errors</code> option in the <code>containers-storage.conf(5)</code> file. This option tells Podman when pulling an image to ignore chown errors when attempting to change a file in a container image to match the non-root UID in the image. This means all files get saved as the user's UID. Note this can cause issues when running the container.</p>
+<p>The Overlay file system (OverlayFS) is not supported with kernels prior to 5.12.9 in rootless mode. The fuse-overlayfs package is a tool that provides the functionality of OverlayFS in user namespace that allows mounting file systems in rootless environments. It is recommended to install the fuse-overlayfs package. In rootless mode, Podman automatically uses the fuse-overlayfs program as the mount_program if installed, as long as the <code>$HOME/.config/containers/storage.conf</code> file was not previously created. If storage.conf exists in the homedir, add <code>mount_program = "/usr/bin/fuse-overlayfs"</code> under <code>[storage.options.overlay]</code> to enable this feature.</p>
+<h2 id="ref-31-basic-networking">Basic networking</h2>
+<p><a href="https://github.com/containers/podman/blob/main/docs/tutorials/basic_networking.md">Source · containers/podman</a></p>
+<h3 id="ref-32-basic-networking-guide-for-podman">Basic Networking Guide for Podman</h3>
+<p>It seems once people understand the basics of containers, networking is one of the first aspects they begin experimenting with. And regarding networking, it takes very little experimentation before ending up on the deep end of the pool. The following guide shows the most common network setups for Podman rootful and rootless containers. Each setup is supported with an example.</p>
+<h3 id="ref-33-differences-between-rootful-and-rootless-container-networkin">Differences between rootful and rootless container networking</h3>
+<p>One of the guiding factors on networking for containers with Podman is going to be whether or not the container is run by a root user or not. This is because unprivileged users cannot create networking interfaces on the host. Therefore, for rootless containers, the default network mode is pasta. The default networking mode for rootful containers is netavark, which allows a container to have a routable IP address.</p>
+<h3 id="ref-34-firewalls">Firewalls</h3>
+<p>The role of a firewall will not impact the setup and configuration of networking, but it will impact traffic on those networks. The most obvious is inbound network traffic to the container host, which is being passed onto containers usually with port mapping. Depending on the firewall implementation, we have observed firewall ports being opened automatically due to running a container with a port mapping (for example). If container traffic does not seem to work properly, check the firewall and allow traffic on ports the container is using. A common problem is that reloading the firewall deletes the netavark iptables rules resulting in a loss of network connectivity for rootful containers. Podman v3 provides the podman network reload command to restore this without having to restart the container.</p>
+<h3 id="ref-35-basic-network-setups">Basic Network Setups</h3>
+<p>Most containers and pods being run with Podman adhere to a couple of simple scenarios. By default, rootful Podman will create a bridged network. This is the most straightforward and preferred network setup for Podman. Bridge networking creates an interface for the container on an internal bridge network, which is then connected to the internet via Network Address Translation (NAT). We also see users wanting to use <code>macvlan</code> for networking as well. The <code>macvlan</code> plugin forwards an entire network interface from the host into the container, allowing it access to the network the host is connected to. And finally, the default network configuration for rootless containers is pasta. The pasta network mode can be run on users without root privileges and provides user-mode networking for containers.</p>
+<h3 id="ref-36-bridge">Bridge</h3>
+<p>A bridge network is defined as an internal network that is created where both the container and host are attached. Then this network is capable of allowing the containers to communicate outside the host.</p>
+<p>Consider the above illustration. It depicts a laptop user running two containers: a web and db instance. These two containers are on the virtual network with the host. Additionally, by default, these containers can initiate communications outside the laptop (to the Internet for example). The containers on the virtual network typically have non-routable, also known as private IP addresses.</p>
+<p>When dealing with communication that is being initiated outside the host, the outside client typically must address the laptop’s external network interface and given port number. Assuming the host allows incoming traffic, the host will know to forward the incoming traffic on that port to the specific container. To accomplish this, firewall rules are added to forward traffic when a container requests a specific port be forwarded.</p>
+<p>Bridge networking is the default for Podman containers created as root. Podman provides a default bridge network, but you can create others using the <code>podman network create</code> command. Containers can be joined to a network when they are created with the <code>--network</code> flag, or after they are created via the <code>podman network connect</code> and <code>podman network disconnect</code> commands.</p>
+<p>As mentioned earlier, pasta is the default network configuration for rootless users. Rootless users can also use netavark for bridge networking. The user experience of rootless netavark is very akin to a rootful netavark, except that there is no default network configuration provided. You simply need to create a network, and it will be created as a bridge network.</p>
+<p>By default, rootless bridge networks use <code>rootlessport</code> for port forwarding. <code>rootlessport</code> is a userspace proxy that attempts to preserve the original client source IP for remote TCP clients when <code>nft</code> or <code>iptables</code> is available; UDP, loopback, and same-host connections typically still see a rewritten source. To reliably preserve source IPs for TCP and UDP (including loopback), set <code>rootless_port_forwarder="pasta"</code> in the <code>[network]</code> section of <code>containers.conf</code>. This uses <code>pesto</code> to configure pasta's kernel-level forwarding. This option is experimental and its behavior is subject to change. It requires a version of passt (<code>&amp;gt;= passt-0^20260507.g1afd4ed</code>) that ships the <code>pesto</code> binary.</p>
+<pre><code>$ podman network create
+</code></pre>
+<p>When rootless containers are run, network operations will be executed inside an extra network namespace. To join this namespace, use <code>podman unshare --rootless-netns</code>.</p>
+<h3 id="ref-37-default-network">Default Network</h3>
+<p>The default network <code>podman</code> with netavark is memory-only. It does not support DNS resolution because of backwards compatibility with Docker. To change settings, export the in-memory network and change the file.</p>
+<p>For the default rootful network use</p>
+<pre><code>podman network inspect podman | jq .[] &gt; /etc/containers/networks/podman.json
+</code></pre>
+<p>And for the rootless network use</p>
+<pre><code>podman network inspect podman | jq .[] &gt; ~/.local/share/containers/storage/networks/podman.json
+</code></pre>
+<h3 id="ref-38-example">Example</h3>
+<p>By default, rootful containers use netavark as their default network if you have not migrated from Podman v3. In this case, no network name must be passed to Podman. However, you can create additional bridged networks with the podman create command.</p>
+<p>Now run the container.</p>
+<pre><code>$ podman run -d --name webserver --network podman1 -p 8081:80 quay.io/libpod/banner
+269fd0d6b2c8ed60f2ca41d7beceec2471d72fb9a33aa8ca45b81dc9a0abbb12
+</code></pre>
+<p>Note in the above run command, the container’s port 80 (where the Nginx server is running) was mapped to the host’s port 8080. Port 8080 was chosen to demonstrate how the host and container ports can be mapped for external access. The port could very well have been 80 as well (except for rootless users).</p>
+<p>To connect from an outside client to the webserver, simply point an HTTP client to the host’s IP address at port 8080 for rootful and port 8081 for rootless.</p>
+<pre><code>(outside_host): $ curl 192.168.99.109:8080
+   ___           __
+  / _ \___  ___/ /_ _  ___ ____
+ / ___/ _ \/ _  /  ' \/ _ `/ _ \
+/_/   \___/\_,_/_/_/_/\_,_/_//_/
+
+(outside_host): $ curl 192.168.99.109:8081
+   ___           __
+  / _ \___  ___/ /_ _  ___ ____
+ / ___/ _ \/ _  /  ' \/ _ `/ _ \
+/_/   \___/\_,_/_/_/_/\_,_/_//_/
+</code></pre>
+<h3 id="ref-39-macvlan">Macvlan</h3>
+<p>With macvlan, the container is given access to a physical network interface on the host. This interface can configure multiple subinterfaces. And each subinterface is capable of having its own MAC and IP address. In the case of Podman containers, the container will present itself as if it is on the same network as the host.</p>
+<p>In the illustration, outside clients will be able to access the web container by its IP address directly. Usually the network information, including IP address, is leased from a DHCP server like most other network clients on the network. If the laptop is running a firewall, such as firewalld, then accommodations will need to be made for proper access.</p>
+<p>Note that Podman has to be run as root in order to use macvlan.</p>
+<h3 id="ref-40-example">Example</h3>
+<p>The next step is to ensure that the DHCP service is running. This handles the DHCP leases from the network. If DHCP is not needed, the <code>--subnet</code> option can be used to assign a static subnet in the <code>network create</code> command above.</p>
+<p>Podman uses netavark for networking, which requires netavark v1.6 or later with Podman v4.5+ to use DHCP.</p>
+<p>Or if the system doesn't use systemd, start the daemon manually:</p>
+<pre><code>$ /usr/libexec/podman/netavark dhcp-proxy --activity-timeout 0
+</code></pre>
+<p>Now run the container and be certain to attach it to the network we created earlier.</p>
+<p>Because the container has a routable IP address (on this network) and is not being managed by firewalld, no change to the firewall is needed.</p>
+<pre><code>(outside_host): $ curl http://192.168.99.186
+   ___           __
+  / _ \___  ___/ /_ _  ___ ____
+ / ___/ _ \/ _  /  ' \/ _ `/ _ \
+/_/   \___/\_,_/_/_/_/\_,_/_//_/
+</code></pre>
+<h3 id="ref-41-pasta">Pasta</h3>
+<p>Pasta is the default network setup for rootless containers and pods. It was designed to provide user-mode networking for unprivileged users who are not allowed to make network interfaces on the host. Pasta creates a TAP device in the container’s network namespace and provides a user-mode TCP/IP stack. Consider the following illustration.</p>
+<p>The unprivileged user on this laptop has created two containers: a DB container and a web container. Both of these containers have the ability to access content on networks outside the laptop. And outside clients can access the containers if the container is bound to a host port and the laptop firewall allows it. Remember, unprivileged users must use ports 1024 through 65535 as lower ports require root privileges. (CAP_NET_BIND_SERVICE) Note: this can be adjusted using the <code>sysctl net.ipv4.ip_unprivileged_port_start</code></p>
+<p>One of the drawbacks of pasta networking is that containers are isolated from each other by default. Unlike the bridge approach, there is no virtual network. For containers to communicate with each other, they can use the port mappings with the host system, or they can be put into a Pod where they share the same network namespace. See Communicating between containers and pods for more information.</p>
+<h3 id="ref-42-example">Example</h3>
+<p>First, run the rootless web server and map port 80 from the container to a non-privileged port like 8080.</p>
+<pre><code>$ podman run -d --name webserver -p 8080:80 quay.io/libpod/banner
+17ea33ccd7f55ff45766b3ec596b990a5f2ba66eb9159cb89748a85dc3cebfe0
+</code></pre>
+<p>Because rootless containers cannot communicate with each other directly with TCP/IP via IP addresses, the host and the port mapping are used. To do so, the IP address of the host (interface) must be known.</p>
+<p>From another rootless container, use the host’s IP address and port to communicate between the two rootless containers successfully.</p>
+<h3 id="ref-43-communicating-between-containers-and-pods">Communicating between containers and pods</h3>
+<p>Most users of containers have a decent understanding of how containers communicate with each other and the rest of the world. Usually each container has its own IP address and networking information. They communicate amongst each other using regular TCP/IP means like IP addresses or, in many cases, using DNS names often based on the container name. But pods are a collection of one or more containers, and with that, some uniqueness is inherited.</p>
+<p>By definition, all containers in a Podman pod share the same network namespace. This fact means that they will have the same IP address, MAC addresses, and port mappings. You can conveniently communicate between containers in a pod by using localhost.</p>
+<p>The above illustration describes a Pod on a bridged network. As depicted, the Pod has two containers “inside” it: a DB and a Web container. Because they share the same network namespace, the DB and Web container can communicate with each other using localhost (127.0.0.1). Furthermore, they are also both addressable by the IP address (and DNS name if applicable) assigned to the Pod itself.</p>
+<h2 id="ref-44-rootless-tutorial">Rootless tutorial</h2>
+<p><a href="https://github.com/containers/podman/blob/main/docs/tutorials/rootless_tutorial.md">Source · containers/podman</a></p>
+<h3 id="ref-45-basic-setup-and-use-of-podman-in-a-rootless-environment">Basic Setup and Use of Podman in a Rootless environment.</h3>
+<p>Prior to allowing users without root privileges to run Podman, the administrator must install or build Podman and complete the following configurations.</p>
+<h3 id="ref-46-installing-podman">Installing Podman</h3>
+<p>For installing Podman, see the installation instructions.</p>
+<h3 id="ref-47-building-podman">Building Podman</h3>
+<p>For building Podman, see the build instructions.</p>
+<h3 id="ref-48-networking-configuration">Networking configuration</h3>
+<p>A user-mode networking tool for unprivileged network namespaces must be installed on the machine in order for Podman to run in a rootless environment.</p>
+<p>Podman uses pasta (provided by passt) for rootless networking. Pasta fully supports IPv6 and is architecturally secure (runs in a separate process, uses modern Linux mechanisms for isolation etc).</p>
+<p>Passt is available on most Linux distributions via their package distribution software such as <code>yum</code>, <code>dnf</code>, <code>apt</code>, <code>zypper</code>, etc. under the name <code>passt</code>. If the package is not available, you can build and install <code>passt</code> from its upstream.</p>
+<p>More details about pasta can be found in this blog post and in podman-network(1).</p>
+<p>pasta's default situation of not being able to communicate between the container and the host has been fixed in Podman 5.3: see Podman 5.3 changes for improved networking experience with pasta.</p>
+<h3 id="ref-49-etc-subuid-and-etc-subgid-configuration">/etc/subuid and /etc/subgid configuration</h3>
+<p>Rootless Podman requires the user running it to have a range of UIDs listed in the files <code>/etc/subuid</code> and <code>/etc/subgid</code>. The <code>shadow-utils</code> or <code>newuid</code> package provides these files on different distributions and they must be installed on the system. Root privileges are required to add or update entries within these files. The following is a summary from the How does rootless Podman work? article by Dan Walsh on opensource.com</p>
+<p>For each user that will be allowed to create containers, update <code>/etc/subuid</code> and <code>/etc/subgid</code> for the user with fields that look like the following. Note that the values for each user must be unique. If there is overlap, there is a potential for a user to use another user's namespace and they could corrupt it.</p>
+<pre><code># cat /etc/subuid
+johndoe:100000:65536
+test:165536:65536
+</code></pre>
+<p>The format of this file is <code>USERNAME:UID:RANGE</code></p>
+<p>username as listed in <code>/etc/passwd</code> or in the output of <code>getpwent</code>.</p>
+<p>The initial UID allocated for the user.</p>
+<p>The size of the range of UIDs allocated for the user.</p>
+<p>This means the user <code>johndoe</code> is allocated UIDs 100000-165535 as well as their standard UID in the <code>/etc/passwd</code> file.</p>
+<p>Rather than updating the files directly, the <code>usermod</code> program can be used to assign UIDs and GIDs to a user.</p>
+<pre><code># usermod --add-subuids 100000-165535 --add-subgids 100000-165535 johndoe
+grep johndoe /etc/subuid /etc/subgid
+/etc/subuid:johndoe:100000:65536
+/etc/subgid:johndoe:100000:65536
+</code></pre>
+<p>If you update either <code>/etc/subuid</code> or <code>/etc/subgid</code>, you need to stop all the running containers owned by the user and kill the pause process that is running on the system for that user. This can be done automatically by running <code>podman system migrate</code> as that user.</p>
+<p>Starting with shadow-utils 4.9, pluggable data sources for subid ranges can be configured via <code>/etc/nsswitch.conf</code>. SSSD provides a plugin (<code>libsubid_sss.so</code>) that can retrieve subordinate ID ranges from a central identity server, instead of managing local <code>/etc/subuid</code> and <code>/etc/subgid</code> files. To enable this, configure <code>/etc/nsswitch.conf</code> with <code>subid: sss</code>. SSSD 2.6.0 added support for the IPA provider, and SSSD 2.12.0 extended this to the generic LDAP provider.</p>
+<h3 id="ref-50-giving-access-to-additional-groups">Giving access to additional groups</h3>
+<p>Users can fully map additional groups to a container namespace if those groups subordinated to the user:</p>
+<pre><code># usermod --add-subgids 2000-2000 johndoe
+grep johndoe /etc/subgid
+</code></pre>
+<p>This means the user <code>johndoe</code> can "impersonate" the group <code>2000</code> inside the container. Note that it is usually not a good idea to subordinate active user ids to other users, because it would allow user impersonation.</p>
+<p><code>johndoe</code> can use <code>--group-add keep-groups</code> to preserve the additional groups, and <code>--gidmap="+g102000:@2000"</code> to map the group <code>2000</code> in the host to the group <code>102000</code> in the container:</p>
+<pre><code>$ podman run \
+  --rm \
+  --group-add keep-groups \
+  --gidmap="+g102000:@2000" \
+  --volume "$PWD:/data:ro" \
+  --workdir /data \
+  alpine ls -lisa
+</code></pre>
+<h3 id="ref-51-enable-unprivileged-ping">Enable unprivileged ping</h3>
+<p>(It is very unlikely that you will need to do this on a modern distro).</p>
+<p>Users running in a non-privileged container may not be able to use the <code>ping</code> utility from that container.</p>
+<p>If this is required, the administrator must verify that the UID of the user is part of the range in the <code>/proc/sys/net/ipv4/ping_group_range</code> file.</p>
+<p>To change its value the administrator can use a call similar to: <code>sysctl -w "net.ipv4.ping_group_range=0 2000000"</code>.</p>
+<p>To make the change persist, the administrator will need to add a file with the <code>.conf</code> file extension in <code>/etc/sysctl.d</code> that contains <code>net.ipv4.ping_group_range=0 $MAX_GID</code>, where <code>$MAX_GID</code> is the highest assignable GID of the user running the container.</p>
+<h3 id="ref-52-user-actions">User Actions</h3>
+<p>The majority of the work necessary to run Podman in a rootless environment is on the shoulders of the machine’s administrator.</p>
+<p>Once the Administrator has completed the setup on the machine and then the configurations for the user in <code>/etc/subuid</code> and <code>/etc/subgid</code>, the user can just start using any Podman command that they wish.</p>
+<h3 id="ref-53-user-configuration-files">User Configuration Files</h3>
+<p>The Podman configuration files for root reside in <code>/usr/share/containers</code> with overrides in <code>/etc/containers</code>. In the rootless environment they reside in <code>${XDG_CONFIG_HOME}/containers</code> and are owned by each individual user.</p>
+<p>The three main configuration files are containers.conf, storage.conf and registries.conf. The user can modify these files as they wish.</p>
+<h3 id="ref-54-containers-conf">containers.conf</h3>
+<p>if they exist, in that order. Each file can override the previous for particular fields.</p>
+<h3 id="ref-55-storage-conf">storage.conf</h3>
+<p>For <code>storage.conf</code> the order is</p>
+<p>In rootless Podman, certain fields in <code>/etc/containers/storage.conf</code> are ignored. These fields are:</p>
+<pre><code>graphroot=""
+ container storage graph dir (default: "/var/lib/containers/storage")
+ Default directory to store all writable content created by container storage programs.
+
+runroot=""
+ container storage run dir (default: "/run/containers/storage")
+ Default directory to store all temporary writable content created by container storage programs.
+</code></pre>
+<h3 id="ref-56-registries">registries</h3>
+<p>Registry configuration is read in this order</p>
+<p>The files in the home directory should be used to configure rootless Podman for personal needs. These files are not created by default. Users can copy the files from <code>/usr/share/containers</code> or <code>/etc/containers</code> and modify them.</p>
+<h3 id="ref-57-authorization-files">Authorization files</h3>
+<p>The default authorization file used by the <code>podman login</code> and <code>podman logout</code> commands is <code>${XDG_RUNTIME_DIR}/containers/auth.json</code>.</p>
+<h3 id="ref-58-using-volumes">Using volumes</h3>
+<p>Rootless Podman is not, and will never be, root; it's not a <code>setuid</code> binary, and gains no privileges when it runs. Instead, Podman makes use of a user namespace to shift the UIDs and GIDs of a block of users it is given access to on the host (via the <code>newuidmap</code> and <code>newgidmap</code> executables) and your own user within the containers that Podman creates.</p>
+<p>If your container runs with the root user, then <code>root</code> in the container is actually your user on the host. UID/GID 1 is the first UID/GID specified in your user's mapping in <code>/etc/subuid</code> and <code>/etc/subgid</code>, etc. If you mount a directory from the host into a container as a rootless user, and create a file in that directory as root in the container, you'll see it's actually owned by your user on the host.</p>
+<pre><code>host$ whoami
+john
+
+# a folder which is empty
+host$ ls /home/john/folder
+host$ podman run -it -v /home/john/folder:/container/volume mycontainer /bin/bash
+
+# Now I'm in the container
+root@container# whoami
+root
+root@container# touch /container/volume/test
+root@container# ls -l /container/volume
+total 0
+-rw-r--r-- 1 root root 0 May 20 21:47 test
+root@container# exit
+
+# I check again
+host$ ls -l /home/john/folder
+total 0
+-rw-r--r-- 1 john john 0 May 20 21:47 test
+</code></pre>
+<p>We do recognize that this doesn't really match how many people intend to use rootless Podman - they want their UID inside and outside the container to match. Thus, we provide the <code>--userns=keep-id</code> flag, which ensures that your user is mapped to its own UID and GID inside the container.</p>
+<p>It is also helpful to distinguish between running Podman as a rootless user, and a container which is built to run rootless. If the container you're trying to run has a <code>USER</code> which is not root, then when mounting volumes you must use <code>--userns=keep-id</code>. This is because the container user would not be able to become <code>root</code> and access the mounted volumes.</p>
+<p>When providing the path of a directory you'd like to bind-mount, the path needs to be provided as an absolute path or a relative path that starts with <code>.</code> (a dot), otherwise the string will be interpreted as the name of a named volume.</p>
+<h3 id="ref-59-permission-denied-on-a-bind-mount-source">Permission denied on a bind-mount source</h3>
+<p>Inside the user namespace the process setting up the mount is <code>root</code>, but <code>CAP_DAC_OVERRIDE</code> only bypasses a file's mode when that file's user ID and group ID both have valid mappings in the namespace. That is the rule under "Operation of file-related capabilities" in user_namespaces(7). A directory owned by an unmapped ID is reported with the overflow ID, 65534 by default, and nothing overrides its mode.</p>
+<p><code>podman unshare ls -ldn</code> on the parent shows which case you are in: an owner of 65534 there means the ID is not mapped. <code>--userns=keep-id</code> does not change this, it changes which UID you are inside the container rather than which host IDs the namespace maps.</p>
+<p>This is the file side of the warning above about subordinating active user ids: a range that covers UIDs real accounts use gives that user the override on their files in any namespace they create, which is why default ranges start at 100000.</p>
+<h3 id="ref-60-more-information">More information</h3>
+<p>If you are still experiencing problems running Podman in a rootless environment, please refer to the Shortcomings of Rootless Podman page which lists known issues and solutions to known issues in this environment.</p>
+<h2 id="ref-61-podman-systemd-unit-5">Podman systemd.unit.5</h2>
+<p><a href="https://github.com/containers/podman/blob/main/docs/source/markdown/podman-systemd.unit.5.md">Source · containers/podman</a></p>
+<h3 id="ref-62-name">NAME</h3>
+<p>podman-systemd.unit - systemd units using Podman Quadlet</p>
+<h3 id="ref-63-synopsis">SYNOPSIS</h3>
+<p>name*.artifact, <em>name</em>.build, <em>name</em>.container, <em>name</em>.image, <em>name</em>.kube, <em>name</em>.network, <em>name</em>.pod, <em>name</em>.volume</p>
+<p><code>.build</code> — Builds a container image from a Containerfile. See podman-build.unit(5).</p>
+<p><code>.container</code> — Defines and manages a single container. See podman-container.unit(5).</p>
+<p><code>.image</code> — Pulls and caches a container image. See podman-image.unit(5).</p>
+<p><code>.kube</code> — Deploys containers from Kubernetes YAML using podman-kube.unit(5).</p>
+<p><code>.network</code> — Creates a Podman network for containers and pods. See podman-network.unit(5).</p>
+<p><code>.pod</code> — Creates a Podman pod that containers can join. See podman-pod.unit(5).</p>
+<p><code>.volume</code> — Ensures a named Podman volume exists. See podman-volume.unit(5).</p>
+<h3 id="ref-64-podman-rootless-unit-search-path">Podman rootless unit search path</h3>
+<p>/etc/containers/systemd/users/${UID}</p>
+<p>/usr/share/containers/systemd/users/${UID}</p>
+<h3 id="ref-65-using-symbolic-links">Using symbolic links</h3>
+<p>Quadlet supports using symbolic links for the base of the search paths and inside them.</p>
+<h3 id="ref-66-description">DESCRIPTION</h3>
+<p>Podman supports building and starting containers (and creating volumes) via systemd by using a systemd generator. These files are read during boot (and when <code>systemctl daemon-reload</code> is run) and generate corresponding regular systemd service unit files. Both system and user systemd units are supported. All options and tables available in standard systemd unit files are supported. For example, options defined in the [Service] table and [Install] tables pass directly to systemd and are handled by it. See systemd.unit(5) man page for more information.</p>
+<p>The Podman generator reads the search paths above and reads files with the extensions <code>.container</code>, <code>.volume</code>, <code>.network</code>, <code>.build</code>, <code>.pod</code>, <code>.kube</code>, and <code>.artifact</code>, and for each file generates a similarly named <code>.service</code> file. Be aware that existing vendor services (i.e., in <code>/usr/</code>) are replaced if they have the same name. The generated unit files can be started and managed with <code>systemctl</code> like any other systemd service. <code>systemctl {--user} list-unit-files</code> lists existing unit files on the system. To list unit files of a user who has <code>/sbin/nologin</code> as a login shell, run <code>sudo systemctl --machine username@ --user list-unit-files</code>.</p>
+<p>The Podman files use the same format as regular systemd unit files. Each file type has a custom section (for example, <code>[Container]</code>) that is handled by Podman, and all other sections are passed on untouched, allowing the use of any normal systemd configuration options like dependencies or cgroup limits.</p>
+<p>The source files also support drop-ins in the same way systemd does. For a given source file (<code>foo.container</code>), the corresponding <code>.d</code> directory (<code>foo.container.d</code>) will be scanned for files with a <code>.conf</code> extension, which are then merged into the base file in alphabetical order. Top-level type drop-ins (<code>container.d</code>) will also be included. If the unit contains dashes ("-") in the name (<code>foo-bar-baz.container</code>), then the drop-in directories generated by truncating the name after the dash are searched as well (<code>foo-.container.d</code> and <code>foo-bar-.container.d</code>). Drop-in files with the same name further down the hierarchy override those further up (<code>foo-bar-baz.container.d/10-override.conf</code> overrides <code>foo-bar-.container.d/10-override.conf</code>, which overrides <code>foo-.service.d/10-override.conf</code>, which overrides <code>container.d/10-override.conf</code>). The format of these drop-in files is the same as the base file. This is useful to alter or add configuration settings for a unit, without having to modify unit files.</p>
+<p>Note that Quadlet units do not support running as a non-root user by defining the User, Group, or DynamicUser systemd options. If you want to run a rootless Quadlet, you will need to create the user and add the unit file to one of the above rootless unit search paths.</p>
+<p>When a Quadlet unit starts, Podman may need to pull or build container images, which can take significantly longer than systemd's default 90-second service startup limit. If this causes the unit to fail, you can either pre-pull the required images or increase the service's startup timeout using the <em>TimeoutStartSec</em> option. Keep in mind, however, that for units that specify <code>Type=oneshot</code>, the startup timeout is disabled by default (set to infinity), so <em>TimeoutStartSec</em> must be explicitly configured if a timeout is desired. For further details on <em>TimeoutStartSec</em>, see <code>systemd.service(5)</code>.</p>
+<p>Adding the following snippet to a Quadlet file extends the startup timeout to 15 minutes.</p>
+<pre><code>[Service]
+TimeoutStartSec=900
+</code></pre>
+<p>Quadlet requires the use of cgroup v2. Use <code>podman info --format </code> to check on the system.</p>
+<h3 id="ref-67-service-type">Service Type</h3>
+<p>By default, the <code>Type</code> field of the <code>Service</code> section of the Quadlet file does not need to be set. Quadlet will set it to <code>notify</code> for <code>.container</code> and <code>.kube</code> files, <code>forking</code> for <code>.pod</code> files, and <code>oneshot</code> for <code>.volume</code>, <code>.network</code>, <code>.build</code>, <code>.image</code>, and <code>.artifact</code> files.</p>
+<p>However, <code>Type</code> may be explicitly set to <code>oneshot</code> for <code>.container</code> and <code>.kube</code> files when no containers are expected to run once <code>podman</code> exits.</p>
+<p>When setting <code>Type=oneshot</code>, it is recommended to also set <code>RemainAfterExit=yes</code> to prevent the service state from becoming <code>inactive (dead)</code>. However, when activating a service via a timer unit, having <code>RemainAfterExit=yes</code> leaves the job in a "started" state which prevents subsequent activations by the timer.</p>
+<p><code>.container</code> file with an image that exits after its entrypoint has finished</p>
+<p><code>.kube</code> file pointing to a Kubernetes YAML file that does not define any containers. E.g. PVCs only</p>
+<h3 id="ref-68-enabling-unit-files">Enabling unit files</h3>
+<p>The services created by Podman are considered transient by systemd, which means they don't have the same persistence rules as regular units. In particular, it is not possible to <code>systemctl enable</code> them in order for them to become automatically enabled on the next boot.</p>
+<p>To compensate for this, the generator manually applies the <code>[Install]</code> section of the container definition unit files during generation, in the same way <code>systemctl enable</code> does when run later.</p>
+<p>For example, to start a container on boot, add something like this to the file:</p>
+<pre><code>[Install]
+WantedBy=default.target
+</code></pre>
+<p>Currently, only the <code>Alias</code>, <code>WantedBy</code>, <code>RequiredBy</code>, and <code>UpheldBy</code> keys are supported.</p>
+<h3 id="ref-69-template-files">Template files</h3>
+<p>Systemd supports a concept of template files. They are units with names of the form "basename@instancename.service" when they are running, but that can be instantiated multiple times from a single "basename@.service" file. The individual instances can also be different by using drop-in files with the full instance name.</p>
+<p>Quadlets support these in two ways. First of all, a quadlet unit with a template form will generate a systemd service with a template form, and the template systemd service can be used as a regular template. For example, "foo@.container" will generate "foo@.service" and you can then "systemctl start foo@bar.service".</p>
+<p>Secondly, an instance-specific drop-in directory such as <code>foo@instance.container.d/</code> creates an instance from <code>foo@.container</code>, without requiring a <code>foo@instance.container</code> file or symlink. You can also create an instance explicitly with a file or a symlink like <code>foo@instance.container</code>. When generating this instance, Quadlet will read drop-in files both from the instanced directory (foo@instance.container.d) and the template directory (foo@.container.d). This allows customization of individual instances.</p>
+<p>An empty instance drop-in directory also creates an instance from the matching template. The instance inherits the template's settings and template drop-ins, including <code>[Install]</code> settings, so it can receive startup symlinks even without instance-specific overrides.</p>
+<p>The template and its instance drop-ins may be in different Quadlet search directories. An explicit instance file or symlink takes precedence over creating an instance from a drop-in directory. Without an explicit instance, relative paths are resolved relative to the template file. A drop-in directory without a matching template does not create a unit. This also applies to other Quadlet types, such as <code>net@abc.network.d/</code> with <code>net@.network</code>.</p>
+<p>Instanced template files (like <code>foo@bar.container</code>) can be enabled just like non-templated ones. However, templated ones (<code>foo@.container</code>) are different, because they need to be instantiated. If the <code>[Install]</code> section contains a <code>DefaultInstance=</code> key, then that instance will be enabled, but if not, nothing will happen and the options will only be used as the default for units that are instantiated using drop-in directories, files, or symlinks.</p>
+<p>An example template file <code>sleep@.container</code> might look like this:</p>
+<pre><code>[Unit]
+Description=A templated sleepy container
+
+[Container]
+Image=quay.io/fedora/fedora
+Exec=sleep %i
+
+[Service]
+# Restart service when sleep finishes
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+DefaultInstance=100
+</code></pre>
+<p>If this is installed, then on boot there will be a <code>sleep@100.service</code> running that sleeps for 100 seconds. You can then do something like <code>systemctl start sleep@50.service</code> to start another instance that sleeps 50 seconds, or alternatively another service can start it via a dependency like <code>Wants=sleep@50.service</code>.</p>
+<p>To create a 10 second sleep instance using another image, create a drop-in file like <code>sleep@10.container.d/10-image.conf</code>. No <code>sleep@10.container</code> file or symlink is required. This instance also starts at boot because it inherits the template's <code>[Install]</code> settings:</p>
+<pre><code>[Container]
+Image=quay.io/centos/centos
+</code></pre>
+<h3 id="ref-70-referencing-other-template-quadlets">Referencing other template Quadlets</h3>
+<p>It often occurs that you may want to reference another template Quadlet from your Quadlet. For example, you may want each instance of <code>foo@.container</code> to mount a distinct volume. In this case you can create a template Quadlet <code>foo-data@.volume</code> (the name is arbitrary) and reference it in <code>foo@.container</code>:</p>
+<pre><code>[Volume]
+# Optional: without an explicit VolumeName, Quadlet auto-generates one with a
+# "systemd-" prefix (e.g. systemd-foo-data-%i for foo-data@.volume).
+# This does not affect how you reference this Quadlet from other Quadlets.
+VolumeName=my-name-%i
+</code></pre>
+<p>A Quadlet can also select an explicit instance. For example, a single container can mount two volumes created from the <code>foo-data@.volume</code> template above:</p>
+<pre><code class="language-ini">[Container]
+Volume=foo-data@config.volume:/config
+Volume=foo-data@logs.volume:/logs
+</code></pre>
+<p>Quadlet first looks for <code>foo-data@config.volume</code>. If it is absent, Quadlet uses <code>foo-data@.volume</code>, requires <code>foo-data-volume@config.service</code>, and mounts <code>my-name-config</code>. If neither the instance nor the template exists, Quadlet reports an error. The same lookup applies to other Quadlet resource references and to unit dependencies such as <code>After=foo-data@config.volume</code>.</p>
+<p>In an explicit instance reference from a service whose name is known during generation, <code>%N</code> expands to its generated service name without <code>.service</code>. For example, <code>foo-data@%N-config.volume</code> in <code>app.container</code> selects <code>foo-data@app-config.volume</code>. A custom <code>ServiceName=</code> for the resource template must end in <code>@</code>.</p>
+<p>In the resource name, Quadlet resolves <code>%i</code>, <code>%p</code>, and <code>%N</code> using the service that creates the resource. Quadlet preserves <code>%%</code> so that systemd expands it to a literal <code>%</code> in the consuming service.</p>
+<h3 id="ref-71-relative-paths">Relative paths</h3>
+<p>In order to support systemd specifiers, Quadlet does not resolve relative paths that start with <code>%</code>. To resolve such a path, prepend it with <code>./</code>.</p>
+<p>For example, instead of <code>EnvironmentFile=%n/env</code> use <code>EnvironmentFile=./%n/env</code></p>
+<h3 id="ref-72-debugging-unit-files">Debugging unit files</h3>
+<p>After placing the unit file in one of the unit search paths (mentioned above), you can start it with <code>systemctl start {--user}</code>. If it fails with "Failed to start example.service: Unit example.service not found.", then it is possible that you used incorrect syntax or you used an option from a newer version of Podman Quadlet and the generator failed to create a service file.</p>
+<p>View the generated files and/or error messages with:</p>
+<pre><code>/usr/lib/systemd/system-generators/podman-system-generator {--user} --dryrun
+</code></pre>
+<p>Alternatively, show only the errors with:</p>
+<pre><code>systemd-analyze {--user} --generators=true verify example.service
+</code></pre>
+<p>That command also performs additional checks on the generated service unit. For details, see systemd-analyze(1) man page.</p>
+<h3 id="ref-73-debugging-a-limited-set-of-unit-files">Debugging a limited set of unit files</h3>
+<p>This will instruct Quadlet to look for units in this directory instead of the common ones and by that limit the output to only the units you are debugging.</p>
+<h3 id="ref-74-implicit-network-dependencies">Implicit network dependencies</h3>
+<p>Quadlet will add dependencies on <code>network-online.target</code> (as root) or <code>podman-user-wait-network-online.service</code> (as user) by adding <code>After=</code> and <code>Wants=</code> properties to the unit. This is to ensure that the network is reachable if an image needs to be pulled and by the time the container is started.</p>
+<p>The special case <code>podman-user-wait-network-online.service</code> unit is needed as user because user units are unable to wait for system (root) units so <code>network-online.target</code> doesn't do anything there and is instead ignored. As this caused a significant amount of issues we decided to work around this with our own special purpose unit that simply checks if the <code>network-online.target</code> unit is active with <code>systemctl is-active network-online.target</code>.</p>
+<p>This behavior can be disabled by adding <code>DefaultDependencies=false</code> in the <code>Quadlet</code> section. Note, the <em>systemd</em> <code>[Unit]</code> section has an option with the same name but a different meaning.</p>
+<h3 id="ref-75-dependency-between-quadlet-units">Dependency between Quadlet units</h3>
+<p>Quadlet will automatically translate dependencies, specified in the keys <code>Wants</code>, <code>Requires</code>, <code>Requisite</code>, <code>BindsTo</code>, <code>PartOf</code>, <code>Upholds</code>, <code>Conflicts</code>, <code>Before</code> and <code>After</code> of the <code>[Unit]</code> section, between different Quadlet units.</p>
+<p>For example the <code>fedora.container</code> unit below specifies a dependency on the <code>basic.container</code> unit.</p>
+<h3 id="ref-76-setting-resource-names">Setting resource names</h3>
+<p>Quadlet units allow setting the names of the created resources (e.g. <code>VolumeName</code> for <code>.volume</code> units or <code>PodName</code> for <code>.pod</code> units).</p>
+<p>For the specifiers supported in explicit instance references, see Referencing other template Quadlets. When both units use the same instance, <code>%i</code> has the same value in both services. In other references, service-specific specifiers may expand differently in each service.</p>
+<p>Container units are named with a <code>.container</code> extension and contain a <code>[Container]</code> section describing the container that is run as a service. The resulting service file contains a line like <code>ExecStart=podman run … image-name</code>, and most of the keys in this section control the command-line options passed to Podman. However, some options also affect the details of how systemd is set up to run and interact with the container.</p>
+<p>By default, the Podman container has the same name as the unit, but with a <code>systemd-</code> prefix, i.e. a <code>$name.container</code> file creates a <code>$name.service</code> unit and a <code>systemd-$name</code> Podman container. The <code>ContainerName</code> option allows for overriding this default name with a user-provided one.</p>
+<p>There is only one required key, <code>Image</code>, which defines the container image the service runs.</p>
+<p>Add these capabilities, in addition to the default Podman capability set, to the container.</p>
+<p>This is a space separated list of capabilities. This key can be listed multiple times.</p>
+<p>Adds a device node from the host into the container. The format of this is <code>HOST-DEVICE:CONTAINER-DEVICE</code>, where <code>HOST-DEVICE</code> is the path of the device node on the host, <code>CONTAINER-DEVICE</code> is the path of the device node in the container, and <code>PERMISSIONS</code> is a list of permissions combining 'r' for read, 'w' for write, and 'm' for mknod(2). The <code>-</code> prefix tells Quadlet to add the device only if it exists on the host.</p>
+<p>This key can be listed multiple times.</p>
+<p>Add host-to-IP mapping to /etc/hosts. The format is <code>hostname:ip</code>.</p>
+<p>Equivalent to the Podman <code>--add-host</code> option. This key can be listed multiple times.</p>
+<p>Set one or more OCI annotations on the container. The format is a list of <code>key=value</code> items, similar to <code>Environment</code>.</p>
+<p>Sets the apparmor confinement profile for the container. A value of <code>unconfined</code> turns off apparmor confinement.</p>
+<p><code>registry</code>: Requires a fully-qualified image reference (e.g., quay.io/podman/stable:latest) to be used to create the container. This enforcement is necessary to know which image to actually check and pull. If an image ID was used, Podman does not know which image to check/pull anymore.</p>
+<p><code>local</code>: Tells Podman to compare the image a container is using to the image with its raw name in local storage. If an image is updated locally, Podman simply restarts the systemd unit executing the container.</p>
+<p>The cgroups mode of the Podman container. Equivalent to the Podman <code>--cgroups</code> option.</p>
+<p>By default, the cgroups mode of the container created by Quadlet is <code>split</code>, which differs from the default (<code>enabled</code>) used by the Podman CLI.</p>
+<p>If the container joins a pod (i.e. <code>Pod=</code> is specified), you may want to change this to <code>no-conmon</code> or <code>enabled</code> so that pod level cgroup resource limits can take effect.</p>
+<p>The (optional) name of the Podman container. If this is not specified, the default value of <code>systemd-%N</code> is used, which is the same as the service name but with a <code>systemd-</code> prefix to avoid conflicts with user-managed containers.</p>
+<p>Load the specified containers.conf(5) module. Equivalent to the Podman <code>--module</code> option.</p>
+<p>Set network-scoped DNS resolver/nameserver for containers in this network.</p>
+<p>Set custom DNS options.</p>
+<p>Set custom DNS search domains. Use DNSSearch=. to remove the search domain.</p>
+<p>Drop these capabilities from the default podman capability set, or <code>all</code> to drop all capabilities.</p>
+<p>Override the default ENTRYPOINT from the image. Equivalent to the Podman <code>--entrypoint</code> option. Specify multi option commands in the form of a JSON string.</p>
+<p>Set an environment variable in the container. This uses the same format as services in systemd and can be listed multiple times.</p>
+<p>Use a line-delimited file to set environment variables in the container. The path may be absolute or relative to the location of the unit file. This key may be used multiple times, and the order persists when passed to <code>podman run</code>.</p>
+<p>Use the host environment inside of the container.</p>
+<p>Additional arguments for the container; this has exactly the same effect as passing more arguments after a <code>podman run </code> invocation.</p>
+<p>The format is the same as for systemd command lines, However, unlike the usage scenario for similarly-named systemd <code>ExecStart=</code> verb which operates on the ambient root filesystem, it is very common for container images to have their own <code>ENTRYPOINT</code> or <code>CMD</code> metadata which this interacts with.</p>
+<p>The default expectation for many images is that the image will include an <code>ENTRYPOINT</code> with a default binary, and this field will add arguments to that entrypoint.</p>
+<p>Another way to describe this is that it works the same way as the args field in a Kubernetes pod.</p>
+<h2 id="ref-77-podman-volume-create-1">Podman volume create.1</h2>
+<p><a href="https://github.com/containers/podman/blob/main/docs/source/markdown/podman-volume-create.1.md">Source · containers/podman</a></p>
+<h3 id="ref-78-name">NAME</h3>
+<p>podman-volume-create - Create a new volume</p>
+<h3 id="ref-79-synopsis">SYNOPSIS</h3>
+<p>podman volume create [<em>options</em>] [<em>name</em>]</p>
+<h3 id="ref-80-description">DESCRIPTION</h3>
+<p>Creates an empty volume and prepares it to be used by containers. The volume can be created with a specific name, if a name is not given a random name is generated. You can add metadata to the volume by using the --label flag and driver options can be set using the --opt flag.</p>
+<p>Specify the volume driver name (default local). There are two drivers supported by Podman itself: local and image.</p>
+<p>The local driver uses a directory on disk as the backend by default, but can also use the mount(8) command to mount a filesystem as the volume if --opt is specified.</p>
+<p>The image driver uses an image as the backing store for the volume. An overlay filesystem is created, which allows changes to the volume to be committed as a new layer on top of the image.</p>
+<p>Using a value other than local or image, Podman attempts to create the volume using a volume plugin with the given name. Such plugins must be defined in the volume_plugins section of the containers.conf(5) configuration file.</p>
+<p>Set the GID that the volume will be created as. Differently than <code>--opt o=gid=*gid*</code>, the specified value is not passed to the mount operation. The specified GID will own the volume's mount point directory and affects the volume chown operation.</p>
+<h3 id="ref-81-ignore">--ignore</h3>
+<p>Don't fail if the named volume already exists, instead just print the name. Note that the new options are not applied to the existing volume.</p>
+<p>Set metadata for the volume (e.g., <code>--label mykey=value</code>). Can be used multiple times. These labels can be viewed in <code>podman volume inspect</code> or <code>podman volume ls</code>.</p>
+<p>Set driver specific options. For the default driver, local, this allows a volume to be configured to mount a filesystem on the host.</p>
+<p>For the <code>local</code> driver the following options are supported: <code>type</code>, <code>device</code>, <code>o</code>, and <code>[no]copy</code>.</p>
+<p>The <code>type</code> option sets the type of the filesystem to be mounted, and is equivalent to the <code>-t</code> flag to mount(8).</p>
+<p>The <code>device</code> option sets the device to be mounted, and is equivalent to the <code>device</code> argument to mount(8).</p>
+<p>The <code>copy</code> option enables copying files from the container image path where the mount is created to the newly created volume on the first run. <code>copy</code> is the default.</p>
+<p>The <code>o</code> option supports <code>uid</code> and <code>gid</code> options to set the UID and GID of the created volume that are not normally supported by mount(8).</p>
+<p>The <code>o</code> option supports the <code>size</code> option to set the maximum size of the created volume, the <code>inodes</code> option to set the maximum number of inodes for the volume, and <code>noquota</code> to completely disable quota support even for tracking of disk usage. The <code>size</code> option is supported on the "tmpfs" and "xfs[note]" file systems. The <code>inodes</code> option is supported on the "xfs[note]" file systems. Note: xfs filesystems must be mounted with the <code>prjquota</code> flag described in the xfs_quota(8) man page. Podman will throw an error if they're not.</p>
+<p>The <code>o</code> option supports using volume options other than the UID/GID options with the local driver and requires root privileges.</p>
+<p>The <code>o</code> option supports the <code>timeout</code> option which allows users to set a driver specific timeout in seconds before volume creation fails. For example, --opt=o=timeout=10 sets a driver timeout of 10 seconds.</p>
+<p>For the image driver, the only supported option is <code>image</code>, which specifies the image the volume is based on. This option is mandatory when using the image driver.</p>
+<p>When not using the local and image drivers, the given options are passed directly to the volume plugin. In this case, supported options are dictated by the plugin in question, not Podman.</p>
+<p>Set the UID that the volume will be created as. Differently than <code>--opt o=uid=*uid*</code>, the specified value is not passed to the mount operation. The specified UID will own the volume's mount point directory and affects the volume chown operation.</p>
+<h3 id="ref-82-quotas">QUOTAS</h3>
+<p><code>podman volume create</code> uses <code>XFS project quota controls</code> for controlling the size and the number of inodes of builtin volumes. The directory used to store the volumes must be an <code>XFS</code> file system and be mounted with the <code>pquota</code> option.</p>
+<p>Example /etc/fstab entry:</p>
+<pre><code>/dev/podman/podman-var /var xfs defaults,x-systemd.device-timeout=0,pquota 1 2
+</code></pre>
+<p>Podman generates project IDs for each builtin volume, but these project IDs need to be unique for the XFS file system. These project IDs by default are generated randomly, with a potential for overlap with other quotas on the same file system.</p>
+<p>The xfs_quota tool can be used to assign a project ID to the storage driver directory, e.g.:</p>
+<pre><code>echo 100000:/var/lib/containers/storage/overlay &gt;&gt; /etc/projects
+echo 200000:/var/lib/containers/storage/volumes &gt;&gt; /etc/projects
+echo storage:100000 &gt;&gt; /etc/projid
+echo volumes:200000 &gt;&gt; /etc/projid
+xfs_quota -x -c 'project -s storage volumes' /&lt;xfs mount point&gt;
+</code></pre>
+<h3 id="ref-83-examples">EXAMPLES</h3>
+<p>Create empty named volume.</p>
+<pre><code>$ podman volume create myvol
+</code></pre>
+<p>Create empty named volume with specified label.</p>
+<pre><code>$ podman volume create --label foo=bar myvol
+</code></pre>
+<p>Create tmpfs named volume with specified size and mount options.</p>
+<pre><code># podman volume create --opt device=tmpfs --opt type=tmpfs --opt o=size=2M,nodev,noexec myvol
+</code></pre>
+<p>Create tmpfs named volume testvol with specified options.</p>
+<pre><code># podman volume create --opt device=tmpfs --opt type=tmpfs --opt o=uid=1000,gid=1000 testvol
+</code></pre>
+<p>Create volume overriding the owner UID and GID.</p>
+<pre><code># podman volume create --uid 1000 --gid 1000 myvol
+</code></pre>
+<p>Create image named volume using the specified local image in containers/storage.</p>
+<pre><code># podman volume create --driver image --opt image=fedora:latest fedoraVol
+</code></pre>
+<h3 id="ref-84-mount-examples">MOUNT EXAMPLES</h3>
+<p><code>podman volume create</code> allows the <code>type</code>, <code>device</code>, and <code>o</code> options to be passed to <code>mount(8)</code> when using the <code>local</code> driver.</p>
+<h3 id="ref-85-s3fs-fuse">s3fs-fuse</h3>
+<p>s3fs-fuse or just <code>s3fs</code>, is a fuse filesystem that allows s3 prefixes to be mounted as filesystem mounts.</p>
+<p>The volume can then be mounted in a container with</p>
+<p>Please see the available options on their wiki.</p>
+<h3 id="ref-86-using-with-other-container-users">Using with other container users</h3>
+<p>If the mount is accessed by a different user inside the container, a "Permission denied" error will be raised.</p>
+<p>In FUSE-land, mounts are protected for the user who mounted them; specify the <code>allow_other</code> mount option if other users need access. &gt; Note: This will remove the normal fuse security measures on the mount point, after which, the normal filesystem permissions will have to protect it</p>
+<h3 id="ref-87-the-prefix-must-exist">The Prefix must exist</h3>
+<p><code>s3fs</code> will fail to mount if the prefix does not exist in the bucket.</p>
+<p>Create a s3-directory by putting an empty object at the desired <code>prefix/</code> key</p>
+<p>If performance is the priority, please check out the more performant goofys.</p>
+<p>FUSE filesystems exist for Google Cloud Storage and Azure Blob Storage</p>
+<h3 id="ref-88-see-also">SEE ALSO</h3>
+<p>podman(1), containers.conf(5), podman-volume(1), mount(8), xfs_quota(8), xfs_quota(8), projects(5), projid(5)</p>
+<h2 id="ref-89-sources-and-reuse">Sources and reuse</h2>
+<p>The extended reference contains selected passages from the projects below. The excerpts have been reorganized, shortened and reformatted for CheatNotes. Their original authors retain copyright. Each adapted portion follows the license listed for its source. The starter examples and practice exercise are separate from those excerpts.</p>
+<ul>
+<li>containers/podman contributors — Apache 2.0</li>
+</ul>
+<p><a href="SOURCES.txt">Source list</a> · <a href="reference-sources.zip">License notices and source materials</a></p>
+
+<!-- POST BODY END -->
+</div>
+<nav class="more-guides" aria-label="Related guides"><strong>More in DevOps Tools</strong><div><a href="../helm/">Helm ↗</a><a href="../argo-cd/">Argo CD ↗</a><a href="../github-actions/">GitHub Actions ↗</a><a href="../../#cat-8">View all 20</a></div></nav><div class="neighbors" role="navigation" aria-label="Adjacent cheat sheets"><a rel="prev" href="../opentofu/"><small>← Previous</small><strong>OpenTofu</strong><span>DevOps Tools</span></a><a rel="next" href="../prometheus/"><small>Next →</small><strong>Prometheus</strong><span>DevOps Tools</span></a></div><a class="back" href="../../#library">← All cheat sheets</a></div>
+<aside id="outline"><b data-i="onThisPage">On this page</b><a href="#command-guide">Podman commands</a><a href="#quick-reference">Quick reference</a><a href="#before-you-start">Before you start</a><a href="#starter-files">Starter files</a><a href="#publish-the-site">Publish the site</a><a href="#watch-a-local-edit">Watch a local edit</a><a href="#troubleshooting">Troubleshooting</a><a href="#further-reading">Further reading</a><a href="#ref-1-practice-lab">Practice lab</a><a href="#ref-3-podman-reference">Podman reference</a><a href="#ref-4-podman-1">Podman.1</a><a href="#ref-31-basic-networking">Basic networking</a><a href="#ref-44-rootless-tutorial">Rootless tutorial</a><a href="#ref-61-podman-systemd-unit-5">Podman systemd.unit.5</a><a href="#ref-77-podman-volume-create-1">Podman volume create.1</a><a href="#ref-89-sources-and-reuse">Sources and reuse</a></aside></div>
+<div class="floats"><button class="settings" aria-label="Reading settings" title="Settings"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 7h5m4 0h11M2 17h11m4 0h5"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg></button><a href="#top" aria-label="Back to top">↑</a></div>
+<dialog id="prefs"><div class="cap"><strong data-i="settings">Settings</strong><button data-close aria-label="Close">✕</button></div><div id="options"></div></dialog>
+<dialog id="zoom"><button data-close aria-label="Close">✕</button><img alt="Expanded diagram"></dialog>
+</main>
+<footer><div class="wrap"><div class="columns"><div><a class="brand" href="../../"><img src="../../assets/mark.svg" width="36" height="36" alt="">CheatNotes</a><p>Open-source references for programming, databases, and security.</p><a href="mailto:awjunaid@proton.me">awjunaid@proton.me</a></div><div><h2>Explore</h2><a href="../../#library">Cheat sheets</a><a href="../../#bookmarks">Bookmarks</a><a href="../../about/">About us</a></div><div><h2>Community</h2><a href="../../contribution/">Contribute</a><a href="../../contact/">Contact</a><a href="https://github.com/cheatnotes/cheatnotes">GitHub ↗</a></div><div><h2>Policies</h2><a href="../../privacy-policy/">Privacy policy</a><a href="../../terms-and-conditions/">Terms and conditions</a><a href="https://github.com/cheatnotes/cheatnotes/blob/main/SECURITY.md">Security policy ↗</a></div></div><div class="bottom"><span>© <span id="year">2026</span> Cheat Notes For Dummies</span><div><button id="sharelink">Copy page link</button><a href="#top">Back to top ↑</a></div></div></div></footer><div role="status" id="toast"></div><script defer src="../../assets/common.js"></script>
+<script src="../../assets/vendor/purify.js"></script>
+<script src="../../assets/vendor/marked.js"></script>
+<script src="../../assets/markdown.js"></script>
+<script src="../../assets/reader.js"></script><script>if(location.protocol==='file:')for(const a of document.links){const h=a.getAttribute('href');if(h && /^\.\.?\/[^#]*\/(?:#.*)?$|^\.\.?\/?(?:#.*)?$/.test(h))a.href=h.replace(/\/(?=#|$)/,'/index.html')}</script><script src="../../assets/header.js"></script><script src="../../assets/commands.js"></script><a class="support-fallback" href="https://www.buymeacoffee.com/awjunaid" target="_blank" rel="noopener noreferrer">Buy me a coffee ↗</a>
+<script defer data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="awjunaid" data-description="Support me on Buy me a coffee!" data-message="Support my work and help me create more free cybersecurity, programming, and technical resources." data-color="#FF5F5F" data-position="Right" data-x_margin="18" data-y_margin="18"></script></body></html>

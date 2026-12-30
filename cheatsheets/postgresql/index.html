@@ -1,0 +1,1780 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="tR05lOekMlvyW2aQhkb6RSHb5uMJy-KS9ENMnnBA7nk" />
+<meta name="msvalidate.01" content="C478675322B3A175B29EBD6032D910E5" />
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TB678975"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PostgreSQL Cheat Sheet | CheatNotes</title>
+<meta name="description" content="PostgreSQL cheat sheet. Work with tables, indexes, JSONB, and common psql commands. Browse the guide or download the PDF.">
+<link rel="canonical" href="https://cheatnotes.github.io/cheatsheets/postgresql/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="theme-color" content="#f2fcf6">
+<meta name="application-name" content="CheatNotes">
+<meta name="author" content="CheatNotes">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="CheatNotes">
+<meta property="og:url" content="https://cheatnotes.github.io/cheatsheets/postgresql/">
+<meta property="og:title" content="PostgreSQL Cheat Sheet | CheatNotes">
+<meta property="og:description" content="PostgreSQL cheat sheet. Work with tables, indexes, JSONB, and common psql commands. Browse the guide or download the PDF.">
+<meta property="og:image" content="https://cheatnotes.github.io/social-images/postgresql.png">
+<meta property="og:image:secure_url" content="https://cheatnotes.github.io/social-images/postgresql.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PostgreSQL Cheat Sheet by CheatNotes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PostgreSQL Cheat Sheet | CheatNotes">
+<meta name="twitter:description" content="PostgreSQL cheat sheet. Work with tables, indexes, JSONB, and common psql commands. Browse the guide or download the PDF.">
+<meta name="twitter:image" content="https://cheatnotes.github.io/social-images/postgresql-twitter.png">
+<meta name="twitter:image:alt" content="PostgreSQL Cheat Sheet by CheatNotes">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "PostgreSQL Cheat Sheet", "description": "PostgreSQL cheat sheet. Work with tables, indexes, JSONB, and common psql commands. Browse the guide or download the PDF.", "url": "https://cheatnotes.github.io/cheatsheets/postgresql/", "mainEntityOfPage": "https://cheatnotes.github.io/cheatsheets/postgresql/", "author": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/"}, "image": "https://cheatnotes.github.io/social-images/postgresql.png", "inLanguage": "en", "keywords": ["PostgreSQL Cheat Sheet", "Databases", "PostgreSQL examples", "Installation & Setup", "Connecting to Database", "Database Management", "Table Management", "Data Types"], "articleSection": "Databases", "publisher": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/", "logo": "https://cheatnotes.github.io/assets/apple-touch-icon.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CheatNotes", "item": "https://cheatnotes.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Databases", "item": "https://cheatnotes.github.io/#cat-2"}, {"@type": "ListItem", "position": 3, "name": "PostgreSQL Cheat Sheet", "item": "https://cheatnotes.github.io/cheatsheets/postgresql/"}]}]}</script>
+<link rel="stylesheet" href="../../assets/site.css"><meta name="keywords" content="PostgreSQL Cheat Sheet, Databases, PostgreSQL examples, Installation &amp; Setup, Connecting to Database, Database Management, Table Management, Data Types"><link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/markdown.css">
+<link rel="stylesheet" href="../../assets/header.css">
+<link rel="stylesheet" href="../../assets/commands.css"></head>
+<body id="top">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TB678975" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<header class="mast"><div class="wrap">
+<a class="brand" href="../../" aria-label="CheatNotes home"><img src="../../assets/mark.svg" width="36" height="36" alt=""><span>Cheat<b>Notes</b></span></a>
+<nav aria-label="Main" id="main-nav"><a id="browse" aria-current="true" href="../../#library"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m16 6 4 14" />
+  <path d="M12 6v14" />
+  <path d="M8 8v12" />
+  <path d="M4 4v16" />
+</svg>Cheat sheets</a><a id="saved" href="../../#bookmarks"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+</svg>Bookmarks<span id="count"></span></a><a  href="../../contribution/">Contribute</a><a id="about" href="../../about/">About</a><a class="reach" href="../../contact/">Contact</a></nav>
+<div class="head-tools"><a class="head-find" aria-label="Search cheat sheets" title="Search cheat sheets" href="../../#find-"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" />
+</svg></a>
+<a class="github" href="https://github.com/cheatnotes/cheatnotes.github.io" target="_blank" rel="noopener" aria-label="GitHub repository"><img src="../../assets/github.svg" width="19" height="19" alt=""><span>GitHub</span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg></a>
+<button class="menu-btn" aria-controls="main-nav" aria-expanded="false" aria-label="Open navigation"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <line x1="4" x2="20" y1="12" y2="12" />
+  <line x1="4" x2="20" y1="6" y2="6" />
+  <line x1="4" x2="20" y1="18" y2="18" />
+</svg></button></div>
+</div></header>
+<main id="reader" data-slug="postgresql">
+<div id="progressline"></div>
+<div class="strip"><div class="crumbs"><a href="../../">Home</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><a href="../../#cat-2">Databases</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><strong>PostgreSQL</strong></div>
+<div class="controls"><button id="sides" data-i="docsBtn">Docs</button><button id="tocToggle" data-i="onThisPage">On this page</button><button id="theme">Light</button><button class="settings" data-i="settings">Settings</button></div></div>
+<div class="columns3">
+<aside id="libraryside" aria-label="Cheat sheet navigation"><div class="libhead"><div class="tabbar"><button id="libtab" aria-pressed="true">Library · 182</button><button id="topictab" aria-pressed="false">Topics</button></div><label class="libsearch"><i class="glyph search-icon"></i><input type="search" id="filtertopic" autocomplete="off" aria-label="Search cheat sheets" placeholder="Search sheets…"></label></div><div id="directory"><details data-category="Programming"><summary>Programming<span>27</span></summary><a href="../assembly-language/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../c/"><img src="../../assets/c.svg" width="17" height="17" alt="">C</a><a href="../csharp/"><img src="../../assets/csharp.svg" width="17" height="17" alt="">C#</a><a href="../cpp/"><img src="../../assets/cplusplus.svg" width="17" height="17" alt="">C++</a><a href="../dart/"><img src="../../assets/dart.svg" width="17" height="17" alt="">Dart</a><a href="../erlang/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Erlang</a><a href="../fortran/"><img src="../../assets/icons/sigma.svg" width="17" height="17" alt="">Fortran</a><a href="../go/"><img src="../../assets/go.svg" width="17" height="17" alt="">Go</a><a href="../java/"><img src="../../assets/java.svg" width="17" height="17" alt="">Java</a><a href="../javascript/"><img src="../../assets/javascript.svg" width="17" height="17" alt="">JavaScript</a><a href="../json/"><img src="../../assets/icons/braces.svg" width="17" height="17" alt="">JSON</a><a href="../julia/"><img src="../../assets/icons/orbit.svg" width="17" height="17" alt="">Julia</a><a href="../kotlin/"><img src="../../assets/kotlin.svg" width="17" height="17" alt="">Kotlin</a><a href="../mastering-python/"><img src="../../assets/icons/book-marked.svg" width="17" height="17" alt="">Mastering Python</a><a href="../matlab/"><img src="../../assets/icons/chart-spline.svg" width="17" height="17" alt="">MATLAB</a><a href="../perl/"><img src="../../assets/perl.svg" width="17" height="17" alt="">Perl</a><a href="../php/"><img src="../../assets/php.svg" width="17" height="17" alt="">PHP</a><a href="../powershell-reference/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">PowerShell Essentials</a><a href="../python/"><img src="../../assets/python.svg" width="17" height="17" alt="">Python</a><a href="../r/"><img src="../../assets/icons/chart-scatter.svg" width="17" height="17" alt="">R</a><a href="../ruby/"><img src="../../assets/ruby.svg" width="17" height="17" alt="">Ruby</a><a href="../rust/"><img src="../../assets/rust.svg" width="17" height="17" alt="">Rust</a><a href="../secure-scripting/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">Secure Scripting</a><a href="../swift/"><img src="../../assets/swift.svg" width="17" height="17" alt="">Swift</a><a href="../typescript/"><img src="../../assets/typescript.svg" width="17" height="17" alt="">TypeScript</a><a href="../webassembly/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">WebAssembly</a><a href="../windows-batch/"><img src="../../assets/icons/file-code.svg" width="17" height="17" alt="">Windows Batch</a></details><details data-category="Databases" open><summary>Databases<span>13</span></summary><a href="../database-controls/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Hardening</a><a href="../elasticsearch/"><img src="../../assets/elasticsearch.svg" width="17" height="17" alt="">Elasticsearch</a><a href="../mariadb/"><img src="../../assets/mariadb.svg" width="17" height="17" alt="">MariaDB</a><a href="../mongodb/"><img src="../../assets/mongodb.svg" width="17" height="17" alt="">MongoDB</a><a href="../mysql/"><img src="../../assets/mysql.svg" width="17" height="17" alt="">MySQL</a><a href="../nosql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">NoSQL</a><a href="../oracledb/"><img src="../../assets/oracle.svg" width="17" height="17" alt="">Oracle Database</a><a href="../postgresql/" aria-current="page" class="current"><img src="../../assets/postgresql.svg" width="17" height="17" alt="">PostgreSQL</a><a href="../redis/"><img src="../../assets/redis.svg" width="17" height="17" alt="">Redis</a><a href="../query-design/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">Secure Query Design</a><a href="../sql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">SQL</a><a href="../mssql/"><img src="../../assets/microsoftsqlserver.svg" width="17" height="17" alt="">SQL Server</a><a href="../sqlite/"><img src="../../assets/sqlite.svg" width="17" height="17" alt="">SQLite</a></details><details data-category="Security"><summary>Security<span>25</span></summary><a href="../access-models/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Access Control Models</a><a href="../cryptography/"><img src="../../assets/icons/lock-keyhole.svg" width="17" height="17" alt="">Applied Cryptography</a><a href="../assessment-scope/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Assessment Scope</a><a href="../defensive-tools/"><img src="../../assets/icons/shield-plus.svg" width="17" height="17" alt="">Defensive Security Tools</a><a href="../dependency-audits/"><img src="../../assets/icons/package-check.svg" width="17" height="17" alt="">Dependency Audits</a><a href="../forensic-response/"><img src="../../assets/icons/fingerprint.svg" width="17" height="17" alt="">Forensic Response</a><a href="../framework-controls/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">Framework Security</a><a href="../hardware-controls/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Hardware Protection</a><a href="../js-sql-injection/"><img src="../../assets/icons/file-lock-2.svg" width="17" height="17" alt="">JavaScript SQL Safety</a><a href="../layer-2-security/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Layer 2 Security</a><a href="../layered-controls/"><img src="../../assets/icons/shield.svg" width="17" height="17" alt="">Layered Defenses</a><a href="../osint-ethics/"><img src="../../assets/icons/scale.svg" width="17" height="17" alt="">OSINT Ethics</a><a href="../owasp-checklist/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">OWASP Review Checklist</a><a href="../owasp-concepts/"><img src="../../assets/icons/book-open.svg" width="17" height="17" alt="">OWASP Risk Concepts</a><a href="../owasp-top-10/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">OWASP Top 10</a><a href="../privilege-review/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Privilege Review</a><a href="../responsible-reporting/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Responsible Disclosure</a><a href="../tool-governance/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Security Tool Controls</a><a href="../session-security/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Session Security</a><a href="../startup-audit/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">Startup Auditing</a><a href="../stored-sqli/"><img src="../../assets/icons/database-backup.svg" width="17" height="17" alt="">Stored SQL Injection Prevention</a><a href="../union-sql-injection-attack/"><img src="../../assets/icons/combine.svg" width="17" height="17" alt="">UNION SQL Injection Prevention</a><a href="../web-ctf/"><img src="../../assets/icons/flag.svg" width="17" height="17" alt="">Web CTF Defense</a><a href="../web-assessment/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Web Security Reviews</a><a href="../browser-security/"><img src="../../assets/icons/panels-top-left.svg" width="17" height="17" alt="">XSS Prevention</a></details><details data-category="Computer Science"><summary>Computer Science<span>11</span></summary><a href="../algorithms/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Algorithms &amp; Data Structures</a><a href="../assembly/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../binary-foundations/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Binary Foundations</a><a href="../computer-circuits/"><img src="../../assets/icons/circuit-board.svg" width="17" height="17" alt="">Computer Circuits</a><a href="../hardware/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Hardware</a><a href="../computer-organization/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Organization</a><a href="../computer-vision/"><img src="../../assets/icons/scan-eye.svg" width="17" height="17" alt="">Computer Vision</a><a href="../deep-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Deep Learning</a><a href="../large-language-models/"><img src="../../assets/icons/messages-square.svg" width="17" height="17" alt="">Large Language Models</a><a href="../local-mac/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Local MAC Addresses</a><a href="../machine-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Machine Learning</a></details><details data-category="Infrastructure"><summary>Infrastructure<span>13</span></summary><a href="../cisco-ios/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">Cisco IOS</a><a href="../cloud-systems/"><img src="../../assets/icons/cloud.svg" width="17" height="17" alt="">Cloud Systems</a><a href="../networking/"><img src="../../assets/icons/globe.svg" width="17" height="17" alt="">Computer Networking</a><a href="../container-controls/"><img src="../../assets/icons/container.svg" width="17" height="17" alt="">Container Security</a><a href="../devops/"><img src="../../assets/icons/infinity.svg" width="17" height="17" alt="">DevOps Engineering</a><a href="../industrial-security/"><img src="../../assets/icons/factory.svg" width="17" height="17" alt="">Industrial Security</a><a href="../ip-headers/"><img src="../../assets/icons/layers.svg" width="17" height="17" alt="">IP Packet Headers</a><a href="../network-boundaries/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Network Boundaries</a><a href="../service-ports/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Network Service Ports</a><a href="../tcp-ip/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">TCP/IP</a><a href="../tcpdump/"><img src="../../assets/icons/cable.svg" width="17" height="17" alt="">tcpdump</a><a href="../windows-cmd/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Windows CMD</a><a href="../wireshark/"><img src="../../assets/icons/activity.svg" width="17" height="17" alt="">Wireshark Filters</a></details><details data-category="Further Reading"><summary>Further Reading<span>8</span></summary><a href="../arp-defense/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">ARP Defense</a><a href="../database-systems/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Systems</a><a href="../kali-administration/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Kali Linux Administration</a><a href="../quantum-foundations/"><img src="../../assets/icons/atom.svg" width="17" height="17" alt="">Quantum Mechanics</a><a href="../search-operators/"><img src="../../assets/icons/search.svg" width="17" height="17" alt="">Search Operators</a><a href="../security-reporting/"><img src="../../assets/icons/file-check-2.svg" width="17" height="17" alt="">Security Assessment Reporting</a><a href="../social-engineering-defense/"><img src="../../assets/icons/users-round.svg" width="17" height="17" alt="">Social Engineering Defense</a><a href="../human-brain/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">The Human Brain</a></details><details data-category="Frameworks"><summary>Frameworks<span>20</span></summary><a href="../angular/"><img src="../../assets/icons/fw-angular.svg" width="17" height="17" alt="">Angular</a><a href="../aspnet-core/"><img src="../../assets/icons/fw-aspnet-core.svg" width="17" height="17" alt="">ASP.NET Core</a><a href="../astro/"><img src="../../assets/icons/fw-astro.svg" width="17" height="17" alt="">Astro</a><a href="../django/"><img src="../../assets/icons/fw-django.svg" width="17" height="17" alt="">Django</a><a href="../express/"><img src="../../assets/icons/fw-express.svg" width="17" height="17" alt="">Express.js</a><a href="../fastapi/"><img src="../../assets/icons/fw-fastapi.svg" width="17" height="17" alt="">FastAPI</a><a href="../fastify/"><img src="../../assets/icons/fw-fastify.svg" width="17" height="17" alt="">Fastify</a><a href="../flask/"><img src="../../assets/icons/fw-flask.svg" width="17" height="17" alt="">Flask</a><a href="../flutter/"><img src="../../assets/icons/fw-flutter.svg" width="17" height="17" alt="">Flutter</a><a href="../laravel/"><img src="../../assets/icons/fw-laravel.svg" width="17" height="17" alt="">Laravel</a><a href="../nestjs/"><img src="../../assets/icons/fw-nestjs.svg" width="17" height="17" alt="">NestJS</a><a href="../nextjs/"><img src="../../assets/icons/fw-nextjs.svg" width="17" height="17" alt="">Next.js</a><a href="../nuxt/"><img src="../../assets/icons/fw-nuxt.svg" width="17" height="17" alt="">Nuxt</a><a href="../react/"><img src="../../assets/icons/fw-react.svg" width="17" height="17" alt="">React</a><a href="../rails/"><img src="../../assets/icons/fw-rails.svg" width="17" height="17" alt="">Ruby on Rails</a><a href="../solidjs/"><img src="../../assets/icons/fw-solidjs.svg" width="17" height="17" alt="">SolidJS</a><a href="../spring-boot/"><img src="../../assets/icons/fw-spring-boot.svg" width="17" height="17" alt="">Spring Boot</a><a href="../svelte/"><img src="../../assets/icons/fw-svelte.svg" width="17" height="17" alt="">Svelte</a><a href="../sveltekit/"><img src="../../assets/icons/fw-sveltekit.svg" width="17" height="17" alt="">SvelteKit</a><a href="../vue/"><img src="../../assets/icons/fw-vue.svg" width="17" height="17" alt="">Vue.js</a></details><details data-category="DevOps Tools"><summary>DevOps Tools<span>20</span></summary><a href="../ansible/"><img src="../../assets/icons/ops-ansible.svg" width="17" height="17" alt="">Ansible</a><a href="../argo-cd/"><img src="../../assets/icons/ops-argo-cd.svg" width="17" height="17" alt="">Argo CD</a><a href="../caddy/"><img src="../../assets/icons/ops-caddy.svg" width="17" height="17" alt="">Caddy</a><a href="../circleci/"><img src="../../assets/icons/ops-circleci.svg" width="17" height="17" alt="">CircleCI</a><a href="../docker/"><img src="../../assets/icons/ops-docker.svg" width="17" height="17" alt="">Docker</a><a href="../git/"><img src="../../assets/icons/ops-git.svg" width="17" height="17" alt="">Git</a><a href="../github-actions/"><img src="../../assets/icons/ops-github-actions.svg" width="17" height="17" alt="">GitHub Actions</a><a href="../gitlab-ci/"><img src="../../assets/icons/ops-gitlab-ci.svg" width="17" height="17" alt="">GitLab CI/CD</a><a href="../grafana/"><img src="../../assets/icons/ops-grafana.svg" width="17" height="17" alt="">Grafana</a><a href="../helm/"><img src="../../assets/icons/ops-helm.svg" width="17" height="17" alt="">Helm</a><a href="../jenkins/"><img src="../../assets/icons/ops-jenkins.svg" width="17" height="17" alt="">Jenkins</a><a href="../kubernetes/"><img src="../../assets/icons/ops-kubernetes.svg" width="17" height="17" alt="">Kubernetes</a><a href="../nginx/"><img src="../../assets/icons/ops-nginx.svg" width="17" height="17" alt="">NGINX</a><a href="../opentelemetry/"><img src="../../assets/icons/ops-opentelemetry.svg" width="17" height="17" alt="">OpenTelemetry</a><a href="../opentofu/"><img src="../../assets/icons/ops-opentofu.svg" width="17" height="17" alt="">OpenTofu</a><a href="../podman/"><img src="../../assets/icons/ops-podman.svg" width="17" height="17" alt="">Podman</a><a href="../prometheus/"><img src="../../assets/icons/ops-prometheus.svg" width="17" height="17" alt="">Prometheus</a><a href="../pulumi/"><img src="../../assets/icons/ops-pulumi.svg" width="17" height="17" alt="">Pulumi</a><a href="../terraform/"><img src="../../assets/icons/ops-terraform.svg" width="17" height="17" alt="">Terraform</a><a href="../traefik/"><img src="../../assets/icons/ops-traefik.svg" width="17" height="17" alt="">Traefik</a></details><details data-category="Cloud"><summary>Cloud<span>20</span></summary><a href="../linode/"><img src="../../assets/icons/cl-linode.svg" width="17" height="17" alt="">Akamai Linode</a><a href="../alibaba-cloud/"><img src="../../assets/icons/cl-alibaba-cloud.svg" width="17" height="17" alt="">Alibaba Cloud</a><a href="../aws/"><img src="../../assets/icons/cl-aws.svg" width="17" height="17" alt="">AWS</a><a href="../backblaze/"><img src="../../assets/icons/cl-backblaze.svg" width="17" height="17" alt="">Backblaze B2</a><a href="../cloudflare/"><img src="../../assets/icons/cl-cloudflare.svg" width="17" height="17" alt="">Cloudflare Workers</a><a href="../digitalocean/"><img src="../../assets/icons/cl-digitalocean.svg" width="17" height="17" alt="">DigitalOcean</a><a href="../firebase/"><img src="../../assets/icons/cl-firebase.svg" width="17" height="17" alt="">Firebase Hosting</a><a href="../google-cloud/"><img src="../../assets/icons/cl-google-cloud.svg" width="17" height="17" alt="">Google Cloud</a><a href="../hetzner/"><img src="../../assets/icons/cl-hetzner.svg" width="17" height="17" alt="">Hetzner Cloud</a><a href="../ibm-cloud/"><img src="../../assets/icons/cl-ibm-cloud.svg" width="17" height="17" alt="">IBM Cloud</a><a href="../azure/"><img src="../../assets/icons/cl-azure.svg" width="17" height="17" alt="">Microsoft Azure</a><a href="../netlify/"><img src="../../assets/icons/cl-netlify.svg" width="17" height="17" alt="">Netlify</a><a href="../openstack/"><img src="../../assets/icons/cl-openstack.svg" width="17" height="17" alt="">OpenStack</a><a href="../oracle-cloud/"><img src="../../assets/icons/cl-oracle-cloud.svg" width="17" height="17" alt="">Oracle Cloud Infrastructure</a><a href="../railway/"><img src="../../assets/icons/cl-railway.svg" width="17" height="17" alt="">Railway</a><a href="../render/"><img src="../../assets/icons/cl-render.svg" width="17" height="17" alt="">Render</a><a href="../snowflake/"><img src="../../assets/icons/cl-snowflake.svg" width="17" height="17" alt="">Snowflake</a><a href="../supabase/"><img src="../../assets/icons/cl-supabase.svg" width="17" height="17" alt="">Supabase</a><a href="../vercel/"><img src="../../assets/icons/cl-vercel.svg" width="17" height="17" alt="">Vercel</a><a href="../vultr/"><img src="../../assets/icons/cl-vultr.svg" width="17" height="17" alt="">Vultr</a></details><details data-category="AI Development"><summary>AI Development<span>25</span></summary><a href="../ai-agents/"><img src="../../assets/icons/cl-ai-agents.svg" width="17" height="17" alt="">AI Agents</a><a href="../ai-coding/"><img src="../../assets/icons/cl-ai-coding.svg" width="17" height="17" alt="">AI-Assisted Coding</a><a href="../claude/"><img src="../../assets/icons/ai-claude.svg" width="17" height="17" alt="">Claude API</a><a href="../claude-code/"><img src="../../assets/icons/ai-claude-code.svg" width="17" height="17" alt="">Claude Code</a><a href="../cursor/"><img src="../../assets/icons/ai-cursor.svg" width="17" height="17" alt="">Cursor</a><a href="../gemini/"><img src="../../assets/icons/ai-gemini.svg" width="17" height="17" alt="">Google Gemini API</a><a href="../gradio/"><img src="../../assets/icons/ai-gradio.svg" width="17" height="17" alt="">Gradio</a><a href="../hugging-face/"><img src="../../assets/icons/ai-hugging-face.svg" width="17" height="17" alt="">Hugging Face Transformers</a><a href="../keras/"><img src="../../assets/icons/ai-keras.svg" width="17" height="17" alt="">Keras</a><a href="../langchain/"><img src="../../assets/icons/ai-langchain.svg" width="17" height="17" alt="">LangChain</a><a href="../langgraph/"><img src="../../assets/icons/ai-langgraph.svg" width="17" height="17" alt="">LangGraph</a><a href="../mlflow/"><img src="../../assets/icons/ai-mlflow.svg" width="17" height="17" alt="">MLflow</a><a href="../mcp/"><img src="../../assets/icons/cl-mcp.svg" width="17" height="17" alt="">Model Context Protocol</a><a href="../n8n/"><img src="../../assets/icons/ai-n8n.svg" width="17" height="17" alt="">n8n</a><a href="../ollama/"><img src="../../assets/icons/ai-ollama.svg" width="17" height="17" alt="">Ollama</a><a href="../onnx/"><img src="../../assets/icons/ai-onnx.svg" width="17" height="17" alt="">ONNX Runtime</a><a href="../openai/"><img src="../../assets/icons/ai-openai.svg" width="17" height="17" alt="">OpenAI Responses API</a><a href="../opencv/"><img src="../../assets/icons/ai-opencv.svg" width="17" height="17" alt="">OpenCV</a><a href="../pytorch/"><img src="../../assets/icons/ai-pytorch.svg" width="17" height="17" alt="">PyTorch</a><a href="../qdrant/"><img src="../../assets/icons/ai-qdrant.svg" width="17" height="17" alt="">Qdrant</a><a href="../rag/"><img src="../../assets/icons/cl-rag.svg" width="17" height="17" alt="">Retrieval-Augmented Generation</a><a href="../scikit-learn/"><img src="../../assets/icons/ai-scikit-learn.svg" width="17" height="17" alt="">scikit-learn</a><a href="../streamlit/"><img src="../../assets/icons/ai-streamlit.svg" width="17" height="17" alt="">Streamlit</a><a href="../tensorflow/"><img src="../../assets/icons/ai-tensorflow.svg" width="17" height="17" alt="">TensorFlow</a><a href="../token-efficiency/"><img src="../../assets/icons/cl-token-efficiency.svg" width="17" height="17" alt="">Token Efficiency</a></details></div><div id="topiclinks" hidden><a href="#command-guide">PostgreSQL commands</a><a href="#working-examples">Query examples</a><a href="#sec-linux-ubuntudebian">Linux (Ubuntu/Debian)</a><a href="#sec-macos">macOS</a><a href="#sec-windows">Windows</a><a href="#sec-switch-to-postgres-user">Switch to postgres user</a><a href="#sec-psql-commands">psql commands</a><a href="#sec-inside-psql-meta-commands">Inside psql meta-commands</a><a href="#sec-numeric-types">Numeric Types</a><a href="#sec-character-types">Character Types</a><a href="#sec-datetime-types">Date/Time Types</a><a href="#sec-other-types">Other Types</a><a href="#sec-insert">INSERT</a><a href="#sec-select">SELECT</a><a href="#sec-update">UPDATE</a><a href="#sec-delete">DELETE</a><a href="#sec-functions-return-value">Functions (return value)</a><a href="#sec-procedures-no-return-value">Procedures (no return value)</a><a href="#sec-triggers--trigger-functions">Triggers &amp; Trigger Functions</a><a href="#sec-pg_dump-logical-backup">pg_dump (logical backup)</a><a href="#sec-pg_restore">pg_restore</a><a href="#sec-psql-restore">psql restore</a><a href="#sec-file-based-backup-physical">File-based backup (physical)</a><a href="#sec-query-analysis">Query Analysis</a><a href="#sec-configuration-parameters">Configuration Parameters</a><a href="#sec-vacuum--analyze">Vacuum &amp; Analyze</a><a href="#sec-performance-queries">Performance Queries</a><a href="#sec-string-functions">String Functions</a><a href="#sec-datetime-functions">Date/Time Functions</a><a href="#sec-numeric-functions">Numeric Functions</a><a href="#sec-array-functions">Array Functions</a><a href="#sec-conditional-functions">Conditional Functions</a><a href="#sec-aggregate-functions-custom">Aggregate Functions (Custom)</a><a href="#sec-uuid-functions">UUID Functions</a><a href="#sec-key-system-catalogs">Key System Catalogs</a><a href="#sec-useful-queries-on-system-tables">Useful Queries on System Tables</a><a href="#sec-command-line-shortcuts">Command-line Shortcuts</a><a href="#sec-common-snippets">Common Snippets</a></div><small role="status" id="none" hidden data-i="noMatches">No matches.</small></aside>
+<div id="paper"><div class="banner">
+<a class="eyebrow" href="../../#cat-2"><img src="../../assets/postgresql.svg" alt="">Databases</a><h1>PostgreSQL Cheat Sheet<span>.</span></h1>
+<p>Work with tables, indexes, JSONB, and common psql commands.</p>
+<div class="controls"><span class="filetag">HTML</span><a href="README.md"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M10 12.5 8 15l2 2.5" />
+  <path d="m14 12.5 2 2.5-2 2.5" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z" />
+</svg><span data-i="viewSource">View source</span></a><a href="postgresql-cheat-sheet.pdf" download><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <polyline points="7 10 12 15 17 10" />
+  <line x1="12" x2="12" y1="15" y2="3" />
+</svg>PDF</a><a href="starter.zip" download>Starter ZIP</a><button id="share" data-i="copyLink">Copy link</button><button id="mark">Bookmark</button></div></div>
+
+<div id="docbody" class="markdown-body">
+<!-- POST BODY START -->
+<section id="cli-reference"><h2 id="command-guide">PostgreSQL commands</h2><p>Open the examples folder from Starter ZIP in Bash. PostgreSQL 15+ and psql. Configure PGDATABASE and your normal local connection settings for a practice database. The examples require no existing tables. Run each example independently. Use practice data only.</p><p>Check covers reads and calculations. Change marks writes and exports. Each terminal command starts a new client. Use only databases you are authorized to access.</p><p><a href="https://www.postgresql.org/docs/current/app-psql.html">Official reference</a> · 30 commands</p><div class="cli-jump"><a href="#working-examples">3 query examples ↓</a><a href="#cli-group-0">Run the examples</a><a href="#cli-group-1">Connection and output</a><a href="#cli-group-2">Catalog and planning</a><a href="#cli-group-3">Reports and exports</a></div><div class="cli-group"><h3 id="cli-group-0">Run the examples</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Expand a JSONB array. The total is 950 cents.</p><pre><code class="language-bash">psql -X -v ON_ERROR_STOP=1 -f events.sql</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Choose the latest event per account. Account A returns event 9 and B returns event 4.</p><pre><code class="language-bash">psql -X -v ON_ERROR_STOP=1 -f latest.sql</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Fill missing reporting days. January 1, 2 and 3 show 4, 0 and 7 units.</p><pre><code class="language-bash">psql -X -v ON_ERROR_STOP=1 -f gaps.sql</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-1">Connection and output</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Identify the client separately from the server release.</p><pre><code class="language-bash">psql --version</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Confirm the database, role and connection transport while ignoring local startup customizations.</p><pre><code class="language-bash">psql -X -c &#x27;\conninfo&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Emit only the server version for a compatibility check.</p><pre><code class="language-bash">psql -X -Atc &#x27;SHOW server_version&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Verify the active database and execution role before continuing.</p><pre><code class="language-bash">psql -X -c &#x27;SELECT current_database(), current_user&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect name resolution order before using unqualified relation names.</p><pre><code class="language-bash">psql -X -c &#x27;SHOW search_path&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check whether the current session imposes an execution limit.</p><pre><code class="language-bash">psql -X -c &#x27;SHOW statement_timeout&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check the current transaction mode independently of table privileges.</p><pre><code class="language-bash">psql -X -c &#x27;SHOW transaction_read_only&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Identify how timestamps with time zones will be rendered.</p><pre><code class="language-bash">psql -X -c &#x27;SHOW TimeZone&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check encoding when imported labels do not match expected characters.</p><pre><code class="language-bash">psql -X -c &#x27;SHOW client_encoding&#x27;</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-2">Catalog and planning</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> List non-system schemas visible to this session.</p><pre><code class="language-bash">psql -X -c &#x27;\dn&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> List tables in public even if it is absent from the search path.</p><pre><code class="language-bash">psql -X -c &#x27;\dt public.*&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Identify indexes available for public tables before investigating a slow lookup.</p><pre><code class="language-bash">psql -X -c &#x27;\di public.*&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Find views separately from base tables when reading a reporting schema.</p><pre><code class="language-bash">psql -X -c &#x27;\dv public.*&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check which extensions are installed in the current database.</p><pre><code class="language-bash">psql -X -c &#x27;\dx&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect a built-in view definition without depending on a sample application schema.</p><pre><code class="language-bash">psql -X -c &#x27;\d pg_catalog.pg_tables&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Read syntax help supplied by this psql client.</p><pre><code class="language-bash">psql -X -c &#x27;\h SELECT&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Review the estimated number of rows without executing the query.</p><pre><code class="language-bash">psql -X -c &#x27;EXPLAIN SELECT * FROM generate_series(1,100)&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Run a bounded calculation to compare actual timing and estimated work. ANALYZE executes the statement.</p><pre><code class="language-bash">psql -X -c &#x27;EXPLAIN (ANALYZE, BUFFERS) SELECT sum(x) FROM generate_series(1,100) g(x)&#x27;</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-3">Reports and exports</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Return an unaligned date without headers for use by another command.</p><pre><code class="language-bash">psql -X -Atc &#x27;SELECT current_date&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Render the calendar example with a CSV header instead of a formatted table.</p><pre><code class="language-bash">psql -X --csv -f gaps.sql</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Display one field per line when comparing wide records.</p><pre><code class="language-bash">psql -X -x -f latest.sql</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Wrap the script in a single transaction and stop immediately on an error.</p><pre><code class="language-bash">psql -X -v ON_ERROR_STOP=1 -1 -f events.sql</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Estimate the storage used by the current database when the account has permission.</p><pre><code class="language-bash">psql -X -c &#x27;SELECT pg_size_pretty(pg_database_size(current_database()))&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Calculate the start of the current reporting month in the session zone.</p><pre><code class="language-bash">psql -X -c &quot;SELECT date_trunc(&#x27;month&#x27;, CURRENT_DATE)&quot;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Build a typed JSON object without assembling quoted text manually.</p><pre><code class="language-bash">psql -X -c &quot;SELECT jsonb_build_object(&#x27;items&#x27;, 3)&quot;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check whether the configured server responds within three seconds. A response alone does not prove query access.</p><pre><code class="language-bash">pg_isready -t 3</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Export authorized schema definitions from the selected lab database. Set PGDATABASE first and keep the output private.</p><pre><code class="language-bash">pg_dump --schema-only --no-owner --file=lab-schema.sql &quot;$PGDATABASE&quot;</code></pre></div>
+</div></section><section class="workshop"><h2 id="working-examples">Query examples</h2><p>Open the examples folder from Starter ZIP in Bash. PostgreSQL 15+ and psql. Configure PGDATABASE and your normal local connection settings for a practice database. The examples require no existing tables. Run each example independently. Use practice data only.</p><h3 id="recipe-1">1. Expand a JSONB array</h3><p>jsonb_to_recordset converts each array element into a typed row. Naming the integer columns makes malformed numeric values fail before arithmetic. Multiply before summing so each row uses its own unit price.</p><p>Save as <code>events.sql</code></p><pre><code class="language-sql">SELECT SUM(qty * cents) AS total_cents
+FROM jsonb_to_recordset(
+  &#x27;[{&quot;qty&quot;:2,&quot;cents&quot;:400},{&quot;qty&quot;:1,&quot;cents&quot;:150}]&#x27;::jsonb
+) AS line(qty integer, cents integer);</code></pre><p><strong>Run</strong></p><pre><code class="language-bash">psql -X -v ON_ERROR_STOP=1 -f events.sql</code></pre><blockquote><p><strong>Expected result</strong> · The total is 950 cents.</p></blockquote><h3 id="recipe-2">2. Choose the latest event per account</h3><p>DISTINCT ON keeps the first row for each account in the specified order. Sort by timestamp descending and use the event ID as a tie breaker. Removing the last key can make simultaneous events ambiguous.</p><p>Save as <code>latest.sql</code></p><pre><code class="language-sql">WITH events(account, seen_at, id) AS (
+  VALUES (&#x27;A&#x27;, DATE &#x27;2026-01-01&#x27;, 7),
+         (&#x27;A&#x27;, DATE &#x27;2026-01-01&#x27;, 9),
+         (&#x27;B&#x27;, DATE &#x27;2026-01-02&#x27;, 4)
+)
+SELECT DISTINCT ON (account) account, id
+FROM events
+ORDER BY account, seen_at DESC, id DESC;</code></pre><p><strong>Run</strong></p><pre><code class="language-bash">psql -X -v ON_ERROR_STOP=1 -f latest.sql</code></pre><blockquote><p><strong>Expected result</strong> · Account A returns event 9 and B returns event 4.</p></blockquote><h3 id="recipe-3">3. Fill missing reporting days</h3><p>Build the calendar first with generate_series. A left join keeps days without a sale. Put filters on the sales side inside the join condition if empty days must survive.</p><p>Save as <code>gaps.sql</code></p><pre><code class="language-sql">WITH sales(day, units) AS (
+  VALUES (DATE &#x27;2026-01-01&#x27;, 4), (DATE &#x27;2026-01-03&#x27;, 7)
+)
+SELECT d.day, COALESCE(SUM(s.units), 0) AS units
+FROM (SELECT DATE &#x27;2026-01-01&#x27; + i AS day
+      FROM generate_series(0,2) AS g(i)) AS d
+LEFT JOIN sales AS s USING (day)
+GROUP BY d.day ORDER BY d.day;</code></pre><p><strong>Run</strong></p><pre><code class="language-bash">psql -X -v ON_ERROR_STOP=1 -f gaps.sql</code></pre><blockquote><p><strong>Expected result</strong> · January 1, 2 and 3 show 4, 0 and 7 units.</p></blockquote></section>
+
+<details class="sourceintro"><summary>Original title and contents</summary>
+<p><strong>PostgreSQL Comprehensive Cheatsheet</strong></p>
+<p><strong>Table of Contents</strong></p>
+<ol type="1">
+<li>Installation &amp; Setup</li>
+<li>Connecting to Database</li>
+<li>Database Management</li>
+<li>Table Management</li>
+<li>Data Types</li>
+<li>CRUD Operations</li>
+<li>Constraints</li>
+<li>Indexes</li>
+<li>Queries &amp; Filtering</li>
+<li>Joins</li>
+<li>Aggregation &amp; Grouping</li>
+<li>Subqueries &amp; CTEs</li>
+<li>Views</li>
+<li>Functions &amp; Procedures</li>
+<li>Triggers</li>
+<li>Transactions &amp; Locking</li>
+<li>Users &amp; Permissions</li>
+<li>Backup &amp; Restore</li>
+<li>Performance Tuning</li>
+<li>Monitoring &amp; Diagnostics</li>
+<li>JSON/JSONB Operations</li>
+<li>Full-Text Search</li>
+<li>Partitioning</li>
+<li>Useful Functions</li>
+<li>System Tables &amp; Views</li>
+</ol>
+<hr />
+</details>
+
+<blockquote>
+<p><strong>Comprehensive PostgreSQL cheatsheet covering installation, connections, databases, tables, data types, CRUD, constraints, indexes, queries, joins, aggregations, CTEs, views, functions, triggers, transactions, users, backup/restore, performance tuning, monitoring, JSONB, full-text search, partitioning, system tables &amp; more</strong></p>
+</blockquote>
+<h2 id="sec-1-installation--setup">1. Installation &amp; Setup</h2>
+<h3 id="sec-linux-ubuntudebian">Linux (Ubuntu/Debian)</h3>
+<pre><code class="language-bash">sudo apt update
+sudo apt install postgresql postgresql-contrib
+sudo systemctl start postgresql
+sudo systemctl enable postgresql</code></pre><h3 id="sec-macos">macOS</h3>
+<pre><code class="language-bash">brew install postgresql
+brew services start postgresql</code></pre><h3 id="sec-windows">Windows</h3>
+<p>Download installer from <a href="https://www.postgresql.org/download/windows/">postgresql.org</a></p>
+<h3 id="sec-switch-to-postgres-user">Switch to postgres user</h3>
+<pre><code class="language-bash">sudo -i -u postgres
+# or
+psql -U postgres</code></pre><h2 id="sec-2-connecting-to-database">2. Connecting to Database</h2>
+<h3 id="sec-psql-commands">psql commands</h3>
+<pre><code class="language-bash"># Connect to database
+psql -d database_name -U username -h host -p port
+
+# Connect with default user
+psql -U postgres
+
+# Connect to specific database
+psql -d mydb
+
+# Execute single query
+psql -d mydb -c "SELECT * FROM users;"
+
+# Execute SQL file
+psql -d mydb -f script.sql</code></pre><h3 id="sec-inside-psql-meta-commands">Inside psql meta-commands</h3>
+<pre><code class="language-sql">\l                       -- List all databases
+\c database_name         -- Connect to database
+\dt                      -- List tables
+\d table_name            -- Describe table
+\du                      -- List users
+\dn                      -- List schemas
+\di                      -- List indexes
+\dv                      -- List views
+\df                      -- List functions
+\dx                      -- List extensions
+\?                       -- Help for meta-commands
+\h                       -- Help for SQL commands
+\q                       -- Quit psql
+\!                       -- Execute shell command
+\e                       -- Edit query in editor
+\x                       -- Toggle expanded output
+\timing                  -- Toggle query timing
+\i filename.sql          -- Execute SQL from file
+\o filename.txt          -- Export output to file
+\copy (SELECT * FROM t) TO 'file.csv' CSV HEADER; -- Export query</code></pre><h2 id="sec-3-database-management">3. Database Management</h2>
+<pre><code class="language-sql">-- Create database
+CREATE DATABASE database_name;
+CREATE DATABASE mydb OWNER username;
+CREATE DATABASE mydb ENCODING 'UTF8' LC_COLLATE 'en_US.UTF-8';
+
+-- Drop database
+DROP DATABASE database_name;
+DROP DATABASE IF EXISTS mydb;  -- PostgreSQL 9.3+
+
+-- Rename database
+ALTER DATABASE old_name RENAME TO new_name;
+
+-- List databases (in psql)
+\l
+
+-- Get database size
+SELECT pg_database_size('mydb');
+SELECT pg_size_pretty(pg_database_size('mydb'));
+
+-- Current database
+SELECT current_database();
+
+-- Create schema
+CREATE SCHEMA schema_name;
+CREATE SCHEMA IF NOT EXISTS myschema;
+
+-- Set search path
+SET search_path TO myschema, public;
+
+-- Drop schema
+DROP SCHEMA schema_name CASCADE;</code></pre><h2 id="sec-4-table-management">4. Table Management</h2>
+<pre><code class="language-sql">-- Create table
+CREATE TABLE table_name (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Create table from existing table
+CREATE TABLE new_table AS SELECT * FROM old_table WHERE false;  -- Structure only
+CREATE TABLE new_table AS SELECT * FROM old_table;  -- With data
+
+-- Drop table
+DROP TABLE table_name;
+DROP TABLE IF EXISTS table_name CASCADE;
+
+-- Rename table
+ALTER TABLE old_name RENAME TO new_name;
+
+-- Add column
+ALTER TABLE table_name ADD COLUMN column_name data_type;
+ALTER TABLE table_name ADD COLUMN IF NOT EXISTS email VARCHAR(255);
+
+-- Drop column
+ALTER TABLE table_name DROP COLUMN column_name CASCADE;
+
+-- Rename column
+ALTER TABLE table_name RENAME COLUMN old_name TO new_name;
+
+-- Change column data type
+ALTER TABLE table_name ALTER COLUMN column_name TYPE new_data_type;
+
+-- Set default value
+ALTER TABLE table_name ALTER COLUMN column_name SET DEFAULT 0;
+
+-- Drop default
+ALTER TABLE table_name ALTER COLUMN column_name DROP DEFAULT;
+
+-- Set NOT NULL
+ALTER TABLE table_name ALTER COLUMN column_name SET NOT NULL;
+
+-- Drop NOT NULL
+ALTER TABLE table_name ALTER COLUMN column_name DROP NOT NULL;
+
+-- Add comment
+COMMENT ON TABLE table_name IS 'Description of table';
+COMMENT ON COLUMN table_name.column_name IS 'Column description';
+
+-- List tables
+\d
+
+-- Get table size
+SELECT pg_size_pretty(pg_total_relation_size('table_name'));</code></pre><h2 id="sec-5-data-types">5. Data Types</h2>
+<h3 id="sec-numeric-types">Numeric Types</h3>
+<div class="tablebox"><table>
+<thead>
+<tr class="header">
+<th>Type</th>
+<th>Size</th>
+<th>Range</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>SMALLINT</code></td>
+<td>2 bytes</td>
+<td>-32,768 to 32,767</td>
+</tr>
+<tr class="even">
+<td><code>INTEGER</code></td>
+<td>4 bytes</td>
+<td>-2.1B to 2.1B</td>
+</tr>
+<tr class="odd">
+<td><code>BIGINT</code></td>
+<td>8 bytes</td>
+<td>-9.2Q to 9.2Q</td>
+</tr>
+<tr class="even">
+<td><code>DECIMAL(p,s)</code></td>
+<td>variable</td>
+<td>Exact numeric</td>
+</tr>
+<tr class="odd">
+<td><code>NUMERIC(p,s)</code></td>
+<td>variable</td>
+<td>Exact numeric</td>
+</tr>
+<tr class="even">
+<td><code>REAL</code></td>
+<td>4 bytes</td>
+<td>6 decimal digits precision</td>
+</tr>
+<tr class="odd">
+<td><code>DOUBLE PRECISION</code></td>
+<td>8 bytes</td>
+<td>15 decimal digits precision</td>
+</tr>
+<tr class="even">
+<td><code>SERIAL</code></td>
+<td>4 bytes</td>
+<td>Auto-increment integer</td>
+</tr>
+<tr class="odd">
+<td><code>BIGSERIAL</code></td>
+<td>8 bytes</td>
+<td>Auto-increment bigint</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="sec-character-types">Character Types</h3>
+<ul>
+<li><code>CHAR(n)</code> — Fixed-length, space-padded</li>
+<li><code>VARCHAR(n)</code> — Variable-length with limit</li>
+<li><code>TEXT</code> — Variable unlimited length</li>
+</ul>
+<h3 id="sec-datetime-types">Date/Time Types</h3>
+<ul>
+<li><code>DATE</code> — Year, month, day</li>
+<li><code>TIME</code> — Hour, minute, second</li>
+<li><code>TIMESTAMP</code> — Date and time (no timezone)</li>
+<li><code>TIMESTAMPTZ</code> — Date and time with timezone</li>
+<li><code>INTERVAL</code> — Time span</li>
+</ul>
+<h3 id="sec-other-types">Other Types</h3>
+<ul>
+<li><code>BOOLEAN</code> — true/false</li>
+<li><code>UUID</code> — Universally unique identifier</li>
+<li><code>JSON</code> — Textual JSON data</li>
+<li><code>JSONB</code> — Binary JSON (indexable)</li>
+<li><code>ARRAY</code> — Array of values (e.g., <code>TEXT[]</code>)</li>
+<li><code>HSTORE</code> — Key-value pairs (extension)</li>
+<li><code>INET</code> — IPv4/IPv6 address</li>
+<li><code>CIDR</code> — CIDR network address</li>
+<li><code>MACADDR</code> — MAC address</li>
+<li><code>BYTEA</code> — Binary data</li>
+<li><code>ENUM</code> — Enumeration type</li>
+</ul>
+<pre><code class="language-sql">-- Create custom ENUM type
+CREATE TYPE mood AS ENUM ('sad', 'ok', 'happy');
+
+-- Create range type
+CREATE TYPE temperature_range AS RANGE (subtype = NUMERIC);</code></pre><h2 id="sec-6-crud-operations">6. CRUD Operations</h2>
+<h3 id="sec-insert">INSERT</h3>
+<pre><code class="language-sql">-- Single row
+INSERT INTO users (name, email) VALUES ('John Doe', 'john@example.com');
+
+-- Multiple rows
+INSERT INTO users (name, email) VALUES 
+    ('Jane Doe', 'jane@example.com'),
+    ('Bob Smith', 'bob@example.com');
+
+-- With returning clause
+INSERT INTO users (name, email) 
+VALUES ('Alice', 'alice@example.com') 
+RETURNING id, created_at;
+
+-- Insert from another table
+INSERT INTO archive_users SELECT * FROM users WHERE active = false;
+
+-- Upsert (INSERT ON CONFLICT)
+INSERT INTO users (id, name, email) 
+VALUES (1, 'John', 'john@example.com')
+ON CONFLICT (id) 
+DO UPDATE SET name = EXCLUDED.name, email = EXCLUDED.email;
+
+-- ON CONFLICT with nothing
+INSERT INTO users (id, name) 
+VALUES (1, 'John')
+ON CONFLICT (id) DO NOTHING;</code></pre><h3 id="sec-select">SELECT</h3>
+<pre><code class="language-sql">-- Basic select
+SELECT * FROM users;
+SELECT name, email FROM users;
+
+-- Distinct
+SELECT DISTINCT city FROM users;
+SELECT DISTINCT ON (city) city, name FROM users ORDER BY city, created_at;
+
+-- Limit and offset
+SELECT * FROM users LIMIT 10 OFFSET 20;
+
+-- Conditional selection (CASE)
+SELECT name,
+    CASE 
+        WHEN age &lt; 18 THEN 'Minor'
+        WHEN age BETWEEN 18 AND 65 THEN 'Adult'
+        ELSE 'Senior'
+    END AS age_group
+FROM users;</code></pre><h3 id="sec-update">UPDATE</h3>
+<pre><code class="language-sql">-- Basic update
+UPDATE users SET email = 'new@example.com' WHERE id = 1;
+
+-- Update multiple columns
+UPDATE users SET name = 'New Name', updated_at = NOW() WHERE id = 1;
+
+-- Update with returning
+UPDATE users SET active = true 
+WHERE id = 5 
+RETURNING id, name, email;
+
+-- Update from another table
+UPDATE users 
+SET city = cities.default_city 
+FROM cities 
+WHERE users.city_id = cities.id;
+
+-- Increment value
+UPDATE products SET views = views + 1 WHERE id = 10;</code></pre><h3 id="sec-delete">DELETE</h3>
+<pre><code class="language-sql">-- Basic delete
+DELETE FROM users WHERE id = 10;
+
+-- Delete with returning
+DELETE FROM users WHERE active = false RETURNING *;
+
+-- Delete all rows
+DELETE FROM users;  -- Slower, logs each row
+TRUNCATE users;     -- Faster, cannot rollback in some cases
+
+-- Delete using another table
+DELETE FROM users 
+USING inactive_users 
+WHERE users.id = inactive_users.user_id;</code></pre><h2 id="sec-7-constraints">7. Constraints</h2>
+<pre><code class="language-sql">-- Primary Key
+CREATE TABLE users (
+    id SERIAL PRIMARY KEY,
+    -- or
+    user_id INTEGER,
+    PRIMARY KEY (user_id)
+);
+
+-- Composite Primary Key
+CREATE TABLE orders_products (
+    order_id INTEGER,
+    product_id INTEGER,
+    PRIMARY KEY (order_id, product_id)
+);
+
+-- Foreign Key
+CREATE TABLE orders (
+    id SERIAL PRIMARY KEY,
+    user_id INTEGER REFERENCES users(id),
+    -- or with options
+    user_id INTEGER,
+    FOREIGN KEY (user_id) REFERENCES users(id) 
+        ON DELETE CASCADE 
+        ON UPDATE CASCADE
+);
+
+-- Unique Constraint
+CREATE TABLE users (
+    email VARCHAR(255) UNIQUE,
+    -- or
+    UNIQUE (email, username)
+);
+
+-- Check Constraint
+CREATE TABLE products (
+    price NUMERIC CHECK (price &gt; 0),
+    quantity INTEGER CHECK (quantity &gt;= 0),
+    -- or named
+    CONSTRAINT valid_dates CHECK (end_date &gt; start_date)
+);
+
+-- NOT NULL Constraint
+CREATE TABLE users (
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(255) NOT NULL
+);
+
+-- Exclusion Constraint (requires extension)
+CREATE EXTENSION IF NOT EXISTS btree_gist;
+CREATE TABLE reservations (
+    room INTEGER,
+    during TSRANGE,
+    EXCLUDE USING gist (room WITH =, during WITH &amp;&amp;)
+);
+
+-- Add constraints to existing table
+ALTER TABLE users ADD PRIMARY KEY (id);
+ALTER TABLE users ADD UNIQUE (email);
+ALTER TABLE users ADD FOREIGN KEY (role_id) REFERENCES roles(id);
+ALTER TABLE users ADD CHECK (age &gt;= 18);
+ALTER TABLE users ALTER COLUMN name SET NOT NULL;
+
+-- Drop constraints
+ALTER TABLE users DROP CONSTRAINT users_pkey;
+ALTER TABLE users DROP CONSTRAINT users_email_key;
+ALTER TABLE users ALTER COLUMN name DROP NOT NULL;</code></pre><h2 id="sec-8-indexes">8. Indexes</h2>
+<pre><code class="language-sql">-- B-tree (default) - equality and range queries
+CREATE INDEX idx_users_email ON users(email);
+CREATE INDEX CONCURRENTLY idx_users_name ON users(name);  -- No table lock
+
+-- Unique index
+CREATE UNIQUE INDEX idx_users_email_unique ON users(email);
+
+-- Composite index
+CREATE INDEX idx_orders_user_status ON orders(user_id, status);
+
+-- Partial index
+CREATE INDEX idx_active_users ON users(email) WHERE active = true;
+
+-- Expression index
+CREATE INDEX idx_users_lower_email ON users(LOWER(email));
+SELECT * FROM users WHERE LOWER(email) = 'john@example.com';
+
+-- Hash index (equality only, very fast for =)
+CREATE INDEX idx_users_id_hash ON users USING HASH (id);
+
+-- GiST index (geometric data, full-text search)
+CREATE INDEX idx_posts_tsvector ON posts USING GIST (search_vector);
+
+-- GIN index (JSONB, arrays, full-text)
+CREATE INDEX idx_users_data ON users USING GIN (jsonb_data);
+CREATE INDEX idx_posts_search ON posts USING GIN (to_tsvector('english', content));
+
+-- BRIN index (large tables, naturally ordered data)
+CREATE INDEX idx_logs_created_at ON logs USING BRIN (created_at);
+
+-- Drop index
+DROP INDEX idx_users_email;
+DROP INDEX CONCURRENTLY idx_users_name;
+
+-- List indexes
+\d table_name
+SELECT * FROM pg_indexes WHERE tablename = 'users';
+
+-- Reindex
+REINDEX INDEX idx_users_email;
+REINDEX TABLE users;  -- All indexes on table
+
+-- Index usage stats
+SELECT schemaname, tablename, indexname, idx_scan, idx_tup_read, idx_tup_fetch
+FROM pg_stat_user_indexes 
+ORDER BY idx_scan;</code></pre><h2 id="sec-9-queries--filtering">9. Queries &amp; Filtering</h2>
+<pre><code class="language-sql">-- WHERE clause operators
+SELECT * FROM users WHERE age = 25;
+SELECT * FROM users WHERE age != 25;
+SELECT * FROM users WHERE age &gt; 18;
+SELECT * FROM users WHERE age BETWEEN 18 AND 30;
+SELECT * FROM users WHERE name LIKE 'J%';     -- Case-sensitive
+SELECT * FROM users WHERE name ILIKE 'j%';    -- Case-insensitive
+SELECT * FROM users WHERE email IN ('a@b.com', 'c@d.com');
+SELECT * FROM users WHERE email NOT IN ('spam@domain.com');
+SELECT * FROM users WHERE city IS NULL;
+SELECT * FROM users WHERE city IS NOT NULL;
+
+-- Pattern matching
+SELECT * FROM users WHERE name LIKE 'Jo_n';   -- _ matches single char
+SELECT * FROM users WHERE name LIKE 'J%';     -- % matches any sequence
+SELECT * FROM users WHERE name SIMILAR TO '(J|K)%';  -- SQL standard regex
+SELECT * FROM users WHERE name ~ '^[A-Z]';    -- POSIX regex
+SELECT * FROM users WHERE name ~* '^[a-z]';   -- Case-insensitive
+
+-- Boolean logic
+SELECT * FROM users 
+WHERE age &gt;= 18 
+  AND city = 'New York' 
+  AND (status = 'active' OR status = 'pending');
+
+-- ORDER BY
+SELECT * FROM users ORDER BY name;
+SELECT * FROM users ORDER BY age DESC, name ASC;
+SELECT * FROM users ORDER BY created_at NULLS LAST;  -- NULLs at end
+SELECT * FROM users ORDER BY created_at NULLS FIRST;
+
+-- GROUP BY
+SELECT city, COUNT(*) FROM users GROUP BY city;
+SELECT city, COUNT(*) FROM users GROUP BY city HAVING COUNT(*) &gt; 5;
+
+-- DISTINCT variations
+SELECT DISTINCT city FROM users;
+SELECT DISTINCT ON (city) city, name, created_at 
+FROM users ORDER BY city, created_at DESC;
+
+-- EXISTS
+SELECT * FROM users u 
+WHERE EXISTS (SELECT 1 FROM orders o WHERE o.user_id = u.id);
+
+-- ANY / ALL (array operations)
+SELECT * FROM users WHERE age &gt; ANY(ARRAY[18, 21, 25]);
+SELECT * FROM users WHERE age &gt; ALL(ARRAY[18, 21, 25]);
+
+-- UNION / INTERSECT / EXCEPT
+SELECT name FROM employees
+UNION  -- removes duplicates
+SELECT name FROM contractors;
+
+SELECT name FROM employees
+UNION ALL  -- includes duplicates
+SELECT name FROM contractors;
+
+SELECT id FROM users
+INTERSECT
+SELECT user_id FROM orders;
+
+SELECT id FROM users
+EXCEPT
+SELECT user_id FROM inactive_users;</code></pre><h2 id="sec-10-joins">10. Joins</h2>
+<pre><code class="language-sql">-- INNER JOIN (default)
+SELECT u.name, o.order_date
+FROM users u
+INNER JOIN orders o ON u.id = o.user_id;
+
+-- LEFT OUTER JOIN
+SELECT u.name, o.order_date
+FROM users u
+LEFT JOIN orders o ON u.id = o.user_id;
+
+-- RIGHT OUTER JOIN
+SELECT u.name, o.order_date
+FROM orders o
+RIGHT JOIN users u ON u.id = o.user_id;
+
+-- FULL OUTER JOIN
+SELECT u.name, o.order_date
+FROM users u
+FULL JOIN orders o ON u.id = o.user_id;
+
+-- CROSS JOIN (Cartesian product)
+SELECT * FROM users CROSS JOIN products;
+
+-- NATURAL JOIN (joins on same column names)
+SELECT * FROM users NATURAL JOIN orders;
+
+-- SELF JOIN
+SELECT e1.name AS employee, e2.name AS manager
+FROM employees e1
+LEFT JOIN employees e2 ON e1.manager_id = e2.id;
+
+-- LATERAL join (subquery that references previous table)
+SELECT u.name, recent.order_date
+FROM users u,
+LATERAL (
+    SELECT order_date FROM orders 
+    WHERE user_id = u.id 
+    ORDER BY order_date DESC 
+    LIMIT 2
+) AS recent;
+
+-- Multi-join
+SELECT u.name, o.order_date, p.product_name
+FROM users u
+JOIN orders o ON u.id = o.user_id
+JOIN order_items oi ON o.id = oi.order_id
+JOIN products p ON oi.product_id = p.id;</code></pre><h2 id="sec-11-aggregation--grouping">11. Aggregation &amp; Grouping</h2>
+<pre><code class="language-sql">-- Basic aggregate functions
+SELECT 
+    COUNT(*) AS total_count,
+    COUNT(email) AS non_null_emails,
+    COUNT(DISTINCT city) AS unique_cities,
+    SUM(amount) AS total_amount,
+    AVG(age) AS average_age,
+    MIN(created_at) AS first_user,
+    MAX(created_at) AS last_user,
+    STDDEV(age) AS age_stddev,
+    VARIANCE(age) AS age_variance
+FROM users;
+
+-- GROUP BY with multiple columns
+SELECT 
+    department,
+    status,
+    COUNT(*) AS count,
+    AVG(salary) AS avg_salary
+FROM employees
+GROUP BY department, status;
+
+-- HAVING (filter after GROUP BY)
+SELECT 
+    department,
+    COUNT(*) AS emp_count,
+    AVG(salary) AS avg_salary
+FROM employees
+GROUP BY department
+HAVING COUNT(*) &gt; 10 AND AVG(salary) &gt; 50000;
+
+-- GROUPING SETS
+SELECT department, job_title, COUNT(*)
+FROM employees
+GROUP BY GROUPING SETS (
+    (department, job_title),  -- individual groups
+    (department),              -- department subtotal
+    ()                         -- grand total
+);
+
+-- ROLLUP (hierarchy)
+SELECT 
+    EXTRACT(YEAR FROM order_date) AS year,
+    EXTRACT(MONTH FROM order_date) AS month,
+    SUM(amount)
+FROM orders
+GROUP BY ROLLUP(year, month);
+
+-- CUBE (all combinations)
+SELECT department, job_title, COUNT(*)
+FROM employees
+GROUP BY CUBE(department, job_title);
+
+-- String aggregation
+SELECT 
+    department,
+    STRING_AGG(name, ', ' ORDER BY name) AS employees
+FROM employees
+GROUP BY department;
+
+-- Array aggregation
+SELECT 
+    department,
+    ARRAY_AGG(name) AS employees_array
+FROM employees
+GROUP BY department;
+
+-- FILTER clause
+SELECT 
+    COUNT(*) AS total,
+    COUNT(*) FILTER (WHERE status = 'active') AS active,
+    COUNT(*) FILTER (WHERE status = 'inactive') AS inactive
+FROM users;</code></pre><h2 id="sec-12-subqueries--ctes">12. Subqueries &amp; CTEs</h2>
+<pre><code class="language-sql">-- Subquery in WHERE
+SELECT * FROM users 
+WHERE id IN (SELECT user_id FROM orders WHERE amount &gt; 100);
+
+-- Subquery with EXISTS
+SELECT * FROM users u
+WHERE EXISTS (
+    SELECT 1 FROM orders o 
+    WHERE o.user_id = u.id AND o.amount &gt; 100
+);
+
+-- Subquery in SELECT (scalar)
+SELECT 
+    name,
+    (SELECT AVG(amount) FROM orders WHERE user_id = users.id) AS avg_order
+FROM users;
+
+-- Subquery in FROM (derived table)
+SELECT user_id, SUM(amount) AS total
+FROM (SELECT * FROM orders WHERE status = 'completed') AS completed_orders
+GROUP BY user_id;
+
+-- WITH (CTE - Common Table Expression)
+WITH high_value_users AS (
+    SELECT user_id, SUM(amount) AS total
+    FROM orders
+    GROUP BY user_id
+    HAVING SUM(amount) &gt; 1000
+)
+SELECT u.name, h.total
+FROM users u
+JOIN high_value_users h ON u.id = h.user_id;
+
+-- Recursive CTE
+WITH RECURSIVE employee_hierarchy AS (
+    -- Base case
+    SELECT id, name, manager_id, 1 AS level
+    FROM employees
+    WHERE manager_id IS NULL
+    
+    UNION ALL
+    
+    -- Recursive case
+    SELECT e.id, e.name, e.manager_id, eh.level + 1
+    FROM employees e
+    JOIN employee_hierarchy eh ON e.manager_id = eh.id
+)
+SELECT * FROM employee_hierarchy ORDER BY level, name;
+
+-- Multiple CTEs
+WITH 
+sales_data AS (
+    SELECT product_id, SUM(amount) AS total_sales
+    FROM orders
+    WHERE status = 'completed'
+    GROUP BY product_id
+),
+product_ranking AS (
+    SELECT 
+        product_id,
+        total_sales,
+        RANK() OVER (ORDER BY total_sales DESC) AS rank
+    FROM sales_data
+)
+SELECT p.name, pr.total_sales, pr.rank
+FROM products p
+JOIN product_ranking pr ON p.id = pr.product_id
+WHERE pr.rank &lt;= 10;
+
+-- CTE with data modification (PostgreSQL 9.1+)
+WITH deleted AS (
+    DELETE FROM users WHERE active = false
+    RETURNING *
+)
+INSERT INTO users_archive SELECT * FROM deleted;</code></pre><h2 id="sec-13-views">13. Views</h2>
+<pre><code class="language-sql">-- Create simple view
+CREATE VIEW active_users AS
+SELECT id, name, email, created_at
+FROM users
+WHERE active = true;
+
+-- Create view with options
+CREATE OR REPLACE VIEW user_orders AS
+SELECT u.name, o.order_date, o.amount
+FROM users u
+JOIN orders o ON u.id = o.user_id
+WITH CHECK OPTION;  -- Prevents updates that would exclude row
+
+-- Materialized View (cached result)
+CREATE MATERIALIZED VIEW user_summary AS
+SELECT 
+    u.id,
+    u.name,
+    COUNT(o.id) AS order_count,
+    SUM(o.amount) AS total_spent
+FROM users u
+LEFT JOIN orders o ON u.id = o.user_id
+GROUP BY u.id, u.name;
+
+-- Refresh materialized view
+REFRESH MATERIALIZED VIEW user_summary;
+REFRESH MATERIALIZED VIEW CONCURRENTLY user_summary;  -- No table lock
+
+-- Drop view
+DROP VIEW active_users;
+DROP MATERIALIZED VIEW user_summary CASCADE;
+
+-- Updateable views (simple views can be updated automatically)
+INSERT INTO active_users (name, email) VALUES ('New User', 'new@example.com');
+
+-- Create view with custom columns
+CREATE VIEW user_emails (user_id, user_name, email_address) AS
+SELECT id, name, email FROM users;
+
+-- View with security barrier (Row Level Security)
+CREATE VIEW public_users WITH (security_barrier) AS
+SELECT id, name FROM users WHERE public_profile = true;</code></pre><h2 id="sec-14-functions--procedures">14. Functions &amp; Procedures</h2>
+<h3 id="sec-functions-return-value">Functions (return value)</h3>
+<pre><code class="language-sql">-- Scalar function
+CREATE FUNCTION get_user_email(user_id INTEGER) 
+RETURNS VARCHAR AS $$
+DECLARE
+    user_email VARCHAR;
+BEGIN
+    SELECT email INTO user_email FROM users WHERE id = user_id;
+    RETURN user_email;
+END;
+$$ LANGUAGE plpgsql;
+
+-- Usage
+SELECT get_user_email(1);
+
+-- Table function (returns multiple rows)
+CREATE FUNCTION get_users_by_city(city_name VARCHAR)
+RETURNS TABLE(id INTEGER, name VARCHAR, email VARCHAR) AS $$
+BEGIN
+    RETURN QUERY
+    SELECT u.id, u.name, u.email
+    FROM users u
+    WHERE u.city = city_name;
+END;
+$$ LANGUAGE plpgsql;
+
+-- Usage
+SELECT * FROM get_users_by_city('New York');
+
+-- Set-returning function
+CREATE FUNCTION generate_series_custom(start_int INT, end_int INT)
+RETURNS SETOF INT AS $$
+BEGIN
+    FOR i IN start_int..end_int LOOP
+        RETURN NEXT i;
+    END LOOP;
+END;
+$$ LANGUAGE plpgsql;
+
+-- SQL function (simpler)
+CREATE FUNCTION add_numbers(a INT, b INT) 
+RETURNS INT AS $$
+    SELECT a + b;
+$$ LANGUAGE SQL IMMUTABLE;
+
+-- Function with default parameters
+CREATE FUNCTION greet(name TEXT, greeting TEXT DEFAULT 'Hello')
+RETURNS TEXT AS $$
+BEGIN
+    RETURN greeting || ', ' || name || '!';
+END;
+$$ LANGUAGE plpgsql;
+
+-- Drop function
+DROP FUNCTION add_numbers(INT, INT);
+DROP FUNCTION IF EXISTS get_user_email(INT);</code></pre><h3 id="sec-procedures-no-return-value">Procedures (no return value)</h3>
+<pre><code class="language-sql">-- Stored procedure (PostgreSQL 11+)
+CREATE PROCEDURE transfer_funds(
+    from_account INT,
+    to_account INT,
+    amount DECIMAL
+)
+LANGUAGE plpgsql
+AS $$
+BEGIN
+    -- Withdraw
+    UPDATE accounts SET balance = balance - amount WHERE id = from_account;
+    
+    -- Deposit
+    UPDATE accounts SET balance = balance + amount WHERE id = to_account;
+    
+    -- Record transaction
+    INSERT INTO transactions (from_account, to_account, amount, timestamp)
+    VALUES (from_account, to_account, amount, NOW());
+    
+    COMMIT;
+END;
+$$;
+
+-- Call procedure
+CALL transfer_funds(1, 2, 100.00);</code></pre><h3 id="sec-triggers--trigger-functions">Triggers &amp; Trigger Functions</h3>
+<pre><code class="language-sql">-- Create trigger function
+CREATE FUNCTION update_updated_at_column()
+RETURNS TRIGGER AS $$
+BEGIN
+    NEW.updated_at = NOW();
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+-- Create trigger
+CREATE TRIGGER update_users_updated_at
+    BEFORE UPDATE ON users
+    FOR EACH ROW
+    EXECUTE FUNCTION update_updated_at_column();
+
+-- Drop trigger
+DROP TRIGGER update_users_updated_at ON users;</code></pre><h2 id="sec-15-triggers">15. Triggers</h2>
+<pre><code class="language-sql">-- Basic trigger
+CREATE TRIGGER trigger_name
+    {BEFORE | AFTER | INSTEAD OF}
+    {INSERT | UPDATE | DELETE | TRUNCATE}
+    ON table_name
+    [FOR EACH ROW | FOR EACH STATEMENT]
+    [WHEN (condition)]
+    EXECUTE FUNCTION function_name();
+
+-- Example: Audit trigger
+CREATE TABLE audit_log (
+    id SERIAL PRIMARY KEY,
+    table_name TEXT,
+    operation TEXT,
+    old_data JSONB,
+    new_data JSONB,
+    changed_by TEXT,
+    changed_at TIMESTAMP DEFAULT NOW()
+);
+
+CREATE FUNCTION audit_trigger_function()
+RETURNS TRIGGER AS $$
+BEGIN
+    INSERT INTO audit_log (table_name, operation, old_data, new_data, changed_by)
+    VALUES (
+        TG_TABLE_NAME,
+        TG_OP,
+        CASE WHEN TG_OP IN ('DELETE', 'UPDATE') THEN row_to_json(OLD) ELSE NULL END,
+        CASE WHEN TG_OP IN ('INSERT', 'UPDATE') THEN row_to_json(NEW) ELSE NULL END,
+        current_user
+    );
+    
+    IF TG_OP = 'DELETE' THEN
+        RETURN OLD;
+    ELSE
+        RETURN NEW;
+    END IF;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER users_audit
+    AFTER INSERT OR UPDATE OR DELETE ON users
+    FOR EACH ROW
+    EXECUTE FUNCTION audit_trigger_function();
+
+-- Constraint trigger (deferred)
+CREATE CONSTRAINT TRIGGER check_order_total
+    AFTER INSERT OR UPDATE ON order_items
+    DEFERRABLE INITIALLY DEFERRED
+    FOR EACH ROW
+    EXECUTE FUNCTION validate_order_total();
+
+-- Enable/disable triggers
+ALTER TABLE users DISABLE TRIGGER users_audit;
+ALTER TABLE users ENABLE TRIGGER users_audit;
+ALTER TABLE users ENABLE TRIGGER ALL;
+
+-- Drop trigger
+DROP TRIGGER users_audit ON users;</code></pre><h2 id="sec-16-transactions--locking">16. Transactions &amp; Locking</h2>
+<pre><code class="language-sql">-- Basic transaction
+BEGIN;  -- or START TRANSACTION
+    UPDATE accounts SET balance = balance - 100 WHERE id = 1;
+    UPDATE accounts SET balance = balance + 100 WHERE id = 2;
+    -- Check something
+    SELECT balance FROM accounts WHERE id = 1;
+    -- If all good
+COMMIT;  -- or ROLLBACK to undo
+
+-- Transaction with savepoint
+BEGIN;
+    UPDATE products SET stock = stock - 10 WHERE id = 1;
+    SAVEPOINT before_stock_check;
+    UPDATE products SET stock = stock - 100 WHERE id = 2;
+    -- Oops, not enough stock
+    ROLLBACK TO SAVEPOINT before_stock_check;
+    UPDATE products SET stock = stock - 5 WHERE id = 2;
+COMMIT;
+
+-- Isolation levels
+-- Read Uncommitted (not allowed in PostgreSQL - defaults to Read Committed)
+-- Read Committed (default)
+-- Repeatable Read
+-- Serializable
+
+BEGIN TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+    -- critical operations
+COMMIT;
+
+-- Row-level locking
+BEGIN;
+    SELECT * FROM users WHERE id = 1 FOR UPDATE;
+    -- Other transactions cannot modify this row
+    UPDATE users SET balance = balance - 100 WHERE id = 1;
+COMMIT;
+
+-- Lock types
+SELECT * FROM users WHERE id = 1 FOR UPDATE;           -- Row-level exclusive
+SELECT * FROM users WHERE id = 1 FOR NO KEY UPDATE;    -- Weaker lock
+SELECT * FROM users WHERE id = 1 FOR SHARE;            -- Share lock
+SELECT * FROM users WHERE id = 1 FOR KEY SHARE;        -- Key share lock
+
+-- Table locks
+LOCK TABLE users IN ACCESS SHARE MODE;      -- SELECT only
+LOCK TABLE users IN ROW SHARE MODE;         -- SELECT FOR UPDATE/SHARE
+LOCK TABLE users IN ROW EXCLUSIVE MODE;     -- DML operations
+LOCK TABLE users IN SHARE UPDATE EXCLUSIVE MODE;  -- VACUUM, ANALYZE
+LOCK TABLE users IN SHARE MODE;             -- Read-only, no concurrent DML
+LOCK TABLE users IN SHARE ROW EXCLUSIVE MODE; -- Like SHARE but no concurrent updates
+LOCK TABLE users IN EXCLUSIVE MODE;         -- Block reads and writes
+LOCK TABLE users IN ACCESS EXCLUSIVE MODE;  -- Full table lock (default for DDL)
+
+-- Advisory locks (application-level)
+SELECT pg_advisory_lock(12345);
+SELECT pg_advisory_unlock(12345);
+SELECT pg_try_advisory_lock(12345);  -- Returns true/false
+
+-- Deadlock detection (auto-detected and resolved)
+-- View locks
+SELECT * FROM pg_locks;
+SELECT relation::regclass, locktype, mode, granted 
+FROM pg_locks 
+WHERE pid = pg_backend_pid();</code></pre><h2 id="sec-17-users--permissions">17. Users &amp; Permissions</h2>
+<pre><code class="language-sql">-- Create user/role
+CREATE USER username WITH PASSWORD 'password';
+CREATE ROLE role_name WITH LOGIN;  -- LOGIN needed for connection
+CREATE ROLE readonly;  -- No login, for group role
+
+-- Alter user
+ALTER USER username WITH PASSWORD 'new_password';
+ALTER USER username VALID UNTIL '2025-12-31';
+ALTER USER username SET search_path TO myschema, public;
+
+-- Drop user
+DROP USER username;
+DROP ROLE role_name;
+
+-- Grant privileges
+GRANT CONNECT ON DATABASE mydb TO username;
+GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO username;
+GRANT USAGE ON SCHEMA public TO username;
+GRANT ALL PRIVILEGES ON users TO username;
+GRANT SELECT ON TABLE users TO readonly_role;
+
+-- Grant on sequences (for SERIAL columns)
+GRANT USAGE ON SEQUENCE users_id_seq TO username;
+
+-- Grant schema privileges
+GRANT CREATE ON SCHEMA public TO username;
+GRANT USAGE ON SCHEMA public TO username;
+
+-- Grant membership (group roles)
+GRANT readonly TO john_doe;  -- john_doe inherits readonly privileges
+GRANT admin TO jane_doe WITH ADMIN OPTION;  -- Can grant admin role to others
+
+-- Revoke privileges
+REVOKE INSERT ON users FROM username;
+REVOKE ALL PRIVILEGES ON DATABASE mydb FROM username;
+REVOKE readonly FROM john_doe;
+
+-- Default privileges (for future objects)
+ALTER DEFAULT PRIVILEGES IN SCHEMA public 
+GRANT SELECT ON TABLES TO readonly;
+ALTER DEFAULT PRIVILEGES FOR USER creator_user
+GRANT INSERT ON TABLES TO app_user;
+
+-- Row Level Security (RLS)
+ALTER TABLE users ENABLE ROW LEVEL SECURITY;
+CREATE POLICY user_access ON users
+    USING (id = current_setting('app.current_user_id')::INT);
+
+-- Role attributes
+CREATE ROLE admin WITH 
+    SUPERUSER 
+    CREATEDB 
+    CREATEROLE 
+    LOGIN 
+    PASSWORD 'admin123';
+
+-- List users/roles
+\du
+SELECT * FROM pg_roles;
+SELECT * FROM pg_user;</code></pre><h2 id="sec-18-backup--restore">18. Backup &amp; Restore</h2>
+<h3 id="sec-pg_dump-logical-backup">pg_dump (logical backup)</h3>
+<pre><code class="language-bash"># Backup single database (plain SQL format)
+pg_dump -U postgres -d mydb &gt; mydb.sql
+
+# Backup with custom format (compressed)
+pg_dump -U postgres -Fc -d mydb &gt; mydb.dump
+
+# Backup specific tables
+pg_dump -U postgres -d mydb -t users -t orders &gt; users_orders.sql
+
+# Backup schema only
+pg_dump -U postgres -d mydb --schema-only &gt; schema.sql
+
+# Backup data only
+pg_dump -U postgres -d mydb --data-only &gt; data.sql
+
+# Backup with INSERT statements (instead of COPY)
+pg_dump -U postgres -d mydb --inserts &gt; mydb.sql
+
+# Backup all databases
+pg_dumpall -U postgres &gt; all_databases.sql
+
+# Backup globals (roles, tablespaces)
+pg_dumpall -U postgres --globals-only &gt; globals.sql</code></pre><h3 id="sec-pg_restore">pg_restore</h3>
+<pre><code class="language-bash"># Restore custom/directory format
+pg_restore -U postgres -d mydb mydb.dump
+
+# Restore single table
+pg_restore -U postgres -d mydb -t users mydb.dump
+
+# List contents of dump file
+pg_restore -l mydb.dump
+
+# Restore plain SQL format
+psql -U postgres -d mydb &lt; mydb.sql</code></pre><h3 id="sec-psql-restore">psql restore</h3>
+<pre><code class="language-bash"># Execute SQL file
+psql -U postgres -d mydb -f backup.sql
+
+# With error handling
+psql -U postgres -d mydb -v ON_ERROR_STOP=1 -f backup.sql</code></pre><h3 id="sec-file-based-backup-physical">File-based backup (physical)</h3>
+<pre><code class="language-bash"># For continuous archiving (WAL)
+# Configure postgresql.conf
+wal_level = replica
+archive_mode = on
+archive_command = 'cp %p /archive/%f'
+
+# Take base backup
+pg_basebackup -D /backup/base -Fp -P -U replication</code></pre><h2 id="sec-19-performance-tuning">19. Performance Tuning</h2>
+<h3 id="sec-query-analysis">Query Analysis</h3>
+<pre><code class="language-sql">-- EXPLAIN (query plan without execution)
+EXPLAIN SELECT * FROM users WHERE email = 'john@example.com';
+
+-- EXPLAIN ANALYZE (with execution)
+EXPLAIN ANALYZE SELECT * FROM users WHERE email = 'john@example.com';
+
+-- Verbose output
+EXPLAIN (ANALYZE, BUFFERS, VERBOSE) SELECT * FROM users;
+
+-- JSON format for parsing
+EXPLAIN (FORMAT JSON) SELECT * FROM users;
+
+-- Timing and cost
+EXPLAIN (ANALYZE, TIMING, COSTS) SELECT * FROM users;</code></pre><h3 id="sec-configuration-parameters">Configuration Parameters</h3>
+<pre><code class="language-sql">-- View configuration
+SHOW all;
+SHOW work_mem;
+SHOW shared_buffers;
+SHOW effective_cache_size;
+SHOW max_connections;
+
+-- Set configuration (session level)
+SET work_mem = '256MB';
+SET enable_seqscan = off;  -- Temporary, for testing
+
+-- Set configuration (database level)
+ALTER DATABASE mydb SET work_mem = '256MB';
+
+-- Set configuration (user level)
+ALTER USER postgres SET work_mem = '512MB';
+
+-- Key parameters to tune
+-- postgresql.conf settings:
+shared_buffers = '25% of RAM'          -- Typically 25%
+effective_cache_size = '75% of RAM'    -- 50-75% of RAM
+work_mem = '16-64MB'                   -- Per sort/hash operation
+maintenance_work_mem = '512MB-2GB'     -- For vacuum, index creation
+wal_buffers = '16MB'                   
+max_connections = 100-500
+random_page_cost = 1.1-4.0             -- 1.1 for SSD, 4 for HDD
+autovacuum = on</code></pre><h3 id="sec-vacuum--analyze">Vacuum &amp; Analyze</h3>
+<pre><code class="language-sql">-- Analyze table (update statistics)
+ANALYZE users;
+ANALYZE;  -- All tables in current DB
+
+-- Vacuum (clean dead rows)
+VACUUM users;
+VACUUM FULL users;  -- Reclaim space (locks table)
+VACUUM FREEZE;      -- Prevent transaction ID wraparound
+
+-- Verbose vacuum
+VACUUM VERBOSE users;
+
+-- Auto-vacuum status
+SELECT schemaname, relname, last_vacuum, last_autovacuum, 
+       last_analyze, last_autoanalyze, n_dead_tup
+FROM pg_stat_user_tables;
+
+-- Manual vacuum of all databases (as superuser)
+vacuumdb -U postgres --all --analyze</code></pre><h3 id="sec-performance-queries">Performance Queries</h3>
+<pre><code class="language-sql">-- Identify missing indexes
+SELECT schemaname, tablename, seq_scan, seq_tup_read,
+       idx_scan, seq_tup_read / seq_scan AS avg_seq_rows
+FROM pg_stat_user_tables
+WHERE seq_scan &gt; 0
+ORDER BY seq_tup_read DESC LIMIT 10;
+
+-- Identify unused indexes
+SELECT schemaname, tablename, indexname, idx_scan, idx_tup_read
+FROM pg_stat_user_indexes
+WHERE idx_scan = 0 AND idx_tup_read = 0;
+
+-- Identify slow queries (requires pg_stat_statements)
+CREATE EXTENSION pg_stat_statements;
+SELECT query, calls, total_time, mean_time, rows
+FROM pg_stat_statements
+ORDER BY mean_time DESC LIMIT 10;
+
+-- Table and index sizes
+SELECT 
+    relname,
+    pg_size_pretty(pg_total_relation_size(relid)) as total_size,
+    pg_size_pretty(pg_relation_size(relid)) as table_size,
+    pg_size_pretty(pg_indexes_size(relid)) as index_size
+FROM pg_stat_user_tables
+ORDER BY pg_total_relation_size(relid) DESC;
+
+-- Cache hit ratio
+SELECT 
+    sum(heap_blks_hit) / (sum(heap_blks_hit) + sum(heap_blks_read)) AS cache_hit_ratio
+FROM pg_statio_user_tables;</code></pre><h2 id="sec-20-monitoring--diagnostics">20. Monitoring &amp; Diagnostics</h2>
+<pre><code class="language-sql">-- Current activity
+SELECT pid, usename, application_name, state, query, 
+       wait_event_type, wait_event, 
+       now() - query_start AS query_duration
+FROM pg_stat_activity
+WHERE state != 'idle'
+ORDER BY query_duration DESC;
+
+-- Cancel/kill query
+SELECT pg_cancel_backend(pid);   -- Cancel query
+SELECT pg_terminate_backend(pid); -- Kill connection
+
+-- Database size
+SELECT datname, pg_size_pretty(pg_database_size(datname)) as size
+FROM pg_database;
+
+-- Table bloat (estimated)
+SELECT schemaname, tablename, 
+       pg_size_pretty(pg_relation_size(schemaname||'.'||tablename)) as size,
+       pg_stat_get_live_tuples(schemaname||'.'||tablename) as live_tuples,
+       pg_stat_get_dead_tuples(schemaname||'.'||tablename) as dead_tuples
+FROM pg_tables
+WHERE schemaname = 'public';
+
+-- Connection stats
+SELECT datname, numbackends, xact_commit, xact_rollback
+FROM pg_stat_database;
+
+-- Lock monitoring
+SELECT 
+    blocked_locks.pid AS blocked_pid,
+    blocking_locks.pid AS blocking_pid,
+    blocked_activity.query AS blocked_query
+FROM pg_locks blocked_locks
+JOIN pg_locks blocking_locks ON blocked_locks.locktype = blocking_locks.locktype
+JOIN pg_stat_activity blocked_activity ON blocked_activity.pid = blocked_locks.pid
+WHERE blocked_locks.granted = false;
+
+-- Table access stats
+SELECT schemaname, relname, 
+       seq_scan, seq_tup_read, 
+       idx_scan, idx_tup_fetch,
+       n_tup_ins, n_tup_upd, n_tup_del
+FROM pg_stat_user_tables;
+
+-- Index usage stats
+SELECT schemaname, relname, indexrelname, idx_scan, idx_tup_read, idx_tup_fetch
+FROM pg_stat_user_indexes;
+
+-- WAL stats (PostgreSQL 10+)
+SELECT location, xlog_position, redo_location, redo_wal_file
+FROM pg_control_checkpoint();
+
+-- Log settings
+SHOW log_destination;    -- stderr, csvlog, syslog
+SHOW logging_collector;  -- on/off
+SHOW log_directory;      -- pg_log
+SHOW log_filename;       -- postgresql-%Y-%m-%d_%H%M%S.log
+SHOW log_statement;      -- none, ddl, mod, all
+SHOW log_min_duration_statement;  -- logs queries slower than ms</code></pre><h2 id="sec-21-jsonjsonb-operations">21. JSON/JSONB Operations</h2>
+<pre><code class="language-sql">-- Create table with JSON column
+CREATE TABLE products (
+    id SERIAL PRIMARY KEY,
+    name TEXT,
+    attributes JSONB
+);
+
+-- Insert JSON data
+INSERT INTO products (name, attributes) VALUES 
+('Laptop', '{"brand": "Dell", "ram": 16, "ssd": 512, "color": "black"}'),
+('Phone', '{"brand": "Apple", "ram": 8, "color": "silver", "model": "iPhone 14"}');
+
+-- JSON operators
+SELECT attributes-&gt;'brand' AS brand FROM products;           -- Returns JSON
+SELECT attributes-&gt;&gt;'brand' AS brand FROM products;         -- Returns TEXT
+SELECT attributes-&gt;'ram' FROM products;                     -- JSON number
+SELECT attributes-&gt;&gt;'ram' FROM products;                    -- TEXT number
+
+-- Path access (nested)
+SELECT attributes#&gt;'{brand, name}' FROM products;           -- JSON path
+SELECT attributes#&gt;&gt;'{brand, name}' FROM products;          -- TEXT path
+
+-- JSONB containment (@&gt;)
+SELECT * FROM products WHERE attributes @&gt; '{"brand": "Apple"}';
+SELECT * FROM products WHERE attributes @&gt; '{"ram": 16}';
+SELECT * FROM products WHERE attributes @&gt; '{"brand": "Dell", "ram": 16}';
+
+-- JSONB existence (?)
+SELECT * FROM products WHERE attributes ? 'color';  -- Has key 'color'
+
+-- JSONB array operations
+SELECT * FROM products WHERE attributes-&gt;'tags' ? 'electronics';  -- Array has value
+
+-- Update JSONB
+UPDATE products 
+SET attributes = attributes || '{"warranty": "2 years"}' 
+WHERE name = 'Laptop';
+
+UPDATE products 
+SET attributes = jsonb_set(attributes, '{ram}', '32') 
+WHERE name = 'Laptop';
+
+-- Delete key from JSONB
+UPDATE products 
+SET attributes = attributes - 'color' 
+WHERE name = 'Phone';
+
+-- JSONB functions
+SELECT jsonb_pretty(attributes) FROM products;
+SELECT jsonb_typeof(attributes-&gt;'ram') FROM products;  -- number
+SELECT jsonb_extract_path(attributes, 'brand', 'name') FROM products;
+
+-- JSONB indexing
+CREATE INDEX idx_products_attributes ON products USING GIN (attributes);
+CREATE INDEX idx_products_brand ON products ((attributes-&gt;&gt;'brand'));  -- Expression
+
+-- JSON aggregation
+SELECT json_agg(products) FROM products;
+SELECT row_to_json(products) FROM products;
+SELECT json_build_object('id', id, 'name', name, 'attrs', attributes) FROM products;
+
+-- JSONB functions (PostgreSQL 12+)
+SELECT jsonb_path_query(attributes, '$.brand') FROM products;
+SELECT jsonb_path_exists(attributes, '$.ram ? (@ &gt; 8)') FROM products;</code></pre><h2 id="sec-22-full-text-search">22. Full-Text Search</h2>
+<pre><code class="language-sql">-- Basic full-text search
+SELECT * FROM posts 
+WHERE to_tsvector('english', title || ' ' || content) 
+      @@ to_tsquery('english', 'database &amp; performance');
+
+-- Create tsvector column
+ALTER TABLE posts ADD COLUMN search_vector tsvector;
+UPDATE posts SET search_vector = 
+    setweight(to_tsvector('english', coalesce(title, '')), 'A') ||
+    setweight(to_tsvector('english', coalesce(content, '')), 'B');
+
+-- Index for full-text search
+CREATE INDEX idx_posts_search ON posts USING GIN (search_vector);
+
+-- Search using GIN index
+SELECT title, content
+FROM posts
+WHERE search_vector @@ to_tsquery('english', 'database &amp; performance')
+ORDER BY ts_rank(search_vector, to_tsquery('database')) DESC;
+
+-- Phrase search (PostgreSQL 12+)
+SELECT * FROM posts
+WHERE search_vector @@ phraseto_tsquery('english', 'database performance');
+
+-- Websearch support (PostgreSQL 11+)
+SELECT * FROM posts
+WHERE search_vector @@ websearch_to_tsquery('english', 'database OR performance');
+
+-- Highlighting
+SELECT 
+    title,
+    ts_headline('english', content, to_tsquery('database &amp; performance'))
+FROM posts
+WHERE search_vector @@ to_tsquery('database &amp; performance');
+
+-- Trigger to maintain tsvector
+CREATE FUNCTION posts_tsvector_update() RETURNS trigger AS $$
+BEGIN
+    NEW.search_vector :=
+        setweight(to_tsvector('english', coalesce(NEW.title, '')), 'A') ||
+        setweight(to_tsvector('english', coalesce(NEW.content, '')), 'B');
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER tsvector_update 
+    BEFORE INSERT OR UPDATE ON posts
+    FOR EACH ROW EXECUTE FUNCTION posts_tsvector_update();
+
+-- Dictionary management
+CREATE TEXT SEARCH DICTIONARY my_dict (
+    TEMPLATE = pg_catalog.simple,
+    STOPWORDS = english
+);
+
+-- Chinese/Japanese/Korean support (requires extension)
+CREATE EXTENSION pg_jieba;  -- Chinese word segmentation</code></pre><h2 id="sec-23-partitioning">23. Partitioning</h2>
+<pre><code class="language-sql">-- Range Partitioning (PostgreSQL 10+)
+-- Create parent table
+CREATE TABLE orders (
+    id SERIAL,
+    order_date DATE NOT NULL,
+    customer_id INT,
+    amount DECIMAL
+) PARTITION BY RANGE (order_date);
+
+-- Create partitions
+CREATE TABLE orders_2024_q1 PARTITION OF orders
+    FOR VALUES FROM ('2024-01-01') TO ('2024-04-01');
+    
+CREATE TABLE orders_2024_q2 PARTITION OF orders
+    FOR VALUES FROM ('2024-04-01') TO ('2024-07-01');
+
+-- List Partitioning
+CREATE TABLE users (
+    id SERIAL,
+    country_code CHAR(2)
+) PARTITION BY LIST (country_code);
+
+CREATE TABLE users_us PARTITION OF users
+    FOR VALUES IN ('US', 'CA');
+    
+CREATE TABLE users_eu PARTITION OF users
+    FOR VALUES IN ('UK', 'FR', 'DE');
+
+-- Hash Partitioning
+CREATE TABLE logs (
+    id SERIAL,
+    log_data TEXT
+) PARTITION BY HASH (id);
+
+CREATE TABLE logs_p1 PARTITION OF logs
+    FOR VALUES WITH (MODULUS 4, REMAINDER 0);
+    
+CREATE TABLE logs_p2 PARTITION OF logs
+    FOR VALUES WITH (MODULUS 4, REMAINDER 1);
+
+-- Default partition
+CREATE TABLE orders_other PARTITION OF orders DEFAULT;
+
+-- Attach existing table as partition
+ALTER TABLE orders ATTACH PARTITION orders_2024_q3
+    FOR VALUES FROM ('2024-07-01') TO ('2024-10-01');
+
+-- Detach partition
+ALTER TABLE orders DETACH PARTITION orders_2024_q1;
+
+-- Query partitions directly
+SELECT * FROM orders_2024_q1;
+
+-- Trigger-based partitioning (pre-10)
+-- Not covered: use native partitioning for PostgreSQL 10+</code></pre><h2 id="sec-24-useful-functions">24. Useful Functions</h2>
+<h3 id="sec-string-functions">String Functions</h3>
+<pre><code class="language-sql">-- Basic
+LENGTH('text'); CONCAT('a', 'b'); UPPER('text'); LOWER('text');
+INITCAP('hello world');  -- Hello World
+TRIM(' text '); LTRIM(); RTRIM();
+SUBSTRING('text' FROM 2 FOR 2);  -- 'ex'
+LEFT('text', 2);  -- 'te'
+RIGHT('text', 2);  -- 'xt'
+REPLACE('text', 't', 'p');  -- 'pexp'
+POSITION('e' IN 'text');  -- 2
+STRPOS('text', 'x');  -- 3
+REVERSE('text');  -- 'txet'
+SPLIT_PART('a,b,c', ',', 2);  -- 'b'
+REGEXP_REPLACE('text123', '[0-9]', '', 'g');  -- 'text'
+REGEXP_MATCHES('text123', '([a-z]+)([0-9]+)');  -- {'text','123'}</code></pre><h3 id="sec-datetime-functions">Date/Time Functions</h3>
+<pre><code class="language-sql">-- Current time
+NOW(); CURRENT_TIMESTAMP; CURRENT_DATE; CURRENT_TIME;
+-- Extract components
+EXTRACT(YEAR FROM NOW());
+EXTRACT(MONTH FROM NOW());
+EXTRACT(DOW FROM NOW());  -- Day of week (0-6, Sunday=0)
+EXTRACT(EPOCH FROM NOW());  -- Unix timestamp
+-- Date arithmetic
+NOW() + INTERVAL '1 day';
+NOW() - INTERVAL '2 hours';
+AGE('2024-12-31', '2024-01-01');  -- 11 mons 30 days
+DATE_TRUNC('month', NOW());  -- First day of month
+TO_CHAR(NOW(), 'YYYY-MM-DD HH24:MI:SS');
+TO_DATE('2024-01-15', 'YYYY-MM-DD');
+TO_TIMESTAMP('2024-01-15 10:30:00', 'YYYY-MM-DD HH24:MI:SS');
+MAKE_DATE(2024, 1, 15);
+MAKE_TIMESTAMP(2024, 1, 15, 10, 30, 0);
+JUSTIFY_DAYS(INTERVAL '35 days');  -- 1 mon 5 days</code></pre><h3 id="sec-numeric-functions">Numeric Functions</h3>
+<pre><code class="language-sql">ABS(-10); CEIL(10.1); FLOOR(10.9); ROUND(10.123, 2);
+TRUNC(10.456, 2);  -- 10.45 (truncate)
+POWER(2, 3); SQRT(16); MOD(10, 3);  -- 1
+RANDOM();  -- 0-1
+SETSEED(0.5);
+DIV(10, 3);  -- 3 (integer division)
+EXP(1); LN(2.71828); LOG(100); -- 2 (base 10)
+GREATEST(1, 5, 3); LEAST(1, 5, 3);
+WIDTH_BUCKET(3.5, 0, 10, 5);  -- Bucket number</code></pre><h3 id="sec-array-functions">Array Functions</h3>
+<pre><code class="language-sql">array_length(ARRAY[1,2,3], 1);  -- 3
+array_ndims(ARRAY[[1],[2]]);  -- 2
+array_to_string(ARRAY[1,2,3], ',');  -- '1,2,3'
+string_to_array('a,b,c', ',');  -- {'a','b','c'}
+array_cat(ARRAY[1,2], ARRAY[3,4]);  -- {1,2,3,4}
+array_append(ARRAY[1,2], 3);  -- {1,2,3}
+array_prepend(1, ARRAY[2,3]);  -- {1,2,3}
+array_remove(ARRAY[1,2,3,2], 2);  -- {1,3}
+array_position(ARRAY[1,2,3], 2);  -- 2
+array_positions(ARRAY[1,2,3,2], 2);  -- {2,4}
+unnest(ARRAY[1,2,3]);  -- Expand to rows</code></pre><h3 id="sec-conditional-functions">Conditional Functions</h3>
+<pre><code class="language-sql">-- CASE
+CASE WHEN condition THEN result END;
+COALESCE(value, default);  -- First non-null
+NULLIF(value1, value2);  -- NULL if equal
+GREATEST(value1, value2, ...);  -- Largest
+LEAST(value1, value2, ...);     -- Smallest
+
+-- ISNULL/IFNULL not available in PostgreSQL
+-- Use COALESCE instead</code></pre><h3 id="sec-aggregate-functions-custom">Aggregate Functions (Custom)</h3>
+<pre><code class="language-sql">-- Create custom aggregate
+CREATE FUNCTION sum_square_state(state INT, next INT) 
+RETURNS INT AS $$ SELECT state + next * next; $$ LANGUAGE SQL;
+
+CREATE AGGREGATE sum_square(INT) (
+    SFUNC = sum_square_state,
+    STYPE = INT,
+    INITCOND = '0'
+);
+
+SELECT sum_square(amount) FROM orders;</code></pre><h3 id="sec-uuid-functions">UUID Functions</h3>
+<pre><code class="language-sql">CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
+
+uuid_generate_v1();  -- Time-based
+uuid_generate_v4();  -- Random
+uuid_generate_v3();  -- MD5 namespace
+uuid_generate_v5();  -- SHA-1 namespace
+
+SELECT gen_random_uuid();  -- PostgreSQL 13+</code></pre><h2 id="sec-25-system-tables--views">25. System Tables &amp; Views</h2>
+<h3 id="sec-key-system-catalogs">Key System Catalogs</h3>
+<pre><code class="language-sql">-- Database info
+pg_database        -- Databases
+pg_tablespace      -- Tablespaces
+pg_user            -- Database users
+
+-- Schema info
+pg_namespace       -- Schemas
+pg_class           -- Tables, indexes, sequences, views
+pg_attribute       -- Table columns
+pg_type            -- Data types
+
+-- Object info
+pg_index           -- Indexes
+pg_constraint      -- Constraints  
+pg_trigger         -- Triggers
+pg_proc            -- Functions/procedures
+
+-- Privileges
+pg_authid          -- Authentication IDs (roles)
+pg_auth_members    -- Role membership
+pg_shadow          -- Password info (superuser only)
+
+-- Extensions
+pg_extension       -- Installed extensions
+pg_available_extensions  -- Available extensions
+
+-- Statistics
+pg_statistic       -- Column statistics (internal)
+pg_stats           -- Human-readable statistics</code></pre><h3 id="sec-useful-queries-on-system-tables">Useful Queries on System Tables</h3>
+<pre><code class="language-sql">-- Find tables by column name
+SELECT table_schema, table_name, column_name
+FROM information_schema.columns
+WHERE column_name = 'user_id';
+
+-- Find tables with no primary key
+SELECT table_schema, table_name
+FROM information_schema.tables
+WHERE table_schema = 'public'
+AND table_name NOT IN (
+    SELECT table_name 
+    FROM information_schema.table_constraints 
+    WHERE constraint_type = 'PRIMARY KEY'
+);
+
+-- Constraint info
+SELECT * FROM information_schema.constraint_column_usage;
+SELECT * FROM information_schema.key_column_usage;
+SELECT * FROM information_schema.referential_constraints;
+
+-- Find large unused indexes
+SELECT 
+    schemaname,
+    indexname,
+    tablename,
+    pg_size_pretty(pg_relation_size(indexname::regclass))
+FROM pg_indexes
+WHERE indexname NOT IN (
+    SELECT indexrelname::text 
+    FROM pg_stat_user_indexes 
+    WHERE idx_scan &gt; 0
+);
+
+-- Search function source code
+SELECT proname, prosrc 
+FROM pg_proc 
+WHERE proname LIKE '%search%';
+
+-- Dependency chains
+SELECT * FROM pg_constraint WHERE conrelid = 'users'::regclass;
+SELECT * FROM pg_depend WHERE objid = 'users'::regclass;
+
+-- Table inheritance
+SELECT inhrelid::regclass, inhparent::regclass 
+FROM pg_inherits;</code></pre><h2 id="sec-quick-reference">Quick Reference</h2>
+<h3 id="sec-command-line-shortcuts">Command-line Shortcuts</h3>
+<pre><code class="language-bash">psql -l                           # List databases
+psql -d mydb -c "\dt"            # List tables
+pg_dump --help                   # Backup help
+pg_restore --help                # Restore help
+vacuumdb --all --analyze         # Vacuum all databases
+createdb mydb                    # Create database
+dropdb mydb                      # Drop database
+createuser username              # Create user
+dropuser username                # Drop user</code></pre><h3 id="sec-common-snippets">Common Snippets</h3>
+<pre><code class="language-sql">-- Generate random data
+INSERT INTO users (name, email) 
+SELECT 
+    'User ' || generate_series,
+    'user' || generate_series || '@example.com'
+FROM generate_series(1, 1000);
+
+-- Find duplicate emails
+SELECT email, COUNT(*) FROM users GROUP BY email HAVING COUNT(*) &gt; 1;
+
+-- Pivot table (crosstab)
+CREATE EXTENSION tablefunc;
+SELECT * FROM crosstab(
+    'SELECT product, month, sales FROM sales ORDER BY 1,2'
+) AS ct(product TEXT, jan INT, feb INT, mar INT);
+
+-- Find overlapping date ranges
+SELECT * FROM events e1, events e2
+WHERE e1.id != e2.id 
+  AND tsrange(e1.start_date, e1.end_date) &amp;&amp; tsrange(e2.start_date, e2.end_date);
+
+-- Recursive query (tree structure)
+WITH RECURSIVE tree AS (
+    SELECT id, name, parent_id, 1 AS depth
+    FROM categories WHERE parent_id IS NULL
+    UNION ALL
+    SELECT c.id, c.name, c.parent_id, t.depth + 1
+    FROM categories c JOIN tree t ON c.parent_id = t.id
+)
+SELECT * FROM tree;
+
+-- Generate series of dates
+SELECT generate_series(
+    '2024-01-01'::date,
+    '2024-12-31'::date,
+    '1 day'::interval
+) AS date;
+
+-- Moving average
+SELECT 
+    date,
+    amount,
+    AVG(amount) OVER (ORDER BY date ROWS BETWEEN 6 PRECEDING AND CURRENT ROW) AS moving_avg_7d
+FROM sales;</code></pre><h2 id="sec-version-information">Version Information</h2>
+<pre><code class="language-sql">SELECT version();
+SHOW server_version;
+SELECT current_setting('server_version_num');
+SELECT pg_config;</code></pre>
+<!-- POST BODY END -->
+</div>
+<nav class="more-guides" aria-label="Related guides"><strong>More in Databases</strong><div><a href="../sqlite/">SQLite ↗</a><a href="../mongodb/">MongoDB ↗</a><a href="../redis/">Redis ↗</a><a href="../../#cat-2">View all 13</a></div></nav><div class="neighbors" role="navigation" aria-label="Adjacent cheat sheets"><a rel="prev" href="../oracledb/"><small>← Previous</small><strong>Oracle Database</strong><span>Databases</span></a><a rel="next" href="../redis/"><small>Next →</small><strong>Redis</strong><span>Databases</span></a></div><a class="back" href="../../#library">← All cheat sheets</a></div>
+<aside id="outline"><b data-i="onThisPage">On this page</b><a href="#command-guide">PostgreSQL commands</a><a href="#working-examples">Query examples</a><a href="#sec-1-installation--setup">1. Installation &amp; Setup</a><a href="#sec-2-connecting-to-database">2. Connecting to Database</a><a href="#sec-3-database-management">3. Database Management</a><a href="#sec-4-table-management">4. Table Management</a><a href="#sec-5-data-types">5. Data Types</a><a href="#sec-6-crud-operations">6. CRUD Operations</a><a href="#sec-7-constraints">7. Constraints</a><a href="#sec-8-indexes">8. Indexes</a><a href="#sec-9-queries--filtering">9. Queries &amp; Filtering</a><a href="#sec-10-joins">10. Joins</a><a href="#sec-11-aggregation--grouping">11. Aggregation &amp; Grouping</a><a href="#sec-12-subqueries--ctes">12. Subqueries &amp; CTEs</a><a href="#sec-13-views">13. Views</a><a href="#sec-14-functions--procedures">14. Functions &amp; Procedures</a><a href="#sec-15-triggers">15. Triggers</a><a href="#sec-16-transactions--locking">16. Transactions &amp; Locking</a><a href="#sec-17-users--permissions">17. Users &amp; Permissions</a><a href="#sec-18-backup--restore">18. Backup &amp; Restore</a><a href="#sec-19-performance-tuning">19. Performance Tuning</a><a href="#sec-20-monitoring--diagnostics">20. Monitoring &amp; Diagnostics</a><a href="#sec-21-jsonjsonb-operations">21. JSON/JSONB Operations</a><a href="#sec-22-full-text-search">22. Full-Text Search</a><a href="#sec-23-partitioning">23. Partitioning</a><a href="#sec-24-useful-functions">24. Useful Functions</a><a href="#sec-25-system-tables--views">25. System Tables &amp; Views</a><a href="#sec-quick-reference">Quick Reference</a><a href="#sec-version-information">Version Information</a></aside></div>
+<div class="floats"><button class="settings" aria-label="Reading settings" title="Settings"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 7h5m4 0h11M2 17h11m4 0h5"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg></button><a href="#top" aria-label="Back to top">↑</a></div>
+<dialog id="prefs"><div class="cap"><strong data-i="settings">Settings</strong><button data-close aria-label="Close">✕</button></div><div id="options"></div></dialog>
+<dialog id="zoom"><button data-close aria-label="Close">✕</button><img alt="Expanded diagram"></dialog>
+</main>
+<footer><div class="wrap"><div class="columns"><div><a class="brand" href="../../"><img src="../../assets/mark.svg" width="36" height="36" alt="">CheatNotes</a><p>Open-source references for programming, databases, and security.</p><a href="mailto:awjunaid@proton.me">awjunaid@proton.me</a></div><div><h2>Explore</h2><a href="../../#library">Cheat sheets</a><a href="../../#bookmarks">Bookmarks</a><a href="../../about/">About us</a></div><div><h2>Community</h2><a href="../../contribution/">Contribute</a><a href="../../contact/">Contact</a><a href="https://github.com/cheatnotes/cheatnotes">GitHub ↗</a></div><div><h2>Policies</h2><a href="../../privacy-policy/">Privacy policy</a><a href="../../terms-and-conditions/">Terms and conditions</a><a href="https://github.com/cheatnotes/cheatnotes/blob/main/SECURITY.md">Security policy ↗</a></div></div><div class="bottom"><span>© <span id="year">2026</span> Cheat Notes For Dummies</span><div><button id="sharelink">Copy page link</button><a href="#top">Back to top ↑</a></div></div></div></footer><div role="status" id="toast"></div><script defer src="../../assets/common.js"></script>
+<script src="../../assets/vendor/purify.js"></script>
+<script src="../../assets/vendor/marked.js"></script>
+<script src="../../assets/markdown.js"></script>
+<script src="../../assets/reader.js"></script><script>if(location.protocol==='file:')for(const a of document.links){const h=a.getAttribute('href');if(h && /^\.\.?\/[^#]*\/(?:#.*)?$|^\.\.?\/?(?:#.*)?$/.test(h))a.href=h.replace(/\/(?=#|$)/,'/index.html')}</script><script src="../../assets/header.js"></script><script src="../../assets/commands.js"></script><a class="support-fallback" href="https://www.buymeacoffee.com/awjunaid" target="_blank" rel="noopener noreferrer">Buy me a coffee ↗</a>
+<script defer data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="awjunaid" data-description="Support me on Buy me a coffee!" data-message="Support my work and help me create more free cybersecurity, programming, and technical resources." data-color="#FF5F5F" data-position="Right" data-x_margin="18" data-y_margin="18"></script></body></html>
