@@ -1,0 +1,804 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="tR05lOekMlvyW2aQhkb6RSHb5uMJy-KS9ENMnnBA7nk" />
+<meta name="msvalidate.01" content="C478675322B3A175B29EBD6032D910E5" />
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TB678975"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MongoDB Cheat Sheet | CheatNotes</title>
+<meta name="description" content="MongoDB cheat sheet. Document queries, update operators, aggregation pipelines, and indexes. Browse the guide or download the PDF.">
+<link rel="canonical" href="https://cheatnotes.github.io/cheatsheets/mongodb/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="theme-color" content="#f2fcf6">
+<meta name="application-name" content="CheatNotes">
+<meta name="author" content="CheatNotes">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="CheatNotes">
+<meta property="og:url" content="https://cheatnotes.github.io/cheatsheets/mongodb/">
+<meta property="og:title" content="MongoDB Cheat Sheet | CheatNotes">
+<meta property="og:description" content="MongoDB cheat sheet. Document queries, update operators, aggregation pipelines, and indexes. Browse the guide or download the PDF.">
+<meta property="og:image" content="https://cheatnotes.github.io/social-images/mongodb.png">
+<meta property="og:image:secure_url" content="https://cheatnotes.github.io/social-images/mongodb.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MongoDB Cheat Sheet by CheatNotes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MongoDB Cheat Sheet | CheatNotes">
+<meta name="twitter:description" content="MongoDB cheat sheet. Document queries, update operators, aggregation pipelines, and indexes. Browse the guide or download the PDF.">
+<meta name="twitter:image" content="https://cheatnotes.github.io/social-images/mongodb-twitter.png">
+<meta name="twitter:image:alt" content="MongoDB Cheat Sheet by CheatNotes">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "MongoDB Cheat Sheet", "description": "MongoDB cheat sheet. Document queries, update operators, aggregation pipelines, and indexes. Browse the guide or download the PDF.", "url": "https://cheatnotes.github.io/cheatsheets/mongodb/", "mainEntityOfPage": "https://cheatnotes.github.io/cheatsheets/mongodb/", "author": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/"}, "image": "https://cheatnotes.github.io/social-images/mongodb.png", "inLanguage": "en", "keywords": ["MongoDB Cheat Sheet", "Databases", "MongoDB examples", "Basic Concepts", "Installation & Setup", "Database Operations", "Collection Operations", "CRUD Operations"], "articleSection": "Databases", "publisher": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/", "logo": "https://cheatnotes.github.io/assets/apple-touch-icon.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CheatNotes", "item": "https://cheatnotes.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Databases", "item": "https://cheatnotes.github.io/#cat-2"}, {"@type": "ListItem", "position": 3, "name": "MongoDB Cheat Sheet", "item": "https://cheatnotes.github.io/cheatsheets/mongodb/"}]}]}</script>
+<link rel="stylesheet" href="../../assets/site.css"><meta name="keywords" content="MongoDB Cheat Sheet, Databases, MongoDB examples, Basic Concepts, Installation &amp; Setup, Database Operations, Collection Operations, CRUD Operations"><link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/markdown.css">
+<link rel="stylesheet" href="../../assets/header.css">
+<link rel="stylesheet" href="../../assets/commands.css"></head>
+<body id="top">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TB678975" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<header class="mast"><div class="wrap">
+<a class="brand" href="../../" aria-label="CheatNotes home"><img src="../../assets/mark.svg" width="36" height="36" alt=""><span>Cheat<b>Notes</b></span></a>
+<nav aria-label="Main" id="main-nav"><a id="browse" aria-current="true" href="../../#library"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m16 6 4 14" />
+  <path d="M12 6v14" />
+  <path d="M8 8v12" />
+  <path d="M4 4v16" />
+</svg>Cheat sheets</a><a id="saved" href="../../#bookmarks"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+</svg>Bookmarks<span id="count"></span></a><a  href="../../contribution/">Contribute</a><a id="about" href="../../about/">About</a><a class="reach" href="../../contact/">Contact</a></nav>
+<div class="head-tools"><a class="head-find" aria-label="Search cheat sheets" title="Search cheat sheets" href="../../#find-"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" />
+</svg></a>
+<a class="github" href="https://github.com/cheatnotes/cheatnotes.github.io" target="_blank" rel="noopener" aria-label="GitHub repository"><img src="../../assets/github.svg" width="19" height="19" alt=""><span>GitHub</span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg></a>
+<button class="menu-btn" aria-controls="main-nav" aria-expanded="false" aria-label="Open navigation"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <line x1="4" x2="20" y1="12" y2="12" />
+  <line x1="4" x2="20" y1="6" y2="6" />
+  <line x1="4" x2="20" y1="18" y2="18" />
+</svg></button></div>
+</div></header>
+<main id="reader" data-slug="mongodb">
+<div id="progressline"></div>
+<div class="strip"><div class="crumbs"><a href="../../">Home</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><a href="../../#cat-2">Databases</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><strong>MongoDB</strong></div>
+<div class="controls"><button id="sides" data-i="docsBtn">Docs</button><button id="tocToggle" data-i="onThisPage">On this page</button><button id="theme">Light</button><button class="settings" data-i="settings">Settings</button></div></div>
+<div class="columns3">
+<aside id="libraryside" aria-label="Cheat sheet navigation"><div class="libhead"><div class="tabbar"><button id="libtab" aria-pressed="true">Library · 182</button><button id="topictab" aria-pressed="false">Topics</button></div><label class="libsearch"><i class="glyph search-icon"></i><input type="search" id="filtertopic" autocomplete="off" aria-label="Search cheat sheets" placeholder="Search sheets…"></label></div><div id="directory"><details data-category="Programming"><summary>Programming<span>27</span></summary><a href="../assembly-language/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../c/"><img src="../../assets/c.svg" width="17" height="17" alt="">C</a><a href="../csharp/"><img src="../../assets/csharp.svg" width="17" height="17" alt="">C#</a><a href="../cpp/"><img src="../../assets/cplusplus.svg" width="17" height="17" alt="">C++</a><a href="../dart/"><img src="../../assets/dart.svg" width="17" height="17" alt="">Dart</a><a href="../erlang/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Erlang</a><a href="../fortran/"><img src="../../assets/icons/sigma.svg" width="17" height="17" alt="">Fortran</a><a href="../go/"><img src="../../assets/go.svg" width="17" height="17" alt="">Go</a><a href="../java/"><img src="../../assets/java.svg" width="17" height="17" alt="">Java</a><a href="../javascript/"><img src="../../assets/javascript.svg" width="17" height="17" alt="">JavaScript</a><a href="../json/"><img src="../../assets/icons/braces.svg" width="17" height="17" alt="">JSON</a><a href="../julia/"><img src="../../assets/icons/orbit.svg" width="17" height="17" alt="">Julia</a><a href="../kotlin/"><img src="../../assets/kotlin.svg" width="17" height="17" alt="">Kotlin</a><a href="../mastering-python/"><img src="../../assets/icons/book-marked.svg" width="17" height="17" alt="">Mastering Python</a><a href="../matlab/"><img src="../../assets/icons/chart-spline.svg" width="17" height="17" alt="">MATLAB</a><a href="../perl/"><img src="../../assets/perl.svg" width="17" height="17" alt="">Perl</a><a href="../php/"><img src="../../assets/php.svg" width="17" height="17" alt="">PHP</a><a href="../powershell-reference/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">PowerShell Essentials</a><a href="../python/"><img src="../../assets/python.svg" width="17" height="17" alt="">Python</a><a href="../r/"><img src="../../assets/icons/chart-scatter.svg" width="17" height="17" alt="">R</a><a href="../ruby/"><img src="../../assets/ruby.svg" width="17" height="17" alt="">Ruby</a><a href="../rust/"><img src="../../assets/rust.svg" width="17" height="17" alt="">Rust</a><a href="../secure-scripting/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">Secure Scripting</a><a href="../swift/"><img src="../../assets/swift.svg" width="17" height="17" alt="">Swift</a><a href="../typescript/"><img src="../../assets/typescript.svg" width="17" height="17" alt="">TypeScript</a><a href="../webassembly/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">WebAssembly</a><a href="../windows-batch/"><img src="../../assets/icons/file-code.svg" width="17" height="17" alt="">Windows Batch</a></details><details data-category="Databases" open><summary>Databases<span>13</span></summary><a href="../database-controls/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Hardening</a><a href="../elasticsearch/"><img src="../../assets/elasticsearch.svg" width="17" height="17" alt="">Elasticsearch</a><a href="../mariadb/"><img src="../../assets/mariadb.svg" width="17" height="17" alt="">MariaDB</a><a href="../mongodb/" aria-current="page" class="current"><img src="../../assets/mongodb.svg" width="17" height="17" alt="">MongoDB</a><a href="../mysql/"><img src="../../assets/mysql.svg" width="17" height="17" alt="">MySQL</a><a href="../nosql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">NoSQL</a><a href="../oracledb/"><img src="../../assets/oracle.svg" width="17" height="17" alt="">Oracle Database</a><a href="../postgresql/"><img src="../../assets/postgresql.svg" width="17" height="17" alt="">PostgreSQL</a><a href="../redis/"><img src="../../assets/redis.svg" width="17" height="17" alt="">Redis</a><a href="../query-design/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">Secure Query Design</a><a href="../sql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">SQL</a><a href="../mssql/"><img src="../../assets/microsoftsqlserver.svg" width="17" height="17" alt="">SQL Server</a><a href="../sqlite/"><img src="../../assets/sqlite.svg" width="17" height="17" alt="">SQLite</a></details><details data-category="Security"><summary>Security<span>25</span></summary><a href="../access-models/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Access Control Models</a><a href="../cryptography/"><img src="../../assets/icons/lock-keyhole.svg" width="17" height="17" alt="">Applied Cryptography</a><a href="../assessment-scope/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Assessment Scope</a><a href="../defensive-tools/"><img src="../../assets/icons/shield-plus.svg" width="17" height="17" alt="">Defensive Security Tools</a><a href="../dependency-audits/"><img src="../../assets/icons/package-check.svg" width="17" height="17" alt="">Dependency Audits</a><a href="../forensic-response/"><img src="../../assets/icons/fingerprint.svg" width="17" height="17" alt="">Forensic Response</a><a href="../framework-controls/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">Framework Security</a><a href="../hardware-controls/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Hardware Protection</a><a href="../js-sql-injection/"><img src="../../assets/icons/file-lock-2.svg" width="17" height="17" alt="">JavaScript SQL Safety</a><a href="../layer-2-security/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Layer 2 Security</a><a href="../layered-controls/"><img src="../../assets/icons/shield.svg" width="17" height="17" alt="">Layered Defenses</a><a href="../osint-ethics/"><img src="../../assets/icons/scale.svg" width="17" height="17" alt="">OSINT Ethics</a><a href="../owasp-checklist/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">OWASP Review Checklist</a><a href="../owasp-concepts/"><img src="../../assets/icons/book-open.svg" width="17" height="17" alt="">OWASP Risk Concepts</a><a href="../owasp-top-10/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">OWASP Top 10</a><a href="../privilege-review/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Privilege Review</a><a href="../responsible-reporting/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Responsible Disclosure</a><a href="../tool-governance/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Security Tool Controls</a><a href="../session-security/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Session Security</a><a href="../startup-audit/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">Startup Auditing</a><a href="../stored-sqli/"><img src="../../assets/icons/database-backup.svg" width="17" height="17" alt="">Stored SQL Injection Prevention</a><a href="../union-sql-injection-attack/"><img src="../../assets/icons/combine.svg" width="17" height="17" alt="">UNION SQL Injection Prevention</a><a href="../web-ctf/"><img src="../../assets/icons/flag.svg" width="17" height="17" alt="">Web CTF Defense</a><a href="../web-assessment/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Web Security Reviews</a><a href="../browser-security/"><img src="../../assets/icons/panels-top-left.svg" width="17" height="17" alt="">XSS Prevention</a></details><details data-category="Computer Science"><summary>Computer Science<span>11</span></summary><a href="../algorithms/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Algorithms &amp; Data Structures</a><a href="../assembly/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../binary-foundations/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Binary Foundations</a><a href="../computer-circuits/"><img src="../../assets/icons/circuit-board.svg" width="17" height="17" alt="">Computer Circuits</a><a href="../hardware/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Hardware</a><a href="../computer-organization/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Organization</a><a href="../computer-vision/"><img src="../../assets/icons/scan-eye.svg" width="17" height="17" alt="">Computer Vision</a><a href="../deep-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Deep Learning</a><a href="../large-language-models/"><img src="../../assets/icons/messages-square.svg" width="17" height="17" alt="">Large Language Models</a><a href="../local-mac/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Local MAC Addresses</a><a href="../machine-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Machine Learning</a></details><details data-category="Infrastructure"><summary>Infrastructure<span>13</span></summary><a href="../cisco-ios/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">Cisco IOS</a><a href="../cloud-systems/"><img src="../../assets/icons/cloud.svg" width="17" height="17" alt="">Cloud Systems</a><a href="../networking/"><img src="../../assets/icons/globe.svg" width="17" height="17" alt="">Computer Networking</a><a href="../container-controls/"><img src="../../assets/icons/container.svg" width="17" height="17" alt="">Container Security</a><a href="../devops/"><img src="../../assets/icons/infinity.svg" width="17" height="17" alt="">DevOps Engineering</a><a href="../industrial-security/"><img src="../../assets/icons/factory.svg" width="17" height="17" alt="">Industrial Security</a><a href="../ip-headers/"><img src="../../assets/icons/layers.svg" width="17" height="17" alt="">IP Packet Headers</a><a href="../network-boundaries/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Network Boundaries</a><a href="../service-ports/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Network Service Ports</a><a href="../tcp-ip/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">TCP/IP</a><a href="../tcpdump/"><img src="../../assets/icons/cable.svg" width="17" height="17" alt="">tcpdump</a><a href="../windows-cmd/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Windows CMD</a><a href="../wireshark/"><img src="../../assets/icons/activity.svg" width="17" height="17" alt="">Wireshark Filters</a></details><details data-category="Further Reading"><summary>Further Reading<span>8</span></summary><a href="../arp-defense/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">ARP Defense</a><a href="../database-systems/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Systems</a><a href="../kali-administration/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Kali Linux Administration</a><a href="../quantum-foundations/"><img src="../../assets/icons/atom.svg" width="17" height="17" alt="">Quantum Mechanics</a><a href="../search-operators/"><img src="../../assets/icons/search.svg" width="17" height="17" alt="">Search Operators</a><a href="../security-reporting/"><img src="../../assets/icons/file-check-2.svg" width="17" height="17" alt="">Security Assessment Reporting</a><a href="../social-engineering-defense/"><img src="../../assets/icons/users-round.svg" width="17" height="17" alt="">Social Engineering Defense</a><a href="../human-brain/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">The Human Brain</a></details><details data-category="Frameworks"><summary>Frameworks<span>20</span></summary><a href="../angular/"><img src="../../assets/icons/fw-angular.svg" width="17" height="17" alt="">Angular</a><a href="../aspnet-core/"><img src="../../assets/icons/fw-aspnet-core.svg" width="17" height="17" alt="">ASP.NET Core</a><a href="../astro/"><img src="../../assets/icons/fw-astro.svg" width="17" height="17" alt="">Astro</a><a href="../django/"><img src="../../assets/icons/fw-django.svg" width="17" height="17" alt="">Django</a><a href="../express/"><img src="../../assets/icons/fw-express.svg" width="17" height="17" alt="">Express.js</a><a href="../fastapi/"><img src="../../assets/icons/fw-fastapi.svg" width="17" height="17" alt="">FastAPI</a><a href="../fastify/"><img src="../../assets/icons/fw-fastify.svg" width="17" height="17" alt="">Fastify</a><a href="../flask/"><img src="../../assets/icons/fw-flask.svg" width="17" height="17" alt="">Flask</a><a href="../flutter/"><img src="../../assets/icons/fw-flutter.svg" width="17" height="17" alt="">Flutter</a><a href="../laravel/"><img src="../../assets/icons/fw-laravel.svg" width="17" height="17" alt="">Laravel</a><a href="../nestjs/"><img src="../../assets/icons/fw-nestjs.svg" width="17" height="17" alt="">NestJS</a><a href="../nextjs/"><img src="../../assets/icons/fw-nextjs.svg" width="17" height="17" alt="">Next.js</a><a href="../nuxt/"><img src="../../assets/icons/fw-nuxt.svg" width="17" height="17" alt="">Nuxt</a><a href="../react/"><img src="../../assets/icons/fw-react.svg" width="17" height="17" alt="">React</a><a href="../rails/"><img src="../../assets/icons/fw-rails.svg" width="17" height="17" alt="">Ruby on Rails</a><a href="../solidjs/"><img src="../../assets/icons/fw-solidjs.svg" width="17" height="17" alt="">SolidJS</a><a href="../spring-boot/"><img src="../../assets/icons/fw-spring-boot.svg" width="17" height="17" alt="">Spring Boot</a><a href="../svelte/"><img src="../../assets/icons/fw-svelte.svg" width="17" height="17" alt="">Svelte</a><a href="../sveltekit/"><img src="../../assets/icons/fw-sveltekit.svg" width="17" height="17" alt="">SvelteKit</a><a href="../vue/"><img src="../../assets/icons/fw-vue.svg" width="17" height="17" alt="">Vue.js</a></details><details data-category="DevOps Tools"><summary>DevOps Tools<span>20</span></summary><a href="../ansible/"><img src="../../assets/icons/ops-ansible.svg" width="17" height="17" alt="">Ansible</a><a href="../argo-cd/"><img src="../../assets/icons/ops-argo-cd.svg" width="17" height="17" alt="">Argo CD</a><a href="../caddy/"><img src="../../assets/icons/ops-caddy.svg" width="17" height="17" alt="">Caddy</a><a href="../circleci/"><img src="../../assets/icons/ops-circleci.svg" width="17" height="17" alt="">CircleCI</a><a href="../docker/"><img src="../../assets/icons/ops-docker.svg" width="17" height="17" alt="">Docker</a><a href="../git/"><img src="../../assets/icons/ops-git.svg" width="17" height="17" alt="">Git</a><a href="../github-actions/"><img src="../../assets/icons/ops-github-actions.svg" width="17" height="17" alt="">GitHub Actions</a><a href="../gitlab-ci/"><img src="../../assets/icons/ops-gitlab-ci.svg" width="17" height="17" alt="">GitLab CI/CD</a><a href="../grafana/"><img src="../../assets/icons/ops-grafana.svg" width="17" height="17" alt="">Grafana</a><a href="../helm/"><img src="../../assets/icons/ops-helm.svg" width="17" height="17" alt="">Helm</a><a href="../jenkins/"><img src="../../assets/icons/ops-jenkins.svg" width="17" height="17" alt="">Jenkins</a><a href="../kubernetes/"><img src="../../assets/icons/ops-kubernetes.svg" width="17" height="17" alt="">Kubernetes</a><a href="../nginx/"><img src="../../assets/icons/ops-nginx.svg" width="17" height="17" alt="">NGINX</a><a href="../opentelemetry/"><img src="../../assets/icons/ops-opentelemetry.svg" width="17" height="17" alt="">OpenTelemetry</a><a href="../opentofu/"><img src="../../assets/icons/ops-opentofu.svg" width="17" height="17" alt="">OpenTofu</a><a href="../podman/"><img src="../../assets/icons/ops-podman.svg" width="17" height="17" alt="">Podman</a><a href="../prometheus/"><img src="../../assets/icons/ops-prometheus.svg" width="17" height="17" alt="">Prometheus</a><a href="../pulumi/"><img src="../../assets/icons/ops-pulumi.svg" width="17" height="17" alt="">Pulumi</a><a href="../terraform/"><img src="../../assets/icons/ops-terraform.svg" width="17" height="17" alt="">Terraform</a><a href="../traefik/"><img src="../../assets/icons/ops-traefik.svg" width="17" height="17" alt="">Traefik</a></details><details data-category="Cloud"><summary>Cloud<span>20</span></summary><a href="../linode/"><img src="../../assets/icons/cl-linode.svg" width="17" height="17" alt="">Akamai Linode</a><a href="../alibaba-cloud/"><img src="../../assets/icons/cl-alibaba-cloud.svg" width="17" height="17" alt="">Alibaba Cloud</a><a href="../aws/"><img src="../../assets/icons/cl-aws.svg" width="17" height="17" alt="">AWS</a><a href="../backblaze/"><img src="../../assets/icons/cl-backblaze.svg" width="17" height="17" alt="">Backblaze B2</a><a href="../cloudflare/"><img src="../../assets/icons/cl-cloudflare.svg" width="17" height="17" alt="">Cloudflare Workers</a><a href="../digitalocean/"><img src="../../assets/icons/cl-digitalocean.svg" width="17" height="17" alt="">DigitalOcean</a><a href="../firebase/"><img src="../../assets/icons/cl-firebase.svg" width="17" height="17" alt="">Firebase Hosting</a><a href="../google-cloud/"><img src="../../assets/icons/cl-google-cloud.svg" width="17" height="17" alt="">Google Cloud</a><a href="../hetzner/"><img src="../../assets/icons/cl-hetzner.svg" width="17" height="17" alt="">Hetzner Cloud</a><a href="../ibm-cloud/"><img src="../../assets/icons/cl-ibm-cloud.svg" width="17" height="17" alt="">IBM Cloud</a><a href="../azure/"><img src="../../assets/icons/cl-azure.svg" width="17" height="17" alt="">Microsoft Azure</a><a href="../netlify/"><img src="../../assets/icons/cl-netlify.svg" width="17" height="17" alt="">Netlify</a><a href="../openstack/"><img src="../../assets/icons/cl-openstack.svg" width="17" height="17" alt="">OpenStack</a><a href="../oracle-cloud/"><img src="../../assets/icons/cl-oracle-cloud.svg" width="17" height="17" alt="">Oracle Cloud Infrastructure</a><a href="../railway/"><img src="../../assets/icons/cl-railway.svg" width="17" height="17" alt="">Railway</a><a href="../render/"><img src="../../assets/icons/cl-render.svg" width="17" height="17" alt="">Render</a><a href="../snowflake/"><img src="../../assets/icons/cl-snowflake.svg" width="17" height="17" alt="">Snowflake</a><a href="../supabase/"><img src="../../assets/icons/cl-supabase.svg" width="17" height="17" alt="">Supabase</a><a href="../vercel/"><img src="../../assets/icons/cl-vercel.svg" width="17" height="17" alt="">Vercel</a><a href="../vultr/"><img src="../../assets/icons/cl-vultr.svg" width="17" height="17" alt="">Vultr</a></details><details data-category="AI Development"><summary>AI Development<span>25</span></summary><a href="../ai-agents/"><img src="../../assets/icons/cl-ai-agents.svg" width="17" height="17" alt="">AI Agents</a><a href="../ai-coding/"><img src="../../assets/icons/cl-ai-coding.svg" width="17" height="17" alt="">AI-Assisted Coding</a><a href="../claude/"><img src="../../assets/icons/ai-claude.svg" width="17" height="17" alt="">Claude API</a><a href="../claude-code/"><img src="../../assets/icons/ai-claude-code.svg" width="17" height="17" alt="">Claude Code</a><a href="../cursor/"><img src="../../assets/icons/ai-cursor.svg" width="17" height="17" alt="">Cursor</a><a href="../gemini/"><img src="../../assets/icons/ai-gemini.svg" width="17" height="17" alt="">Google Gemini API</a><a href="../gradio/"><img src="../../assets/icons/ai-gradio.svg" width="17" height="17" alt="">Gradio</a><a href="../hugging-face/"><img src="../../assets/icons/ai-hugging-face.svg" width="17" height="17" alt="">Hugging Face Transformers</a><a href="../keras/"><img src="../../assets/icons/ai-keras.svg" width="17" height="17" alt="">Keras</a><a href="../langchain/"><img src="../../assets/icons/ai-langchain.svg" width="17" height="17" alt="">LangChain</a><a href="../langgraph/"><img src="../../assets/icons/ai-langgraph.svg" width="17" height="17" alt="">LangGraph</a><a href="../mlflow/"><img src="../../assets/icons/ai-mlflow.svg" width="17" height="17" alt="">MLflow</a><a href="../mcp/"><img src="../../assets/icons/cl-mcp.svg" width="17" height="17" alt="">Model Context Protocol</a><a href="../n8n/"><img src="../../assets/icons/ai-n8n.svg" width="17" height="17" alt="">n8n</a><a href="../ollama/"><img src="../../assets/icons/ai-ollama.svg" width="17" height="17" alt="">Ollama</a><a href="../onnx/"><img src="../../assets/icons/ai-onnx.svg" width="17" height="17" alt="">ONNX Runtime</a><a href="../openai/"><img src="../../assets/icons/ai-openai.svg" width="17" height="17" alt="">OpenAI Responses API</a><a href="../opencv/"><img src="../../assets/icons/ai-opencv.svg" width="17" height="17" alt="">OpenCV</a><a href="../pytorch/"><img src="../../assets/icons/ai-pytorch.svg" width="17" height="17" alt="">PyTorch</a><a href="../qdrant/"><img src="../../assets/icons/ai-qdrant.svg" width="17" height="17" alt="">Qdrant</a><a href="../rag/"><img src="../../assets/icons/cl-rag.svg" width="17" height="17" alt="">Retrieval-Augmented Generation</a><a href="../scikit-learn/"><img src="../../assets/icons/ai-scikit-learn.svg" width="17" height="17" alt="">scikit-learn</a><a href="../streamlit/"><img src="../../assets/icons/ai-streamlit.svg" width="17" height="17" alt="">Streamlit</a><a href="../tensorflow/"><img src="../../assets/icons/ai-tensorflow.svg" width="17" height="17" alt="">TensorFlow</a><a href="../token-efficiency/"><img src="../../assets/icons/cl-token-efficiency.svg" width="17" height="17" alt="">Token Efficiency</a></details></div><div id="topiclinks" hidden><a href="#command-guide">MongoDB commands</a><a href="#working-examples">Query examples</a><a href="#sec-start-mongodb-server">Start MongoDB Server</a><a href="#sec-connect-to-shell">Connect to Shell</a><a href="#sec-create-insert">Create (Insert)</a><a href="#sec-read-query">Read (Query)</a><a href="#sec-update">Update</a><a href="#sec-delete">Delete</a><a href="#sec-comparison-operators">Comparison Operators</a><a href="#sec-logical-operators">Logical Operators</a><a href="#sec-element-operators">Element Operators</a><a href="#sec-evaluation-operators">Evaluation Operators</a><a href="#sec-array-operators">Array Operators</a><a href="#sec-field-operators">Field Operators</a><a href="#sec-array-update-operators">Array Update Operators</a><a href="#sec-stages">Stages</a><a href="#sec-common-expressions">Common Expressions</a><a href="#sec-schema-design">Schema Design</a><a href="#sec-query-optimization">Query Optimization</a><a href="#sec-indexing-tips">Indexing Tips</a><a href="#sec-write-concerns--read-preferences">Write Concerns &amp; Read Preferences</a><a href="#sec-monitoring">Monitoring</a></div><small role="status" id="none" hidden data-i="noMatches">No matches.</small></aside>
+<div id="paper"><div class="banner">
+<a class="eyebrow" href="../../#cat-2"><img src="../../assets/mongodb.svg" alt="">Databases</a><h1>MongoDB Cheat Sheet<span>.</span></h1>
+<p>Document queries, update operators, aggregation pipelines, and indexes.</p>
+<div class="controls"><span class="filetag">HTML</span><a href="README.md"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M10 12.5 8 15l2 2.5" />
+  <path d="m14 12.5 2 2.5-2 2.5" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z" />
+</svg><span data-i="viewSource">View source</span></a><a href="mongodb-cheat-sheet.pdf" download><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <polyline points="7 10 12 15 17 10" />
+  <line x1="12" x2="12" y1="15" y2="3" />
+</svg>PDF</a><a href="starter.zip" download>Starter ZIP</a><button id="share" data-i="copyLink">Copy link</button><button id="mark">Bookmark</button></div></div>
+
+<div id="docbody" class="markdown-body">
+<!-- POST BODY START -->
+<section id="cli-reference"><h2 id="command-guide">MongoDB commands</h2><p>Open the examples folder from Starter ZIP in Bash. MongoDB 7+ and mongosh. Use a local development server on the default port. The database-level aggregate starts with $documents so the examples require no collection or writes. The optional orders collection is used only for shell inspection. Empty results are normal without sample records. Run each example independently. Use practice data only.</p><p>Check covers reads and calculations. Change marks writes and exports. Each terminal command starts a new client. Use only databases you are authorized to access.</p><p><a href="https://www.mongodb.com/docs/mongodb-shell/reference/options/">Official reference</a> · 30 commands</p><div class="cli-jump"><a href="#working-examples">3 query examples ↓</a><a href="#cli-group-0">Run the examples</a><a href="#cli-group-1">Shell and document inspection</a><a href="#cli-group-2">Inline transformations</a><a href="#cli-group-3">Aggregation patterns</a></div><div class="cli-group"><h3 id="cli-group-0">Run the examples</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Sum only paid orders. Ada has 750 paid cents.</p><pre><code class="language-bash">mongosh --quiet --norc &quot;mongodb://127.0.0.1:27017/lab&quot; --file paid.js</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Unwind a list of tags. db appears twice and cli once.</p><pre><code class="language-bash">mongosh --quiet --norc &quot;mongodb://127.0.0.1:27017/lab&quot; --file tags.js</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Compare two fields. Only pen needs replenishment.</p><pre><code class="language-bash">mongosh --quiet --norc &quot;mongodb://127.0.0.1:27017/lab&quot; --file stock.js</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-1">Shell and document inspection</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check the shell release independently from the server.</p><pre><code class="language-bash">mongosh --version</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Identify the connected server version before choosing aggregation stages.</p><pre><code class="language-bash">mongosh --quiet --norc mongodb://127.0.0.1:27017/lab --eval &#x27;db.version()&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Verify the selected database before working with a collection.</p><pre><code class="language-bash">mongosh --quiet --norc mongodb://127.0.0.1:27017/lab --eval &#x27;db.getName()&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Confirm that the server accepts a small command. This does not establish write access.</p><pre><code class="language-bash">mongosh --quiet --norc mongodb://127.0.0.1:27017/lab --eval &#x27;db.runCommand({ping:1})&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Review collection names visible in the local sandbox.</p><pre><code class="language-bash">mongosh --quiet --norc mongodb://127.0.0.1:27017/lab --eval &#x27;db.getCollectionNames()&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Count documents exactly. On a large collection this can require a full scan.</p><pre><code class="language-bash">mongosh --quiet --norc mongodb://127.0.0.1:27017/lab --eval &#x27;db.orders.countDocuments({})&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Read a fast metadata estimate when exact counts are unnecessary.</p><pre><code class="language-bash">mongosh --quiet --norc mongodb://127.0.0.1:27017/lab --eval &#x27;db.orders.estimatedDocumentCount()&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check whether the optional orders collection has a record without returning its payload.</p><pre><code class="language-bash">mongosh --quiet --norc mongodb://127.0.0.1:27017/lab --eval &#x27;db.orders.findOne({}, {_id:1})&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect a bounded projection. An empty collection returns an empty list.</p><pre><code class="language-bash">mongosh --quiet --norc mongodb://127.0.0.1:27017/lab --eval &#x27;db.orders.find({}, {sku:1,_id:0}).limit(3).toArray()&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Count only records marked paid using a boolean condition.</p><pre><code class="language-bash">mongosh --quiet --norc mongodb://127.0.0.1:27017/lab --eval &#x27;db.orders.countDocuments({paid:true})&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Filter numeric amounts before returning a small sample.</p><pre><code class="language-bash">mongosh --quiet --norc mongodb://127.0.0.1:27017/lab --eval &#x27;db.orders.find({cents:{$gte:500}},{cents:1}).limit(5).toArray()&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect status categories in the optional practice collection.</p><pre><code class="language-bash">mongosh --quiet --norc mongodb://127.0.0.1:27017/lab --eval &#x27;db.orders.distinct(&quot;status&quot;)&#x27;</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-2">Inline transformations</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Filter an inline dataset without writing to the database.</p><pre><code class="language-bash">mongosh --quiet --norc mongodb://127.0.0.1:27017/lab --eval &#x27;db.aggregate([{$documents:[{n:3},{n:8}]},{$match:{n:{$gt:4}}}]).toArray()&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Return the largest value by sorting before limiting.</p><pre><code class="language-bash">mongosh --quiet --norc mongodb://127.0.0.1:27017/lab --eval &#x27;db.aggregate([{$documents:[{n:3},{n:8}]},{$sort:{n:-1}},{$limit:1}]).toArray()&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Count all documents remaining in the pipeline.</p><pre><code class="language-bash">mongosh --quiet --norc mongodb://127.0.0.1:27017/lab --eval &#x27;db.aggregate([{$documents:[{n:3},{n:8}]},{$count:&quot;rows&quot;}]).toArray()&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Combine all records into one sum using a constant group key.</p><pre><code class="language-bash">mongosh --quiet --norc mongodb://127.0.0.1:27017/lab --eval &#x27;db.aggregate([{$documents:[{n:3},{n:8}]},{$group:{_id:null,total:{$sum:&quot;$n&quot;}}}]).toArray()&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Compute an extra field without changing the original document.</p><pre><code class="language-bash">mongosh --quiet --norc mongodb://127.0.0.1:27017/lab --eval &#x27;db.aggregate([{$documents:[{n:3}]},{$set:{doubled:{$multiply:[&quot;$n&quot;,2]}}}]).toArray()&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Return a transformed label rather than the complete input.</p><pre><code class="language-bash">mongosh --quiet --norc mongodb://127.0.0.1:27017/lab --eval &#x27;db.aggregate([{$documents:[{name:&quot;Ada&quot;}]},{$project:{label:{$toUpper:&quot;$name&quot;}}}]).toArray()&#x27;</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-3">Aggregation patterns</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Provide a numeric default for missing or null entries.</p><pre><code class="language-bash">mongosh --quiet --norc mongodb://127.0.0.1:27017/lab --eval &#x27;db.aggregate([{$documents:[{n:1},{}]},{$project:{n:{$ifNull:[&quot;$n&quot;,0]}}}]).toArray()&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Convert a clean numeric string before aggregation.</p><pre><code class="language-bash">mongosh --quiet --norc mongodb://127.0.0.1:27017/lab --eval &#x27;db.aggregate([{$documents:[{n:&quot;12&quot;}]},{$set:{units:{$toInt:&quot;$n&quot;}}}]).toArray()&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Read the final element without expanding a document per value.</p><pre><code class="language-bash">mongosh --quiet --norc mongodb://127.0.0.1:27017/lab --eval &#x27;db.aggregate([{$documents:[{a:[4,7]}]},{$project:{last:{$arrayElemAt:[&quot;$a&quot;,-1]}}}]).toArray()&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Count array members while keeping one result per parent.</p><pre><code class="language-bash">mongosh --quiet --norc mongodb://127.0.0.1:27017/lab --eval &#x27;db.aggregate([{$documents:[{a:[4,7]}]},{$project:{size:{$size:&quot;$a&quot;}}}]).toArray()&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Compute an average over numeric input.</p><pre><code class="language-bash">mongosh --quiet --norc mongodb://127.0.0.1:27017/lab --eval &#x27;db.aggregate([{$documents:[{x:3},{x:9}]},{$group:{_id:null,avg:{$avg:&quot;$x&quot;}}}]).toArray()&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Group identical labels and order by descending frequency.</p><pre><code class="language-bash">mongosh --quiet --norc mongodb://127.0.0.1:27017/lab --eval &#x27;db.aggregate([{$documents:[{x:&quot;a&quot;},{x:&quot;b&quot;},{x:&quot;a&quot;}]},{$sortByCount:&quot;$x&quot;}]).toArray()&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Evaluate a computed predicate inside match.</p><pre><code class="language-bash">mongosh --quiet --norc mongodb://127.0.0.1:27017/lab --eval &#x27;db.aggregate([{$documents:[{x:1},{x:5}]},{$match:{$expr:{$gt:[&quot;$x&quot;,2]}}}]).toArray()&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Read the proposed filter plan on a practice collection without running a full benchmark.</p><pre><code class="language-bash">mongosh --quiet --norc mongodb://127.0.0.1:27017/lab --eval &#x27;db.orders.find({paid:true}).explain(&quot;queryPlanner&quot;).queryPlanner.winningPlan&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect collection options before deciding whether application-side validation is enough.</p><pre><code class="language-bash">mongosh --quiet --norc mongodb://127.0.0.1:27017/lab --eval &#x27;db.getCollectionInfos({name:&quot;orders&quot;})&#x27;</code></pre></div>
+</div></section><section class="workshop"><h2 id="working-examples">Query examples</h2><p>Open the examples folder from Starter ZIP in Bash. MongoDB 7+ and mongosh. Use a local development server on the default port. The database-level aggregate starts with $documents so the examples require no collection or writes. The optional orders collection is used only for shell inspection. Empty results are normal without sample records. Run each example independently. Use practice data only.</p><h3 id="recipe-1">1. Sum only paid orders</h3><p>Filter first so pending orders never enter the accumulator. Group by the customer field and add numeric cents. The inline documents make the result independent of existing collections.</p><p>Save as <code>paid.js</code></p><pre><code class="language-javascript">printjson(db.aggregate([
+  { $documents: [
+    { name: &quot;Ada&quot;, paid: true, cents: 500 },
+    { name: &quot;Ada&quot;, paid: true, cents: 250 },
+    { name: &quot;Bo&quot;, paid: false, cents: 800 }
+  ] },
+  { $match: { paid: true } },
+  { $group: { _id: &quot;$name&quot;, cents: { $sum: &quot;$cents&quot; } } }
+]).toArray())</code></pre><p><strong>Run</strong></p><pre><code class="language-bash">mongosh --quiet --norc &quot;mongodb://127.0.0.1:27017/lab&quot; --file paid.js</code></pre><blockquote><p><strong>Expected result</strong> · Ada has 750 paid cents.</p></blockquote><h3 id="recipe-2">2. Unwind a list of tags</h3><p>Unwind emits a document for each tag. Grouping afterwards counts occurrences. If one document repeats a tag it contributes twice, so deduplicate first when measuring document frequency.</p><p>Save as <code>tags.js</code></p><pre><code class="language-javascript">printjson(db.aggregate([
+  { $documents: [{ tags: [&quot;db&quot;, &quot;cli&quot;] }, { tags: [&quot;db&quot;] }] },
+  { $unwind: &quot;$tags&quot; },
+  { $group: { _id: &quot;$tags&quot;, n: { $sum: 1 } } },
+  { $sort: { n: -1, _id: 1 } }
+]).toArray())</code></pre><p><strong>Run</strong></p><pre><code class="language-bash">mongosh --quiet --norc &quot;mongodb://127.0.0.1:27017/lab&quot; --file tags.js</code></pre><blockquote><p><strong>Expected result</strong> · db appears twice and cli once.</p></blockquote><h3 id="recipe-3">3. Compare two fields</h3><p>Use an aggregation expression inside match when both operands come from the current document. Prefix field references with a dollar sign. Projection limits the response to the product identifier.</p><p>Save as <code>stock.js</code></p><pre><code class="language-javascript">printjson(db.aggregate([
+  { $documents: [
+    { sku: &quot;pen&quot;, stock: 2, minimum: 4 },
+    { sku: &quot;bag&quot;, stock: 8, minimum: 3 }
+  ] },
+  { $match: { $expr: { $lt: [&quot;$stock&quot;, &quot;$minimum&quot;] } } },
+  { $project: { _id: 0, sku: 1 } }
+]).toArray())</code></pre><p><strong>Run</strong></p><pre><code class="language-bash">mongosh --quiet --norc &quot;mongodb://127.0.0.1:27017/lab&quot; --file stock.js</code></pre><blockquote><p><strong>Expected result</strong> · Only pen needs replenishment.</p></blockquote></section>
+
+<details class="sourceintro"><summary>Original title and contents</summary>
+<p><strong>MongoDB Comprehensive Cheatsheet</strong></p>
+<p><strong>Table of Contents</strong></p>
+<ol type="1">
+<li>Basic Concepts</li>
+<li>Installation &amp; Setup</li>
+<li>Database Operations</li>
+<li>Collection Operations</li>
+<li>CRUD Operations
+<ul>
+<li>Create (Insert)</li>
+<li>Read (Query)</li>
+<li>Update</li>
+<li>Delete</li>
+</ul></li>
+<li>Query Operators
+<ul>
+<li>Comparison Operators</li>
+<li>Logical Operators</li>
+<li>Element Operators</li>
+<li>Evaluation Operators</li>
+<li>Array Operators</li>
+</ul></li>
+<li>Update Operators
+<ul>
+<li>Field Operators</li>
+<li>Array Update Operators</li>
+</ul></li>
+<li>Aggregation Pipeline
+<ul>
+<li>Stages</li>
+<li>Common Expressions</li>
+</ul></li>
+<li>Indexing</li>
+<li>Data Types</li>
+<li>Useful Shell Commands</li>
+<li>Performance &amp; Best Practices</li>
+</ol>
+<hr />
+</details>
+
+<blockquote>
+<p><strong>Complete MongoDB cheatsheet covering databases, collections, CRUD operations, query/update operators, aggregation pipeline, indexing, data types, performance tuning, and best practices. Includes practical examples for both beginners and advanced developers working with MongoDB.</strong></p>
+</blockquote>
+<h2 id="sec-1-basic-concepts">1. Basic Concepts</h2>
+<div class="tablebox"><table>
+<thead>
+<tr class="header">
+<th>Concept</th>
+<th>SQL Equivalent</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Database</td>
+<td>Database</td>
+<td>Container for collections</td>
+</tr>
+<tr class="even">
+<td>Collection</td>
+<td>Table</td>
+<td>Group of documents</td>
+</tr>
+<tr class="odd">
+<td>Document</td>
+<td>Row</td>
+<td>JSON-like record</td>
+</tr>
+<tr class="even">
+<td>Field</td>
+<td>Column</td>
+<td>Key-value pair</td>
+</tr>
+<tr class="odd">
+<td>Embedded Document</td>
+<td>Join (via foreign key)</td>
+<td>Nested sub-document</td>
+</tr>
+<tr class="even">
+<td>Reference</td>
+<td>Foreign Key</td>
+<td>Link between collections</td>
+</tr>
+</tbody>
+</table>
+
+</div><h2 id="sec-2-installation--setup">2. Installation &amp; Setup</h2>
+<h3 id="sec-start-mongodb-server">Start MongoDB Server</h3>
+<pre><code class="language-bash"># Linux/macOS
+sudo systemctl start mongod
+mongod --dbpath /path/to/data
+
+# Windows (as administrator)
+net start MongoDB
+mongod --dbpath C:\data\db
+
+# Connection string
+mongodb://localhost:27017
+mongodb://username:password@host:27017/dbname</code></pre><h3 id="sec-connect-to-shell">Connect to Shell</h3>
+<pre><code class="language-bash">mongosh                          # Connect to localhost:27017
+mongosh "mongodb://localhost:27017"
+mongosh --username admin --password pass --host localhost --port 27017</code></pre><h2 id="sec-3-database-operations">3. Database Operations</h2>
+<pre><code class="language-javascript">// Show all databases
+show dbs
+show databases
+
+// Create / Switch to database (use creates if doesn't exist)
+use myDatabase
+
+// Check current database
+db
+
+// Drop current database
+db.dropDatabase()
+
+// List databases with size
+db.adminCommand('listDatabases')</code></pre><h2 id="sec-4-collection-operations">4. Collection Operations</h2>
+<pre><code class="language-javascript">// Create collection
+db.createCollection("users")
+db.createCollection("logs", { capped: true, size: 1048576 })  // capped with 1MB max
+
+// Show collections
+show collections
+db.getCollectionNames()
+
+// Drop collection
+db.users.drop()
+
+// Rename collection
+db.users.renameCollection("customers")
+
+// Check collection stats
+db.users.stats()
+
+// Check if collection is capped
+db.users.isCapped()</code></pre><h2 id="sec-5-crud-operations">5. CRUD Operations</h2>
+<h3 id="sec-create-insert">Create (Insert)</h3>
+<pre><code class="language-javascript">// Insert single document
+db.users.insertOne({
+    name: "John Doe",
+    email: "john@example.com",
+    age: 30,
+    status: "active"
+})
+
+// Insert multiple documents
+db.users.insertMany([
+    { name: "Jane", email: "jane@example.com", age: 25 },
+    { name: "Bob", email: "bob@example.com", age: 35 }
+])
+
+// Insert with custom _id
+db.users.insertOne({ _id: 1001, name: "Custom ID", age: 40 })</code></pre><h3 id="sec-read-query">Read (Query)</h3>
+<pre><code class="language-javascript">// Find all documents
+db.users.find()
+db.users.find().pretty()     // Formatted output
+
+// Find with filter
+db.users.find({ age: 30 })
+db.users.find({ age: 30, status: "active" })  // AND condition
+
+// Find one document
+db.users.findOne({ name: "John Doe" })
+
+// Projection (select specific fields)
+db.users.find({}, { name: 1, email: 1, _id: 0 })  // 1 = include, 0 = exclude
+
+// Limit, Skip, Sort
+db.users.find().limit(5)
+db.users.find().skip(10)
+db.users.find().sort({ age: 1 })      // ascending
+db.users.find().sort({ age: -1 })     // descending
+db.users.find().sort({ age: -1, name: 1 })
+
+// Count documents
+db.users.countDocuments({ age: { $gt: 25 } })
+db.users.estimatedDocumentCount()     // Approximate count</code></pre><h3 id="sec-update">Update</h3>
+<pre><code class="language-javascript">// Update one document
+db.users.updateOne(
+    { name: "John Doe" },           // Filter
+    { $set: { age: 31, status: "inactive" } }
+)
+
+// Update multiple documents
+db.users.updateMany(
+    { status: "active" },
+    { $set: { lastLogin: new Date() } }
+)
+
+// Replace entire document
+db.users.replaceOne(
+    { name: "John Doe" },
+    { name: "John Smith", email: "john.smith@example.com", age: 32 }
+)
+
+// Upsert (insert if doesn't exist)
+db.users.updateOne(
+    { email: "new@example.com" },
+    { $set: { name: "New User", created: new Date() } },
+    { upsert: true }
+)</code></pre><h3 id="sec-delete">Delete</h3>
+<pre><code class="language-javascript">// Delete one document
+db.users.deleteOne({ name: "John Doe" })
+
+// Delete multiple documents
+db.users.deleteMany({ status: "inactive" })
+
+// Delete all documents
+db.users.deleteMany({})
+
+// Find and delete (returns deleted document)
+db.users.findOneAndDelete({ age: { $lt: 18 } })</code></pre><h2 id="sec-6-query-operators">6. Query Operators</h2>
+<h3 id="sec-comparison-operators">Comparison Operators</h3>
+<div class="tablebox"><table>
+<thead>
+<tr class="header">
+<th>Operator</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>$eq</code></td>
+<td>Equal to</td>
+</tr>
+<tr class="even">
+<td><code>$ne</code></td>
+<td>Not equal to</td>
+</tr>
+<tr class="odd">
+<td><code>$gt</code></td>
+<td>Greater than</td>
+</tr>
+<tr class="even">
+<td><code>$gte</code></td>
+<td>Greater than or equal to</td>
+</tr>
+<tr class="odd">
+<td><code>$lt</code></td>
+<td>Less than</td>
+</tr>
+<tr class="even">
+<td><code>$lte</code></td>
+<td>Less than or equal to</td>
+</tr>
+<tr class="odd">
+<td><code>$in</code></td>
+<td>In array</td>
+</tr>
+<tr class="even">
+<td><code>$nin</code></td>
+<td>Not in array</td>
+</tr>
+</tbody>
+</table>
+</div><pre><code class="language-javascript">db.users.find({ age: { $gt: 25, $lt: 50 } })
+db.users.find({ status: { $in: ["active", "pending"] } })
+db.users.find({ age: { $ne: 30 } })</code></pre><h3 id="sec-logical-operators">Logical Operators</h3>
+<div class="tablebox"><table>
+<thead>
+<tr class="header">
+<th>Operator</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>$and</code></td>
+<td>All conditions true</td>
+</tr>
+<tr class="even">
+<td><code>$or</code></td>
+<td>At least one condition true</td>
+</tr>
+<tr class="odd">
+<td><code>$nor</code></td>
+<td>None of the conditions true</td>
+</tr>
+<tr class="even">
+<td><code>$not</code></td>
+<td>Negates condition</td>
+</tr>
+</tbody>
+</table>
+</div><pre><code class="language-javascript">db.users.find({ $or: [{ age: { $lt: 20 } }, { age: { $gt: 60 } }] })
+db.users.find({ $and: [{ age: { $gte: 18 } }, { status: "active" }] })
+db.users.find({ $nor: [{ status: "inactive" }, { age: { $lt: 18 } }] })</code></pre><h3 id="sec-element-operators">Element Operators</h3>
+<pre><code class="language-javascript">db.users.find({ email: { $exists: true } })      // Field exists
+db.users.find({ phone: { $type: "string" } })    // Field type
+db.users.find({ age: { $type: "number" } })</code></pre><h3 id="sec-evaluation-operators">Evaluation Operators</h3>
+<pre><code class="language-javascript">// Regular expression
+db.users.find({ name: { $regex: /^John/i } })
+db.users.find({ email: { $regex: /@gmail\.com$/ } })
+
+// Where (JavaScript expression - use rarely, slower)
+db.users.find({ $where: "this.age &gt; 30" })
+
+// Modulo
+db.users.find({ age: { $mod: [5, 0] } })  // age divisible by 5</code></pre><h3 id="sec-array-operators">Array Operators</h3>
+<pre><code class="language-javascript">// Array with specific element
+db.users.find({ tags: "premium" })
+
+// Match all elements in array
+db.users.find({ tags: { $all: ["premium", "verified"] } })
+
+// Array size
+db.users.find({ tags: { $size: 3 } })
+
+// Element match
+db.users.find({ 
+    scores: { $elemMatch: { $gte: 80, $lte: 90 } }
+})
+
+// Match by index position
+db.users.find({ "tags.0": "admin" })</code></pre><h2 id="sec-7-update-operators">7. Update Operators</h2>
+<h3 id="sec-field-operators">Field Operators</h3>
+<div class="tablebox"><table>
+<thead>
+<tr class="header">
+<th>Operator</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>$set</code></td>
+<td>Set field value</td>
+</tr>
+<tr class="even">
+<td><code>$unset</code></td>
+<td>Remove field</td>
+</tr>
+<tr class="odd">
+<td><code>$inc</code></td>
+<td>Increment field (numeric)</td>
+</tr>
+<tr class="even">
+<td><code>$mul</code></td>
+<td>Multiply field</td>
+</tr>
+<tr class="odd">
+<td><code>$rename</code></td>
+<td>Rename field</td>
+</tr>
+<tr class="even">
+<td><code>$min</code></td>
+<td>Update if new value is lower</td>
+</tr>
+<tr class="odd">
+<td><code>$max</code></td>
+<td>Update if new value is higher</td>
+</tr>
+<tr class="even">
+<td><code>$currentDate</code></td>
+<td>Set to current date</td>
+</tr>
+</tbody>
+</table>
+</div><pre><code class="language-javascript">db.users.updateOne(
+    { name: "John" },
+    { 
+        $set: { city: "New York" },
+        $inc: { loginCount: 1 },
+        $rename: { "phone": "contactNumber" },
+        $currentDate: { lastModified: true }
+    }
+)</code></pre><h3 id="sec-array-update-operators">Array Update Operators</h3>
+<pre><code class="language-javascript">// Add element to array
+db.users.updateOne(
+    { name: "John" },
+    { $push: { tags: "new-tag" } }
+)
+
+// Add multiple elements
+db.users.updateOne(
+    { name: "John" },
+    { $push: { tags: { $each: ["tag1", "tag2"] } } }
+)
+
+// Add to array with ordering/slicing
+db.users.updateOne(
+    { name: "John" },
+    { 
+        $push: { 
+            logs: { 
+                $each: ["new log"], 
+                $slice: -10,   // Keep last 10
+                $sort: -1      // Sort descending
+            } 
+        } 
+    }
+)
+
+// Remove elements
+db.users.updateOne(
+    { name: "John" },
+    { $pop: { tags: 1 } }       // Remove last element
+)
+
+db.users.updateOne(
+    { name: "John" },
+    { $pop: { tags: -1 } }      // Remove first element
+)
+
+db.users.updateOne(
+    { name: "John" },
+    { $pull: { tags: "old-tag" } }  // Remove specific value
+)
+
+db.users.updateOne(
+    { name: "John" },
+    { $pullAll: { tags: ["tag1", "tag2"] } }  // Remove multiple
+)
+
+// Update specific array element
+db.users.updateOne(
+    { name: "John", "tags.tagName": "old" },
+    { $set: { "tags.$.tagName": "new" } }  // $ is positional operator
+)</code></pre><h2 id="sec-8-aggregation-pipeline">8. Aggregation Pipeline</h2>
+<h3 id="sec-stages">Stages</h3>
+<pre><code class="language-javascript">db.users.aggregate([
+    { $match: { status: "active" } },           // Filter documents
+    { $group: { _id: "$city", count: { $sum: 1 } } }, // Group by city
+    { $sort: { count: -1 } },                   // Sort by count desc
+    { $limit: 5 },                              // Top 5 cities
+    { $project: { city: "$_id", count: 1, _id: 0 } }, // Reshape output
+    { $unwind: "$tags" },                       // Deconstruct array
+    { $lookup: {                                 // Join with another collection
+        from: "orders",
+        localField: "_id",
+        foreignField: "userId",
+        as: "userOrders"
+    }},
+    { $addFields: { fullName: { $concat: ["$firstName", " ", "$lastName"] } } },
+    { $out: "active_users_report" }             // Output to collection
+])</code></pre><h3 id="sec-common-expressions">Common Expressions</h3>
+<pre><code class="language-javascript">// Mathematical
+{ $sum: "$age" }           // Sum
+{ $avg: "$age" }           // Average
+{ $min: "$age" }           // Minimum
+{ $max: "$age" }           // Maximum
+{ $multiply: ["$price", "$quantity"] }
+{ $divide: ["$total", "$count"] }
+
+// String
+{ $concat: ["$first", " ", "$last"] }
+{ $toUpper: "$name" }
+{ $toLower: "$name" }
+{ $substr: ["$phone", 0, 3] }
+{ $strLenCP: "$name" }
+
+// Conditional
+{ $cond: { if: { $gte: ["$age", 18] }, then: "Adult", else: "Minor" } }
+{ $ifNull: ["$phone", "No phone"] }
+{ $switch: { branches: [...] } }
+
+// Date
+{ $year: "$createdAt" }
+{ $month: "$createdAt" }
+{ $dayOfMonth: "$createdAt" }
+{ $dateToString: { format: "%Y-%m-%d", date: "$createdAt" } }
+
+// Array
+{ $size: "$tags" }
+{ $arrayElemAt: ["$items", 0] }
+{ $filter: { input: "$items", as: "item", cond: { $gte: ["$$item.price", 100] } } }
+{ $map: { input: "$items", as: "item", in: { $multiply: ["$$item.price", 1.1] } } }</code></pre><h2 id="sec-9-indexing">9. Indexing</h2>
+<pre><code class="language-javascript">// Create indexes
+db.users.createIndex({ email: 1 })                    // Single field (ascending)
+db.users.createIndex({ age: -1 })                     // Descending
+db.users.createIndex({ name: 1, age: -1 })            // Compound index
+db.users.createIndex({ tags: 1 })                     // Array field (multikey)
+db.users.createIndex({ email: 1 }, { unique: true })  // Unique index
+db.users.createIndex({ createdAt: 1 }, { expireAfterSeconds: 3600 })  // TTL index
+db.users.createIndex({ location: "2dsphere" })        // Geospatial index
+db.users.createIndex({ name: "text", description: "text" })  // Text index
+
+// Text search
+db.users.find({ $text: { $search: "john doe" } })
+db.users.find({ $text: { $search: "\"exact phrase\"" } })
+
+// List indexes
+db.users.getIndexes()
+
+// Drop index
+db.users.dropIndex("email_1")
+db.users.dropIndexes()  // Drop all indexes except _id
+
+// Index options
+db.users.createIndex(
+    { email: 1 },
+    { 
+        unique: true,
+        sparse: true,      // Skip documents missing field
+        background: true,  // Build in background
+        name: "email_unique_idx"
+    }
+)</code></pre><h2 id="sec-10-data-types">10. Data Types</h2>
+<div class="tablebox"><table>
+<thead>
+<tr class="header">
+<th>Type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Double</td>
+<td><code>{ price: 19.99 }</code></td>
+</tr>
+<tr class="even">
+<td>String</td>
+<td><code>{ name: "John" }</code></td>
+</tr>
+<tr class="odd">
+<td>Object</td>
+<td><code>{ address: { city: "NYC" } }</code></td>
+</tr>
+<tr class="even">
+<td>Array</td>
+<td><code>{ tags: ["a", "b"] }</code></td>
+</tr>
+<tr class="odd">
+<td>Binary data</td>
+<td><code>{ file: BinData(0, "base64...") }</code></td>
+</tr>
+<tr class="even">
+<td>ObjectId</td>
+<td><code>{ _id: ObjectId("507f1f77bcf86cd799439011") }</code></td>
+</tr>
+<tr class="odd">
+<td>Boolean</td>
+<td><code>{ active: true }</code></td>
+</tr>
+<tr class="even">
+<td>Date</td>
+<td><code>{ created: new Date() }</code></td>
+</tr>
+<tr class="odd">
+<td>Null</td>
+<td><code>{ deletedAt: null }</code></td>
+</tr>
+<tr class="even">
+<td>Regular Expression</td>
+<td><code>{ pattern: /^abc/i }</code></td>
+</tr>
+<tr class="odd">
+<td>Integer (32-bit)</td>
+<td><code>{ count: NumberInt(42) }</code></td>
+</tr>
+<tr class="even">
+<td>Long (64-bit)</td>
+<td><code>{ bigNum: NumberLong(9999999999) }</code></td>
+</tr>
+<tr class="odd">
+<td>Decimal (128-bit)</td>
+<td><code>{ exact: NumberDecimal("10.99") }</code></td>
+</tr>
+</tbody>
+</table>
+
+</div><h2 id="sec-11-useful-shell-commands">11. Useful Shell Commands</h2>
+<pre><code class="language-javascript">// General
+help                                           // MongoDB help
+db.help()                                      // Database methods help
+db.collection.help()                          // Collection methods help
+
+// Stats &amp; Info
+db.stats()                                     // Database stats
+db.serverStatus()                              // Server status
+db.currentOp()                                 // Current operations
+db.killOp(&lt;opId&gt;)                              // Kill operation
+
+// Bulk operations
+var bulk = db.users.initializeUnorderedBulkOp()
+bulk.insert({ name: "User1" })
+bulk.find({ name: "User2" }).update({ $set: { status: "active" } })
+bulk.execute()
+
+// Export/Import data
+// Terminal commands:
+// mongoexport --db mydb --collection users --out users.json
+// mongoimport --db mydb --collection users --file users.json
+// mongodump --db mydb --out backup/
+// mongorestore --db mydb backup/mydb/
+
+// Explain plan
+db.users.find({ age: { $gt: 25 } }).explain("executionStats")
+
+// Validate collection
+db.users.validate({ full: true })</code></pre><h2 id="sec-12-performance--best-practices">12. Performance &amp; Best Practices</h2>
+<h3 id="sec-schema-design">Schema Design</h3>
+<ol type="1">
+<li><strong>Embed for "contains" relationships</strong> (one-to-few)</li>
+<li><strong>Reference for "many" relationships</strong> (one-to-many/many-to-many)</li>
+<li><strong>Avoid unbounded arrays</strong> (use referencing instead)</li>
+<li><strong>Design for application query patterns</strong></li>
+</ol>
+<h3 id="sec-query-optimization">Query Optimization</h3>
+<pre><code class="language-javascript">// Use covered queries
+db.users.createIndex({ status: 1, age: 1 })
+db.users.find({ status: "active" }, { status: 1, age: 1, _id: 0 })
+
+// Use projection to limit returned fields
+db.users.find({}, { password: 0 })  // Exclude password
+
+// Use limit for pagination
+db.users.find().skip(100).limit(20)  // Avoid large skips, use range queries instead
+
+// Prefer $in over multiple $or conditions
+// Good:
+db.users.find({ status: { $in: ["active", "pending"] } })
+// Avoid:
+db.users.find({ $or: [{ status: "active" }, { status: "pending" }] })</code></pre><h3 id="sec-indexing-tips">Indexing Tips</h3>
+<ol type="1">
+<li><strong>Create indexes for frequently queried fields</strong></li>
+<li><strong>Order matters in compound indexes</strong> (equality → sort → range)</li>
+<li><strong>Use sparse indexes for optional fields</strong></li>
+<li><strong>Avoid indexes with high write load</strong></li>
+<li><strong>Monitor index usage</strong> with <code>db.collection.aggregate([{ $indexStats: {} }])</code></li>
+</ol>
+<h3 id="sec-write-concerns--read-preferences">Write Concerns &amp; Read Preferences</h3>
+<pre><code class="language-javascript">// Write concern
+db.users.insertOne({ name: "John" }, { writeConcern: { w: "majority", wtimeout: 5000 } })
+
+// Read preference
+db.users.find().readPref("secondaryPreferred")  // primary, secondary, nearest, etc.</code></pre><h3 id="sec-monitoring">Monitoring</h3>
+<pre><code class="language-javascript">// Enable profiling for slow queries
+db.setProfilingLevel(2)  // 0=off, 1=slow (&gt;100ms), 2=all
+db.setProfilingLevel(1, { slowms: 50 })
+
+// View profile data
+db.system.profile.find().pretty()
+
+// Check current queries
+db.currentOp({ "active": true })
+
+// Check indexes used
+db.collection.aggregate([{ $indexStats: {} }])</code></pre>
+<!-- POST BODY END -->
+</div>
+<nav class="more-guides" aria-label="Related guides"><strong>More in Databases</strong><div><a href="../mariadb/">MariaDB ↗</a><a href="../mssql/">SQL Server ↗</a><a href="../oracledb/">Oracle Database ↗</a><a href="../../#cat-2">View all 13</a></div></nav><div class="neighbors" role="navigation" aria-label="Adjacent cheat sheets"><a rel="prev" href="../mariadb/"><small>← Previous</small><strong>MariaDB</strong><span>Databases</span></a><a rel="next" href="../mysql/"><small>Next →</small><strong>MySQL</strong><span>Databases</span></a></div><a class="back" href="../../#library">← All cheat sheets</a></div>
+<aside id="outline"><b data-i="onThisPage">On this page</b><a href="#command-guide">MongoDB commands</a><a href="#working-examples">Query examples</a><a href="#sec-1-basic-concepts">1. Basic Concepts</a><a href="#sec-2-installation--setup">2. Installation &amp; Setup</a><a href="#sec-3-database-operations">3. Database Operations</a><a href="#sec-4-collection-operations">4. Collection Operations</a><a href="#sec-5-crud-operations">5. CRUD Operations</a><a href="#sec-6-query-operators">6. Query Operators</a><a href="#sec-7-update-operators">7. Update Operators</a><a href="#sec-8-aggregation-pipeline">8. Aggregation Pipeline</a><a href="#sec-9-indexing">9. Indexing</a><a href="#sec-10-data-types">10. Data Types</a><a href="#sec-11-useful-shell-commands">11. Useful Shell Commands</a><a href="#sec-12-performance--best-practices">12. Performance &amp; Best Practices</a></aside></div>
+<div class="floats"><button class="settings" aria-label="Reading settings" title="Settings"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 7h5m4 0h11M2 17h11m4 0h5"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg></button><a href="#top" aria-label="Back to top">↑</a></div>
+<dialog id="prefs"><div class="cap"><strong data-i="settings">Settings</strong><button data-close aria-label="Close">✕</button></div><div id="options"></div></dialog>
+<dialog id="zoom"><button data-close aria-label="Close">✕</button><img alt="Expanded diagram"></dialog>
+</main>
+<footer><div class="wrap"><div class="columns"><div><a class="brand" href="../../"><img src="../../assets/mark.svg" width="36" height="36" alt="">CheatNotes</a><p>Open-source references for programming, databases, and security.</p><a href="mailto:awjunaid@proton.me">awjunaid@proton.me</a></div><div><h2>Explore</h2><a href="../../#library">Cheat sheets</a><a href="../../#bookmarks">Bookmarks</a><a href="../../about/">About us</a></div><div><h2>Community</h2><a href="../../contribution/">Contribute</a><a href="../../contact/">Contact</a><a href="https://github.com/cheatnotes/cheatnotes">GitHub ↗</a></div><div><h2>Policies</h2><a href="../../privacy-policy/">Privacy policy</a><a href="../../terms-and-conditions/">Terms and conditions</a><a href="https://github.com/cheatnotes/cheatnotes/blob/main/SECURITY.md">Security policy ↗</a></div></div><div class="bottom"><span>© <span id="year">2026</span> Cheat Notes For Dummies</span><div><button id="sharelink">Copy page link</button><a href="#top">Back to top ↑</a></div></div></div></footer><div role="status" id="toast"></div><script defer src="../../assets/common.js"></script>
+<script src="../../assets/vendor/purify.js"></script>
+<script src="../../assets/vendor/marked.js"></script>
+<script src="../../assets/markdown.js"></script>
+<script src="../../assets/reader.js"></script><script>if(location.protocol==='file:')for(const a of document.links){const h=a.getAttribute('href');if(h && /^\.\.?\/[^#]*\/(?:#.*)?$|^\.\.?\/?(?:#.*)?$/.test(h))a.href=h.replace(/\/(?=#|$)/,'/index.html')}</script><script src="../../assets/header.js"></script><script src="../../assets/commands.js"></script><a class="support-fallback" href="https://www.buymeacoffee.com/awjunaid" target="_blank" rel="noopener noreferrer">Buy me a coffee ↗</a>
+<script defer data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="awjunaid" data-description="Support me on Buy me a coffee!" data-message="Support my work and help me create more free cybersecurity, programming, and technical resources." data-color="#FF5F5F" data-position="Right" data-x_margin="18" data-y_margin="18"></script></body></html>

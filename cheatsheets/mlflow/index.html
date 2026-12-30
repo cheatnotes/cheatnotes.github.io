@@ -1,0 +1,1016 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="tR05lOekMlvyW2aQhkb6RSHb5uMJy-KS9ENMnnBA7nk" />
+<meta name="msvalidate.01" content="C478675322B3A175B29EBD6032D910E5" />
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TB678975"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MLflow Cheat Sheet | CheatNotes</title>
+<meta name="description" content="MLflow cheat sheet. Log comparable classifier runs to SQLite, record parameters and find the best validation score.">
+<link rel="canonical" href="https://cheatnotes.github.io/cheatsheets/mlflow/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="theme-color" content="#f2fcf6">
+<meta name="application-name" content="CheatNotes">
+<meta name="author" content="CheatNotes">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="CheatNotes">
+<meta property="og:url" content="https://cheatnotes.github.io/cheatsheets/mlflow/">
+<meta property="og:title" content="MLflow Cheat Sheet | CheatNotes">
+<meta property="og:description" content="MLflow cheat sheet. Log comparable classifier runs to SQLite, record parameters and find the best validation score.">
+<meta property="og:image" content="https://cheatnotes.github.io/social-images/mlflow.png">
+<meta property="og:image:secure_url" content="https://cheatnotes.github.io/social-images/mlflow.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MLflow Cheat Sheet by CheatNotes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MLflow Cheat Sheet | CheatNotes">
+<meta name="twitter:description" content="MLflow cheat sheet. Log comparable classifier runs to SQLite, record parameters and find the best validation score.">
+<meta name="twitter:image" content="https://cheatnotes.github.io/social-images/mlflow-twitter.png">
+<meta name="twitter:image:alt" content="MLflow Cheat Sheet by CheatNotes">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "MLflow Cheat Sheet", "description": "MLflow cheat sheet. Log comparable classifier runs to SQLite, record parameters and find the best validation score.", "url": "https://cheatnotes.github.io/cheatsheets/mlflow/", "mainEntityOfPage": "https://cheatnotes.github.io/cheatsheets/mlflow/", "author": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/"}, "image": "https://cheatnotes.github.io/social-images/mlflow.png", "inLanguage": "en", "keywords": ["MLflow Cheat Sheet", "AI Development", "MLflow examples", "MLflow reference"], "articleSection": "AI Development", "publisher": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/", "logo": "https://cheatnotes.github.io/assets/apple-touch-icon.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CheatNotes", "item": "https://cheatnotes.github.io/"}, {"@type": "ListItem", "position": 2, "name": "AI Development", "item": "https://cheatnotes.github.io/#cat-10"}, {"@type": "ListItem", "position": 3, "name": "MLflow Cheat Sheet", "item": "https://cheatnotes.github.io/cheatsheets/mlflow/"}]}]}</script>
+<link rel="stylesheet" href="../../assets/site.css"><meta name="keywords" content="MLflow Cheat Sheet, AI Development, MLflow examples, MLflow reference"><link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/markdown.css">
+<link rel="stylesheet" href="../../assets/header.css">
+<link rel="stylesheet" href="../../assets/commands.css"></head>
+<body id="top">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TB678975" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<header class="mast"><div class="wrap">
+<a class="brand" href="../../" aria-label="CheatNotes home"><img src="../../assets/mark.svg" width="36" height="36" alt=""><span>Cheat<b>Notes</b></span></a>
+<nav aria-label="Main" id="main-nav"><a id="browse" aria-current="true" href="../../#library"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m16 6 4 14" />
+  <path d="M12 6v14" />
+  <path d="M8 8v12" />
+  <path d="M4 4v16" />
+</svg>Cheat sheets</a><a id="saved" href="../../#bookmarks"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+</svg>Bookmarks<span id="count"></span></a><a  href="../../contribution/">Contribute</a><a id="about" href="../../about/">About</a><a class="reach" href="../../contact/">Contact</a></nav>
+<div class="head-tools"><a class="head-find" aria-label="Search cheat sheets" title="Search cheat sheets" href="../../#find-"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" />
+</svg></a>
+<a class="github" href="https://github.com/cheatnotes/cheatnotes.github.io" target="_blank" rel="noopener" aria-label="GitHub repository"><img src="../../assets/github.svg" width="19" height="19" alt=""><span>GitHub</span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg></a>
+<button class="menu-btn" aria-controls="main-nav" aria-expanded="false" aria-label="Open navigation"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <line x1="4" x2="20" y1="12" y2="12" />
+  <line x1="4" x2="20" y1="6" y2="6" />
+  <line x1="4" x2="20" y1="18" y2="18" />
+</svg></button></div>
+</div></header>
+<main id="reader" data-slug="mlflow">
+<div id="progressline"></div>
+<div class="strip"><div class="crumbs"><a href="../../">Home</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><a href="../../#cat-10">AI Development</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><strong>MLflow</strong></div>
+<div class="controls"><button id="sides" data-i="docsBtn">Docs</button><button id="tocToggle" data-i="onThisPage">On this page</button><button id="theme">Light</button><button class="settings" data-i="settings">Settings</button></div></div>
+<div class="columns3">
+<aside id="libraryside" aria-label="Cheat sheet navigation"><div class="libhead"><div class="tabbar"><button id="libtab" aria-pressed="true">Library · 182</button><button id="topictab" aria-pressed="false">Topics</button></div><label class="libsearch"><i class="glyph search-icon"></i><input type="search" id="filtertopic" autocomplete="off" aria-label="Search cheat sheets" placeholder="Search sheets…"></label></div><div id="directory"><details data-category="Programming"><summary>Programming<span>27</span></summary><a href="../assembly-language/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../c/"><img src="../../assets/c.svg" width="17" height="17" alt="">C</a><a href="../csharp/"><img src="../../assets/csharp.svg" width="17" height="17" alt="">C#</a><a href="../cpp/"><img src="../../assets/cplusplus.svg" width="17" height="17" alt="">C++</a><a href="../dart/"><img src="../../assets/dart.svg" width="17" height="17" alt="">Dart</a><a href="../erlang/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Erlang</a><a href="../fortran/"><img src="../../assets/icons/sigma.svg" width="17" height="17" alt="">Fortran</a><a href="../go/"><img src="../../assets/go.svg" width="17" height="17" alt="">Go</a><a href="../java/"><img src="../../assets/java.svg" width="17" height="17" alt="">Java</a><a href="../javascript/"><img src="../../assets/javascript.svg" width="17" height="17" alt="">JavaScript</a><a href="../json/"><img src="../../assets/icons/braces.svg" width="17" height="17" alt="">JSON</a><a href="../julia/"><img src="../../assets/icons/orbit.svg" width="17" height="17" alt="">Julia</a><a href="../kotlin/"><img src="../../assets/kotlin.svg" width="17" height="17" alt="">Kotlin</a><a href="../mastering-python/"><img src="../../assets/icons/book-marked.svg" width="17" height="17" alt="">Mastering Python</a><a href="../matlab/"><img src="../../assets/icons/chart-spline.svg" width="17" height="17" alt="">MATLAB</a><a href="../perl/"><img src="../../assets/perl.svg" width="17" height="17" alt="">Perl</a><a href="../php/"><img src="../../assets/php.svg" width="17" height="17" alt="">PHP</a><a href="../powershell-reference/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">PowerShell Essentials</a><a href="../python/"><img src="../../assets/python.svg" width="17" height="17" alt="">Python</a><a href="../r/"><img src="../../assets/icons/chart-scatter.svg" width="17" height="17" alt="">R</a><a href="../ruby/"><img src="../../assets/ruby.svg" width="17" height="17" alt="">Ruby</a><a href="../rust/"><img src="../../assets/rust.svg" width="17" height="17" alt="">Rust</a><a href="../secure-scripting/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">Secure Scripting</a><a href="../swift/"><img src="../../assets/swift.svg" width="17" height="17" alt="">Swift</a><a href="../typescript/"><img src="../../assets/typescript.svg" width="17" height="17" alt="">TypeScript</a><a href="../webassembly/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">WebAssembly</a><a href="../windows-batch/"><img src="../../assets/icons/file-code.svg" width="17" height="17" alt="">Windows Batch</a></details><details data-category="Databases"><summary>Databases<span>13</span></summary><a href="../database-controls/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Hardening</a><a href="../elasticsearch/"><img src="../../assets/elasticsearch.svg" width="17" height="17" alt="">Elasticsearch</a><a href="../mariadb/"><img src="../../assets/mariadb.svg" width="17" height="17" alt="">MariaDB</a><a href="../mongodb/"><img src="../../assets/mongodb.svg" width="17" height="17" alt="">MongoDB</a><a href="../mysql/"><img src="../../assets/mysql.svg" width="17" height="17" alt="">MySQL</a><a href="../nosql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">NoSQL</a><a href="../oracledb/"><img src="../../assets/oracle.svg" width="17" height="17" alt="">Oracle Database</a><a href="../postgresql/"><img src="../../assets/postgresql.svg" width="17" height="17" alt="">PostgreSQL</a><a href="../redis/"><img src="../../assets/redis.svg" width="17" height="17" alt="">Redis</a><a href="../query-design/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">Secure Query Design</a><a href="../sql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">SQL</a><a href="../mssql/"><img src="../../assets/microsoftsqlserver.svg" width="17" height="17" alt="">SQL Server</a><a href="../sqlite/"><img src="../../assets/sqlite.svg" width="17" height="17" alt="">SQLite</a></details><details data-category="Security"><summary>Security<span>25</span></summary><a href="../access-models/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Access Control Models</a><a href="../cryptography/"><img src="../../assets/icons/lock-keyhole.svg" width="17" height="17" alt="">Applied Cryptography</a><a href="../assessment-scope/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Assessment Scope</a><a href="../defensive-tools/"><img src="../../assets/icons/shield-plus.svg" width="17" height="17" alt="">Defensive Security Tools</a><a href="../dependency-audits/"><img src="../../assets/icons/package-check.svg" width="17" height="17" alt="">Dependency Audits</a><a href="../forensic-response/"><img src="../../assets/icons/fingerprint.svg" width="17" height="17" alt="">Forensic Response</a><a href="../framework-controls/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">Framework Security</a><a href="../hardware-controls/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Hardware Protection</a><a href="../js-sql-injection/"><img src="../../assets/icons/file-lock-2.svg" width="17" height="17" alt="">JavaScript SQL Safety</a><a href="../layer-2-security/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Layer 2 Security</a><a href="../layered-controls/"><img src="../../assets/icons/shield.svg" width="17" height="17" alt="">Layered Defenses</a><a href="../osint-ethics/"><img src="../../assets/icons/scale.svg" width="17" height="17" alt="">OSINT Ethics</a><a href="../owasp-checklist/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">OWASP Review Checklist</a><a href="../owasp-concepts/"><img src="../../assets/icons/book-open.svg" width="17" height="17" alt="">OWASP Risk Concepts</a><a href="../owasp-top-10/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">OWASP Top 10</a><a href="../privilege-review/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Privilege Review</a><a href="../responsible-reporting/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Responsible Disclosure</a><a href="../tool-governance/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Security Tool Controls</a><a href="../session-security/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Session Security</a><a href="../startup-audit/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">Startup Auditing</a><a href="../stored-sqli/"><img src="../../assets/icons/database-backup.svg" width="17" height="17" alt="">Stored SQL Injection Prevention</a><a href="../union-sql-injection-attack/"><img src="../../assets/icons/combine.svg" width="17" height="17" alt="">UNION SQL Injection Prevention</a><a href="../web-ctf/"><img src="../../assets/icons/flag.svg" width="17" height="17" alt="">Web CTF Defense</a><a href="../web-assessment/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Web Security Reviews</a><a href="../browser-security/"><img src="../../assets/icons/panels-top-left.svg" width="17" height="17" alt="">XSS Prevention</a></details><details data-category="Computer Science"><summary>Computer Science<span>11</span></summary><a href="../algorithms/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Algorithms &amp; Data Structures</a><a href="../assembly/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../binary-foundations/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Binary Foundations</a><a href="../computer-circuits/"><img src="../../assets/icons/circuit-board.svg" width="17" height="17" alt="">Computer Circuits</a><a href="../hardware/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Hardware</a><a href="../computer-organization/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Organization</a><a href="../computer-vision/"><img src="../../assets/icons/scan-eye.svg" width="17" height="17" alt="">Computer Vision</a><a href="../deep-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Deep Learning</a><a href="../large-language-models/"><img src="../../assets/icons/messages-square.svg" width="17" height="17" alt="">Large Language Models</a><a href="../local-mac/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Local MAC Addresses</a><a href="../machine-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Machine Learning</a></details><details data-category="Infrastructure"><summary>Infrastructure<span>13</span></summary><a href="../cisco-ios/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">Cisco IOS</a><a href="../cloud-systems/"><img src="../../assets/icons/cloud.svg" width="17" height="17" alt="">Cloud Systems</a><a href="../networking/"><img src="../../assets/icons/globe.svg" width="17" height="17" alt="">Computer Networking</a><a href="../container-controls/"><img src="../../assets/icons/container.svg" width="17" height="17" alt="">Container Security</a><a href="../devops/"><img src="../../assets/icons/infinity.svg" width="17" height="17" alt="">DevOps Engineering</a><a href="../industrial-security/"><img src="../../assets/icons/factory.svg" width="17" height="17" alt="">Industrial Security</a><a href="../ip-headers/"><img src="../../assets/icons/layers.svg" width="17" height="17" alt="">IP Packet Headers</a><a href="../network-boundaries/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Network Boundaries</a><a href="../service-ports/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Network Service Ports</a><a href="../tcp-ip/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">TCP/IP</a><a href="../tcpdump/"><img src="../../assets/icons/cable.svg" width="17" height="17" alt="">tcpdump</a><a href="../windows-cmd/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Windows CMD</a><a href="../wireshark/"><img src="../../assets/icons/activity.svg" width="17" height="17" alt="">Wireshark Filters</a></details><details data-category="Further Reading"><summary>Further Reading<span>8</span></summary><a href="../arp-defense/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">ARP Defense</a><a href="../database-systems/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Systems</a><a href="../kali-administration/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Kali Linux Administration</a><a href="../quantum-foundations/"><img src="../../assets/icons/atom.svg" width="17" height="17" alt="">Quantum Mechanics</a><a href="../search-operators/"><img src="../../assets/icons/search.svg" width="17" height="17" alt="">Search Operators</a><a href="../security-reporting/"><img src="../../assets/icons/file-check-2.svg" width="17" height="17" alt="">Security Assessment Reporting</a><a href="../social-engineering-defense/"><img src="../../assets/icons/users-round.svg" width="17" height="17" alt="">Social Engineering Defense</a><a href="../human-brain/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">The Human Brain</a></details><details data-category="Frameworks"><summary>Frameworks<span>20</span></summary><a href="../angular/"><img src="../../assets/icons/fw-angular.svg" width="17" height="17" alt="">Angular</a><a href="../aspnet-core/"><img src="../../assets/icons/fw-aspnet-core.svg" width="17" height="17" alt="">ASP.NET Core</a><a href="../astro/"><img src="../../assets/icons/fw-astro.svg" width="17" height="17" alt="">Astro</a><a href="../django/"><img src="../../assets/icons/fw-django.svg" width="17" height="17" alt="">Django</a><a href="../express/"><img src="../../assets/icons/fw-express.svg" width="17" height="17" alt="">Express.js</a><a href="../fastapi/"><img src="../../assets/icons/fw-fastapi.svg" width="17" height="17" alt="">FastAPI</a><a href="../fastify/"><img src="../../assets/icons/fw-fastify.svg" width="17" height="17" alt="">Fastify</a><a href="../flask/"><img src="../../assets/icons/fw-flask.svg" width="17" height="17" alt="">Flask</a><a href="../flutter/"><img src="../../assets/icons/fw-flutter.svg" width="17" height="17" alt="">Flutter</a><a href="../laravel/"><img src="../../assets/icons/fw-laravel.svg" width="17" height="17" alt="">Laravel</a><a href="../nestjs/"><img src="../../assets/icons/fw-nestjs.svg" width="17" height="17" alt="">NestJS</a><a href="../nextjs/"><img src="../../assets/icons/fw-nextjs.svg" width="17" height="17" alt="">Next.js</a><a href="../nuxt/"><img src="../../assets/icons/fw-nuxt.svg" width="17" height="17" alt="">Nuxt</a><a href="../react/"><img src="../../assets/icons/fw-react.svg" width="17" height="17" alt="">React</a><a href="../rails/"><img src="../../assets/icons/fw-rails.svg" width="17" height="17" alt="">Ruby on Rails</a><a href="../solidjs/"><img src="../../assets/icons/fw-solidjs.svg" width="17" height="17" alt="">SolidJS</a><a href="../spring-boot/"><img src="../../assets/icons/fw-spring-boot.svg" width="17" height="17" alt="">Spring Boot</a><a href="../svelte/"><img src="../../assets/icons/fw-svelte.svg" width="17" height="17" alt="">Svelte</a><a href="../sveltekit/"><img src="../../assets/icons/fw-sveltekit.svg" width="17" height="17" alt="">SvelteKit</a><a href="../vue/"><img src="../../assets/icons/fw-vue.svg" width="17" height="17" alt="">Vue.js</a></details><details data-category="DevOps Tools"><summary>DevOps Tools<span>20</span></summary><a href="../ansible/"><img src="../../assets/icons/ops-ansible.svg" width="17" height="17" alt="">Ansible</a><a href="../argo-cd/"><img src="../../assets/icons/ops-argo-cd.svg" width="17" height="17" alt="">Argo CD</a><a href="../caddy/"><img src="../../assets/icons/ops-caddy.svg" width="17" height="17" alt="">Caddy</a><a href="../circleci/"><img src="../../assets/icons/ops-circleci.svg" width="17" height="17" alt="">CircleCI</a><a href="../docker/"><img src="../../assets/icons/ops-docker.svg" width="17" height="17" alt="">Docker</a><a href="../git/"><img src="../../assets/icons/ops-git.svg" width="17" height="17" alt="">Git</a><a href="../github-actions/"><img src="../../assets/icons/ops-github-actions.svg" width="17" height="17" alt="">GitHub Actions</a><a href="../gitlab-ci/"><img src="../../assets/icons/ops-gitlab-ci.svg" width="17" height="17" alt="">GitLab CI/CD</a><a href="../grafana/"><img src="../../assets/icons/ops-grafana.svg" width="17" height="17" alt="">Grafana</a><a href="../helm/"><img src="../../assets/icons/ops-helm.svg" width="17" height="17" alt="">Helm</a><a href="../jenkins/"><img src="../../assets/icons/ops-jenkins.svg" width="17" height="17" alt="">Jenkins</a><a href="../kubernetes/"><img src="../../assets/icons/ops-kubernetes.svg" width="17" height="17" alt="">Kubernetes</a><a href="../nginx/"><img src="../../assets/icons/ops-nginx.svg" width="17" height="17" alt="">NGINX</a><a href="../opentelemetry/"><img src="../../assets/icons/ops-opentelemetry.svg" width="17" height="17" alt="">OpenTelemetry</a><a href="../opentofu/"><img src="../../assets/icons/ops-opentofu.svg" width="17" height="17" alt="">OpenTofu</a><a href="../podman/"><img src="../../assets/icons/ops-podman.svg" width="17" height="17" alt="">Podman</a><a href="../prometheus/"><img src="../../assets/icons/ops-prometheus.svg" width="17" height="17" alt="">Prometheus</a><a href="../pulumi/"><img src="../../assets/icons/ops-pulumi.svg" width="17" height="17" alt="">Pulumi</a><a href="../terraform/"><img src="../../assets/icons/ops-terraform.svg" width="17" height="17" alt="">Terraform</a><a href="../traefik/"><img src="../../assets/icons/ops-traefik.svg" width="17" height="17" alt="">Traefik</a></details><details data-category="Cloud"><summary>Cloud<span>20</span></summary><a href="../linode/"><img src="../../assets/icons/cl-linode.svg" width="17" height="17" alt="">Akamai Linode</a><a href="../alibaba-cloud/"><img src="../../assets/icons/cl-alibaba-cloud.svg" width="17" height="17" alt="">Alibaba Cloud</a><a href="../aws/"><img src="../../assets/icons/cl-aws.svg" width="17" height="17" alt="">AWS</a><a href="../backblaze/"><img src="../../assets/icons/cl-backblaze.svg" width="17" height="17" alt="">Backblaze B2</a><a href="../cloudflare/"><img src="../../assets/icons/cl-cloudflare.svg" width="17" height="17" alt="">Cloudflare Workers</a><a href="../digitalocean/"><img src="../../assets/icons/cl-digitalocean.svg" width="17" height="17" alt="">DigitalOcean</a><a href="../firebase/"><img src="../../assets/icons/cl-firebase.svg" width="17" height="17" alt="">Firebase Hosting</a><a href="../google-cloud/"><img src="../../assets/icons/cl-google-cloud.svg" width="17" height="17" alt="">Google Cloud</a><a href="../hetzner/"><img src="../../assets/icons/cl-hetzner.svg" width="17" height="17" alt="">Hetzner Cloud</a><a href="../ibm-cloud/"><img src="../../assets/icons/cl-ibm-cloud.svg" width="17" height="17" alt="">IBM Cloud</a><a href="../azure/"><img src="../../assets/icons/cl-azure.svg" width="17" height="17" alt="">Microsoft Azure</a><a href="../netlify/"><img src="../../assets/icons/cl-netlify.svg" width="17" height="17" alt="">Netlify</a><a href="../openstack/"><img src="../../assets/icons/cl-openstack.svg" width="17" height="17" alt="">OpenStack</a><a href="../oracle-cloud/"><img src="../../assets/icons/cl-oracle-cloud.svg" width="17" height="17" alt="">Oracle Cloud Infrastructure</a><a href="../railway/"><img src="../../assets/icons/cl-railway.svg" width="17" height="17" alt="">Railway</a><a href="../render/"><img src="../../assets/icons/cl-render.svg" width="17" height="17" alt="">Render</a><a href="../snowflake/"><img src="../../assets/icons/cl-snowflake.svg" width="17" height="17" alt="">Snowflake</a><a href="../supabase/"><img src="../../assets/icons/cl-supabase.svg" width="17" height="17" alt="">Supabase</a><a href="../vercel/"><img src="../../assets/icons/cl-vercel.svg" width="17" height="17" alt="">Vercel</a><a href="../vultr/"><img src="../../assets/icons/cl-vultr.svg" width="17" height="17" alt="">Vultr</a></details><details data-category="AI Development" open><summary>AI Development<span>25</span></summary><a href="../ai-agents/"><img src="../../assets/icons/cl-ai-agents.svg" width="17" height="17" alt="">AI Agents</a><a href="../ai-coding/"><img src="../../assets/icons/cl-ai-coding.svg" width="17" height="17" alt="">AI-Assisted Coding</a><a href="../claude/"><img src="../../assets/icons/ai-claude.svg" width="17" height="17" alt="">Claude API</a><a href="../claude-code/"><img src="../../assets/icons/ai-claude-code.svg" width="17" height="17" alt="">Claude Code</a><a href="../cursor/"><img src="../../assets/icons/ai-cursor.svg" width="17" height="17" alt="">Cursor</a><a href="../gemini/"><img src="../../assets/icons/ai-gemini.svg" width="17" height="17" alt="">Google Gemini API</a><a href="../gradio/"><img src="../../assets/icons/ai-gradio.svg" width="17" height="17" alt="">Gradio</a><a href="../hugging-face/"><img src="../../assets/icons/ai-hugging-face.svg" width="17" height="17" alt="">Hugging Face Transformers</a><a href="../keras/"><img src="../../assets/icons/ai-keras.svg" width="17" height="17" alt="">Keras</a><a href="../langchain/"><img src="../../assets/icons/ai-langchain.svg" width="17" height="17" alt="">LangChain</a><a href="../langgraph/"><img src="../../assets/icons/ai-langgraph.svg" width="17" height="17" alt="">LangGraph</a><a href="../mlflow/" aria-current="page" class="current"><img src="../../assets/icons/ai-mlflow.svg" width="17" height="17" alt="">MLflow</a><a href="../mcp/"><img src="../../assets/icons/cl-mcp.svg" width="17" height="17" alt="">Model Context Protocol</a><a href="../n8n/"><img src="../../assets/icons/ai-n8n.svg" width="17" height="17" alt="">n8n</a><a href="../ollama/"><img src="../../assets/icons/ai-ollama.svg" width="17" height="17" alt="">Ollama</a><a href="../onnx/"><img src="../../assets/icons/ai-onnx.svg" width="17" height="17" alt="">ONNX Runtime</a><a href="../openai/"><img src="../../assets/icons/ai-openai.svg" width="17" height="17" alt="">OpenAI Responses API</a><a href="../opencv/"><img src="../../assets/icons/ai-opencv.svg" width="17" height="17" alt="">OpenCV</a><a href="../pytorch/"><img src="../../assets/icons/ai-pytorch.svg" width="17" height="17" alt="">PyTorch</a><a href="../qdrant/"><img src="../../assets/icons/ai-qdrant.svg" width="17" height="17" alt="">Qdrant</a><a href="../rag/"><img src="../../assets/icons/cl-rag.svg" width="17" height="17" alt="">Retrieval-Augmented Generation</a><a href="../scikit-learn/"><img src="../../assets/icons/ai-scikit-learn.svg" width="17" height="17" alt="">scikit-learn</a><a href="../streamlit/"><img src="../../assets/icons/ai-streamlit.svg" width="17" height="17" alt="">Streamlit</a><a href="../tensorflow/"><img src="../../assets/icons/ai-tensorflow.svg" width="17" height="17" alt="">TensorFlow</a><a href="../token-efficiency/"><img src="../../assets/icons/cl-token-efficiency.svg" width="17" height="17" alt="">Token Efficiency</a></details></div><div id="topiclinks" hidden><a href="#command-guide">MLflow commands</a><a href="#working-examples">Working examples</a><a href="#requirementstxt">requirements.txt</a><a href="#trackpy">track.py</a><a href="#checkpy">check.py</a><a href="#ref-1-practice-lab">Practice lab</a><a href="#ref-3-mlflow-reference">MLflow reference</a><a href="#ref-4-fluent">Fluent</a><a href="#ref-5-tracking-client">Tracking · Client</a><a href="#ref-6-signature">Signature</a><a href="#ref-7-run">Run</a><a href="#ref-8-artifacts-init">Artifacts · Init</a><a href="#ref-9-model">Model</a><a href="#ref-10-fluent-mlflow">Fluent · Mlflow</a><a href="#ref-11-sources-and-reuse">Sources and reuse</a></div><small role="status" id="none" hidden data-i="noMatches">No matches.</small></aside>
+<div id="paper"><div class="banner">
+<a class="eyebrow" href="../../#cat-10"><img src="../../assets/icons/ai-mlflow.svg" alt="">AI Development</a><h1>MLflow Cheat Sheet<span>.</span></h1>
+<p>Log comparable classifier runs to SQLite, record parameters and find the best validation score.</p>
+<div class="controls"><span class="filetag">HTML</span><a href="README.md"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M10 12.5 8 15l2 2.5" />
+  <path d="m14 12.5 2 2.5-2 2.5" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z" />
+</svg><span data-i="viewSource">View source</span></a><a href="mlflow-cheat-sheet.pdf" download><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <polyline points="7 10 12 15 17 10" />
+  <line x1="12" x2="12" y1="15" y2="3" />
+</svg>PDF</a><a download="mlflow-starter.zip" href="starter.zip">Starter ZIP</a><a href="reference-sources.zip" download>Sources</a><button id="share" data-i="copyLink">Copy link</button><button id="mark">Bookmark</button></div></div>
+
+<div id="docbody" class="markdown-body">
+<!-- POST BODY START -->
+<p>Log comparable classifier runs to SQLite, record parameters and find the best validation score.</p>
+<p>Compare thresholds on the same four labeled examples. Store the results in a local database so a second script can query them. Reserve a separate final evaluation set when choosing a real production threshold.</p>
+<section id="cli-reference"><h2 id="command-guide">MLflow commands</h2><p>Install the full MLflow distribution for SQLite support. The scripts intentionally use disposable databases. The CLI commands below use a separate persistent local database and a new experiment named lab.</p><p>Start in the examples folder from Starter ZIP. Follow the setup steps once, then choose individual Bash commands by task. Check covers diagnostics. Change includes local writes, service actions and inference requests. Remove marks cleanup. Review file paths, permissions and usage costs before running a command.</p><p><a href="https://mlflow.org/docs/latest/api_reference/cli.html">Official reference</a> · 30 commands</p><div class="cli-jump"><a href="#working-examples">3 code examples ↓</a><a href="#cli-group-0">Prepare the workspace</a><a href="#cli-group-1">Run the three included examples</a><a href="#cli-group-2">Tracking and experiments</a><a href="#cli-group-3">Server and lifecycle</a></div><div class="cli-group"><h3 id="cli-group-0">Prepare the workspace</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Use Python 3.12 for the included fixtures. Confirm the interpreter before installing dependencies.</p><pre><code class="language-bash">python --version</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Create a clean environment in the extracted examples folder to avoid dependency conflicts.</p><pre><code class="language-bash">python -m venv .venv</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Select the environment in Bash. Run the remaining Python commands in this shell.</p><pre><code class="language-bash">source .venv/bin/activate</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Verify that the shell resolves Python to the intended virtual environment.</p><pre><code class="language-bash">python -c &#x27;import sys; print(sys.executable)&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Install the direct dependency versions supplied with the examples. Resolve any platform-specific wheel differences before continuing.</p><pre><code class="language-bash">python -m pip install -r requirements.txt</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect the main distribution version, installation path and dependencies.</p><pre><code class="language-bash">python -m pip show mlflow</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Detect inconsistent installed package requirements before importing the library.</p><pre><code class="language-bash">python -m pip check</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Smoke-test the import without making an inference request.</p><pre><code class="language-bash">python -c &#x27;import mlflow; print(&quot;Import OK&quot;)&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Record the full resolved environment in a new file. Review private package URLs before sharing.</p><pre><code class="language-bash">python -m pip freeze &gt; lab-lock.txt</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Compare installed packages with the environment used to reproduce an issue.</p><pre><code class="language-bash">python -m pip list --format=columns</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-1">Run the three included examples</h3><div class="cli-item" data-effect="Change"><p><strong>Change</strong> Check syntax before running the record.py example. This does not execute application logic.</p><pre><code class="language-bash">python -m py_compile record.py</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Track a local experiment. The metric round trip returns 0.875.</p><pre><code class="language-bash">python record.py</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Check syntax before running the compare.py example. This does not execute application logic.</p><pre><code class="language-bash">python -m py_compile compare.py</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Select a run by metric. The best recorded loss is 0.12.</p><pre><code class="language-bash">python compare.py</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Check syntax before running the history.py example. This does not execute application logic.</p><pre><code class="language-bash">python -m py_compile history.py</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Recover the learning curve. Three ordered pairs show loss falling from 1.0 to 0.25.</p><pre><code class="language-bash">python history.py</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-2">Tracking and experiments</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Confirm the CLI is installed in the active Python environment.</p><pre><code class="language-bash">mlflow --version</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Point subsequent commands at a relative SQLite file in the current directory.</p><pre><code class="language-bash">export MLFLOW_TRACKING_URI=sqlite:///lab.db</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect the selected storage scheme without printing credentials.</p><pre><code class="language-bash">python -c &#x27;import mlflow; print(mlflow.get_tracking_uri().split(&quot;:&quot;)[0])&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Create a named experiment in the local backend and record its numeric ID.</p><pre><code class="language-bash">mlflow experiments create --experiment-name lab</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> List visible experiments and their identifiers.</p><pre><code class="language-bash">mlflow experiments search</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Select the existing lab experiment for Python calls that do not override it.</p><pre><code class="language-bash">export MLFLOW_EXPERIMENT_NAME=lab</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Create a persistent run in the selected lab and print its identifier.</p><pre><code class="language-bash">python -c &#x27;import mlflow; r=mlflow.start_run(); mlflow.log_metric(&quot;quality&quot;,.9); print(r.info.run_id); mlflow.end_run()&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Substitute the ID from experiment creation to find recent run IDs.</p><pre><code class="language-bash">mlflow runs list --experiment-id &quot;$EXPERIMENT_ID&quot;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Review the selected run status, parameters and logged metrics.</p><pre><code class="language-bash">mlflow runs describe --run-id &quot;$RUN_ID&quot;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> List the root artifacts for the chosen run without downloading them.</p><pre><code class="language-bash">mlflow artifacts list --run-id &quot;$RUN_ID&quot;</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-3">Server and lifecycle</h3><div class="cli-item" data-effect="Change"><p><strong>Change</strong> Serve the local tracking database on loopback from the same directory.</p><pre><code class="language-bash">mlflow server --backend-store-uri sqlite:///lab.db --host 127.0.0.1 --port 5000</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check that the tracking server responds before configuring clients.</p><pre><code class="language-bash">curl -fsS http://127.0.0.1:5000/health</code></pre></div>
+<div class="cli-item" data-effect="Remove"><p><strong>Remove</strong> Soft-delete a verified test run. This changes visibility and is not storage reclamation.</p><pre><code class="language-bash">mlflow runs delete --run-id &quot;$RUN_ID&quot;</code></pre></div>
+<div class="cli-item" data-effect="Change"><p><strong>Change</strong> Recover the selected soft-deleted run before permanent garbage collection.</p><pre><code class="language-bash">mlflow runs restore --run-id &quot;$RUN_ID&quot;</code></pre></div>
+</div></section>
+<section class="workshop"><h2 id="working-examples">Working examples</h2><p>Extract Starter ZIP and open the examples directory in a terminal. Each file runs independently with the dependencies described here. Use a fresh folder for scripts that write files. Leave RUN_LIVE and RUN_UI unset for the local tests.</p><p><strong>Install in an isolated Python 3.12 environment</strong></p><pre><code class="language-bash">python -m pip install mlflow==3.19.0</code></pre><h3 id="recipe-1">1. Track a local experiment</h3><p>A temporary SQLite backend isolates the experiment from shared infrastructure. Record a parameter and a metric, then fetch the run through its ID to verify persistence.</p><p>Save as <code>record.py</code> and run <code>python record.py</code>.</p><pre><code class="language-python">import tempfile, mlflow
+from pathlib import Path
+
+with tempfile.TemporaryDirectory() as temp:
+    mlflow.set_tracking_uri(&quot;sqlite:///&quot; + str(Path(temp) / &quot;runs.db&quot;))
+    mlflow.set_experiment(&quot;tiny&quot;)
+    with mlflow.start_run() as run:
+        mlflow.log_param(&quot;depth&quot;, 3)
+        mlflow.log_metric(&quot;accuracy&quot;, .875)
+    print(mlflow.get_run(run.info.run_id).data.metrics[&quot;accuracy&quot;])</code></pre><blockquote><p><strong>Expected result</strong> · The metric round trip returns 0.875.</p></blockquote><h3 id="recipe-2">2. Select a run by metric</h3><p>Order results by the metric and restrict the search to the experiment created here. The synthetic validation losses illustrate selection without any model training.</p><p>Save as <code>compare.py</code> and run <code>python compare.py</code>.</p><pre><code class="language-python">from pathlib import Path
+from tempfile import TemporaryDirectory
+from mlflow import MlflowClient
+
+with TemporaryDirectory() as folder:
+    c = MlflowClient(tracking_uri=&quot;sqlite:///&quot; + str(Path(folder) / &quot;lab.db&quot;))
+    exp = c.create_experiment(&quot;validation&quot;)
+    for loss in [.24, .12, .31]:
+        rid = c.create_run(exp).info.run_id
+        c.log_metric(rid, &quot;loss&quot;, loss)
+        c.set_terminated(rid)
+    best = c.search_runs([exp], order_by=[&quot;metrics.loss ASC&quot;], max_results=1)
+    print(best[0].data.metrics)</code></pre><blockquote><p><strong>Expected result</strong> · The best recorded loss is 0.12.</p></blockquote><h3 id="recipe-3">3. Recover the learning curve</h3><p>A run summary returns the latest metric. Fetch the metric history when you need each step, then order by the recorded step explicitly.</p><p>Save as <code>history.py</code> and run <code>python history.py</code>.</p><pre><code class="language-python">from tempfile import TemporaryDirectory
+from pathlib import Path
+from mlflow import MlflowClient
+
+with TemporaryDirectory() as folder:
+    c = MlflowClient(tracking_uri=&quot;sqlite:///&quot; + str(Path(folder) / &quot;lab.db&quot;))
+    rid = c.create_run(c.create_experiment(&quot;history&quot;)).info.run_id
+    for step, loss in enumerate([1., .5, .25]):
+        c.log_metric(rid, &quot;loss&quot;, loss, step=step)
+    c.set_terminated(rid)
+    points = sorted((m.step, m.value) for m in c.get_metric_history(rid, &quot;loss&quot;))
+    assert len(points) == 3
+    print(points)</code></pre><blockquote><p><strong>Expected result</strong> · Three ordered pairs show loss falling from 1.0 to 0.25.</p></blockquote></section>
+<h2 id="quick-reference">Quick reference</h2>
+<table>
+<thead>
+<tr>
+<th>API or concept</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>set_tracking_uri</code></td>
+<td>Choose the tracking backend</td>
+</tr>
+<tr>
+<td><code>set_experiment</code></td>
+<td>Group related runs</td>
+</tr>
+<tr>
+<td><code>start_run</code></td>
+<td>Open a run context</td>
+</tr>
+<tr>
+<td><code>log_param</code></td>
+<td>Record a setting</td>
+</tr>
+<tr>
+<td><code>log_metric</code></td>
+<td>Record a numerical observation</td>
+</tr>
+</tbody></table>
+<h2 id="set-up-the-example">Set up the example</h2>
+<p>Extract the Starter ZIP into a new folder. It contains the files shown below and GUIDE.md. Use Python 3.12 and a separate virtual environment. The activation command below uses a POSIX shell. On Windows PowerShell use <code>.\.venv\Scripts\Activate.ps1</code>.</p>
+<pre><code class="language-bash">python -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+</code></pre>
+<h3 id="requirementstxt">requirements.txt</h3>
+<pre><code class="language-text">mlflow-skinny==3.19.0
+sqlalchemy&gt;=2,&lt;3
+alembic&gt;=1.13,&lt;2
+</code></pre>
+<h2 id="worked-example">Worked example</h2>
+<h3 id="trackpy"><code>track.py</code></h3>
+<pre><code class="language-python">import mlflow
+
+def connect():
+    mlflow.set_tracking_uri("sqlite:///notes.db")
+    return mlflow.set_experiment("threshold-study")
+
+def evaluate(cutoff):
+    cases = [(0.9, 1), (0.7, 0), (0.55, 1), (0.1, 0)]
+    hits = sum((p &gt;= cutoff) == y for p, y in cases)
+    return hits / len(cases)
+
+if __name__ == "__main__":
+    connect()
+    for threshold in (0.5, 0.6, 0.95):
+        with mlflow.start_run(run_name=f"cutoff-{threshold}"):
+            mlflow.log_param("threshold", threshold)
+            mlflow.log_metric("accuracy", evaluate(threshold))
+            mlflow.set_tag("dataset", "toy-v1")
+            print(threshold, evaluate(threshold))
+</code></pre>
+<pre><code class="language-bash">python track.py
+</code></pre>
+<p>Expect accuracies of 0.75, 0.50 and 0.50. Each threshold gets its own run. Repeating the script creates another set of runs without overwriting previous measurements.</p>
+<h2 id="verify-the-result">Verify the result</h2>
+<h3 id="checkpy"><code>check.py</code></h3>
+<pre><code class="language-python">from mlflow import MlflowClient
+from track import connect
+
+experiment = connect()
+client = MlflowClient()
+runs = client.search_runs(
+    [experiment.experiment_id],
+    filter_string="tags.dataset = 'toy-v1'",
+    order_by=["metrics.accuracy DESC"], max_results=1)
+assert runs, "Run track.py first"
+best = runs[0].data
+print(best.params["threshold"], best.metrics["accuracy"])
+assert best.metrics["accuracy"] == 0.75
+</code></pre>
+<pre><code class="language-bash">python check.py
+</code></pre>
+<p>The best threshold is 0.5 on this small fixture. Parameters are stored as strings, while metric values are numeric. Sorting by the metric avoids lexical ordering.</p>
+<h2 id="practice-exercise">Practice exercise</h2>
+<p>Add a recall metric to every run. Check whether choosing the highest recall gives the same preferred threshold as accuracy.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<p><strong>No runs found</strong> — Launch both scripts from the same directory. Relative SQLite paths resolve from the current working directory.</p>
+<p><strong>Runs mixed across datasets</strong> — Change the dataset tag when the input rows change and filter on it in the query.</p>
+<h2 id="official-documentation">Official documentation</h2>
+<p><a href="https://mlflow.org/docs/latest/ml/tracking/">MLflow reference</a></p>
+
+<h2 id="ref-1-practice-lab">Practice lab</h2>
+<h3 id="ref-2-the-best-run-cannot-be-reproduced">The best run cannot be reproduced</h3>
+<p>Store the dataset revision, split seed and threshold beside the metric. Query only runs using the same evaluation set. Recreate the winning settings and compare the underlying predictions before accepting a match on aggregate accuracy.</p>
+<h2 id="ref-3-mlflow-reference">MLflow reference</h2>
+<p>The API notes below are grouped by resource or module. The source links identify the library and version behind each excerpt. Check that version against the dependencies in your project.</p>
+<p>The following sections adapt project documentation. Examples are independent excerpts and may require the surrounding setup in their linked sources.</p>
+<h2 id="ref-4-fluent">Fluent</h2>
+<p><a href="https://pypi.org/project/mlflow-skinny/3.19.0/">Source · mlflow-skinny 3.19.0</a></p>
+<p>Module file · <code>mlflow/tracking/fluent.py</code></p>
+<p><strong><code>set_experiment</code></strong></p>
+<p>Set the given experiment as the active experiment. The experiment must either be specified by name via <code>experiment_name</code> or by ID via <code>experiment_id</code>. The experiment name and ID cannot both be specified.</p>
+<p><code>experiment_name</code> — Case sensitive name of the experiment to be activated.</p>
+<p><code>experiment_id</code> — ID of the experiment to be activated. If an experiment with this ID does not exist, an exception is thrown.</p>
+<p><code>trace_location</code> — Optional UC trace location used to configure the experiment-derived tracing destination. Must be an instance of <code>mlflow.entities.trace_location.UnityCatalog(...)</code>.</p>
+<p><strong><code>set_agent</code></strong></p>
+<p><code>Args</code> — not exist, a new experiment is created. On Databricks, the name must be an absolute workspace path, for example <code>"/Users//my-agent"</code>.</p>
+<p><code>experiment_id</code> — ID of the agent's experiment. Cannot be specified together with <code>name</code>.</p>
+<p><code>trace_location</code> — Optional UC trace location to link to the experiment. Must be an instance of <code>mlflow.entities.trace_location.UnityCatalog(...)</code>. Only supported with a Databricks tracking URI.</p>
+<p><strong><code>ActiveRun</code></strong></p>
+<p>Wrapper around mlflow.entities.Run to enable using Python <code>with</code> syntax.</p>
+<p><strong><code>start_run</code></strong></p>
+<p>Start a new MLflow run, setting it as the active run under which metrics and parameters will be logged. The return value can be used as a context manager within a <code>with</code> block; otherwise, you must call <code>end_run()</code> to terminate the current run.</p>
+<p>If you pass a <code>run_id</code> or the <code>MLFLOW_RUN_ID</code> environment variable is set, <code>start_run</code> attempts to resume a run with the specified run ID and other parameters are ignored. <code>run_id</code> takes precedence over <code>MLFLOW_RUN_ID</code>.</p>
+<p>If resuming an existing run, the run status is set to <code>RunStatus.RUNNING</code>.</p>
+<p>MLflow sets a variety of default tags on the run, as defined in MLflow system tags.</p>
+<p><code>Args</code> — and metrics under that run. The run's end time is unset and its status is set to running, but the run's other attributes (<code>source_version</code>, <code>source_type</code>, etc.) are not changed.</p>
+<p><code>experiment_id</code> — ID of the experiment under which to create the current run (applicable only when <code>run_id</code> is not specified). If <code>experiment_id</code> argument is unspecified, will look for valid experiment in the following order: activated using <code>set_experiment</code>, <code>MLFLOW_EXPERIMENT_NAME</code> environment variable, <code>MLFLOW_EXPERIMENT_ID</code> environment variable, or the default experiment as defined by the tracking server.</p>
+<p><code>run_name</code> — Name of new run, should be a non-empty string. Used only when <code>run_id</code> is unspecified. If a new run is created and <code>run_name</code> is not specified, a random name will be generated for the run.</p>
+<p><code>nested</code> — Controls whether run is nested in parent run. <code>True</code> creates a nested run.</p>
+<p><code>parent_run_id</code> — If specified, the current run will be nested under the run with the specified UUID. The parent run must be in the ACTIVE state.</p>
+<p><code>tags</code> — An optional dictionary of string keys and values to set as tags on the run. If a run is being resumed, these tags are set on the resumed run. If a new run is being created, these tags are set on the new run.</p>
+<p><code>description</code> — An optional string that populates the description box of the run. If a run is being resumed, the description is set on the resumed run. If a new run is being created, the description is set on the new run.</p>
+<p><code>log_system_metrics</code> — bool, defaults to None. If True, system metrics will be logged to MLflow, e.g., cpu/gpu utilization. If None, we will check environment variable <code>MLFLOW_ENABLE_SYSTEM_METRICS_LOGGING</code> to determine whether to log system metrics. System metrics logging is an experimental feature in MLflow 2.8 and subject to change.</p>
+<p><code>description</code> — starting a parent for experiment 7 version tag value: v1 priority tag value: P1 -- child runs: run_id params.child tags.mlflow.runName 0 7d175204675e40328e46d9a6a5a7ee6a yes CHILD_RUN</p>
+<p><strong><code>end_run</code></strong></p>
+<p>End an active MLflow run (if there is one).</p>
+<p><code>run_id</code> — b47ee4563368419880b44ad8535f6371; status: FINISHED -- Active run: None</p>
+<p><strong><code>active_run</code></strong></p>
+<p>Get the currently active <code>Run</code>, or None if no such run exists.</p>
+<p><strong><code>last_active_run</code></strong></p>
+<p>Gets the most recent active run.</p>
+<p><strong><code>get_run</code></strong></p>
+<p>Fetch the run from backend store. The resulting Run contains a collection of run metadata -- RunInfo as well as a collection of run parameters, tags, and metrics -- RunData. It also contains a collection of run inputs (experimental), including information about datasets used by the run -- RunInputs. In the case where multiple metrics with the same key are logged for the run, the RunData contains the most recently logged value at the largest step for each metric.</p>
+<p><code>run_id</code> — Unique identifier for the run.</p>
+<p><strong><code>get_parent_run</code></strong></p>
+<p>Gets the parent run for the given run id if one exists.</p>
+<p><code>run_id</code> — Unique identifier for the child run.</p>
+<p><strong><code>log_param</code></strong></p>
+<p>Log a parameter (e.g. model hyperparameter) under the current run. If no run is active, this method will create a new active run.</p>
+<p><code>Args</code> — (-), periods (.), spaces (), and slashes (/). All backend stores support keys up to length 250, but some may support larger keys.</p>
+<p><code>value</code> — Parameter value, but will be string-ified if not. All built-in backend stores support values up to length 6000, but some may support larger values.</p>
+<p><code>synchronous</code> — <em>Experimental</em> If True, blocks until the parameter is logged successfully. If False, logs the parameter asynchronously and returns a future representing the logging operation. If None, read from environment variable <code>MLFLOW_ENABLE_ASYNC_LOGGING</code>, which defaults to False if not set.</p>
+<p><code>Returns</code> — mlflow.utils.async_logging.run_operations.RunOperations instance that represents future for logging operation.</p>
+<p><strong><code>flush_async_logging</code></strong></p>
+<p>Flush all pending async logging.</p>
+<p><strong><code>flush_artifact_async_logging</code></strong></p>
+<p>Flush all pending artifact async logging.</p>
+<p><strong><code>flush_trace_async_logging</code></strong></p>
+<p>Flush all pending trace async logging.</p>
+<p><code>terminate</code> — If True, shut down the logging threads after flushing.</p>
+<p><strong><code>set_experiment_tag</code></strong></p>
+<p>Set a tag on the current experiment. Value is converted to a string.</p>
+<p><code>Args</code> — periods (.), spaces (), and slashes (/). All backend stores will support keys up to length 250, but some may support larger keys.</p>
+<p><code>value</code> — Tag value, but will be string-ified if not. All backend stores will support values up to length 5000, but some may support larger values.</p>
+<p>with mlflow.start_run(): mlflow.set_experiment_tag("release.version", "2.2.0")</p>
+<p><strong><code>set_tag</code></strong></p>
+<p>Set a tag under the current run. If no run is active, this method will create a new active run.</p>
+<p><code>synchronous</code> — <em>Experimental</em> If True, blocks until the tag is logged successfully. If False, logs the tag asynchronously and returns a future representing the logging operation. If None, read from environment variable <code>MLFLOW_ENABLE_ASYNC_LOGGING</code>, which defaults to False if not set.</p>
+<p><strong><code>log_metric</code></strong></p>
+<p>Log a metric under the current run. If no run is active, this method will create a new active run.</p>
+<p><code>Args</code> — dashes (-), periods (.), spaces (), and slashes (/). All backend stores will support keys up to length 250, but some may support larger keys.</p>
+<p><code>value</code> — Metric value. Note that some special values such as +/- Infinity may be replaced by other values depending on the store. For example, the SQLAlchemy store replaces +/- Infinity with max / min float values. All backend stores will support values up to length 5000, but some may support larger values.</p>
+<p><code>step</code> — Metric step. Defaults to zero if unspecified.</p>
+<p><code>synchronous</code> — <em>Experimental</em> If True, blocks until the metric is logged successfully. If False, logs the metric asynchronously and returns a future representing the logging operation. If None, read from environment variable <code>MLFLOW_ENABLE_ASYNC_LOGGING</code>, which defaults to False if not set.</p>
+<p><code>timestamp</code> — Time when this metric was calculated. Defaults to the current system time.</p>
+<p><code>run_id</code> — If specified, log the metric to the specified run. If not specified, log the metric to the currently active run.</p>
+<p><code>model_id</code> — The ID of the model associated with the metric. If not specified, use the current active model ID set by mlflow.set_active_model. If no active model exists, the models IDs associated with the specified or active run will be used.</p>
+<p><code>dataset</code> — The dataset associated with the metric.</p>
+<p><code>Returns</code> — When <code>synchronous=False</code>, returns <code>RunOperations</code> that represents future for logging operation.</p>
+<p><strong><code>log_metrics</code></strong></p>
+<p>Log multiple metrics for the current run. If no run is active, this method will create a new active run.</p>
+<p><code>Args</code> — values such as +/- Infinity may be replaced by other values depending on the store. For example, sql based store may replace +/- Infinity with max / min float values.</p>
+<p><code>step</code> — A single integer step at which to log the specified Metrics. If unspecified, each metric is logged at step zero.</p>
+<p><code>synchronous</code> — <em>Experimental</em> If True, blocks until the metrics are logged successfully. If False, logs the metrics asynchronously and returns a future representing the logging operation. If None, read from environment variable <code>MLFLOW_ENABLE_ASYNC_LOGGING</code>, which defaults to False if not set.</p>
+<p><code>run_id</code> — Run ID. If specified, log metrics to the specified run. If not specified, log metrics to the currently active run.</p>
+<p><code>timestamp</code> — Time when these metrics were calculated. Defaults to the current system time.</p>
+<p><code>dataset</code> — The dataset associated with the metrics.</p>
+<p><strong><code>log_params</code></strong></p>
+<p>Log a batch of params for the current run. If no run is active, this method will create a new active run.</p>
+<p><code>synchronous</code> — <em>Experimental</em> If True, blocks until the parameters are logged successfully. If False, logs the parameters asynchronously and returns a future representing the logging operation. If None, read from environment variable <code>MLFLOW_ENABLE_ASYNC_LOGGING</code>, which defaults to False if not set.</p>
+<p><code>run_id</code> — Run ID. If specified, log params to the specified run. If not specified, log params to the currently active run.</p>
+<p><strong><code>log_input</code></strong></p>
+<p>Log a dataset used in the current run.</p>
+<p><code>dataset</code> — mlflow.data.dataset.Dataset object to be logged.</p>
+<p><code>context</code> — Context in which the dataset is used. For example: "training", "testing". This will be set as an input tag with key <code>mlflow.data.context</code>.</p>
+<p><code>tags</code> — Tags to be associated with the dataset. Dictionary of tag_key -&gt; tag_value.</p>
+<p><code>model</code> — A mlflow.entities.LoggedModelInput instance to log as input to the run.</p>
+<p><strong><code>log_inputs</code></strong></p>
+<p>Log a batch of datasets used in the current run.</p>
+<p>The lists of <code>datasets</code>, <code>contexts</code>, <code>tags_list</code> must have the same length. The entries in these lists can be <code>None</code>, which represents empty value to the corresponding input.</p>
+<p><code>datasets</code> — List of mlflow.data.dataset.Dataset object to be logged.</p>
+<p><code>contexts</code> — List of context in which the dataset is used. For example: "training", "testing". This will be set as an input tag with key <code>mlflow.data.context</code>.</p>
+<p><code>tags_list</code> — List of tags to be associated with the dataset. Dictionary of tag_key -&gt; tag_value.</p>
+<p><code>models</code> — List of mlflow.entities.LoggedModelInput instance to log as input to the run. Currently only Databricks managed MLflow supports this argument.</p>
+<p><strong><code>set_experiment_tags</code></strong></p>
+<p>Set tags for the current active experiment.</p>
+<p><code>tags</code> — Dictionary containing tag names and corresponding values.</p>
+<p><strong><code>set_tags</code></strong></p>
+<p>Log a batch of tags for the current run. If no run is active, this method will create a new active run.</p>
+<p><code>synchronous</code> — <em>Experimental</em> If True, blocks until tags are logged successfully. If False, logs tags asynchronously and returns a future representing the logging operation. If None, read from environment variable <code>MLFLOW_ENABLE_ASYNC_LOGGING</code>, which defaults to False if not set.</p>
+<p><strong><code>log_artifact</code></strong></p>
+<p>Log a local file or directory as an artifact of the currently active run. If no run is active, this method will create a new active run.</p>
+<p><code>local_path</code> — Path to the file to write.</p>
+<p><code>run_id</code> — If specified, log the artifact to the specified run. If not specified, log the artifact to the currently active run.</p>
+<p><strong><code>log_artifacts</code></strong></p>
+<p>Log all the contents of a local directory as artifacts of the run. If no run is active, this method will create a new active run.</p>
+<p><code>local_dir</code> — Path to the directory of files to write.</p>
+<p><code>run_id</code> — If specified, log the artifacts to the specified run. If not specified, log the artifacts to the currently active run.</p>
+<p><strong><code>log_text</code></strong></p>
+<p>Log text as an artifact.</p>
+<p><code>text</code> — String containing text to log.</p>
+<p><code>artifact_file</code> — The run-relative artifact file path in posixpath format to which the text is saved (e.g. "dir/file.txt").</p>
+<p>with mlflow.start_run(): # Log text to a file under the run's root artifact directory mlflow.log_text("text1", "file1.txt")</p>
+<p><strong><code>log_dict</code></strong></p>
+<p>Log a JSON/YAML-serializable object (e.g. <code>dict</code>) as an artifact. The serialization format (JSON or YAML) is automatically inferred from the extension of <code>artifact_file</code>. If the file extension doesn't exist or match any of [".json", ".yml", ".yaml"], JSON format is used.</p>
+<p><code>artifact_file</code> — The run-relative artifact file path in posixpath format to which the dictionary is saved (e.g. "dir/data.json").</p>
+<p><code>run_id</code> — If specified, log the dictionary to the specified run. If not specified, log the dictionary to the currently active run.</p>
+<p>with mlflow.start_run(): # Log a dictionary as a JSON file under the run's root artifact directory mlflow.log_dict(dictionary, "data.json")</p>
+<p><strong><code>log_stream</code></strong></p>
+<p>Log a binary file-like object (e.g., <code>io.BytesIO</code>) as an artifact.</p>
+<p><code>stream</code> — A binary file-like object supporting <code>.read()</code> method (e.g., <code>io.BytesIO</code>).</p>
+<p><code>artifact_file</code> — The run-relative artifact file path in posixpath format to which the stream content is saved (e.g. "dir/file.bin").</p>
+<p>with mlflow.start_run(): # Log a BytesIO stream bytes_stream = io.BytesIO(b"binary content") mlflow.log_stream(bytes_stream, "binary_file.bin")</p>
+<p><strong><code>log_figure</code></strong></p>
+<p><code>save_kwargs</code> — Additional keyword arguments passed to the method that saves the figure.</p>
+<p>fig, ax = plt.subplots() ax.plot([0, 1], [2, 3])</p>
+<p>with mlflow.start_run(): mlflow.log_figure(fig, "figure.html")</p>
+<p><strong><code>log_image</code></strong></p>
+<p>Time-stepped image logging: Ideal for tracking changes or progressions through iterative processes (e.g., during model training phases).</p>
+<p>Artifact file image logging: Best suited for static image logging where the image is saved directly as a file artifact.</p>
+<p>The following image formats are supported: - <code>numpy.ndarray</code>_ - <code>PIL.Image.Image</code>_</p>
+<p><code>https</code> — - mlflow.Image: An MLflow wrapper around PIL image for convenient image logging.</p>
+<p><code>image</code> — The image object to be logged.</p>
+<p><code>key</code> — Image name for time-stepped image logging. This string may only contain alphanumerics, underscores (_), dashes (-), periods (.), spaces (), and slashes (/).</p>
+<p><code>step</code> — Integer training step (iteration) at which the image was saved. Defaults to 0.</p>
+<p><code>timestamp</code> — Time when this image was saved. Defaults to the current system time.</p>
+<p><code>synchronous</code> — <em>Experimental</em> If True, blocks until the image is logged successfully.</p>
+<p>with mlflow.start_run(): mlflow.log_image(image, key="dogs", step=3)</p>
+<p><strong><code>log_table</code></strong></p>
+<p>Log a table to MLflow Tracking as a JSON artifact. If the artifact_file already exists in the run, the data would be appended to the existing artifact_file.</p>
+<p><code>data</code> — Dictionary or pandas.DataFrame to log.</p>
+<p><code>artifact_file</code> — The run-relative artifact file path in posixpath format to which the table is saved (e.g. "dir/file.json").</p>
+<p><code>run_id</code> — If specified, log the table to the specified run. If not specified, log the table to the currently active run.</p>
+<p><strong><code>load_table</code></strong></p>
+<p>Load a table from MLflow Tracking as a pandas.DataFrame. The table is loaded from the specified artifact_file in the specified run_ids. The extra_columns are columns that are not in the table but are augmented with run information and added to the DataFrame.</p>
+<p><code>Args</code> — table to load (e.g. "dir/file.json").</p>
+<p><code>run_ids</code> — Optional list of run_ids to load the table from. If no run_ids are specified, the table is loaded from all runs in the current experiment.</p>
+<p><code>extra_columns</code> — Optional list of extra columns to add to the returned DataFrame For example, if extra_columns=["run_id"], then the returned DataFrame will have a column named run_id.</p>
+<p><code>Returns</code> — or else throw a MlflowException.</p>
+<p>with mlflow.start_run() as run: # Log the dictionary as a table mlflow.log_table(data=table_dict, artifact_file="qabot_eval_results.json") run_id = run.info.run_id</p>
+<p>with mlflow.start_run(): # Log the dictionary as a table mlflow.log_table(data=table_dict, artifact_file="qabot_eval_results.json")</p>
+<p><strong><code>get_experiment</code></strong></p>
+<p>Retrieve an experiment by experiment_id from the backend store</p>
+<p><code>experiment_id</code> — The string-ified experiment ID returned from <code>create_experiment</code>.</p>
+<p><strong><code>get_experiment_by_name</code></strong></p>
+<p>Retrieve an experiment by experiment name from the backend store</p>
+<p><code>name</code> — The case sensitive experiment name.</p>
+<p><code>Returns</code> — if an experiment with the specified name exists, otherwise None.</p>
+<p><strong><code>search_experiments</code></strong></p>
+<p>Search for experiments that match the specified search query.</p>
+<p><code>Args</code> — defined in mlflow.entities.ViewType.</p>
+<p><code>max_results</code> — If passed, specifies the maximum number of experiments desired. If not passed, all experiments will be returned.</p>
+<p><code>filter_string</code> — Filter query string (e.g., <code>"name = 'my_experiment'"</code>), defaults to searching for all experiments. The following identifiers, comparators, and logical operators are supported.</p>
+<p>Identifiers - <code>name</code>: Experiment name - <code>creation_time</code>: Experiment creation time - <code>last_update_time</code>: Experiment last update time - <code>tags.</code>: Experiment tag. If <code>tag_key</code> contains spaces, it must be wrapped with backticks (e.g., <code>"tags.</code>extra key<code>"</code>).</p>
+<p>Comparators for string attributes and tags - <code>=</code>: Equal to - <code>!=</code>: Not equal to - <code>LIKE</code>: Case-sensitive pattern match - <code>ILIKE</code>: Case-insensitive pattern match</p>
+<p>Logical operators - <code>AND</code>: Combines two sub-queries and returns True if both of them are True.</p>
+<p><strong><code>create_experiment</code></strong></p>
+<p><code>name</code> — The experiment name, must be a non-empty unique string.</p>
+<p><code>artifact_location</code> — The location to store run artifacts. If not provided, the server picks an appropriate default.</p>
+<p><code>tags</code> — An optional dictionary of string keys and values to set as tags on the experiment.</p>
+<p><code>trace_location</code> — Optional UC trace location to link to the experiment. Must be an instance of <code>mlflow.entities.trace_location.UnityCatalog(...)</code>. If <code>table_prefix</code> is not set, it defaults to the experiment ID. Note: call <code>mlflow.set_experiment</code> afterward to activate the experiment and sync the trace provider.</p>
+<p><strong><code>restore_experiment</code></strong></p>
+<p>Restore a deleted experiment unless permanently deleted.</p>
+<p><code>Lifecycle_stage</code> — deleted Last Updated timestamp: 1662004217511 --</p>
+<p><code>Lifecycle_stage</code> — active Last Updated timestamp: 1662004217512</p>
+<p><strong><code>initialize_logged_model</code></strong></p>
+<p>Initialize a LoggedModel. Creates a LoggedModel with status <code>PENDING</code> and no artifacts. You must add artifacts to the model and finalize it to the <code>READY</code> state, for example by calling a flavor-specific <code>log_model()</code> method such as mlflow.pyfunc.log_model().</p>
+<p><code>name</code> — The name of the model. If not specified, a random name will be generated.</p>
+<p><code>source_run_id</code> — The ID of the run that the model is associated with. If unspecified and a run is active, the active run ID will be used.</p>
+<p><code>tags</code> — A dictionary of string keys and values to set as tags on the model.</p>
+<p><code>params</code> — A dictionary of string keys and values to set as parameters on the model.</p>
+<p><code>model_type</code> — The type of the model.</p>
+<p><code>experiment_id</code> — The experiment ID of the experiment to which the model belongs.</p>
+<p><strong><code>create_external_model</code></strong></p>
+<p>Create a new LoggedModel whose artifacts are stored outside of MLflow. This is useful for tracking parameters and performance data (metrics, traces etc.) for a model, application, or generative AI agent that is not packaged using the MLflow Model format.</p>
+<p><code>model_type</code> — The type of the model. This is a user-defined string that can be used to search and compare related models. For example, setting <code>model_type="agent"</code> enables you to easily search for this model and compare it to other models of type <code>"agent"</code> in the future.</p>
+<p><strong><code>log_model_params</code></strong></p>
+<p>Log params to the specified logged model.</p>
+<p><code>params</code> — Params to log on the model.</p>
+<p><code>model_id</code> — ID of the model. If not specified, use the current active model ID.</p>
+<p><strong><code>import_checkpoints</code></strong></p>
+<p>Create external models for all top-level files and directories under the specified checkpoint path.</p>
+<p>This API only supports Databricks runtime currently.</p>
+<p><code>Args</code> — Only Databricks Unity Catalog Volume path is supported for now. It must follows the "/Volumes////" format specified</p>
+<p><code>Note</code> — Each path must be isolated from other models and runs.</p>
+<p><code>source_run_id</code> — ID of the MLflow source run that these checkpoints were trained with. If not provided, uses the current active run if available.</p>
+<p><code>model_prefix</code> — String prefix to prepend to the name of each external model created from each checkpoint. If not provided, no prefix is applied.</p>
+<p><code>overwrite_checkpoints</code> — If True and existing models are found with the same name in the associated experiment, they will be deleted and recreated to point to the latest checkpoint. Defaults to False.</p>
+<p><code>Returns</code> — new created models, otherwise the list contains new created models for the new model names and existing models for the existing model names.</p>
+<h2 id="ref-5-tracking-client">Tracking · Client</h2>
+<p><a href="https://pypi.org/project/mlflow-skinny/3.19.0/">Source · mlflow-skinny 3.19.0</a></p>
+<p>Module file · <code>mlflow/tracking/client.py</code></p>
+<p><strong><code>MlflowClient</code></strong></p>
+<p>This layered structure provides a unified API while preserving independent implementations.</p>
+<p><code>Args</code> — to the service set by <code>mlflow.tracking.set_tracking_uri</code>. See Where Runs Get Recorded for more info.</p>
+<p><code>registry_uri</code> — Address of local or remote model registry server. If not provided, defaults to the service set by <code>mlflow.tracking.set_registry_uri</code>. If no such service was set, defaults to the tracking uri of the client.</p>
+<p><code>workspace_store_uri</code> — Address of the workspace provider backend. Defaults to the tracking URI when unspecified, but can be pointed at a dedicated workspace store.</p>
+<p><strong><code>MlflowClient.get_workspace_store_uri</code></strong></p>
+<p>Return the resolved workspace provider URI. This value is always non-null because <code>resolve_workspace_store_uri()</code> falls back to the tracking URI when no workspace URI is explicitly provided.</p>
+<p><strong><code>MlflowClient.list_workspaces</code></strong></p>
+<p>Return the list of workspaces available to the current user.</p>
+<p><strong><code>MlflowClient.create_workspace</code></strong></p>
+<p>Create a new workspace.</p>
+<p><code>name</code> — The workspace name (alphanumeric, hyphens, underscores only).</p>
+<p><code>description</code> — Optional description of the workspace.</p>
+<p><code>default_artifact_root</code> — Optional artifact root URI; falls back to server default.</p>
+<p><code>trace_archival_config</code> — Optional Python-side grouping for trace archival settings. Use <code>TraceArchivalConfig.location</code> to set the archival storage URI/root and <code>TraceArchivalConfig.retention</code> to set the archived-trace retention duration such as <code>30d</code> or <code>12h</code>. Leave fields as <code>None</code> to omit them from the create request.</p>
+<p><strong><code>MlflowClient.get_workspace</code></strong></p>
+<p>Return metadata for the specified workspace.</p>
+<p><strong><code>MlflowClient.update_workspace</code></strong></p>
+<p>Update metadata for an existing workspace.</p>
+<p><code>name</code> — The name of the workspace to update.</p>
+<p><code>description</code> — New description, or <code>None</code> to leave unchanged.</p>
+<p><code>default_artifact_root</code> — New artifact root URI, empty string to clear, or <code>None</code>.</p>
+<p><code>trace_archival_config</code> — Optional Python-side grouping for trace archival settings. Use <code>TraceArchivalConfig.location</code> to update the archival storage URI/root and <code>TraceArchivalConfig.retention</code> to update the archived-trace retention duration such as <code>30d</code> or <code>12h</code>. Use an empty string to clear an existing value, or leave fields as <code>None</code> to keep the current value unchanged.</p>
+<p><strong><code>MlflowClient.get_metric_history</code></strong></p>
+<p>Return a list of metric objects corresponding to all values logged for a given metric.</p>
+<p><code>run_id</code> — Unique identifier for run.</p>
+<p><code>key</code> — Metric name within the run.</p>
+<p><strong><code>MlflowClient.create_run</code></strong></p>
+<p>Create a mlflow.entities.Run object that can be associated with metrics, parameters, artifacts, etc. Unlike mlflow.projects.run, creates objects but does not run code. Unlike mlflow.start_run, does not change the "active run" used by mlflow.log_param.</p>
+<p><code>start_time</code> — If not provided, use the current timestamp.</p>
+<p><code>tags</code> — A dictionary of key-value pairs that are converted into mlflow.entities.RunTag objects.</p>
+<p><code>run_name</code> — The name of this run.</p>
+<p>Run tags: {'engineering': 'ML Platform'} Experiment id: 0 Run id: 65fb9e2198764354bab398105f2e70c1 Run name: platform-run-24</p>
+<p><strong><code>MlflowClient.register_prompt</code></strong></p>
+<p>Register a new Prompt in the MLflow Prompt Registry.</p>
+<p>A Prompt is a pair of name and template content at minimum. With MLflow Prompt Registry, you can create, manage, and version control prompts with the MLflow's robust model tracking framework.</p>
+<p>If there is no registered prompt with the given name, a new prompt will be created. Otherwise, a new version of the existing prompt will be created.</p>
+<p><strong><code>MlflowClient.search_prompts</code></strong></p>
+<p>Search for prompts in the MLflow Prompt Registry.</p>
+<p>This call returns prompt metadata for prompts that have been marked as prompts (i.e. tagged with <code>mlflow.prompt.is_prompt=true</code>). We can further restrict results via a standard registry filter expression.</p>
+<p>Inspect the returned object's <code>.token</code> attribute to fetch subsequent pages.</p>
+<p><strong><code>MlflowClient.load_prompt</code></strong></p>
+<p>Load a Prompt from the MLflow Prompt Registry.</p>
+<p>The prompt can be specified by name and version, or by URI.</p>
+<p><strong><code>MlflowClient.link_prompt_version_to_run</code></strong></p>
+<p>Link a prompt registered within the MLflow Prompt Registry with an MLflow Run.</p>
+<p>This API is not thread-safe. If you are linking prompts from multiple threads, consider using a lock to ensure that only one thread links a prompt to a run at a time.</p>
+<p><code>prompt</code> — A Prompt object or the prompt URI in the format "prompts:/name/version".</p>
+<p><strong><code>MlflowClient.link_prompt_version_to_model</code></strong></p>
+<p>Link a prompt version to a model.</p>
+<p><code>name</code> — The name of the prompt.</p>
+<p><code>version</code> — The version of the prompt.</p>
+<p><strong><code>MlflowClient.link_prompt_versions_to_trace</code></strong></p>
+<p>Link multiple prompt versions to a trace.</p>
+<p><code>prompt_versions</code> — List of PromptVersion objects to link.</p>
+<p><code>trace_id</code> — Trace ID to link to each prompt version.</p>
+<p><strong><code>MlflowClient.link_traces_to_run</code></strong></p>
+<p>Link multiple traces to a run by creating entity associations.</p>
+<p><code>trace_ids</code> — List of trace IDs to link to the run. Maximum 100 traces allowed.</p>
+<p><strong><code>MlflowClient.unlink_traces_from_run</code></strong></p>
+<p>Unlink multiple traces from a run by removing entity associations.</p>
+<p><code>trace_ids</code> — List of trace IDs to unlink from the run.</p>
+<p><code>run_id</code> — ID of the run to unlink traces from.</p>
+<p><strong><code>MlflowClient.detach_prompt_from_run</code></strong></p>
+<p>Detach a prompt registered within the MLflow Prompt Registry from an MLflow Run.</p>
+<p><code>prompt_uri</code> — The prompt URI in the format "prompts:/name/version".</p>
+<p><strong><code>MlflowClient.list_logged_prompts</code></strong></p>
+<p>List all prompts associated with an MLflow Run.</p>
+<p><strong><code>MlflowClient.set_prompt_alias</code></strong></p>
+<p>Set an alias for a Prompt.</p>
+<p><code>alias</code> — The alias to set for the prompt.</p>
+<p><strong><code>MlflowClient.set_prompt_version_tag</code></strong></p>
+<p>Set a tag on a specific prompt version.</p>
+<p><code>version</code> — The version number of the prompt.</p>
+<p><strong><code>MlflowClient.parse_prompt_uri</code></strong></p>
+<p>Parse prompt URI into prompt name and prompt version. - 'prompts://' -&gt; ('', '') - 'prompts:/@' -&gt; ('', '')</p>
+<p>This method reuses the existing model URI parsing logic with prompts prefix.</p>
+<p><strong><code>MlflowClient.get_trace</code></strong></p>
+<p>Get the trace matching the specified <code>trace_id</code>.</p>
+<p><code>trace_id</code> — String ID of the trace to fetch.</p>
+<p><code>display</code> — If <code>True</code>, display the trace on the notebook.</p>
+<p><code>flush</code> — If <code>True</code>, flush any pending async trace writes before fetching. Useful in tests or scripts where async logging may not have completed. Default to <code>False</code>.</p>
+<p><strong><code>MlflowClient.search_traces</code></strong></p>
+<p>Return traces that match the given list of search expressions within the experiments.</p>
+<p><code>experiment_ids</code> — List of experiment ids to scope the search.</p>
+<p><code>filter_string</code> — A search filter string.</p>
+<p><code>max_results</code> — Maximum number of traces desired.</p>
+<p><code>run_id</code> — A run id to scope the search. When a trace is created under an active run, it will be associated with the run and you can filter on the run id to retrieve the trace.</p>
+<p><code>include_spans</code> — If <code>True</code>, include spans in the returned traces. Otherwise, only the trace metadata is returned, e.g., trace ID, start time, end time, etc, without any spans.</p>
+<p><code>model_id</code> — If specified, return traces associated with the model ID.</p>
+<p><code>locations</code> — A list of locations to search over. To search over experiments, provide a list of experiment IDs. To search over UC tables on databricks, provide a list of locations in the format <code>.</code>.</p>
+<p><code>flush</code> — If <code>True</code>, flush any pending async trace writes before searching. Useful in tests or scripts to ensure all traces are visible. Default to <code>False</code>.</p>
+<p><strong><code>MlflowClient.start_trace</code></strong></p>
+<p>Create a new trace object and start a root span under it.</p>
+<p>This is an imperative API to manually create a new span under a specific trace id and parent span, unlike the higher-level APIs like @mlflow.trace and with mlflow.start_span(), which automatically manage the span lifecycle and parent-child relationship. You only need to call this method when using the start_span() method of MlflowClient to create spans.</p>
+<p>A trace started with this method must be ended by calling <code>MlflowClient().end_trace(trace_id)</code>. Otherwise the trace will be not recorded.</p>
+<p><code>name</code> — The name of the trace (and the root span).</p>
+<p><code>span_type</code> — The type of the span.</p>
+<p><code>inputs</code> — Inputs to set on the root span of the trace.</p>
+<p><code>attributes</code> — A dictionary of attributes to set on the root span of the trace.</p>
+<p><code>tags</code> — A dictionary of tags to set on the trace.</p>
+<p><code>experiment_id</code> — The ID of the experiment to create the trace in. If not provided, MLflow will look for valid experiment in the following order: activated using mlflow.set_experiment(), <code>MLFLOW_EXPERIMENT_NAME</code> environment variable, <code>MLFLOW_EXPERIMENT_ID</code> environment variable, or the default experiment as defined by the tracking server.</p>
+<p><code>start_time_ns</code> — The start time of the trace in nanoseconds since the UNIX epoch.</p>
+<p><code>run_id</code> — The ID of the MLflow run to associate with the trace. If provided, the trace will be linked to this run.</p>
+<p><code>links</code> — A list of Link objects to associate with the root span.</p>
+<p><code>Returns</code> — representing the root span of the trace.</p>
+<p><strong><code>MlflowClient.end_trace</code></strong></p>
+<p>End the trace with the given trace ID. This will end the root span of the trace and log the trace to the backend if configured.</p>
+<p>If any of children spans are not ended, they will be ended forcefully with the status <code>TRACE_STATUS_UNSPECIFIED</code>. If the trace is already ended, this method will have no effect.</p>
+<p><code>trace_id</code> — The ID of the trace to end.</p>
+<p><code>outputs</code> — Outputs to set on the trace.</p>
+<p><code>attributes</code> — A dictionary of attributes to set on the trace. If the trace already has attributes, the new attributes will be merged with the existing ones. If the same key already exists, the new value will overwrite the old one.</p>
+<p><code>status</code> — The status of the trace. This can be a SpanStatus object or a string representing the status code defined in SpanStatusCode e.g. <code>"OK"</code>, <code>"ERROR"</code>. The default status is OK.</p>
+<p><code>end_time_ns</code> — The end time of the trace in nanoseconds since the UNIX epoch.</p>
+<p><strong><code>MlflowClient.start_span</code></strong></p>
+<p>Create a new span and start it without attaching it to the global trace context.</p>
+<p>This is an imperative API to manually create a new span under a specific trace id and parent span, unlike the higher-level APIs like @mlflow.trace decorator and with mlflow.start_span() context manager, which automatically manage the span lifecycle and parent-child relationship.</p>
+<p>This API is useful for the case where the automatic context management is not sufficient, such as callback-based instrumentation where span start and end are not in the same call stack, or multi-threaded applications where the context is not propagated automatically.</p>
+<p>This API requires a parent span ID to be provided explicitly. If you haven't started any span yet, use the start_trace() method to start a new trace and a root span.</p>
+<p>The span created with this method needs to be ended explicitly by calling</p>
+<p><code>the</code> — recorded with the incorrect end time and status <code>TRACE_STATUS_UNSPECIFIED</code>.</p>
+<p>However, the opposite does not work. You cannot use the fluent APIs within the span created by this MlflowClient API. This is because the fluent APIs fetches the current span from the managed context, which is not set by the MLflow Client APIs. Once you create a span with the MLflow Client APIs, all children spans must be created with the MLflow Client APIs. Please be cautious when using this mixed approach, as it can lead to unexpected behavior if not used properly.</p>
+<p><code>name</code> — The name of the span.</p>
+<p>trace_id · The ID of the trace to attach the span to. This is synonym to trace_id in OpenTelemetry.</p>
+<p><code>parent_id</code> — The ID of the parent span. The parent span can be a span created by both fluent APIs like <code>with mlflow.start_span()</code>, and imperative APIs like this.</p>
+<p><code>span_type</code> — The type of the span. Can be either a string or a SpanType enum value.</p>
+<p><code>inputs</code> — Inputs to set on the span.</p>
+<p><code>attributes</code> — A dictionary of attributes to set on the span.</p>
+<p><code>start_time_ns</code> — The start time of the span in nano seconds since the UNIX epoch. If not provided, the current time will be used.</p>
+<p><code>links</code> — A list of Link objects to associate with the span.</p>
+<p><strong><code>MlflowClient.end_span</code></strong></p>
+<p>End the span with the given trace ID and span ID.</p>
+<p><code>span_id</code> — The ID of the span to end.</p>
+<p><code>outputs</code> — Outputs to set on the span.</p>
+<p><code>attributes</code> — A dictionary of attributes to set on the span. If the span already has attributes, the new attributes will be merged with the existing ones. If the same key already exists, the new value will overwrite the old one.</p>
+<p><code>status</code> — The status of the span. This can be a SpanStatus object or a string representing the status code defined in SpanStatusCode e.g. <code>"OK"</code>, <code>"ERROR"</code>. The default status is OK.</p>
+<p><code>end_time_ns</code> — The end time of the span in nano seconds since the UNIX epoch. If not provided, the current time will be used.</p>
+<p><strong><code>MlflowClient.set_trace_tag</code></strong></p>
+<p>Set a tag on the trace with the given trace ID.</p>
+<p>The trace can be an active one or the one that has already ended and recorded in the backend. Below is an example of setting a tag on an active trace. You can replace the <code>trace_id</code> parameter to set a tag on an already ended trace.</p>
+<p><code>trace_id</code> — The ID of the trace to set the tag on.</p>
+<p><code>key</code> — The string key of the tag. Must be at most 250 characters long, otherwise it will be truncated when stored.</p>
+<p><code>value</code> — The string value of the tag. Must be at most 250 characters long, otherwise it will be truncated when stored.</p>
+<p><strong><code>MlflowClient.search_experiments</code></strong></p>
+<p><code>max_results</code> — Maximum number of experiments desired. Certain server backend may apply its own limit.</p>
+<p>mlflow.set_tracking_uri("sqlite:///:memory:") client = mlflow.MlflowClient()</p>
+<p><strong><code>MlflowClient.get_experiment</code></strong></p>
+<p><code>experiment_id</code> — The experiment ID returned from <code>create_experiment</code>.</p>
+<p><strong><code>MlflowClient.get_experiment_by_name</code></strong></p>
+<p><code>name</code> — The experiment name, which is case sensitive.</p>
+<p><strong><code>MlflowClient.create_experiment</code></strong></p>
+<p><code>name</code> — The experiment name, which must be a unique string.</p>
+<p><code>artifact_location</code> — The location to store run artifacts. If not provided, the server picks anappropriate default.</p>
+<p><code>tags</code> — A dictionary of key-value pairs that are converted into mlflow.entities.ExperimentTag objects, set as experiment tags upon experiment creation.</p>
+<p><code>Tags</code> — {'version': 'v1', 'priority': 'P1', 'nlp.framework': 'Spark NLP'}</p>
+<p><strong><code>MlflowClient.restore_experiment</code></strong></p>
+<p><code>Name</code> — New Experiment Experiment Id: 1</p>
+<p><strong><code>MlflowClient.rename_experiment</code></strong></p>
+<p>Update an experiment's name. The new name must be unique.</p>
+<p><code>new_name</code> — The new name for the experiment.</p>
+<p><code>Name</code> — Social Media NLP Experiments</p>
+<p><strong><code>MlflowClient.log_metric</code></strong></p>
+<p>Log a metric against the run ID.</p>
+<p><code>run_id</code> — The run id to which the metric should be logged.</p>
+<p><code>key</code> — Metric name. This string may only contain alphanumerics, underscores (_), dashes (-), periods (.), spaces (), and slashes (/). All backend stores will support keys up to length 250, but some may support larger keys.</p>
+<p><code>value</code> — Metric value. Note that some special values such as +/- Infinity may be replaced by other values depending on the store. For example, the SQLAlchemy store replaces +/- Inf with max / min float values. All backend stores will support values up to length 5000, but some may support larger values.</p>
+<p><code>step</code> — Integer training step (iteration) at which was the metric calculated. Defaults to 0.</p>
+<p><code>dataset_name</code> — The name of the dataset associated with the metric. If specified, <code>dataset_digest</code> must also be provided.</p>
+<p><code>dataset_digest</code> — The digest of the dataset associated with the metric. If specified, <code>dataset_name</code> must also be provided.</p>
+<p><code>model_id</code> — The ID of the model associated with the metric. If not specified, use the current active model ID set by mlflow.set_active_model.</p>
+<p><strong><code>MlflowClient.log_param</code></strong></p>
+<p>Log a parameter (e.g. model hyperparameter) against the run ID.</p>
+<p><code>run_id</code> — The run id to which the param should be logged.</p>
+<p><code>key</code> — Parameter name. This string may only contain alphanumerics, underscores (_), dashes (-), periods (.), spaces (), and slashes (/). All backend stores support keys up to length 250, but some may support larger keys.</p>
+<p><code>Returns</code> — returns an mlflow.utils.async_logging.run_operations.RunOperations instance that represents future for logging operation.</p>
+<p><strong><code>MlflowClient.set_experiment_tag</code></strong></p>
+<p>Set a tag on the experiment with the specified ID. Value is converted to a string.</p>
+<p><code>experiment_id</code> — String ID of the experiment.</p>
+<p><code>key</code> — Name of the tag.</p>
+<p><code>value</code> — Tag value (converted to a string).</p>
+<p><code>Tags</code> — {'nlp.framework': 'Spark NLP'}</p>
+<p><strong><code>MlflowClient.set_tag</code></strong></p>
+<p>Set a tag on the run with the specified ID. Value is converted to a string.</p>
+<p><code>run_id</code> — String ID of the run.</p>
+<p><code>key</code> — Tag name. This string may only contain alphanumerics, underscores (_), dashes (-), periods (.), spaces (), and slashes (/). All backend stores will support keys up to length 250, but some may support larger keys.</p>
+<p><strong><code>MlflowClient.update_run</code></strong></p>
+<p>Update a run with the specified ID to a new status or name.</p>
+<p><code>run_id</code> — The ID of the Run to update.</p>
+<p><code>status</code> — The new status of the run to set, if specified. At least one of <code>status</code> or <code>name</code> should be specified.</p>
+<p><code>name</code> — The new name of the run to set, if specified. At least one of <code>name</code> or <code>status</code> should be specified.</p>
+<p><strong><code>MlflowClient.log_batch</code></strong></p>
+<p>Log multiple metrics, params, and/or tags.</p>
+<p><code>metrics</code> — If provided, List of Metric(key, value, timestamp) instances.</p>
+<p><code>params</code> — If provided, List of Param(key, value) instances.</p>
+<p><code>tags</code> — If provided, List of RunTag(key, value) instances.</p>
+<p><strong><code>MlflowClient.log_inputs</code></strong></p>
+<p>Log one or more dataset inputs to a run.</p>
+<p><code>datasets</code> — List of mlflow.entities.DatasetInput instances to log.</p>
+<p><code>models</code> — List of mlflow.entities.LoggedModelInput instances to log.</p>
+<p><strong><code>MlflowClient.log_artifact</code></strong></p>
+<p>Write a local file or directory to the remote <code>artifact_uri</code>.</p>
+<p><code>run_id</code> — String ID of run.</p>
+<p><code>local_path</code> — Path to the file or directory to write.</p>
+<p><strong><code>MlflowClient.log_artifacts</code></strong></p>
+<p>Write a directory of files to the remote <code>artifact_uri</code>.</p>
+<p><strong><code>MlflowClient.log_dict</code></strong></p>
+<p>Log a JSON/YAML-serializable object (e.g. <code>dict</code>) as an artifact. The serialization format (JSON or YAML) is automatically inferred from the extension of <code>artifact_file</code>. If the file extension doesn't exist or match any of [".json", ".yml", ".yaml"], JSON format is used, and we stringify objects that can't be JSON-serialized.</p>
+<p><strong><code>MlflowClient.load_table</code></strong></p>
+<p><code>experiment_id</code> — The experiment ID to load the table from.</p>
+<p><code>artifact_file</code> — The run-relative artifact file path in posixpath format to which table to load (e.g. "dir/file.json").</p>
+<p><strong><code>MlflowClient.list_artifacts</code></strong></p>
+<p>List the artifacts for a run.</p>
+<p><code>run_id</code> — The run to list artifacts from.</p>
+<p><code>path</code> — The run's relative artifact path to list from. By default it is set to None or the root artifact path.</p>
+<p><strong><code>MlflowClient.download_artifacts</code></strong></p>
+<p>Download an artifact file or directory from a run to a local directory if applicable, and return a local path for it.</p>
+<p><code>run_id</code> — The run to download artifacts from.</p>
+<p><code>path</code> — Relative source path to the desired artifact.</p>
+<p><code>dst_path</code> — Absolute path of the local filesystem destination directory to which to download the specified artifacts. This directory must already exist. If unspecified, the artifacts will either be downloaded to a new uniquely-named directory on the local filesystem or will be returned directly in the case of the LocalArtifactRepository. The artifact keeps its path relative to the run's artifact root, so <code>a/b.txt</code> is downloaded to <code>/a/b.txt</code>.</p>
+<p>Artifacts downloaded in: /tmp/artifact_downloads/features</p>
+<p><strong><code>MlflowClient.set_terminated</code></strong></p>
+<p>Set a run's status to terminated.</p>
+<p><code>run_id</code> — The ID of the run to terminate.</p>
+<p><code>status</code> — A string value of mlflow.entities.RunStatus. Defaults to "FINISHED".</p>
+<p><code>end_time</code> — If not provided, defaults to the current time.</p>
+<p><strong><code>MlflowClient.restore_run</code></strong></p>
+<p><code>run_id</code> — The unique run id to restore.</p>
+<p><strong><code>MlflowClient.search_runs</code></strong></p>
+<p><code>experiment_ids</code> — List of experiment IDs, or a single int or string id.</p>
+<p><code>max_results</code> — Maximum number of runs desired.</p>
+<p><strong><code>MlflowClient.create_registered_model</code></strong></p>
+<p>Create a new registered model in backend store.</p>
+<p><code>name</code> — Name of the new model. This is expected to be unique in the backend store.</p>
+<p><code>tags</code> — A dictionary of key-value pairs that are converted into mlflow.entities.model_registry.RegisteredModelTag objects.</p>
+<p><code>description</code> — Description of the model.</p>
+<p><code>deployment_job_id</code> — Optional deployment job ID.</p>
+<p>mlflow.set_tracking_uri("sqlite:///mlruns.db") client = MlflowClient() client.create_registered_model(name, tags, desc) print_registered_model_info(client.get_registered_model(name))</p>
+<p><code>description</code> — This sentiment analysis model classifies the tone-happy, sad, angry.</p>
+<p><strong><code>MlflowClient.rename_registered_model</code></strong></p>
+<p>Update registered model name.</p>
+<p><code>name</code> — Name of the registered model to update.</p>
+<p><code>new_name</code> — New proposed name for the registered model.</p>
+<p><strong><code>MlflowClient.update_registered_model</code></strong></p>
+<p>Updates metadata for RegisteredModel entity. Input field <code>description</code> should be non-None. Backend raises exception if a registered model with given name does not exist.</p>
+<p>mlflow.set_tracking_uri("sqlite:///mlruns.db") client = MlflowClient() client.create_registered_model(name, tags, desc) print_registered_model_info(client.get_registered_model(name)) print("--")</p>
+<p><code>description</code> — This sentiment analysis model classifies tweets' tone: happy, sad, angry.</p>
+<p><strong><code>MlflowClient.search_registered_models</code></strong></p>
+<p>Search for registered models in backend that satisfy the filter criteria.</p>
+<p>Identifiers - <code>name</code>: registered model name. - <code>tags.</code>: registered model tag. If <code>tag_key</code> contains spaces, it must be wrapped with backticks (e.g., "tags.<code>extra key</code>").</p>
+<p>Comparators - <code>=</code>: Equal to. - <code>!=</code>: Not equal to. - <code>LIKE</code>: Case-sensitive pattern match. - <code>ILIKE</code>: Case-insensitive pattern match.</p>
+<h2 id="ref-6-signature">Signature</h2>
+<p><a href="https://pypi.org/project/mlflow-skinny/3.19.0/">Source · mlflow-skinny 3.19.0</a></p>
+<p>Module file · <code>mlflow/models/signature.py</code></p>
+<p><strong><code>ModelSignature</code></strong></p>
+<p>ModelSignature specifies schema of model's inputs, outputs and params.</p>
+<p>ModelSignature can be inferred from training dataset, model predictions using and params for inference, or constructed by hand by passing an input and output Schema, and params ParamSchema.</p>
+<p><strong><code>ModelSignature.to_dict</code></strong></p>
+<p>Serialize into a 'jsonable' dictionary.</p>
+<p>Input and output schema are represented as json strings. This is so that the representation is compact when embedded in an MLmodel yaml file.</p>
+<p><strong><code>ModelSignature.from_dict</code></strong></p>
+<p>Deserialize from dictionary representation.</p>
+<p><strong><code>infer_signature</code></strong></p>
+<p>Infer an MLflow model signature from the training data (input), model predictions (output) and parameters (for inference).</p>
+<p>The signature represents model input and output as data frames with (optionally) named columns and data type specified as one of types defined in mlflow.types.DataType. It also includes parameters schema for inference,. This method will raise an exception if the user data contains incompatible types or is not passed in one of the supported formats listed below.</p>
+<p>The input should be one of these: - pandas.DataFrame - pandas.Series - dictionary of { name -&gt; numpy.ndarray} - numpy.ndarray - pyspark.sql.DataFrame - scipy.sparse.csr_matrix - scipy.sparse.csc_matrix - dictionary / list of dictionaries of JSON-convertible types</p>
+<p>The element types should be mappable to one of mlflow.types.DataType.</p>
+<p>For pyspark.sql.DataFrame inputs, columns of type DateType and TimestampType are both inferred as type datetime, which is coerced to TimestampType at inference.</p>
+<p><code>model_input</code> — Valid input to the model. E.g. (a subset of) the training dataset.</p>
+<p><code>model_output</code> — Valid model output. E.g. Model predictions for the (subset of) training dataset.</p>
+<p><code>params</code> — Valid parameters for inference. It should be a dictionary of parameters that can be set on the model during inference by passing <code>params</code> to pyfunc <code>predict</code> method.</p>
+<p><strong><code>set_signature</code></strong></p>
+<p>Sets the model signature for specified model artifacts.</p>
+<p>The process involves downloading the MLmodel file in the model artifacts (if it's non-local), updating its model signature, and then overwriting the existing MLmodel file. Should the artifact repository associated with the model artifacts disallow overwriting, this function will fail.</p>
+<p>Furthermore, as model registry artifacts are read-only, model artifacts located in the model registry and represented by <code>models:/</code> URI schemes are not compatible with this API. To set a signature on a model version, first load the source model artifacts. Following this, generate a new model version using the loaded model artifacts and a corresponding signature.</p>
+<p>Please note that model URIs with the <code>models://</code> scheme are not supported.</p>
+<p><code>signature</code> — ModelSignature to set on the model.</p>
+<h2 id="ref-7-run">Run</h2>
+<p><a href="https://pypi.org/project/mlflow-skinny/3.19.0/">Source · mlflow-skinny 3.19.0</a></p>
+<p>Module file · <code>mlflow/entities/run.py</code></p>
+<p><strong><code>Run.info</code></strong></p>
+<p>The run metadata, such as the run id, start time, and status.</p>
+<p><strong><code>Run.data</code></strong></p>
+<p>The run data, including metrics, parameters, and tags.</p>
+<p><strong><code>Run.inputs</code></strong></p>
+<p>The run inputs, including dataset inputs.</p>
+<p><strong><code>Run.outputs</code></strong></p>
+<p>The run outputs, including model outputs.</p>
+<h2 id="ref-8-artifacts-init">Artifacts · Init</h2>
+<p><a href="https://pypi.org/project/mlflow-skinny/3.19.0/">Source · mlflow-skinny 3.19.0</a></p>
+<p>Module file · <code>mlflow/artifacts/__init__.py</code></p>
+<p><strong><code>download_artifacts</code></strong></p>
+<p>Download an artifact file or directory to a local directory.</p>
+<p>Exactly one of <code>artifact_uri</code> or <code>run_id</code> must be specified.</p>
+<p><code>run_id</code> — ID of the MLflow Run containing the artifacts. Exactly one of <code>run_id</code> or <code>artifact_uri</code> must be specified.</p>
+<p><code>artifact_path</code> — (For use with <code>run_id</code>) If specified, a path relative to the MLflow Run's root directory containing the artifacts to download.</p>
+<p><code>dst_path</code> — Path of the local filesystem destination directory to which to download the specified artifacts. If the directory does not exist, it is created. If unspecified, the artifacts are downloaded to a new uniquely-named directory on the local filesystem, unless the artifacts already exist on the local filesystem, in which case their local path is returned directly. When <code>run_id</code> is specified, artifacts keep their path relative to the run's artifact root, so <code>artifact_path="a/b.txt"</code> is downloaded to <code>/a/b.txt</code>.</p>
+<p><code>tracking_uri</code> — The tracking URI to be used when downloading artifacts.</p>
+<p><code>registry_uri</code> — The registry URI to be used when downloading artifacts.</p>
+<p><strong><code>list_artifacts</code></strong></p>
+<p>List artifacts at the specified URI.</p>
+<p><code>Args</code> — <code>"runs:/500cf58bee2b40a4a82861cc31a617b1/my_model.pkl"</code>, <code>"models:/my_model/Production"</code>, or <code>"s3://my_bucket/my/file.txt"</code>. Exactly one of <code>artifact_uri</code> or <code>run_id</code> must be specified.</p>
+<p><code>artifact_path</code> — (For use with <code>run_id</code>) If specified, a path relative to the MLflow Run's root directory containing the artifacts to list.</p>
+<p><code>tracking_uri</code> — The tracking URI to be used when list artifacts.</p>
+<p><strong><code>load_text</code></strong></p>
+<p>Loads the artifact contents as a string.</p>
+<p>with mlflow.start_run() as run: artifact_uri = run.info.artifact_uri mlflow.log_text("This is a sentence", "file.txt") file_content = mlflow.artifacts.load_text(artifact_uri + "/file.txt") print(file_content)</p>
+<p>This is a sentence</p>
+<p><strong><code>load_dict</code></strong></p>
+<p>Loads the artifact contents as a dictionary.</p>
+<p>with mlflow.start_run() as run: artifact_uri = run.info.artifact_uri mlflow.log_dict({"mlflow-version": "0.28", "n_cores": "10"}, "config.json") config_json = mlflow.artifacts.load_dict(artifact_uri + "/config.json") print(config_json)</p>
+<p><strong><code>load_image</code></strong></p>
+<p>Loads artifact contents as a <code>PIL.Image.Image</code> object</p>
+<h2 id="ref-9-model">Model</h2>
+<p><a href="https://pypi.org/project/mlflow-skinny/3.19.0/">Source · mlflow-skinny 3.19.0</a></p>
+<p>Module file · <code>mlflow/models/model.py</code></p>
+<p><strong><code>ModelInfo</code></strong></p>
+<p>The metadata of a logged MLflow Model.</p>
+<p><strong><code>ModelInfo.artifact_path</code></strong></p>
+<p>Run relative path identifying the logged model.</p>
+<p><strong><code>ModelInfo.flavors</code></strong></p>
+<p>A dictionary mapping the flavor name to how to serve the model as that flavor.</p>
+<p><strong><code>ModelInfo.model_uri</code></strong></p>
+<p>The <code>model_uri</code> of the logged model in the format <code>'runs://'</code>.</p>
+<p><strong><code>ModelInfo.model_uuid</code></strong></p>
+<p>The <code>model_uuid</code> of the logged model, e.g., <code>'39ca11813cfc46b09ab83972740b80ca'</code>.</p>
+<p><strong><code>ModelInfo.run_id</code></strong></p>
+<p>The <code>run_id</code> associated with the logged model, e.g., <code>'8ede7df408dd42ed9fc39019ef7df309'</code></p>
+<p><strong><code>ModelInfo.saved_input_example_info</code></strong></p>
+<p>A dictionary that contains the metadata of the saved input example, e.g., <code>{"artifact_path": "input_example.json", "type": "dataframe", "pandas_orient": "split"}</code>.</p>
+<p><strong><code>ModelInfo.signature</code></strong></p>
+<p>A ModelSignature that describes the model input and output.</p>
+<p><strong><code>ModelInfo.utc_time_created</code></strong></p>
+<p>The UTC time that the logged model is created, e.g., <code>'2022-01-12 05:17:31.634689'</code>.</p>
+<p><strong><code>ModelInfo.mlflow_version</code></strong></p>
+<p>Version of MLflow used to log the model</p>
+<p><strong><code>ModelInfo.env_vars</code></strong></p>
+<p>Environment variables used during the model logging process.</p>
+<p><strong><code>ModelInfo.metadata</code></strong></p>
+<p>User defined metadata added to the model.</p>
+<p><strong><code>ModelInfo.prompts</code></strong></p>
+<p>A list of prompt URIs associated with the model.</p>
+<p><strong><code>ModelInfo.registered_model_version</code></strong></p>
+<p>The registered model version, if the model is registered.</p>
+<p><strong><code>ModelInfo.model_id</code></strong></p>
+<p>The model ID of the logged model.</p>
+<p><strong><code>ModelInfo.metrics</code></strong></p>
+<p>Returns the metrics of the logged model.</p>
+<p><strong><code>ModelInfo.params</code></strong></p>
+<p>Returns the parameters of the logged model.</p>
+<p><strong><code>ModelInfo.tags</code></strong></p>
+<p>Returns the tags of the logged model.</p>
+<p><strong><code>ModelInfo.creation_timestamp</code></strong></p>
+<p>Returns the creation timestamp of the logged model.</p>
+<p><strong><code>ModelInfo.name</code></strong></p>
+<p>Returns the name of the logged model.</p>
+<p><strong><code>Model</code></strong></p>
+<p>An MLflow Model that can support multiple model flavors. Provides APIs for implementing new Model flavors.</p>
+<p><strong><code>Model.get_input_schema</code></strong></p>
+<p>Retrieves the input schema of the Model iff the model was saved with a schema definition.</p>
+<p><strong><code>Model.get_output_schema</code></strong></p>
+<p>Retrieves the output schema of the Model iff the model was saved with a schema definition.</p>
+<p><strong><code>Model.get_params_schema</code></strong></p>
+<p>Retrieves the parameters schema of the Model iff the model was saved with a schema definition.</p>
+<p><strong><code>Model.get_serving_input</code></strong></p>
+<p>Load serving input example from a model directory. Returns None if there is no serving input example.</p>
+<p><code>path</code> — Path to the model directory.</p>
+<p><strong><code>Model.load_input_example</code></strong></p>
+<p>Load the input example saved along a model. Returns None if there is no example metadata (i.e. the model was saved without example). Raises FileNotFoundError if there is model metadata but the example file is missing.</p>
+<p><code>Args</code> — e.g. models:///, runs:// or /path/to/model</p>
+<p><strong><code>Model.load_input_example_params</code></strong></p>
+<p>Load the params of input example saved along a model. Returns None if there are no params in the input_example.</p>
+<p><strong><code>Model.add_flavor</code></strong></p>
+<p>Add an entry for how to serve the model in a given format.</p>
+<p><strong><code>Model.metadata</code></strong></p>
+<p>Custom metadata dictionary passed to the model and stored in the MLmodel file.</p>
+<p><strong><code>Model.signature</code></strong></p>
+<p>An optional definition of the expected inputs to and outputs from a model object, defined with both field names and data types. Signatures support both column-based and tensor-based inputs and outputs.</p>
+<p><strong><code>Model.model_size_bytes</code></strong></p>
+<p>An optional integer that represents the model size in bytes</p>
+<p><strong><code>Model.resources</code></strong></p>
+<p>An optional dictionary that contains the resources required to serve the model.</p>
+<p><strong><code>Model.auth_policy</code></strong></p>
+<p>An optional dictionary that contains the auth policy required to serve the model.</p>
+<p><strong><code>Model.inference</code></strong></p>
+<p>The <code>inference</code> section of the MLmodel file: facts about the saved model artifact that MLflow records and that the serving system, not the model, reads. It is currently used only by Databricks Model Serving.</p>
+<p>A model may be batched only if <code>inference"batchable"</code> is <code>True</code>. Anything else, including <code>None</code> for models logged without it, means "do not batch".</p>
+<p><strong><code>Model.get_model_info</code></strong></p>
+<p>Create a ModelInfo instance that contains the model metadata.</p>
+<p><strong><code>Model.to_dict</code></strong></p>
+<p>Serialize the model to a dictionary.</p>
+<p><strong><code>Model.to_yaml</code></strong></p>
+<p>Write the model as yaml string.</p>
+<p><strong><code>Model.to_json</code></strong></p>
+<p>Write the model as json.</p>
+<p><strong><code>Model.save</code></strong></p>
+<p>Write the model as a local YAML file.</p>
+<p><strong><code>Model.load</code></strong></p>
+<p>Load a model from its YAML representation.</p>
+<p><code>Args</code> — representation of the Model object or to the directory containing the MLmodel YAML file representation.</p>
+<p>from mlflow.models import Model</p>
+<p><strong><code>Model.log</code></strong></p>
+<p>Log model using supplied flavor module. If no run is active, this method will create a new active run.</p>
+<p><code>flavor</code> — Flavor module to save the model with. The module must have the <code>save_model</code> function that will persist the model as a valid MLflow model.</p>
+<p><code>registered_model_name</code> — If given, create a model version under <code>registered_model_name</code>, also creating a registered model if one with the given name does not exist.</p>
+<p><code>await_registration_for</code> — Number of seconds to wait for the model version to finish being created and is in <code>READY</code> status. By default, the function waits for five minutes. Specify 0 or None to skip waiting.</p>
+<p><code>run_id</code> — The run ID to associate with this model.</p>
+<p><code>name</code> — The name of the model.</p>
+<p><code>kwargs</code> — Extra args passed to the model flavor.</p>
+<p><code>Returns</code> — metadata of the logged model.</p>
+<p><strong><code>get_model_info</code></strong></p>
+<p>Get metadata for the specified model, such as its input/output signature.</p>
+<p><strong><code>update_model_requirements</code></strong></p>
+<p>Add or remove requirements from a model's conda.yaml and requirements.txt files.</p>
+<p>The process involves downloading these two files from the model artifacts (if they're non-local), updating them with the specified requirements, and then overwriting the existing files. Should the artifact repository associated with the model artifacts disallow overwriting, this function will fail.</p>
+<p>Note that model registry URIs (i.e. URIs in the form <code>models:/</code>) are not supported, as artifacts in the model registry are intended to be read-only.</p>
+<p>If adding requirements, the function will overwrite any existing requirements that overlap, or else append the new requirements to the existing list.</p>
+<p>If removing requirements, the function will ignore any version specifiers, and remove all the specified package names. Any requirements that are not found in the existing files will be ignored.</p>
+<p><code>operation</code> — The operation to perform. Must be one of "add" or "remove".</p>
+<p><code>requirement_list</code> — A list of requirements to add or remove from the model. For example: ["numpy==1.20.3", "pandas&gt;=1.3.3"]</p>
+<p><strong><code>set_model</code></strong></p>
+<p>When logging model as code, this function can be used to set the model object to be logged.</p>
+<p><code>Args</code> — - A Python function or callable object. - A Langchain model or path to a Langchain model. - A Llama Index model or path to a Llama Index model.</p>
+<h2 id="ref-10-fluent-mlflow">Fluent · Mlflow</h2>
+<p><a href="https://pypi.org/project/mlflow-skinny/3.19.0/">Source · mlflow-skinny 3.19.0</a></p>
+<p>Module file · <code>mlflow/tracing/fluent.py</code></p>
+<p><strong><code>trace</code></strong></p>
+<p>A decorator that creates a new span for the decorated function.</p>
+<p>When you decorate a function with this @mlflow.trace() decorator, a span will be created for the scope of the decorated function. The span will automatically capture the input and output of the function. When it is applied to a method, it doesn't capture the <code>self</code> argument. Any exception raised within the function will set the span status to <code>ERROR</code> and detailed information such as exception message and stacktrace will be recorded to the <code>attributes</code> field of the span.</p>
+<p>This is equivalent to doing the following using the mlflow.start_span context manager, but requires less boilerplate code.</p>
+<p>For more examples of using the @mlflow.trace decorator, including streaming/async handling, see the MLflow Tracing documentation.</p>
+<p>The @mlflow.trace decorator is useful when you want to trace a function defined by yourself. However, you may also want to trace a function in external libraries. In such case, you can use this <code>mlflow.trace()</code> function to directly wrap the function, instead of using as the decorator. This will create the exact same span as the one created by the decorator i.e. captures information from the function call.</p>
+<p>mlflow.trace(math.factorial)(5)</p>
+<p><code>func</code> — The function to be decorated. Must not be provided when using as a decorator.</p>
+<p><code>name</code> — The name of the span. If not provided, the name of the function will be used.</p>
+<p><code>output_reducer</code> — A function that reduces the outputs of the generator function into a single value to be set as the span output.</p>
+<p><code>trace_destination</code> — The destination to log the trace to, such as MLflow Experiment. If not provided, the destination will be an active MLflow experiment or an destination set by the mlflow.tracing.set_destination function. This parameter should only be used for root span and setting this for non-root spans will be ignored with a warning.</p>
+<p><code>sampling_ratio_override</code> — The sampling ratio override for this specific function. Must be between 0.0 and 1.0. If provided, this overrides the global <code>MLFLOW_TRACE_SAMPLING_RATIO</code> setting. A value of 1.0 means all traces are sampled, 0.5 means 50% are sampled, and 0.0 means no traces are sampled. If not provided (None), the global sampling ratio is used. Note: This only applies to root spans; nested calls always trace if the parent is traced.</p>
+<p><code>log_level</code> — Optional severity level to attach to the span. Accepts a SpanLogLevel or its name (e.g. <code>"INFO"</code>, <code>"DEBUG"</code>). If not provided, the span level is resolved from the span type at end time.</p>
+<p><code>description</code> — An optional human-readable description of the span.</p>
+<p><strong><code>start_span</code></strong></p>
+<p>Context manager to create a new span and start it as the current span in the context.</p>
+<p>This context manager automatically manages the span lifecycle and parent-child relationships. The span will be ended when the context manager exits. Any exception raised within the context manager will set the span status to <code>ERROR</code>, and detailed information such as exception message and stacktrace will be recorded to the <code>attributes</code> field of the span. New spans can be created within the context manager, then they will be assigned as child spans.</p>
+<p>with mlflow.start_span("my_span") as span: x = 1 y = 2 span.set_inputs({"x": x, "y": y})</p>
+<p>span.set_outputs(z) span.set_attribute("key", "value") # do something</p>
+<p>When this context manager is used in the top-level scope, i.e. not within another span context, the span will be treated as a root span. The root span doesn't have a parent reference and the entire trace will be logged when the root span is ended.</p>
+<p>If you want more explicit control over the trace lifecycle, you can use the <code>mlflow.start_span_no_context()</code> API. It provides lower level to start spans and control the parent-child relationships explicitly. However, it is generally recommended to use this context manager as long as it satisfies your requirements, because it requires less boilerplate code and is less error-prone.</p>
+<p>The context manager doesn't propagate the span context across threads by default. see Multi Threading for how to propagate the span context across threads.</p>
+<p><code>run_id</code> — The ID of the MLflow run to associate with the trace. This parameter is only applied when creating a root span. If provided without an explicit <code>trace_destination</code>, the trace will be logged to the run's experiment. If an active MLflow run is already set via <code>mlflow.start_run()</code>, this parameter takes precedence over the active run.</p>
+<p><strong><code>start_span_no_context</code></strong></p>
+<p>Start a span without attaching it to the global tracing context.</p>
+<p>This is useful when you want to create a span without automatically linking with a parent span and instead manually manage the parent-child relationships.</p>
+<p>The span started with this function must be ended manually using the <code>end()</code> method of the span object.</p>
+<p><code>parent_span</code> — The parent span to link with. If None, the span will be treated as a root span.</p>
+<p><code>inputs</code> — The input data for the span.</p>
+<p><code>metadata</code> — A dictionary of metadata to set on the trace.</p>
+<p><code>experiment_id</code> — The experiment ID to associate with the trace. If not provided, the current active experiment will be used.</p>
+<p><code>start_time_ns</code> — The start time of the span in nanoseconds. If not provided, the current time will be used.</p>
+<p><strong><code>get_trace</code></strong></p>
+<p>Get a trace by the given request ID if it exists.</p>
+<p>This function retrieves the trace from the in-memory buffer first, and if it doesn't exist, it fetches the trace from the tracking store. If the trace is not found in the tracking store, it returns None.</p>
+<p><code>trace_id</code> — The ID of the trace.</p>
+<p><code>silent</code> — If True, suppress the warning message when the trace is not found. The API will return None without any warning. Default to False.</p>
+<p><code>flush</code> — If True and the trace is not found, flush any pending async trace writes and retry. Useful in tests or scripts where async logging may not have completed. Default to False.</p>
+<p>with mlflow.start_span(name="span") as span: span.set_attribute("key", "value")</p>
+<p><strong><code>search_traces</code></strong></p>
+<p>If expected number of search results is large, consider using the <code>MlflowClient.search_traces</code> API directly to paginate through the results. This function returns all results in memory and may not be suitable for large result sets.</p>
+<p><code>max_results</code> — Maximum number of traces desired. If None, all traces matching the search expressions will be returned.</p>
+<p><code>extract_fields</code> — This parameter is deprecated and will be removed in a future version.</p>
+<p>Specify fields to extract from traces using the format <code>"span_name.[inputs|outputs].field_name"</code> or <code>"span_name.[inputs|outputs]"</code>.</p>
+<p>This parameter is only supported when the return type is set to "pandas".</p>
+<p>For instance, <code>"predict.outputs.result"</code> retrieves the output <code>"result"</code> field from a span named <code>"predict"</code>, while <code>"predict.outputs"</code> fetches the entire outputs dictionary, including keys <code>"result"</code> and <code>"explanation"</code>.</p>
+<p><code>return_type</code> — The type of the return value. The following return types are supported. If the pandas library is installed, the default return type is "pandas". Otherwise, the default return type is "list".</p>
+<p><code>model_id</code> — If specified, search traces associated with the given model ID.</p>
+<p><code>sql_warehouse_id</code> — DEPRECATED. Use the <code>MLFLOW_TRACING_SQL_WAREHOUSE_ID</code> environment variable instead. The ID of the SQL warehouse to use for searching traces in inference tables or UC tables. Only used in Databricks.</p>
+<p><code>include_spans</code> — If <code>True</code>, include spans in the returned traces. Otherwise, only the trace metadata is returned, e.g., trace ID, start time, end time, etc, without any spans. Default to <code>True</code>.</p>
+<p><code>locations</code> — A list of locations to search over. To search over experiments, provide a list of experiment IDs. To search over UC tables on databricks, provide a list of locations in the format <code>.[.]</code>. If not provided, the search will be performed across the current active experiment.</p>
+<p><code>Returns</code> — Trace objects or as a Pandas DataFrame, depending on the value of the <code>return_type</code> parameter.</p>
+<p>mlflow.search_traces( extract_fields=["span1.inputs", "span1.outputs", "span1.outputs.c"], return_type="pandas", )</p>
+<p>with mlflow.start_span(name="non_dict_span") as span: span.set_inputs(["a", "b"]) span.set_outputs([1, 2, 3])</p>
+<p>with mlflow.start_run() as run: traced_func(1)</p>
+<p>mlflow.search_traces(run_id=run.info.run_id, return_type="list")</p>
+<p><strong><code>search_sessions</code></strong></p>
+<p>Return complete sessions that match the given search criteria.</p>
+<p>A session is a collection of traces that share the same session ID, typically representing a multi-turn conversation or a series of related interactions. This API retrieves complete sessions by first identifying unique session IDs from traces, then fetching all traces belonging to each session in parallel.</p>
+<p><code>max_results</code> — Maximum number of sessions to return. Default is 100.</p>
+<p><code>run_id</code> — A run id to scope the search. When a trace is created under an active run, it will be associated with the run and you can filter on the run id to retrieve traces.</p>
+<p><code>include_spans</code> — If <code>True</code>, include spans in the returned traces. Otherwise, only the trace metadata is returned. Default is <code>True</code>.</p>
+<p><code>Returns</code> — contains Trace objects that share the same session ID. Sessions are ordered by the timestamp of their first trace (most recent first). Each Session object provides convenient access via <code>session.id</code> and supports iteration with <code>for trace in session</code>.</p>
+<p><strong><code>get_current_active_span</code></strong></p>
+<p>Get the current active span in the global context.</p>
+<p>This only works when the span is created with fluent APIs like <code>@mlflow.trace</code> or <code>with mlflow.start_span</code>. If a span is created with the <code>mlflow.start_span_no_context</code> APIs, it won't be attached to the global context so this function will not return it.</p>
+<p><strong><code>get_active_trace_id</code></strong></p>
+<p>Get the active trace ID in the current process.</p>
+<p>This function is thread-safe.</p>
+<p><strong><code>get_last_active_trace_id</code></strong></p>
+<p>Get the LAST active trace in the same process if exists.</p>
+<p>This function is not thread-safe by default, returns the last active trace in the same process. If you want to get the last active trace in the current thread, set the <code>thread_local</code> parameter to True.</p>
+<p><code>Args</code> — returns the last active trace in the same process. Default is False.</p>
+<p><strong><code>update_current_trace</code></strong></p>
+<p>Update the current active trace with the given options.</p>
+<p><code>Args</code> — that can be updated after the trace is created via MLflow UI or API.</p>
+<p><code>metadata</code> — A dictionary of metadata to update the trace with. Metadata cannot be updated once the trace is logged. It is suitable for recording immutable values like the git hash of the application version that produced the trace.</p>
+<p><code>client_request_id</code> — Client supplied request ID to associate with the trace. This is useful for linking the trace back to a specific request in your application or external system. If None, the client request ID is not updated.</p>
+<p><code>request_preview</code> — A preview of the request to be shown in the Trace list view in the UI. By default, MLflow will truncate the trace request naively by limiting the length. This parameter allows you to specify a custom preview string.</p>
+<p><code>response_preview</code> — A preview of the response to be shown in the Trace list view in the UI. By default, MLflow will truncate the trace response naively by limiting the length. This parameter allows you to specify a custom preview string.</p>
+<p><code>state</code> — The state to set on the trace. Can be a TraceState enum value or string. Only "OK" and "ERROR" are allowed. This overrides the overall trace state without affecting the status of the current span.</p>
+<p><code>model_id</code> — The ID of the model to associate with the trace. If not set, the active model ID is associated with the trace.</p>
+<p><code>session_id</code> — Session ID to associate with the trace. Stored as metadata under the <code>mlflow.trace.session</code> key. Pass a list of strings to identify the session at multiple hierarchy levels, outermost first, e.g. <code>mlflow.update_current_trace(session_id=["trip-2", "ep-2"])</code>; it is stored as a JSON array string, which counts toward the 250-character session ID limit.</p>
+<p><code>user</code> — User identifier to associate with the trace. Stored as metadata under the <code>mlflow.trace.user</code> key.</p>
+<p><strong><code>set_trace_tag</code></strong></p>
+<p>with mlflow.start_span(name="span") as span: mlflow.set_trace_tag(span.trace_id, "key", "value")</p>
+<p><strong><code>add_trace</code></strong></p>
+<p>Add a completed trace object into another trace.</p>
+<p>This is particularly useful when you call a remote service instrumented by MLflow Tracing. By using this function, you can merge the trace from the remote service into the current active local trace, so that you can see the full trace including what happens inside the remote service call.</p>
+<p>If you have a specific target span to merge the trace under, you can pass the target span</p>
+<p><code>Args</code> — of the trace. The trace must be already completed i.e. no further updates should be made to it. Otherwise, this function will raise an exception.</p>
+<p>The spans in the trace must be ordered in a way that the parent span comes before its children. If the spans are not ordered correctly, this function will raise an exception.</p>
+<p><code>target</code> — The target span to merge the given trace.</p>
+<p><strong><code>log_trace</code></strong></p>
+<p>Create a trace with a single root span. This API is useful when you want to log an arbitrary (request, response) pair without structured OpenTelemetry spans. The trace is linked to the active experiment.</p>
+<p><code>name</code> — The name of the trace (and the root span). Default to "Task".</p>
+<p><code>request</code> — Input data for the entire trace. This is also set on the root span of the trace.</p>
+<p><code>response</code> — Output data for the entire trace. This is also set on the root span of the trace.</p>
+<p><code>intermediate_outputs</code> — A dictionary of intermediate outputs produced by the model or agent while handling the request. Keys are the names of the outputs, and values are the outputs themselves. Values must be JSON-serializable.</p>
+<p><code>start_time_ms</code> — The start time of the trace in milliseconds since the UNIX epoch. When not specified, current time is used for start and end time of the trace.</p>
+<p><code>execution_time_ms</code> — The execution time of the trace in milliseconds since the UNIX epoch.</p>
+<h2 id="ref-11-sources-and-reuse">Sources and reuse</h2>
+<p>The extended reference contains selected passages from the projects below. The excerpts have been reorganized, shortened and reformatted for CheatNotes. Their original authors retain copyright. Each adapted portion follows the license listed for its source. The starter examples and practice exercise are separate from those excerpts.</p>
+<ul>
+<li>mlflow-skinny 3.19.0 contributors — Apache 2.0</li>
+</ul>
+<p><a href="SOURCES.txt">Source list</a> · <a href="reference-sources.zip">License notices and source materials</a></p>
+
+<!-- POST BODY END -->
+</div>
+<nav class="more-guides" aria-label="Related guides"><strong>More in AI Development</strong><div><a href="../cursor/">Cursor ↗</a><a href="../claude-code/">Claude Code ↗</a><a href="../onnx/">ONNX Runtime ↗</a><a href="../../#cat-10">View all 25</a></div></nav><div class="neighbors" role="navigation" aria-label="Adjacent cheat sheets"><a rel="prev" href="../langgraph/"><small>← Previous</small><strong>LangGraph</strong><span>AI Development</span></a><a rel="next" href="../mcp/"><small>Next →</small><strong>Model Context Protocol</strong><span>AI Development</span></a></div><a class="back" href="../../#library">← All cheat sheets</a></div>
+<aside id="outline"><b data-i="onThisPage">On this page</b><a href="#command-guide">MLflow commands</a><a href="#working-examples">Working examples</a><a href="#quick-reference">Quick reference</a><a href="#set-up-the-example">Set up the example</a><a href="#worked-example">Worked example</a><a href="#verify-the-result">Verify the result</a><a href="#practice-exercise">Practice exercise</a><a href="#troubleshooting">Troubleshooting</a><a href="#official-documentation">Official documentation</a><a href="#ref-1-practice-lab">Practice lab</a><a href="#ref-3-mlflow-reference">MLflow reference</a><a href="#ref-4-fluent">Fluent</a><a href="#ref-5-tracking-client">Tracking · Client</a><a href="#ref-6-signature">Signature</a><a href="#ref-7-run">Run</a><a href="#ref-8-artifacts-init">Artifacts · Init</a><a href="#ref-9-model">Model</a><a href="#ref-10-fluent-mlflow">Fluent · Mlflow</a><a href="#ref-11-sources-and-reuse">Sources and reuse</a></aside></div>
+<div class="floats"><button class="settings" aria-label="Reading settings" title="Settings"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 7h5m4 0h11M2 17h11m4 0h5"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg></button><a href="#top" aria-label="Back to top">↑</a></div>
+<dialog id="prefs"><div class="cap"><strong data-i="settings">Settings</strong><button data-close aria-label="Close">✕</button></div><div id="options"></div></dialog>
+<dialog id="zoom"><button data-close aria-label="Close">✕</button><img alt="Expanded diagram"></dialog>
+</main>
+<footer><div class="wrap"><div class="columns"><div><a class="brand" href="../../"><img src="../../assets/mark.svg" width="36" height="36" alt="">CheatNotes</a><p>Open-source references for programming, databases, and security.</p><a href="mailto:awjunaid@proton.me">awjunaid@proton.me</a></div><div><h2>Explore</h2><a href="../../#library">Cheat sheets</a><a href="../../#bookmarks">Bookmarks</a><a href="../../about/">About us</a></div><div><h2>Community</h2><a href="../../contribution/">Contribute</a><a href="../../contact/">Contact</a><a href="https://github.com/cheatnotes/cheatnotes">GitHub ↗</a></div><div><h2>Policies</h2><a href="../../privacy-policy/">Privacy policy</a><a href="../../terms-and-conditions/">Terms and conditions</a><a href="https://github.com/cheatnotes/cheatnotes/blob/main/SECURITY.md">Security policy ↗</a></div></div><div class="bottom"><span>© <span id="year">2026</span> Cheat Notes For Dummies</span><div><button id="sharelink">Copy page link</button><a href="#top">Back to top ↑</a></div></div></div></footer><div role="status" id="toast"></div><script defer src="../../assets/common.js"></script>
+<script src="../../assets/vendor/purify.js"></script>
+<script src="../../assets/vendor/marked.js"></script>
+<script src="../../assets/markdown.js"></script>
+<script src="../../assets/reader.js"></script><script>if(location.protocol==='file:')for(const a of document.links){const h=a.getAttribute('href');if(h && /^\.\.?\/[^#]*\/(?:#.*)?$|^\.\.?\/?(?:#.*)?$/.test(h))a.href=h.replace(/\/(?=#|$)/,'/index.html')}</script><script src="../../assets/header.js"></script><script src="../../assets/commands.js"></script><a class="support-fallback" href="https://www.buymeacoffee.com/awjunaid" target="_blank" rel="noopener noreferrer">Buy me a coffee ↗</a>
+<script defer data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="awjunaid" data-description="Support me on Buy me a coffee!" data-message="Support my work and help me create more free cybersecurity, programming, and technical resources." data-color="#FF5F5F" data-position="Right" data-x_margin="18" data-y_margin="18"></script></body></html>

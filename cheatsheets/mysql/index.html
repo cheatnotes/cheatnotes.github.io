@@ -1,0 +1,745 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="tR05lOekMlvyW2aQhkb6RSHb5uMJy-KS9ENMnnBA7nk" />
+<meta name="msvalidate.01" content="C478675322B3A175B29EBD6032D910E5" />
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TB678975"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MySQL Cheat Sheet | CheatNotes</title>
+<meta name="description" content="MySQL cheat sheet. Manage databases, filter rows, join tables, and build indexes in MySQL. Browse the guide or download the PDF.">
+<link rel="canonical" href="https://cheatnotes.github.io/cheatsheets/mysql/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="theme-color" content="#f2fcf6">
+<meta name="application-name" content="CheatNotes">
+<meta name="author" content="CheatNotes">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="CheatNotes">
+<meta property="og:url" content="https://cheatnotes.github.io/cheatsheets/mysql/">
+<meta property="og:title" content="MySQL Cheat Sheet | CheatNotes">
+<meta property="og:description" content="MySQL cheat sheet. Manage databases, filter rows, join tables, and build indexes in MySQL. Browse the guide or download the PDF.">
+<meta property="og:image" content="https://cheatnotes.github.io/social-images/mysql.png">
+<meta property="og:image:secure_url" content="https://cheatnotes.github.io/social-images/mysql.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MySQL Cheat Sheet by CheatNotes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MySQL Cheat Sheet | CheatNotes">
+<meta name="twitter:description" content="MySQL cheat sheet. Manage databases, filter rows, join tables, and build indexes in MySQL. Browse the guide or download the PDF.">
+<meta name="twitter:image" content="https://cheatnotes.github.io/social-images/mysql-twitter.png">
+<meta name="twitter:image:alt" content="MySQL Cheat Sheet by CheatNotes">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "MySQL Cheat Sheet", "description": "MySQL cheat sheet. Manage databases, filter rows, join tables, and build indexes in MySQL. Browse the guide or download the PDF.", "url": "https://cheatnotes.github.io/cheatsheets/mysql/", "mainEntityOfPage": "https://cheatnotes.github.io/cheatsheets/mysql/", "author": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/"}, "image": "https://cheatnotes.github.io/social-images/mysql.png", "inLanguage": "en", "keywords": ["MySQL Cheat Sheet", "Databases", "MySQL examples", "Database Operations", "Table Operations", "Data Types", "CRUD Operations", "SELECT Queries"], "articleSection": "Databases", "publisher": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/", "logo": "https://cheatnotes.github.io/assets/apple-touch-icon.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CheatNotes", "item": "https://cheatnotes.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Databases", "item": "https://cheatnotes.github.io/#cat-2"}, {"@type": "ListItem", "position": 3, "name": "MySQL Cheat Sheet", "item": "https://cheatnotes.github.io/cheatsheets/mysql/"}]}]}</script>
+<link rel="stylesheet" href="../../assets/site.css"><meta name="keywords" content="MySQL Cheat Sheet, Databases, MySQL examples, Database Operations, Table Operations, Data Types, CRUD Operations, SELECT Queries"><link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/markdown.css">
+<link rel="stylesheet" href="../../assets/header.css">
+<link rel="stylesheet" href="../../assets/commands.css"></head>
+<body id="top">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TB678975" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<header class="mast"><div class="wrap">
+<a class="brand" href="../../" aria-label="CheatNotes home"><img src="../../assets/mark.svg" width="36" height="36" alt=""><span>Cheat<b>Notes</b></span></a>
+<nav aria-label="Main" id="main-nav"><a id="browse" aria-current="true" href="../../#library"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m16 6 4 14" />
+  <path d="M12 6v14" />
+  <path d="M8 8v12" />
+  <path d="M4 4v16" />
+</svg>Cheat sheets</a><a id="saved" href="../../#bookmarks"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+</svg>Bookmarks<span id="count"></span></a><a  href="../../contribution/">Contribute</a><a id="about" href="../../about/">About</a><a class="reach" href="../../contact/">Contact</a></nav>
+<div class="head-tools"><a class="head-find" aria-label="Search cheat sheets" title="Search cheat sheets" href="../../#find-"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" />
+</svg></a>
+<a class="github" href="https://github.com/cheatnotes/cheatnotes.github.io" target="_blank" rel="noopener" aria-label="GitHub repository"><img src="../../assets/github.svg" width="19" height="19" alt=""><span>GitHub</span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg></a>
+<button class="menu-btn" aria-controls="main-nav" aria-expanded="false" aria-label="Open navigation"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <line x1="4" x2="20" y1="12" y2="12" />
+  <line x1="4" x2="20" y1="6" y2="6" />
+  <line x1="4" x2="20" y1="18" y2="18" />
+</svg></button></div>
+</div></header>
+<main id="reader" data-slug="mysql">
+<div id="progressline"></div>
+<div class="strip"><div class="crumbs"><a href="../../">Home</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><a href="../../#cat-2">Databases</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><strong>MySQL</strong></div>
+<div class="controls"><button id="sides" data-i="docsBtn">Docs</button><button id="tocToggle" data-i="onThisPage">On this page</button><button id="theme">Light</button><button class="settings" data-i="settings">Settings</button></div></div>
+<div class="columns3">
+<aside id="libraryside" aria-label="Cheat sheet navigation"><div class="libhead"><div class="tabbar"><button id="libtab" aria-pressed="true">Library · 182</button><button id="topictab" aria-pressed="false">Topics</button></div><label class="libsearch"><i class="glyph search-icon"></i><input type="search" id="filtertopic" autocomplete="off" aria-label="Search cheat sheets" placeholder="Search sheets…"></label></div><div id="directory"><details data-category="Programming"><summary>Programming<span>27</span></summary><a href="../assembly-language/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../c/"><img src="../../assets/c.svg" width="17" height="17" alt="">C</a><a href="../csharp/"><img src="../../assets/csharp.svg" width="17" height="17" alt="">C#</a><a href="../cpp/"><img src="../../assets/cplusplus.svg" width="17" height="17" alt="">C++</a><a href="../dart/"><img src="../../assets/dart.svg" width="17" height="17" alt="">Dart</a><a href="../erlang/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Erlang</a><a href="../fortran/"><img src="../../assets/icons/sigma.svg" width="17" height="17" alt="">Fortran</a><a href="../go/"><img src="../../assets/go.svg" width="17" height="17" alt="">Go</a><a href="../java/"><img src="../../assets/java.svg" width="17" height="17" alt="">Java</a><a href="../javascript/"><img src="../../assets/javascript.svg" width="17" height="17" alt="">JavaScript</a><a href="../json/"><img src="../../assets/icons/braces.svg" width="17" height="17" alt="">JSON</a><a href="../julia/"><img src="../../assets/icons/orbit.svg" width="17" height="17" alt="">Julia</a><a href="../kotlin/"><img src="../../assets/kotlin.svg" width="17" height="17" alt="">Kotlin</a><a href="../mastering-python/"><img src="../../assets/icons/book-marked.svg" width="17" height="17" alt="">Mastering Python</a><a href="../matlab/"><img src="../../assets/icons/chart-spline.svg" width="17" height="17" alt="">MATLAB</a><a href="../perl/"><img src="../../assets/perl.svg" width="17" height="17" alt="">Perl</a><a href="../php/"><img src="../../assets/php.svg" width="17" height="17" alt="">PHP</a><a href="../powershell-reference/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">PowerShell Essentials</a><a href="../python/"><img src="../../assets/python.svg" width="17" height="17" alt="">Python</a><a href="../r/"><img src="../../assets/icons/chart-scatter.svg" width="17" height="17" alt="">R</a><a href="../ruby/"><img src="../../assets/ruby.svg" width="17" height="17" alt="">Ruby</a><a href="../rust/"><img src="../../assets/rust.svg" width="17" height="17" alt="">Rust</a><a href="../secure-scripting/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">Secure Scripting</a><a href="../swift/"><img src="../../assets/swift.svg" width="17" height="17" alt="">Swift</a><a href="../typescript/"><img src="../../assets/typescript.svg" width="17" height="17" alt="">TypeScript</a><a href="../webassembly/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">WebAssembly</a><a href="../windows-batch/"><img src="../../assets/icons/file-code.svg" width="17" height="17" alt="">Windows Batch</a></details><details data-category="Databases" open><summary>Databases<span>13</span></summary><a href="../database-controls/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Hardening</a><a href="../elasticsearch/"><img src="../../assets/elasticsearch.svg" width="17" height="17" alt="">Elasticsearch</a><a href="../mariadb/"><img src="../../assets/mariadb.svg" width="17" height="17" alt="">MariaDB</a><a href="../mongodb/"><img src="../../assets/mongodb.svg" width="17" height="17" alt="">MongoDB</a><a href="../mysql/" aria-current="page" class="current"><img src="../../assets/mysql.svg" width="17" height="17" alt="">MySQL</a><a href="../nosql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">NoSQL</a><a href="../oracledb/"><img src="../../assets/oracle.svg" width="17" height="17" alt="">Oracle Database</a><a href="../postgresql/"><img src="../../assets/postgresql.svg" width="17" height="17" alt="">PostgreSQL</a><a href="../redis/"><img src="../../assets/redis.svg" width="17" height="17" alt="">Redis</a><a href="../query-design/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">Secure Query Design</a><a href="../sql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">SQL</a><a href="../mssql/"><img src="../../assets/microsoftsqlserver.svg" width="17" height="17" alt="">SQL Server</a><a href="../sqlite/"><img src="../../assets/sqlite.svg" width="17" height="17" alt="">SQLite</a></details><details data-category="Security"><summary>Security<span>25</span></summary><a href="../access-models/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Access Control Models</a><a href="../cryptography/"><img src="../../assets/icons/lock-keyhole.svg" width="17" height="17" alt="">Applied Cryptography</a><a href="../assessment-scope/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Assessment Scope</a><a href="../defensive-tools/"><img src="../../assets/icons/shield-plus.svg" width="17" height="17" alt="">Defensive Security Tools</a><a href="../dependency-audits/"><img src="../../assets/icons/package-check.svg" width="17" height="17" alt="">Dependency Audits</a><a href="../forensic-response/"><img src="../../assets/icons/fingerprint.svg" width="17" height="17" alt="">Forensic Response</a><a href="../framework-controls/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">Framework Security</a><a href="../hardware-controls/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Hardware Protection</a><a href="../js-sql-injection/"><img src="../../assets/icons/file-lock-2.svg" width="17" height="17" alt="">JavaScript SQL Safety</a><a href="../layer-2-security/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Layer 2 Security</a><a href="../layered-controls/"><img src="../../assets/icons/shield.svg" width="17" height="17" alt="">Layered Defenses</a><a href="../osint-ethics/"><img src="../../assets/icons/scale.svg" width="17" height="17" alt="">OSINT Ethics</a><a href="../owasp-checklist/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">OWASP Review Checklist</a><a href="../owasp-concepts/"><img src="../../assets/icons/book-open.svg" width="17" height="17" alt="">OWASP Risk Concepts</a><a href="../owasp-top-10/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">OWASP Top 10</a><a href="../privilege-review/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Privilege Review</a><a href="../responsible-reporting/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Responsible Disclosure</a><a href="../tool-governance/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Security Tool Controls</a><a href="../session-security/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Session Security</a><a href="../startup-audit/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">Startup Auditing</a><a href="../stored-sqli/"><img src="../../assets/icons/database-backup.svg" width="17" height="17" alt="">Stored SQL Injection Prevention</a><a href="../union-sql-injection-attack/"><img src="../../assets/icons/combine.svg" width="17" height="17" alt="">UNION SQL Injection Prevention</a><a href="../web-ctf/"><img src="../../assets/icons/flag.svg" width="17" height="17" alt="">Web CTF Defense</a><a href="../web-assessment/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Web Security Reviews</a><a href="../browser-security/"><img src="../../assets/icons/panels-top-left.svg" width="17" height="17" alt="">XSS Prevention</a></details><details data-category="Computer Science"><summary>Computer Science<span>11</span></summary><a href="../algorithms/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Algorithms &amp; Data Structures</a><a href="../assembly/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../binary-foundations/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Binary Foundations</a><a href="../computer-circuits/"><img src="../../assets/icons/circuit-board.svg" width="17" height="17" alt="">Computer Circuits</a><a href="../hardware/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Hardware</a><a href="../computer-organization/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Organization</a><a href="../computer-vision/"><img src="../../assets/icons/scan-eye.svg" width="17" height="17" alt="">Computer Vision</a><a href="../deep-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Deep Learning</a><a href="../large-language-models/"><img src="../../assets/icons/messages-square.svg" width="17" height="17" alt="">Large Language Models</a><a href="../local-mac/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Local MAC Addresses</a><a href="../machine-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Machine Learning</a></details><details data-category="Infrastructure"><summary>Infrastructure<span>13</span></summary><a href="../cisco-ios/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">Cisco IOS</a><a href="../cloud-systems/"><img src="../../assets/icons/cloud.svg" width="17" height="17" alt="">Cloud Systems</a><a href="../networking/"><img src="../../assets/icons/globe.svg" width="17" height="17" alt="">Computer Networking</a><a href="../container-controls/"><img src="../../assets/icons/container.svg" width="17" height="17" alt="">Container Security</a><a href="../devops/"><img src="../../assets/icons/infinity.svg" width="17" height="17" alt="">DevOps Engineering</a><a href="../industrial-security/"><img src="../../assets/icons/factory.svg" width="17" height="17" alt="">Industrial Security</a><a href="../ip-headers/"><img src="../../assets/icons/layers.svg" width="17" height="17" alt="">IP Packet Headers</a><a href="../network-boundaries/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Network Boundaries</a><a href="../service-ports/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Network Service Ports</a><a href="../tcp-ip/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">TCP/IP</a><a href="../tcpdump/"><img src="../../assets/icons/cable.svg" width="17" height="17" alt="">tcpdump</a><a href="../windows-cmd/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Windows CMD</a><a href="../wireshark/"><img src="../../assets/icons/activity.svg" width="17" height="17" alt="">Wireshark Filters</a></details><details data-category="Further Reading"><summary>Further Reading<span>8</span></summary><a href="../arp-defense/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">ARP Defense</a><a href="../database-systems/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Systems</a><a href="../kali-administration/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Kali Linux Administration</a><a href="../quantum-foundations/"><img src="../../assets/icons/atom.svg" width="17" height="17" alt="">Quantum Mechanics</a><a href="../search-operators/"><img src="../../assets/icons/search.svg" width="17" height="17" alt="">Search Operators</a><a href="../security-reporting/"><img src="../../assets/icons/file-check-2.svg" width="17" height="17" alt="">Security Assessment Reporting</a><a href="../social-engineering-defense/"><img src="../../assets/icons/users-round.svg" width="17" height="17" alt="">Social Engineering Defense</a><a href="../human-brain/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">The Human Brain</a></details><details data-category="Frameworks"><summary>Frameworks<span>20</span></summary><a href="../angular/"><img src="../../assets/icons/fw-angular.svg" width="17" height="17" alt="">Angular</a><a href="../aspnet-core/"><img src="../../assets/icons/fw-aspnet-core.svg" width="17" height="17" alt="">ASP.NET Core</a><a href="../astro/"><img src="../../assets/icons/fw-astro.svg" width="17" height="17" alt="">Astro</a><a href="../django/"><img src="../../assets/icons/fw-django.svg" width="17" height="17" alt="">Django</a><a href="../express/"><img src="../../assets/icons/fw-express.svg" width="17" height="17" alt="">Express.js</a><a href="../fastapi/"><img src="../../assets/icons/fw-fastapi.svg" width="17" height="17" alt="">FastAPI</a><a href="../fastify/"><img src="../../assets/icons/fw-fastify.svg" width="17" height="17" alt="">Fastify</a><a href="../flask/"><img src="../../assets/icons/fw-flask.svg" width="17" height="17" alt="">Flask</a><a href="../flutter/"><img src="../../assets/icons/fw-flutter.svg" width="17" height="17" alt="">Flutter</a><a href="../laravel/"><img src="../../assets/icons/fw-laravel.svg" width="17" height="17" alt="">Laravel</a><a href="../nestjs/"><img src="../../assets/icons/fw-nestjs.svg" width="17" height="17" alt="">NestJS</a><a href="../nextjs/"><img src="../../assets/icons/fw-nextjs.svg" width="17" height="17" alt="">Next.js</a><a href="../nuxt/"><img src="../../assets/icons/fw-nuxt.svg" width="17" height="17" alt="">Nuxt</a><a href="../react/"><img src="../../assets/icons/fw-react.svg" width="17" height="17" alt="">React</a><a href="../rails/"><img src="../../assets/icons/fw-rails.svg" width="17" height="17" alt="">Ruby on Rails</a><a href="../solidjs/"><img src="../../assets/icons/fw-solidjs.svg" width="17" height="17" alt="">SolidJS</a><a href="../spring-boot/"><img src="../../assets/icons/fw-spring-boot.svg" width="17" height="17" alt="">Spring Boot</a><a href="../svelte/"><img src="../../assets/icons/fw-svelte.svg" width="17" height="17" alt="">Svelte</a><a href="../sveltekit/"><img src="../../assets/icons/fw-sveltekit.svg" width="17" height="17" alt="">SvelteKit</a><a href="../vue/"><img src="../../assets/icons/fw-vue.svg" width="17" height="17" alt="">Vue.js</a></details><details data-category="DevOps Tools"><summary>DevOps Tools<span>20</span></summary><a href="../ansible/"><img src="../../assets/icons/ops-ansible.svg" width="17" height="17" alt="">Ansible</a><a href="../argo-cd/"><img src="../../assets/icons/ops-argo-cd.svg" width="17" height="17" alt="">Argo CD</a><a href="../caddy/"><img src="../../assets/icons/ops-caddy.svg" width="17" height="17" alt="">Caddy</a><a href="../circleci/"><img src="../../assets/icons/ops-circleci.svg" width="17" height="17" alt="">CircleCI</a><a href="../docker/"><img src="../../assets/icons/ops-docker.svg" width="17" height="17" alt="">Docker</a><a href="../git/"><img src="../../assets/icons/ops-git.svg" width="17" height="17" alt="">Git</a><a href="../github-actions/"><img src="../../assets/icons/ops-github-actions.svg" width="17" height="17" alt="">GitHub Actions</a><a href="../gitlab-ci/"><img src="../../assets/icons/ops-gitlab-ci.svg" width="17" height="17" alt="">GitLab CI/CD</a><a href="../grafana/"><img src="../../assets/icons/ops-grafana.svg" width="17" height="17" alt="">Grafana</a><a href="../helm/"><img src="../../assets/icons/ops-helm.svg" width="17" height="17" alt="">Helm</a><a href="../jenkins/"><img src="../../assets/icons/ops-jenkins.svg" width="17" height="17" alt="">Jenkins</a><a href="../kubernetes/"><img src="../../assets/icons/ops-kubernetes.svg" width="17" height="17" alt="">Kubernetes</a><a href="../nginx/"><img src="../../assets/icons/ops-nginx.svg" width="17" height="17" alt="">NGINX</a><a href="../opentelemetry/"><img src="../../assets/icons/ops-opentelemetry.svg" width="17" height="17" alt="">OpenTelemetry</a><a href="../opentofu/"><img src="../../assets/icons/ops-opentofu.svg" width="17" height="17" alt="">OpenTofu</a><a href="../podman/"><img src="../../assets/icons/ops-podman.svg" width="17" height="17" alt="">Podman</a><a href="../prometheus/"><img src="../../assets/icons/ops-prometheus.svg" width="17" height="17" alt="">Prometheus</a><a href="../pulumi/"><img src="../../assets/icons/ops-pulumi.svg" width="17" height="17" alt="">Pulumi</a><a href="../terraform/"><img src="../../assets/icons/ops-terraform.svg" width="17" height="17" alt="">Terraform</a><a href="../traefik/"><img src="../../assets/icons/ops-traefik.svg" width="17" height="17" alt="">Traefik</a></details><details data-category="Cloud"><summary>Cloud<span>20</span></summary><a href="../linode/"><img src="../../assets/icons/cl-linode.svg" width="17" height="17" alt="">Akamai Linode</a><a href="../alibaba-cloud/"><img src="../../assets/icons/cl-alibaba-cloud.svg" width="17" height="17" alt="">Alibaba Cloud</a><a href="../aws/"><img src="../../assets/icons/cl-aws.svg" width="17" height="17" alt="">AWS</a><a href="../backblaze/"><img src="../../assets/icons/cl-backblaze.svg" width="17" height="17" alt="">Backblaze B2</a><a href="../cloudflare/"><img src="../../assets/icons/cl-cloudflare.svg" width="17" height="17" alt="">Cloudflare Workers</a><a href="../digitalocean/"><img src="../../assets/icons/cl-digitalocean.svg" width="17" height="17" alt="">DigitalOcean</a><a href="../firebase/"><img src="../../assets/icons/cl-firebase.svg" width="17" height="17" alt="">Firebase Hosting</a><a href="../google-cloud/"><img src="../../assets/icons/cl-google-cloud.svg" width="17" height="17" alt="">Google Cloud</a><a href="../hetzner/"><img src="../../assets/icons/cl-hetzner.svg" width="17" height="17" alt="">Hetzner Cloud</a><a href="../ibm-cloud/"><img src="../../assets/icons/cl-ibm-cloud.svg" width="17" height="17" alt="">IBM Cloud</a><a href="../azure/"><img src="../../assets/icons/cl-azure.svg" width="17" height="17" alt="">Microsoft Azure</a><a href="../netlify/"><img src="../../assets/icons/cl-netlify.svg" width="17" height="17" alt="">Netlify</a><a href="../openstack/"><img src="../../assets/icons/cl-openstack.svg" width="17" height="17" alt="">OpenStack</a><a href="../oracle-cloud/"><img src="../../assets/icons/cl-oracle-cloud.svg" width="17" height="17" alt="">Oracle Cloud Infrastructure</a><a href="../railway/"><img src="../../assets/icons/cl-railway.svg" width="17" height="17" alt="">Railway</a><a href="../render/"><img src="../../assets/icons/cl-render.svg" width="17" height="17" alt="">Render</a><a href="../snowflake/"><img src="../../assets/icons/cl-snowflake.svg" width="17" height="17" alt="">Snowflake</a><a href="../supabase/"><img src="../../assets/icons/cl-supabase.svg" width="17" height="17" alt="">Supabase</a><a href="../vercel/"><img src="../../assets/icons/cl-vercel.svg" width="17" height="17" alt="">Vercel</a><a href="../vultr/"><img src="../../assets/icons/cl-vultr.svg" width="17" height="17" alt="">Vultr</a></details><details data-category="AI Development"><summary>AI Development<span>25</span></summary><a href="../ai-agents/"><img src="../../assets/icons/cl-ai-agents.svg" width="17" height="17" alt="">AI Agents</a><a href="../ai-coding/"><img src="../../assets/icons/cl-ai-coding.svg" width="17" height="17" alt="">AI-Assisted Coding</a><a href="../claude/"><img src="../../assets/icons/ai-claude.svg" width="17" height="17" alt="">Claude API</a><a href="../claude-code/"><img src="../../assets/icons/ai-claude-code.svg" width="17" height="17" alt="">Claude Code</a><a href="../cursor/"><img src="../../assets/icons/ai-cursor.svg" width="17" height="17" alt="">Cursor</a><a href="../gemini/"><img src="../../assets/icons/ai-gemini.svg" width="17" height="17" alt="">Google Gemini API</a><a href="../gradio/"><img src="../../assets/icons/ai-gradio.svg" width="17" height="17" alt="">Gradio</a><a href="../hugging-face/"><img src="../../assets/icons/ai-hugging-face.svg" width="17" height="17" alt="">Hugging Face Transformers</a><a href="../keras/"><img src="../../assets/icons/ai-keras.svg" width="17" height="17" alt="">Keras</a><a href="../langchain/"><img src="../../assets/icons/ai-langchain.svg" width="17" height="17" alt="">LangChain</a><a href="../langgraph/"><img src="../../assets/icons/ai-langgraph.svg" width="17" height="17" alt="">LangGraph</a><a href="../mlflow/"><img src="../../assets/icons/ai-mlflow.svg" width="17" height="17" alt="">MLflow</a><a href="../mcp/"><img src="../../assets/icons/cl-mcp.svg" width="17" height="17" alt="">Model Context Protocol</a><a href="../n8n/"><img src="../../assets/icons/ai-n8n.svg" width="17" height="17" alt="">n8n</a><a href="../ollama/"><img src="../../assets/icons/ai-ollama.svg" width="17" height="17" alt="">Ollama</a><a href="../onnx/"><img src="../../assets/icons/ai-onnx.svg" width="17" height="17" alt="">ONNX Runtime</a><a href="../openai/"><img src="../../assets/icons/ai-openai.svg" width="17" height="17" alt="">OpenAI Responses API</a><a href="../opencv/"><img src="../../assets/icons/ai-opencv.svg" width="17" height="17" alt="">OpenCV</a><a href="../pytorch/"><img src="../../assets/icons/ai-pytorch.svg" width="17" height="17" alt="">PyTorch</a><a href="../qdrant/"><img src="../../assets/icons/ai-qdrant.svg" width="17" height="17" alt="">Qdrant</a><a href="../rag/"><img src="../../assets/icons/cl-rag.svg" width="17" height="17" alt="">Retrieval-Augmented Generation</a><a href="../scikit-learn/"><img src="../../assets/icons/ai-scikit-learn.svg" width="17" height="17" alt="">scikit-learn</a><a href="../streamlit/"><img src="../../assets/icons/ai-streamlit.svg" width="17" height="17" alt="">Streamlit</a><a href="../tensorflow/"><img src="../../assets/icons/ai-tensorflow.svg" width="17" height="17" alt="">TensorFlow</a><a href="../token-efficiency/"><img src="../../assets/icons/cl-token-efficiency.svg" width="17" height="17" alt="">Token Efficiency</a></details></div><div id="topiclinks" hidden><a href="#command-guide">MySQL commands</a><a href="#working-examples">Query examples</a><a href="#sec-create-database">Create Database</a><a href="#sec-show-databases">Show Databases</a><a href="#sec-select-database">Select Database</a><a href="#sec-drop-database">Drop Database</a><a href="#sec-alter-database">Alter Database</a><a href="#sec-create-table">Create Table</a><a href="#sec-show-tables">Show Tables</a><a href="#sec-describe-table">Describe Table</a><a href="#sec-alter-table">Alter Table</a><a href="#sec-drop-table">Drop Table</a><a href="#sec-truncate-table">Truncate Table</a><a href="#sec-numeric-types">Numeric Types</a><a href="#sec-string-types">String Types</a><a href="#sec-date--time-types">Date &amp; Time Types</a><a href="#sec-json-type">JSON Type</a><a href="#sec-insert">INSERT</a><a href="#sec-select">SELECT</a><a href="#sec-update">UPDATE</a><a href="#sec-delete">DELETE</a><a href="#sec-where-clause-operators">WHERE Clause Operators</a><a href="#sec-order-by">ORDER BY</a><a href="#sec-group-by--having">GROUP BY &amp; HAVING</a><a href="#sec-subqueries">Subqueries</a><a href="#sec-union">UNION</a><a href="#sec-inner-join">INNER JOIN</a><a href="#sec-leftright-join">LEFT/RIGHT JOIN</a><a href="#sec-cross-join">CROSS JOIN</a><a href="#sec-self-join">SELF JOIN</a><a href="#sec-multiple-joins">Multiple Joins</a><a href="#sec-create-index">Create Index</a><a href="#sec-adddrop-index-on-existing-table">Add/Drop Index on Existing Table</a><a href="#sec-show-indexes">Show Indexes</a><a href="#sec-drop-index">Drop Index</a><a href="#sec-index-types">Index Types</a><a href="#sec-primary-key">PRIMARY KEY</a><a href="#sec-foreign-key">FOREIGN KEY</a><a href="#sec-unique">UNIQUE</a><a href="#sec-check">CHECK</a><a href="#sec-not-null--default">NOT NULL &amp; DEFAULT</a><a href="#sec-string-functions">String Functions</a><a href="#sec-numeric-functions">Numeric Functions</a><a href="#sec-datetime-functions">Date/Time Functions</a><a href="#sec-aggregate-functions">Aggregate Functions</a><a href="#sec-conditional-functions">Conditional Functions</a><a href="#sec-window-functions-mysql-80">Window Functions (MySQL 8.0+)</a><a href="#sec-stored-procedure">Stored Procedure</a><a href="#sec-functions">Functions</a><a href="#sec-create-trigger">Create Trigger</a><a href="#sec-manage-triggers">Manage Triggers</a><a href="#sec-create-view">Create View</a><a href="#sec-manage-views">Manage Views</a><a href="#sec-updatable-views">Updatable Views</a><a href="#sec-create-user">Create User</a><a href="#sec-grant-privileges">Grant Privileges</a><a href="#sec-revoke-privileges">Revoke Privileges</a><a href="#sec-managing-users">Managing Users</a><a href="#sec-roles-mysql-80">Roles (MySQL 8.0+)</a><a href="#sec-basic-transaction">Basic Transaction</a><a href="#sec-savepoints">Savepoints</a><a href="#sec-transaction-isolation-levels">Transaction Isolation Levels</a><a href="#sec-locking">Locking</a><a href="#sec-using-mysqldump">Using mysqldump</a><a href="#sec-restore-database">Restore Database</a><a href="#sec-using-mysqlpump-mysql-57">Using mysqlpump (MySQL 5.7+)</a><a href="#sec-exportimport-csv">Export/Import CSV</a><a href="#sec-explain-queries">EXPLAIN Queries</a><a href="#sec-analyze--optimize">Analyze &amp; Optimize</a><a href="#sec-query-cache-removed-in-mysql-80">Query Cache (removed in MySQL 8.0)</a><a href="#sec-performance-schema">Performance Schema</a><a href="#sec-server-variables-for-performance">Server Variables for Performance</a><a href="#sec-slow-query-log">Slow Query Log</a><a href="#sec-connection-pooling-tips">Connection Pooling Tips</a><a href="#sec-common-optimization-practices">Common Optimization Practices</a><a href="#sec-monitor-table-status">Monitor Table Status</a></div><small role="status" id="none" hidden data-i="noMatches">No matches.</small></aside>
+<div id="paper"><div class="banner">
+<a class="eyebrow" href="../../#cat-2"><img src="../../assets/mysql.svg" alt="">Databases</a><h1>MySQL Cheat Sheet<span>.</span></h1>
+<p>Manage databases, filter rows, join tables, and build indexes in MySQL.</p>
+<div class="controls"><span class="filetag">HTML</span><a href="README.md"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M10 12.5 8 15l2 2.5" />
+  <path d="m14 12.5 2 2.5-2 2.5" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z" />
+</svg><span data-i="viewSource">View source</span></a><a href="mysql-cheat-sheet.pdf" download><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <polyline points="7 10 12 15 17 10" />
+  <line x1="12" x2="12" y1="15" y2="3" />
+</svg>PDF</a><a href="starter.zip" download>Starter ZIP</a><button id="share" data-i="copyLink">Copy link</button><button id="mark">Bookmark</button></div></div>
+
+<div id="docbody" class="markdown-body">
+<!-- POST BODY START -->
+<section id="cli-reference"><h2 id="command-guide">MySQL commands</h2><p>Open the examples folder from Starter ZIP in Bash. MySQL 8.0.21+ and mysql. Select a local disposable schema named lab. The -p flag prompts for a password. Use your configured account. Each example is a single read-only statement. Run each example independently. Use practice data only.</p><p>Check covers reads and calculations. Change marks writes and exports. Each terminal command starts a new client. Use only databases you are authorized to access.</p><p><a href="https://dev.mysql.com/doc/refman/8.4/en/mysql-command-options.html">Official reference</a> · 30 commands</p><div class="cli-jump"><a href="#working-examples">3 query examples ↓</a><a href="#cli-group-0">Run the examples</a><a href="#cli-group-1">Client and schema</a><a href="#cli-group-2">Expressions and reports</a><a href="#cli-group-3">MySQL 8 workflows</a></div><div class="cli-group"><h3 id="cli-group-0">Run the examples</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Rank revenue with ties. Ada and Bo share rank 1. Cy is rank 2.</p><pre><code class="language-bash">mysql -p --database=lab --table &lt; ranking.sql</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Convert a cart array to rows. The cart totals 725 cents.</p><pre><code class="language-bash">mysql -p --database=lab --table &lt; cart.sql</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Generate a bounded date range. Three dates from February 28 to March 1 including leap day.</p><pre><code class="language-bash">mysql -p --database=lab --table &lt; calendar.sql</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-1">Client and schema</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check the local client release before comparing output flags.</p><pre><code class="language-bash">mysql --version</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Test the connection with a bounded handshake and inspect the server version.</p><pre><code class="language-bash">mysql -p --connect-timeout=5 lab -e &quot;SELECT VERSION()&quot;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Confirm the default schema and the account used for authorization.</p><pre><code class="language-bash">mysql -p lab -e &#x27;SELECT DATABASE(), CURRENT_USER()&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Review the objects visible to the current account in lab.</p><pre><code class="language-bash">mysql -p lab -e &#x27;SHOW TABLES&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Distinguish base tables from views before choosing an import target.</p><pre><code class="language-bash">mysql -p lab -e &#x27;SHOW FULL TABLES&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Review storage engines and estimated row counts. Use COUNT for an exact result.</p><pre><code class="language-bash">mysql -p lab -e &#x27;SHOW TABLE STATUS&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect the rules used for grouping, input conversion and invalid values.</p><pre><code class="language-bash">mysql -p lab -e &#x27;SELECT @@session.sql_mode&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Compare local session time with UTC before investigating shifted timestamps.</p><pre><code class="language-bash">mysql -p lab -e &#x27;SELECT @@session.time_zone, NOW(), UTC_TIMESTAMP()&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check both sides of character conversion when text changes during export.</p><pre><code class="language-bash">mysql -p lab -e &#x27;SELECT @@character_set_client, @@character_set_results&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Determine whether individual statements normally commit immediately.</p><pre><code class="language-bash">mysql -p lab -e &#x27;SELECT @@autocommit&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check the message size limit when handling larger documents.</p><pre><code class="language-bash">mysql -p lab -e &#x27;SELECT @@session.max_allowed_packet&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Count visible schema objects without including other application databases.</p><pre><code class="language-bash">mysql -p lab -e &#x27;SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=DATABASE()&#x27;</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-2">Expressions and reports</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Provide an explicit default for an absent aggregate.</p><pre><code class="language-bash">mysql -p lab -e &#x27;SELECT COALESCE(NULL,0) AS units&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Use exact decimal literals when computing a line total.</p><pre><code class="language-bash">mysql -p lab -e &#x27;SELECT ROUND(19.99*3,2) AS total&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Calculate a due date using calendar arithmetic.</p><pre><code class="language-bash">mysql -p lab -e &#x27;SELECT DATE_ADD(CURRENT_DATE, INTERVAL 7 DAY)&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Find the end of the current month without assuming its length.</p><pre><code class="language-bash">mysql -p lab -e &#x27;SELECT LAST_DAY(CURRENT_DATE)&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Compare character and byte lengths on a UTF-8 connection.</p><pre><code class="language-bash">mysql -p lab -e &#x27;SELECT CHAR_LENGTH(&#x27;&quot;&#x27;&quot;&#x27;café&#x27;&quot;&#x27;&quot;&#x27;), LENGTH(&#x27;&quot;&#x27;&quot;&#x27;café&#x27;&quot;&#x27;&quot;&#x27;)&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check a document before extracting typed attributes.</p><pre><code class="language-bash">mysql -p lab -e &#x27;SELECT JSON_VALID(&#x27;&quot;&#x27;&quot;&#x27;{&quot;units&quot;:3}&#x27;&quot;&#x27;&quot;&#x27;)&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Read a single nested field using a JSON path.</p><pre><code class="language-bash">mysql -p lab -e &#x27;SELECT JSON_EXTRACT(&#x27;&quot;&#x27;&quot;&#x27;{&quot;units&quot;:3}&#x27;&quot;&#x27;&quot;&#x27;, &#x27;&quot;&#x27;&quot;&#x27;$.units&#x27;&quot;&#x27;&quot;&#x27;)&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Verify a guard used to avoid invalid ratio denominators.</p><pre><code class="language-bash">mysql -p lab -e &#x27;SELECT NULLIF(0,0) IS NULL&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Use tab-separated output for a simple machine-readable result.</p><pre><code class="language-bash">mysql -p --batch lab -e &quot;SELECT 1 AS id, 7 AS units&quot;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Suppress headings when only a single scalar is needed.</p><pre><code class="language-bash">mysql -p --skip-column-names lab -e &quot;SELECT CURRENT_DATE&quot;</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-3">MySQL 8 workflows</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Confirm the active isolation level before testing concurrent reads.</p><pre><code class="language-bash">mysql -p lab -e &#x27;SELECT @@transaction_isolation&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Distinguish the server distribution from the version reported by the client.</p><pre><code class="language-bash">mysql -p lab -e &#x27;SELECT @@version_comment&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Review the plan as structured metadata before using it in a report.</p><pre><code class="language-bash">mysql -p lab -e &#x27;EXPLAIN FORMAT=JSON SELECT * FROM information_schema.tables WHERE table_schema=DATABASE()&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect window results one record at a time instead of as a horizontal table.</p><pre><code class="language-bash">mysql -p --vertical lab &lt; ranking.sql</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Generate tab-delimited dates from the recursive example for downstream processing.</p><pre><code class="language-bash">mysql -p --batch lab &lt; calendar.sql</code></pre></div>
+</div></section><section class="workshop"><h2 id="working-examples">Query examples</h2><p>Open the examples folder from Starter ZIP in Bash. MySQL 8.0.21+ and mysql. Select a local disposable schema named lab. The -p flag prompts for a password. Use your configured account. Each example is a single read-only statement. Run each example independently. Use practice data only.</p><h3 id="recipe-1">1. Rank revenue with ties</h3><p>DENSE_RANK assigns equal values the same position without leaving gaps. Keep the seller name outside the window ordering so it sorts the display without breaking a revenue tie.</p><p>Save as <code>ranking.sql</code></p><pre><code class="language-sql">WITH sales AS (
+  SELECT &#x27;Ada&#x27; AS seller, 700 AS cents
+  UNION ALL SELECT &#x27;Bo&#x27;, 700
+  UNION ALL SELECT &#x27;Cy&#x27;, 300
+)
+SELECT seller, cents,
+       DENSE_RANK() OVER (ORDER BY cents DESC) AS place
+FROM sales ORDER BY place, seller;</code></pre><p><strong>Run</strong></p><pre><code class="language-bash">mysql -p --database=lab --table &lt; ranking.sql</code></pre><blockquote><p><strong>Expected result</strong> · Ada and Bo share rank 1. Cy is rank 2.</p></blockquote><h3 id="recipe-2">2. Convert a cart array to rows</h3><p>JSON_TABLE walks the array and extracts typed quantities and prices with paths relative to each element. Multiplication happens on each line before the outer sum. Try changing the quantity on just one line.</p><p>Save as <code>cart.sql</code></p><pre><code class="language-sql">SELECT SUM(qty * cents) AS total
+FROM JSON_TABLE(
+  &#x27;[{&quot;n&quot;:2,&quot;p&quot;:250},{&quot;n&quot;:3,&quot;p&quot;:75}]&#x27;,
+  &#x27;$[*]&#x27; COLUMNS (
+    qty INT PATH &#x27;$.n&#x27;,
+    cents INT PATH &#x27;$.p&#x27;
+  )
+) AS cart_rows;</code></pre><p><strong>Run</strong></p><pre><code class="language-bash">mysql -p --database=lab --table &lt; cart.sql</code></pre><blockquote><p><strong>Expected result</strong> · The cart totals 725 cents.</p></blockquote><h3 id="recipe-3">3. Generate a bounded date range</h3><p>Anchor the recursive query with a date. The recursive step adds one day while the current row is below the inclusive boundary. An explicit stopping condition prevents unbounded recursion.</p><p>Save as <code>calendar.sql</code></p><pre><code class="language-sql">WITH RECURSIVE days(d) AS (
+  SELECT CAST(&#x27;2024-02-28&#x27; AS DATE)
+  UNION ALL
+  SELECT DATE_ADD(d, INTERVAL 1 DAY) FROM days
+  WHERE d &lt; &#x27;2024-03-01&#x27;
+)
+SELECT d FROM days ORDER BY d;</code></pre><p><strong>Run</strong></p><pre><code class="language-bash">mysql -p --database=lab --table &lt; calendar.sql</code></pre><blockquote><p><strong>Expected result</strong> · Three dates from February 28 to March 1 including leap day.</p></blockquote></section>
+
+<details class="sourceintro"><summary>Original title and contents</summary>
+<p><strong>MySQL Database Cheatsheet</strong></p>
+<p><strong>Table of Contents</strong></p>
+<ol type="1">
+<li>Database Operations</li>
+<li>Table Operations</li>
+<li>Data Types</li>
+<li>CRUD Operations</li>
+<li>SELECT Queries</li>
+<li>Joins</li>
+<li>Indexes</li>
+<li>Constraints</li>
+<li>Functions &amp; Operators</li>
+<li>Stored Procedures &amp; Functions</li>
+<li>Triggers</li>
+<li>Views</li>
+<li>User Management</li>
+<li>Transactions</li>
+<li>Backup &amp; Restore</li>
+<li>Performance Optimization</li>
+</ol>
+<hr />
+</details>
+
+<blockquote>
+<p><strong>Comprehensive MySQL cheatsheet covering databases, tables, CRUD, joins, indexes, constraints, functions, stored procedures, triggers, views, users, transactions, backup/restore, and performance optimization—with practical SQL examples throughout.</strong></p>
+</blockquote>
+<h2 id="sec-database-operations">Database Operations</h2>
+<h3 id="sec-create-database">Create Database</h3>
+<pre><code class="language-sql">CREATE DATABASE database_name;
+CREATE DATABASE IF NOT EXISTS database_name;
+CREATE DATABASE database_name CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;</code></pre><h3 id="sec-show-databases">Show Databases</h3>
+<pre><code class="language-sql">SHOW DATABASES;
+SHOW DATABASES LIKE 'pattern';</code></pre><h3 id="sec-select-database">Select Database</h3>
+<pre><code class="language-sql">USE database_name;</code></pre><h3 id="sec-drop-database">Drop Database</h3>
+<pre><code class="language-sql">DROP DATABASE database_name;
+DROP DATABASE IF EXISTS database_name;</code></pre><h3 id="sec-alter-database">Alter Database</h3>
+<pre><code class="language-sql">ALTER DATABASE database_name CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;</code></pre><h2 id="sec-table-operations">Table Operations</h2>
+<h3 id="sec-create-table">Create Table</h3>
+<pre><code class="language-sql">CREATE TABLE table_name (
+    column1 datatype CONSTRAINT,
+    column2 datatype CONSTRAINT,
+    column3 datatype CONSTRAINT,
+    PRIMARY KEY (column1)
+);
+
+CREATE TABLE IF NOT EXISTS table_name (...);
+CREATE TABLE new_table AS SELECT * FROM existing_table;
+CREATE TABLE new_table LIKE existing_table;</code></pre><h3 id="sec-show-tables">Show Tables</h3>
+<pre><code class="language-sql">SHOW TABLES;
+SHOW TABLES FROM database_name;
+SHOW FULL TABLES; -- Shows table types</code></pre><h3 id="sec-describe-table">Describe Table</h3>
+<pre><code class="language-sql">DESCRIBE table_name;
+DESC table_name;
+SHOW COLUMNS FROM table_name;
+SHOW CREATE TABLE table_name;</code></pre><h3 id="sec-alter-table">Alter Table</h3>
+<pre><code class="language-sql">-- Add column
+ALTER TABLE table_name ADD column_name datatype;
+ALTER TABLE table_name ADD column_name datatype AFTER existing_column;
+ALTER TABLE table_name ADD column_name datatype FIRST;
+
+-- Drop column
+ALTER TABLE table_name DROP COLUMN column_name;
+
+-- Modify column
+ALTER TABLE table_name MODIFY column_name new_datatype;
+ALTER TABLE table_name CHANGE old_name new_name datatype;
+
+-- Rename table
+ALTER TABLE table_name RENAME TO new_name;
+RENAME TABLE old_name TO new_name;</code></pre><h3 id="sec-drop-table">Drop Table</h3>
+<pre><code class="language-sql">DROP TABLE table_name;
+DROP TABLE IF EXISTS table_name;
+DROP TABLE table1, table2, table3;</code></pre><h3 id="sec-truncate-table">Truncate Table</h3>
+<pre><code class="language-sql">TRUNCATE TABLE table_name;</code></pre><h2 id="sec-data-types">Data Types</h2>
+<h3 id="sec-numeric-types">Numeric Types</h3>
+<pre><code class="language-sql">TINYINT     -- Range: -128 to 127 (signed), 0 to 255 (unsigned)
+SMALLINT    -- Range: -32768 to 32767
+MEDIUMINT   -- Range: -8388608 to 8388607
+INT         -- Range: -2147483648 to 2147483647
+BIGINT      -- Range: -2^63 to 2^63-1
+DECIMAL(M,D) -- Fixed-point number
+FLOAT(M,D)  -- Floating-point
+DOUBLE(M,D) -- Double precision
+BIT(n)      -- Bit field</code></pre><h3 id="sec-string-types">String Types</h3>
+<pre><code class="language-sql">CHAR(n)          -- Fixed-length string (0-255)
+VARCHAR(n)       -- Variable-length string (0-65535)
+TINYTEXT         -- Max 255 characters
+TEXT             -- Max 65,535 characters
+MEDIUMTEXT       -- Max 16,777,215 characters
+LONGTEXT         -- Max 4,294,967,295 characters
+BINARY(n)        -- Fixed-length binary
+VARBINARY(n)     -- Variable-length binary
+BLOB             -- Binary Large Object (max 65,535 bytes)
+ENUM('v1','v2')  -- Enumeration
+SET('v1','v2')   -- Set of values</code></pre><h3 id="sec-date--time-types">Date &amp; Time Types</h3>
+<pre><code class="language-sql">DATE        -- 'YYYY-MM-DD'
+TIME        -- 'HH:MM:SS'
+DATETIME    -- 'YYYY-MM-DD HH:MM:SS'
+TIMESTAMP   -- 'YYYY-MM-DD HH:MM:SS' (auto-updated)
+YEAR        -- YYYY</code></pre><h3 id="sec-json-type">JSON Type</h3>
+<pre><code class="language-sql">JSON        -- JSON document</code></pre><h2 id="sec-crud-operations">CRUD Operations</h2>
+<h3 id="sec-insert">INSERT</h3>
+<pre><code class="language-sql">-- Single row
+INSERT INTO table_name (col1, col2, col3) VALUES (val1, val2, val3);
+INSERT INTO table_name VALUES (val1, val2, val3);
+
+-- Multiple rows
+INSERT INTO table_name (col1, col2) VALUES 
+(val1, val2),
+(val3, val4),
+(val5, val6);
+
+-- From SELECT
+INSERT INTO table1 (col1, col2) SELECT col1, col2 FROM table2;
+
+-- Insert on duplicate key update
+INSERT INTO table (id, name) VALUES (1, 'John')
+ON DUPLICATE KEY UPDATE name = 'John';
+
+-- Replace
+REPLACE INTO table_name (col1, col2) VALUES (val1, val2);</code></pre><h3 id="sec-select">SELECT</h3>
+<pre><code class="language-sql">-- Basic select
+SELECT column1, column2 FROM table_name;
+SELECT * FROM table_name;
+
+-- With conditions
+SELECT * FROM table WHERE condition;
+
+-- Distinct values
+SELECT DISTINCT column FROM table;
+SELECT DISTINCT col1, col2 FROM table;
+
+-- Limit results
+SELECT * FROM table LIMIT 10;
+SELECT * FROM table LIMIT 10 OFFSET 20;
+SELECT * FROM table LIMIT 20, 10;  -- offset, limit</code></pre><h3 id="sec-update">UPDATE</h3>
+<pre><code class="language-sql">UPDATE table_name SET column1 = value1, column2 = value2 WHERE condition;
+UPDATE table1, table2 SET table1.col = table2.col WHERE table1.id = table2.id;</code></pre><h3 id="sec-delete">DELETE</h3>
+<pre><code class="language-sql">DELETE FROM table_name WHERE condition;
+DELETE t1 FROM t1 JOIN t2 ON t1.id = t2.id WHERE condition;
+DELETE FROM table_name;  -- Delete all rows</code></pre><h2 id="sec-select-queries">SELECT Queries</h2>
+<h3 id="sec-where-clause-operators">WHERE Clause Operators</h3>
+<pre><code class="language-sql">= , != , &lt;&gt;        -- Equal, Not equal
+&gt; , &lt; , &gt;= , &lt;=    -- Greater/Less than
+BETWEEN a AND b    -- Range
+LIKE 'pattern'     -- Pattern matching (% _ )
+IN (val1, val2)    -- Multiple values
+IS NULL, IS NOT NULL
+AND, OR, NOT       -- Logical operators
+REGEXP 'pattern'   -- Regular expression</code></pre><h3 id="sec-order-by">ORDER BY</h3>
+<pre><code class="language-sql">ORDER BY column1 ASC, column2 DESC;
+ORDER BY FIELD(column, 'value1', 'value2');
+ORDER BY RAND();  -- Random order</code></pre><h3 id="sec-group-by--having">GROUP BY &amp; HAVING</h3>
+<pre><code class="language-sql">SELECT column, COUNT(*) FROM table 
+GROUP BY column HAVING COUNT(*) &gt; 1;</code></pre><h3 id="sec-subqueries">Subqueries</h3>
+<pre><code class="language-sql">-- Scalar subquery
+SELECT * FROM table WHERE col = (SELECT MAX(col) FROM table);
+
+-- Row subquery
+SELECT * FROM table WHERE (col1, col2) = (SELECT col1, col2 FROM ...);
+
+-- Correlated subquery
+SELECT * FROM t1 WHERE col1 IN (SELECT col1 FROM t2 WHERE t2.id = t1.id);
+
+-- EXISTS
+SELECT * FROM t1 WHERE EXISTS (SELECT 1 FROM t2 WHERE t2.id = t1.id);</code></pre><h3 id="sec-union">UNION</h3>
+<pre><code class="language-sql">SELECT col1, col2 FROM table1
+UNION [ALL]
+SELECT col1, col2 FROM table2;</code></pre><h2 id="sec-joins">Joins</h2>
+<h3 id="sec-inner-join">INNER JOIN</h3>
+<pre><code class="language-sql">SELECT * FROM table1 
+INNER JOIN table2 ON table1.id = table2.id;
+
+-- Using USING when column names match
+SELECT * FROM table1 
+INNER JOIN table2 USING (id);</code></pre><h3 id="sec-leftright-join">LEFT/RIGHT JOIN</h3>
+<pre><code class="language-sql">SELECT * FROM table1 
+LEFT JOIN table2 ON table1.id = table2.id;
+
+SELECT * FROM table1 
+RIGHT JOIN table2 ON table1.id = table2.id;</code></pre><h3 id="sec-cross-join">CROSS JOIN</h3>
+<pre><code class="language-sql">SELECT * FROM table1 CROSS JOIN table2;
+SELECT * FROM table1, table2;  -- Implicit cross join</code></pre><h3 id="sec-self-join">SELF JOIN</h3>
+<pre><code class="language-sql">SELECT a.name, b.name FROM employees a
+INNER JOIN employees b ON a.manager_id = b.id;</code></pre><h3 id="sec-multiple-joins">Multiple Joins</h3>
+<pre><code class="language-sql">SELECT * FROM table1
+INNER JOIN table2 ON table1.id = table2.id
+LEFT JOIN table3 ON table2.id = table3.id
+INNER JOIN table4 ON table3.id = table4.id;</code></pre><h2 id="sec-indexes">Indexes</h2>
+<h3 id="sec-create-index">Create Index</h3>
+<pre><code class="language-sql">CREATE INDEX index_name ON table_name (column1, column2);
+CREATE UNIQUE INDEX index_name ON table_name (column);
+CREATE FULLTEXT INDEX index_name ON table_name (column);
+CREATE SPATIAL INDEX index_name ON table_name (column);</code></pre><h3 id="sec-adddrop-index-on-existing-table">Add/Drop Index on Existing Table</h3>
+<pre><code class="language-sql">ALTER TABLE table_name ADD INDEX index_name (column);
+ALTER TABLE table_name ADD UNIQUE index_name (column);
+ALTER TABLE table_name DROP INDEX index_name;</code></pre><h3 id="sec-show-indexes">Show Indexes</h3>
+<pre><code class="language-sql">SHOW INDEX FROM table_name;
+SHOW INDEX FROM table_name FROM database_name;</code></pre><h3 id="sec-drop-index">Drop Index</h3>
+<pre><code class="language-sql">DROP INDEX index_name ON table_name;</code></pre><h3 id="sec-index-types">Index Types</h3>
+<pre><code class="language-sql">BTREE      -- Default for most engines
+HASH       -- Memory/heap tables only
+FULLTEXT   -- Full-text search
+SPATIAL    -- Spatial data types</code></pre><h2 id="sec-constraints">Constraints</h2>
+<h3 id="sec-primary-key">PRIMARY KEY</h3>
+<pre><code class="language-sql">-- On table creation
+CREATE TABLE table_name (
+    id INT PRIMARY KEY,
+    ...
+);
+
+-- Composite primary key
+CREATE TABLE table_name (
+    col1 INT,
+    col2 INT,
+    PRIMARY KEY (col1, col2)
+);
+
+-- Add later
+ALTER TABLE table_name ADD PRIMARY KEY (column);</code></pre><h3 id="sec-foreign-key">FOREIGN KEY</h3>
+<pre><code class="language-sql">CREATE TABLE orders (
+    id INT PRIMARY KEY,
+    user_id INT,
+    FOREIGN KEY (user_id) REFERENCES users(id)
+    ON DELETE CASCADE
+    ON UPDATE CASCADE
+);
+
+-- Add later
+ALTER TABLE orders 
+ADD CONSTRAINT fk_user 
+FOREIGN KEY (user_id) REFERENCES users(id);</code></pre><h3 id="sec-unique">UNIQUE</h3>
+<pre><code class="language-sql">CREATE TABLE table_name (
+    email VARCHAR(100) UNIQUE
+);
+
+ALTER TABLE table_name ADD UNIQUE (column);
+ALTER TABLE table_name ADD CONSTRAINT uc_email UNIQUE (email);</code></pre><h3 id="sec-check">CHECK</h3>
+<pre><code class="language-sql">CREATE TABLE table_name (
+    age INT CHECK (age &gt;= 18)
+);
+
+ALTER TABLE table_name ADD CONSTRAINT chk_age CHECK (age &gt;= 18);</code></pre><h3 id="sec-not-null--default">NOT NULL &amp; DEFAULT</h3>
+<pre><code class="language-sql">CREATE TABLE table_name (
+    name VARCHAR(100) NOT NULL,
+    status VARCHAR(20) DEFAULT 'active'
+);</code></pre><h2 id="sec-functions--operators">Functions &amp; Operators</h2>
+<h3 id="sec-string-functions">String Functions</h3>
+<pre><code class="language-sql">CONCAT(str1, str2, ...)
+CONCAT_WS(separator, str1, str2, ...)
+LENGTH(str) / CHAR_LENGTH(str)
+UPPER(str) / LOWER(str)
+TRIM(str) / LTRIM(str) / RTRIM(str)
+SUBSTRING(str, start, length)
+REPLACE(str, from_str, to_str)
+REVERSE(str)
+INSTR(str, substr)
+LPAD(str, length, padstr) / RPAD(str, length, padstr)
+LEFT(str, length) / RIGHT(str, length)</code></pre><h3 id="sec-numeric-functions">Numeric Functions</h3>
+<pre><code class="language-sql">ABS(x), CEIL(x), FLOOR(x), ROUND(x,d)
+MOD(x,y), POW(x,y), SQRT(x)
+RAND(), GREATEST(a,b,c), LEAST(a,b,c)</code></pre><h3 id="sec-datetime-functions">Date/Time Functions</h3>
+<pre><code class="language-sql">NOW(), CURDATE(), CURTIME()
+DATE_ADD(date, INTERVAL value unit)
+DATE_SUB(date, INTERVAL value unit)
+DATEDIFF(date1, date2)
+TIMEDIFF(time1, time2)
+DATE_FORMAT(date, format)
+EXTRACT(unit FROM date)
+YEAR(date), MONTH(date), DAY(date)
+HOUR(time), MINUTE(time), SECOND(time)
+UNIX_TIMESTAMP(), FROM_UNIXTIME()</code></pre><h3 id="sec-aggregate-functions">Aggregate Functions</h3>
+<pre><code class="language-sql">COUNT(*) / COUNT(column) / COUNT(DISTINCT column)
+SUM(column) / AVG(column)
+MAX(column) / MIN(column)
+GROUP_CONCAT(column [ORDER BY ...] [SEPARATOR '...'])</code></pre><h3 id="sec-conditional-functions">Conditional Functions</h3>
+<pre><code class="language-sql">IF(condition, value_if_true, value_if_false)
+IFNULL(expr1, expr2)
+NULLIF(expr1, expr2)
+COALESCE(value1, value2, ...)
+CASE 
+    WHEN condition1 THEN result1
+    WHEN condition2 THEN result2
+    ELSE result
+END</code></pre><h3 id="sec-window-functions-mysql-80">Window Functions (MySQL 8.0+)</h3>
+<pre><code class="language-sql">ROW_NUMBER() OVER (PARTITION BY column ORDER BY column)
+RANK() OVER (ORDER BY column)
+DENSE_RANK() OVER (ORDER BY column)
+NTILE(n) OVER (ORDER BY column)
+LAG(column, offset) OVER (ORDER BY column)
+LEAD(column, offset) OVER (ORDER BY column)
+FIRST_VALUE(column) OVER (ORDER BY column)
+LAST_VALUE(column) OVER (ORDER BY column)
+SUM/AVG/COUNT(column) OVER (PARTITION BY column)</code></pre><h2 id="sec-stored-procedures--functions">Stored Procedures &amp; Functions</h2>
+<h3 id="sec-stored-procedure">Stored Procedure</h3>
+<pre><code class="language-sql">-- Create procedure
+DELIMITER //
+CREATE PROCEDURE procedure_name(IN param1 INT, OUT param2 VARCHAR(100))
+BEGIN
+    -- SQL statements
+    SELECT * FROM table WHERE id = param1;
+    SET param2 = 'result';
+END //
+DELIMITER ;
+
+-- Call procedure
+CALL procedure_name(1, @output);
+SELECT @output;
+
+-- Drop procedure
+DROP PROCEDURE IF EXISTS procedure_name;
+
+-- Show procedures
+SHOW PROCEDURE STATUS;
+SHOW CREATE PROCEDURE procedure_name;</code></pre><h3 id="sec-functions">Functions</h3>
+<pre><code class="language-sql">DELIMITER //
+CREATE FUNCTION function_name(param INT) 
+RETURNS INT
+DETERMINISTIC  -- or NOT DETERMINISTIC
+READS SQL DATA -- or NO SQL, MODIFIES SQL DATA
+BEGIN
+    DECLARE result INT;
+    -- Function logic
+    RETURN result;
+END //
+DELIMITER ;
+
+-- Use function
+SELECT function_name(5);
+
+-- Drop function
+DROP FUNCTION IF EXISTS function_name;</code></pre><h2 id="sec-triggers">Triggers</h2>
+<h3 id="sec-create-trigger">Create Trigger</h3>
+<pre><code class="language-sql">DELIMITER //
+CREATE TRIGGER trigger_name
+{BEFORE | AFTER} {INSERT | UPDATE | DELETE}
+ON table_name
+FOR EACH ROW
+BEGIN
+    -- OLD and NEW references
+    -- INSERT: NEW only
+    -- DELETE: OLD only
+    -- UPDATE: OLD and NEW
+    INSERT INTO audit_log (action, old_value, new_value)
+    VALUES ('UPDATE', OLD.value, NEW.value);
+END //
+DELIMITER ;</code></pre><h3 id="sec-manage-triggers">Manage Triggers</h3>
+<pre><code class="language-sql">SHOW TRIGGERS;
+SHOW CREATE TRIGGER trigger_name;
+DROP TRIGGER IF EXISTS trigger_name;</code></pre><h2 id="sec-views">Views</h2>
+<h3 id="sec-create-view">Create View</h3>
+<pre><code class="language-sql">CREATE VIEW view_name AS
+SELECT col1, col2
+FROM table
+WHERE condition;
+
+CREATE OR REPLACE VIEW view_name AS SELECT ...;</code></pre><h3 id="sec-manage-views">Manage Views</h3>
+<pre><code class="language-sql">SHOW FULL TABLES WHERE table_type = 'VIEW';
+SHOW CREATE VIEW view_name;
+DROP VIEW IF EXISTS view_name;
+ALTER VIEW view_name AS SELECT ...;</code></pre><h3 id="sec-updatable-views">Updatable Views</h3>
+<pre><code class="language-sql">-- Must meet conditions: no aggregates, DISTINCT, GROUP BY, 
+-- UNION, subqueries in SELECT, etc.
+CREATE VIEW active_users AS
+SELECT id, name, email
+FROM users
+WHERE status = 'active';
+
+-- Then you can UPDATE, DELETE, INSERT through the view
+UPDATE active_users SET email = 'new@email.com' WHERE id = 1;</code></pre><h2 id="sec-user-management">User Management</h2>
+<h3 id="sec-create-user">Create User</h3>
+<pre><code class="language-sql">CREATE USER 'username'@'host' IDENTIFIED BY 'password';
+CREATE USER 'username'@'%' IDENTIFIED BY 'password';  -- any host
+CREATE USER 'username'@'localhost' IDENTIFIED BY 'password';</code></pre><h3 id="sec-grant-privileges">Grant Privileges</h3>
+<pre><code class="language-sql">-- Specific privileges
+GRANT SELECT, INSERT, UPDATE ON database.table TO 'user'@'host';
+GRANT ALL PRIVILEGES ON database.* TO 'user'@'host';
+GRANT ALL PRIVILEGES ON *.* TO 'user'@'host' WITH GRANT OPTION;
+
+-- Execute stored procedures
+GRANT EXECUTE ON PROCEDURE database.proc_name TO 'user'@'host';
+
+-- Show grants
+SHOW GRANTS FOR 'user'@'host';
+SHOW GRANTS FOR CURRENT_USER();</code></pre><h3 id="sec-revoke-privileges">Revoke Privileges</h3>
+<pre><code class="language-sql">REVOKE privilege ON database.table FROM 'user'@'host';
+REVOKE ALL PRIVILEGES ON database.* FROM 'user'@'host';</code></pre><h3 id="sec-managing-users">Managing Users</h3>
+<pre><code class="language-sql">-- Change password
+ALTER USER 'user'@'host' IDENTIFIED BY 'new_password';
+SET PASSWORD FOR 'user'@'host' = 'new_password';
+
+-- Drop user
+DROP USER 'user'@'host';
+
+-- Rename user
+RENAME USER 'old_name'@'host' TO 'new_name'@'host';
+
+-- List users
+SELECT User, Host FROM mysql.user;</code></pre><h3 id="sec-roles-mysql-80">Roles (MySQL 8.0+)</h3>
+<pre><code class="language-sql">CREATE ROLE 'app_developer', 'app_read', 'app_write';
+GRANT SELECT ON app.* TO 'app_read';
+GRANT INSERT, UPDATE, DELETE ON app.* TO 'app_write';
+GRANT ALL ON app.* TO 'app_developer';
+
+GRANT 'app_developer' TO 'user1'@'localhost';
+SET DEFAULT ROLE 'app_developer' TO 'user1'@'localhost';</code></pre><h2 id="sec-transactions">Transactions</h2>
+<h3 id="sec-basic-transaction">Basic Transaction</h3>
+<pre><code class="language-sql">START TRANSACTION;
+-- or BEGIN;
+-- or BEGIN WORK;
+
+-- SQL statements
+INSERT INTO accounts VALUES (1, 'Alice', 1000);
+UPDATE accounts SET balance = balance - 100 WHERE id = 1;
+
+COMMIT;
+-- or ROLLBACK;</code></pre><h3 id="sec-savepoints">Savepoints</h3>
+<pre><code class="language-sql">START TRANSACTION;
+INSERT INTO table1 VALUES (1);
+SAVEPOINT savepoint1;
+INSERT INTO table1 VALUES (2);
+ROLLBACK TO SAVEPOINT savepoint1;
+COMMIT;</code></pre><h3 id="sec-transaction-isolation-levels">Transaction Isolation Levels</h3>
+<pre><code class="language-sql">-- View current isolation level
+SELECT @@transaction_isolation;
+SHOW VARIABLES LIKE 'transaction_isolation';
+
+-- Set isolation level
+SET SESSION TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;
+SET SESSION TRANSACTION ISOLATION LEVEL READ COMMITTED;
+SET SESSION TRANSACTION ISOLATION LEVEL REPEATABLE READ;  -- Default
+SET SESSION TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+
+-- Global setting
+SET GLOBAL TRANSACTION ISOLATION LEVEL READ COMMITTED;</code></pre><h3 id="sec-locking">Locking</h3>
+<pre><code class="language-sql">-- Table locks
+LOCK TABLES table1 READ, table2 WRITE;
+UNLOCK TABLES;
+
+-- Row-level locks (InnoDB)
+SELECT * FROM table WHERE id = 1 FOR UPDATE;
+SELECT * FROM table WHERE id = 1 FOR SHARE;  -- MySQL 8.0+
+SELECT * FROM table WHERE id = 1 LOCK IN SHARE MODE;  -- Older versions</code></pre><h2 id="sec-backup--restore">Backup &amp; Restore</h2>
+<h3 id="sec-using-mysqldump">Using mysqldump</h3>
+<pre><code class="language-bash"># Backup single database
+mysqldump -u username -p database_name &gt; backup.sql
+
+# Backup all databases
+mysqldump -u username -p --all-databases &gt; all_backup.sql
+
+# Backup specific tables
+mysqldump -u username -p database_name table1 table2 &gt; tables_backup.sql
+
+# Backup with options
+mysqldump -u username -p \
+  --single-transaction \
+  --routines \
+  --triggers \
+  --events \
+  database_name &gt; backup.sql
+
+# Backup structure only (no data)
+mysqldump -u username -p --no-data database_name &gt; structure.sql
+
+# Backup data only
+mysqldump -u username -p --no-create-info database_name &gt; data.sql</code></pre><h3 id="sec-restore-database">Restore Database</h3>
+<pre><code class="language-bash"># Restore from dump
+mysql -u username -p database_name &lt; backup.sql
+
+# Restore all databases
+mysql -u username -p &lt; all_backup.sql
+
+# Restore compressed backup
+gunzip &lt; backup.sql.gz | mysql -u username -p database_name</code></pre><h3 id="sec-using-mysqlpump-mysql-57">Using mysqlpump (MySQL 5.7+)</h3>
+<pre><code class="language-bash"># Parallel backup
+mysqlpump -u username -p \
+  --default-parallelism=4 \
+  database_name &gt; backup.sql</code></pre><h3 id="sec-exportimport-csv">Export/Import CSV</h3>
+<pre><code class="language-sql">-- Export to CSV
+SELECT * INTO OUTFILE '/tmp/data.csv'
+FIELDS TERMINATED BY ',' 
+ENCLOSED BY '"'
+LINES TERMINATED BY '\n'
+FROM table_name;
+
+-- Import from CSV
+LOAD DATA INFILE '/tmp/data.csv'
+INTO TABLE table_name
+FIELDS TERMINATED BY ','
+ENCLOSED BY '"'
+LINES TERMINATED BY '\n'
+IGNORE 1 ROWS;</code></pre><h2 id="sec-performance-optimization">Performance Optimization</h2>
+<h3 id="sec-explain-queries">EXPLAIN Queries</h3>
+<pre><code class="language-sql">EXPLAIN SELECT * FROM table WHERE condition;
+EXPLAIN FORMAT=JSON SELECT * FROM table WHERE condition;
+EXPLAIN ANALYZE SELECT * FROM table WHERE condition;  -- MySQL 8.0.18+</code></pre><h3 id="sec-analyze--optimize">Analyze &amp; Optimize</h3>
+<pre><code class="language-sql">-- Analyze table (update key distribution)
+ANALYZE TABLE table_name;
+
+-- Optimize table (reclaim unused space)
+OPTIMIZE TABLE table_name;
+
+-- Check table for errors
+CHECK TABLE table_name;
+
+-- Repair table
+REPAIR TABLE table_name;</code></pre><h3 id="sec-query-cache-removed-in-mysql-80">Query Cache (removed in MySQL 8.0)</h3>
+<pre><code class="language-sql">-- Older versions only
+SHOW VARIABLES LIKE 'query_cache%';
+SET GLOBAL query_cache_size = 16777216;
+RESET QUERY CACHE;</code></pre><h3 id="sec-performance-schema">Performance Schema</h3>
+<pre><code class="language-sql">-- Check if enabled
+SHOW VARIABLES LIKE 'performance_schema';
+
+-- Query performance
+SELECT * FROM performance_schema.events_statements_summary_by_digest
+ORDER BY SUM_TIMER_WAIT DESC LIMIT 10;
+
+-- Find full table scans
+SELECT * FROM performance_schema.events_statements_summary_by_digest
+WHERE SUM_NO_INDEX_USED &gt; 0 OR SUM_NO_GOOD_INDEX_USED &gt; 0;</code></pre><h3 id="sec-server-variables-for-performance">Server Variables for Performance</h3>
+<pre><code class="language-sql">-- View all variables
+SHOW VARIABLES;
+SHOW VARIABLES LIKE '%buffer%';
+
+-- Important performance variables
+SHOW STATUS LIKE 'Innodb_buffer_pool%';
+SHOW VARIABLES LIKE 'innodb_buffer_pool_size';
+SHOW VARIABLES LIKE 'max_connections';
+SHOW VARIABLES LIKE 'slow_query_log';
+
+-- Set variables
+SET GLOBAL innodb_buffer_pool_size = 8589934592;  -- 8GB
+SET GLOBAL max_connections = 500;</code></pre><h3 id="sec-slow-query-log">Slow Query Log</h3>
+<pre><code class="language-sql">-- Enable slow query log
+SET GLOBAL slow_query_log = 'ON';
+SET GLOBAL long_query_time = 2;  -- Log queries taking &gt; 2 seconds
+SET GLOBAL slow_query_log_file = '/var/log/mysql/slow-query.log';
+
+-- Check slow query log status
+SHOW VARIABLES LIKE 'slow_query%';
+SHOW VARIABLES LIKE 'long_query_time';</code></pre><h3 id="sec-connection-pooling-tips">Connection Pooling Tips</h3>
+<pre><code class="language-sql">SHOW PROCESSLIST;
+SHOW FULL PROCESSLIST;
+KILL connection_id;
+SHOW STATUS LIKE 'Threads_%';
+SHOW STATUS LIKE 'Connections';</code></pre><h3 id="sec-common-optimization-practices">Common Optimization Practices</h3>
+<pre><code class="language-sql">-- Use indexes on WHERE, JOIN, ORDER BY columns
+-- Avoid SELECT *
+-- Use appropriate data types
+-- Use LIMIT for large result sets
+-- Denormalize when necessary
+-- Use EXPLAIN to analyze queries
+-- Partition large tables
+-- Regular maintenance (ANALYZE, OPTIMIZE)</code></pre><h3 id="sec-monitor-table-status">Monitor Table Status</h3>
+<pre><code class="language-sql">SHOW TABLE STATUS FROM database_name;
+SHOW TABLE STATUS LIKE 'table_name';
+SELECT * FROM information_schema.TABLES WHERE TABLE_SCHEMA = 'db_name';</code></pre><h2 id="sec-common-cli-commands">Common CLI Commands</h2>
+<pre><code class="language-bash"># Connect to MySQL
+mysql -u username -p
+mysql -u username -p -h hostname database_name
+
+# Execute SQL from file
+mysql -u username -p database_name &lt; file.sql
+
+# Execute single command
+mysql -u username -p -e "SELECT * FROM table" database_name
+
+# Check MySQL version
+mysql --version
+
+# Show MySQL status
+mysqladmin -u root -p status
+mysqladmin -u root -p extended-status
+
+# Secure installation
+mysql_secure_installation
+
+# Check system variables without logging in
+mysqladmin -u root -p variables</code></pre>
+<!-- POST BODY END -->
+</div>
+<nav class="more-guides" aria-label="Related guides"><strong>More in Databases</strong><div><a href="../mongodb/">MongoDB ↗</a><a href="../redis/">Redis ↗</a><a href="../mariadb/">MariaDB ↗</a><a href="../../#cat-2">View all 13</a></div></nav><div class="neighbors" role="navigation" aria-label="Adjacent cheat sheets"><a rel="prev" href="../mongodb/"><small>← Previous</small><strong>MongoDB</strong><span>Databases</span></a><a rel="next" href="../nosql/"><small>Next →</small><strong>NoSQL</strong><span>Databases</span></a></div><a class="back" href="../../#library">← All cheat sheets</a></div>
+<aside id="outline"><b data-i="onThisPage">On this page</b><a href="#command-guide">MySQL commands</a><a href="#working-examples">Query examples</a><a href="#sec-database-operations">Database Operations</a><a href="#sec-table-operations">Table Operations</a><a href="#sec-data-types">Data Types</a><a href="#sec-crud-operations">CRUD Operations</a><a href="#sec-select-queries">SELECT Queries</a><a href="#sec-joins">Joins</a><a href="#sec-indexes">Indexes</a><a href="#sec-constraints">Constraints</a><a href="#sec-functions--operators">Functions &amp; Operators</a><a href="#sec-stored-procedures--functions">Stored Procedures &amp; Functions</a><a href="#sec-triggers">Triggers</a><a href="#sec-views">Views</a><a href="#sec-user-management">User Management</a><a href="#sec-transactions">Transactions</a><a href="#sec-backup--restore">Backup &amp; Restore</a><a href="#sec-performance-optimization">Performance Optimization</a><a href="#sec-common-cli-commands">Common CLI Commands</a></aside></div>
+<div class="floats"><button class="settings" aria-label="Reading settings" title="Settings"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 7h5m4 0h11M2 17h11m4 0h5"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg></button><a href="#top" aria-label="Back to top">↑</a></div>
+<dialog id="prefs"><div class="cap"><strong data-i="settings">Settings</strong><button data-close aria-label="Close">✕</button></div><div id="options"></div></dialog>
+<dialog id="zoom"><button data-close aria-label="Close">✕</button><img alt="Expanded diagram"></dialog>
+</main>
+<footer><div class="wrap"><div class="columns"><div><a class="brand" href="../../"><img src="../../assets/mark.svg" width="36" height="36" alt="">CheatNotes</a><p>Open-source references for programming, databases, and security.</p><a href="mailto:awjunaid@proton.me">awjunaid@proton.me</a></div><div><h2>Explore</h2><a href="../../#library">Cheat sheets</a><a href="../../#bookmarks">Bookmarks</a><a href="../../about/">About us</a></div><div><h2>Community</h2><a href="../../contribution/">Contribute</a><a href="../../contact/">Contact</a><a href="https://github.com/cheatnotes/cheatnotes">GitHub ↗</a></div><div><h2>Policies</h2><a href="../../privacy-policy/">Privacy policy</a><a href="../../terms-and-conditions/">Terms and conditions</a><a href="https://github.com/cheatnotes/cheatnotes/blob/main/SECURITY.md">Security policy ↗</a></div></div><div class="bottom"><span>© <span id="year">2026</span> Cheat Notes For Dummies</span><div><button id="sharelink">Copy page link</button><a href="#top">Back to top ↑</a></div></div></div></footer><div role="status" id="toast"></div><script defer src="../../assets/common.js"></script>
+<script src="../../assets/vendor/purify.js"></script>
+<script src="../../assets/vendor/marked.js"></script>
+<script src="../../assets/markdown.js"></script>
+<script src="../../assets/reader.js"></script><script>if(location.protocol==='file:')for(const a of document.links){const h=a.getAttribute('href');if(h && /^\.\.?\/[^#]*\/(?:#.*)?$|^\.\.?\/?(?:#.*)?$/.test(h))a.href=h.replace(/\/(?=#|$)/,'/index.html')}</script><script src="../../assets/header.js"></script><script src="../../assets/commands.js"></script><a class="support-fallback" href="https://www.buymeacoffee.com/awjunaid" target="_blank" rel="noopener noreferrer">Buy me a coffee ↗</a>
+<script defer data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="awjunaid" data-description="Support me on Buy me a coffee!" data-message="Support my work and help me create more free cybersecurity, programming, and technical resources." data-color="#FF5F5F" data-position="Right" data-x_margin="18" data-y_margin="18"></script></body></html>

@@ -1,0 +1,1583 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="tR05lOekMlvyW2aQhkb6RSHb5uMJy-KS9ENMnnBA7nk" />
+<meta name="msvalidate.01" content="C478675322B3A175B29EBD6032D910E5" />
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TB678975"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MariaDB Cheat Sheet | CheatNotes</title>
+<meta name="description" content="MariaDB cheat sheet. Table definitions, data types, transactions, and query syntax. Browse the guide or download the PDF.">
+<link rel="canonical" href="https://cheatnotes.github.io/cheatsheets/mariadb/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="theme-color" content="#f2fcf6">
+<meta name="application-name" content="CheatNotes">
+<meta name="author" content="CheatNotes">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="CheatNotes">
+<meta property="og:url" content="https://cheatnotes.github.io/cheatsheets/mariadb/">
+<meta property="og:title" content="MariaDB Cheat Sheet | CheatNotes">
+<meta property="og:description" content="MariaDB cheat sheet. Table definitions, data types, transactions, and query syntax. Browse the guide or download the PDF.">
+<meta property="og:image" content="https://cheatnotes.github.io/social-images/mariadb.png">
+<meta property="og:image:secure_url" content="https://cheatnotes.github.io/social-images/mariadb.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MariaDB Cheat Sheet by CheatNotes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MariaDB Cheat Sheet | CheatNotes">
+<meta name="twitter:description" content="MariaDB cheat sheet. Table definitions, data types, transactions, and query syntax. Browse the guide or download the PDF.">
+<meta name="twitter:image" content="https://cheatnotes.github.io/social-images/mariadb-twitter.png">
+<meta name="twitter:image:alt" content="MariaDB Cheat Sheet by CheatNotes">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "MariaDB Cheat Sheet", "description": "MariaDB cheat sheet. Table definitions, data types, transactions, and query syntax. Browse the guide or download the PDF.", "url": "https://cheatnotes.github.io/cheatsheets/mariadb/", "mainEntityOfPage": "https://cheatnotes.github.io/cheatsheets/mariadb/", "author": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/"}, "image": "https://cheatnotes.github.io/social-images/mariadb.png", "inLanguage": "en", "keywords": ["MariaDB Cheat Sheet", "Databases", "MariaDB examples", "Installation & Basic Setup", "Connecting to MariaDB", "User & Permission Management", "Database Operations", "Table Operations"], "articleSection": "Databases", "publisher": {"@type": "Organization", "name": "CheatNotes", "url": "https://cheatnotes.github.io/", "logo": "https://cheatnotes.github.io/assets/apple-touch-icon.png"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CheatNotes", "item": "https://cheatnotes.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Databases", "item": "https://cheatnotes.github.io/#cat-2"}, {"@type": "ListItem", "position": 3, "name": "MariaDB Cheat Sheet", "item": "https://cheatnotes.github.io/cheatsheets/mariadb/"}]}]}</script>
+<link rel="stylesheet" href="../../assets/site.css"><meta name="keywords" content="MariaDB Cheat Sheet, Databases, MariaDB examples, Installation &amp; Basic Setup, Connecting to MariaDB, User &amp; Permission Management, Database Operations, Table Operations"><link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/markdown.css">
+<link rel="stylesheet" href="../../assets/header.css">
+<link rel="stylesheet" href="../../assets/commands.css"></head>
+<body id="top">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TB678975" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<header class="mast"><div class="wrap">
+<a class="brand" href="../../" aria-label="CheatNotes home"><img src="../../assets/mark.svg" width="36" height="36" alt=""><span>Cheat<b>Notes</b></span></a>
+<nav aria-label="Main" id="main-nav"><a id="browse" aria-current="true" href="../../#library"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m16 6 4 14" />
+  <path d="M12 6v14" />
+  <path d="M8 8v12" />
+  <path d="M4 4v16" />
+</svg>Cheat sheets</a><a id="saved" href="../../#bookmarks"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+</svg>Bookmarks<span id="count"></span></a><a  href="../../contribution/">Contribute</a><a id="about" href="../../about/">About</a><a class="reach" href="../../contact/">Contact</a></nav>
+<div class="head-tools"><a class="head-find" aria-label="Search cheat sheets" title="Search cheat sheets" href="../../#find-"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" />
+</svg></a>
+<a class="github" href="https://github.com/cheatnotes/cheatnotes.github.io" target="_blank" rel="noopener" aria-label="GitHub repository"><img src="../../assets/github.svg" width="19" height="19" alt=""><span>GitHub</span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg></a>
+<button class="menu-btn" aria-controls="main-nav" aria-expanded="false" aria-label="Open navigation"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <line x1="4" x2="20" y1="12" y2="12" />
+  <line x1="4" x2="20" y1="6" y2="6" />
+  <line x1="4" x2="20" y1="18" y2="18" />
+</svg></button></div>
+</div></header>
+<main id="reader" data-slug="mariadb">
+<div id="progressline"></div>
+<div class="strip"><div class="crumbs"><a href="../../">Home</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><a href="../../#cat-2">Databases</a><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</svg><strong>MariaDB</strong></div>
+<div class="controls"><button id="sides" data-i="docsBtn">Docs</button><button id="tocToggle" data-i="onThisPage">On this page</button><button id="theme">Light</button><button class="settings" data-i="settings">Settings</button></div></div>
+<div class="columns3">
+<aside id="libraryside" aria-label="Cheat sheet navigation"><div class="libhead"><div class="tabbar"><button id="libtab" aria-pressed="true">Library · 182</button><button id="topictab" aria-pressed="false">Topics</button></div><label class="libsearch"><i class="glyph search-icon"></i><input type="search" id="filtertopic" autocomplete="off" aria-label="Search cheat sheets" placeholder="Search sheets…"></label></div><div id="directory"><details data-category="Programming"><summary>Programming<span>27</span></summary><a href="../assembly-language/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../c/"><img src="../../assets/c.svg" width="17" height="17" alt="">C</a><a href="../csharp/"><img src="../../assets/csharp.svg" width="17" height="17" alt="">C#</a><a href="../cpp/"><img src="../../assets/cplusplus.svg" width="17" height="17" alt="">C++</a><a href="../dart/"><img src="../../assets/dart.svg" width="17" height="17" alt="">Dart</a><a href="../erlang/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Erlang</a><a href="../fortran/"><img src="../../assets/icons/sigma.svg" width="17" height="17" alt="">Fortran</a><a href="../go/"><img src="../../assets/go.svg" width="17" height="17" alt="">Go</a><a href="../java/"><img src="../../assets/java.svg" width="17" height="17" alt="">Java</a><a href="../javascript/"><img src="../../assets/javascript.svg" width="17" height="17" alt="">JavaScript</a><a href="../json/"><img src="../../assets/icons/braces.svg" width="17" height="17" alt="">JSON</a><a href="../julia/"><img src="../../assets/icons/orbit.svg" width="17" height="17" alt="">Julia</a><a href="../kotlin/"><img src="../../assets/kotlin.svg" width="17" height="17" alt="">Kotlin</a><a href="../mastering-python/"><img src="../../assets/icons/book-marked.svg" width="17" height="17" alt="">Mastering Python</a><a href="../matlab/"><img src="../../assets/icons/chart-spline.svg" width="17" height="17" alt="">MATLAB</a><a href="../perl/"><img src="../../assets/perl.svg" width="17" height="17" alt="">Perl</a><a href="../php/"><img src="../../assets/php.svg" width="17" height="17" alt="">PHP</a><a href="../powershell-reference/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">PowerShell Essentials</a><a href="../python/"><img src="../../assets/python.svg" width="17" height="17" alt="">Python</a><a href="../r/"><img src="../../assets/icons/chart-scatter.svg" width="17" height="17" alt="">R</a><a href="../ruby/"><img src="../../assets/ruby.svg" width="17" height="17" alt="">Ruby</a><a href="../rust/"><img src="../../assets/rust.svg" width="17" height="17" alt="">Rust</a><a href="../secure-scripting/"><img src="../../assets/icons/terminal.svg" width="17" height="17" alt="">Secure Scripting</a><a href="../swift/"><img src="../../assets/swift.svg" width="17" height="17" alt="">Swift</a><a href="../typescript/"><img src="../../assets/typescript.svg" width="17" height="17" alt="">TypeScript</a><a href="../webassembly/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">WebAssembly</a><a href="../windows-batch/"><img src="../../assets/icons/file-code.svg" width="17" height="17" alt="">Windows Batch</a></details><details data-category="Databases" open><summary>Databases<span>13</span></summary><a href="../database-controls/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Hardening</a><a href="../elasticsearch/"><img src="../../assets/elasticsearch.svg" width="17" height="17" alt="">Elasticsearch</a><a href="../mariadb/" aria-current="page" class="current"><img src="../../assets/mariadb.svg" width="17" height="17" alt="">MariaDB</a><a href="../mongodb/"><img src="../../assets/mongodb.svg" width="17" height="17" alt="">MongoDB</a><a href="../mysql/"><img src="../../assets/mysql.svg" width="17" height="17" alt="">MySQL</a><a href="../nosql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">NoSQL</a><a href="../oracledb/"><img src="../../assets/oracle.svg" width="17" height="17" alt="">Oracle Database</a><a href="../postgresql/"><img src="../../assets/postgresql.svg" width="17" height="17" alt="">PostgreSQL</a><a href="../redis/"><img src="../../assets/redis.svg" width="17" height="17" alt="">Redis</a><a href="../query-design/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">Secure Query Design</a><a href="../sql/"><img src="../../assets/icons/database.svg" width="17" height="17" alt="">SQL</a><a href="../mssql/"><img src="../../assets/microsoftsqlserver.svg" width="17" height="17" alt="">SQL Server</a><a href="../sqlite/"><img src="../../assets/sqlite.svg" width="17" height="17" alt="">SQLite</a></details><details data-category="Security"><summary>Security<span>25</span></summary><a href="../access-models/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Access Control Models</a><a href="../cryptography/"><img src="../../assets/icons/lock-keyhole.svg" width="17" height="17" alt="">Applied Cryptography</a><a href="../assessment-scope/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Assessment Scope</a><a href="../defensive-tools/"><img src="../../assets/icons/shield-plus.svg" width="17" height="17" alt="">Defensive Security Tools</a><a href="../dependency-audits/"><img src="../../assets/icons/package-check.svg" width="17" height="17" alt="">Dependency Audits</a><a href="../forensic-response/"><img src="../../assets/icons/fingerprint.svg" width="17" height="17" alt="">Forensic Response</a><a href="../framework-controls/"><img src="../../assets/icons/blocks.svg" width="17" height="17" alt="">Framework Security</a><a href="../hardware-controls/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Hardware Protection</a><a href="../js-sql-injection/"><img src="../../assets/icons/file-lock-2.svg" width="17" height="17" alt="">JavaScript SQL Safety</a><a href="../layer-2-security/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Layer 2 Security</a><a href="../layered-controls/"><img src="../../assets/icons/shield.svg" width="17" height="17" alt="">Layered Defenses</a><a href="../osint-ethics/"><img src="../../assets/icons/scale.svg" width="17" height="17" alt="">OSINT Ethics</a><a href="../owasp-checklist/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">OWASP Review Checklist</a><a href="../owasp-concepts/"><img src="../../assets/icons/book-open.svg" width="17" height="17" alt="">OWASP Risk Concepts</a><a href="../owasp-top-10/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">OWASP Top 10</a><a href="../privilege-review/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Privilege Review</a><a href="../responsible-reporting/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Responsible Disclosure</a><a href="../tool-governance/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Security Tool Controls</a><a href="../session-security/"><img src="../../assets/icons/key-round.svg" width="17" height="17" alt="">Session Security</a><a href="../startup-audit/"><img src="../../assets/icons/list-checks.svg" width="17" height="17" alt="">Startup Auditing</a><a href="../stored-sqli/"><img src="../../assets/icons/database-backup.svg" width="17" height="17" alt="">Stored SQL Injection Prevention</a><a href="../union-sql-injection-attack/"><img src="../../assets/icons/combine.svg" width="17" height="17" alt="">UNION SQL Injection Prevention</a><a href="../web-ctf/"><img src="../../assets/icons/flag.svg" width="17" height="17" alt="">Web CTF Defense</a><a href="../web-assessment/"><img src="../../assets/icons/clipboard-check.svg" width="17" height="17" alt="">Web Security Reviews</a><a href="../browser-security/"><img src="../../assets/icons/panels-top-left.svg" width="17" height="17" alt="">XSS Prevention</a></details><details data-category="Computer Science"><summary>Computer Science<span>11</span></summary><a href="../algorithms/"><img src="../../assets/icons/workflow.svg" width="17" height="17" alt="">Algorithms &amp; Data Structures</a><a href="../assembly/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Assembly Language</a><a href="../binary-foundations/"><img src="../../assets/icons/binary.svg" width="17" height="17" alt="">Binary Foundations</a><a href="../computer-circuits/"><img src="../../assets/icons/circuit-board.svg" width="17" height="17" alt="">Computer Circuits</a><a href="../hardware/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Hardware</a><a href="../computer-organization/"><img src="../../assets/icons/cpu.svg" width="17" height="17" alt="">Computer Organization</a><a href="../computer-vision/"><img src="../../assets/icons/scan-eye.svg" width="17" height="17" alt="">Computer Vision</a><a href="../deep-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Deep Learning</a><a href="../large-language-models/"><img src="../../assets/icons/messages-square.svg" width="17" height="17" alt="">Large Language Models</a><a href="../local-mac/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Local MAC Addresses</a><a href="../machine-learning/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">Machine Learning</a></details><details data-category="Infrastructure"><summary>Infrastructure<span>13</span></summary><a href="../cisco-ios/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">Cisco IOS</a><a href="../cloud-systems/"><img src="../../assets/icons/cloud.svg" width="17" height="17" alt="">Cloud Systems</a><a href="../networking/"><img src="../../assets/icons/globe.svg" width="17" height="17" alt="">Computer Networking</a><a href="../container-controls/"><img src="../../assets/icons/container.svg" width="17" height="17" alt="">Container Security</a><a href="../devops/"><img src="../../assets/icons/infinity.svg" width="17" height="17" alt="">DevOps Engineering</a><a href="../industrial-security/"><img src="../../assets/icons/factory.svg" width="17" height="17" alt="">Industrial Security</a><a href="../ip-headers/"><img src="../../assets/icons/layers.svg" width="17" height="17" alt="">IP Packet Headers</a><a href="../network-boundaries/"><img src="../../assets/icons/shield-check.svg" width="17" height="17" alt="">Network Boundaries</a><a href="../service-ports/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">Network Service Ports</a><a href="../tcp-ip/"><img src="../../assets/icons/network.svg" width="17" height="17" alt="">TCP/IP</a><a href="../tcpdump/"><img src="../../assets/icons/cable.svg" width="17" height="17" alt="">tcpdump</a><a href="../windows-cmd/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Windows CMD</a><a href="../wireshark/"><img src="../../assets/icons/activity.svg" width="17" height="17" alt="">Wireshark Filters</a></details><details data-category="Further Reading"><summary>Further Reading<span>8</span></summary><a href="../arp-defense/"><img src="../../assets/icons/router.svg" width="17" height="17" alt="">ARP Defense</a><a href="../database-systems/"><img src="../../assets/icons/database-zap.svg" width="17" height="17" alt="">Database Systems</a><a href="../kali-administration/"><img src="../../assets/icons/square-terminal.svg" width="17" height="17" alt="">Kali Linux Administration</a><a href="../quantum-foundations/"><img src="../../assets/icons/atom.svg" width="17" height="17" alt="">Quantum Mechanics</a><a href="../search-operators/"><img src="../../assets/icons/search.svg" width="17" height="17" alt="">Search Operators</a><a href="../security-reporting/"><img src="../../assets/icons/file-check-2.svg" width="17" height="17" alt="">Security Assessment Reporting</a><a href="../social-engineering-defense/"><img src="../../assets/icons/users-round.svg" width="17" height="17" alt="">Social Engineering Defense</a><a href="../human-brain/"><img src="../../assets/icons/brain.svg" width="17" height="17" alt="">The Human Brain</a></details><details data-category="Frameworks"><summary>Frameworks<span>20</span></summary><a href="../angular/"><img src="../../assets/icons/fw-angular.svg" width="17" height="17" alt="">Angular</a><a href="../aspnet-core/"><img src="../../assets/icons/fw-aspnet-core.svg" width="17" height="17" alt="">ASP.NET Core</a><a href="../astro/"><img src="../../assets/icons/fw-astro.svg" width="17" height="17" alt="">Astro</a><a href="../django/"><img src="../../assets/icons/fw-django.svg" width="17" height="17" alt="">Django</a><a href="../express/"><img src="../../assets/icons/fw-express.svg" width="17" height="17" alt="">Express.js</a><a href="../fastapi/"><img src="../../assets/icons/fw-fastapi.svg" width="17" height="17" alt="">FastAPI</a><a href="../fastify/"><img src="../../assets/icons/fw-fastify.svg" width="17" height="17" alt="">Fastify</a><a href="../flask/"><img src="../../assets/icons/fw-flask.svg" width="17" height="17" alt="">Flask</a><a href="../flutter/"><img src="../../assets/icons/fw-flutter.svg" width="17" height="17" alt="">Flutter</a><a href="../laravel/"><img src="../../assets/icons/fw-laravel.svg" width="17" height="17" alt="">Laravel</a><a href="../nestjs/"><img src="../../assets/icons/fw-nestjs.svg" width="17" height="17" alt="">NestJS</a><a href="../nextjs/"><img src="../../assets/icons/fw-nextjs.svg" width="17" height="17" alt="">Next.js</a><a href="../nuxt/"><img src="../../assets/icons/fw-nuxt.svg" width="17" height="17" alt="">Nuxt</a><a href="../react/"><img src="../../assets/icons/fw-react.svg" width="17" height="17" alt="">React</a><a href="../rails/"><img src="../../assets/icons/fw-rails.svg" width="17" height="17" alt="">Ruby on Rails</a><a href="../solidjs/"><img src="../../assets/icons/fw-solidjs.svg" width="17" height="17" alt="">SolidJS</a><a href="../spring-boot/"><img src="../../assets/icons/fw-spring-boot.svg" width="17" height="17" alt="">Spring Boot</a><a href="../svelte/"><img src="../../assets/icons/fw-svelte.svg" width="17" height="17" alt="">Svelte</a><a href="../sveltekit/"><img src="../../assets/icons/fw-sveltekit.svg" width="17" height="17" alt="">SvelteKit</a><a href="../vue/"><img src="../../assets/icons/fw-vue.svg" width="17" height="17" alt="">Vue.js</a></details><details data-category="DevOps Tools"><summary>DevOps Tools<span>20</span></summary><a href="../ansible/"><img src="../../assets/icons/ops-ansible.svg" width="17" height="17" alt="">Ansible</a><a href="../argo-cd/"><img src="../../assets/icons/ops-argo-cd.svg" width="17" height="17" alt="">Argo CD</a><a href="../caddy/"><img src="../../assets/icons/ops-caddy.svg" width="17" height="17" alt="">Caddy</a><a href="../circleci/"><img src="../../assets/icons/ops-circleci.svg" width="17" height="17" alt="">CircleCI</a><a href="../docker/"><img src="../../assets/icons/ops-docker.svg" width="17" height="17" alt="">Docker</a><a href="../git/"><img src="../../assets/icons/ops-git.svg" width="17" height="17" alt="">Git</a><a href="../github-actions/"><img src="../../assets/icons/ops-github-actions.svg" width="17" height="17" alt="">GitHub Actions</a><a href="../gitlab-ci/"><img src="../../assets/icons/ops-gitlab-ci.svg" width="17" height="17" alt="">GitLab CI/CD</a><a href="../grafana/"><img src="../../assets/icons/ops-grafana.svg" width="17" height="17" alt="">Grafana</a><a href="../helm/"><img src="../../assets/icons/ops-helm.svg" width="17" height="17" alt="">Helm</a><a href="../jenkins/"><img src="../../assets/icons/ops-jenkins.svg" width="17" height="17" alt="">Jenkins</a><a href="../kubernetes/"><img src="../../assets/icons/ops-kubernetes.svg" width="17" height="17" alt="">Kubernetes</a><a href="../nginx/"><img src="../../assets/icons/ops-nginx.svg" width="17" height="17" alt="">NGINX</a><a href="../opentelemetry/"><img src="../../assets/icons/ops-opentelemetry.svg" width="17" height="17" alt="">OpenTelemetry</a><a href="../opentofu/"><img src="../../assets/icons/ops-opentofu.svg" width="17" height="17" alt="">OpenTofu</a><a href="../podman/"><img src="../../assets/icons/ops-podman.svg" width="17" height="17" alt="">Podman</a><a href="../prometheus/"><img src="../../assets/icons/ops-prometheus.svg" width="17" height="17" alt="">Prometheus</a><a href="../pulumi/"><img src="../../assets/icons/ops-pulumi.svg" width="17" height="17" alt="">Pulumi</a><a href="../terraform/"><img src="../../assets/icons/ops-terraform.svg" width="17" height="17" alt="">Terraform</a><a href="../traefik/"><img src="../../assets/icons/ops-traefik.svg" width="17" height="17" alt="">Traefik</a></details><details data-category="Cloud"><summary>Cloud<span>20</span></summary><a href="../linode/"><img src="../../assets/icons/cl-linode.svg" width="17" height="17" alt="">Akamai Linode</a><a href="../alibaba-cloud/"><img src="../../assets/icons/cl-alibaba-cloud.svg" width="17" height="17" alt="">Alibaba Cloud</a><a href="../aws/"><img src="../../assets/icons/cl-aws.svg" width="17" height="17" alt="">AWS</a><a href="../backblaze/"><img src="../../assets/icons/cl-backblaze.svg" width="17" height="17" alt="">Backblaze B2</a><a href="../cloudflare/"><img src="../../assets/icons/cl-cloudflare.svg" width="17" height="17" alt="">Cloudflare Workers</a><a href="../digitalocean/"><img src="../../assets/icons/cl-digitalocean.svg" width="17" height="17" alt="">DigitalOcean</a><a href="../firebase/"><img src="../../assets/icons/cl-firebase.svg" width="17" height="17" alt="">Firebase Hosting</a><a href="../google-cloud/"><img src="../../assets/icons/cl-google-cloud.svg" width="17" height="17" alt="">Google Cloud</a><a href="../hetzner/"><img src="../../assets/icons/cl-hetzner.svg" width="17" height="17" alt="">Hetzner Cloud</a><a href="../ibm-cloud/"><img src="../../assets/icons/cl-ibm-cloud.svg" width="17" height="17" alt="">IBM Cloud</a><a href="../azure/"><img src="../../assets/icons/cl-azure.svg" width="17" height="17" alt="">Microsoft Azure</a><a href="../netlify/"><img src="../../assets/icons/cl-netlify.svg" width="17" height="17" alt="">Netlify</a><a href="../openstack/"><img src="../../assets/icons/cl-openstack.svg" width="17" height="17" alt="">OpenStack</a><a href="../oracle-cloud/"><img src="../../assets/icons/cl-oracle-cloud.svg" width="17" height="17" alt="">Oracle Cloud Infrastructure</a><a href="../railway/"><img src="../../assets/icons/cl-railway.svg" width="17" height="17" alt="">Railway</a><a href="../render/"><img src="../../assets/icons/cl-render.svg" width="17" height="17" alt="">Render</a><a href="../snowflake/"><img src="../../assets/icons/cl-snowflake.svg" width="17" height="17" alt="">Snowflake</a><a href="../supabase/"><img src="../../assets/icons/cl-supabase.svg" width="17" height="17" alt="">Supabase</a><a href="../vercel/"><img src="../../assets/icons/cl-vercel.svg" width="17" height="17" alt="">Vercel</a><a href="../vultr/"><img src="../../assets/icons/cl-vultr.svg" width="17" height="17" alt="">Vultr</a></details><details data-category="AI Development"><summary>AI Development<span>25</span></summary><a href="../ai-agents/"><img src="../../assets/icons/cl-ai-agents.svg" width="17" height="17" alt="">AI Agents</a><a href="../ai-coding/"><img src="../../assets/icons/cl-ai-coding.svg" width="17" height="17" alt="">AI-Assisted Coding</a><a href="../claude/"><img src="../../assets/icons/ai-claude.svg" width="17" height="17" alt="">Claude API</a><a href="../claude-code/"><img src="../../assets/icons/ai-claude-code.svg" width="17" height="17" alt="">Claude Code</a><a href="../cursor/"><img src="../../assets/icons/ai-cursor.svg" width="17" height="17" alt="">Cursor</a><a href="../gemini/"><img src="../../assets/icons/ai-gemini.svg" width="17" height="17" alt="">Google Gemini API</a><a href="../gradio/"><img src="../../assets/icons/ai-gradio.svg" width="17" height="17" alt="">Gradio</a><a href="../hugging-face/"><img src="../../assets/icons/ai-hugging-face.svg" width="17" height="17" alt="">Hugging Face Transformers</a><a href="../keras/"><img src="../../assets/icons/ai-keras.svg" width="17" height="17" alt="">Keras</a><a href="../langchain/"><img src="../../assets/icons/ai-langchain.svg" width="17" height="17" alt="">LangChain</a><a href="../langgraph/"><img src="../../assets/icons/ai-langgraph.svg" width="17" height="17" alt="">LangGraph</a><a href="../mlflow/"><img src="../../assets/icons/ai-mlflow.svg" width="17" height="17" alt="">MLflow</a><a href="../mcp/"><img src="../../assets/icons/cl-mcp.svg" width="17" height="17" alt="">Model Context Protocol</a><a href="../n8n/"><img src="../../assets/icons/ai-n8n.svg" width="17" height="17" alt="">n8n</a><a href="../ollama/"><img src="../../assets/icons/ai-ollama.svg" width="17" height="17" alt="">Ollama</a><a href="../onnx/"><img src="../../assets/icons/ai-onnx.svg" width="17" height="17" alt="">ONNX Runtime</a><a href="../openai/"><img src="../../assets/icons/ai-openai.svg" width="17" height="17" alt="">OpenAI Responses API</a><a href="../opencv/"><img src="../../assets/icons/ai-opencv.svg" width="17" height="17" alt="">OpenCV</a><a href="../pytorch/"><img src="../../assets/icons/ai-pytorch.svg" width="17" height="17" alt="">PyTorch</a><a href="../qdrant/"><img src="../../assets/icons/ai-qdrant.svg" width="17" height="17" alt="">Qdrant</a><a href="../rag/"><img src="../../assets/icons/cl-rag.svg" width="17" height="17" alt="">Retrieval-Augmented Generation</a><a href="../scikit-learn/"><img src="../../assets/icons/ai-scikit-learn.svg" width="17" height="17" alt="">scikit-learn</a><a href="../streamlit/"><img src="../../assets/icons/ai-streamlit.svg" width="17" height="17" alt="">Streamlit</a><a href="../tensorflow/"><img src="../../assets/icons/ai-tensorflow.svg" width="17" height="17" alt="">TensorFlow</a><a href="../token-efficiency/"><img src="../../assets/icons/cl-token-efficiency.svg" width="17" height="17" alt="">Token Efficiency</a></details></div><div id="topiclinks" hidden><a href="#command-guide">MariaDB commands</a><a href="#working-examples">Query examples</a><a href="#sec-linux-ubuntudebian">Linux (Ubuntu/Debian)</a><a href="#sec-linux-rhelcentos">Linux (RHEL/CentOS)</a><a href="#sec-windows">Windows</a><a href="#sec-startstopenable-service">Start/Stop/Enable Service</a><a href="#sec-local-connection">Local Connection</a><a href="#sec-remote-connection">Remote Connection</a><a href="#sec-with-database-selected">With Database Selected</a><a href="#sec-execute-sql-file">Execute SQL File</a><a href="#sec-show-connection-info">Show Connection Info</a><a href="#sec-create-users">Create Users</a><a href="#sec-drop-users">Drop Users</a><a href="#sec-grant-privileges">Grant Privileges</a><a href="#sec-revoke-privileges">Revoke Privileges</a><a href="#sec-show-privileges">Show Privileges</a><a href="#sec-manage-passwords">Manage Passwords</a><a href="#sec-flush-privileges">Flush Privileges</a><a href="#sec-create-database">Create Database</a><a href="#sec-show-databases">Show Databases</a><a href="#sec-use-database">Use Database</a><a href="#sec-alter-database">Alter Database</a><a href="#sec-drop-database">Drop Database</a><a href="#sec-create-table">Create Table</a><a href="#sec-show-tables">Show Tables</a><a href="#sec-show-table-structure">Show Table Structure</a><a href="#sec-alter-table">Alter Table</a><a href="#sec-drop-table">Drop Table</a><a href="#sec-copy-table">Copy Table</a><a href="#sec-numeric-types">Numeric Types</a><a href="#sec-string-types">String Types</a><a href="#sec-datetime-types">Date/Time Types</a><a href="#sec-json-type">JSON Type</a><a href="#sec-spatial-types">Spatial Types</a><a href="#sec-insert">INSERT</a><a href="#sec-select">SELECT</a><a href="#sec-update">UPDATE</a><a href="#sec-delete">DELETE</a><a href="#sec-replace">REPLACE</a><a href="#sec-where-clause-operators">WHERE Clause Operators</a><a href="#sec-aggregation-functions">Aggregation Functions</a><a href="#sec-group-by--having">GROUP BY &amp; HAVING</a><a href="#sec-subqueries">Subqueries</a><a href="#sec-union">UNION</a><a href="#sec-case-statement">CASE Statement</a><a href="#sec-inner-join">INNER JOIN</a><a href="#sec-left-join-left-outer-join">LEFT JOIN (LEFT OUTER JOIN)</a><a href="#sec-right-join-right-outer-join">RIGHT JOIN (RIGHT OUTER JOIN)</a><a href="#sec-full-outer-join-simulated">FULL OUTER JOIN (simulated)</a><a href="#sec-cross-join-cartesian-product">CROSS JOIN (Cartesian product)</a><a href="#sec-self-join">SELF JOIN</a><a href="#sec-multiple-joins">Multiple Joins</a><a href="#sec-natural-join-same-column-names">Natural Join (same column names)</a><a href="#sec-create-indexes">Create Indexes</a><a href="#sec-drop-indexes">Drop Indexes</a><a href="#sec-show-indexes">Show Indexes</a><a href="#sec-index-types">Index Types</a><a href="#sec-indexing-best-practices">Indexing Best Practices</a><a href="#sec-types-of-constraints">Types of Constraints</a><a href="#sec-adddrop-constraints">Add/Drop Constraints</a><a href="#sec-create-view">Create View</a><a href="#sec-show-views">Show Views</a><a href="#sec-alter-view">Alter View</a><a href="#sec-drop-view">Drop View</a><a href="#sec-updateable-views">Updateable Views</a><a href="#sec-with-check-option">WITH CHECK OPTION</a><a href="#sec-stored-procedures">Stored Procedures</a><a href="#sec-functions-returns-a-value">Functions (returns a value)</a><a href="#sec-procedurefunction-characteristics">Procedure/Function Characteristics</a><a href="#sec-flow-control">Flow Control</a><a href="#sec-variables">Variables</a><a href="#sec-cursors">Cursors</a><a href="#sec-create-trigger">Create Trigger</a><a href="#sec-trigger-examples">Trigger Examples</a><a href="#sec-accessing-values">Accessing Values</a><a href="#sec-drop-trigger">Drop Trigger</a><a href="#sec-show-triggers">Show Triggers</a><a href="#sec-transaction-commands">Transaction Commands</a><a href="#sec-transaction-example">Transaction Example</a><a href="#sec-isolation-levels">Isolation Levels</a><a href="#sec-locking">Locking</a><a href="#sec-backup-mysqldump">Backup (mysqldump)</a><a href="#sec-restore">Restore</a><a href="#sec-mariadb-backup-mariadb-backup">MariaDB Backup (mariadb-backup)</a><a href="#sec-selective-backup-with-queries">Selective Backup with Queries</a><a href="#sec-query-analysis">Query Analysis</a><a href="#sec-system-variables-mycnf--myini">System Variables (my.cnf / my.ini)</a><a href="#sec-viewchange-system-variables">View/Change System Variables</a><a href="#sec-slow-query-log">Slow Query Log</a><a href="#sec-optimization-tips">Optimization Tips</a><a href="#sec-partitioning">Partitioning</a><a href="#sec-process-list">Process List</a><a href="#sec-database-status">Database Status</a><a href="#sec-performance-schema-mariadb-105">Performance Schema (MariaDB 10.5+)</a><a href="#sec-useful-information-schema-queries">Useful Information Schema Queries</a><a href="#sec-log-files">Log Files</a><a href="#sec-create-full-text-index">Create Full-Text Index</a><a href="#sec-natural-language-search">Natural Language Search</a><a href="#sec-boolean-mode-search">Boolean Mode Search</a><a href="#sec-query-expansion">Query Expansion</a><a href="#sec-full-text-settings">Full-Text Settings</a><a href="#sec-create-json-data">Create JSON Data</a><a href="#sec-extract-json-data">Extract JSON Data</a><a href="#sec-json-modification">JSON Modification</a><a href="#sec-json-functions">JSON Functions</a><a href="#sec-create-indexes-on-json">Create indexes on JSON</a><a href="#sec-string-functions">String Functions</a><a href="#sec-numeric-functions">Numeric Functions</a><a href="#sec-datetime-functions">Date/Time Functions</a><a href="#sec-aggregate-functions">Aggregate Functions</a><a href="#sec-conversion-functions">Conversion Functions</a><a href="#sec-conditional-functions">Conditional Functions</a><a href="#sec-other-useful-functions">Other Useful Functions</a><a href="#sec-export-to-csv">Export to CSV</a><a href="#sec-import-from-csv">Import from CSV</a><a href="#sec-export-to-other-formats">Export to other formats</a><a href="#sec-using-mysql-command-line-for-export">Using mysql command-line for export</a><a href="#sec-user-management-security">User Management Security</a><a href="#sec-ssltls-configuration">SSL/TLS Configuration</a><a href="#sec-sql-injection-prevention">SQL Injection Prevention</a><a href="#sec-audit-logging">Audit Logging</a><a href="#sec-backup-security">Backup Security</a><a href="#sec-general-security-tips">General Security Tips</a><a href="#sec-most-common-commands">Most Common Commands</a><a href="#sec-useful-system-commands">Useful System Commands</a></div><small role="status" id="none" hidden data-i="noMatches">No matches.</small></aside>
+<div id="paper"><div class="banner">
+<a class="eyebrow" href="../../#cat-2"><img src="../../assets/mariadb.svg" alt="">Databases</a><h1>MariaDB Cheat Sheet<span>.</span></h1>
+<p>Table definitions, data types, transactions, and query syntax.</p>
+<div class="controls"><span class="filetag">HTML</span><a href="README.md"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M10 12.5 8 15l2 2.5" />
+  <path d="m14 12.5 2 2.5-2 2.5" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z" />
+</svg><span data-i="viewSource">View source</span></a><a href="mariadb-cheat-sheet.pdf" download><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24">
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <polyline points="7 10 12 15 17 10" />
+  <line x1="12" x2="12" y1="15" y2="3" />
+</svg>PDF</a><a href="starter.zip" download>Starter ZIP</a><button id="share" data-i="copyLink">Copy link</button><button id="mark">Bookmark</button></div></div>
+
+<div id="docbody" class="markdown-body">
+<!-- POST BODY START -->
+<section id="cli-reference"><h2 id="command-guide">MariaDB commands</h2><p>Open the examples folder from Starter ZIP in Bash. MariaDB 10.6+ with the mariadb client. Select a local scratch schema named lab. The client prompts for the current account password. Examples use only inline data. Run each example independently. Use practice data only.</p><p>Check covers reads and calculations. Change marks writes and exports. Each terminal command starts a new client. Use only databases you are authorized to access.</p><p><a href="https://mariadb.com/docs/server/clients-and-utilities/mariadb-client/mariadb-command-line-client">Official reference</a> · 30 commands</p><div class="cli-jump"><a href="#working-examples">3 query examples ↓</a><a href="#cli-group-0">Run the examples</a><a href="#cli-group-1">Client and schema</a><a href="#cli-group-2">Expressions and reports</a><a href="#cli-group-3">MariaDB workflows</a></div><div class="cli-group"><h3 id="cli-group-0">Run the examples</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Compute a running balance. Balances are 100, 70 and 120.</p><pre><code class="language-bash">mariadb -p --database=lab --table &lt; running.sql</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Combine distinct labels. blue / red.</p><pre><code class="language-bash">mariadb -p --database=lab --table &lt; labels.sql</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Compare consecutive readings. Changes are NULL, 4 and -2.</p><pre><code class="language-bash">mariadb -p --database=lab --table &lt; change.sql</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-1">Client and schema</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check the local client release before comparing output flags.</p><pre><code class="language-bash">mariadb --version</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Test the connection with a bounded handshake and inspect the server version.</p><pre><code class="language-bash">mariadb -p --connect-timeout=5 lab -e &quot;SELECT VERSION()&quot;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Confirm the default schema and the account used for authorization.</p><pre><code class="language-bash">mariadb -p lab -e &#x27;SELECT DATABASE(), CURRENT_USER()&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Review the objects visible to the current account in lab.</p><pre><code class="language-bash">mariadb -p lab -e &#x27;SHOW TABLES&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Distinguish base tables from views before choosing an import target.</p><pre><code class="language-bash">mariadb -p lab -e &#x27;SHOW FULL TABLES&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Review storage engines and estimated row counts. Use COUNT for an exact result.</p><pre><code class="language-bash">mariadb -p lab -e &#x27;SHOW TABLE STATUS&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect the rules used for grouping, input conversion and invalid values.</p><pre><code class="language-bash">mariadb -p lab -e &#x27;SELECT @@session.sql_mode&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Compare local session time with UTC before investigating shifted timestamps.</p><pre><code class="language-bash">mariadb -p lab -e &#x27;SELECT @@session.time_zone, NOW(), UTC_TIMESTAMP()&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check both sides of character conversion when text changes during export.</p><pre><code class="language-bash">mariadb -p lab -e &#x27;SELECT @@character_set_client, @@character_set_results&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Determine whether individual statements normally commit immediately.</p><pre><code class="language-bash">mariadb -p lab -e &#x27;SELECT @@autocommit&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check the message size limit when handling larger documents.</p><pre><code class="language-bash">mariadb -p lab -e &#x27;SELECT @@session.max_allowed_packet&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Count visible schema objects without including other application databases.</p><pre><code class="language-bash">mariadb -p lab -e &#x27;SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=DATABASE()&#x27;</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-2">Expressions and reports</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Provide an explicit default for an absent aggregate.</p><pre><code class="language-bash">mariadb -p lab -e &#x27;SELECT COALESCE(NULL,0) AS units&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Use exact decimal literals when computing a line total.</p><pre><code class="language-bash">mariadb -p lab -e &#x27;SELECT ROUND(19.99*3,2) AS total&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Calculate a due date using calendar arithmetic.</p><pre><code class="language-bash">mariadb -p lab -e &#x27;SELECT DATE_ADD(CURRENT_DATE, INTERVAL 7 DAY)&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Find the end of the current month without assuming its length.</p><pre><code class="language-bash">mariadb -p lab -e &#x27;SELECT LAST_DAY(CURRENT_DATE)&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Compare character and byte lengths on a UTF-8 connection.</p><pre><code class="language-bash">mariadb -p lab -e &#x27;SELECT CHAR_LENGTH(&#x27;&quot;&#x27;&quot;&#x27;café&#x27;&quot;&#x27;&quot;&#x27;), LENGTH(&#x27;&quot;&#x27;&quot;&#x27;café&#x27;&quot;&#x27;&quot;&#x27;)&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check a document before extracting typed attributes.</p><pre><code class="language-bash">mariadb -p lab -e &#x27;SELECT JSON_VALID(&#x27;&quot;&#x27;&quot;&#x27;{&quot;units&quot;:3}&#x27;&quot;&#x27;&quot;&#x27;)&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Read a single nested field using a JSON path.</p><pre><code class="language-bash">mariadb -p lab -e &#x27;SELECT JSON_EXTRACT(&#x27;&quot;&#x27;&quot;&#x27;{&quot;units&quot;:3}&#x27;&quot;&#x27;&quot;&#x27;, &#x27;&quot;&#x27;&quot;&#x27;$.units&#x27;&quot;&#x27;&quot;&#x27;)&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Verify a guard used to avoid invalid ratio denominators.</p><pre><code class="language-bash">mariadb -p lab -e &#x27;SELECT NULLIF(0,0) IS NULL&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Use tab-separated output for a simple machine-readable result.</p><pre><code class="language-bash">mariadb -p --batch lab -e &quot;SELECT 1 AS id, 7 AS units&quot;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Suppress headings when only a single scalar is needed.</p><pre><code class="language-bash">mariadb -p --skip-column-names lab -e &quot;SELECT CURRENT_DATE&quot;</code></pre></div>
+</div><div class="cli-group"><h3 id="cli-group-3">MariaDB workflows</h3><div class="cli-item" data-effect="Check"><p><strong>Check</strong> Inspect the transaction isolation setting on MariaDB 10.6.</p><pre><code class="language-bash">mariadb -p lab -e &#x27;SELECT @@tx_isolation&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Check the aggregation limit before expanding the labels example.</p><pre><code class="language-bash">mariadb -p lab -e &#x27;SELECT @@group_concat_max_len&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Review the recursion ceiling before generating a series with a recursive CTE.</p><pre><code class="language-bash">mariadb -p lab -e &#x27;SELECT @@max_recursive_iterations&#x27;</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Display each observation separately to distinguish the first missing delta from a zero.</p><pre><code class="language-bash">mariadb -p --vertical lab &lt; change.sql</code></pre></div>
+<div class="cli-item" data-effect="Check"><p><strong>Check</strong> Send the ordered balance report to a tab-delimited consumer.</p><pre><code class="language-bash">mariadb -p --batch lab &lt; running.sql</code></pre></div>
+</div></section><section class="workshop"><h2 id="working-examples">Query examples</h2><p>Open the examples folder from Starter ZIP in Bash. MariaDB 10.6+ with the mariadb client. Select a local scratch schema named lab. The client prompts for the current account password. Examples use only inline data. Run each example independently. Use practice data only.</p><h3 id="recipe-1">1. Compute a running balance</h3><p>Order rows by their unique sequence and specify a row-based frame. The first sum contains one movement. Each later row includes the preceding movements plus its own amount.</p><p>Save as <code>running.sql</code></p><pre><code class="language-sql">WITH moves AS (
+  SELECT 1 AS seq, 100 AS amount
+  UNION ALL SELECT 2, -30
+  UNION ALL SELECT 3, 50
+)
+SELECT seq, SUM(amount) OVER (
+  ORDER BY seq ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
+) AS balance
+FROM moves ORDER BY seq;</code></pre><p><strong>Run</strong></p><pre><code class="language-bash">mariadb -p --database=lab --table &lt; running.sql</code></pre><blockquote><p><strong>Expected result</strong> · Balances are 100, 70 and 120.</p></blockquote><h3 id="recipe-2">2. Combine distinct labels</h3><p>GROUP_CONCAT sorts inside the aggregate and removes duplicate labels. The outer query returns one row. For longer production lists review group_concat_max_len to avoid silent truncation.</p><p>Save as <code>labels.sql</code></p><pre><code class="language-sql">WITH tags AS (
+  SELECT &#x27;red&#x27; AS tag UNION ALL SELECT &#x27;blue&#x27; UNION ALL SELECT &#x27;red&#x27;
+)
+SELECT GROUP_CONCAT(DISTINCT tag ORDER BY tag SEPARATOR &#x27; / &#x27;) AS labels
+FROM tags;</code></pre><p><strong>Run</strong></p><pre><code class="language-bash">mariadb -p --database=lab --table &lt; labels.sql</code></pre><blockquote><p><strong>Expected result</strong> · blue / red</p></blockquote><h3 id="recipe-3">3. Compare consecutive readings</h3><p>LAG reads the previous row in sequence order. The first row has no predecessor so the change remains null. Preserving that distinction avoids interpreting missing history as a real zero.</p><p>Save as <code>change.sql</code></p><pre><code class="language-sql">WITH readings AS (
+  SELECT 1 AS seq, 10 AS val
+  UNION ALL SELECT 2, 14
+  UNION ALL SELECT 3, 12
+)
+SELECT seq, val - LAG(val) OVER (ORDER BY seq) AS delta
+FROM readings ORDER BY seq;</code></pre><p><strong>Run</strong></p><pre><code class="language-bash">mariadb -p --database=lab --table &lt; change.sql</code></pre><blockquote><p><strong>Expected result</strong> · Changes are NULL, 4 and -2.</p></blockquote></section>
+
+<details class="sourceintro"><summary>Original title and contents</summary>
+<p><strong>MariaDB Comprehensive Cheatsheet</strong></p>
+<p><strong>Table of Contents</strong></p>
+<ol type="1">
+<li>Installation &amp; Basic Setup</li>
+<li>Connecting to MariaDB</li>
+<li>User &amp; Permission Management</li>
+<li>Database Operations</li>
+<li>Table Operations</li>
+<li>Data Types</li>
+<li>CRUD Operations</li>
+<li>Querying &amp; Filtering</li>
+<li>Joins</li>
+<li>Indexes</li>
+<li>Constraints</li>
+<li>Views</li>
+<li>Stored Procedures &amp; Functions</li>
+<li>Triggers</li>
+<li>Transactions</li>
+<li>Backup &amp; Restore</li>
+<li>Performance Tuning</li>
+<li>Monitoring &amp; Diagnostics</li>
+<li>Full-Text Search</li>
+<li>JSON Functions</li>
+<li>Common Functions</li>
+<li>Import/Export Data</li>
+<li>Security Best Practices</li>
+</ol>
+<hr />
+</details>
+
+<blockquote>
+<p><strong>Complete MariaDB cheatsheet covering installation, user management, CRUD, joins, indexes, stored procedures, triggers, transactions, backup/restore, performance tuning, JSON functions, security, and more. Includes practical examples and quick reference for developers and DBAs.</strong></p>
+</blockquote>
+<h2 id="sec-1-installation--basic-setup">1. Installation &amp; Basic Setup</h2>
+<h3 id="sec-linux-ubuntudebian">Linux (Ubuntu/Debian)</h3>
+<pre><code class="language-bash">sudo apt update
+sudo apt install mariadb-server mariadb-client
+sudo mysql_secure_installation</code></pre><h3 id="sec-linux-rhelcentos">Linux (RHEL/CentOS)</h3>
+<pre><code class="language-bash">sudo yum install mariadb-server mariadb
+sudo systemctl start mariadb
+sudo mysql_secure_installation</code></pre><h3 id="sec-windows">Windows</h3>
+<p>Download from <a href="https://mariadb.org/download/">mariadb.org</a></p>
+<h3 id="sec-startstopenable-service">Start/Stop/Enable Service</h3>
+<pre><code class="language-bash">sudo systemctl start mariadb
+sudo systemctl stop mariadb
+sudo systemctl restart mariadb
+sudo systemctl enable mariadb
+sudo systemctl status mariadb</code></pre><h2 id="sec-2-connecting-to-mariadb">2. Connecting to MariaDB</h2>
+<h3 id="sec-local-connection">Local Connection</h3>
+<pre><code class="language-bash">mysql -u username -p
+mysql -u root -p</code></pre><h3 id="sec-remote-connection">Remote Connection</h3>
+<pre><code class="language-bash">mysql -h hostname -u username -p
+mysql -h 192.168.1.100 -P 3306 -u user -p</code></pre><h3 id="sec-with-database-selected">With Database Selected</h3>
+<pre><code class="language-bash">mysql -u username -p database_name</code></pre><h3 id="sec-execute-sql-file">Execute SQL File</h3>
+<pre><code class="language-bash">mysql -u username -p database_name &lt; file.sql</code></pre><h3 id="sec-show-connection-info">Show Connection Info</h3>
+<pre><code class="language-sql">SELECT USER(), CURRENT_USER(), DATABASE(), VERSION();</code></pre><h2 id="sec-3-user--permission-management">3. User &amp; Permission Management</h2>
+<h3 id="sec-create-users">Create Users</h3>
+<pre><code class="language-sql">CREATE USER 'username'@'localhost' IDENTIFIED BY 'password';
+CREATE USER 'username'@'%' IDENTIFIED BY 'password';
+CREATE USER 'username'@'192.168.1.%' IDENTIFIED BY 'password';</code></pre><h3 id="sec-drop-users">Drop Users</h3>
+<pre><code class="language-sql">DROP USER 'username'@'localhost';</code></pre><h3 id="sec-grant-privileges">Grant Privileges</h3>
+<pre><code class="language-sql">-- All privileges on all databases
+GRANT ALL PRIVILEGES ON *.* TO 'username'@'localhost';
+
+-- Specific database
+GRANT ALL PRIVILEGES ON database_name.* TO 'username'@'localhost';
+
+-- Specific table
+GRANT SELECT, INSERT, UPDATE ON database_name.table_name TO 'username'@'localhost';
+
+-- Read-only access
+GRANT SELECT ON *.* TO 'readonly'@'%';
+
+-- With grant option
+GRANT ALL ON *.* TO 'admin'@'localhost' WITH GRANT OPTION;</code></pre><h3 id="sec-revoke-privileges">Revoke Privileges</h3>
+<pre><code class="language-sql">REVOKE INSERT, UPDATE ON database_name.* FROM 'username'@'localhost';
+REVOKE ALL PRIVILEGES ON *.* FROM 'username'@'localhost';</code></pre><h3 id="sec-show-privileges">Show Privileges</h3>
+<pre><code class="language-sql">SHOW GRANTS FOR 'username'@'localhost';
+SHOW GRANTS FOR CURRENT_USER();</code></pre><h3 id="sec-manage-passwords">Manage Passwords</h3>
+<pre><code class="language-sql">SET PASSWORD FOR 'username'@'localhost' = PASSWORD('newpass');
+ALTER USER 'username'@'localhost' IDENTIFIED BY 'newpass';</code></pre><h3 id="sec-flush-privileges">Flush Privileges</h3>
+<pre><code class="language-sql">FLUSH PRIVILEGES;</code></pre><h2 id="sec-4-database-operations">4. Database Operations</h2>
+<h3 id="sec-create-database">Create Database</h3>
+<pre><code class="language-sql">CREATE DATABASE database_name;
+CREATE DATABASE IF NOT EXISTS database_name;
+CREATE DATABASE database_name CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;</code></pre><h3 id="sec-show-databases">Show Databases</h3>
+<pre><code class="language-sql">SHOW DATABASES;
+SHOW CREATE DATABASE database_name;</code></pre><h3 id="sec-use-database">Use Database</h3>
+<pre><code class="language-sql">USE database_name;</code></pre><h3 id="sec-alter-database">Alter Database</h3>
+<pre><code class="language-sql">ALTER DATABASE database_name CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;</code></pre><h3 id="sec-drop-database">Drop Database</h3>
+<pre><code class="language-sql">DROP DATABASE database_name;
+DROP DATABASE IF EXISTS database_name;</code></pre><h2 id="sec-5-table-operations">5. Table Operations</h2>
+<h3 id="sec-create-table">Create Table</h3>
+<pre><code class="language-sql">CREATE TABLE table_name (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    age INT,
+    email VARCHAR(255) UNIQUE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- With foreign key
+CREATE TABLE orders (
+    order_id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT,
+    amount DECIMAL(10,2),
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);</code></pre><h3 id="sec-show-tables">Show Tables</h3>
+<pre><code class="language-sql">SHOW TABLES;
+SHOW FULL TABLES;
+SHOW TABLE STATUS;</code></pre><h3 id="sec-show-table-structure">Show Table Structure</h3>
+<pre><code class="language-sql">DESCRIBE table_name;
+DESC table_name;
+SHOW COLUMNS FROM table_name;
+SHOW CREATE TABLE table_name;</code></pre><h3 id="sec-alter-table">Alter Table</h3>
+<pre><code class="language-sql">-- Add column
+ALTER TABLE table_name ADD column_name DATATYPE;
+ALTER TABLE table_name ADD column_name DATATYPE AFTER existing_column;
+
+-- Drop column
+ALTER TABLE table_name DROP COLUMN column_name;
+
+-- Modify column
+ALTER TABLE table_name MODIFY column_name NEW_DATATYPE;
+ALTER TABLE table_name CHANGE old_name new_name DATATYPE;
+
+-- Rename table
+ALTER TABLE table_name RENAME TO new_name;
+RENAME TABLE table_name TO new_name;
+
+-- Add index
+ALTER TABLE table_name ADD INDEX index_name (column_name);
+ALTER TABLE table_name ADD UNIQUE INDEX index_name (column_name);
+
+-- Drop index
+ALTER TABLE table_name DROP INDEX index_name;</code></pre><h3 id="sec-drop-table">Drop Table</h3>
+<pre><code class="language-sql">DROP TABLE table_name;
+DROP TABLE IF EXISTS table_name;
+TRUNCATE TABLE table_name;  -- Removes all data but keeps structure</code></pre><h3 id="sec-copy-table">Copy Table</h3>
+<pre><code class="language-sql">-- Copy structure only
+CREATE TABLE new_table LIKE old_table;
+
+-- Copy structure and data
+CREATE TABLE new_table AS SELECT * FROM old_table;</code></pre><h2 id="sec-6-data-types">6. Data Types</h2>
+<h3 id="sec-numeric-types">Numeric Types</h3>
+<div class="tablebox"><table>
+<thead>
+<tr class="header">
+<th>Type</th>
+<th>Range/Size</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>TINYINT</code></td>
+<td>-128 to 127</td>
+</tr>
+<tr class="even">
+<td><code>SMALLINT</code></td>
+<td>-32,768 to 32,767</td>
+</tr>
+<tr class="odd">
+<td><code>MEDIUMINT</code></td>
+<td>-8,388,608 to 8,388,607</td>
+</tr>
+<tr class="even">
+<td><code>INT</code></td>
+<td>-2.1B to 2.1B</td>
+</tr>
+<tr class="odd">
+<td><code>BIGINT</code></td>
+<td>-9.22e18 to 9.22e18</td>
+</tr>
+<tr class="even">
+<td><code>DECIMAL(M,D)</code></td>
+<td>Exact decimal</td>
+</tr>
+<tr class="odd">
+<td><code>FLOAT</code></td>
+<td>Approx (4 bytes)</td>
+</tr>
+<tr class="even">
+<td><code>DOUBLE</code></td>
+<td>Approx (8 bytes)</td>
+</tr>
+<tr class="odd">
+<td><code>BOOLEAN</code> / <code>BOOL</code></td>
+<td>0 or 1</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="sec-string-types">String Types</h3>
+<div class="tablebox"><table>
+<thead>
+<tr class="header">
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>CHAR(n)</code></td>
+<td>Fixed length (0-255)</td>
+</tr>
+<tr class="even">
+<td><code>VARCHAR(n)</code></td>
+<td>Variable length (0-65,535)</td>
+</tr>
+<tr class="odd">
+<td><code>TINYTEXT</code></td>
+<td>Max 255 chars</td>
+</tr>
+<tr class="even">
+<td><code>TEXT</code></td>
+<td>Max 65,535 chars</td>
+</tr>
+<tr class="odd">
+<td><code>MEDIUMTEXT</code></td>
+<td>Max 16,777,215 chars</td>
+</tr>
+<tr class="even">
+<td><code>LONGTEXT</code></td>
+<td>Max 4GB</td>
+</tr>
+<tr class="odd">
+<td><code>BLOB</code></td>
+<td>Binary data</td>
+</tr>
+<tr class="even">
+<td><code>ENUM('a','b')</code></td>
+<td>Enumeration</td>
+</tr>
+<tr class="odd">
+<td><code>SET('a','b')</code></td>
+<td>Set of values</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="sec-datetime-types">Date/Time Types</h3>
+<div class="tablebox"><table>
+<thead>
+<tr class="header">
+<th>Type</th>
+<th>Format</th>
+<th>Range</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>DATE</code></td>
+<td>YYYY-MM-DD</td>
+<td>1000-01-01 to 9999-12-31</td>
+</tr>
+<tr class="even">
+<td><code>TIME</code></td>
+<td>HH:MM:SS</td>
+<td>-838:59:59 to 838:59:59</td>
+</tr>
+<tr class="odd">
+<td><code>DATETIME</code></td>
+<td>YYYY-MM-DD HH:MM:SS</td>
+<td>1000-01-01 to 9999-12-31</td>
+</tr>
+<tr class="even">
+<td><code>TIMESTAMP</code></td>
+<td>YYYY-MM-DD HH:MM:SS</td>
+<td>1970-01-01 to 2038-01-19</td>
+</tr>
+<tr class="odd">
+<td><code>YEAR</code></td>
+<td>YYYY</td>
+<td>1901 to 2155</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="sec-json-type">JSON Type</h3>
+<pre><code class="language-sql">JSON  -- Valid JSON data</code></pre><h3 id="sec-spatial-types">Spatial Types</h3>
+<pre><code class="language-sql">POINT, LINESTRING, POLYGON, GEOMETRY, MULTIPOINT, etc.</code></pre><h2 id="sec-7-crud-operations">7. CRUD Operations</h2>
+<h3 id="sec-insert">INSERT</h3>
+<pre><code class="language-sql">-- Single row
+INSERT INTO table_name (col1, col2) VALUES (value1, value2);
+
+-- Multiple rows
+INSERT INTO table_name (col1, col2) VALUES 
+    (value1, value2),
+    (value3, value4);
+
+-- Insert from another table
+INSERT INTO table1 (col1, col2) SELECT col1, col2 FROM table2 WHERE condition;
+
+-- Insert with ON DUPLICATE KEY UPDATE
+INSERT INTO users (id, name) VALUES (1, 'John') 
+ON DUPLICATE KEY UPDATE name = 'John';
+
+-- Insert IGNORE (skip errors)
+INSERT IGNORE INTO users (id, name) VALUES (1, 'John');</code></pre><h3 id="sec-select">SELECT</h3>
+<pre><code class="language-sql">-- Basic
+SELECT * FROM table_name;
+SELECT col1, col2 FROM table_name;
+SELECT DISTINCT col1 FROM table_name;
+
+-- With conditions
+SELECT * FROM table_name WHERE condition;
+
+-- Limit and offset
+SELECT * FROM table_name LIMIT 10;
+SELECT * FROM table_name LIMIT 10 OFFSET 20;
+SELECT * FROM table_name LIMIT 20, 10;  -- OFFSET 20, LIMIT 10
+
+-- Ordering
+SELECT * FROM table_name ORDER BY col1 ASC, col2 DESC;
+
+-- Grouping
+SELECT col1, COUNT(*) FROM table_name GROUP BY col1;
+SELECT col1, AVG(col2) FROM table_name GROUP BY col1 HAVING AVG(col2) &gt; 10;</code></pre><h3 id="sec-update">UPDATE</h3>
+<pre><code class="language-sql">UPDATE table_name SET col1 = value1 WHERE condition;
+UPDATE table_name SET col1 = col1 + 1 WHERE condition;
+UPDATE table_name SET col1 = value1, col2 = value2 WHERE condition;
+UPDATE table_name SET col1 = value1 ORDER BY col2 LIMIT 10;</code></pre><h3 id="sec-delete">DELETE</h3>
+<pre><code class="language-sql">DELETE FROM table_name WHERE condition;
+DELETE FROM table_name WHERE condition ORDER BY col1 LIMIT 10;
+DELETE FROM table_name;  -- Deletes all rows (slow)
+TRUNCATE table_name;     -- Deletes all rows (fast, resets auto-increment)</code></pre><h3 id="sec-replace">REPLACE</h3>
+<pre><code class="language-sql">-- Deletes and inserts (if key exists)
+REPLACE INTO table_name (id, name) VALUES (1, 'John');</code></pre><h2 id="sec-8-querying--filtering">8. Querying &amp; Filtering</h2>
+<h3 id="sec-where-clause-operators">WHERE Clause Operators</h3>
+<pre><code class="language-sql">-- Comparison
+WHERE col = value
+WHERE col &lt;&gt; value
+WHERE col != value
+WHERE col &gt; value
+WHERE col &lt; value
+WHERE col &gt;= value
+WHERE col &lt;= value
+
+-- Range
+WHERE col BETWEEN value1 AND value2
+WHERE col NOT BETWEEN value1 AND value2
+
+-- List
+WHERE col IN (value1, value2, value3)
+WHERE col NOT IN (value1, value2, value3)
+
+-- Null
+WHERE col IS NULL
+WHERE col IS NOT NULL
+
+-- Pattern matching
+WHERE col LIKE 'pattern'   -- % = any chars, _ = single char
+WHERE col LIKE 'John%'     -- Starts with John
+WHERE col LIKE '%son'      -- Ends with son
+WHERE col LIKE '%oh%'      -- Contains oh
+WHERE col LIKE '_ohn'      -- Second character o, third h, fourth n
+
+-- Regular expressions
+WHERE col REGEXP '^[0-9]+$'
+
+-- Logical
+WHERE condition1 AND condition2
+WHERE condition1 OR condition2
+WHERE NOT condition</code></pre><h3 id="sec-aggregation-functions">Aggregation Functions</h3>
+<pre><code class="language-sql">COUNT(*)           -- Count all rows
+COUNT(DISTINCT col) -- Count distinct values
+SUM(col)           -- Sum of values
+AVG(col)           -- Average
+MIN(col)           -- Minimum
+MAX(col)           -- Maximum
+GROUP_CONCAT(col)  -- Concatenate values
+STDDEV(col)        -- Standard deviation
+VARIANCE(col)      -- Variance</code></pre><h3 id="sec-group-by--having">GROUP BY &amp; HAVING</h3>
+<pre><code class="language-sql">SELECT 
+    department,
+    COUNT(*) as emp_count,
+    AVG(salary) as avg_salary
+FROM employees
+WHERE status = 'active'
+GROUP BY department
+HAVING COUNT(*) &gt; 5
+ORDER BY avg_salary DESC;</code></pre><h3 id="sec-subqueries">Subqueries</h3>
+<pre><code class="language-sql">-- In WHERE
+SELECT * FROM employees 
+WHERE salary &gt; (SELECT AVG(salary) FROM employees);
+
+-- In FROM
+SELECT dept_id, avg_salary 
+FROM (SELECT dept_id, AVG(salary) as avg_salary FROM employees GROUP BY dept_id) as sub;
+
+-- EXISTS / NOT EXISTS
+SELECT * FROM departments d 
+WHERE EXISTS (SELECT 1 FROM employees e WHERE e.dept_id = d.id);</code></pre><h3 id="sec-union">UNION</h3>
+<pre><code class="language-sql">SELECT col1, col2 FROM table1
+UNION                                   -- Removes duplicates
+SELECT col1, col2 FROM table2;
+
+SELECT col1, col2 FROM table1
+UNION ALL                               -- Keeps duplicates
+SELECT col1, col2 FROM table2;</code></pre><h3 id="sec-case-statement">CASE Statement</h3>
+<pre><code class="language-sql">SELECT 
+    name,
+    CASE 
+        WHEN age &lt; 18 THEN 'Minor'
+        WHEN age BETWEEN 18 AND 65 THEN 'Adult'
+        ELSE 'Senior'
+    END as age_group
+FROM users;</code></pre><h2 id="sec-9-joins">9. Joins</h2>
+<h3 id="sec-inner-join">INNER JOIN</h3>
+<pre><code class="language-sql">SELECT * FROM table1 
+INNER JOIN table2 ON table1.key = table2.key;
+
+-- Shorthand
+SELECT * FROM table1 t1, table2 t2 WHERE t1.key = t2.key;</code></pre><h3 id="sec-left-join-left-outer-join">LEFT JOIN (LEFT OUTER JOIN)</h3>
+<pre><code class="language-sql">SELECT * FROM table1 
+LEFT JOIN table2 ON table1.key = table2.key;</code></pre><h3 id="sec-right-join-right-outer-join">RIGHT JOIN (RIGHT OUTER JOIN)</h3>
+<pre><code class="language-sql">SELECT * FROM table1 
+RIGHT JOIN table2 ON table1.key = table2.key;</code></pre><h3 id="sec-full-outer-join-simulated">FULL OUTER JOIN (simulated)</h3>
+<pre><code class="language-sql">SELECT * FROM table1 
+LEFT JOIN table2 ON table1.key = table2.key
+UNION
+SELECT * FROM table1 
+RIGHT JOIN table2 ON table1.key = table2.key;</code></pre><h3 id="sec-cross-join-cartesian-product">CROSS JOIN (Cartesian product)</h3>
+<pre><code class="language-sql">SELECT * FROM table1 CROSS JOIN table2;</code></pre><h3 id="sec-self-join">SELF JOIN</h3>
+<pre><code class="language-sql">SELECT e1.name as employee, e2.name as manager 
+FROM employees e1 
+LEFT JOIN employees e2 ON e1.manager_id = e2.id;</code></pre><h3 id="sec-multiple-joins">Multiple Joins</h3>
+<pre><code class="language-sql">SELECT * 
+FROM orders o
+JOIN customers c ON o.customer_id = c.id
+JOIN order_items oi ON o.id = oi.order_id
+JOIN products p ON oi.product_id = p.id;</code></pre><h3 id="sec-natural-join-same-column-names">Natural Join (same column names)</h3>
+<pre><code class="language-sql">SELECT * FROM table1 NATURAL JOIN table2;</code></pre><h2 id="sec-10-indexes">10. Indexes</h2>
+<h3 id="sec-create-indexes">Create Indexes</h3>
+<pre><code class="language-sql">-- Basic index
+CREATE INDEX idx_name ON table_name(column_name);
+
+-- Unique index
+CREATE UNIQUE INDEX idx_unique ON table_name(column_name);
+
+-- Composite index
+CREATE INDEX idx_composite ON table_name(col1, col2);
+
+-- Full-text index
+CREATE FULLTEXT INDEX idx_ft ON table_name(text_column);
+
+-- Descending index
+CREATE INDEX idx_desc ON table_name(column_name DESC);
+
+-- Index with length (for TEXT/BLOB)
+CREATE INDEX idx_prefix ON table_name(text_column(20));
+
+-- On table creation
+CREATE TABLE table_name (
+    id INT,
+    name VARCHAR(100),
+    INDEX idx_name (name)
+);</code></pre><h3 id="sec-drop-indexes">Drop Indexes</h3>
+<pre><code class="language-sql">DROP INDEX idx_name ON table_name;
+ALTER TABLE table_name DROP INDEX idx_name;</code></pre><h3 id="sec-show-indexes">Show Indexes</h3>
+<pre><code class="language-sql">SHOW INDEX FROM table_name;
+SHOW INDEX FROM table_name FROM database_name;</code></pre><h3 id="sec-index-types">Index Types</h3>
+<pre><code class="language-sql">-- BTREE (default)
+CREATE INDEX idx_btree ON table_name(col) USING BTREE;
+
+-- HASH (only for MEMORY tables)
+CREATE INDEX idx_hash ON table_name(col) USING HASH;</code></pre><h3 id="sec-indexing-best-practices">Indexing Best Practices</h3>
+<ul>
+<li>Index columns used in WHERE, JOIN, ORDER BY, GROUP BY</li>
+<li>Index foreign key columns</li>
+<li>Consider column cardinality (higher is better for indexes)</li>
+<li>Avoid indexing frequently updated columns</li>
+<li>Use composite indexes for multiple conditions</li>
+<li>Prefix indexes for long text columns</li>
+<li>Don't over-index (slows INSERT/UPDATE/DELETE)</li>
+</ul>
+
+<h2 id="sec-11-constraints">11. Constraints</h2>
+<h3 id="sec-types-of-constraints">Types of Constraints</h3>
+<pre><code class="language-sql">-- PRIMARY KEY
+CREATE TABLE users (
+    id INT PRIMARY KEY,
+    email VARCHAR(255)
+);
+
+-- Composite PRIMARY KEY
+CREATE TABLE orders_products (
+    order_id INT,
+    product_id INT,
+    PRIMARY KEY (order_id, product_id)
+);
+
+-- FOREIGN KEY
+CREATE TABLE orders (
+    id INT PRIMARY KEY,
+    user_id INT,
+    FOREIGN KEY (user_id) REFERENCES users(id)
+        ON DELETE CASCADE
+        ON UPDATE RESTRICT
+);
+
+-- Action options:
+-- ON DELETE: CASCADE, SET NULL, RESTRICT, NO ACTION, SET DEFAULT
+-- ON UPDATE: CASCADE, SET NULL, RESTRICT, NO ACTION, SET DEFAULT
+
+-- UNIQUE
+CREATE TABLE users (
+    id INT PRIMARY KEY,
+    email VARCHAR(255) UNIQUE
+);
+ALTER TABLE users ADD CONSTRAINT unique_email UNIQUE(email);
+
+-- NOT NULL
+CREATE TABLE users (
+    name VARCHAR(100) NOT NULL
+);
+
+-- CHECK (MariaDB 10.2+)
+CREATE TABLE products (
+    price DECIMAL(10,2) CHECK (price &gt; 0),
+    quantity INT CHECK (quantity &gt;= 0)
+);
+ALTER TABLE products ADD CONSTRAINT chk_price CHECK (price &gt; 0);
+
+-- DEFAULT
+CREATE TABLE users (
+    status VARCHAR(20) DEFAULT 'active',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);</code></pre><h3 id="sec-adddrop-constraints">Add/Drop Constraints</h3>
+<pre><code class="language-sql">-- Add PRIMARY KEY
+ALTER TABLE table_name ADD PRIMARY KEY (column);
+
+-- Drop PRIMARY KEY
+ALTER TABLE table_name DROP PRIMARY KEY;
+
+-- Add FOREIGN KEY
+ALTER TABLE table_name 
+ADD CONSTRAINT fk_name FOREIGN KEY (col) REFERENCES other_table(col);
+
+-- Drop FOREIGN KEY
+ALTER TABLE table_name DROP FOREIGN KEY fk_name;
+
+-- Add UNIQUE constraint
+ALTER TABLE table_name ADD UNIQUE (column);
+ALTER TABLE table_name ADD CONSTRAINT unique_name UNIQUE (column);
+
+-- Drop UNIQUE
+ALTER TABLE table_name DROP INDEX unique_name;
+
+-- Add CHECK constraint
+ALTER TABLE table_name ADD CONSTRAINT chk_name CHECK (condition);
+
+-- Drop CHECK
+ALTER TABLE table_name DROP CONSTRAINT chk_name;</code></pre><h2 id="sec-12-views">12. Views</h2>
+<h3 id="sec-create-view">Create View</h3>
+<pre><code class="language-sql">-- Basic view
+CREATE VIEW view_name AS
+SELECT col1, col2 FROM table_name WHERE condition;
+
+-- With check option
+CREATE VIEW active_users AS
+SELECT * FROM users WHERE status = 'active'
+WITH CHECK OPTION;
+
+-- Or replace
+CREATE OR REPLACE VIEW view_name AS SELECT ...;
+
+-- Temporary view (session only)
+CREATE TEMPORARY VIEW temp_view AS SELECT ...;</code></pre><h3 id="sec-show-views">Show Views</h3>
+<pre><code class="language-sql">SHOW FULL TABLES WHERE table_type = 'VIEW';
+SHOW CREATE VIEW view_name;</code></pre><h3 id="sec-alter-view">Alter View</h3>
+<pre><code class="language-sql">ALTER VIEW view_name AS SELECT ...;</code></pre><h3 id="sec-drop-view">Drop View</h3>
+<pre><code class="language-sql">DROP VIEW view_name;
+DROP VIEW IF EXISTS view_name;</code></pre><h3 id="sec-updateable-views">Updateable Views</h3>
+<p>Views are updateable if:</p>
+<ul>
+<li>No aggregate functions (SUM, COUNT, etc.)</li>
+<li>No DISTINCT, GROUP BY, HAVING</li>
+<li>No UNION</li>
+<li>No subqueries in SELECT</li>
+<li>Single table (unless using INSTEAD OF triggers)</li>
+</ul>
+<pre><code class="language-sql">-- This view is updateable
+CREATE VIEW simple_view AS 
+SELECT id, name, email FROM users WHERE active = 1;
+
+-- Can perform DML
+INSERT INTO simple_view (id, name, email) VALUES (1, 'John', 'john@email.com');
+UPDATE simple_view SET name = 'Jane' WHERE id = 1;
+DELETE FROM simple_view WHERE id = 1;</code></pre><h3 id="sec-with-check-option">WITH CHECK OPTION</h3>
+<p>Prevents updates that would exclude the row from the view.</p>
+
+<h2 id="sec-13-stored-procedures--functions">13. Stored Procedures &amp; Functions</h2>
+<h3 id="sec-stored-procedures">Stored Procedures</h3>
+<pre><code class="language-sql">-- Create procedure
+DELIMITER //
+CREATE PROCEDURE GetUsers(IN min_age INT, OUT user_count INT)
+BEGIN
+    SELECT * FROM users WHERE age &gt;= min_age;
+    SET user_count = ROW_COUNT();
+END //
+DELIMITER ;
+
+-- Call procedure
+CALL GetUsers(18, @count);
+SELECT @count;
+
+-- Procedure with INOUT parameter
+DELIMITER //
+CREATE PROCEDURE UpdateCounter(INOUT counter INT, IN increment INT)
+BEGIN
+    SET counter = counter + increment;
+END //
+DELIMITER ;
+
+-- Drop procedure
+DROP PROCEDURE IF EXISTS GetUsers;</code></pre><h3 id="sec-functions-returns-a-value">Functions (returns a value)</h3>
+<pre><code class="language-sql">DELIMITER //
+CREATE FUNCTION CalculateBonus(salary DECIMAL(10,2), rating INT)
+RETURNS DECIMAL(10,2)
+DETERMINISTIC
+READS SQL DATA
+BEGIN
+    DECLARE bonus DECIMAL(10,2);
+    SET bonus = salary * (rating / 100);
+    RETURN bonus;
+END //
+DELIMITER ;
+
+-- Use function
+SELECT name, salary, CalculateBonus(salary, 5) as bonus FROM employees;
+
+-- Drop function
+DROP FUNCTION IF EXISTS CalculateBonus;</code></pre><h3 id="sec-procedurefunction-characteristics">Procedure/Function Characteristics</h3>
+<ul>
+<li><code>DETERMINISTIC</code> - Always returns same result for same input</li>
+<li><code>NOT DETERMINISTIC</code> - May return different results</li>
+<li><code>READS SQL DATA</code> - Reads data but doesn't modify</li>
+<li><code>MODIFIES SQL DATA</code> - Inserts/updates/deletes</li>
+<li><code>NO SQL</code> - No SQL statements</li>
+<li><code>CONTAINS SQL</code> - Contains SQL (default)</li>
+</ul>
+<h3 id="sec-flow-control">Flow Control</h3>
+<pre><code class="language-sql">-- IF-THEN-ELSE
+IF condition THEN
+    statements;
+ELSEIF condition2 THEN
+    statements;
+ELSE
+    statements;
+END IF;
+
+-- CASE
+CASE 
+    WHEN condition THEN statements;
+    WHEN condition2 THEN statements;
+    ELSE statements;
+END CASE;
+
+-- LOOP
+loop_label: LOOP
+    IF condition THEN
+        LEAVE loop_label;
+    END IF;
+    statements;
+END LOOP;
+
+-- WHILE
+WHILE condition DO
+    statements;
+END WHILE;
+
+-- REPEAT
+REPEAT
+    statements;
+UNTIL condition END REPEAT;
+
+-- ITERATE (continue)
+-- LEAVE (break)</code></pre><h3 id="sec-variables">Variables</h3>
+<pre><code class="language-sql">-- Declare local variable
+DECLARE var_name DATATYPE DEFAULT value;
+
+-- Set variable
+SET var_name = value;
+SELECT col INTO var_name FROM table WHERE condition;</code></pre><h3 id="sec-cursors">Cursors</h3>
+<pre><code class="language-sql">DECLARE cursor_name CURSOR FOR SELECT ...;
+DECLARE CONTINUE HANDLER FOR NOT FOUND SET done = TRUE;
+
+OPEN cursor_name;
+FETCH cursor_name INTO variables;
+CLOSE cursor_name;</code></pre><h2 id="sec-14-triggers">14. Triggers</h2>
+<h3 id="sec-create-trigger">Create Trigger</h3>
+<pre><code class="language-sql">DELIMITER //
+CREATE TRIGGER trigger_name
+{BEFORE | AFTER} {INSERT | UPDATE | DELETE}
+ON table_name FOR EACH ROW
+BEGIN
+    -- Trigger body
+    IF NEW.age &lt; 0 THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Age cannot be negative';
+    END IF;
+END //
+DELIMITER ;</code></pre><h3 id="sec-trigger-examples">Trigger Examples</h3>
+<pre><code class="language-sql">-- Before insert (validate data)
+CREATE TRIGGER check_age_before_insert
+BEFORE INSERT ON users
+FOR EACH ROW
+BEGIN
+    IF NEW.age &lt; 0 OR NEW.age &gt; 150 THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Invalid age';
+    END IF;
+END;
+
+-- Before update (audit)
+CREATE TRIGGER audit_user_update
+BEFORE UPDATE ON users
+FOR EACH ROW
+BEGIN
+    INSERT INTO users_audit (user_id, old_name, new_name, changed_at)
+    VALUES (OLD.id, OLD.name, NEW.name, NOW());
+END;
+
+-- After delete (cleanup)
+CREATE TRIGGER cleanup_after_delete
+AFTER DELETE ON users
+FOR EACH ROW
+BEGIN
+    DELETE FROM user_sessions WHERE user_id = OLD.id;
+    DELETE FROM user_preferences WHERE user_id = OLD.id;
+END;</code></pre><h3 id="sec-accessing-values">Accessing Values</h3>
+<ul>
+<li><code>NEW.column</code> - New value (for INSERT and UPDATE)</li>
+<li><code>OLD.column</code> - Old value (for UPDATE and DELETE)</li>
+</ul>
+<h3 id="sec-drop-trigger">Drop Trigger</h3>
+<pre><code class="language-sql">DROP TRIGGER trigger_name;
+DROP TRIGGER IF EXISTS trigger_name;</code></pre><h3 id="sec-show-triggers">Show Triggers</h3>
+<pre><code class="language-sql">SHOW TRIGGERS;
+SHOW TRIGGERS FROM database_name;
+SHOW CREATE TRIGGER trigger_name;</code></pre><h2 id="sec-15-transactions">15. Transactions</h2>
+<h3 id="sec-transaction-commands">Transaction Commands</h3>
+<pre><code class="language-sql">START TRANSACTION;
+-- or
+BEGIN;
+
+-- Perform DML operations
+INSERT INTO accounts (id, balance) VALUES (1, 1000);
+UPDATE accounts SET balance = balance - 500 WHERE id = 1;
+
+-- Commit (make permanent)
+COMMIT;
+
+-- Rollback (undo changes)
+ROLLBACK;
+
+-- Savepoint
+SAVEPOINT savepoint_name;
+ROLLBACK TO SAVEPOINT savepoint_name;
+RELEASE SAVEPOINT savepoint_name;</code></pre><h3 id="sec-transaction-example">Transaction Example</h3>
+<pre><code class="language-sql">START TRANSACTION;
+
+INSERT INTO orders (user_id, total) VALUES (1, 250.00);
+SET @order_id = LAST_INSERT_ID();
+
+INSERT INTO order_items (order_id, product_id, quantity) 
+VALUES (@order_id, 100, 2);
+
+UPDATE products SET stock = stock - 2 WHERE id = 100;
+
+-- Check if everything succeeded
+IF ROW_COUNT() &gt; 0 THEN
+    COMMIT;
+ELSE
+    ROLLBACK;
+END IF;</code></pre><h3 id="sec-isolation-levels">Isolation Levels</h3>
+<pre><code class="language-sql">-- Read Uncommitted (dirty reads possible)
+SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;
+
+-- Read Committed (default in MariaDB)
+SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
+
+-- Repeatable Read (standard InnoDB)
+SET TRANSACTION ISOLATION LEVEL REPEATABLE READ;
+
+-- Serializable (highest isolation)
+SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+
+-- View current level
+SELECT @@tx_isolation;</code></pre><h3 id="sec-locking">Locking</h3>
+<pre><code class="language-sql">-- Lock tables manually
+LOCK TABLES table_name READ;   -- Shared lock
+LOCK TABLES table_name WRITE;  -- Exclusive lock
+
+-- Row-level lock (SELECT ... FOR UPDATE)
+START TRANSACTION;
+SELECT * FROM accounts WHERE id = 1 FOR UPDATE;
+UPDATE accounts SET balance = balance - 100 WHERE id = 1;
+COMMIT;
+
+-- Shared lock (SELECT ... LOCK IN SHARE MODE)
+SELECT * FROM accounts LOCK IN SHARE MODE;
+
+-- Unlock tables
+UNLOCK TABLES;</code></pre><h2 id="sec-16-backup--restore">16. Backup &amp; Restore</h2>
+<h3 id="sec-backup-mysqldump">Backup (mysqldump)</h3>
+<pre><code class="language-bash"># Backup single database
+mysqldump -u username -p database_name &gt; backup.sql
+
+# Backup multiple databases
+mysqldump -u username -p --databases db1 db2 db3 &gt; backup.sql
+
+# Backup all databases
+mysqldump -u username -p --all-databases &gt; all_backup.sql
+
+# Backup specific tables
+mysqldump -u username -p database_name table1 table2 &gt; backup.sql
+
+# Backup with structure only (no data)
+mysqldump -u username -p --no-data database_name &gt; structure.sql
+
+# Backup with data only (no structure)
+mysqldump -u username -p --no-create-info database_name &gt; data.sql
+
+# Backup with compression
+mysqldump -u username -p database_name | gzip &gt; backup.sql.gz
+
+# Backup with timestamp
+mysqldump -u username -p database_name &gt; backup_$(date +%Y%m%d_%H%M%S).sql
+
+# Backup with options
+mysqldump -u username -p \
+  --single-transaction \    # Consistent backup for InnoDB
+  --routines \              # Include stored procedures
+  --triggers \              # Include triggers
+  --events \                # Include events
+  database_name &gt; backup.sql</code></pre><h3 id="sec-restore">Restore</h3>
+<pre><code class="language-bash"># Restore database
+mysql -u username -p database_name &lt; backup.sql
+
+# Restore from compressed backup
+gunzip &lt; backup.sql.gz | mysql -u username -p database_name
+
+# Restore all databases
+mysql -u username -p &lt; all_backup.sql
+
+# Restore with progress
+pv backup.sql | mysql -u username -p database_name</code></pre><h3 id="sec-mariadb-backup-mariadb-backup">MariaDB Backup (mariadb-backup)</h3>
+<pre><code class="language-bash"># Full backup
+mariadb-backup --backup --target-dir=/backup/full \
+  --user=root --password=password
+
+# Prepare backup
+mariadb-backup --prepare --target-dir=/backup/full
+
+# Restore
+mariadb-backup --copy-back --target-dir=/backup/full</code></pre><h3 id="sec-selective-backup-with-queries">Selective Backup with Queries</h3>
+<pre><code class="language-sql">-- Export to CSV
+SELECT * INTO OUTFILE '/tmp/backup.csv'
+FIELDS TERMINATED BY ',' 
+ENCLOSED BY '"'
+LINES TERMINATED BY '\n'
+FROM table_name;
+
+-- Generate INSERT statements
+SELECT CONCAT('INSERT INTO users VALUES(', id, ', ''', name, ''');') 
+FROM users
+INTO OUTFILE '/tmp/inserts.sql';</code></pre><h2 id="sec-17-performance-tuning">17. Performance Tuning</h2>
+<h3 id="sec-query-analysis">Query Analysis</h3>
+<pre><code class="language-sql">-- EXPLAIN (query execution plan)
+EXPLAIN SELECT * FROM users WHERE age &gt; 18;
+EXPLAIN EXTENDED SELECT ...;
+EXPLAIN FORMAT=JSON SELECT ...;
+
+-- ANALYZE (MariaDB 10.1+)
+ANALYZE SELECT * FROM users WHERE age &gt; 18;
+
+-- Show warnings after EXPLAIN
+SHOW WARNINGS;
+
+-- Profile query (deprecated but still works)
+SET profiling = 1;
+SELECT ...;
+SHOW PROFILES;
+SHOW PROFILE FOR QUERY 1;</code></pre><h3 id="sec-system-variables-mycnf--myini">System Variables (my.cnf / my.ini)</h3>
+<pre><code class="language-ini">[mysqld]
+# Buffer sizes
+innodb_buffer_pool_size = 1G          # InnoDB cache (70-80% of RAM for dedicated)
+innodb_log_file_size = 256M           # Transaction log size
+innodb_log_buffer_size = 16M          # Log buffer
+query_cache_size = 0                  # Disabled in MariaDB 10.1+ (removed in 10.5)
+key_buffer_size = 256M                # MyISAM index cache
+tmp_table_size = 64M                  # Temp table size
+max_heap_table_size = 64M             # MEMORY table size
+
+# Connection settings
+max_connections = 200                 # Max concurrent connections
+thread_cache_size = 50                # Thread cache
+table_open_cache = 2000               # Table cache
+
+# Timeouts
+wait_timeout = 28800                  # Connection idle timeout
+interactive_timeout = 28800
+connect_timeout = 10</code></pre><h3 id="sec-viewchange-system-variables">View/Change System Variables</h3>
+<pre><code class="language-sql">-- Show all variables
+SHOW VARIABLES;
+SHOW VARIABLES LIKE '%buffer%';
+
+-- Show status
+SHOW STATUS;
+SHOW STATUS LIKE '%conn%';
+SHOW ENGINE INNODB STATUS\G
+
+-- Set variable (session)
+SET SESSION sort_buffer_size = 2M;
+
+-- Set variable (global - needs SUPER privilege)
+SET GLOBAL max_connections = 300;</code></pre><h3 id="sec-slow-query-log">Slow Query Log</h3>
+<pre><code class="language-sql">-- Enable slow query log
+SET GLOBAL slow_query_log = ON;
+SET GLOBAL long_query_time = 2;  -- Log queries taking &gt;2 seconds
+SET GLOBAL slow_query_log_file = '/var/log/mysql/slow.log';
+
+-- Log queries without indexes
+SET GLOBAL log_queries_not_using_indexes = ON;</code></pre><h3 id="sec-optimization-tips">Optimization Tips</h3>
+<ol type="1">
+<li><p><strong>SELECT optimization</strong></p>
+<ul>
+<li>Only select needed columns, avoid <code>SELECT *</code></li>
+<li>Use <code>LIMIT</code> for pagination</li>
+<li>Avoid <code>SELECT DISTINCT</code> when not needed</li>
+</ul></li>
+<li><p><strong>WHERE clause optimization</strong></p>
+<ul>
+<li>Index columns used in WHERE</li>
+<li>Avoid functions on indexed columns: <code>WHERE YEAR(date) = 2023</code> → <code>WHERE date BETWEEN '2023-01-01' AND '2023-12-31'</code></li>
+<li>Use <code>EXISTS</code> instead of <code>IN</code> for subqueries when possible</li>
+</ul></li>
+<li><p><strong>JOIN optimization</strong></p>
+<ul>
+<li>Join smallest table first</li>
+<li>Ensure join columns are indexed</li>
+<li>Use <code>EXPLAIN</code> to verify join order</li>
+</ul></li>
+<li><p><strong>INSERT optimization</strong></p>
+<ul>
+<li>Use bulk inserts: <code>INSERT INTO ... VALUES (1),(2),(3)</code></li>
+<li>Use <code>LOAD DATA INFILE</code> for large imports</li>
+<li>Temporarily disable indexes: <code>ALTER TABLE ... DISABLE KEYS</code></li>
+</ul></li>
+<li><p><strong>Schema optimization</strong></p>
+<ul>
+<li>Use appropriate data types (smaller is faster)</li>
+<li>Normalize data (but not too much)</li>
+<li>Denormalize for heavy read loads</li>
+<li>Use partitions for very large tables</li>
+</ul></li>
+</ol>
+<h3 id="sec-partitioning">Partitioning</h3>
+<pre><code class="language-sql">-- Range partition
+CREATE TABLE sales (
+    id INT,
+    sale_date DATE,
+    amount DECIMAL(10,2)
+) PARTITION BY RANGE (YEAR(sale_date)) (
+    PARTITION p2022 VALUES LESS THAN (2023),
+    PARTITION p2023 VALUES LESS THAN (2024),
+    PARTITION p2024 VALUES LESS THAN (2025),
+    PARTITION p_future VALUES LESS THAN MAXVALUE
+);
+
+-- List partition
+PARTITION BY LIST (region) (
+    PARTITION p_north VALUES IN ('NY', 'NJ', 'CT'),
+    PARTITION p_south VALUES IN ('FL', 'GA', 'AL')
+);
+
+-- Hash partition
+PARTITION BY HASH (id) PARTITIONS 4;</code></pre><h2 id="sec-18-monitoring--diagnostics">18. Monitoring &amp; Diagnostics</h2>
+<h3 id="sec-process-list">Process List</h3>
+<pre><code class="language-sql">-- Show running processes
+SHOW PROCESSLIST;
+SHOW FULL PROCESSLIST;
+
+-- Kill process
+KILL process_id;
+KILL CONNECTION process_id;
+KILL QUERY process_id;  -- Kill only the query, not connection</code></pre><h3 id="sec-database-status">Database Status</h3>
+<pre><code class="language-sql">-- Server status
+STATUS;
+\s
+
+-- Database size
+SELECT 
+    table_schema AS 'Database',
+    ROUND(SUM(data_length + index_length) / 1024 / 1024, 2) AS 'Size (MB)'
+FROM information_schema.tables
+GROUP BY table_schema;
+
+-- Table size
+SELECT 
+    table_name,
+    ROUND(((data_length + index_length) / 1024 / 1024), 2) AS 'Size (MB)'
+FROM information_schema.tables
+WHERE table_schema = 'database_name'
+ORDER BY (data_length + index_length) DESC;
+
+-- Storage engines
+SHOW ENGINES;
+
+-- Table status
+SHOW TABLE STATUS FROM database_name;
+SHOW TABLE STATUS LIKE 'users'\G</code></pre><h3 id="sec-performance-schema-mariadb-105">Performance Schema (MariaDB 10.5+)</h3>
+<pre><code class="language-sql">-- Enable Performance Schema
+SET GLOBAL performance_schema = ON;
+
+-- Check waits
+SELECT * FROM performance_schema.events_waits_summary_global_by_event_name;</code></pre><h3 id="sec-useful-information-schema-queries">Useful Information Schema Queries</h3>
+<pre><code class="language-sql">-- All tables with their columns
+SELECT * FROM information_schema.columns WHERE table_schema = 'database_name';
+
+-- All indexes
+SELECT * FROM information_schema.statistics WHERE table_schema = 'database_name';
+
+-- Foreign keys
+SELECT * FROM information_schema.key_column_usage WHERE referenced_table_name IS NOT NULL;
+
+-- Table constraints
+SELECT * FROM information_schema.table_constraints WHERE table_schema = 'database_name';</code></pre><h3 id="sec-log-files">Log Files</h3>
+<pre><code class="language-sql">-- Error log location
+SHOW VARIABLES LIKE 'log_error';
+
+-- General query log
+SET GLOBAL general_log = ON;
+SET GLOBAL general_log_file = '/var/log/mysql/mariadb.log';</code></pre><h2 id="sec-19-full-text-search">19. Full-Text Search</h2>
+<h3 id="sec-create-full-text-index">Create Full-Text Index</h3>
+<pre><code class="language-sql">-- On table creation
+CREATE TABLE articles (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(200),
+    content TEXT,
+    FULLTEXT(title, content)
+);
+
+-- Add to existing table
+ALTER TABLE articles ADD FULLTEXT INDEX ft_index (title, content);
+CREATE FULLTEXT INDEX ft_index ON articles(title, content);</code></pre><h3 id="sec-natural-language-search">Natural Language Search</h3>
+<pre><code class="language-sql">-- Basic full-text search
+SELECT * FROM articles 
+WHERE MATCH(title, content) AGAINST('database optimization');
+
+-- With relevance score
+SELECT *, MATCH(title, content) AGAINST('database optimization') AS relevance
+FROM articles 
+WHERE MATCH(title, content) AGAINST('database optimization')
+ORDER BY relevance DESC;</code></pre><h3 id="sec-boolean-mode-search">Boolean Mode Search</h3>
+<pre><code class="language-sql">-- Operators: + (must have), - (must not), &gt; (increase weight), &lt; (decrease weight), ~ (negate), * (wildcard), " " (phrase)
+SELECT * FROM articles 
+WHERE MATCH(title, content) AGAINST('+database -mysql' IN BOOLEAN MODE);
+
+SELECT * FROM articles 
+WHERE MATCH(title, content) AGAINST('&gt;database &lt;sql' IN BOOLEAN MODE);
+
+SELECT * FROM articles 
+WHERE MATCH(title, content) AGAINST('"database optimization"' IN BOOLEAN MODE);
+
+SELECT * FROM articles 
+WHERE MATCH(title, content) AGAINST('optimiz*' IN BOOLEAN MODE);  -- Prefix search</code></pre><h3 id="sec-query-expansion">Query Expansion</h3>
+<pre><code class="language-sql">-- Adds relevant words from found documents
+SELECT * FROM articles 
+WHERE MATCH(title, content) AGAINST('database' WITH QUERY EXPANSION);</code></pre><h3 id="sec-full-text-settings">Full-Text Settings</h3>
+<pre><code class="language-sql">-- Minimum word length (default: 4)
+SHOW VARIABLES LIKE 'ft_min_word_len';
+
+-- Stopwords (common words ignored)
+SHOW VARIABLES LIKE 'ft_stopword_file';</code></pre><h2 id="sec-20-json-functions">20. JSON Functions</h2>
+<h3 id="sec-create-json-data">Create JSON Data</h3>
+<pre><code class="language-sql">-- JSON type column
+CREATE TABLE users (
+    id INT PRIMARY KEY,
+    preferences JSON
+);
+
+-- Insert JSON
+INSERT INTO users VALUES (1, '{"theme": "dark", "notifications": true}');
+INSERT INTO users VALUES (2, JSON_OBJECT('theme', 'light', 'lang', 'en'));
+
+-- JSON_ARRAY
+SELECT JSON_ARRAY(1, 2, 3, 'text');  -- [1, 2, 3, "text"]</code></pre><h3 id="sec-extract-json-data">Extract JSON Data</h3>
+<pre><code class="language-sql">-- JSON_EXTRACT
+SELECT JSON_EXTRACT(preferences, '$.theme') FROM users;
+SELECT preferences-&gt;'$.theme' FROM users;  -- Shorthand
+
+-- JSON_UNQUOTE (remove quotes)
+SELECT JSON_UNQUOTE(JSON_EXTRACT(preferences, '$.theme')) FROM users;
+SELECT preferences-&gt;&gt;'$.theme' FROM users;  -- Shorthand without quotes
+
+-- Extract array elements
+SELECT JSON_EXTRACT(preferences, '$[0]') FROM table;</code></pre><h3 id="sec-json-modification">JSON Modification</h3>
+<pre><code class="language-sql">-- JSON_SET (add or update)
+UPDATE users SET preferences = JSON_SET(preferences, '$.font_size', 14) WHERE id = 1;
+
+-- JSON_INSERT (only add if not exists)
+UPDATE users SET preferences = JSON_INSERT(preferences, '$.language', 'en') WHERE id = 1;
+
+-- JSON_REPLACE (only update if exists)
+UPDATE users SET preferences = JSON_REPLACE(preferences, '$.theme', 'light') WHERE id = 1;
+
+-- JSON_REMOVE
+UPDATE users SET preferences = JSON_REMOVE(preferences, '$.notifications') WHERE id = 1;</code></pre><h3 id="sec-json-functions">JSON Functions</h3>
+<pre><code class="language-sql">-- JSON_TYPE (data type of JSON value)
+SELECT JSON_TYPE(JSON_EXTRACT(preferences, '$.theme')) FROM users;
+
+-- JSON_LENGTH
+SELECT JSON_LENGTH(preferences) FROM users;
+
+-- JSON_KEYS (get keys)
+SELECT JSON_KEYS(preferences) FROM users;
+
+-- JSON_CONTAINS
+SELECT * FROM users WHERE JSON_CONTAINS(preferences, '"dark"', '$.theme');
+
+-- JSON_OVERLAPS (any value matches)
+SELECT * FROM users WHERE JSON_OVERLAPS(preferences, '["dark", "light"]');
+
+-- JSON_DEPTH (nesting depth)
+SELECT JSON_DEPTH(preferences) FROM users;
+
+-- JSON_VALID (check if valid JSON)
+SELECT JSON_VALID('{"key": "value"}');  -- 1</code></pre><h3 id="sec-create-indexes-on-json">Create indexes on JSON</h3>
+<pre><code class="language-sql">-- Generated column for JSON value
+ALTER TABLE users ADD COLUMN theme VARCHAR(50) 
+AS (JSON_UNQUOTE(preferences-&gt;'$.theme')) STORED;
+
+CREATE INDEX idx_theme ON users(theme);</code></pre><h2 id="sec-21-common-functions">21. Common Functions</h2>
+<h3 id="sec-string-functions">String Functions</h3>
+<pre><code class="language-sql">CONCAT(str1, str2)                    -- Concatenate
+CONCAT_WS(sep, str1, str2)            -- Concatenate with separator
+LENGTH(str)                           -- Length in bytes
+CHAR_LENGTH(str)                      -- Length in characters
+UPPER(str) / LOWER(str)              -- Case conversion
+TRIM(str) / LTRIM(str) / RTRIM(str)  -- Remove whitespace
+SUBSTRING(str, pos, len)              -- Extract substring
+LEFT(str, len) / RIGHT(str, len)     -- Extract from left/right
+REPLACE(str, from, to)                -- Replace substring
+REVERSE(str)                          -- Reverse string
+LOCATE(substr, str)                   -- Find position
+INSTR(str, substr)                    -- Find position
+LPAD(str, len, pad) / RPAD(str, len, pad)  -- Pad string
+REPEAT(str, count)                    -- Repeat string
+REVERSE(str)                          -- Reverse
+FORMAT(num, decimals)                 -- Format number with commas</code></pre><h3 id="sec-numeric-functions">Numeric Functions</h3>
+<pre><code class="language-sql">ABS(n)                                -- Absolute value
+CEIL(n) / FLOOR(n)                    -- Round up/down
+ROUND(n, decimals)                    -- Round
+TRUNCATE(n, decimals)                 -- Truncate
+POW(base, exp) / POWER(base, exp)    -- Exponentiation
+SQRT(n)                               -- Square root
+MOD(n, m)                             -- Modulo (remainder)
+RAND()                                -- Random number 0-1
+RAND(seed)                            -- Seed for repeatable random
+GREATEST(a,b,c)                       -- Largest value
+LEAST(a,b,c)                          -- Smallest value
+SIGN(n)                               -- Sign (-1, 0, 1)
+PI()                                  -- Pi value</code></pre><h3 id="sec-datetime-functions">Date/Time Functions</h3>
+<pre><code class="language-sql">NOW()                                 -- Current date and time
+CURDATE() / CURRENT_DATE             -- Current date
+CURTIME() / CURRENT_TIME             -- Current time
+UTC_TIMESTAMP()                       -- UTC timestamp
+
+DATE(date)                            -- Extract date part
+TIME(datetime)                        -- Extract time part
+YEAR(date) / MONTH(date) / DAY(date) -- Extract parts
+HOUR(time) / MINUTE(time) / SECOND(time)
+
+DAYNAME(date)                         -- Monday, Tuesday...
+MONTHNAME(date)                       -- January, February...
+DAYOFWEEK(date)                       -- 1=Sunday, 7=Saturday
+DAYOFYEAR(date)                       -- 1-366
+WEEK(date)                            -- Week number
+
+DATE_ADD(date, INTERVAL 1 DAY)       -- Add interval
+DATE_SUB(date, INTERVAL 1 MONTH)
+ADDDATE(date, INTERVAL 1 YEAR)
+SUBDATE(date, INTERVAL 1 HOUR)
+
+DATEDIFF(date1, date2)               -- Days difference
+TIMEDIFF(time1, time2)               -- Time difference
+TIMESTAMPDIFF(unit, start, end)      -- Difference in specified unit
+TIMESTAMPDIFF(MINUTE, start, end)
+
+DATE_FORMAT(date, format)            -- Format date
+STR_TO_DATE(str, format)             -- Parse date string
+
+-- Format specifiers: %Y (4-digit year), %y (2-digit), %m (month), %d (day)
+-- %H (24-hour), %h (12-hour), %i (minutes), %s (seconds), %p (AM/PM)
+
+LAST_DAY(date)                        -- Last day of month
+UNIX_TIMESTAMP()                      -- Unix timestamp
+FROM_UNIXTIME(timestamp)              -- Convert unix to datetime</code></pre><h3 id="sec-aggregate-functions">Aggregate Functions</h3>
+<pre><code class="language-sql">COUNT(*) / COUNT(col)                -- Count rows
+SUM(col)                              -- Sum
+AVG(col)                              -- Average
+MIN(col) / MAX(col)                  -- Min/Max
+GROUP_CONCAT(col SEPARATOR ',')       -- Concatenate values
+STDDEV(col) / STDDEV_POP(col)        -- Standard deviation
+VARIANCE(col) / VAR_POP(col)         -- Variance
+BIT_AND(col) / BIT_OR(col)           -- Bitwise operations</code></pre><h3 id="sec-conversion-functions">Conversion Functions</h3>
+<pre><code class="language-sql">CAST(expr AS type)                    -- Convert type
+CONVERT(expr, type)                  -- Convert type
+-- Types: CHAR, DATE, DATETIME, TIME, DECIMAL, SIGNED, UNSIGNED, BINARY
+
+CAST('123' AS SIGNED)                -- String to integer
+CAST('2023-01-01' AS DATE)           -- String to date
+
+CONVERT(123, CHAR)                    -- Number to string</code></pre><h3 id="sec-conditional-functions">Conditional Functions</h3>
+<pre><code class="language-sql">IF(condition, true_value, false_value)
+IFNULL(expr, default)                -- Return default if expr is NULL
+NULLIF(expr1, expr2)                 -- NULL if equal, else expr1
+COALESCE(val1, val2, ...)            -- First non-NULL value
+
+CASE 
+    WHEN condition1 THEN result1
+    WHEN condition2 THEN result2
+    ELSE default
+END</code></pre><h3 id="sec-other-useful-functions">Other Useful Functions</h3>
+<pre><code class="language-sql">-- UUID generation
+UUID()                                -- Generate UUID v1
+UUID_SHORT()                          -- Generate 64-bit UUID
+
+-- User/connection info
+USER() / CURRENT_USER()              -- Current user
+DATABASE()                            -- Current database
+CONNECTION_ID()                       -- Connection ID
+
+-- Last insert ID
+LAST_INSERT_ID()                      -- Last auto-increment value
+
+-- Encryption
+MD5(str)                              -- MD5 hash
+SHA1(str) / SHA2(str, bits)          -- SHA hashes
+PASSWORD(str)                         -- Password hash (deprecated)
+
+-- System information
+VERSION()                             -- MariaDB version
+DATABASE()                            -- Current database
+SLEEP(seconds)                        -- Sleep (returns 0)
+BENCHMARK(count, expr)               -- Benchmark expression</code></pre><h2 id="sec-22-importexport-data">22. Import/Export Data</h2>
+<h3 id="sec-export-to-csv">Export to CSV</h3>
+<pre><code class="language-sql">-- Using SELECT INTO OUTFILE
+SELECT * INTO OUTFILE '/tmp/data.csv'
+FIELDS TERMINATED BY ',' 
+ENCLOSED BY '"'
+LINES TERMINATED BY '\n'
+FROM table_name;
+
+-- With specific columns
+SELECT id, name, email 
+INTO OUTFILE '/tmp/users.csv'
+FIELDS TERMINATED BY ','
+OPTIONALLY ENCLOSED BY '"'
+ESCAPED BY '\\'
+LINES TERMINATED BY '\n'
+FROM users WHERE active = 1;
+
+-- Column headers (workaround)
+SELECT 'id', 'name', 'email'
+UNION ALL
+SELECT id, name, email
+FROM users
+INTO OUTFILE '/tmp/users_with_headers.csv'
+FIELDS TERMINATED BY ','
+ENCLOSED BY '"';</code></pre><h3 id="sec-import-from-csv">Import from CSV</h3>
+<pre><code class="language-sql">-- LOAD DATA INFILE
+LOAD DATA INFILE '/tmp/data.csv'
+INTO TABLE table_name
+FIELDS TERMINATED BY ','
+ENCLOSED BY '"'
+LINES TERMINATED BY '\n'
+IGNORE 1 ROWS;  -- Skip header row
+
+-- With specific columns
+LOAD DATA INFILE '/tmp/data.csv'
+INTO TABLE users (id, name, email)
+FIELDS TERMINATED BY ','
+LINES TERMINATED BY '\n';
+
+-- Set default values for missing columns
+LOAD DATA INFILE '/tmp/data.csv'
+INTO TABLE users
+FIELDS TERMINATED BY ','
+LINES TERMINATED BY '\n'
+SET created_at = NOW();</code></pre><h3 id="sec-export-to-other-formats">Export to other formats</h3>
+<pre><code class="language-bash"># XML
+mysqldump -u user -p --xml database_name table_name &gt; data.xml
+
+# Tab-separated
+mysql -u user -p -e "SELECT * FROM table" database &gt; data.tsv
+
+# HTML
+mysql -u user -p -H -e "SELECT * FROM table" database &gt; data.html</code></pre><h3 id="sec-using-mysql-command-line-for-export">Using mysql command-line for export</h3>
+<pre><code class="language-bash"># CSV with column headers
+mysql -u user -p database -e "SELECT * FROM table" -B | sed 's/\t/,/g' &gt; data.csv
+
+# Without headers
+mysql -u user -p database -N -e "SELECT * FROM table" -B | sed 's/\t/,/g' &gt; data.csv</code></pre><h2 id="sec-23-security-best-practices">23. Security Best Practices</h2>
+<h3 id="sec-user-management-security">User Management Security</h3>
+<pre><code class="language-sql">-- Remove anonymous users
+DELETE FROM mysql.user WHERE User = '';
+FLUSH PRIVILEGES;
+
+-- Remove test database
+DROP DATABASE IF EXISTS test;
+DELETE FROM mysql.db WHERE Db = 'test' OR Db = 'test\\_%';
+
+-- Strong password policies
+INSTALL SONAME 'simple_password_check';
+SET GLOBAL simple_password_check_minimal_length = 8;
+SET GLOBAL simple_password_check_digits = 1;
+SET GLOBAL simple_password_check_letters = 1;</code></pre><h3 id="sec-ssltls-configuration">SSL/TLS Configuration</h3>
+<pre><code class="language-ini">[mysqld]
+ssl-ca = /etc/mysql/ca-cert.pem
+ssl-cert = /etc/mysql/server-cert.pem
+ssl-key = /etc/mysql/server-key.pem
+require_secure_transport = ON</code></pre><pre><code class="language-sql">-- Require SSL for user
+GRANT ALL ON *.* TO 'user'@'%' REQUIRE SSL;
+
+-- Check SSL status
+SHOW VARIABLES LIKE 'have_ssl';
+SHOW STATUS LIKE 'Ssl_cipher';</code></pre><h3 id="sec-sql-injection-prevention">SQL Injection Prevention</h3>
+<ul>
+<li>Use prepared statements</li>
+</ul>
+<pre><code class="language-sql">-- Prepared statement
+PREPARE stmt FROM 'SELECT * FROM users WHERE id = ?';
+SET @id = 1;
+EXECUTE stmt USING @id;
+DEALLOCATE PREPARE stmt;</code></pre><ul>
+<li>Use parameterized queries in application code</li>
+<li>Validate input data types</li>
+<li>Escape special characters with <code>mysql_real_escape_string()</code></li>
+</ul>
+<h3 id="sec-audit-logging">Audit Logging</h3>
+<pre><code class="language-sql">-- Install audit plugin
+INSTALL SONAME 'server_audit';
+
+-- Configure audit logging
+SET GLOBAL server_audit_logging = ON;
+SET GLOBAL server_audit_events = 'CONNECT,QUERY,TABLE';
+SET GLOBAL server_audit_file_path = '/var/log/mysql/audit.log';</code></pre><h3 id="sec-backup-security">Backup Security</h3>
+<ul>
+<li>Encrypt backups</li>
+</ul>
+<pre><code class="language-bash">mysqldump -u user -p database | gpg -c &gt; backup.sql.gpg</code></pre><ul>
+<li>Use secure backup storage</li>
+<li>Regular restore tests</li>
+<li>Backup encryption at rest</li>
+</ul>
+<h3 id="sec-general-security-tips">General Security Tips</h3>
+<ol type="1">
+<li>Run MariaDB as non-root user (typically <code>mysql</code>)</li>
+<li>Bind to localhost only: <code>bind-address = 127.0.0.1</code> in my.cnf</li>
+<li>Change default port from 3306</li>
+<li>Disable <code>LOAD DATA LOCAL INFILE</code>: <code>local-infile=0</code></li>
+<li>Remove <code>FILE</code> privilege from non-admin users</li>
+<li>Use <code>--skip-show-database</code> to restrict database listing</li>
+<li>Enable <code>log_warnings</code> to detect attacks</li>
+<li>Regularly update MariaDB version</li>
+<li>Monitor failed login attempts</li>
+<li>Use network firewall rules</li>
+<li>Implement connection rate limiting</li>
+<li>Regular security audits</li>
+</ol>
+
+<h2 id="sec-quick-reference">Quick Reference</h2>
+<h3 id="sec-most-common-commands">Most Common Commands</h3>
+<pre><code class="language-sql">-- Connect
+mysql -u root -p
+
+-- Show everything
+SHOW DATABASES;
+SHOW TABLES;
+SHOW COLUMNS FROM table;
+SHOW INDEX FROM table;
+
+-- Database
+CREATE DATABASE db;
+USE db;
+DROP DATABASE db;
+
+-- Table
+CREATE TABLE t (id INT, name VARCHAR(50));
+DROP TABLE t;
+TRUNCATE TABLE t;
+ALTER TABLE t ADD COLUMN email VARCHAR(255);
+
+-- Data
+INSERT INTO t VALUES (1, 'John');
+SELECT * FROM t WHERE id = 1;
+UPDATE t SET name = 'Jane' WHERE id = 1;
+DELETE FROM t WHERE id = 1;
+
+-- User
+CREATE USER 'user'@'localhost' IDENTIFIED BY 'pass';
+GRANT ALL ON *.* TO 'user'@'localhost';
+FLUSH PRIVILEGES;
+DROP USER 'user'@'localhost';
+
+-- Backup/Restore
+mysqldump db &gt; backup.sql
+mysql db &lt; backup.sql</code></pre><h3 id="sec-useful-system-commands">Useful System Commands</h3>
+<pre><code class="language-bash"># Service management
+sudo systemctl status mariadb
+sudo systemctl restart mariadb
+
+# Log viewing
+sudo tail -f /var/log/mysql/error.log
+sudo tail -f /var/log/mysql/slow.log
+
+# Configuration
+sudo nano /etc/mysql/mariadb.conf.d/50-server.cnf
+
+# Find version
+mysql --version</code></pre>
+<!-- POST BODY END -->
+</div>
+<nav class="more-guides" aria-label="Related guides"><strong>More in Databases</strong><div><a href="../oracledb/">Oracle Database ↗</a><a href="../elasticsearch/">Elasticsearch ↗</a><a href="../query-design/">Secure Query Design ↗</a><a href="../../#cat-2">View all 13</a></div></nav><div class="neighbors" role="navigation" aria-label="Adjacent cheat sheets"><a rel="prev" href="../elasticsearch/"><small>← Previous</small><strong>Elasticsearch</strong><span>Databases</span></a><a rel="next" href="../mongodb/"><small>Next →</small><strong>MongoDB</strong><span>Databases</span></a></div><a class="back" href="../../#library">← All cheat sheets</a></div>
+<aside id="outline"><b data-i="onThisPage">On this page</b><a href="#command-guide">MariaDB commands</a><a href="#working-examples">Query examples</a><a href="#sec-1-installation--basic-setup">1. Installation &amp; Basic Setup</a><a href="#sec-2-connecting-to-mariadb">2. Connecting to MariaDB</a><a href="#sec-3-user--permission-management">3. User &amp; Permission Management</a><a href="#sec-4-database-operations">4. Database Operations</a><a href="#sec-5-table-operations">5. Table Operations</a><a href="#sec-6-data-types">6. Data Types</a><a href="#sec-7-crud-operations">7. CRUD Operations</a><a href="#sec-8-querying--filtering">8. Querying &amp; Filtering</a><a href="#sec-9-joins">9. Joins</a><a href="#sec-10-indexes">10. Indexes</a><a href="#sec-11-constraints">11. Constraints</a><a href="#sec-12-views">12. Views</a><a href="#sec-13-stored-procedures--functions">13. Stored Procedures &amp; Functions</a><a href="#sec-14-triggers">14. Triggers</a><a href="#sec-15-transactions">15. Transactions</a><a href="#sec-16-backup--restore">16. Backup &amp; Restore</a><a href="#sec-17-performance-tuning">17. Performance Tuning</a><a href="#sec-18-monitoring--diagnostics">18. Monitoring &amp; Diagnostics</a><a href="#sec-19-full-text-search">19. Full-Text Search</a><a href="#sec-20-json-functions">20. JSON Functions</a><a href="#sec-21-common-functions">21. Common Functions</a><a href="#sec-22-importexport-data">22. Import/Export Data</a><a href="#sec-23-security-best-practices">23. Security Best Practices</a><a href="#sec-quick-reference">Quick Reference</a></aside></div>
+<div class="floats"><button class="settings" aria-label="Reading settings" title="Settings"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 7h5m4 0h11M2 17h11m4 0h5"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg></button><a href="#top" aria-label="Back to top">↑</a></div>
+<dialog id="prefs"><div class="cap"><strong data-i="settings">Settings</strong><button data-close aria-label="Close">✕</button></div><div id="options"></div></dialog>
+<dialog id="zoom"><button data-close aria-label="Close">✕</button><img alt="Expanded diagram"></dialog>
+</main>
+<footer><div class="wrap"><div class="columns"><div><a class="brand" href="../../"><img src="../../assets/mark.svg" width="36" height="36" alt="">CheatNotes</a><p>Open-source references for programming, databases, and security.</p><a href="mailto:awjunaid@proton.me">awjunaid@proton.me</a></div><div><h2>Explore</h2><a href="../../#library">Cheat sheets</a><a href="../../#bookmarks">Bookmarks</a><a href="../../about/">About us</a></div><div><h2>Community</h2><a href="../../contribution/">Contribute</a><a href="../../contact/">Contact</a><a href="https://github.com/cheatnotes/cheatnotes">GitHub ↗</a></div><div><h2>Policies</h2><a href="../../privacy-policy/">Privacy policy</a><a href="../../terms-and-conditions/">Terms and conditions</a><a href="https://github.com/cheatnotes/cheatnotes/blob/main/SECURITY.md">Security policy ↗</a></div></div><div class="bottom"><span>© <span id="year">2026</span> Cheat Notes For Dummies</span><div><button id="sharelink">Copy page link</button><a href="#top">Back to top ↑</a></div></div></div></footer><div role="status" id="toast"></div><script defer src="../../assets/common.js"></script>
+<script src="../../assets/vendor/purify.js"></script>
+<script src="../../assets/vendor/marked.js"></script>
+<script src="../../assets/markdown.js"></script>
+<script src="../../assets/reader.js"></script><script>if(location.protocol==='file:')for(const a of document.links){const h=a.getAttribute('href');if(h && /^\.\.?\/[^#]*\/(?:#.*)?$|^\.\.?\/?(?:#.*)?$/.test(h))a.href=h.replace(/\/(?=#|$)/,'/index.html')}</script><script src="../../assets/header.js"></script><script src="../../assets/commands.js"></script><a class="support-fallback" href="https://www.buymeacoffee.com/awjunaid" target="_blank" rel="noopener noreferrer">Buy me a coffee ↗</a>
+<script defer data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="awjunaid" data-description="Support me on Buy me a coffee!" data-message="Support my work and help me create more free cybersecurity, programming, and technical resources." data-color="#FF5F5F" data-position="Right" data-x_margin="18" data-y_margin="18"></script></body></html>
